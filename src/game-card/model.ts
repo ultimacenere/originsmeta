@@ -368,3 +368,14 @@ export function gameCardRenderTree(c: GameCardInput, lang: GameCardLang, classNa
     { attrs: { lang } },
   );
 }
+
+/**
+ * Un luogo come lo mostra il riquadro accanto alla carta (Tracker V2.0, 17/11/2026: nome e testo dal registro della
+ * partita della v0.9, testo già ripulito dal rich text di Unity con le icone di forza e salute come ⚔️ e ❤️). Il titolo
+ * in Oswald come le parole chiave, il testo come quello delle carte.
+ */
+export function gameLocationTree(name: string, text: string, lang: GameCardLang): GcNode {
+  const kids: GcNode[] = [el("p", "omg-tip-title", [txt(name)])];
+  if (text.trim()) kids.push(el("div", "omg-tip--ability", abilityNodes(text)));
+  return el("div", "omg-tips omg-loc", [el("div", "omg-tip", kids)], { attrs: { lang } });
+}

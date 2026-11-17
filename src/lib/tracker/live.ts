@@ -15,7 +15,7 @@ const KEY_RE = /^C\d{5}_[A-Z]{2}$/;
 // con l'estensione: lo carica anche Node nei test (twitchExt.test.ts), come src/game-card/model.ts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- @ts-expect-error romperebbe il tracker, che ammette .ts
 // @ts-ignore TS5097 sul sito (nel tracker gli import con .ts sono ammessi): l'estensione serve a Node nei test
-import { readLiveZones, type StreamZone } from "./streamState.ts";
+import { readLiveLocs, readLiveZones, type StreamLoc, type StreamZone } from "./streamState.ts";
 
 export const LIVE_STATE_VERSION = 1;
 /** Un mazzo ha 13 carte diverse; le carte viste dell'avversario restano sotto questo tetto (5 KB di PubSub). */
@@ -74,6 +74,8 @@ export type LiveState = {
      */
     cards?: StreamZone[];
     aspect?: number | null;
+    /** dal 17/11/2026: i luoghi a schermo, con nome e testo dal registro della partita */
+    locs?: StreamLoc[];
   } | null;
   ui?: LiveUi;
 };
@@ -96,6 +98,7 @@ export type LiveSource = {
     hand?: [string, number][] | null;
     cards?: StreamZone[] | null;
     aspect?: number | null;
+    locs?: StreamLoc[] | null;
   } | null;
 };
 
@@ -127,6 +130,7 @@ export function liveStateOf(view: LiveSource, ui?: LiveUi | null): LiveState {
           ...(l.board && l.board.length === BOARD_SIZE ? { board: l.board.map((k) => k ?? null) } : {}),
           ...(l.hand ? { hand: l.hand.slice(0, 12).map(([k, x]) => [k, x] as [string, number]) } : {}),
           ...(l.cards ? { cards: l.cards.map((z) => [...z] as StreamZone), aspect: l.aspect ?? null } : {}),
+          ...(l.locs && l.locs.length ? { locs: l.locs.map((z) => [...z] as StreamLoc) } : {}),
         }
       : null,
     ...(ui ? { ui } : {}),
@@ -235,6 +239,8 @@ export function parseLiveState(raw: unknown): LiveState | null {
       live.cards = zones;
       live.aspect = typeof l.aspect === "number" && l.aspect > 0.5 && l.aspect < 5 ? l.aspect : null;
     }
+    const locs = l.locs === undefined ? null : readLiveLocs(l.locs);
+    if (locs && locs.length) live.locs = locs;
   }
   const ui = s.ui === undefined ? null : readLiveUi(s.ui);
   return { v: LIVE_STATE_VERSION, deck, live, ...(ui ? { ui } : {}) };

@@ -17,6 +17,14 @@ export const STREAM_MAX_CARDS = 40;
 /** Zona compatta per lo stato dal vivo: chiave della variante, lato (0 io, 1 avversario), zona, rettangolo (‰). */
 export type StreamZone = [key: string, side: 0 | 1, zone: "b" | "h" | "s" | "c", x: number, y: number, w: number, h: number];
 
+/**
+ * Un luogo a schermo per lo stato dal vivo: chiave, corsia (0–2), rettangolo della targa del nome (millesimi), nome e
+ * testo dal registro della partita (matchlog.ts, unityRichText), vuoti se il registro non li ha.
+ */
+export type StreamLoc = [key: string, lane: number, x: number, y: number, w: number, h: number, name: string, text: string];
+export const LOC_NAME_MAX = 60;
+export const LOC_TEXT_MAX = 300;
+
 export type StreamDoc = {
   seq: number | null;
   utc: string | null;
@@ -25,6 +33,8 @@ export type StreamDoc = {
   aspect: number | null;
   hidden: boolean;
   zones: StreamZone[];
+  /** I luoghi rivelati: chiave, corsia e rettangolo (nome e testo li aggiunge `withLocationText`). */
+  locs: [key: string, lane: number, x: number, y: number, w: number, h: number][];
 };
 
 const ZONES: Record<string, StreamZone[2]> = { board: "b", hand: "h", spell: "s", commander: "c" };
@@ -39,7 +49,7 @@ export function readStreamDoc(raw: unknown): StreamDoc | null {
   const seq = typeof d.seq === "number" ? d.seq : null;
   const utc = typeof d.utc === "string" ? d.utc : null;
   const m = d.match && typeof d.match === "object" ? (d.match as Record<string, unknown>) : null;
-  if (!m) return { seq, utc, match: null, aspect: null, hidden: false, zones: [] };
+  if (!m) return { seq, utc, match: null, aspect: null, hidden: false, zones: [], locs: [] };
   const zones: StreamZone[] = [];
   for (const c of Array.isArray(d.cards) ? (d.cards as Record<string, unknown>[]) : []) {
     if (!c || typeof c !== "object" || c.faceDown === true) continue;
@@ -53,6 +63,15 @@ export function readStreamDoc(raw: unknown): StreamDoc | null {
     zones.push([key, side, zone, x, y, w, h]);
     if (zones.length >= STREAM_MAX_CARDS) break;
   }
+  const locs: StreamDoc["locs"] = [];
+  for (const l of Array.isArray(d.locations) ? (d.locations as Record<string, unknown>[]).slice(0, 3) : []) {
+    const key = l && typeof l.key === "string" && /^LN\d{4}$/.test(l.key) ? l.key : null;
+    const lane = l && Number.isInteger(l.lane) && (l.lane as number) >= 0 && (l.lane as number) <= 2 ? (l.lane as number) : null;
+    const r = l && Array.isArray(l.rect) && l.rect.length === 4 ? l.rect.map(frac) : null;
+    if (!key || lane === null || !r || r.some((v) => v === null)) continue;
+    const [x, y, w, h] = r as number[];
+    if (w > 0 && h > 0) locs.push([key, lane, x, y, w, h]);
+  }
   return {
     seq,
     utc,
@@ -60,6 +79,7 @@ export function readStreamDoc(raw: unknown): StreamDoc | null {
     aspect: typeof d.aspect === "number" && d.aspect > 0.5 && d.aspect < 5 ? d.aspect : null,
     hidden: d.hidden === true,
     zones,
+    locs,
   };
 }
 
@@ -67,9 +87,36 @@ export function readStreamDoc(raw: unknown): StreamDoc | null {
  * Le zone da mandare adesso, o null (fra due partite, tabellone non a schermo, documento fermo). `hideHand`: le carte
  * della mano dello streamer restano fuori (la guida consiglia di dargli la scelta).
  */
-export function liveZones(doc: StreamDoc | null, changedAtMs: number, nowMs: number, opts: { hideHand?: boolean } = {}): { aspect: number | null; zones: StreamZone[] } | null {
+export function liveZones(doc: StreamDoc | null, changedAtMs: number, nowMs: number, opts: { hideHand?: boolean } = {}): { aspect: number | null; zones: StreamZone[]; locs: StreamDoc["locs"] } | null {
   if (!doc || !doc.match || doc.hidden || nowMs - changedAtMs > STALE_MS) return null;
-  return { aspect: doc.aspect, zones: opts.hideHand ? doc.zones.filter((z) => z[2] !== "h") : doc.zones };
+  return { aspect: doc.aspect, zones: opts.hideHand ? doc.zones.filter((z) => z[2] !== "h") : doc.zones, locs: doc.locs };
+}
+
+/**
+ * I luoghi a schermo con nome e testo del registro della stessa corsia (stessa chiave; se il registro non li ha, vuoti:
+ * l'estensione mostra allora solo quello che sa). "log" sono i luoghi di MatchLogState, per corsia.
+ */
+export function withLocationText(locs: StreamDoc["locs"], log: readonly ({ key: string; name: string | null; text: string } | null)[]): StreamLoc[] {
+  return locs.map(([key, lane, x, y, w, h]) => {
+    const l = log[lane];
+    const same = l && l.key === key;
+    return [key, lane, x, y, w, h, same ? (l.name ?? "").slice(0, LOC_NAME_MAX) : "", same ? l.text.slice(0, LOC_TEXT_MAX) : ""];
+  });
+}
+
+/** I luoghi letti dall'estensione: forma e limiti. Null se non validi. */
+export function readLiveLocs(raw: unknown): StreamLoc[] | null {
+  if (!Array.isArray(raw) || raw.length > 3) return null;
+  const out: StreamLoc[] = [];
+  for (const z of raw) {
+    if (!Array.isArray(z) || z.length !== 8) return null;
+    const [key, lane, x, y, w, h, name, text] = z as unknown[];
+    const n = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000;
+    if (typeof key !== "string" || !/^LN\d{4}$/.test(key) || !Number.isInteger(lane) || (lane as number) < 0 || (lane as number) > 2 || ![x, y, w, h].every(n)) return null;
+    if (typeof name !== "string" || typeof text !== "string" || name.length > LOC_NAME_MAX || text.length > LOC_TEXT_MAX || /[<>]/.test(name + text)) return null;
+    out.push([key, lane as number, x as number, y as number, w as number, h as number, name, text]);
+  }
+  return out;
 }
 
 /** Le stesse zone lette dall'estensione: forma e limiti, mai di più di `STREAM_MAX_CARDS`. Null se non valide. */

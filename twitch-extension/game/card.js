@@ -1006,8 +1006,16 @@
       { attrs: { lang } }
     );
   }
+  function gameLocationTree(name, text, lang) {
+    const kids = [el("p", "omg-tip-title", [txt(name)])];
+    if (text.trim()) kids.push(el("div", "omg-tip--ability", abilityNodes(text)));
+    return el("div", "omg-tips omg-loc", [el("div", "omg-tip", kids)], { attrs: { lang } });
+  }
 
   // ../src/game-card/dom.ts
+  function buildLocation(name, text, lang) {
+    return make(gameLocationTree(name, text, lang));
+  }
   var SVG_NS = "http://www.w3.org/2000/svg";
   function make(n) {
     if (!n.tag) return document.createTextNode(n.text ?? "");
@@ -1071,5 +1079,5 @@
   }
 
   // ../src/game-card/browser.ts
-  window.OMGameCard = { build, fit, label: gameCardLabel };
+  window.OMGameCard = { build, fit, label: gameCardLabel, buildLocation };
 })();

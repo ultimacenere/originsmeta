@@ -2,7 +2,12 @@
  * La carta del gioco nel DOM (app OriginsMeta Tracker ed estensione Twitch): l'albero di ./model.ts costruito con
  * createElement/textContent, mai innerHTML (regole di Twitch e CSP dell'app). Lo stile è in ./theme.css e ./card.css.
  */
-import { gameCardRenderTree, gameCardTipsTree, gameCardTree, type GameCardInput, type GameCardLang, type GcNode } from "./model";
+import { gameCardRenderTree, gameCardTipsTree, gameCardTree, gameLocationTree, type GameCardInput, type GameCardLang, type GcNode } from "./model";
+
+/** Il riquadro di un luogo (nome e testo dal registro della partita della v0.9). */
+export function buildLocation(name: string, text: string, lang: GameCardLang): HTMLElement {
+  return make(gameLocationTree(name, text, lang)) as HTMLElement;
+}
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 

@@ -86,7 +86,7 @@ describe("stato della partita", () => {
     assert.equal(s.rank, "Recruit III");
     assert.deepEqual(s.mana, [2, 2]);
     assert.deepEqual(s.towers, [[17, 20, 20], [20, 20, 20]]);
-    assert.equal(s.locations[0], "LN0159");
+    assert.deepEqual(s.locations[0], { key: "LN0159", name: null, text: "" });
   });
   test("giocate per round dalle rivelazioni; le carte create non sono giocate", () => {
     assert.deepEqual(s.plays, [
@@ -101,6 +101,21 @@ describe("stato della partita", () => {
   });
   test("il nome dell'avversario non entra nello stato", () => {
     assert.ok(!JSON.stringify(s).includes("0123456789abcdef"));
+  });
+});
+
+describe("testo delle location", () => {
+  test("rich text di Unity: icone di forza e salute come nelle carte, niente tag", () => {
+    const d = "The first character you play here gets <b><color=#ffc829>+3</color></b><sprite name=power>/<b><color=red>+3</color></b><sprite name=health>.";
+    assert.equal(L.unityRichText(d), "The first character you play here gets +3⚔️/+3❤️.");
+    assert.equal(L.unityRichText("Evil characters here have <b>Deathtouch</b>."), "Evil characters here have Deathtouch.");
+    assert.equal(L.unityRichText("<sprite name=unknown>ok <script>x"), "ok x");
+    assert.equal(L.unityRichText(null), "");
+  });
+  test("l'evento con nome e descrizione (registro del 17/11)", () => {
+    const ev = L.splitLines("", JSON.stringify({ t: "location", utc: "u", index: 2, key: "LN0163", name: "Poison Grounds", description: "Evil characters here have <b>Deathtouch</b>." }) + "\n").events;
+    const s = L.readMatchLog(ev);
+    assert.deepEqual(s.locations[2], { key: "LN0163", name: "Poison Grounds", text: "Evil characters here have Deathtouch." });
   });
 });
 
@@ -149,6 +164,7 @@ describe("esempi veri della build 400 (solo sul PC dello staff)", { skip: !SAMPL
       const s = L.readMatchLog(L.splitLines("", fs.readFileSync(path.join(SAMPLES as string, f), "utf8")).events);
       assert.ok(L.logEnded(s), f);
       assert.equal(s.deck?.cards.length, 13, f);
+      for (const l of s.locations) if (l) assert.ok(!/[<>]/.test(l.text), `${f}: tag rimasto nel testo di ${l.key}`);
       const m = await L.trackedFromLog(s, "staff");
       if (m) assert.ok(U.isUpload(U.toUpload(m)), f);
     }

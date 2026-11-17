@@ -43,6 +43,28 @@ export function matchLogQueue(queue: unknown): TrackQueue | null {
   return typeof queue === "string" && Object.prototype.hasOwnProperty.call(MATCHLOG_QUEUES, queue) ? MATCHLOG_QUEUES[queue] : null;
 }
 
+/**
+ * Il testo delle location del registro (17/11/2026: Koin ha aggiunto `name` e `description` all'evento `location`, su
+ * nostra proposta) è rich text di Unity: <b>, <color=…>, <sprite name=power>. Qui diventa testo come quello delle
+ * carte: le icone di forza e salute come ⚔️ e ❤️ (le disegna src/game-card con le icone di Koin), il resto dei tag via.
+ * Mai mostrato grezzo.
+ */
+export const LOCATION_TEXT_MAX = 300;
+export function unityRichText(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  const sprites: Record<string, string> = { power: "⚔️", health: "❤️", attack: "⚔️", hp: "❤️" };
+  return raw
+    .slice(0, 2000)
+    .replace(/<sprite\s+name\s*=\s*"?([\w-]+)"?\s*\/?>/gi, (_m, n: string) => sprites[n.toLowerCase()] ?? "")
+    .replace(/<[^>]{0,80}>/g, "")
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "")
+    .replace(/[ \t]+/g, " ")
+    .trim()
+    .slice(0, LOCATION_TEXT_MAX);
+}
+
+export type LogLocation = { key: string; name: string | null; text: string };
+
 export type LogEvent = { t: string; utc: string | null } & Record<string, unknown>;
 
 /** Le righe intere di `chunk` (dopo `carry`, il pezzo rimasto dalla lettura prima) e il nuovo pezzo a metà. */
@@ -115,8 +137,8 @@ export type MatchLogState = {
   graveyard: [string[], string[]];
   graveIds: [number[], number[]];
   oppLegendary: string | null;
-  /** Le chiavi dei tre luoghi (LN0041), quando rivelati. */
-  locations: (string | null)[];
+  /** I tre luoghi quando rivelati: chiave (LN0041) e, dal 17/11/2026, nome e testo come li scrive il gioco. */
+  locations: (LogLocation | null)[];
   end: { utc: string | null; outcome: string | null; reason: string | null; round: number | null } | null;
   result: {
     vp: { before: number | null; after: number | null } | null;
@@ -260,8 +282,9 @@ export function applyEvent(prev: MatchLogState, e: LogEvent): MatchLogState {
     case "location": {
       const i = intOr(e.index);
       if (i !== null && i >= 0 && i < 3) {
+        const key = strOr(e.key);
         const l = [...s.locations];
-        l[i] = strOr(e.key);
+        l[i] = key ? { key, name: strOr(e.name)?.slice(0, 60) ?? null, text: unityRichText(e.description) } : null;
         s.locations = l;
       }
       break;

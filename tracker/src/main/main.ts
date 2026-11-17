@@ -87,6 +87,7 @@ import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
 import { MatchLogWatcher } from "./matchLogWatcher";
 import { scanFromLog } from "../shared/fromMatchLog";
 import { StreamStateWatcher } from "./streamStateWatcher";
+import { withLocationText } from "../../../src/lib/tracker/streamState";
 import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "./companionFiles";
 import { PRODUCTS } from "./paths";
 
@@ -944,7 +945,8 @@ setInterval(() => {
   // degli spazi dello scanner
   const stream = v.live ? (streamState?.zones() ?? null) : null;
   if (stream && v.live) {
-    void livePusher.offer({ ...v, live: { ...v.live, board: null, hand: null, cards: stream.zones, aspect: stream.aspect } }, liveUi());
+    const locs = withLocationText(stream.locs, matchLog?.state?.locations ?? []);
+    void livePusher.offer({ ...v, live: { ...v.live, board: null, hand: null, cards: stream.zones, aspect: stream.aspect, locs } }, liveUi());
     return;
   }
   const board = v.live?.inMatch && frames?.running ? frames.board() : null;

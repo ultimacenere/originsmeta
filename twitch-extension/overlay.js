@@ -402,7 +402,7 @@
       return;
     }
     var v = videoRect();
-    var key = JSON.stringify([board, hand, zs, Math.round(v.w), Math.round(v.h)]);
+    var key = JSON.stringify([board, hand, zs, live && live.locs, Math.round(v.w), Math.round(v.h)]);
     if (key === zoneKey) return;
     zoneKey = key;
     clear(zoneLayer);
@@ -415,6 +415,19 @@
       zone.style.width = Math.round(r.w) + "px";
       zone.style.height = Math.round(r.h) + "px";
       zoneLayer.appendChild(zone);
+    }
+    // i luoghi (17/11/2026): la targa del nome, con nome e testo dal registro della partita; senza nome niente zona
+    var ls = live && live.locs && window.OMGameCard && window.OMGameCard.buildLocation ? live.locs.filter(function (l) { return !!l[6]; }) : [];
+    if (zs && ls.length) {
+      var lr = window.OMPanels.cardRects(v, ls.map(function (l) { return [l[0], l[1], "l", l[2], l[3], l[4], l[5]]; }), live.aspect);
+      ls.forEach(function (l, i) {
+        var zone = el("button", { cls: "om-zone om-zone--loc", attrs: { type: "button", "data-kind": "location", "data-loc": String(l[1]), "aria-label": l[6] } });
+        zone.style.left = Math.round(lr[i].x) + "px";
+        zone.style.top = Math.round(lr[i].y) + "px";
+        zone.style.width = Math.round(lr[i].w) + "px";
+        zone.style.height = Math.round(lr[i].h) + "px";
+        zoneLayer.appendChild(zone);
+      });
     }
     if (zs) {
       var zr = window.OMPanels.cardRects(v, zs, live.aspect);
@@ -440,6 +453,33 @@
     });
   }
 
+  /**
+   * Un luogo (17/11/2026): il riquadro con nome e testo come quello delle parole chiave, sotto la targa del nome del
+   * luogo, largo come una carta del tabellone (placeAt). Nome e testo vengono dal registro della partita della v0.9.
+   */
+  function showLocation(z) {
+    var live = fullState && fullState.live;
+    var lane = Number(z.getAttribute("data-loc"));
+    var l = live && live.locs ? live.locs.filter(function (x) { return x[1] === lane; })[0] : null;
+    if (!l || !window.OMGameCard || !window.OMGameCard.buildLocation) return;
+    clear(preview);
+    preview.classList.remove("is-pinned", "is-opp");
+    preview.classList.add("om-preview--game");
+    var shell = el("div", { cls: "om-gcard om-gcard--loc" });
+    shell.appendChild(window.OMGameCard.buildLocation(l[6], l[7], OM.lang));
+    preview.appendChild(shell);
+    preview.appendChild(el("p", { cls: "om-sr", text: l[6] + (l[7] ? ": " + l[7] : "") }));
+    // larghezza di una carta del tabellone (placeAt), poi subito sotto la targa del luogo, dentro la finestra
+    placeAt(zoneAnchor(z));
+    var zr = z.getBoundingClientRect();
+    var pw = preview.getBoundingClientRect().width || zr.width;
+    preview.style.left = Math.round(Math.max(4, Math.min(window.innerWidth - pw - 4, zr.left + zr.width / 2 - pw / 2))) + "px";
+    preview.style.top = Math.round(Math.min(window.innerHeight - 40, zr.bottom + 6)) + "px";
+    shown = { key: "loc:" + lane, side: "loc" };
+    preview.hidden = false;
+    document.body.classList.add("om-has-preview");
+  }
+
   /** La zona come ancora della carta di dettaglio: mano o tabellone, e il suo rettangolo nella pagina. */
   function zoneAnchor(z) {
     var r = z.getBoundingClientRect();
@@ -448,6 +488,7 @@
   zoneLayer.addEventListener("pointerover", function (e) {
     var z = e.target && e.target.closest ? e.target.closest(".om-zone") : null;
     if (!z || pinned) return;
+    if (z.getAttribute("data-kind") === "location") return void showLocation(z);
     if (!window.OMGameCard) placePreviewNear(z); // la carta del gioco ha la sua posizione (placeAt)
     zoneVKey = z.getAttribute("data-vkey");
     showPreview(z.getAttribute("data-key"), z.getAttribute("data-side"), false, zoneAnchor(z));
@@ -458,6 +499,7 @@
   zoneLayer.addEventListener("click", function (e) {
     var z = e.target && e.target.closest ? e.target.closest(".om-zone") : null;
     if (!z) return;
+    if (z.getAttribute("data-kind") === "location") return void showLocation(z);
     var key = z.getAttribute("data-key");
     var side = z.getAttribute("data-side");
     if (pinned && pinned.key === key && pinned.side === side) {
@@ -472,6 +514,7 @@
   zoneLayer.addEventListener("focusin", function (e) {
     var z = e.target && e.target.closest ? e.target.closest(".om-zone") : null;
     if (!z || pinned) return;
+    if (z.getAttribute("data-kind") === "location") return void showLocation(z);
     if (!window.OMGameCard) placePreviewNear(z); // la carta del gioco ha la sua posizione (placeAt)
     zoneVKey = z.getAttribute("data-vkey");
     showPreview(z.getAttribute("data-key"), z.getAttribute("data-side"), false, zoneAnchor(z));

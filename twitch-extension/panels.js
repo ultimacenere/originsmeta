@@ -3,7 +3,22 @@
 (() => {
   // ../src/lib/tracker/streamState.ts
   var STREAM_MAX_CARDS = 40;
+  var LOC_NAME_MAX = 60;
+  var LOC_TEXT_MAX = 300;
   var VARIANT_RE = /^C\d{5}_[A-Z]{2}(?:_V\d{5})?$/;
+  function readLiveLocs(raw) {
+    if (!Array.isArray(raw) || raw.length > 3) return null;
+    const out = [];
+    for (const z of raw) {
+      if (!Array.isArray(z) || z.length !== 8) return null;
+      const [key, lane, x, y, w, h, name, text] = z;
+      const n = (v) => Number.isInteger(v) && v >= 0 && v <= 1e3;
+      if (typeof key !== "string" || !/^LN\d{4}$/.test(key) || !Number.isInteger(lane) || lane < 0 || lane > 2 || ![x, y, w, h].every(n)) return null;
+      if (typeof name !== "string" || typeof text !== "string" || name.length > LOC_NAME_MAX || text.length > LOC_TEXT_MAX || /[<>]/.test(name + text)) return null;
+      out.push([key, lane, x, y, w, h, name, text]);
+    }
+    return out;
+  }
   function readLiveZones(raw) {
     if (!Array.isArray(raw) || raw.length > STREAM_MAX_CARDS) return null;
     const out = [];
@@ -121,6 +136,8 @@
         live.cards = zones;
         live.aspect = typeof l.aspect === "number" && l.aspect > 0.5 && l.aspect < 5 ? l.aspect : null;
       }
+      const locs = l.locs === void 0 ? null : readLiveLocs(l.locs);
+      if (locs && locs.length) live.locs = locs;
     }
     const ui = s.ui === void 0 ? null : readLiveUi(s.ui);
     return { v: LIVE_STATE_VERSION, deck, live, ...ui ? { ui } : {} };

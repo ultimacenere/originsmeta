@@ -71,3 +71,18 @@ describe("zone nello stato dal vivo per l'estensione", () => {
     assert.equal(parseLiveState(broken)?.live?.cards, undefined);
   });
 });
+
+describe("luoghi a schermo", () => {
+  test("rettangolo da state.json, nome e testo dal registro della stessa corsia e chiave", async () => {
+    // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+    const { withLocationText, readLiveLocs } = await import("./streamState.ts");
+    const d = readStreamDoc(doc)!;
+    assert.deepEqual(d.locs, [["LN0041", 1, 410, 455, 180, 52]]);
+    const log = [null, { key: "LN0041", name: "Mana Battery", text: "Keep your leftover mana between rounds." }, null];
+    const locs = withLocationText(d.locs, log);
+    assert.deepEqual(locs, [["LN0041", 1, 410, 455, 180, 52, "Mana Battery", "Keep your leftover mana between rounds."]]);
+    assert.deepEqual(withLocationText(d.locs, [null, { key: "LN0099", name: "Altro", text: "x" }, null])[0].slice(6), ["", ""]);
+    assert.deepEqual(readLiveLocs(locs), locs);
+    assert.equal(readLiveLocs([["LN0041", 1, 1, 1, 1, 1, "<b>x</b>", ""]]), null, "niente tag");
+  });
+});
