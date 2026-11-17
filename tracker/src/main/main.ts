@@ -83,6 +83,10 @@ import { layerAction } from "./panelVisibility";
 import { gameRunning, GAME_POLL_MS, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG, type StartMode } from "./startup";
 import { execFile } from "node:child_process";
 import type { GameDeck } from "../../../src/lib/tracker/profile";
+import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
+import { MatchLogWatcher } from "./matchLogWatcher";
+import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "./companionFiles";
+import { PRODUCTS } from "./paths";
 
 const HIDDEN = process.argv.includes("--hidden");
 /** Avvio automatico "con il gioco" (startup.ts): aspetta il gioco prima di partire. */
@@ -143,6 +147,8 @@ let tray: Tray | null = null;
 let quitting = false;
 let store: Store;
 let watcher: MatchWatcher;
+/** Il registro della partita della v0.9 (Tracker V2.0, 17/11/2026): matchLogWatcher.ts. */
+let matchLog: MatchLogWatcher | null = null;
 let account: Account;
 let sync: SyncQueue;
 let history = "";
@@ -203,9 +209,9 @@ const lang = (): "en" | "it" | "es" => {
   return l.startsWith("it") ? "it" : l.startsWith("es") ? "es" : "en";
 };
 const TRAY = {
-  en: { open: "Open OriginsMeta Tracker", overlay: "Overlay above the game", deck: "Deck tracker", opp: "Opponent's cards", scanner: "Screen scanner", startup: "Start automatically", start: { game: "With the game", off: "Never" }, quit: "Quit", listening: "tracking", waiting: "waiting for the game", locked: "link your OriginsMeta account to start", today: (w: number, l: number) => `today ${w}–${l}`, none: "no matches today" },
-  it: { open: "Apri OriginsMeta Tracker", overlay: "Overlay sopra il gioco", deck: "Deck tracker", opp: "Carte dell'avversario", scanner: "Scanner dello schermo", startup: "Avvio automatico", start: { game: "Con il gioco", off: "Mai" }, quit: "Esci", listening: "in ascolto", waiting: "in attesa del gioco", locked: "collega il tuo account OriginsMeta per iniziare", today: (w: number, l: number) => `oggi ${w}–${l}`, none: "nessuna partita oggi" },
-  es: { open: "Abrir OriginsMeta Tracker", overlay: "Overlay sobre el juego", deck: "Deck tracker", opp: "Cartas del rival", scanner: "Escáner de pantalla", startup: "Inicio automático", start: { game: "Con el juego", off: "Nunca" }, quit: "Salir", listening: "registrando", waiting: "esperando al juego", locked: "vincula tu cuenta de OriginsMeta para empezar", today: (w: number, l: number) => `hoy ${w}–${l}`, none: "ninguna partida hoy" },
+  en: { open: "Open OriginsMeta Tracker", overlay: "Overlay above the game", deck: "Deck tracker", opp: "Opponent's cards", scanner: "Screen scanner", companion: "Game files (v0.9)", startup: "Start automatically", start: { game: "With the game", off: "Never" }, quit: "Quit", listening: "tracking", waiting: "waiting for the game", locked: "link your OriginsMeta account to start", today: (w: number, l: number) => `today ${w}–${l}`, none: "no matches today" },
+  it: { open: "Apri OriginsMeta Tracker", overlay: "Overlay sopra il gioco", deck: "Deck tracker", opp: "Carte dell'avversario", scanner: "Scanner dello schermo", companion: "File del gioco (v0.9)", startup: "Avvio automatico", start: { game: "Con il gioco", off: "Mai" }, quit: "Esci", listening: "in ascolto", waiting: "in attesa del gioco", locked: "collega il tuo account OriginsMeta per iniziare", today: (w: number, l: number) => `oggi ${w}–${l}`, none: "nessuna partita oggi" },
+  es: { open: "Abrir OriginsMeta Tracker", overlay: "Overlay sobre el juego", deck: "Deck tracker", opp: "Cartas del rival", scanner: "Escáner de pantalla", companion: "Archivos del juego (v0.9)", startup: "Inicio automático", start: { game: "Con el juego", off: "Nunca" }, quit: "Salir", listening: "registrando", waiting: "esperando al juego", locked: "vincula tu cuenta de OriginsMeta para empezar", today: (w: number, l: number) => `hoy ${w}–${l}`, none: "ninguna partida hoy" },
 };
 
 /* ---------- avvio automatico: con il gioco o mai (startup.ts) ---------- */
@@ -357,8 +363,15 @@ function noteFrame(f: ScanFrame) {
   setTimeout(() => void finishFromScreen(f.ms), RESULT_WAIT_MS);
 }
 
+/**
+ * Le fini di partita lette dal registro della v0.9 (ms), registrate o no (allenamento, amichevole…): lo schermo e le
+ * statistiche della 0.8 non devono registrare di nuovo, o al posto del registro, la stessa partita.
+ */
+const fromLog: number[] = [];
+const nearLog = (at: number) => fromLog.some((t) => Math.abs(t - at) <= NEAR_MS * 3);
+
 async function finishFromScreen(at: number) {
-  if (!frames || !engineOn || store.matches.some((m) => nearTo(m.endedAt, at))) return;
+  if (!frames || !engineOn || store.matches.some((m) => nearTo(m.endedAt, at)) || nearLog(at)) return;
   // l'esito dello stendardo vale anche se la partita non è stata vista dal round 1 (11/10/2026, Magic in finestra: in una
   // finestra piccola il mana si legge a tratti, la partita risultava incompleta e si perdeva anche vittoria o sconfitta);
   // le giocate entrano solo da una partita completa (`applyScan`)
@@ -382,6 +395,59 @@ async function finishFromScreen(at: number) {
   frames.event("match", { source: "screen", endedAt: m.endedAt, result: m.result, queue: m.queue, legendary: m.deck?.legendary ?? null, cards: m.deck?.cards ?? [], opponent: m.opponent, turns: m.turns, plays: m.plays });
   push();
   scheduleSync(5000);
+}
+
+/* ---------- file del gioco della v0.9 (Tracker V2.0, 17/11/2026): CompanionFiles.ini ---------- */
+
+/**
+ * L'app accende il registro della partita e lo stato per l'overlay scrivendo CompanionFiles.ini nella cartella dei dati
+ * del gioco (companionFiles.ts). Acceso di default; spegnendolo l'app scrive `enabled = false` e il gioco smette dalla
+ * partita dopo. Con il gioco 0.8 il file non serve a niente e non dà fastidio.
+ */
+let companionOnPref = true;
+const companionFile = () => path.join(app.getPath("userData"), "companion.json");
+const companionDirs = () => gameDataDirs(app.getPath("home"), PRODUCTS);
+function loadCompanionPref() {
+  try {
+    companionOnPref = (JSON.parse(fs.readFileSync(companionFile(), "utf8")) as { on?: unknown }).on !== false;
+  } catch {
+    companionOnPref = true;
+  }
+}
+function applyCompanion() {
+  for (const d of companionDirs()) writeCompanion(d, companionOnPref);
+}
+function setCompanion(on: boolean): boolean {
+  companionOnPref = on;
+  try {
+    fs.writeFileSync(companionFile(), JSON.stringify({ on }));
+  } catch {
+    // preferenza non salvata: vale fino alla chiusura
+  }
+  applyCompanion();
+  push();
+  return companionOnPref;
+}
+/** Che cosa dice il gioco dei suoi file (Player.log): "on", "off" o null (0.8, o spenti da Koin). */
+function companionView() {
+  for (const d of companionDirs()) {
+    const st = companionStatus(readPlayerLogTail(d));
+    if (st.matchLog || st.streamOverlay) return { on: companionOnPref, ...st };
+  }
+  return { on: companionOnPref, matchLog: null, streamOverlay: null };
+}
+
+/** La partita finita secondo il registro: si registra (se la coda lo vuole) e le altre due strade la saltano. */
+async function onLogEnded(st: NonNullable<MatchLogWatcher["state"]>) {
+  if (!engineOn) return;
+  const at = st.end?.utc ? Date.parse(st.end.utc) : Date.now();
+  fromLog.push(Number.isFinite(at) ? at : Date.now());
+  const m = await trackedFromLog(st, watcher?.lastAccountId ?? null);
+  frames?.event("matchlog-ended", { queue: st.queue, outcome: st.end?.outcome ?? null, reason: st.end?.reason ?? null, recorded: Boolean(m) });
+  if (m && store.add(m)) {
+    push();
+    scheduleSync(5000);
+  }
 }
 
 /* ---------- scanner dello schermo: acceso di default, avviso al primo avvio ---------- */
@@ -479,6 +545,7 @@ function state(): AppState {
       capturing: Boolean(frames?.status.capturing),
       noticeSeen: scanPrefs.noticeSeen,
     },
+    companion: companionView(),
   };
 }
 
@@ -1148,6 +1215,7 @@ function refreshTray() {
       { label: t.deck, type: "checkbox", checked: panelOpen("deck"), click: (item) => setPanel("deck", item.checked) },
       { label: t.opp, type: "checkbox", checked: panelOpen("opp"), click: (item) => setPanel("opp", item.checked) },
       { label: t.scanner, type: "checkbox", checked: Boolean(frames?.running), click: (item) => setScanner(item.checked) },
+      { label: t.companion, type: "checkbox", checked: companionOnPref, click: (item) => setCompanion(item.checked) },
       {
         label: t.startup,
         submenu: START_MODES.map((m) => ({ label: t.start[m], type: "radio" as const, checked: startMode === m, click: () => setStartMode(m) })),
@@ -1385,6 +1453,12 @@ async function boot() {
   loadOverlayPrefs();
   loadPanelPrefs();
   loadScanPrefs();
+  loadCompanionPref();
+  applyCompanion();
+  matchLog = new MatchLogWatcher(companionDirs());
+  matchLog.on("ended", (st) => void onLogEnded(st));
+  matchLog.on("state", () => push());
+  matchLog.start();
   watcher = new MatchWatcher(gameDirs(app.getPath("home"), app.getPath("documents")), store.saved, { firstRun: !hadState });
   watcher.on("match", (raw: TrackedMatch) => {
     if (!engineOn) return; // un giro già partito quando l'app si è bloccata
@@ -1402,6 +1476,11 @@ async function boot() {
     const stored = Number.isFinite(end) ? store.matches.find((m) => m.result === raw.result && nearTo(m.endedAt, end)) : undefined;
     if (stored) {
       frames?.event("match-skipped", { endedAt: raw.endedAt, result: raw.result, storedAt: stored.endedAt });
+      return;
+    }
+    // la partita l'ha già decisa il registro della v0.9 (Tracker V2.0)
+    if (Number.isFinite(end) && nearLog(end)) {
+      frames?.event("match-skipped", { endedAt: raw.endedAt, result: raw.result, source: "matchlog" });
       return;
     }
     // contro un bot (nome della schermata VS, 14/10/2026): non si registra

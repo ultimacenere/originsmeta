@@ -167,6 +167,11 @@ export type AppState = {
   update: { state: "idle" | "downloading" | "ready" | "installing" | "error"; version: string | null } | null;
   /** Scanner dello schermo (10/10/2026): acceso, finestra del gioco ripresa adesso, avviso del primo avvio già visto. */
   scanner: { on: boolean; capturing: boolean; noticeSeen: boolean };
+  /**
+   * File del gioco della v0.9 (Tracker V2.0): `on` = l'app li accende in CompanionFiles.ini; `matchLog` e
+   * `streamOverlay` = che cosa dice il gioco in Player.log ("on", "off", null se non ne parla, come la 0.8).
+   */
+  companion: { on: boolean; matchLog: "on" | "off" | null; streamOverlay: "on" | "off" | null };
 };
 
 export type LinkResult = { ok: true; username: string | null } | { ok: false; problem: LinkProblem };
