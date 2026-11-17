@@ -373,6 +373,8 @@
   var zoneLayer = el("div", { cls: "om-zones", attrs: { hidden: "" } });
   document.body.appendChild(zoneLayer);
   var zoneKey = "";
+  /** La variante della carta dell'ultima zona passata (state.json della v0.9), per il render giusto nell'anteprima. */
+  var zoneVKey = null;
 
   /** Il rettangolo del video nel player: le proporzioni dello schermo dello streamer (16:9 se non si sanno), al centro. */
   function videoRect() {
@@ -388,7 +390,9 @@
     var live = fullState && fullState.live && fullState.live.inMatch ? fullState.live : null;
     var board = live && live.board ? live.board : null;
     var hand = live && live.hand ? live.hand : [];
-    var show = !MOBILE && (!!board || hand.length > 0) && !!window.OMPanels && !!cards && !(window.innerWidth < MIN_W || window.innerHeight < MIN_H);
+    // dalla v0.9 del gioco (Tracker V2.0, 17/11/2026): le carte a schermo con il loro rettangolo, dal gioco
+    var zs = live && live.cards && live.cards.length && window.OMPanels && window.OMPanels.cardRects ? live.cards : null;
+    var show = !MOBILE && (!!board || hand.length > 0 || !!zs) && !!window.OMPanels && !!cards && !(window.innerWidth < MIN_W || window.innerHeight < MIN_H);
     zoneLayer.hidden = !show;
     if (!show) {
       if (zoneKey) {
@@ -398,20 +402,27 @@
       return;
     }
     var v = videoRect();
-    var key = JSON.stringify([board, hand, Math.round(v.w), Math.round(v.h)]);
+    var key = JSON.stringify([board, hand, zs, Math.round(v.w), Math.round(v.h)]);
     if (key === zoneKey) return;
     zoneKey = key;
     clear(zoneLayer);
-    function addZone(k, r, side, kind) {
-      var zone = el("button", {
-        cls: "om-zone",
-        attrs: { type: "button", "data-key": k, "data-side": side, "data-kind": kind, "aria-label": nameOf(k) }
-      });
+    function addZone(k, r, side, kind, vkey) {
+      var attrs = { type: "button", "data-key": k, "data-side": side, "data-kind": kind, "aria-label": nameOf(k) };
+      if (vkey) attrs["data-vkey"] = vkey;
+      var zone = el("button", { cls: "om-zone", attrs: attrs });
       zone.style.left = Math.round(r.x) + "px";
       zone.style.top = Math.round(r.y) + "px";
       zone.style.width = Math.round(r.w) + "px";
       zone.style.height = Math.round(r.h) + "px";
       zoneLayer.appendChild(zone);
+    }
+    if (zs) {
+      var zr = window.OMPanels.cardRects(v, zs, live.aspect);
+      zs.forEach(function (z, i) {
+        var base = z[0].replace(/_V\d+$/, "");
+        if (card(base)) addZone(base, zr[i], z[1] === 1 ? "opp" : "me", z[2] === "h" ? "hand" : "board", z[0]);
+      });
+      return;
     }
     // le carte in mano dello streamer (dall'app 0.4.6), sopra le zone del tabellone nell'ordine
     if (hand.length) {
@@ -438,6 +449,7 @@
     var z = e.target && e.target.closest ? e.target.closest(".om-zone") : null;
     if (!z || pinned) return;
     if (!window.OMGameCard) placePreviewNear(z); // la carta del gioco ha la sua posizione (placeAt)
+    zoneVKey = z.getAttribute("data-vkey");
     showPreview(z.getAttribute("data-key"), z.getAttribute("data-side"), false, zoneAnchor(z));
   });
   zoneLayer.addEventListener("pointerleave", function () {
@@ -453,6 +465,7 @@
       return;
     }
     if (!window.OMGameCard) placePreviewNear(z); // la carta del gioco ha la sua posizione (placeAt)
+    zoneVKey = z.getAttribute("data-vkey");
     pinned = { key: key, side: side, anchor: zoneAnchor(z) };
     showPreview(key, side, true, pinned.anchor);
   });
@@ -460,6 +473,7 @@
     var z = e.target && e.target.closest ? e.target.closest(".om-zone") : null;
     if (!z || pinned) return;
     if (!window.OMGameCard) placePreviewNear(z); // la carta del gioco ha la sua posizione (placeAt)
+    zoneVKey = z.getAttribute("data-vkey");
     showPreview(z.getAttribute("data-key"), z.getAttribute("data-side"), false, zoneAnchor(z));
   });
 
@@ -637,7 +651,9 @@
     if (game) {
       var shell = el("div", { cls: "om-gcard" });
       // il render della carta di Koin con il testo accanto (14/11/2026), la carta disegnata finché non arriva
-      shell.appendChild(window.OMGameCard.build(Object.assign({ key: key }, c), OM.lang, "", { tips: !MOBILE, render: true }));
+      var vkey = zoneVKey && zoneVKey.indexOf(key + "_V") === 0 ? zoneVKey : key;
+      // la chiave per ultima: i dati della carta hanno già `key` (la base) e coprirebbero la variante
+      shell.appendChild(window.OMGameCard.build(Object.assign({}, c, { key: vkey }), OM.lang, "", { tips: !MOBILE, render: true }));
       preview.appendChild(shell);
       // per i lettori di schermo il riassunto in parole (gemma, spada e cuore sono disegni)
       var sr = [c.name, typeLabel(c) + (isLeg ? ", " + t("legendary") : "")];

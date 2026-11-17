@@ -1,6 +1,22 @@
 /* OriginsMeta Deck tracker: i pannelli dell'app OriginsMeta Tracker (generato da tracker/scripts/twitch-panels.mjs, non modificare a mano) */
 "use strict";
 (() => {
+  // ../src/lib/tracker/streamState.ts
+  var STREAM_MAX_CARDS = 40;
+  var VARIANT_RE = /^C\d{5}_[A-Z]{2}(?:_V\d{5})?$/;
+  function readLiveZones(raw) {
+    if (!Array.isArray(raw) || raw.length > STREAM_MAX_CARDS) return null;
+    const out = [];
+    for (const z of raw) {
+      if (!Array.isArray(z) || z.length !== 7) return null;
+      const [key, side, zone, x, y, w, h] = z;
+      const n = (v) => Number.isInteger(v) && v >= 0 && v <= 1e3;
+      if (typeof key !== "string" || !VARIANT_RE.test(key) || side !== 0 && side !== 1 || !["b", "h", "s", "c"].includes(zone) || ![x, y, w, h].every(n)) return null;
+      out.push([key, side, zone, x, y, w, h]);
+    }
+    return out;
+  }
+
   // ../src/lib/tracker/live.ts
   var KEY_RE = /^C\d{5}_[A-Z]{2}$/;
   var LIVE_STATE_VERSION = 1;
@@ -100,6 +116,11 @@
       if (Array.isArray(l.board) && l.board.length === BOARD_SIZE && l.board.every((k) => k === null || key(k))) live.board = l.board;
       if (Array.isArray(l.hand) && l.hand.length <= 12 && l.hand.every((c) => Array.isArray(c) && c.length === 2 && key(c[0]) && typeof c[1] === "number" && c[1] >= 0 && c[1] <= 1))
         live.hand = l.hand.map(([k, x]) => [k, x]);
+      const zones = l.cards === void 0 ? null : readLiveZones(l.cards);
+      if (zones) {
+        live.cards = zones;
+        live.aspect = typeof l.aspect === "number" && l.aspect > 0.5 && l.aspect < 5 ? l.aspect : null;
+      }
     }
     const ui = s.ui === void 0 ? null : readLiveUi(s.ui);
     return { v: LIVE_STATE_VERSION, deck, live, ...ui ? { ui } : {} };
@@ -517,5 +538,13 @@
       return { x: left, y: g.top, w: Math.max(8, Math.min(g.w, next - left)), h: g.h };
     });
   }
-  window.OMPanels = { viewFromState, create, parseLiveState, boardRects, handRects };
+  function cardRects(video, zones, aspect) {
+    let g = { x: video.x, y: video.y, w: video.w, h: video.h };
+    const va = video.w / video.h;
+    if (aspect && Math.abs(aspect - va) > 0.01) {
+      g = aspect < va ? { x: video.x + (video.w - video.h * aspect) / 2, y: video.y, w: video.h * aspect, h: video.h } : { x: video.x, y: video.y + (video.h - video.w / aspect) / 2, w: video.w, h: video.w / aspect };
+    }
+    return zones.map((z) => ({ x: g.x + z[3] / 1e3 * g.w, y: g.y + z[4] / 1e3 * g.h, w: z[5] / 1e3 * g.w, h: z[6] / 1e3 * g.h }));
+  }
+  window.OMPanels = { viewFromState, create, parseLiveState, boardRects, handRects, cardRects };
 })();

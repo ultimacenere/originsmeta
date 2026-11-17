@@ -114,10 +114,24 @@ export function handRects(video: { x: number; y: number; w: number; h: number },
   });
 }
 
+/**
+ * Le carte a schermo sopra il video dai rettangoli del gioco (Tracker V2.0, 17/11/2026: StreamOverlay/state.json della
+ * v0.9, in millesimi della finestra del gioco). Se la forma della finestra (`aspect`) non è quella del video, la
+ * ripresa ha aggiunto bande nere e il gioco è la parte centrale (guida di Koin).
+ */
+export function cardRects(video: { x: number; y: number; w: number; h: number }, zones: readonly (readonly [string, number, string, number, number, number, number])[], aspect?: number | null) {
+  let g = { x: video.x, y: video.y, w: video.w, h: video.h };
+  const va = video.w / video.h;
+  if (aspect && Math.abs(aspect - va) > 0.01) {
+    g = aspect < va ? { x: video.x + (video.w - video.h * aspect) / 2, y: video.y, w: video.h * aspect, h: video.h } : { x: video.x, y: video.y + (video.h - video.w / aspect) / 2, w: video.w, h: video.w / aspect };
+  }
+  return zones.map((z) => ({ x: g.x + (z[3] / 1000) * g.w, y: g.y + (z[4] / 1000) * g.h, w: (z[5] / 1000) * g.w, h: (z[6] / 1000) * g.h }));
+}
+
 declare global {
   interface Window {
-    OMPanels: { viewFromState: typeof viewFromState; create: typeof create; parseLiveState: typeof parseLiveState; boardRects: typeof boardRects; handRects: typeof handRects };
+    OMPanels: { viewFromState: typeof viewFromState; create: typeof create; parseLiveState: typeof parseLiveState; boardRects: typeof boardRects; handRects: typeof handRects; cardRects: typeof cardRects };
   }
 }
 // il controllo dello stato del sito (src/lib/tracker/live.ts), con lo stile dei pannelli
-window.OMPanels = { viewFromState, create, parseLiveState, boardRects, handRects };
+window.OMPanels = { viewFromState, create, parseLiveState, boardRects, handRects, cardRects };

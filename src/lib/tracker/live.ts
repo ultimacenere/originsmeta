@@ -12,6 +12,11 @@
  */
 
 const KEY_RE = /^C\d{5}_[A-Z]{2}$/;
+// con l'estensione: lo carica anche Node nei test (twitchExt.test.ts), come src/game-card/model.ts
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- @ts-expect-error romperebbe il tracker, che ammette .ts
+// @ts-ignore TS5097 sul sito (nel tracker gli import con .ts sono ammessi): l'estensione serve a Node nei test
+import { readLiveZones, type StreamZone } from "./streamState.ts";
+
 export const LIVE_STATE_VERSION = 1;
 /** Un mazzo ha 13 carte diverse; le carte viste dell'avversario restano sotto questo tetto (5 KB di PubSub). */
 export const LIVE_LIMITS = { deckCards: 13, seen: 30, name: 40, copies: 3 } as const;
@@ -62,6 +67,13 @@ export type LiveState = {
     board?: (string | null)[];
     /** dal 14/10/2026 (app 0.4.6): le carte in mano, [chiave, bordo sinistro in frazione della larghezza del gioco] */
     hand?: [string, number][];
+    /**
+     * dal Tracker V2.0 (17/11/2026, gioco 0.9): le carte a schermo con il loro rettangolo, da StreamOverlay/state.json
+     * (streamState.ts). Quando c'è, l'estensione mette le zone qui e non su board e hand; `aspect` è la forma della
+     * finestra del gioco.
+     */
+    cards?: StreamZone[];
+    aspect?: number | null;
   } | null;
   ui?: LiveUi;
 };
@@ -82,6 +94,8 @@ export type LiveSource = {
     direction?: "left" | "right" | null;
     board?: (string | null)[] | null;
     hand?: [string, number][] | null;
+    cards?: StreamZone[] | null;
+    aspect?: number | null;
   } | null;
 };
 
@@ -112,6 +126,7 @@ export function liveStateOf(view: LiveSource, ui?: LiveUi | null): LiveState {
           ...(l.direction !== undefined ? { direction: l.direction } : {}),
           ...(l.board && l.board.length === BOARD_SIZE ? { board: l.board.map((k) => k ?? null) } : {}),
           ...(l.hand ? { hand: l.hand.slice(0, 12).map(([k, x]) => [k, x] as [string, number]) } : {}),
+          ...(l.cards ? { cards: l.cards.map((z) => [...z] as StreamZone), aspect: l.aspect ?? null } : {}),
         }
       : null,
     ...(ui ? { ui } : {}),
@@ -215,6 +230,11 @@ export function parseLiveState(raw: unknown): LiveState | null {
     if (Array.isArray(l.board) && l.board.length === BOARD_SIZE && l.board.every((k) => k === null || key(k))) live.board = l.board as (string | null)[];
     if (Array.isArray(l.hand) && l.hand.length <= 12 && l.hand.every((c) => Array.isArray(c) && c.length === 2 && key(c[0]) && typeof c[1] === "number" && c[1] >= 0 && c[1] <= 1))
       live.hand = (l.hand as [string, number][]).map(([k, x]) => [k, x]);
+    const zones = l.cards === undefined ? null : readLiveZones(l.cards);
+    if (zones) {
+      live.cards = zones;
+      live.aspect = typeof l.aspect === "number" && l.aspect > 0.5 && l.aspect < 5 ? l.aspect : null;
+    }
   }
   const ui = s.ui === undefined ? null : readLiveUi(s.ui);
   return { v: LIVE_STATE_VERSION, deck, live, ...(ui ? { ui } : {}) };

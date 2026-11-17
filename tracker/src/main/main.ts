@@ -86,6 +86,7 @@ import type { GameDeck } from "../../../src/lib/tracker/profile";
 import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
 import { MatchLogWatcher } from "./matchLogWatcher";
 import { scanFromLog } from "../shared/fromMatchLog";
+import { StreamStateWatcher } from "./streamStateWatcher";
 import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "./companionFiles";
 import { PRODUCTS } from "./paths";
 
@@ -150,6 +151,8 @@ let store: Store;
 let watcher: MatchWatcher;
 /** Il registro della partita della v0.9 (Tracker V2.0, 17/11/2026): matchLogWatcher.ts. */
 let matchLog: MatchLogWatcher | null = null;
+/** Lo stato dello schermo della v0.9 per l'estensione Twitch (Tracker V2.0, 17/11/2026): streamStateWatcher.ts. */
+let streamState: StreamStateWatcher | null = null;
 let account: Account;
 let sync: SyncQueue;
 let history = "";
@@ -937,6 +940,13 @@ setInterval(() => {
   if (!engineOn || CAPTURE || !account?.token) return;
   const v = currentDeckView();
   // le carte del tabellone, per le zone dell'estensione Twitch (14/10/2026): solo in partita
+  // dalla v0.9 (Tracker V2.0) le carte a schermo con i loro rettangoli, dal gioco: tabellone, mano, magie; al posto
+  // degli spazi dello scanner
+  const stream = v.live ? (streamState?.zones() ?? null) : null;
+  if (stream && v.live) {
+    void livePusher.offer({ ...v, live: { ...v.live, board: null, hand: null, cards: stream.zones, aspect: stream.aspect } }, liveUi());
+    return;
+  }
   const board = v.live?.inMatch && frames?.running ? frames.board() : null;
   // e le carte in mano con la loro posizione (domanda di Davdas: "perché non anche le carte in mano?")
   const hand = v.live?.inMatch && frames?.running ? frames.hand() : null;
@@ -1479,6 +1489,8 @@ async function boot() {
   matchLog.on("ended", (st) => void onLogEnded(st));
   matchLog.on("state", () => push());
   matchLog.start();
+  streamState = new StreamStateWatcher(companionDirs());
+  streamState.start();
   watcher = new MatchWatcher(gameDirs(app.getPath("home"), app.getPath("documents")), store.saved, { firstRun: !hadState });
   watcher.on("match", (raw: TrackedMatch) => {
     if (!engineOn) return; // un giro già partito quando l'app si è bloccata
