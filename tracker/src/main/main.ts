@@ -85,6 +85,7 @@ import { execFile } from "node:child_process";
 import type { GameDeck } from "../../../src/lib/tracker/profile";
 import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
 import { MatchLogWatcher } from "./matchLogWatcher";
+import { scanFromLog } from "../shared/fromMatchLog";
 import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "./companionFiles";
 import { PRODUCTS } from "./paths";
 
@@ -319,8 +320,27 @@ function currentView(): OverlayView {
   return overlayView({ matches: store.matches, activeDeck, sessionStart, card });
 }
 
+/** Quanto resta a schermo il pannello della partita del registro dopo la fine (come lo scanner tiene l'ultima partita). */
+const LOG_LIVE_AFTER_MS = 10 * 60_000;
+
+/**
+ * La partita dal vivo: dal registro della v0.9 se c'è una partita in corso o finita da poco (Tracker V2.0), se no dallo
+ * scanner come prima. Con il registro anche il mazzo viene dal registro (è quello giocato davvero).
+ */
+function liveSource(): { live: ReturnType<NonNullable<typeof frames>["live"]> | null; deck: typeof activeDeck; scanner: boolean } {
+  const st = matchLog?.state ?? null;
+  const fresh = st && matchLog && (matchLog.inMatch() || (st.end && Date.now() - matchLog.lastWrite < LOG_LIVE_AFTER_MS));
+  if (st && fresh) {
+    const cards = st.deck?.cards ?? [];
+    const deck = cards.length ? { name: st.deck?.name ?? activeDeck?.name ?? null, legendary: cards.find((k) => card(k)?.legendary) ?? null, cards } : activeDeck;
+    return { live: { scan: scanFromLog(st, Date.now()), inMatch: !st.end }, deck, scanner: true };
+  }
+  return { live: frames?.running ? frames.live() : null, deck: activeDeck, scanner: Boolean(frames?.running) };
+}
+
 function currentDeckView(): DeckTrackerView {
-  const view = deckTrackerView({ activeDeck, matches: store.matches, live: frames?.running ? frames.live() : null, scanner: Boolean(frames?.running), card });
+  const src = liveSource();
+  const view = deckTrackerView({ activeDeck: src.deck, matches: store.matches, live: src.live, scanner: src.scanner, card });
   // le opzioni del personalizzato viaggiano con i dati: le leggono la finestra e la sorgente per OBS (0.4.1); come i
   // cimiteri da mostrare (05/11/2026)
   return { ...view, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), showGraveyard: panelsGraveyard };

@@ -96,8 +96,8 @@ describe("stato della partita", () => {
     ]);
     assert.equal(s.oppLegendary, "C00118_MC");
   });
-  test("cimiteri: il personaggio morto c'è, la carta creata no, quello tornato esce", () => {
-    assert.deepEqual(s.graveyard, [[], ["C00118_MC"]]);
+  test("cimiteri: i personaggi morti, anche creati; quello tornato dal cimitero esce", () => {
+    assert.deepEqual(s.graveyard, [["C00304_MB"], ["C00118_MC"]]);
   });
   test("il nome dell'avversario non entra nello stato", () => {
     assert.ok(!JSON.stringify(s).includes("0123456789abcdef"));

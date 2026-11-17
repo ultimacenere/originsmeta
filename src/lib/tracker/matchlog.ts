@@ -111,7 +111,7 @@ export type MatchLogState = {
   plays: LogPlay[];
   /** Ogni carta vista nella partita: id → carta, posto, se è creata da un effetto. */
   seen: Record<number, { base: string; seat: Seat; created: boolean }>;
-  /** Cimitero per posto (chiavi base, dalla più vecchia): personaggi usciti dal gioco, meno quelli tornati. */
+  /** Cimitero per posto (chiavi base, dalla più vecchia): personaggi usciti dal gioco (anche creati), meno quelli tornati. */
   graveyard: [string[], string[]];
   graveIds: [number[], number[]];
   oppLegendary: string | null;
@@ -246,8 +246,8 @@ export function applyEvent(prev: MatchLogState, e: LogEvent): MatchLogState {
       const seat = seatOf(e.seat);
       const id = intOr(e.card);
       const c = id !== null ? s.seen[id] : undefined;
-      // nel cimitero i personaggi delle carte vere; le carte create da un effetto e le torri no
-      if (seat !== null && id !== null && c && isCardKey(c.base) && !c.created && /_M[BC]$/.test(c.base)) {
+      // nel cimitero i personaggi, anche quelli creati da un effetto (come lo scanner, 05/11/2026); le torri no
+      if (seat !== null && id !== null && c && isCardKey(c.base) && /_M[BC]$/.test(c.base)) {
         const g: [string[], string[]] = [[...s.graveyard[0]], [...s.graveyard[1]]];
         const gi: [number[], number[]] = [[...s.graveIds[0]], [...s.graveIds[1]]];
         g[seat].push(c.base);
