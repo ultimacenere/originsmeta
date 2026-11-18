@@ -20,9 +20,18 @@ import { execFile, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { installScript, isNewer, launcherScript, pickRelease, UPDATE_API, UPDATE_ASSET, type Release, type UpdateNotice } from "./updateRules";
+import { COPY_FAILED_FILE, installScript, isNewer, launcherScript, pickRelease, UPDATE_API, UPDATE_ASSET, type Release, type UpdateNotice } from "./updateRules";
 import { EXE_NAME, LEGACY_EXE_NAME, exeAfterUpdate } from "./appIdentity";
-import { writableDir } from "./writable";
+
+
+/** La cartella temporanea di una versione (download, scompattato, script e log). */
+const updateBase = (version: string) => path.join(os.tmpdir(), `OriginsMeta-Tracker-update-${version}`);
+
+/** Lo script ha lasciato il segno della copia non riuscita per questa versione? (accanto al log: `app\` o la base) */
+function copyFailed(version: string): boolean {
+  const base = updateBase(version);
+  return [path.join(base, "app", COPY_FAILED_FILE), path.join(base, COPY_FAILED_FILE)].some((f) => fs.existsSync(f));
+}
 
 /** Primo controllo dopo l'avvio (ORIGINSMETA_UPDATE_DELAY_MS per le prove). */
 export const UPDATE_FIRST_MS = Number(process.env.ORIGINSMETA_UPDATE_DELAY_MS) || 30_000;
@@ -90,9 +99,9 @@ export class Updater {
         this.again(UPDATE_EVERY_MS);
         return;
       }
-      // 19/11/2026: in una cartella senza scrittura la copia fallirebbe e l'app riscaricherebbe lo zip a ogni riavvio
-      // (writable.ts): niente download, si riprova al giro dopo (magari l'app è stata spostata)
-      if (!writableDir(path.dirname(process.execPath))) {
+      // 19/11/2026: l'ultima copia di questa versione non è riuscita (segno dello script, COPY_FAILED_FILE): niente
+      // nuovo download, che finirebbe allo stesso modo; si riprova al giro dopo, se nel frattempo il segno è sparito
+      if (copyFailed(rel.version)) {
         this.set({ state: "error", version: rel.version });
         this.again(UPDATE_EVERY_MS);
         return;
@@ -113,7 +122,7 @@ export class Updater {
   /** Scarica e scompatta; restituisce la cartella con l'app nuova (quella che contiene l'exe). */
   private async download(rel: Release): Promise<string> {
     this.set({ state: "downloading", version: rel.version });
-    const base = path.join(os.tmpdir(), `OriginsMeta-Tracker-update-${rel.version}`);
+    const base = updateBase(rel.version);
     fs.rmSync(base, { recursive: true, force: true });
     fs.mkdirSync(base, { recursive: true });
     const zip = path.join(base, UPDATE_ASSET);

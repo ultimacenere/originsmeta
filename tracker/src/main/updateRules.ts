@@ -82,6 +82,14 @@ export function launcherScript(cmdPath: string): string {
  * il suo Wait-Process, lanciato da wscript e cmd, è la catena che gli antivirus guardano storto (ocr.ts). I programmi
  * di Windows con il percorso intero, così un find.exe di un'altra cartella del PATH non prende il posto di quello vero.
  */
+/**
+ * Il segno lasciato dallo script quando robocopy non è riuscito a copiare (19/11/2026): sta nella cartella temporanea
+ * della versione (`OriginsMeta-Tracker-update-<versione>`, updater.ts). Prima una copia rifiutata (app in C:\Program
+ * Files, cartella protetta) riapriva la versione vecchia e l'app ricominciava da capo: 159 MB riscaricati, app chiusa e
+ * riaperta, di continuo. Con il segno quella versione non si riprova finché il segno resta in %TEMP%.
+ */
+export const COPY_FAILED_FILE = "copia-fallita.txt";
+
 export function installScript(input: { pid: number; source: string; target: string; exe: string; log: string }): string {
   const q = (p: string) => `"${p.replace(/"/g, "")}"`;
   const sys = (exe: string) => `"%SystemRoot%\\System32\\${exe}"`;
@@ -103,6 +111,12 @@ export function installScript(input: { pid: number; source: string; target: stri
     "goto attesa",
     ":copia",
     `robocopy ${q(input.source)} ${q(input.target)} /E /R:5 /W:2 /NFL /NDL /NJH /NJS /NP >> ${q(input.log)}`,
+    // 19/11/2026: la copia è riuscita se app.asar della cartella dell'app è uguale a quello nuovo (fc /b: 0 uguali, 1
+    // diversi, 2 file mancante). L'uscita di robocopy non basta: con la cartella di destinazione senza scrittura dice
+    // "Accesso negato … LIMITE NUOVO TENTATIVO SUPERATO" ed esce con 0 (prova del 19/11/2026). Se non è riuscita lo
+    // segna accanto al log, così l'app riaperta non riscarica la stessa versione (`COPY_FAILED_FILE`, updater.ts)
+    `${sys("fc.exe")} /b ${q(`${input.source}\\resources\\app.asar`)} ${q(`${input.target}\\resources\\app.asar`)} >nul 2>nul`,
+    `if errorlevel 1 echo copia non riuscita > ${q(`${input.log.replace(/[^\\/]*$/, "")}${COPY_FAILED_FILE}`)}`,
     `start "" ${q(input.exe)}`,
     "endlocal",
     "",

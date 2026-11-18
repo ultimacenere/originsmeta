@@ -1,7 +1,7 @@
 /** Test delle regole dell'aggiornamento automatico (updateRules.ts): `npm test` nella cartella tracker/. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { installScript, isNewer, justUpdated, launcherScript, parseVersion, pickRelease, trustedAssetUrl, updateNotice, UPDATE_ASSET } from "./updateRules";
+import { COPY_FAILED_FILE, installScript, isNewer, justUpdated, launcherScript, parseVersion, pickRelease, trustedAssetUrl, updateNotice, UPDATE_ASSET } from "./updateRules";
 
 const url = (v: string) => `https://github.com/ultimacenere/originsmeta/releases/download/analytics-v${v}/${UPDATE_ASSET}`;
 const release = (v: string, over: Record<string, unknown> = {}, asset: Record<string, unknown> = {}) => ({
@@ -52,6 +52,11 @@ test("script di installazione: aspetta l'app, copia, riapre", () => {
   assert.ok(!s.includes("|"), "niente pipe");
   assert.match(s, /robocopy "C:\\Temp\\u\\app\\OriginsMeta Analytics-win32-x64" "C:\\Giochi\\OriginsMeta" \/E/);
   assert.match(s, /start "" "C:\\Giochi\\OriginsMeta\\OriginsMeta Analytics.exe"/);
+  // 19/11/2026: copia controllata confrontando app.asar (robocopy esce con 0 anche con "Accesso negato"), segno accanto al log
+  assert.ok(s.includes('"%SystemRoot%\\System32\\fc.exe" /b "C:\\Temp\\u\\app\\OriginsMeta Analytics-win32-x64\\resources\\app.asar" "C:\\Giochi\\OriginsMeta\\resources\\app.asar" >nul 2>nul'), "confronto di app.asar");
+  assert.ok(s.includes(`if errorlevel 1 echo copia non riuscita > "C:\\Temp\\u\\${COPY_FAILED_FILE}"`), "segno della copia fallita");
+  const fc = s.indexOf("fc.exe");
+  assert.ok(s.indexOf("robocopy") < fc && fc < s.indexOf("copia non riuscita") && s.indexOf("copia non riuscita") < s.indexOf('start ""'), "controllo fra copia e riapertura");
   assert.ok(s.includes("\r\n"), "fine riga di Windows");
   assert.ok(!installScript({ pid: 1, source: 'a"b', target: "c", exe: "d", log: "e" }).includes('a"b'), "niente virgolette dentro i percorsi");
 });
