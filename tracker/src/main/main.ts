@@ -80,8 +80,8 @@ import type { AccessView, AccountState, ActiveDeck, AppState, DeckTrackerView, L
 import { PANEL_TEMPLATES } from "../shared/types";
 import { clampWidth, DEFAULT_CUSTOM, defaultSpot, panelShape, readCustom, readTemplate, WIDTH_LIMITS, type PanelKind } from "./panelLayout";
 import { layerAction } from "./panelVisibility";
-import { gameRunning, GAME_POLL_MS, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG, type StartMode } from "./startup";
-import { execFile } from "node:child_process";
+import { GAME_POLL_MS, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG, type StartMode } from "./startup";
+import { findGamePid } from "./gameProcess";
 import type { GameDeck } from "../../../src/lib/tracker/profile";
 import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
 import { MatchLogWatcher } from "./matchLogWatcher";
@@ -282,10 +282,11 @@ function waitForGame(): Promise<void> {
       resolve();
     };
     waitingForGame = done;
+    // 19/11/2026: tasklist filtrato sul nome e con il percorso intero (gameProcess.ts): 34 ms di CPU invece di 252
     const check = () =>
-      execFile("tasklist", ["/FO", "CSV", "/NH"], { windowsHide: true, maxBuffer: 4 * 1024 * 1024 }, (err, out) => {
+      void findGamePid().then((pid) => {
         if (!waitingForGame) return;
-        if (!err && gameRunning(String(out))) return done();
+        if (typeof pid === "number") return done();
         timer = setTimeout(check, GAME_POLL_MS);
       });
     check();
@@ -1574,6 +1575,9 @@ async function boot() {
       notify: notifyUpdate,
       canInstall: async () => {
         if (frames?.running && frames.live()?.inMatch) return false;
+        // 19/11/2026: prima tasklist (gameProcess.ts); getSources solo se tasklist non risponde
+        const pid = await findGamePid();
+        if (pid !== undefined) return pid === null;
         const sources = await desktopCapturer.getSources({ types: ["window"], thumbnailSize: { width: 0, height: 0 } });
         return !pickGameWindow(sources.map((s) => ({ id: s.id, name: s.name })));
       },
@@ -1594,7 +1598,9 @@ async function boot() {
   }
   // avviata con Windows ma bloccata: la finestra si apre comunque, per dire che serve il collegamento (non per
   // "verify", il collegamento della 0.3.x che la verifica appena partita sblocca in un attimo)
-  createWindow(openRequested || !HIDDEN || (!access.open && access.reason !== "verify"));
+  // 19/11/2026: avviata nascosta (con il gioco) la finestra non si crea finché il giocatore non la apre (showWindow la
+  // crea): un renderer nascosto in meno che resta acceso per giorni
+  if (openRequested || !HIDDEN || (!access.open && access.reason !== "verify")) createWindow(true);
 }
 
 if (!CAPTURE && !app.requestSingleInstanceLock()) {

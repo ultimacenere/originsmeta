@@ -32,6 +32,7 @@ import { frameFileName, isJpegFrame, MAX_SESSION_BYTES, pickGameWindow, sessionD
 import { botMatch, isBotName, leagueMatch, SAME_VERSUS_MS, VERSUS_LOOKBACK_MS, type LeagueRead, type VersusName } from "../shared/botNames";
 import { isLeagueText } from "../../../src/lib/tracker/queue";
 import { readNameText } from "./ocr";
+import { findGamePid } from "./gameProcess";
 import { lastActivity, readScanFrame, reconstruct, resultAround, scanFor, splitMatches, type CardInfo, type ScanFrame, type ScannedMatch } from "../shared/reconstruct";
 
 /** La partita resta "dal vivo" nel pannello del mazzo fino a 10 minuti dopo l'ultimo fotogramma con il mana letto. */
@@ -40,6 +41,10 @@ export const LIVE_MS = 10 * 60_000;
 export const IN_MATCH_MS = 30_000;
 
 export const POLL_MS = 5000;
+/** tasklist che non risponde per tante volte di fila (bloccato da un antivirus?): si cerca la finestra come prima. */
+const TASKLIST_MAX_FAILURES = 3;
+/** Giri con il gioco aperto ma non ripreso in cui si cerca la finestra a ogni giro, poi ogni tre (vedi `pollOnce`). */
+const FAST_MISSES = 6;
 const PARTITION = "frames";
 const TEST_WINDOW = process.env.ORIGINSMETA_FRAMES_WINDOW || null;
 
@@ -178,6 +183,8 @@ export class FrameRecorder {
     this.release("stop");
     if (this.win && !this.win.isDestroyed()) this.win.destroy();
     this.win = null;
+    this.gamePid = null;
+    this.misses = 0;
     this.scans = [];
     this.versus = [];
     this.leagues = [];
@@ -203,8 +210,51 @@ export class FrameRecorder {
     return this.dir;
   }
 
+  /** Il PID del gioco che si sta riprendendo (19/11/2026, `findGamePid`). */
+  private gamePid: number | null = null;
+  /** Errori di fila di tasklist: dopo `TASKLIST_MAX_FAILURES` si torna a cercare la finestra come prima. */
+  private tasklistFailures = 0;
+  /** Giri di fila con il gioco aperto ma senza ripresa. */
+  private misses = 0;
+  private polling = false;
+
   private async poll() {
-    if (this.full || !this.timer) return;
+    if (this.full || !this.timer || this.polling) return;
+    this.polling = true;
+    try {
+      await this.pollOnce();
+    } finally {
+      this.polling = false;
+    }
+  }
+
+  private async pollOnce() {
+    // 19/11/2026: prima un tasklist (34 ms di CPU, nessun handle lasciato aperto), poi getSources solo se il gioco è
+    // aperto e non lo si sta già riprendendo (gameProcess.ts: getSources costa ~360 ms e lascia due handle a chiamata)
+    if (!TEST_WINDOW && this.tasklistFailures < TASKLIST_MAX_FAILURES) {
+      const pid = await findGamePid();
+      if (!this.timer) return;
+      if (pid === undefined) {
+        this.tasklistFailures++;
+        return;
+      }
+      this.tasklistFailures = 0;
+      if (pid === null) {
+        this.gamePid = null;
+        this.misses = 0;
+        return this.release("window-gone");
+      }
+      if (this.sourceId && pid === this.gamePid) {
+        this.misses = 0;
+        return;
+      }
+      if (this.sourceId) this.release("window-changed");
+      this.gamePid = pid;
+      // gioco aperto ma finestra non ripresa (ridotto a icona, schermata di caricamento): dopo `FAST_MISSES` giri si
+      // cerca la finestra ogni tre giri (15 secondi) invece che a ogni giro
+      this.misses++;
+      if (this.misses > FAST_MISSES && this.misses % 3 !== 0) return;
+    }
     let game: { id: string; name: string } | null = null;
     try {
       // senza miniature: Electron non riprende le altre finestre per elencarle
@@ -254,6 +304,19 @@ export class FrameRecorder {
     });
     this.win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     this.win.webContents.on("will-navigate", (e) => e.preventDefault());
+    // 19/11/2026: se il processo della finestra nascosta muore (memoria finita, crash della GPU, antivirus) lo scanner
+    // restava fermo in silenzio fino al riavvio dell'app (`poll` vedeva la stessa finestra del gioco e non faceva niente).
+    // Ora la finestra si butta e al giro dopo se ne fa una nuova.
+    const win = this.win;
+    win.webContents.on("render-process-gone", () => {
+      if (this.win !== win) return;
+      this.win = null;
+      this.sourceId = null;
+      this.gamePid = null;
+      this.event("stop", { reason: "renderer-gone" });
+      this.onChange();
+      if (!win.isDestroyed()) win.destroy();
+    });
     void this.win.loadFile(path.join(__dirname, "frames", "frames.html"));
     return this.win;
   }

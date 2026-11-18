@@ -4,7 +4,7 @@
  */
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { gameRunning, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG } from "./startup";
+import { GAME_TASKLIST_ARGS, gamePid, gameRunning, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG } from "./startup";
 
 const EXE = "C:\\Users\\x\\OriginsMeta Tracker\\OriginsMeta Tracker.exe";
 
@@ -53,5 +53,16 @@ describe("avvio automatico", () => {
     assert.equal(gameRunning(base + '"OriginsTCGDemo.exe","16848","Console","1","1.200.000 K"\r\n'), false);
     assert.equal(gameRunning('"OriginsMeta Tracker.exe","2","Console","1","1 K"'), false);
     assert.equal(gameRunning(""), false);
+  });
+
+  test("PID del gioco dal tasklist filtrato (19/11/2026), anche con l'avviso di Windows quando non c'è", () => {
+    assert.equal(gamePid('"OriginsTCG.exe","16848","Console","1","1.200.000 K"\r\n'), 16848);
+    assert.equal(gamePid('"OriginsTCGPlaytest.exe","77","Console","1","1 K"'), 77);
+    // tasklist in italiano e in inglese quando il filtro non trova niente (uscita 0)
+    assert.equal(gamePid("Informazioni: nessuna attività in esecuzione corrispondente ai \r\ncriteri specificati.\r\n"), null);
+    assert.equal(gamePid("INFO: No tasks are running which match the specified criteria.\r\n"), null);
+    assert.equal(gamePid('"OriginsTCGDemo.exe","5","Console","1","1 K"'), null);
+    assert.equal(gamePid('"OriginsMeta Tracker.exe","2","Console","1","1 K"\r\n"OriginsTCG.exe","9","Console","1","1 K"'), 9);
+    assert.deepEqual([...GAME_TASKLIST_ARGS], ["/FI", "IMAGENAME eq OriginsTCG*", "/FO", "CSV", "/NH"]);
   });
 });

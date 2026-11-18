@@ -22,6 +22,7 @@ import os from "node:os";
 import path from "node:path";
 import { installScript, isNewer, launcherScript, pickRelease, UPDATE_API, UPDATE_ASSET, type Release, type UpdateNotice } from "./updateRules";
 import { EXE_NAME, LEGACY_EXE_NAME, exeAfterUpdate } from "./appIdentity";
+import { writableDir } from "./writable";
 
 /** Primo controllo dopo l'avvio (ORIGINSMETA_UPDATE_DELAY_MS per le prove). */
 export const UPDATE_FIRST_MS = Number(process.env.ORIGINSMETA_UPDATE_DELAY_MS) || 30_000;
@@ -86,6 +87,13 @@ export class Updater {
       if (!res.ok) throw new Error(`github ${res.status}`);
       const rel = pickRelease(await res.json());
       if (!rel || !isNewer(rel.version, this.current)) {
+        this.again(UPDATE_EVERY_MS);
+        return;
+      }
+      // 19/11/2026: in una cartella senza scrittura la copia fallirebbe e l'app riscaricherebbe lo zip a ogni riavvio
+      // (writable.ts): niente download, si riprova al giro dopo (magari l'app è stata spostata)
+      if (!writableDir(path.dirname(process.execPath))) {
+        this.set({ state: "error", version: rel.version });
         this.again(UPDATE_EVERY_MS);
         return;
       }
