@@ -185,6 +185,7 @@ export class FrameRecorder {
     this.win = null;
     this.gamePid = null;
     this.misses = 0;
+    this.gameClosed = false;
     this.scans = [];
     this.versus = [];
     this.leagues = [];
@@ -216,6 +217,9 @@ export class FrameRecorder {
   private tasklistFailures = 0;
   /** Giri di fila con il gioco aperto ma senza ripresa. */
   private misses = 0;
+  /** L'ultimo tasklist non ha trovato il gioco; `skipNext` salta un giro su due finché resta chiuso. */
+  private gameClosed = false;
+  private skipNext = false;
   private polling = false;
 
   private async poll() {
@@ -232,7 +236,10 @@ export class FrameRecorder {
     // 19/11/2026: prima un tasklist (34 ms di CPU, nessun handle lasciato aperto), poi getSources solo se il gioco è
     // aperto e non lo si sta già riprendendo (gameProcess.ts: getSources costa ~360 ms e lascia due handle a chiamata)
     if (!TEST_WINDOW && this.tasklistFailures < TASKLIST_MAX_FAILURES) {
+      // a gioco chiuso un controllo ogni due giri (10 secondi, come l'attesa del gioco di startup.ts)
+      if (this.gameClosed && (this.skipNext = !this.skipNext)) return;
       const pid = await findGamePid();
+      this.gameClosed = pid === null;
       if (!this.timer) return;
       if (pid === undefined) {
         this.tasklistFailures++;
