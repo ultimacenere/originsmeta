@@ -12,7 +12,7 @@
  */
 import type { FramesApi } from "../shared/types";
 import { SAME_VERSUS_MS } from "../shared/botNames";
-import { FRAME_MS, frameSignature, SAME_FRAME_DIFF, SIGNATURE_H, SIGNATURE_W, signatureDiff } from "../shared/frames";
+import { FRAME_MS, frameChanged, frameSignature, SIGNATURE_H, SIGNATURE_W } from "../shared/frames";
 import { inkOnWhite, LEAGUE_TEXT_H, OPP_MANA_TEXT, VS_MY_LEAGUE, VS_NAME_SCALE, VS_NAME_SHEAR, VS_OPP_NAME, inside, layoutFor, loadRefs, readBoard, readDirection, readOppHand, readHandAt, readLife, readMana, readPhase, readResult, readSpell, readStartLegendary, readVersus, variantRefs, windowContent, type Img, type Layout } from "../shared/recognize";
 import cardArt from "../card-art.json";
 import cardArtExtra from "../card-art-extra.json";
@@ -173,7 +173,8 @@ function grab() {
   if (busy || !w || !h) return;
   smallCtx.drawImage(video, 0, 0, SIGNATURE_W, SIGNATURE_H);
   const sig = frameSignature(smallCtx.getImageData(0, 0, SIGNATURE_W, SIGNATURE_H).data);
-  if (signatureDiff(last, sig) < SAME_FRAME_DIFF) return;
+  // anche solo il riquadro delle magie che entra basta (19/11/2026, `frameChanged`)
+  if (!frameChanged(last, sig)) return;
   last = sig;
   if (full.width !== w || full.height !== h) {
     full.width = w;
@@ -211,7 +212,11 @@ function grab() {
       maxMana: mana ? mana.max : null,
       result: readResult(img, ui),
       // dall'11/10/2026 sera anche il mana dell'avversario e la freccia del combattimento (pannello a L degli overlay)
-      ...(onBoard ? { ...handOf(readHandAt(img, handRefs, layout.at.content).slice(0, 12)), life: readLife(img, board), mana: { me: mana, opp: readMana(img, board, OPP_MANA_TEXT) }, direction: readDirection(img, board), oppHand: readOppHand(img, ui), spell: readSpell(img, previewRefs, ui), phase: readPhase(img, ui) } : {}),
+      ...(onBoard ? { ...handOf(readHandAt(img, handRefs, layout.at.content).slice(0, 12)), life: readLife(img, board), mana: { me: mana, opp: readMana(img, board, OPP_MANA_TEXT) }, direction: readDirection(img, board), oppHand: readOppHand(img, ui) } : {}),
+      // magia e fase anche quando il mana non si legge ma il tabellone ha carte (19/11/2026): sui fotogrammi del 10–12/10
+      // 24 rivelazioni di magie stavano solo in fotogrammi col mana non letto (rivelazione, round finali) e si perdevano;
+      // 135 dei 142 fotogrammi con una magia e senza mana avevano carte sul tabellone
+      ...(onBoard || cards.some(Boolean) ? { spell: readSpell(img, previewRefs, ui, layout.at.content), phase: readPhase(img, ui, layout.at.content) } : {}),
     });
   } catch {
     // un fotogramma che non si legge si salta

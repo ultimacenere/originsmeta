@@ -54,6 +54,27 @@ export function signatureDiff(a: Uint8Array | null, b: Uint8Array): number {
   return sum / a.length;
 }
 
+/**
+ * L'angolo in alto a sinistra dell'impronta (19/11/2026): il riquadro delle magie, che a 16:9 copre circa 60 celle su
+ * 1296 e nelle finestre di altre proporzioni sta attaccato al bordo sinistro. Nei fotogrammi del 10–12/10, in 49
+ * inizi di magia su 121 il riquadro da solo cambiava l'impronta di meno di `SAME_FRAME_DIFF`: con il resto dello
+ * schermo fermo il fotogramma si sarebbe scartato come "uguale" e la magia non si sarebbe letta.
+ */
+export const PANEL_CELLS = { x0: 0, x1: Math.ceil(SIGNATURE_W * 0.2), y0: Math.floor(SIGNATURE_H * 0.1), y1: Math.ceil(SIGNATURE_H * 0.45) } as const;
+/** Differenza media (0–255) nelle celle dell'angolo oltre la quale il fotogramma è cambiato anche se il resto è fermo. */
+export const PANEL_DIFF = 12;
+
+/** Il fotogramma è cambiato: tutta l'impronta (`SAME_FRAME_DIFF`) o l'angolo del riquadro delle magie (`PANEL_DIFF`). */
+export function frameChanged(a: Uint8Array | null, b: Uint8Array): boolean {
+  if (signatureDiff(a, b) >= SAME_FRAME_DIFF) return true;
+  if (!a) return true;
+  let sum = 0;
+  let n = 0;
+  for (let y = PANEL_CELLS.y0; y < PANEL_CELLS.y1; y++)
+    for (let x = PANEL_CELLS.x0; x < PANEL_CELLS.x1; x++, n++) sum += Math.abs(a[y * SIGNATURE_W + x] - b[y * SIGNATURE_W + x]);
+  return n > 0 && sum / n >= PANEL_DIFF;
+}
+
 /** Nome della cartella di una sessione di cattura: data e ora locali, ordinabili. */
 export function sessionDirName(d: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");

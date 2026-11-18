@@ -111,6 +111,8 @@ export type CardInfo = {
   grave?: (key: string) => GraveRole | null;
   /** la carta aggiunge magie casuali alla mano (Genie, Morgan le Fay, Spellbook: campo `sp` di cards.json, 10/11/2026) */
   makesSpells?: (key: string) => boolean;
+  /** magia che resta in gioco e si rimostra nel riquadro (Spellbook, "For the rest of the game": campo `rs`, 19/11/2026) */
+  recurring?: (key: string) => boolean;
 };
 
 export const STABLE_FRAMES = 2;
@@ -226,14 +228,29 @@ function counts(f: ScanFrame): Map<string, number> {
  */
 export const SPELL_GAP_MS = 3000;
 
+/**
+ * Le letture del riquadro senza i fotogrammi isolati di un'altra magia in mezzo alla stessa rivelazione (19/11/2026):
+ * "A A X A A" entro `SPELL_GAP_MS` è una rivelazione sola di A, non due (la X di un fotogramma è un'animazione o un
+ * passaggio del mouse letto male). Prima diventavano due giocate di A (`spellRuns` chiudeva la fila alla X).
+ */
+function withoutSpikes(frames: readonly ScanFrame[]): ScanFrame[] {
+  const read = frames.filter((f) => f.spell);
+  const spike = new Set<ScanFrame>();
+  for (let i = 1; i + 1 < read.length; i++) {
+    const [a, x, b] = [read[i - 1], read[i], read[i + 1]];
+    if (a.spell === b.spell && x.spell !== a.spell && b.ms - a.ms <= SPELL_GAP_MS) spike.add(x);
+  }
+  return spike.size ? frames.filter((f) => !spike.has(f)) : [...frames];
+}
+
 /** Le apparizioni di ogni magia nel riquadro fra questi fotogrammi: letture vicine della stessa magia, almeno `minFrames`. */
-function spellRuns(frames: readonly ScanFrame[], minFrames = STABLE_FRAMES): Map<string, number> {
+function spellRuns(all: readonly ScanFrame[], minFrames = STABLE_FRAMES): Map<string, number> {
   const out = new Map<string, number>();
   let cur: { key: string; n: number; last: number } | null = null;
   const close = () => {
     if (cur && cur.n >= minFrames) out.set(cur.key, (out.get(cur.key) ?? 0) + 1);
   };
-  for (const f of frames) {
+  for (const f of withoutSpikes(all)) {
     if (!f.spell) continue;
     if (cur && cur.key === f.spell && f.ms - cur.last <= SPELL_GAP_MS) {
       cur.n++;
@@ -272,6 +289,23 @@ function leftHand(frames: readonly ScanFrame[], key: string): number {
 }
 
 /**
+ * La carta è ancora tutta in mano alla fine della pianificazione (19/11/2026): letture stabili prima e alla fine, e
+ * l'ultima ha almeno tante copie quante il massimo di prima (e almeno una).
+ */
+function stillHeld(frames: readonly ScanFrame[], key: string): boolean {
+  let end = -1;
+  frames.forEach((f, i) => {
+    if (f.phase === "plan") end = i;
+  });
+  if (end < 0) return false;
+  const before = handCounts(frames.slice(0, end + 1), key);
+  const plan = handCounts(frames.slice(0, end + 1).filter((f) => f.phase === "plan"), key);
+  if (!before.length || !plan.length) return false;
+  const max = Math.max(...before);
+  return max > 0 && plan[plan.length - 1] >= max;
+}
+
+/**
  * Le magie giocate in un round (13/10/2026, Pierluigi: "dobbiamo leggere le spell e sappiamo che vengono visualizzate in
  * alto a sinistra"). Il riquadro le mostra durante la rivelazione, le mie e quelle dell'avversario, e durante la
  * pianificazione solo le mie (mentre scelgo il bersaglio). Una magia rivelata è mia fino al numero di copie che ho
@@ -286,18 +320,33 @@ function leftHand(frames: readonly ScanFrame[], key: string): number {
  * Underworld Flare del mazzo di Harry e dieci magie che il suo mazzo genera. Con un mazzo così una magia rivelata è mia
  * se ne ho la prova (bersaglio o mano), anche se non è nel mazzo; senza prova non si dà a nessuno.
  */
-export function spellPlays(frames: readonly ScanFrame[], turn: number, cards: CardInfo): ScannedPlay[] {
+export function spellPlays(frames: readonly ScanFrame[], turn: number, cards: CardInfo, before: readonly ScannedPlay[] = []): ScannedPlay[] {
   const reveal = spellRuns(frames.filter((f) => f.phase !== "plan"));
   // durante la pianificazione il riquadro mostra solo le mie magie: basta un fotogramma
   const aimed = spellRuns(frames.filter((f) => f.phase === "plan"), 1);
   const deck = cards.myDeck?.() ?? null;
   const makesSpells = !!deck && !!cards.makesSpells && deck.some((k) => cards.makesSpells!(k));
+  // la mia mano si legge in questo round (19/11/2026), per la regola dei mazzi che generano magie qui sotto
+  const planHand = frames.filter((f) => f.phase === "plan" && f.hand !== undefined).length >= STABLE_FRAMES;
+  const inHand = (key: string) => frames.some((f) => f.hand?.includes(key));
   const out: ScannedPlay[] = [];
   for (const [key, n] of reveal) {
     if (cards.token(key)) continue;
-    const proven = Math.min(n, Math.max(aimed.get(key) ?? 0, leftHand(frames, key)));
+    const left = leftHand(frames, key);
+    // il bersaglio visto in pianificazione non è una prova se la carta è rimasta in mano (19/11/2026): il riquadro la
+    // mostra anche se annullo il bersaglio (partita dell'11/10 alle 00:35, round 3: Axe Throw mirata per 6 secondi, poi
+    // tornata in mano), e quella mira rubava la stessa magia giocata dall'avversario. Solo con letture stabili della
+    // mano prima e alla fine della pianificazione: la mano si legge a sprazzi, e senza letture stabili la mira resta la
+    // prova (rilettura del 19/11: due mie magie, Bullseye e Trash for Treasure, sarebbero andate all'avversario)
+    const proven = Math.min(n, stillHeld(frames, key) ? left : Math.max(aimed.get(key) ?? 0, left));
+    // una magia che resta in gioco e si rimostra a ogni round (Spellbook: "For the rest of the game…"), già giocata in
+    // questa partita: senza una copia uscita dalla mia mano è il suo effetto, non una giocata (19/11/2026: Spellbook
+    // dell'avversario 4 volte in una partita del 17/10, 8 in quella di Harry del 10/11)
+    if (!proven && cards.recurring?.(key) && before.some((p) => p.card === key)) continue;
     const mine = deck && !deck.includes(key) && !makesSpells ? 0 : proven;
-    const theirs = makesSpells ? 0 : n - mine;
+    // mazzo che genera magie: senza prova una magia è dell'avversario solo se nel round non è mai stata nella mia mano
+    // (con la mano letta); prima non andava a nessuno e l'avversario restava senza magie
+    const theirs = makesSpells ? (planHand && !inHand(key) ? n - mine : 0) : n - mine;
     for (let i = 0; i < mine; i++) out.push({ turn, me: true, card: key, lane: 0 });
     for (let i = 0; i < theirs; i++) out.push({ turn, me: false, card: key, lane: 0 });
   }
@@ -705,7 +754,7 @@ export function reconstruct(raw: readonly ScanFrame[], cards: CardInfo): Scanned
       lanes.set(id, slot >= 0 ? BOARD_SLOTS[slot].lane : 0);
     }
     // le magie, che non restano sul tabellone: dal riquadro in alto a sinistra (13/10/2026)
-    const spells = spellPlays(fs, r, cards);
+    const spells = spellPlays(fs, r, cards, plays);
     // il cimitero (05/11/2026): le carte tornate in campo dal cimitero non sono giocate
     const step = graveyardStep({ frames: fs, per, before, arrivals, spells, plays, grave: graveyard, reborn, prevHand, ongoing: r === rounds[rounds.length - 1], cards });
     reborn = step.reborn;
@@ -741,7 +790,10 @@ export function reconstruct(raw: readonly ScanFrame[], cards: CardInfo): Scanned
   const opponentCards: string[] = [];
   // solo Leggendarie vere: una magia letta al posto della carta della schermata VS (Defense Matrix, patch 0.7, 19/10/2026)
   // finiva nelle statistiche come Leggendaria avversaria
-  const oppLegendary = mode(vs.map((f) => f.vs!.opp).filter((k) => cards.legendary(k))) ?? plays.find((p) => !p.me && cards.legendary(p.card))?.card ?? null;
+  // dalle giocate solo una Leggendaria che non è nel mio mazzo (19/11/2026): una mia Leggendaria magia rivelata senza
+  // prova finisce fra le giocate dell'avversario e diventava la sua Leggendaria, quindi il matchup sbagliato
+  const myDeck = cards.myDeck?.() ?? [];
+  const oppLegendary = mode(vs.map((f) => f.vs!.opp).filter((k) => cards.legendary(k))) ?? plays.find((p) => !p.me && cards.legendary(p.card) && !myDeck.includes(p.card))?.card ?? null;
   if (oppLegendary) opponentCards.push(oppLegendary);
   for (const p of plays) if (p.me) drawn[p.card] = Math.max(drawn[p.card] ?? 0, plays.filter((q) => q.me && q.card === p.card).length);
   for (const p of plays) if (!p.me && !opponentCards.includes(p.card)) opponentCards.push(p.card);

@@ -17,10 +17,13 @@ for (const c of cards) {
   // `sp` (10/11/2026): la carta aggiunge magie casuali alla mano (Genie, Morgan le Fay, Spellbook): le magie che lancio
   // possono non essere nel mio mazzo (`makesSpells` di src/shared/reconstruct.ts)
   const sp = /add (?:a|\d+) random spells? to your hand/i.test(c.ability?.en ?? "");
+  // `rs` (19/11/2026): magia che resta in gioco e si rimostra nel riquadro a ogni round (Spellbook, "For the rest of the
+  // game"): `recurring` di src/shared/reconstruct.ts
+  const rs = c.type === "spell" && /for the rest of the game/i.test(c.ability?.en ?? "");
   // `p`, `h`, `al`, `x` (13/11/2026): forza, salute, allineamento e testo en/it/es per la carta del gioco (src/game-card/,
   // anteprima al passaggio del mouse: src/overlay/cardPeek.ts)
   const x = { en: c.ability?.en ?? "", it: c.ability?.it ?? c.ability?.en ?? "", es: c.ability?.es ?? c.ability?.en ?? "" };
-  table[c.key] = { n: c.name, s: c.slug, m: c.mana ?? null, t: c.type, l: c.legendary ? 1 : 0, a: c.status === "active" ? 1 : 0, ...(g ? { g } : {}), ...(sp ? { sp: 1 } : {}), p: c.power ?? null, h: c.health ?? null, al: c.alignment ?? null, ...(c.art ? { art: 1 } : {}), x };
+  table[c.key] = { n: c.name, s: c.slug, m: c.mana ?? null, t: c.type, l: c.legendary ? 1 : 0, a: c.status === "active" ? 1 : 0, ...(g ? { g } : {}), ...(sp ? { sp: 1 } : {}), ...(rs ? { rs: 1 } : {}), p: c.power ?? null, h: c.health ?? null, al: c.alignment ?? null, ...(c.art ? { art: 1 } : {}), x };
 }
 fs.writeFileSync(path.join(root, "src/cards.json"), JSON.stringify(table));
 console.log(`carte per l'app: ${Object.keys(table).length}`);

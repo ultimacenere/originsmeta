@@ -903,14 +903,51 @@ export const PREVIEW_ART = "card-art-preview.json";
 /** Le magie fra le chiavi del gioco: "_SB" e "_SC" (le Leggendarie magia come Legion of the Dead e Mirror Mirror). */
 export const isSpellKey = (key: string): boolean => /_S[BC]$/.test(key);
 
-export function readSpell(img: Img, refs: readonly CardRef[], ui: Rect = gameArea(img.width, img.height)): string | null {
+/** L'area interna non è 16:9 (finestra o schermo di altre proporzioni) oltre questa tolleranza sul rapporto. */
+export const ASPECT_TOLERANCE = 0.02;
+const off169 = (content: Rect | undefined): content is Rect => Boolean(content && content.h > 0 && Math.abs(content.w / content.h - 16 / 9) > ASPECT_TOLERANCE);
+
+/**
+ * Dove cercare l'illustrazione del riquadro delle magie. Con l'area 16:9 le posizioni di sempre (`SPELL_SHIFTS`).
+ * Fuori dal 16:9 (19/11/2026) il riquadro **sta attaccato al bordo sinistro della finestra**, non all'area 16:9
+ * centrata: fotogrammi dell'11/10 in finestra 1164 × 916 (Bullseye trovata a x 52, y 180, larga 148: lo scanner cercava
+ * fra x −128 e 67) e 2046 × 900 (Underworld Flare a x 96, y 176, larga 208: lo scanner cercava fra x 288 e 518). La
+ * scala sta fra quella della larghezza e quella dell'altezza: si provano tutte e due e la media, con qualche spostamento.
+ */
+export function spellRects(ui: Rect, content?: Rect): Rect[] {
+  const out = SPELL_SHIFTS.map(([dx, dy]) => inside(ui, { ...SPELL_PANEL, x: SPELL_PANEL.x + dx / SW, y: SPELL_PANEL.y + dy / SH }));
+  if (!off169(content)) return out;
+  const sw = content.w / SW;
+  const sh = content.h / SH;
+  for (const s of [sw, sh, Math.sqrt(sw * sh)])
+    for (let dx = -40; dx <= 60; dx += 20)
+      for (let dy = -20; dy <= 100; dy += 20)
+        out.push({ x: content.x + (SPELL_PANEL.x * SW + dx) * s, y: content.y + (SPELL_PANEL.y * SH + dy) * s, w: SPELL_PANEL.w * SW * s, h: SPELL_PANEL.h * SH * s });
+  return out;
+}
+
+export function readSpell(img: Img, refs: readonly CardRef[], ui: Rect = gameArea(img.width, img.height), content?: Rect): string | null {
   let best: { m: Match; v: Float32Array } | null = null;
   const spells = refs.filter((r) => isSpellKey(r.key));
-  for (const [dx, dy] of SPELL_SHIFTS) {
-    const r = inside(ui, { ...SPELL_PANEL, x: SPELL_PANEL.x + dx / SW, y: SPELL_PANEL.y + dy / SH });
+  const tried: { r: Rect; score: number }[] = [];
+  for (const r of spellRects(ui, content)) {
     const v = artVector(img, r);
     const m = bestMatch(v, spells);
+    tried.push({ r, score: m.score });
     if (!best || m.score > best.m.score) best = { m, v };
+  }
+  // fuori dal 16:9 la griglia è larga (passi di 20 punti) e un'illustrazione a cerchi come Bullseye perde metà della
+  // correlazione per 4 pixel (0,48 contro 0,89 nella finestra 1164 × 916): le 3 posizioni migliori si rifiniscono
+  if (off169(content)) {
+    const s = content.h / SH;
+    for (const { r } of tried.sort((a, b) => b.score - a.score).slice(0, 3))
+      for (const k of [0.95, 1, 1.05])
+        for (let dx = -10; dx <= 10; dx += 2.5)
+          for (let dy = -10; dy <= 10; dy += 2.5) {
+            const v = artVector(img, { x: r.x + dx * s, y: r.y + dy * s, w: r.w * k, h: r.h * k });
+            const m = bestMatch(v, spells);
+            if (m.score > best!.m.score) best = { m, v };
+          }
   }
   if (!best || best.m.score < SPELL_ACCEPT.min) return null;
   const all = bestMatch(best.v, refs);
@@ -925,8 +962,13 @@ export function readSpell(img: Img, refs: readonly CardRef[], ui: Rect = gameAre
 export const ROUND_BUTTON: Rect = { x: 1730 / SW, y: 870 / SH, w: 245 / SW, h: 215 / SH };
 export const PLAN_GREEN = 0.03;
 
-export function readPhase(img: Img, ui: Rect = gameArea(img.width, img.height)): "plan" | "reveal" {
-  const r = inside(ui, ROUND_BUTTON);
+/**
+ * `content` (19/11/2026): fuori dal 16:9 il tasto sta attaccato al bordo destro della finestra (come il riquadro delle
+ * magie a quello sinistro): nella finestra 1164 × 916 dell'11/10 l'area centrata lo cercava quasi tutto fuori
+ * dall'immagine e la fase era "rivelazione" in tutti i 465 fotogrammi col tabellone, "PRONTO" verde compreso.
+ */
+export function readPhase(img: Img, ui: Rect = gameArea(img.width, img.height), content?: Rect): "plan" | "reveal" {
+  const r = inside(off169(content) ? { ...ui, x: content.x + content.w - ui.w } : ui, ROUND_BUTTON);
   let n = 0;
   let t = 0;
   for (let y = Math.max(0, Math.round(r.y)); y < Math.min(img.height, r.y + r.h); y += 2)

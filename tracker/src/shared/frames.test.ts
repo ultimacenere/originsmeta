@@ -1,7 +1,7 @@
 /** Test delle regole della modalità cattura dello scanner (frames.ts): `npm test` nella cartella tracker/. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { frameFileName, frameSignature, isJpegFrame, MAX_FRAME_BYTES, pickGameWindow, SAME_FRAME_DIFF, sessionDirName, signatureDiff } from "./frames";
+import { frameChanged, frameFileName, frameSignature, isJpegFrame, MAX_FRAME_BYTES, PANEL_CELLS, pickGameWindow, SAME_FRAME_DIFF, SIGNATURE_W, sessionDirName, signatureDiff } from "./frames";
 
 test("finestra del gioco: solo un titolo esatto, il gioco completo prima del playtest, mai la demo", () => {
   const sources = [
@@ -43,4 +43,18 @@ test("sul disco solo JPEG non troppo grandi", () => {
   const big = new Uint8Array(MAX_FRAME_BYTES + 1);
   big.set([0xff, 0xd8, 0xff]);
   assert.equal(isJpegFrame(big), false);
+});
+
+test("il riquadro delle magie che entra su uno schermo fermo cambia il fotogramma (19/11/2026)", () => {
+  const still = new Uint8Array(48 * 27).fill(60);
+  // solo l'angolo in alto a sinistra cambia, di 30 livelli: sotto la soglia di tutta l'impronta
+  const panel = still.slice();
+  for (let y = 4; y < 12; y++) for (let x = 2; x < 9; x++) panel[y * SIGNATURE_W + x] = 90;
+  assert.ok(signatureDiff(still, panel) < SAME_FRAME_DIFF, "con la sola impronta intera il fotogramma si scartava");
+  assert.equal(frameChanged(still, panel), true);
+  // rumore nell'angolo: resta uguale
+  const noise = still.slice();
+  for (let y = PANEL_CELLS.y0; y < PANEL_CELLS.y1; y++) for (let x = PANEL_CELLS.x0; x < PANEL_CELLS.x1; x++) noise[y * SIGNATURE_W + x] = 62;
+  assert.equal(frameChanged(still, noise), false);
+  assert.equal(frameChanged(null, still), true);
 });

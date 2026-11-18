@@ -51,7 +51,7 @@ for (const f of files) {
       vs: vs.me.key && vs.opp.key ? { me: vs.me.key, opp: vs.opp.key } : null,
       mana,
       result: readResult(img, layout.at.ui),
-      ...(mana ? { hand: readHand(img, handRefs, layout.at.content), life: readLife(img, layout.at.board), spell: readSpell(img, previewRefs, layout.at.ui), phase: readPhase(img, layout.at.ui) } : {}),
+      ...(mana ? { hand: readHand(img, handRefs, layout.at.content), life: readLife(img, layout.at.board), spell: readSpell(img, previewRefs, layout.at.ui, layout.at.content), phase: readPhase(img, layout.at.ui, layout.at.content) } : {}),
     }) + "\n",
   );
   if (++i % 500 === 0) console.log(i, "/", files.length, `${Math.round((Date.now() - t0) / i)} ms a fotogramma`);

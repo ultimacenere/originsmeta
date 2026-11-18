@@ -377,3 +377,36 @@ test("vita: i due segmenti frontali accesi o spenti, un lampo bianco non si legg
   ring("me", [0, 1], [255, 255, 255]);
   assert.equal(readLife(img, board).me, null, "lampo bianco");
 });
+
+test("magie e fase in una finestra non 16:9 (19/11/2026): riquadro attaccato al bordo sinistro, tasto a quello destro", async () => {
+  const { readSpell, readPhase, ROUND_BUTTON } = await import("./recognize");
+  const preview = loadRefs((await import("../card-art-preview.json")).default as Record<string, string>);
+  const bullseye = preview.find((r) => r.key === "C00013_SB")!;
+  // finestra 1164 × 916 dell'11/10 (area interna 1160 × 870): Bullseye trovata a x 52, y 180, larga 148
+  const w = 1164;
+  const h = 916;
+  const img: Img = { data: new Uint8ClampedArray(w * h * 4).fill(30), width: w, height: h, channels: 4 };
+  paint(img, { x: 52, y: 180, w: 148, h: 88 }, bullseye);
+  const content = { x: 2, y: 44, w: 1160, h: 870 };
+  const ui = layoutFor(content).ui;
+  assert.equal(readSpell(img, preview, ui), null, "l'area 16:9 centrata cerca fuori dall'immagine");
+  assert.equal(readSpell(img, preview, ui, content), "C00013_SB");
+  // il tasto "PRONTO" verde nell'angolo in basso a destra della finestra
+  const btn = inside({ ...ui, x: content.x + content.w - ui.w }, ROUND_BUTTON);
+  const d = img.data as Uint8ClampedArray;
+  for (let y = Math.round(btn.y); y < Math.min(h, btn.y + btn.h); y++)
+    for (let x = Math.round(btn.x); x < Math.min(w, btn.x + btn.w); x++) {
+      const p = (y * w + x) * 4;
+      d[p] = 40;
+      d[p + 1] = 220;
+      d[p + 2] = 90;
+    }
+  assert.equal(readPhase(img, ui), "reveal", "l'area centrata guarda quasi tutta fuori dalla finestra");
+  assert.equal(readPhase(img, ui, content), "plan");
+  // a 16:9 non cambia niente: le stesse posizioni di prima
+  const full = { x: 0, y: 0, w: 1280, h: 720 };
+  const img169 = blank();
+  paint(img169, inside(full, { x: 82 / 2000, y: 168 / 1125, w: 253 / 2000, h: 150 / 1125 }), bullseye);
+  assert.equal(readSpell(img169, preview, full, full), readSpell(img169, preview, full));
+  assert.equal(readSpell(img169, preview, full), "C00013_SB");
+});
