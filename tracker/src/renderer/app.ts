@@ -812,8 +812,10 @@ function liveHero(s: AppState) {
   const title = lv.inMatch ? `${lv.round ? L.live.round(lv.round) : L.live.inMatch}${phase ? ` · ${phase}` : ""}` : L.live.ended;
   const deckName = v.deck?.name ?? v.deck?.legendary?.name ?? "";
   const mana = (m: { current: number; max: number } | null) => (m ? `<b>${m.current}</b>/${m.max}` : "–");
+  // barre in scala sulla vita più alta della partita: 20 all'inizio, 40 per una torre rievocata (evento `tower`, build 400)
+  const towerMax = Math.max(20, ...(lv.towers ? [...lv.towers.me, ...lv.towers.opp] : []));
   const towerRow = (label: string, list: number[], cls: string) =>
-    `<div class="towers"><span class="t-lbl">${esc(label)}</span>${list.map((h) => `<span class="tbar ${cls}" title="${h}"><i style="width:${Math.max(0, Math.min(100, (h / 20) * 100))}%"></i><b>${h}</b></span>`).join("")}</div>`;
+    `<div class="towers"><span class="t-lbl">${esc(label)}</span>${list.map((h) => `<span class="tbar ${cls}" title="${h}"><i style="width:${Math.max(0, Math.min(100, (h / towerMax) * 100))}%"></i><b>${h}</b></span>`).join("")}</div>`;
   const towers = lv.towers && (lv.towers.me.length || lv.towers.opp.length) ? `<div class="tower-box"><p class="t-lbl">${esc(L.live.towers)}</p>${towerRow(L.live.you, lv.towers.me, "me")}${towerRow(L.live.opp, lv.towers.opp, "opp")}</div>` : "";
   const locs = (lv.locations ?? []).some((l) => l && l.name)
     ? `<div class="locs">${(lv.locations ?? []).map((l) => (l && l.name ? `<div class="loc"><b>${esc(l.name)}</b><span>${esc(l.text)}</span></div>` : `<div class="loc empty-loc"><b>?</b></div>`)).join("")}</div>`
