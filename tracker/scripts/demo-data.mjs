@@ -94,4 +94,6 @@ for (let i = 0; i < N; i++) {
 fs.mkdirSync(dir, { recursive: true });
 // dal più vecchio: lo storico si scrive in ordine di arrivo
 fs.writeFileSync(path.join(dir, "matches.jsonl"), lines.reverse().map((l) => JSON.stringify(l)).join("\n") + "\n");
+// avviso dello scanner già letto: nella demo non serve (scan.json, main.ts)
+if (!fs.existsSync(path.join(dir, "scan.json"))) fs.writeFileSync(path.join(dir, "scan.json"), JSON.stringify({ on: true, noticeSeen: true }));
 console.log(`${lines.length} partite finte in ${path.join(dir, "matches.jsonl")}`);

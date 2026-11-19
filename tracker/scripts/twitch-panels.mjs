@@ -36,6 +36,9 @@ const extra = `
 fs.writeFileSync(path.join(out, "panels.css"), `/* OriginsMeta Deck tracker: il CSS dei pannelli dell'app (deck.css), generato da tracker/scripts/twitch-panels.mjs */\n${css}\n${extra}`);
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, "assets/fonts"))) fs.copyFileSync(path.join(root, "assets/fonts", f), path.join(out, "fonts", f));
+// i font del gioco (19/11/2026, stile del gioco scelto da Pierluigi): Oswald e Montserrat di src/game-card/fonts
+const GAME_FONTS = ["oswald-latin.woff2", "oswald-latin-ext.woff2", "montserrat-latin.woff2", "montserrat-latin-ext.woff2"];
+for (const f of GAME_FONTS) fs.copyFileSync(path.join(root, "../src/game-card/fonts", f), path.join(out, "fonts", f));
 // La carta del gioco (13/11/2026, src/game-card/): lo stesso modello del sito e dell'app, in twitch-extension/game/
 // (card.js da browser.ts, theme.css, card.css, i font e le icone del gioco). Da rilanciare quando cambia qualcosa in src/game-card/.
 const gameSrc = path.resolve(root, "..", "src", "game-card");

@@ -201,6 +201,36 @@ const LABELS = {
     graveyardNote: "Your graveyard at the bottom of your deck panel, the opponent's at the bottom of theirs, in the OBS source too: the characters the screen scanner sees die and, for you, the cards you discard. The opponent's discarded cards don't show, because their hand is face down. It's an estimate and it needs the screen scanner.",
     oppShort: "Opponent",
     allOff: "All off",
+    live: {
+      inMatch: "In a match",
+      ended: "Match over",
+      logOn: "Game files on",
+      round: (n: number) => `Round ${n}`,
+      phases: { match_start: "Match start", opening_hand: "Opening hand", mulligan: "Mulligan", round_begin: "Round start", placement: "Placement", reveal: "Reveal", combat: "Combat" } as Record<string, string>,
+      mana: "Mana",
+      towers: "Towers",
+      you: "You",
+      opp: "Opponent",
+      left: (n: number) => `Your deck · ${n} left`,
+      seen: "Opponent's cards",
+      noneSeen: "No cards revealed yet",
+      fromLog: "from the game's match log",
+      fromScanner: "from the screen scanner",
+      onSite: "On the site",
+      allSent: "all sent",
+      toSend: (n: number) => `${n} to send`,
+    },
+    companion: {
+      title: "Game files (v0.9)",
+      intro: "From version 0.9 Origins TCG writes a match log and an overlay feed for tools like this one, when a small file in its data folder turns them on (CompanionFiles.ini). The app writes that file for you: plays, results and your deck then come straight from the game, without the screen scanner. It never touches the game.",
+      switch: "Turn on the game files",
+      on: "The game is writing them",
+      off: "The game says they're off: they start from your next match",
+      none: "Your game doesn't write them yet (before 0.9): the screen scanner works as before",
+      hideHand: "Hide my hand from viewers",
+      hideHandNote: "With the OriginsMeta Twitch extension, viewers don't see the cards in your hand.",
+    },
+    scannerStandby: "Paused: the game writes the match log, so the scanner isn't needed",
     tour: {
       next: "Next",
       prev: "Back",
@@ -392,6 +422,36 @@ const LABELS = {
     graveyardNote: "Il tuo cimitero in fondo al pannello del tuo mazzo, quello dell'avversario in fondo al suo, anche nella sorgente per OBS: i personaggi che lo scanner vede morire e, per te, le carte che scarti. Le carte scartate dall'avversario non si vedono, perché la sua mano è coperta. È una stima e serve lo scanner dello schermo.",
     oppShort: "Avversario",
     allOff: "Tutto spento",
+    live: {
+      inMatch: "In partita",
+      ended: "Partita finita",
+      logOn: "File del gioco attivi",
+      round: (n: number) => `Round ${n}`,
+      phases: { match_start: "Inizio partita", opening_hand: "Mano iniziale", mulligan: "Mulligan", round_begin: "Inizio round", placement: "Piazzamento", reveal: "Rivelazione", combat: "Combattimento" } as Record<string, string>,
+      mana: "Mana",
+      towers: "Torri",
+      you: "Tu",
+      opp: "Avversario",
+      left: (n: number) => `Il tuo mazzo · ${n} ${n === 1 ? "rimasta" : "rimaste"}`,
+      seen: "Carte dell'avversario",
+      noneSeen: "Nessuna carta rivelata per ora",
+      fromLog: "dal registro della partita del gioco",
+      fromScanner: "dallo scanner dello schermo",
+      onSite: "Sul sito",
+      allSent: "tutte inviate",
+      toSend: (n: number) => `${n} da inviare`,
+    },
+    companion: {
+      title: "File del gioco (v0.9)",
+      intro: "Dalla versione 0.9 Origins TCG scrive un registro della partita e lo stato dello schermo per i programmi come questo, quando un piccolo file nella sua cartella dei dati li accende (CompanionFiles.ini). L'app scrive quel file per te: giocate, esiti e mazzo arrivano allora direttamente dal gioco, senza lo scanner dello schermo. Il gioco non viene mai toccato.",
+      switch: "Accendi i file del gioco",
+      on: "Il gioco li sta scrivendo",
+      off: "Il gioco dice che sono spenti: partono dalla prossima partita",
+      none: "Il tuo gioco non li scrive ancora (prima della 0.9): lo scanner dello schermo lavora come sempre",
+      hideHand: "Nascondi la mia mano agli spettatori",
+      hideHandNote: "Con l'estensione Twitch di OriginsMeta chi guarda non vede le carte che hai in mano.",
+    },
+    scannerStandby: "In pausa: il gioco scrive il registro della partita, lo scanner non serve",
     tour: {
       next: "Avanti",
       prev: "Indietro",
@@ -583,6 +643,36 @@ const LABELS = {
     graveyardNote: "Tu cementerio al final del panel de tu mazo, el del rival al final del suyo, también en la fuente para OBS: los personajes que el escáner ve morir y, en tu caso, las cartas que descartas. Las cartas que descarta el rival no se ven, porque su mano está boca abajo. Es una estimación y necesita el escáner de pantalla.",
     oppShort: "Rival",
     allOff: "Todo apagado",
+    live: {
+      inMatch: "En partida",
+      ended: "Partida terminada",
+      logOn: "Archivos del juego activos",
+      round: (n: number) => `Ronda ${n}`,
+      phases: { match_start: "Inicio de la partida", opening_hand: "Mano inicial", mulligan: "Mulligan", round_begin: "Inicio de la ronda", placement: "Colocación", reveal: "Revelación", combat: "Combate" } as Record<string, string>,
+      mana: "Maná",
+      towers: "Torres",
+      you: "Tú",
+      opp: "Rival",
+      left: (n: number) => `Tu mazo · ${n} ${n === 1 ? "restante" : "restantes"}`,
+      seen: "Cartas del rival",
+      noneSeen: "Todavía no ha revelado cartas",
+      fromLog: "del registro de la partida del juego",
+      fromScanner: "del escáner de pantalla",
+      onSite: "En la web",
+      allSent: "todas enviadas",
+      toSend: (n: number) => `${n} por enviar`,
+    },
+    companion: {
+      title: "Archivos del juego (v0.9)",
+      intro: "Desde la versión 0.9 Origins TCG escribe un registro de la partida y el estado de la pantalla para programas como este, cuando un pequeño archivo en su carpeta de datos los activa (CompanionFiles.ini). La app escribe ese archivo por ti: jugadas, resultados y tu mazo llegan entonces directamente del juego, sin el escáner de pantalla. El juego nunca se toca.",
+      switch: "Activar los archivos del juego",
+      on: "El juego los está escribiendo",
+      off: "El juego dice que están desactivados: empiezan en tu próxima partida",
+      none: "Tu juego todavía no los escribe (antes de la 0.9): el escáner de pantalla funciona como siempre",
+      hideHand: "Ocultar mi mano a los espectadores",
+      hideHandNote: "Con la extensión de Twitch de OriginsMeta, quien mira no ve las cartas de tu mano.",
+    },
+    scannerStandby: "En pausa: el juego escribe el registro de la partida, el escáner no hace falta",
     tour: {
       next: "Siguiente",
       prev: "Atrás",
@@ -685,14 +775,19 @@ const wl = (list: TrackedMatch[]) => {
 
 function top(s: AppState) {
   const ok = s.status.cache;
-  const pill = s.access.open ? `<span class="pill ${ok ? "ok" : "wait"}"><span>${esc(ok ? L.listening : L.waiting)}</span></span>` : "";
+  // 19/11/2026: in partita lo dice la testata (con il round); con il registro della v0.9 "file del gioco attivi"
+  const lv = s.live?.live ?? null;
+  const logOn = s.companion.on && s.companion.matchLog === "on";
+  const pillText = lv?.inMatch ? `${L.live.inMatch}${lv.round ? ` · ${L.live.round(lv.round)}` : ""}` : logOn ? L.live.logOn : ok ? L.listening : L.waiting;
+  const pillCls = lv?.inMatch ? "live" : logOn || ok ? "ok" : "wait";
+  const pill = s.access.open ? `<span class="pill ${pillCls}"><span>${esc(pillText)}</span></span>` : "";
   // Setup (0.4.1): dalla pagina principale si apre, da Setup si torna alle partite; con l'app bloccata non c'è
   const nav = !s.access.open ? "" : page === "main" ? `<button type="button" class="btn btn-setup" id="open-setup">${GEAR}<span>${esc(L.setup)}</span></button>` : `<button type="button" class="btn" id="close-setup">${esc(L.back)}</button>`;
   return `<header class="top">
       <h1 class="brand"><img class="wordmark" src="logo-originsmeta.webp" srcset="logo-originsmeta-sm.webp 320w, logo-originsmeta.webp 640w" sizes="143px" width="143" height="44" alt="OriginsMeta" draggable="false" /><span class="tag">Tracker</span></h1>
       <span class="top-right">${pill}${nav}<button type="button" class="btn" id="quit-app">${esc(L.quitApp)}</button></span>
     </header>
-    ${s.access.open && s.status.problem ? `<p class="problem">${esc(L.problems[s.status.problem])}</p>` : ""}`;
+    ${s.access.open && s.status.problem && !logOn ? `<p class="problem">${esc(L.problems[s.status.problem])}</p>` : ""}`;
 }
 
 /**
@@ -702,6 +797,70 @@ function top(s: AppState) {
  */
 const layoutButton = `<button type="button" class="btn btn-primary btn-layout" data-open-layout>${esc(L.layout)}</button>`;
 let pendingScroll: string | null = null;
+
+/**
+ * La partita dal vivo (Tracker V2.0, 19/11/2026, stile del gioco scelto da Pierluigi: "A, stile del gioco"): round e
+ * fase, mana dei due, torri, luoghi, le mie carte con le copie ancora nel mazzo e le carte rivelate dall'avversario. Dal
+ * registro della v0.9 (o dallo scanner con il gioco 0.8); accanto la giornata. Al posto del mazzo scelto finché la partita
+ * è in corso o finita da poco.
+ */
+function liveHero(s: AppState) {
+  const v = s.live;
+  const lv = v?.live;
+  if (!v || !lv) return "";
+  const phase = lv.phase ? (L.live.phases[lv.phase] ?? null) : null;
+  const title = lv.inMatch ? `${lv.round ? L.live.round(lv.round) : L.live.inMatch}${phase ? ` · ${phase}` : ""}` : L.live.ended;
+  const deckName = v.deck?.name ?? v.deck?.legendary?.name ?? "";
+  const mana = (m: { current: number; max: number } | null) => (m ? `<b>${m.current}</b>/${m.max}` : "–");
+  const towerRow = (label: string, list: number[], cls: string) =>
+    `<div class="towers"><span class="t-lbl">${esc(label)}</span>${list.map((h) => `<span class="tbar ${cls}" title="${h}"><i style="width:${Math.max(0, Math.min(100, (h / 20) * 100))}%"></i><b>${h}</b></span>`).join("")}</div>`;
+  const towers = lv.towers && (lv.towers.me.length || lv.towers.opp.length) ? `<div class="tower-box"><p class="t-lbl">${esc(L.live.towers)}</p>${towerRow(L.live.you, lv.towers.me, "me")}${towerRow(L.live.opp, lv.towers.opp, "opp")}</div>` : "";
+  const locs = (lv.locations ?? []).some((l) => l && l.name)
+    ? `<div class="locs">${(lv.locations ?? []).map((l) => (l && l.name ? `<div class="loc"><b>${esc(l.name)}</b><span>${esc(l.text)}</span></div>` : `<div class="loc empty-loc"><b>?</b></div>`)).join("")}</div>`
+    : "";
+  const deckCards = v.deck ? [...(v.deck.legendary ? [v.deck.legendary] : []), ...v.deck.cards] : [];
+  const mine = deckCards
+    .map((c) => {
+      const left = Math.max(0, c.copies - c.drawn);
+      return `<span class="mini${left === 0 ? " out" : ""}">${cardArt(c.key, 44, { link: false })}<b class="left">${left}</b></span>`;
+    })
+    .join("");
+  const seen = lv.opponent.seen.map((c) => `<span class="mini">${cardArt(c.key, 46, { link: false })}${c.copies > 1 ? `<b class="left opp">×${c.copies}</b>` : ""}</span>`).join("");
+  const today = new Date().toDateString();
+  const t = wl(s.matches.filter((m) => m.endedAt && new Date(m.endedAt).toDateString() === today));
+  const all = wl(s.matches);
+  const pending = s.account.pending;
+  return `<div class="live-grid">
+    <section class="panel live-hero${lv.inMatch ? " is-live" : ""}" aria-label="${esc(title)}">
+      <div class="live-head"><h2 class="live-title">${esc(title)}</h2><span class="live-sub">${esc(deckName)}${deckName ? " · " : ""}${esc(lv.source === "log" ? L.live.fromLog : L.live.fromScanner)}</span>${layoutButton}</div>
+      <div class="vs">
+        <div class="side me">${v.deck?.legendary ? cardArt(v.deck.legendary.key, 118) : `<span class="empty-card" aria-hidden="true">?</span>`}<span class="who">${esc(L.live.you)}</span></div>
+        <div class="mid">
+          <div class="mana-row"><span class="mana-v me">${mana(lv.mana.me)}</span><span class="t-lbl">${esc(L.live.mana)}</span><span class="mana-v opp">${mana(lv.mana.opp)}</span></div>
+          ${towers}
+          ${locs}
+        </div>
+        <div class="side opp">${lv.opponent.legendary ? cardArt(lv.opponent.legendary.key, 118) : `<span class="empty-card" aria-hidden="true">?</span>`}<span class="who">${esc(L.live.opp)}</span></div>
+      </div>
+      ${deckCards.length ? `<p class="t-lbl">${esc(L.live.left(lv.deckLeft ?? deckCards.reduce((n, c) => n + Math.max(0, c.copies - c.drawn), 0)))}</p><div class="minis">${mine}</div>` : ""}
+      <p class="t-lbl">${esc(L.live.seen)}</p>
+      ${seen ? `<div class="minis">${seen}</div>` : `<p class="sub">${esc(L.live.noneSeen)}</p>`}
+    </section>
+    <aside class="panel today-box">
+      <p class="t-lbl">${esc(L.today)}</p>
+      <p class="big">${t.n ? `${t.w}–${t.l}` : "—"}</p>
+      <dl class="kv">
+        <dt>${esc(L.winRate)}</dt><dd>${all.n ? `${pct(all.w, all.n)}%` : "—"}</dd>
+        <dt>${esc(L.recorded)}</dt><dd>${all.n} · ${all.w}–${all.l}</dd>
+        <dt>${esc(L.live.onSite)}</dt><dd>${s.account.linked ? esc(pending ? L.live.toSend(pending) : L.live.allSent) : "—"}</dd>
+      </dl>
+      ${s.matches.length ? `<p class="t-lbl recent-lbl">${esc(L.matches)}</p><ul class="recent">${s.matches
+        .slice(0, 6)
+        .map((m) => `<li>${resChip(m.result)}${cardArt(m.opponent?.legendary ?? null, 24, { link: false })}<span>${star(m.opponent?.legendary ?? null)}${esc(card(m.opponent?.legendary ?? null)?.n ?? "—")}</span></li>`)
+        .join("")}</ul>` : ""}
+    </aside>
+  </div>`;
+}
 
 /** Il mazzo scelto adesso nel gioco, in grande: la Leggendaria intera, i numeri e le altre 12 carte. */
 function hero(s: AppState) {
@@ -916,6 +1075,20 @@ function updateNotice(s: AppState) {
   return `<section class="notice update" role="status"><h2>${esc(L.updateTitle)}</h2><p>${esc(text)}</p></section>`;
 }
 
+/**
+ * File del gioco della v0.9 (Tracker V2.0, 19/11/2026): l'interruttore di CompanionFiles.ini (prima solo nel menu
+ * dell'icona), che cosa dice il gioco in Player.log e, per l'estensione Twitch, la mano nascosta agli spettatori.
+ */
+function companionPanel(s: AppState) {
+  const c = s.companion;
+  const st = c.matchLog === "on" ? L.companion.on : c.matchLog === "off" ? L.companion.off : L.companion.none;
+  return section("companion", L.companion.title, st, `<p class="sub">${esc(L.companion.intro)}</p>
+      <div class="row"><label class="switch"><input type="checkbox" id="companion-on"${c.on ? " checked" : ""} /> ${esc(L.companion.switch)}</label></div>
+      <p class="fine${c.matchLog === "on" ? " live" : ""}">${esc(st)}</p>
+      <div class="row"><label class="switch"><input type="checkbox" id="stream-hide-hand"${s.stream.hideHand ? " checked" : ""} /> ${esc(L.companion.hideHand)}</label></div>
+      <p class="fine">${esc(L.companion.hideHandNote)}</p>`);
+}
+
 /** Avviso del primo avvio: lo scanner è acceso (0.3.0, 10/10/2026), che cosa fa e come si spegne. */
 function scannerNotice(s: AppState) {
   if (!s.scanner.on || s.scanner.noticeSeen) return "";
@@ -928,9 +1101,9 @@ function scannerNotice(s: AppState) {
 
 function scannerPanel(s: AppState) {
   const sc = s.scanner;
-  const state = sc.on ? (sc.capturing ? L.scannerWatching : L.scannerWaiting) : L.scannerOffNote;
+  const state = sc.standby ? L.scannerStandby : sc.on ? (sc.capturing ? L.scannerWatching : L.scannerWaiting) : L.scannerOffNote;
   return section("scanner", L.scannerTitle, state, `<p class="sub">${esc(L.scannerIntro)}</p>
-      <div class="row"><label class="switch"><input type="checkbox" id="scanner-on"${sc.on ? " checked" : ""} /> ${esc(L.scannerSwitch)}</label></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="scanner-on"${sc.on || sc.standby ? " checked" : ""} /> ${esc(L.scannerSwitch)}</label></div>
       <p class="fine${sc.on && sc.capturing ? " live" : ""}">${esc(state)}</p>`);
 }
 
@@ -1061,7 +1234,7 @@ function lockFooter(s: AppState) {
  */
 const TOUR_KEY = "originsmeta.tracker.tour.v2";
 /** Dove punta ogni passo e in quale pagina: il mazzo scelto, i tre riquadri di Setup, il tasto Setup. */
-const TOUR_TARGETS = [".hero", "#account", "#scanner", "#overlay", "#open-setup"] as const;
+const TOUR_TARGETS = [".hero, .live-hero", "#account", "#scanner", "#overlay", "#open-setup"] as const;
 const TOUR_PAGES = ["main", "setup", "setup", "setup", "main"] as const;
 const TOUR_PANELS_STEP = 3;
 let tourStep: number | null = (() => {
@@ -1210,8 +1383,8 @@ function render(s: AppState) {
   root.innerHTML = (
     s.access.open
       ? page === "setup"
-        ? [top(s), updateNotice(s), setupHead(), `<div class="cols">${accountPanel(s)}${scannerPanel(s)}</div>`, overlayPanel(s), appPanel(s), footer(s)]
-        : [top(s), updateNotice(s), scannerNotice(s), accountAlert(s), hero(s), `<div class="cols">${decks(s)}${opponents(s)}</div>`, matches(s), history(s), footer(s)]
+        ? [top(s), updateNotice(s), setupHead(), `<div class="cols">${accountPanel(s)}${companionPanel(s)}</div>`, scannerPanel(s), overlayPanel(s), appPanel(s), footer(s)]
+        : [top(s), updateNotice(s), scannerNotice(s), accountAlert(s), s.live?.live ? liveHero(s) : hero(s), `<div class="cols">${decks(s)}${opponents(s)}</div>`, matches(s), history(s), footer(s)]
       : [top(s), updateNotice(s), lockScreen(s), lockFooter(s)]
   ).join("");
   const again = document.getElementById("link-code") as HTMLInputElement | null;
@@ -1331,6 +1504,8 @@ root.addEventListener("change", async (e) => {
   if (t.id === "panels-graveyard") t.checked = await window.tracker.setPanelsGraveyard(t.checked);
   if (t.name === "panel-template" && t.checked) await window.tracker.setPanelTemplate(t.value as PanelTemplate);
   if (t.id === "scanner-on") t.checked = await window.tracker.setScanner(t.checked);
+  if (t.id === "companion-on") t.checked = await window.tracker.setCompanion(t.checked);
+  if (t.id === "stream-hide-hand") t.checked = await window.tracker.setStreamHideHand(t.checked);
   // "Sposta" acceso = la finestra non lascia passare i clic
   if (t.id === "ov-move") t.checked = !(await window.tracker.setOverlayClickThrough(!t.checked));
 });

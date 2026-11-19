@@ -139,6 +139,21 @@ npm run package    # versione portatile non firmata: out/OriginsMeta-Tracker-<ve
 - Icona: `npx electron scripts/make-icon.cjs` la rigenera da `../src/app/icon.svg` (assets/icon.ico e icon.png).
 - Un'app già aperta (una sola copia) va chiusa dal menu dell'icona ("Esci") prima di avviare una build nuova; la
   modalità `--capture` non ne tiene conto e si può usare anche con l'app aperta.
+
+## Demo senza il gioco (Tracker V2.0, 19/11/2026)
+
+Per mostrare app, Deck tracker, pannelli, OBS e la partita dal vivo prima che esca la v0.9, con dati scritti da zero
+(nessun file di Koin, nessun giocatore vero). Da PowerShell, nella cartella `tracker/`, dopo `npm run build`:
+
+```powershell
+node scripts/demo-data.mjs $env:TEMP\om-demo\data
+$env:ORIGINSMETA_TRACKER_DATA = "$env:TEMP\om-demo\data"; $env:ORIGINSMETA_TRACKER_GAMEDATA = "$env:TEMP\om-demo\game"; $env:ORIGINSMETA_TRACKER_CACHE = "$env:TEMP\om-demo\cache"; $env:ORIGINSMETA_TRACKER_REPLAYS = "$env:TEMP\om-demo\replays"; node_modules\electron\dist\electron.exe . --demo-unlocked --no-scan
+```
+
+e in un'altra finestra `node scripts/demo-match.mjs $env:TEMP\om-demo\game --speed 1 --loop`: ogni partita (8 round,
+maialini contro Robin Hood, tre luoghi) compare dal vivo nella pagina principale, nei pannelli e su OBS, e alla fine
+entra nello storico. `--demo-unlocked` vale solo fuori dall'app impacchettata; con un account collegato non serve.
+`ORIGINSMETA_TRACKER_GAMEDATA` tiene CompanionFiles.ini fuori dalla cartella vera del gioco.
 
 ## Struttura
 

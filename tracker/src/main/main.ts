@@ -468,12 +468,14 @@ function applyCompanion() {
 }
 function setCompanion(on: boolean): boolean {
   companionOnPref = on;
+  logOnCache = { at: 0, on: false };
   try {
     fs.writeFileSync(companionFile(), JSON.stringify({ on }));
   } catch {
     // preferenza non salvata: vale fino alla chiusura
   }
   applyCompanion();
+  syncScanner();
   push();
   return companionOnPref;
 }
@@ -499,6 +501,26 @@ function setStreamHideHand(on: boolean): boolean {
   }
   push();
   return streamHideHand;
+}
+/**
+ * Scanner in pausa con il registro della v0.9 (19/11/2026; analisi del 19/11, cantiere A, punto I): se il gioco dice in
+ * Player.log che scrive il registro ("Match log on") e l'interruttore dell'app è acceso, giocate, esito e Deck tracker
+ * arrivano dal registro e lo scanner (ripresa della finestra, riconoscitore, OCR) non serve: resta fermo. Con il gioco
+ * 0.8 la riga non c'è e lo scanner lavora come prima. Lo stato si rilegge ogni 10 secondi (Player.log è piccolo, la
+ * coda letta è di 512 KB al massimo).
+ */
+let logOnCache: { at: number; on: boolean } = { at: 0, on: false };
+function scannerStandby(): boolean {
+  if (!companionOnPref) return false;
+  if (Date.now() - logOnCache.at > 10_000) logOnCache = { at: Date.now(), on: companionView().matchLog === "on" };
+  return logOnCache.on;
+}
+const scannerWanted = () => Boolean(frames) && !NO_SCAN && (FORCE_SCAN || scanPrefs.on) && !scannerStandby();
+/** Accende o ferma lo scanner secondo preferenza e registro (dopo un cambio dell'una o dell'altro). */
+function syncScanner() {
+  if (!engineOn || CAPTURE || !frames) return;
+  if (scannerWanted() && !frames.running) frames.start();
+  else if (!scannerWanted() && frames.running) frames.stop();
 }
 /** Che cosa dice il gioco dei suoi file (Player.log): "on", "off" o null (0.8, o spenti da Koin). */
 function companionView() {
@@ -546,10 +568,9 @@ function setScanner(on: boolean): boolean {
   if (!engineOn) return false; // app bloccata: lo scanner non si accende (access.ts)
   scanPrefs = { ...scanPrefs, on, noticeSeen: true };
   saveScanPrefs();
-  if (on) frames?.start();
-  else frames?.stop();
+  syncScanner();
   push();
-  return Boolean(frames?.running);
+  return Boolean(frames?.running) || (on && scannerStandby());
 }
 
 function accountState(): AccountState {
@@ -616,6 +637,7 @@ function state(): AppState {
       on: CAPTURE ? scanPrefs.on : Boolean(frames?.running),
       capturing: Boolean(frames?.status.capturing),
       noticeSeen: scanPrefs.noticeSeen,
+      standby: !CAPTURE && scanPrefs.on && scannerStandby(),
     },
     companion: companionView(),
     live: open ? currentDeckView() : null,
@@ -1121,7 +1143,7 @@ async function startEngine() {
     // con la finestra dell'app già aperta (avviata in automatico ma da collegare) non si aspetta
     if (layersDeferred && win && !win.isDestroyed() && win.isVisible()) layersDeferred = false;
     if (!layersDeferred) openSavedLayers();
-    if (frames && !NO_SCAN && (FORCE_SCAN || scanPrefs.on)) frames.start();
+    if (scannerWanted()) frames!.start();
     scheduleSync(10_000);
   }
   push();
@@ -1507,6 +1529,7 @@ function registerIpc() {
           await win!.webContents.executeJavaScript(`try { localStorage.setItem("originsmeta.tracker.tour.v2", "1") } catch {} document.getElementById("tour")?.replaceChildren()`);
           await new Promise((r) => setTimeout(r, 200));
         }
+        if (!scroll) await win!.webContents.executeJavaScript("window.scrollTo(0, 0)");
         if (scroll) {
           await win!.webContents.executeJavaScript(`window.scrollTo(0, ${scroll})`);
           await new Promise((r) => setTimeout(r, 500));
@@ -1547,8 +1570,13 @@ async function boot() {
   applyCompanion();
   matchLog = new MatchLogWatcher(companionDirs());
   matchLog.on("ended", (st) => void onLogEnded(st));
-  matchLog.on("state", () => push());
+  matchLog.on("state", () => {
+    syncScanner();
+    push();
+  });
   matchLog.start();
+  // il gioco può passare dalla 0.8 alla 0.9 (o spegnere il registro) con l'app accesa
+  setInterval(syncScanner, 10_000);
   streamState = new StreamStateWatcher(companionDirs());
   streamState.start();
   watcher = new MatchWatcher(gameDirs(app.getPath("home"), app.getPath("documents")), store.saved, { firstRun: !hadState });

@@ -35,9 +35,12 @@ fs.copyFileSync(path.join(root, "src/frames/frames.html"), path.join(dist, "fram
 fs.copyFileSync(path.join(root, "assets/icon.ico"), path.join(dist, "icon.ico"));
 // Logo e font del sito (01/10/2026): accanto a ciascuna pagina, così i percorsi relativi valgono sia nella finestra
 // (file://) sia nella sorgente per OBS, che il server locale serve solo da /overlay/ (overlay.ts)
+// i font del gioco (19/11/2026, stile del gioco scelto da Pierluigi): Oswald e Montserrat di src/game-card/fonts
+const GAME_FONTS = ["oswald-latin.woff2", "oswald-latin-ext.woff2", "montserrat-latin.woff2", "montserrat-latin-ext.woff2"];
 for (const page of ["renderer", "overlay"]) {
   fs.mkdirSync(path.join(dist, page, "fonts"), { recursive: true });
   for (const f of fs.readdirSync(path.join(root, "assets/fonts"))) fs.copyFileSync(path.join(root, "assets/fonts", f), path.join(dist, page, "fonts", f));
+  for (const f of GAME_FONTS) fs.copyFileSync(path.join(root, "../src/game-card/fonts", f), path.join(dist, page, "fonts", f));
   for (const f of ["logo-originsmeta.webp", "logo-originsmeta-sm.webp"]) fs.copyFileSync(path.join(root, "assets", f), path.join(dist, page, f));
 }
 // La carta del gioco (13/11/2026, ../src/game-card/): stile, font e icone del gioco accanto alla finestra principale, per l'anteprima al

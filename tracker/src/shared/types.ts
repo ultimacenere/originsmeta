@@ -166,7 +166,11 @@ export type AppState = {
   /** Aggiornamento automatico in corso (11/10/2026, updater.ts); null se non c'è niente da dire. */
   update: { state: "idle" | "downloading" | "ready" | "installing" | "error"; version: string | null } | null;
   /** Scanner dello schermo (10/10/2026): acceso, finestra del gioco ripresa adesso, avviso del primo avvio già visto. */
-  scanner: { on: boolean; capturing: boolean; noticeSeen: boolean };
+  /**
+   * `standby` (19/11/2026): lo scanner è acceso nelle preferenze ma fermo, perché il gioco scrive il registro della
+   * partita (v0.9) e i dati arrivano da lì.
+   */
+  scanner: { on: boolean; capturing: boolean; noticeSeen: boolean; standby: boolean };
   /**
    * File del gioco della v0.9 (Tracker V2.0): `on` = l'app li accende in CompanionFiles.ini; `matchLog` e
    * `streamOverlay` = che cosa dice il gioco in Player.log ("on", "off", null se non ne parla, come la 0.8).
