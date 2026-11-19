@@ -68,7 +68,8 @@ export function deckTrackerView(input: {
       ? {
           inMatch: live.inMatch,
           round: opp.turns,
-          deckLeft: deck ? Math.max(0, DECK_SIZE - [...(deck.legendary ? [deck.legendary] : []), ...deck.cards].reduce((n, c) => n + c.drawn, 0)) : null,
+          // dal registro della v0.9 il numero del gioco (19/11/2026); con lo scanner 25 meno le pescate
+          deckLeft: typeof opp.deckLeft === "number" ? opp.deckLeft : deck ? Math.max(0, DECK_SIZE - [...(deck.legendary ? [deck.legendary] : []), ...deck.cards].reduce((n, c) => n + c.drawn, 0)) : null,
           life: opp.life ?? { me: null, opp: null },
           mana: opp.mana ?? { me: null, opp: null },
           direction: opp.direction ?? null,

@@ -30,6 +30,9 @@ const api: TrackerApi & { rendered(): void } = {
   setPanelsHideFromStream: (on) => ipcRenderer.invoke("tracker:panels-hide-stream", on),
   setPanelsGraveyard: (on) => ipcRenderer.invoke("tracker:panels-graveyard", on),
   setScanner: (on) => ipcRenderer.invoke("tracker:scanner", on),
+  // file del gioco della v0.9 e mano nascosta agli spettatori (Tracker V2.0, 19/11/2026)
+  setCompanion: (on) => ipcRenderer.invoke("tracker:companion", on),
+  setStreamHideHand: (on) => ipcRenderer.invoke("tracker:stream-hide-hand", on),
   quitApp: () => ipcRenderer.invoke("tracker:quit"),
   dismissScannerNotice: () => ipcRenderer.invoke("tracker:scanner-notice"),
   setOverlayClickThrough: (on) => ipcRenderer.invoke("tracker:overlay-click-through", on),

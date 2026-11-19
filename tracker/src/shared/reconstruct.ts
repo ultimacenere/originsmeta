@@ -89,6 +89,11 @@ export type ScannedMatch = {
    */
   oppDrawn: number | null;
   /**
+   * Le carte ancora nel mio mazzo come le conta il gioco (registro della v0.9, `deck` della fase; 19/11/2026). Serve
+   * perché le carte prese al posto di quelle rimandate al mulligan non hanno un evento `draw`. Assente con lo scanner.
+   */
+  deckLeft?: number | null;
+  /**
    * I due cimiteri (05/11/2026): per lato, i personaggi (carte create comprese) che lo scanner ha visto morire sul
    * tabellone e, per me, quelli scartati dalla mano, meno quelli tornati in campo dal cimitero (Rinascita, Dr. Frank,
    * It's Alive) o in mano (Koschei, Aladdin, Dracula). Una voce per copia, nell'ordine in cui ci sono finiti. Le carte

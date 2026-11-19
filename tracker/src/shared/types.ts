@@ -172,6 +172,10 @@ export type AppState = {
    * `streamOverlay` = che cosa dice il gioco in Player.log ("on", "off", null se non ne parla, come la 0.8).
    */
   companion: { on: boolean; matchLog: "on" | "off" | null; streamOverlay: "on" | "off" | null };
+  /** La partita dal vivo per la pagina principale (19/11/2026): la stessa vista del Deck tracker; null con l'app bloccata. */
+  live: DeckTrackerView | null;
+  /** Estensione Twitch (19/11/2026): le carte della mia mano restano fuori dalle zone che vedono gli spettatori. */
+  stream: { hideHand: boolean };
 };
 
 export type LinkResult = { ok: true; username: string | null } | { ok: false; problem: LinkProblem };
@@ -213,6 +217,10 @@ export type TrackerApi = {
   setPanelsHideFromStream(on: boolean): Promise<boolean>;
   /** I pannelli mostrano i cimiteri (true) o no (05/11/2026); restituisce la scelta in uso. */
   setPanelsGraveyard(on: boolean): Promise<boolean>;
+  /** File del gioco della v0.9 (CompanionFiles.ini) accesi o spenti dall'app; restituisce la scelta in uso. */
+  setCompanion(on: boolean): Promise<boolean>;
+  /** Estensione Twitch: nasconde agli spettatori le carte della mia mano (true); restituisce la scelta in uso. */
+  setStreamHideHand(on: boolean): Promise<boolean>;
   /** Chiude l'app, con overlay, pannelli e scanner (11/10/2026). */
   quitApp(): Promise<void>;
   /** Accende o spegne lo scanner dello schermo; restituisce lo stato vero. */
@@ -291,6 +299,14 @@ export type DeckTrackerView = {
      * copie in `copies`, nell'ordine in cui ci sono finiti. Dell'avversario solo quelli morti sul tabellone.
      */
     graveyard: { me: DeckCard[]; opp: DeckCard[] };
+    /**
+     * Dal registro della partita della v0.9 (Tracker V2.0, 19/11/2026): da dove vengono i dati, la fase del round, la
+     * vita delle tre torri per lato e i luoghi rivelati (nome e testo come li scrive il gioco). Assenti con lo scanner.
+     */
+    source?: "log" | "scanner";
+    phase?: string | null;
+    towers?: { me: number[]; opp: number[] } | null;
+    locations?: ({ name: string; text: string } | null)[];
   } | null;
   /** le opzioni del template personalizzato quando è quello in uso (0.4.1), così le ricevono anche la finestra e OBS */
   custom?: PanelCustom | null;

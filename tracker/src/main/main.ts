@@ -327,7 +327,8 @@ function setStartMode(raw: unknown): StartMode {
 /* ---------- stato per l'interfaccia ---------- */
 
 function currentView(): OverlayView {
-  return overlayView({ matches: store.matches, activeDeck, sessionStart, card });
+  // 19/11/2026: con il registro della v0.9 il mazzo è quello giocato davvero (prima l'overlay diceva "scegli un mazzo")
+  return overlayView({ matches: store.matches, activeDeck: liveSource().deck, sessionStart, card });
 }
 
 /** Quanto resta a schermo il pannello della partita del registro dopo la fine (come lo scanner tiene l'ultima partita). */
@@ -337,20 +338,38 @@ const LOG_LIVE_AFTER_MS = 10 * 60_000;
  * La partita dal vivo: dal registro della v0.9 se c'è una partita in corso o finita da poco (Tracker V2.0), se no dallo
  * scanner come prima. Con il registro anche il mazzo viene dal registro (è quello giocato davvero).
  */
-function liveSource(): { live: ReturnType<NonNullable<typeof frames>["live"]> | null; deck: typeof activeDeck; scanner: boolean } {
+function liveSource(): { live: ReturnType<NonNullable<typeof frames>["live"]> | null; deck: typeof activeDeck; scanner: boolean; fromLog: boolean } {
   const st = matchLog?.state ?? null;
   const fresh = st && matchLog && (matchLog.inMatch() || (st.end && Date.now() - matchLog.lastWrite < LOG_LIVE_AFTER_MS));
   if (st && fresh) {
     const cards = st.deck?.cards ?? [];
     const deck = cards.length ? { name: st.deck?.name ?? activeDeck?.name ?? null, legendary: cards.find((k) => card(k)?.legendary) ?? null, cards } : activeDeck;
-    return { live: { scan: scanFromLog(st, Date.now()), inMatch: !st.end }, deck, scanner: true };
+    return { live: { scan: scanFromLog(st, Date.now()), inMatch: !st.end }, deck, scanner: true, fromLog: true };
   }
-  return { live: frames?.running ? frames.live() : null, deck: activeDeck, scanner: Boolean(frames?.running) };
+  return { live: frames?.running ? frames.live() : null, deck: activeDeck, scanner: Boolean(frames?.running), fromLog: false };
 }
 
 function currentDeckView(): DeckTrackerView {
   const src = liveSource();
-  const view = deckTrackerView({ activeDeck: src.deck, matches: store.matches, live: src.live, scanner: src.scanner, card });
+  const base = deckTrackerView({ activeDeck: src.deck, matches: store.matches, live: src.live, scanner: src.scanner, card });
+  // dal registro della v0.9 (19/11/2026): fase, vita delle tre torri per lato e luoghi con nome e testo
+  const st = src.fromLog ? (matchLog?.state ?? null) : null;
+  const view: DeckTrackerView = base.live
+    ? {
+        ...base,
+        live: {
+          ...base.live,
+          source: st ? "log" : "scanner",
+          ...(st
+            ? {
+                phase: st.phase,
+                towers: st.towers ? { me: st.towers[st.localSeat] ?? [], opp: st.towers[st.localSeat === 0 ? 1 : 0] ?? [] } : null,
+                locations: st.locations.map((l) => (l ? { name: l.name ?? "", text: l.text } : null)),
+              }
+            : {}),
+        },
+      }
+    : base;
   // le opzioni del personalizzato viaggiano con i dati: le leggono la finestra e la sorgente per OBS (0.4.1); come i
   // cimiteri da mostrare (05/11/2026)
   return { ...view, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), showGraveyard: panelsGraveyard };
@@ -457,6 +476,29 @@ function setCompanion(on: boolean): boolean {
   applyCompanion();
   push();
   return companionOnPref;
+}
+/**
+ * Estensione Twitch (19/11/2026, guida "Stream Overlay Feed" di Koin: dare allo streamer la scelta): le carte della mia
+ * mano non vanno agli spettatori. Spenta all'inizio; in stream.json.
+ */
+let streamHideHand = false;
+const streamFile = () => path.join(app.getPath("userData"), "stream.json");
+function loadStreamPref() {
+  try {
+    streamHideHand = (JSON.parse(fs.readFileSync(streamFile(), "utf8")) as { hideHand?: unknown }).hideHand === true;
+  } catch {
+    streamHideHand = false;
+  }
+}
+function setStreamHideHand(on: boolean): boolean {
+  streamHideHand = on;
+  try {
+    fs.writeFileSync(streamFile(), JSON.stringify({ hideHand: on }));
+  } catch {
+    // preferenza non salvata: vale fino alla chiusura
+  }
+  push();
+  return streamHideHand;
 }
 /** Che cosa dice il gioco dei suoi file (Player.log): "on", "off" o null (0.8, o spenti da Koin). */
 function companionView() {
@@ -576,6 +618,8 @@ function state(): AppState {
       noticeSeen: scanPrefs.noticeSeen,
     },
     companion: companionView(),
+    live: open ? currentDeckView() : null,
+    stream: { hideHand: streamHideHand },
   };
 }
 
@@ -949,7 +993,7 @@ setInterval(() => {
   // le carte del tabellone, per le zone dell'estensione Twitch (14/10/2026): solo in partita
   // dalla v0.9 (Tracker V2.0) le carte a schermo con i loro rettangoli, dal gioco: tabellone, mano, magie; al posto
   // degli spazi dello scanner
-  const stream = v.live ? (streamState?.zones() ?? null) : null;
+  const stream = v.live ? (streamState?.zones({ hideHand: streamHideHand }) ?? null) : null;
   if (stream && v.live) {
     const locs = withLocationText(stream.locs, matchLog?.state?.locations ?? []);
     void livePusher.offer({ ...v, live: { ...v.live, board: null, hand: null, cards: stream.zones, aspect: stream.aspect, locs } }, liveUi());
@@ -957,7 +1001,7 @@ setInterval(() => {
   }
   const board = v.live?.inMatch && frames?.running ? frames.board() : null;
   // e le carte in mano con la loro posizione (domanda di Davdas: "perché non anche le carte in mano?")
-  const hand = v.live?.inMatch && frames?.running ? frames.hand() : null;
+  const hand = v.live?.inMatch && frames?.running && !streamHideHand ? frames.hand() : null;
   void livePusher.offer({ ...v, live: v.live ? { ...v.live, board, hand } : null }, liveUi());
 }, LIVE_MIN_MS);
 
@@ -1371,6 +1415,8 @@ function registerIpc() {
   ipcMain.handle("tracker:panel-custom", (e, c: unknown) => (fromOpenApp(e) ? setPanelCustom(c) : panelCustom));
   ipcMain.handle("tracker:panels-in-match", (e, on: unknown) => (fromOpenApp(e) ? setPanelsOnlyInMatch(on === true) : panelsOnlyInMatch));
   ipcMain.handle("tracker:panels-hide-stream", (e, on: unknown) => (fromOpenApp(e) ? setPanelsHideFromStream(on === true) : panelsHideFromStream));
+  ipcMain.handle("tracker:companion", (e, on: unknown) => (fromOpenApp(e) ? setCompanion(on === true) : companionOnPref));
+  ipcMain.handle("tracker:stream-hide-hand", (e, on: unknown) => (fromOpenApp(e) ? setStreamHideHand(on === true) : streamHideHand));
   ipcMain.handle("tracker:panels-graveyard", (e, on: unknown) => (fromOpenApp(e) ? setPanelsGraveyard(on === true) : panelsGraveyard));
   ipcMain.handle("deck:view", (e) => (fromDeck(e) && engineOn ? currentDeckView() : null));
   // la finestra del pannello alta come il suo contenuto (11/10/2026, Davdas: niente scorrimento); la larghezza la sceglie il giocatore
@@ -1497,6 +1543,7 @@ async function boot() {
   loadPanelPrefs();
   loadScanPrefs();
   loadCompanionPref();
+  loadStreamPref();
   applyCompanion();
   matchLog = new MatchLogWatcher(companionDirs());
   matchLog.on("ended", (st) => void onLogEnded(st));

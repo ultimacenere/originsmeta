@@ -45,6 +45,8 @@ export function scanFromLog(s: MatchLogState, nowMs: number): ScannedMatch {
     mana: { me: mana(me), opp: mana(opp) },
     direction: null,
     oppDrawn: oppDeckLeft === null ? null : Math.max(0, DECK_SIZE - oppDeckLeft),
+    // le carte prese al mulligan non hanno un `draw`: il conto del mazzo lo dà il gioco (19/11/2026)
+    deckLeft: s.deckLeft?.[me] ?? null,
     graveyard: { me: [...s.graveyard[me]], opp: [...s.graveyard[opp]] },
   };
 }

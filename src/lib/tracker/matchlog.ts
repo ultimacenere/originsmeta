@@ -226,6 +226,15 @@ export function applyEvent(prev: MatchLogState, e: LogEvent): MatchLogState {
       }
       break;
     }
+    case "mulligan": {
+      // le carte rimandate nel mazzo al mulligan (guida di Koin: "The cards you sent back", solo il mio posto, scritto
+      // quando comincia la fase dopo): escono dalle pescate, così il Deck tracker le conta di nuovo nel mazzo (19/11/2026)
+      const seat = seatOf(e.seat);
+      if (!me(seat) || !Array.isArray(e.cards)) break;
+      const back = new Set((e.cards as unknown[]).map((c) => cardOf(c)?.id).filter((id): id is number => typeof id === "number"));
+      if (back.size) s.drawn = s.drawn.filter((c) => !back.has(c.id));
+      break;
+    }
     case "place": {
       const c = cardOf(e.card);
       const seat = seatOf(e.seat);

@@ -38,4 +38,10 @@ describe("Deck tracker dal registro", () => {
     assert.equal(v.live?.opponent.legendary?.key, "C00118_MC");
     assert.deepEqual(v.live?.graveyard.opp.map((c) => c.key), ["C00118_MC"]);
   });
+  test("carte nel mio mazzo: il numero del gioco, anche dopo un mulligan (le carte prese al posto di quelle rimandate non hanno un draw)", () => {
+    assert.equal(scan.deckLeft, 19);
+    const lookup = (k: string) => ({ name: k, slug: null, mana: 1, type: "unit", legendary: k.endsWith("MC") });
+    const v = deckTrackerView({ activeDeck: null, matches: [], live: { scan, inMatch: true }, scanner: true, card: lookup as never, now: 0 });
+    assert.equal(v.live?.deckLeft, 19);
+  });
 });

@@ -99,6 +99,26 @@ describe("stato della partita", () => {
   test("cimiteri: i personaggi morti, anche creati; quello tornato dal cimitero esce", () => {
     assert.deepEqual(s.graveyard, [["C00304_MB"], ["C00118_MC"]]);
   });
+  test("mulligan: le carte rimandate nel mazzo non contano più come pescate; quelle dell'avversario si ignorano", () => {
+    const base = L.readMatchLog(lines.slice(0, 2) as never);
+    const drawn = L.readMatchLog(
+      [
+        { t: "draw", utc: null, seat: 0, card: { id: 1, key: "C00199_MB_V00000" } },
+        { t: "draw", utc: null, seat: 0, card: { id: 2, key: "C00002_MB_V00000" } },
+        { t: "draw", utc: null, seat: 0, card: { id: 3, key: "C00155_MB_V00000" } },
+      ],
+      base,
+    );
+    const after = L.readMatchLog(
+      [
+        { t: "mulligan", utc: null, seat: 1, cards: [{ id: 3, key: "C00155_MB_V00000" }] },
+        { t: "mulligan", utc: null, seat: 0, cards: [{ id: 2, key: "C00002_MB_V00000" }, { id: 9, key: null }] },
+        { t: "draw", utc: null, seat: 0, card: { id: 4, key: "C00021_MB_V00000" } },
+      ],
+      drawn,
+    );
+    assert.deepEqual(after.drawn.map((c) => c.id), [1, 3, 4]);
+  });
   test("il nome dell'avversario non entra nello stato", () => {
     assert.ok(!JSON.stringify(s).includes("0123456789abcdef"));
   });
