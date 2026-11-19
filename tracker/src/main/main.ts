@@ -103,6 +103,11 @@ const CAPTURE_SIZE = (process.argv.find((a) => a.startsWith("--capture-size="))?
 /** Screenshot di verifica dell'app sbloccata senza account: solo con --capture e mai nell'app impacchettata. */
 const CAPTURE_UPDATE = CAPTURE ? (process.argv.find((a) => a.startsWith("--capture-update="))?.slice("--capture-update=".length) ?? null) : null;
 const CAPTURE_UNLOCKED = Boolean(CAPTURE) && !app.isPackaged && process.argv.includes("--capture-unlocked");
+/**
+ * Demo senza account (19/11/2026, scripts/demo-match.mjs): `--demo-unlocked` sblocca il motore come se il collegamento
+ * fosse verificato, **solo fuori dall'app impacchettata** (npm start dal repository). L'app distribuita non lo legge mai.
+ */
+const DEMO_UNLOCKED = !app.isPackaged && process.argv.includes("--demo-unlocked");
 
 // la cartella dei dati è fissa (%APPDATA%\OriginsMeta Analytics), qualunque sia il nome dell'app: senza, col nome
 // "OriginsMeta Tracker" Electron userebbe %APPDATA%\OriginsMeta Tracker e il collegamento (chiave di safeStorage in
@@ -1029,7 +1034,7 @@ async function unlinkAccount() {
 /** Ricalcola il blocco e accende o spegne il motore di conseguenza. */
 function refreshAccess() {
   const now = Date.now();
-  access = CAPTURE_UNLOCKED
+  access = CAPTURE_UNLOCKED || DEMO_UNLOCKED
     ? { open: true, verifiedAt: new Date(now).toISOString(), graceUntil: new Date(now).toISOString() }
     : decideAccess({ linked: account.linked, unreadable: account.unreadable, notice, verifiedAt: account.verifiedAt, now });
   if (access.open && !engineOn) void startEngine();
@@ -1451,6 +1456,11 @@ function registerIpc() {
         // --capture-bottom: in fondo alla pagina; --capture-scroll=<px>: a un punto preciso. Poi un attimo per il ridisegno
         const at = process.argv.find((a) => a.startsWith("--capture-scroll="))?.slice("--capture-scroll=".length);
         const scroll = process.argv.includes("--capture-bottom") ? "document.body.scrollHeight" : at && /^\d{1,6}$/.test(at) ? at : null;
+        // --capture-no-tour: senza il tutorial del primo avvio (screenshot delle pagine; la scelta resta nella cartella dati)
+        if (process.argv.includes("--capture-no-tour")) {
+          await win!.webContents.executeJavaScript(`try { localStorage.setItem("originsmeta.tracker.tour.v2", "1") } catch {} document.getElementById("tour")?.replaceChildren()`);
+          await new Promise((r) => setTimeout(r, 200));
+        }
         if (scroll) {
           await win!.webContents.executeJavaScript(`window.scrollTo(0, ${scroll})`);
           await new Promise((r) => setTimeout(r, 500));

@@ -80,8 +80,14 @@ export function companionStatus(playerLog: string): { matchLog: CompanionState; 
 
 /* ---------- file system (processo principale) ---------- */
 
-/** Le cartelle dei dati del gioco: il gioco completo e il playtest (paths.ts), la prima che esiste per prima. */
-export function gameDataDirs(home: string, products: readonly string[]): string[] {
+/**
+ * Le cartelle dei dati del gioco: il gioco completo e il playtest (paths.ts), la prima che esiste per prima. Per le prove
+ * e la demo (scripts/demo-match.mjs): ORIGINSMETA_TRACKER_GAMEDATA (cartelle separate da `;`), così l'app non scrive
+ * CompanionFiles.ini nella cartella vera del gioco.
+ */
+export function gameDataDirs(home: string, products: readonly string[], env: Record<string, string | undefined> = process.env): string[] {
+  const fake = env.ORIGINSMETA_TRACKER_GAMEDATA?.split(path.delimiter).filter(Boolean);
+  if (fake?.length) return fake;
   return products.map((p) => path.join(home, "AppData", "LocalLow", "Koin Games", p));
 }
 
