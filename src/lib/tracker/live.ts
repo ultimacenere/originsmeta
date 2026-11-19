@@ -76,6 +76,11 @@ export type LiveState = {
     aspect?: number | null;
     /** dal 17/11/2026: i luoghi a schermo, con nome e testo dal registro della partita */
     locs?: StreamLoc[];
+    /**
+     * dal 19/11/2026 (gioco 0.9): la vita delle tre torri per lato, dal registro della partita (`towers` della fase;
+     * 20 all'inizio, 40 una torre rievocata). Facoltativo: senza, i pannelli non mostrano le torri.
+     */
+    towers?: { me: number[]; opp: number[] };
   } | null;
   ui?: LiveUi;
 };
@@ -99,6 +104,7 @@ export type LiveSource = {
     cards?: StreamZone[] | null;
     aspect?: number | null;
     locs?: StreamLoc[] | null;
+    towers?: { me: number[]; opp: number[] } | null;
   } | null;
 };
 
@@ -131,6 +137,7 @@ export function liveStateOf(view: LiveSource, ui?: LiveUi | null): LiveState {
           ...(l.hand ? { hand: l.hand.slice(0, 12).map(([k, x]) => [k, x] as [string, number]) } : {}),
           ...(l.cards ? { cards: l.cards.map((z) => [...z] as StreamZone), aspect: l.aspect ?? null } : {}),
           ...(l.locs && l.locs.length ? { locs: l.locs.map((z) => [...z] as StreamLoc) } : {}),
+          ...(l.towers && (l.towers.me.length || l.towers.opp.length) ? { towers: { me: l.towers.me.slice(0, TOWERS_MAX), opp: l.towers.opp.slice(0, TOWERS_MAX) } } : {}),
         }
       : null,
     ...(ui ? { ui } : {}),
@@ -138,6 +145,16 @@ export function liveStateOf(view: LiveSource, ui?: LiveUi | null): LiveState {
 }
 
 const bool = (b: unknown): b is boolean => typeof b === "boolean";
+/** Le torri per lato (19/11/2026): al massimo tre, vita intera da 0 a 99; altrimenti fuori. */
+const TOWERS_MAX = 3;
+function readTowers(raw: unknown): { me: number[]; opp: number[] } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const t = raw as Record<string, unknown>;
+  const side = (v: unknown) => (Array.isArray(v) && v.length <= TOWERS_MAX && v.every((n) => int(n, 0, 99)) ? (v as number[]) : null);
+  const me = side(t.me);
+  const opp = side(t.opp);
+  return me && opp && (me.length || opp.length) ? { me: [...me], opp: [...opp] } : null;
+}
 
 /** Le opzioni del personalizzato, se hanno la forma attesa (come `readCustom` dell'app). */
 function readLiveCustom(raw: unknown): LiveCustom | null {
@@ -241,6 +258,8 @@ export function parseLiveState(raw: unknown): LiveState | null {
     }
     const locs = l.locs === undefined ? null : readLiveLocs(l.locs);
     if (locs && locs.length) live.locs = locs;
+    const towers = readTowers(l.towers);
+    if (towers) live.towers = towers;
   }
   const ui = s.ui === undefined ? null : readLiveUi(s.ui);
   return { v: LIVE_STATE_VERSION, deck, live, ...(ui ? { ui } : {}) };

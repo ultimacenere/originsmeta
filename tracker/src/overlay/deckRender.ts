@@ -29,6 +29,7 @@ export const LABELS = {
     ofDeck: (n: number) => `of ${n}`,
     deckLeft: "In deck",
     life: "Barriers",
+    towers: "Towers",
     oppLeft: "Cards left",
     resize: "Drag to resize",
     spot: (opp: boolean) => (opp ? "Opponent panel" : "Deck tracker"),
@@ -55,6 +56,7 @@ export const LABELS = {
     ofDeck: (n: number) => `su ${n}`,
     deckLeft: "Nel mazzo",
     life: "Barriere",
+    towers: "Torri",
     oppLeft: "Carte rimanenti",
     resize: "Trascina per allargare",
     spot: (opp: boolean) => (opp ? "Pannello dell'avversario" : "Deck tracker"),
@@ -81,6 +83,7 @@ export const LABELS = {
     ofDeck: (n: number) => `de ${n}`,
     deckLeft: "En el mazo",
     life: "Barreras",
+    towers: "Torres",
     oppLeft: "Cartas restantes",
     resize: "Arrastra para cambiar el ancho",
     spot: (opp: boolean) => (opp ? "Panel del rival" : "Deck tracker"),
@@ -190,6 +193,23 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
    */
   const miniLogo = `<span class="om-word"><i class="om-mark" aria-hidden="true"></i>OriginsMeta</span>`;
 
+  /**
+   * Round e torri del lato del pannello (19/11/2026, Pierluigi: "aggiungi round e torri nei pannelli e su Twitch"): una
+   * fascia sotto la linguetta, solo durante la partita. Il round dal registro (o dallo scanner); le torri solo dal
+   * registro della v0.9, tre barre con la vita, in scala sulla vita più alta della partita (20 all'inizio, 40 rievocata).
+   */
+  function matchStrip(v: DeckTrackerView) {
+    const live = v.live;
+    if (!live) return "";
+    const round = live.round ? `<span class="mround">${esc(L.round(live.round))}</span>` : "";
+    const list = live.towers ? live.towers[view] : [];
+    const max = Math.max(20, ...(live.towers ? [...live.towers.me, ...live.towers.opp] : []));
+    const towers = list.length
+      ? `<span class="mtowers" title="${esc(L.towers)}">${list.map((h) => `<span class="tw"><i data-w="${Math.round((Math.min(h, max) / max) * 100)}"></i><b>${h}</b></span>`).join("")}</span>`
+      : "";
+    return round || towers ? `<div class="mstrip${view === "opp" ? " is-opp" : ""}">${round}${towers}</div>` : "";
+  }
+
   /** Le carte del mio mazzo nei template nuovi: la Leggendaria per prima, poi le 12 per costo. */
   function myCards(v: DeckTrackerView, zoom: string) {
     const leg = v.deck?.legendary ?? null;
@@ -216,7 +236,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       view === "opp" ? `${oppCards(v)}${seen ? "" : `<li class="swait">${esc(L.oppWaiting)}</li>`}`
       : v.deck ? myCards(v, zoom)
       : `<li class="swait">${esc(L.choose)}</li>`;
-    return `<div class="tab stab">${tabContent()}</div><ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
+    return `<div class="tab stab">${tabContent()}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
   }
 
   /** La Leggendaria a fascia, come le righe del deck builder del sito (illustrazione da `--row-art`, vedi `paint`). */
@@ -242,7 +262,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       const total = (v.deck.legendary?.copies ?? 0) + v.deck.cards.reduce((n, c) => n + c.copies, 0);
       body = `${v.deck.legendary ? legBand(v.deck.legendary, true, Boolean(live), zoom) : ""}<ul class="cgrid">${v.deck.cards.map((c) => myCard(c, Boolean(live))).join("")}</ul>${deckLeftStat(live?.deckLeft ?? null, total)}`;
     } else body = `<p class="muted pad">${esc(L.choose)}</p>`;
-    return `<div class="tab ctab">${tabContent()}</div>${body}${graveSection(v)}${fine}${grip}`;
+    return `<div class="tab ctab">${tabContent()}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
   }
 
   /** Una carta in riga, "solo nomi" del personalizzato: gemma del mana, nome, copie rimaste (le mie) o viste (dell'avversario). */
@@ -286,7 +306,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       if (c.me.life) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
     } else waiting = `<p class="muted pad">${esc(L.choose)}</p>`;
     const list = items.length ? `<ul class="${names ? "nlist" : "cgrid"} ccards">${items.join("")}</ul>` : "";
-    return `<div class="chead">${miniLogo}${close}</div><div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
+    return `<div class="chead">${miniLogo}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
   }
 
   /**

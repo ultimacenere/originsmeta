@@ -351,3 +351,12 @@ body.spot.layout-custom .dt.panel-x { animation: spot-pulse 1.1s ease-in-out inf
   --body: "OM Panel", "Montserrat", "Manrope", "Segoe UI", system-ui, sans-serif;
   --mono: "OM Panel UI", "Oswald", "JetBrains Mono", system-ui, sans-serif;
 }
+
+/* round e torri del lato del pannello (19/11/2026): fascia sotto la linguetta, solo in partita */
+.mstrip { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 4px 8px; background: var(--field-box, rgba(22, 31, 60, 0.92)); border: 1px solid var(--field-edge, rgba(18, 105, 122, 0.95)); border-radius: 6px; corner-shape: bevel; }
+.mround { font-family: var(--display); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #e8f6ff; white-space: nowrap; }
+.mtowers { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.tw { position: relative; height: 13px; background: rgba(255, 255, 255, 0.08); border-radius: 2px; overflow: hidden; }
+.tw i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #1d8fd6, #78fcff); }
+.mstrip.is-opp .tw i { background: linear-gradient(90deg, #c8264b, #ff8a5c); }
+.tw b { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-weight: 600; font-size: 0.62rem; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }

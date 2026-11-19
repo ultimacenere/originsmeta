@@ -110,6 +110,16 @@ describe("stile dei pannelli dell'app nello stato (14/10/2026)", () => {
     bad.live.board[0] = "<x>";
     assert.equal(parseLiveState(bad)?.live?.board, undefined);
   });
+  test("torri (19/11/2026): passano e tornano uguali; una forma sbagliata si lascia fuori", () => {
+    const s = liveStateOf({ ...view, live: { ...view.live!, towers: { me: [14, 15, 20], opp: [2, 40, 4] } } });
+    assert.deepEqual(parseLiveState(JSON.parse(JSON.stringify(s))), s);
+    assert.deepEqual(s.live?.towers, { me: [14, 15, 20], opp: [2, 40, 4] });
+    const bad = JSON.parse(JSON.stringify(s));
+    bad.live.towers.opp = [1, 2, 3, 4];
+    const back = parseLiveState(bad);
+    assert.equal(back?.live?.towers, undefined);
+    assert.equal(back?.live?.round, s.live?.round);
+  });
   test("uno stile malformato si lascia fuori, il resto resta", () => {
     const s = JSON.parse(JSON.stringify(liveStateOf(withExtra, ui)));
     s.ui.template = "altro";

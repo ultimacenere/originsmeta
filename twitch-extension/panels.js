@@ -44,6 +44,15 @@
   };
   var int = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
   var bool = (b) => typeof b === "boolean";
+  var TOWERS_MAX = 3;
+  function readTowers(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const t = raw;
+    const side = (v) => Array.isArray(v) && v.length <= TOWERS_MAX && v.every((n) => int(n, 0, 99)) ? v : null;
+    const me = side(t.me);
+    const opp = side(t.opp);
+    return me && opp && (me.length || opp.length) ? { me: [...me], opp: [...opp] } : null;
+  }
   function readLiveCustom(raw) {
     const c = raw;
     if (!c || typeof c !== "object") return null;
@@ -138,6 +147,8 @@
       }
       const locs = l.locs === void 0 ? null : readLiveLocs(l.locs);
       if (locs && locs.length) live.locs = locs;
+      const towers = readTowers(l.towers);
+      if (towers) live.towers = towers;
     }
     const ui = s.ui === void 0 ? null : readLiveUi(s.ui);
     return { v: LIVE_STATE_VERSION, deck, live, ...ui ? { ui } : {} };
@@ -157,6 +168,7 @@
       ofDeck: (n) => `of ${n}`,
       deckLeft: "In deck",
       life: "Barriers",
+      towers: "Towers",
       oppLeft: "Cards left",
       resize: "Drag to resize",
       spot: (opp) => opp ? "Opponent panel" : "Deck tracker",
@@ -183,6 +195,7 @@
       ofDeck: (n) => `su ${n}`,
       deckLeft: "Nel mazzo",
       life: "Barriere",
+      towers: "Torri",
       oppLeft: "Carte rimanenti",
       resize: "Trascina per allargare",
       spot: (opp) => opp ? "Pannello dell'avversario" : "Deck tracker",
@@ -209,6 +222,7 @@
       ofDeck: (n) => `de ${n}`,
       deckLeft: "En el mazo",
       life: "Barreras",
+      towers: "Torres",
       oppLeft: "Cartas restantes",
       resize: "Arrastra para cambiar el ancho",
       spot: (opp) => opp ? "Panel del rival" : "Deck tracker",
@@ -268,6 +282,15 @@
       return `<section class="grave" title="${esc(view === "opp" ? L.graveTipOpp : L.graveTip)}"><div class="ghead">${graveIcon}<span>${esc(L.graveyard)}</span><b>${total}</b></div>${list.length ? items : ""}</section>`;
     }
     const miniLogo = `<span class="om-word"><i class="om-mark" aria-hidden="true"></i>OriginsMeta</span>`;
+    function matchStrip(v) {
+      const live = v.live;
+      if (!live) return "";
+      const round = live.round ? `<span class="mround">${esc(L.round(live.round))}</span>` : "";
+      const list = live.towers ? live.towers[view] : [];
+      const max = Math.max(20, ...live.towers ? [...live.towers.me, ...live.towers.opp] : []);
+      const towers = list.length ? `<span class="mtowers" title="${esc(L.towers)}">${list.map((h) => `<span class="tw"><i data-w="${Math.round(Math.min(h, max) / max * 100)}"></i><b>${h}</b></span>`).join("")}</span>` : "";
+      return round || towers ? `<div class="mstrip${view === "opp" ? " is-opp" : ""}">${round}${towers}</div>` : "";
+    }
     function myCards(v, zoom) {
       const leg = v.deck?.legendary ?? null;
       const live = Boolean(v.live);
@@ -284,7 +307,7 @@
     function stripPanel(v, zoom, grip, fine) {
       const seen = v.live?.opponent.seen.length ?? 0;
       const row = view === "opp" ? `${oppCards(v)}${seen ? "" : `<li class="swait">${esc(L.oppWaiting)}</li>`}` : v.deck ? myCards(v, zoom) : `<li class="swait">${esc(L.choose)}</li>`;
-      return `<div class="tab stab">${tabContent()}</div><ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
+      return `<div class="tab stab">${tabContent()}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
     }
     function legBand(c, mine, live, zoom = "") {
       if (!c) return `<div class="legband unknown"><span class="ngem">?</span><span class="lb-name">${esc(L.legendary)}</span></div>`;
@@ -306,7 +329,7 @@
         const total = (v.deck.legendary?.copies ?? 0) + v.deck.cards.reduce((n, c) => n + c.copies, 0);
         body = `${v.deck.legendary ? legBand(v.deck.legendary, true, Boolean(live), zoom) : ""}<ul class="cgrid">${v.deck.cards.map((c) => myCard(c, Boolean(live))).join("")}</ul>${deckLeftStat(live?.deckLeft ?? null, total)}`;
       } else body = `<p class="muted pad">${esc(L.choose)}</p>`;
-      return `<div class="tab ctab">${tabContent()}</div>${body}${graveSection(v)}${fine}${grip}`;
+      return `<div class="tab ctab">${tabContent()}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
     }
     function nameRow(c, mine, live, cls = "") {
       const left = mine ? live ? Math.max(0, c.copies - c.drawn) : c.copies : c.copies;
@@ -345,7 +368,7 @@
         if (c.me.life) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
       } else waiting = `<p class="muted pad">${esc(L.choose)}</p>`;
       const list = items.length ? `<ul class="${names ? "nlist" : "cgrid"} ccards">${items.join("")}</ul>` : "";
-      return `<div class="chead">${miniLogo}${close}</div><div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
+      return `<div class="chead">${miniLogo}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
     }
     function paint(root, layout, v, zoom) {
       const shape = shapeOf(layout, view);
@@ -504,6 +527,8 @@
           legendary: live.opp.legendary ? deckCard(table, live.opp.legendary, 1, 1, 1) : null,
           seen: live.opp.seen.map(([k, n]) => deckCard(table, k, n, n, n))
         },
+        // le torri dal registro della v0.9 (19/11/2026)
+        ...live.towers ? { towers: live.towers } : {},
         // i cimiteri (05/11/2026) non arrivano ancora all'estensione: lo stato dal vivo non li porta
         graveyard: { me: [], opp: [] }
       } : null,
