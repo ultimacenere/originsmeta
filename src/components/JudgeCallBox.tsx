@@ -36,7 +36,6 @@ export function JudgeCallBox({ matchId, mode, initial, open, callerName, labels:
   const wait = now === null ? 0 : judgeCallWait(call, now);
   const time = (iso: string) => (mounted ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso)) : "");
 
-  if (mode === "staff" && !call) return null;
   if (mode === "player" && !open && !call) return null;
 
   const doCall = () =>
@@ -63,7 +62,7 @@ export function JudgeCallBox({ matchId, mode, initial, open, callerName, labels:
       router.refresh();
     });
 
-  const tone = openCall ? "border-bad" : "";
+  const tone = openCall ? "border-bad" : mode === "staff" ? "!py-3" : "";
   return (
     <section className={`card-night p-4 ${tone}`} aria-live="polite">
       {mode === "staff" ? (
