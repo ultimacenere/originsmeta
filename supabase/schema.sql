@@ -6308,7 +6308,7 @@ begin
   if target is null then raise exception 'user_not_found'; end if;
   if target = t.organizer then raise exception 'already_staff'; end if;
   -- 27/11/2026: anche un iscritto può fare l'arbitro, lo decide l'organizzatore
-  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 10 then raise exception 'too_many_judges'; end if;
+  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 20 then raise exception 'too_many_judges'; end if;
   insert into public.tournament_judges (tournament_id, user_id, added_by) values (tid, target, auth.uid()) on conflict (tournament_id, user_id) do nothing;
 end $$;
 revoke all on function public.add_judge(uuid, text) from public, anon;

@@ -15,7 +15,7 @@ export const CHECKIN_CLOSES_MINUTES = 5;
 /** Minuti di assenza ammessi (vincolo tournaments_no_show_minutes_check); 15 è la scelta del torneo di ottobre. */
 export const NO_SHOW_RANGE = { min: 5, max: 60, default: 15 } as const;
 /** Arbitri per torneo al massimo (add_judge). */
-export const MAX_JUDGES = 10;
+export const MAX_JUDGES = 20;
 /** Un referto senza conferma da più di tanti minuti finisce nella coda "Da sistemare". */
 export const STALE_REPORT_MINUTES = 5;
 /** Una partita pronta da più di tanti minuti senza risultato finisce nella coda (un turno dura circa un'ora). */
