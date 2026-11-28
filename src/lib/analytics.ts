@@ -143,6 +143,8 @@
  *                         di una scheda carta (27/10/2026; card dal 02/11/2026;
  *                         le visite alla landing sono le pagine viste
  *                         di /xx/kickstarter)
+ *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider)
+ *                         home, verso omnimeta.shop/login (28/11/2026)
  *     creator_apply_click clic su "Chiedi il ruolo Creator" della pagina      placement (hero | join | twitch: il passo
  *                         /for-creators (30/10/2026; apre la casella dello staff     zero della pagina /twitch, 12/11/2026)
  *                         con la richiesta già scritta: il messaggio inviato è message_sent)
@@ -314,6 +316,7 @@ export type EventParams = {
   analytics_download: { placement: "top" | "install" | "twitch" };
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
+  shop_click: { placement: "slider" };
   creator_apply_click: { placement: string };
   creator_kit_download: { file: string; placement: string };
   for_creators_open: { placement: ForCreatorsPlacement };
@@ -385,6 +388,7 @@ export const VERCEL_PROPS = {
   analytics_download: ["placement"],
   kickstarter_click: ["placement"],
   kickstarter_landing_open: ["placement"],
+  shop_click: ["placement"],
   creator_apply_click: ["placement"],
   creator_kit_download: ["file", "placement"],
   for_creators_open: ["placement"],
