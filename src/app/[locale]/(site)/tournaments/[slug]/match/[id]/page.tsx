@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
 import { currentUser } from "@/lib/supabase/server";
-import { getFormatOptions, getMatch, getStageOptions, getTournament, listLegendaries, listMatchBans, listMatchSideSwaps, listMatches, listMessages, listPlayers, listSideboards, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
+import { getFormatOptions, getJudgeCall, getMatch, getStageOptions, getTournament, listLegendaries, listMatchBans, listMatchSideSwaps, listMatches, listMessages, listPlayers, listSideboards, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
 import { loadPublicTournament } from "@/lib/tournament/pageData";
 import { isStagedFormat } from "@/lib/tournament/formats";
 import { formatMatchName, formatView } from "@/lib/tournament/formatView";
@@ -21,6 +21,8 @@ import { decodeOmCode } from "@/lib/deckcode";
 import { getCard } from "@/lib/data/cards";
 import { CardChip } from "@/components/CardChip";
 import { MatchRoom } from "@/components/MatchRoom";
+import { JudgeCallBox } from "@/components/JudgeCallBox";
+import { judgeCallLabels } from "@/lib/tournament/judgeCall";
 import { withCarriedParams } from "@/lib/analytics";
 
 type Params = Promise<{ locale: string; slug: string; id: string }>;
@@ -72,7 +74,7 @@ export default async function MatchPage({ params, searchParams }: { params: Para
   if (side === null && staff !== true) redirect(withCarriedParams(back, await searchParams));
 
   const staged = isStagedFormat(t.format);
-  const [players, decks, legendaries, allMatches, messages, screensA, screensB, stages, bans, fo, sides, sideSwaps] = await Promise.all([
+  const [players, decks, legendaries, allMatches, messages, screensA, screensB, stages, bans, fo, sides, sideSwaps, judgeCall] = await Promise.all([
     pub ? pub.players : listPlayers(t.id, supabase),
     listVisibleDecks(t.id, supabase),
     listLegendaries(t.id, supabase),
@@ -88,6 +90,8 @@ export default async function MatchPage({ params, searchParams }: { params: Para
     pub ? pub.core.formatOptions : getFormatOptions(supabase, t.id),
     listSideboards(supabase, t.id),
     listMatchSideSwaps(supabase, match.id),
+    // 28/11/2026: chiamata dell'arbitro (lettura che regge il database non ancora migrato)
+    getJudgeCall(supabase, match.id),
   ]);
   const sl = stageLabels[locale];
   const fl = formatLabels[locale];
@@ -195,6 +199,19 @@ export default async function MatchPage({ params, searchParams }: { params: Para
         {x.deckModes[t.deck_mode]} · {bestOfLabel(x, matchBestOf(t.best_of, t.final_best_of, match.round, rounds))}
         {isFinal ? ` · ${l.finalNote}` : ""}
       </p>
+
+      {/* 28/11/2026 (Harvest Bowl): «Chiama un arbitro» per i giocatori, la chiamata aperta per lo staff */}
+      <div className="mt-4">
+        <JudgeCallBox
+          matchId={match.id}
+          mode={side ? "player" : "staff"}
+          initial={judgeCall}
+          open={Boolean(side) && t.status === "running" && bothPlayers}
+          callerName={judgeCall?.caller ? (nameOf.get(judgeCall.caller) ?? null) : null}
+          labels={judgeCallLabels[locale]}
+          errors={{ ...(x.errors as Record<string, string>), ...extraErrors }}
+        />
+      </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {deckBlock(match.player_a, side === "a" ? l.yourDecks : side === "b" ? l.opponentDecks : names.a)}

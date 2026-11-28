@@ -13,6 +13,7 @@ import { decksRequired } from "./types";
 import { notifyIfStarted, notifyMatchResult, notifyTournamentCreated, notifyTournamentFinished } from "./notify";
 import { STAGE_RPC_ERRORS } from "./stageLabels";
 import { FORMAT_RPC_ERRORS } from "./formatLabels";
+import { JUDGE_RPC_ERRORS, cleanJudgeNote } from "./judgeCall";
 import { sideboardProblem, swapsProblem, type SideSwap } from "./formats";
 import { getCard } from "@/lib/data/cards";
 
@@ -89,6 +90,8 @@ const RPC_ERRORS = [
   ...STAGE_RPC_ERRORS,
   // 09/11/2026, blocco SVIZZERA, GIRONI E SIDEBOARD (dopo gli altri: "bad_side_swap" non contiene "bad_swap")
   ...FORMAT_RPC_ERRORS,
+  // 28/11/2026, blocco CHIAMATA DELL'ARBITRO
+  ...JUDGE_RPC_ERRORS,
 ];
 function rpcError(e: { message?: string } | null | undefined): string {
   const m = e?.message ?? "";
@@ -282,6 +285,28 @@ export async function sendMessage(matchId: string, body: string): Promise<Simple
   if (!supabase) return { error: "disabled" };
   if (!user) return { error: "notLoggedIn" };
   const { error } = await supabase.rpc("send_message", { mid: matchId, body: clean });
+  if (error) return { error: rpcError(error) };
+  return { ok: true };
+}
+
+/** Chiamata dell'arbitro dalla stanza della partita (28/11/2026): solo i due giocatori, a torneo in corso (lo decide judge_call). */
+export async function callJudge(matchId: string, note: string): Promise<Simple & { at?: string }> {
+  if (!UUID.test(matchId)) return { error: "not_found" };
+  const { supabase, user } = await currentUser();
+  if (!supabase) return { error: "disabled" };
+  if (!user) return { error: "notLoggedIn" };
+  const { data, error } = await supabase.rpc("judge_call", { mid: matchId, p_note: cleanJudgeNote(note) ?? "" });
+  if (error) return { error: rpcError(error) };
+  return { ok: true, at: typeof data === "string" ? data : new Date().toISOString() };
+}
+
+/** Chiamata gestita (organizzatore, arbitri, admin: lo decide judge_call_close). */
+export async function closeJudgeCall(matchId: string): Promise<Simple> {
+  if (!UUID.test(matchId)) return { error: "not_found" };
+  const { supabase, user } = await currentUser();
+  if (!supabase) return { error: "disabled" };
+  if (!user) return { error: "notLoggedIn" };
+  const { error } = await supabase.rpc("judge_call_close", { mid: matchId });
   if (error) return { error: rpcError(error) };
   return { ok: true };
 }
