@@ -450,9 +450,11 @@ Twitch chiesta dagli streamer (docs/twitch.md).
   `src/app/api/tracker/link/route.ts` (POST codice → token, DELETE scollega) e `src/app/api/tracker/sync/route.ts`
   (POST partite: `isUpload`, poi patch e archetipo con `enrich.ts`, poi `tracker_submit`). Prima della migrazione
   rispondono 503 "unavailable" (verificato il 30/09 sul server locale).
-- **Pagina** `/[locale]/account/tracker` (privata, dinamica, noindex, nel matcher di `src/proxy.ts`): codice
-  (`TrackerCodeBox`), PC collegati con "Scollega", statistiche personali (totali, mazzi per lista esatta, contro le
-  Leggendarie, ultime 20 partite con la patch), "Cancella tutte le mie partite". Azioni in
+- **Pagina** `/[locale]/account/tracker` (privata, dinamica, noindex, nel matcher di `src/proxy.ts`): dal 29/11/2026 solo
+  l'app: passi con il codice (`TrackerCodeBox`) dentro il passo, PC collegati con "Scollega", "Cancella tutte le mie
+  partite". Le statistiche personali (totali, mazzi per lista esatta con la pagella sui numeri di tutti, contro le
+  Leggendarie, ultime 20 partite) sono in «I miei numeri», `/[locale]/account/stats` (README, "Area account rifatta e
+  «I miei numeri»"); il codice per l'estensione Twitch in `/[locale]/account/twitch`. Azioni in
   `src/lib/community/trackerActions.ts`, letture in `trackerQueries.ts`, testi EN/IT/ES in `src/lib/trackerLabels.ts`.
 - **In /account** il riquadro "OriginsMeta Tracker" si vede solo a Staff e admin finché l'app non si scarica
   (`TRACKER_ACCOUNT_LINK_PUBLIC` in `trackerLabels.ts`, da accendere al lancio insieme al testo `beta`).

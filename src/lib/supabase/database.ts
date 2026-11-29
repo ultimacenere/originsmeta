@@ -1284,6 +1284,13 @@ export type Database = {
       steam_link_claim: { Args: { p_key: string; p_steam_id: string }; Returns: string };
       /** scollega il proprio account Steam: ok, none, steam_only */
       steam_link_remove: { Args: Record<string, never>; Returns: string };
+      /* numeri del Tracker sulla pagina pubblica (29/11/2026, blocco NUMERI DEL TRACKER IN PUBBLICO) */
+      /** l'iscritto della sessione accende (true) o spegne (false) i suoi numeri pubblici: il valore salvato */
+      tracker_public_set: { Args: { p_on: boolean }; Returns: boolean };
+      /** l'iscritto della sessione li ha accesi? */
+      tracker_public_mine: { Args: Record<string, never>; Returns: boolean };
+      /** partite e vittorie per patch e Leggendaria di un profilo, solo se lui le mostra (nessuna riga altrimenti) */
+      profile_tracker_public: { Args: { pid: string }; Returns: { patch: string | null; legendary: string | null; games: number; wins: number }[] };
       /** eventi della community (10/11/2026): pagina e overlay, senza i talent da svelare né codici; null se l'evento non c'è */
       community_event_public: { Args: { p_slug: string }; Returns: unknown };
       /** la regia (link della regia o staff): tutto l'evento, link dei mod, conteggi dei codici, chi ha riscattato */

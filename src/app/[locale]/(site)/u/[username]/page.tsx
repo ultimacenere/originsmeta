@@ -7,7 +7,7 @@ import { formatDate, href, siteUrl, type Locale } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
 import { archetypeLabels } from "@/lib/data/decks";
 import { badgePill, badgeStyle } from "@/lib/cardArt";
-import { getCard, getCardByKey, patchAt, patchLabel, type Card } from "@/lib/data/cards";
+import { getCard, getCardByKey, patchAt, patchLabel, type Card, type PatchId } from "@/lib/data/cards";
 import { authors } from "@/lib/data/authors";
 import { getProfileByUsername, listDecksByOwner, profileMovedTo } from "@/lib/community/queries";
 import { countEntries, listPublicTierLists } from "@/lib/community/tierlists";
@@ -64,6 +64,11 @@ import { CardArt, Interval, Star } from "@/components/analytics/parts";
 import { listTotals, mostUsedLegendary, vsMeta, VS_MIN_GAMES } from "@/lib/profileOnda";
 import { fillOnda, ondaLabels, pluralOnda } from "@/lib/profileOndaLabels";
 import { ProfileDeckBoard, type BoardRow } from "@/components/profile/ProfileDeckBoard";
+import { readProfileTrackerPublic } from "@/lib/community/trackerPublic";
+import { publicSummary } from "@/lib/tracker/myDecks";
+import { myStatsLabels } from "@/lib/myStatsLabels";
+import { SECTION_PATCHES } from "@/lib/community/analyticsSections";
+import { ProfileInGame } from "@/components/profile/ProfileInGame";
 import "@/components/profile/onda.css";
 
 type Params = Promise<{ locale: string; username: string }>;
@@ -110,6 +115,8 @@ const loadProfile = cache(async (username: string) => {
     showcaseRole ? readPublicStats(profile.id) : Promise.resolve(null),
     // numeri del Tracker della patch (In onda, 27/11/2026): facoltativi, un errore non deve far cadere il profilo
     readWinrate().catch(() => null),
+    // le SUE partite del Tracker, solo se ha scelto di mostrarle da «I miei numeri» (29/11/2026): facoltative anche loro
+    readProfileTrackerPublic(profile.id).catch(() => null),
   ]);
   // `extras` si aspetta anche se le letture qui sotto lanciano: niente promesse rifiutate senza nessuno che le ascolti
   extras.catch(() => undefined);
@@ -130,9 +137,10 @@ const loadProfile = cache(async (username: string) => {
     decks.map((deck) => deck.slug),
     profile.username,
   );
-  const [comics, showcase, vetrina, publicStats, winrate] = await extras;
+  const [comics, showcase, vetrina, publicStats, winrate, trackerRows] = await extras;
   const stats = winrate && winrate.status === "ok" ? winrate.data : null;
-  return { profile, decks, tierLists, guides, name, facts, editorial, comics, showcase, showcaseRole, vetrina, publicStats, stats };
+  const inGame = trackerRows && trackerRows.length ? publicSummary(trackerRows, SECTION_PATCHES) : null;
+  return { profile, decks, tierLists, guides, name, facts, editorial, comics, showcase, showcaseRole, vetrina, publicStats, stats, inGame };
 });
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -193,7 +201,7 @@ export default async function PublicProfilePage({ params }: { params: Params }) 
     if (moved) permanentRedirect(href(locale, `/u/${moved}`));
     notFound();
   }
-  const { profile, decks, tierLists, guides, name, editorial, showcase, showcaseRole, vetrina, publicStats, stats } = data;
+  const { profile, decks, tierLists, guides, name, editorial, showcase, showcaseRole, vetrina, publicStats, stats, inGame } = data;
   const O = ondaLabels[locale];
   // fumetti pubblicati (pacchetto FUMETTI, 29/09/2026): solo mostrati, non contano per l'indicizzazione del profilo
   const comics = comicFeedCards(data.comics, locale, supabaseUrl, authorName);
@@ -439,6 +447,16 @@ export default async function PublicProfilePage({ params }: { params: Params }) 
           ) : null}
         </div>
       </section>
+
+      {/* ---------- le sue partite del Tracker: solo se ha scelto di mostrarle (29/11/2026, «I miei numeri») ---------- */}
+      {inGame && inGame.patches.length ? (
+        <section className="an-band an-band--felt" aria-labelledby="profile-ingame">
+          <div className="an-wrap">
+            <SecHead num={++sec} id="profile-ingame" title={fillOnda(myStatsLabels[locale].public.title, { name })} meta={`${d.common.patch} ${patchLabel(inGame.patches[0].patch as PatchId, locale)}`} />
+            <ProfileInGame summary={inGame} name={name} locale={locale} />
+          </div>
+        </section>
+      ) : null}
 
       {/* ---------- 2. i suoi mazzi, dal Tracker quando ci sono partite ---------- */}
       {rows.length ? (

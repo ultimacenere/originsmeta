@@ -16,8 +16,11 @@ export const TWITCH_SETUP_PATH = "/twitch";
 // La scheda dell'estensione su Twitch, dove si preme "Installa", è `TWITCH_EXTENSION_URL` di forCreators.ts (la stessa delle
 // guide di /for-creators): la pagina la prende da lì.
 
-/** Dove si creano i due codici (quello dell'app e quello per Twitch): la pagina Tracker dell'account. */
+/** Dove si crea il codice dell'app: la pagina Tracker dell'account. */
 export const TRACKER_ACCOUNT_PATH = "/account/tracker";
+
+/** Dove si crea il codice per l'estensione Twitch: dal 29/11/2026 la pagina Twitch dell'account, separata da quella dell'app. */
+export const TWITCH_ACCOUNT_PATH = "/account/twitch";
 
 /** Tutte le guide passo passo, con le immagini e il "se non funziona": la sezione degli strumenti di /for-creators. */
 export const FULL_GUIDES_PATH = "/for-creators#tools";

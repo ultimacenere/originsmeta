@@ -15,6 +15,9 @@ type Props = {
   /** i mazzi pubblicati e nascosti dell'utente (non le bozze private) */
   decks: CommunityDeck[];
   locale: Locale;
+  /** ancora e titolo della sezione: dal 29/11/2026 il pannello sta in «I miei numeri» (/account/stats#deck-stats) */
+  id?: string;
+  title?: string;
 };
 
 /**
@@ -27,7 +30,7 @@ type Props = {
  * telefono. Non compare a chi non ha mazzi (e non è dello staff). La riga "Clic sui link" compare dal primo clic (le
  * Risorse del mazzo e i canali dell'autore accanto al nome, pacchetti VIDEO e CREATOR): una riga sempre a zero confonde.
  */
-export async function DeckStatsPanel({ supabase, userId, decks, locale }: Props) {
+export async function DeckStatsPanel({ supabase, userId, decks, locale, id = "stats", title }: Props) {
   const L = deckStatsLabels[locale];
   const periods = { d7: L.d7, d30: L.d30, total: L.total };
   const ids = decks.map((d) => d.id);
@@ -49,9 +52,9 @@ export async function DeckStatsPanel({ supabase, userId, decks, locale }: Props)
   const ordered = [...decks].sort((a, b) => (per.get(b.id)?.views.d30 ?? 0) - (per.get(a.id)?.views.d30 ?? 0) || a.name.localeCompare(b.name, locale));
 
   return (
-    <section id="stats" className="mt-12 scroll-mt-24" aria-labelledby="deck-stats-panel-title">
+    <section id={id} className="mt-12 scroll-mt-24" aria-labelledby="deck-stats-panel-title">
       <h2 id="deck-stats-panel-title" className="t-section">
-        {L.title}
+        {title ?? L.title}
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-chalk-muted">{L.intro}</p>
 

@@ -27,6 +27,8 @@ function localeOf(fd: FormData): Locale {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const trackerPath = (locale: Locale, query: string, anchor: string) => `/${locale}/account/tracker?${query}#${anchor}`;
+/** dal 29/11/2026 l'estensione Twitch ha la sua pagina (/account/twitch), separata da quella dell'app */
+const twitchPath = (locale: Locale, query: string) => `/${locale}/account/twitch?${query}#extension`;
 
 /** Per `useActionState`: lo stato di prima non serve, ogni clic crea un codice nuovo. */
 export async function createTrackerCode(): Promise<TrackerCodeState> {
@@ -92,5 +94,5 @@ export async function unlinkTwitch(formData: FormData): Promise<void> {
   if (!supabase || !user) redirect(`/${locale}/login`);
   const { error } = await supabase.rpc("twitch_unlink");
   if (error) console.error("[twitch-ext] scollegamento:", error.message);
-  redirect(trackerPath(locale, error ? "error=twitch" : "done=twitch", "twitch"));
+  redirect(twitchPath(locale, error ? "error=twitch" : "done=twitch"));
 }

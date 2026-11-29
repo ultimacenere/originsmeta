@@ -126,7 +126,7 @@ export const zhCn: ForCreatorsLabels = {
           },
           { text: "在 Creator Dashboard → Extensions → My Extensions 中，在 OriginsMeta Deck tracker 上按“Activate”，选择“Set as Overlay 1”。" },
           { text: "按扩展的齿轮图标打开其配置页面。保持该页面打开。" },
-          { text: "在另一个标签页中打开你账号的 Tracker 页面，在“Twitch 扩展”框中按“生成 Twitch 代码”。", link: { label: "生成代码", path: "/account/tracker" } },
+          { text: "在另一个标签页中打开你账号的 Twitch 页面，按“生成 Twitch 代码”。", link: { label: "生成代码", path: "/account/twitch" } },
           { text: "回到 Twitch，输入代码并按“Link”。然后选择观众看到卡组的方式：“Like the app”（与 Tracker 相同的面板）或“Tab”（观众需要时打开的小标签）。" },
           { text: "开始直播，并在游戏时保持 OriginsMeta Tracker 打开。" },
         ],

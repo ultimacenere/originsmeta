@@ -16,6 +16,7 @@ import {
   SETUP_CONTACTS,
   SITE_STEPS,
   TRACKER_ACCOUNT_PATH,
+  TWITCH_ACCOUNT_PATH,
   TWITCH_SETUP_IMAGE,
   TWITCH_SETUP_PATH,
   TWITCH_STEPS,
@@ -84,6 +85,7 @@ export default async function TwitchSetupPage({ params }: { params: LocaleParams
   const dl = analyticsLabels[locale].download;
   const size = imageSizeOf(TWITCH_SETUP_IMAGE) ?? { width: 1600, height: 900 };
   const codeHref = href(locale, TRACKER_ACCOUNT_PATH);
+  const twitchCodeHref = href(locale, TWITCH_ACCOUNT_PATH);
   const link = "link-mint whitespace-nowrap font-bold";
 
   const buttons: Partial<Record<SetupStepId, ReactNode>> = {
@@ -101,7 +103,7 @@ export default async function TwitchSetupPage({ params }: { params: LocaleParams
       </Link>
     ),
     connect: (
-      <Link href={codeHref} prefetch={false} className={link} {...twitchSetupTrack("twitch_code")}>
+      <Link href={twitchCodeHref} prefetch={false} className={link} {...twitchSetupTrack("twitch_code")}>
         {L.twitch.codeLink}
       </Link>
     ),

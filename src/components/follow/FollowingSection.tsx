@@ -29,19 +29,15 @@ export async function FollowingSection({ locale, supabase, userId }: { locale: L
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="t-section">{L.title}</h2>
         <Link href={href(locale, "/creators")} className="btn btn-ink text-xs">
-          {L.browse} →
+          {L.browse}
         </Link>
       </div>
       <p className="mt-2 max-w-2xl text-sm text-chalk-muted">{L.intro}</p>
 
       {!res.ok ? (
-        <div className="card-night mt-4 p-6">
-          <p className="text-pale-muted">{L.unavailable}</p>
-        </div>
+        <p className="acc-empty">{L.unavailable}</p>
       ) : list.length === 0 ? (
-        <div className="card-night mt-4 p-6">
-          <p className="text-pale-muted">{L.empty}</p>
-        </div>
+        <p className="acc-empty">{L.empty}</p>
       ) : (
         <>
           <p className="mt-3 font-mono text-xs text-pale-muted">

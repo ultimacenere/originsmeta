@@ -11523,3 +11523,73 @@ revoke all on function public.tournament_judge_calls_open(uuid) from public, ano
 grant execute on function public.tournament_judge_calls_open(uuid) to authenticated;
 
 comment on table public.tournament_judge_calls is 'Chiamate dell''arbitro dalla stanza della partita (28/11/2026): una riga per partita, scritta solo da judge_call e judge_call_close.';
+
+-- ===== 29/11/2026: NUMERI DEL TRACKER IN PUBBLICO =====
+-- ==============================================================================================
+-- 29/11/2026 — «I MIEI NUMERI» SULLA PAGINA PUBBLICA (Pierluigi, 27/11/2026, sul prototipo «Il tuo mazzo»: "va nella
+--   parte privata ma l'utente può flexare i suoi dati se vuole e renderli pubblici"). /account/stats mostra all'iscritto
+--   le sue partite registrate con OriginsMeta Tracker; da lì può scegliere di mostrarne i TOTALI sulla sua pagina /u.
+--   Privato di default.
+--
+--   tracker_public_profiles      una riga per chi ha scelto di mostrare i numeri (nessuna riga = privati). Nessun client
+--                                la legge né la scrive: la scrivono e la leggono solo le funzioni qui sotto.
+--   tracker_public_set(on)       l'iscritto della sessione accende (true) o spegne (false) i SUOI numeri pubblici;
+--   tracker_public_mine()        l'iscritto della sessione legge se li ha accesi;
+--   profile_tracker_public(pid)  partite e vittorie per patch e per Leggendaria del profilo, SOLO se l'ha scelto: mai una
+--                                partita, un avversario, un orario, una lista, la coda. La legge /u (ISR, client anonimo).
+--
+--   Tutto si cancella con l'account (on delete cascade dal profilo); cancellare le partite da /account/tracker toglie
+--   anche i numeri. Nessuna grant né revoke su public.profiles: le regole di scripts/schema-guard.mjs non cambiano.
+--   Idempotente. Il sito regge senza questo blocco (in /account/stats la scelta non compare, /u non mostra la fascia).
+--   Prova a secco: node scripts/tracker-public-dry-run.mjs. Le stesse somme in TypeScript: `publicRowsOf` di
+--   src/lib/tracker/myDecks.ts (l'anteprima di /account/stats), confrontate con questa funzione dal test myDecks.test.ts.
+-- =====================================================================================================
+
+create table if not exists public.tracker_public_profiles (
+  owner uuid primary key references public.profiles(id) on delete cascade,
+  since timestamptz not null default now()
+);
+alter table public.tracker_public_profiles enable row level security;
+-- nessuna policy: per anon e authenticated la tabella non esiste (le funzioni qui sotto girano come proprietario)
+revoke all on public.tracker_public_profiles from anon, authenticated;
+comment on table public.tracker_public_profiles is 'Chi mostra sulla sua pagina /u i totali delle partite del Tracker (29/11/2026): scritta solo da tracker_public_set.';
+
+create or replace function public.tracker_public_set(p_on boolean)
+returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null then
+    raise exception 'not_authenticated' using errcode = '42501';
+  end if;
+  if coalesce(p_on, false) then
+    insert into public.tracker_public_profiles (owner) values (me) on conflict (owner) do nothing;
+  else
+    delete from public.tracker_public_profiles where owner = me;
+  end if;
+  return coalesce(p_on, false);
+end $$;
+revoke all on function public.tracker_public_set(boolean) from public, anon;
+grant execute on function public.tracker_public_set(boolean) to authenticated;
+
+create or replace function public.tracker_public_mine()
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null and exists (select 1 from public.tracker_public_profiles f where f.owner = auth.uid());
+$$;
+revoke all on function public.tracker_public_mine() from public, anon;
+grant execute on function public.tracker_public_mine() to authenticated;
+
+-- Solo partite con un esito certo (V o S), come le statistiche del sito. Nessuna riga per chi non ha scelto.
+create or replace function public.profile_tracker_public(pid uuid)
+returns table (patch text, legendary text, games integer, wins integer)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select t.patch, t.deck_legendary, count(*)::integer, (count(*) filter (where t.result = 'W'))::integer
+  from public.tracked_matches t
+  where t.owner = pid
+    and t.result in ('W', 'L')
+    and exists (select 1 from public.tracker_public_profiles f where f.owner = pid)
+  group by t.patch, t.deck_legendary;
+$$;
+-- La legge la pagina /u, ISR con il client anonimo: serve anche ad anon.
+revoke all on function public.profile_tracker_public(uuid) from public;
+grant execute on function public.profile_tracker_public(uuid) to anon, authenticated;

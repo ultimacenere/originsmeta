@@ -12,7 +12,8 @@ import { fillTracker, type TrackerLabels } from "@/lib/trackerLabels";
  */
 type CodeLabels = Pick<TrackerLabels["link"], "create" | "creating" | "yourCode" | "expires" | "expired" | "copy" | "copied" | "errors">;
 
-export function TrackerCodeBox({ labels, locale, create = createTrackerCode }: { labels: CodeLabels; locale: string; create?: () => Promise<TrackerCodeState> }) {
+/** `bare` (29/11/2026): senza cornice, quando il riquadro sta già dentro un passo numerato (/account/tracker, /account/twitch). */
+export function TrackerCodeBox({ labels, locale, create = createTrackerCode, bare = false }: { labels: CodeLabels; locale: string; create?: () => Promise<TrackerCodeState>; bare?: boolean }) {
   const [state, action, pending] = useActionState<TrackerCodeState>(create, {});
   // l'ora la aggiorna il timer qui sotto (0 = appena creato, quindi non scaduto): niente Date.now() durante il render
   const [now, setNow] = useState(0);
@@ -30,7 +31,7 @@ export function TrackerCodeBox({ labels, locale, create = createTrackerCode }: {
   const until = state.expiresAt ? new Date(state.expiresAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) : "";
 
   return (
-    <div className="card-night mt-4 p-5">
+    <div className={bare ? "mt-1" : "card-night mt-4 p-5"}>
       <form action={action}>
         <button type="submit" disabled={pending} className="btn btn-primary text-xs disabled:opacity-60">
           {pending ? labels.creating : labels.create}

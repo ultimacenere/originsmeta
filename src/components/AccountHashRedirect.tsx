@@ -2,16 +2,17 @@
 
 import { useEffect } from "react";
 
-/** Ancore che fino al 01/10/2026 stavano in /account e da allora stanno in /account/profile. */
-const MOVED = new Set(["#profile", "#avatar", "#showcase", "#showcase-stats"]);
-
 /**
- * I vecchi link /account#avatar, #showcase… (README, messaggi già mandati ai creator, segnalibri) portano alla nuova
- * pagina "Modifica la mia pagina pubblica": l'ancora non arriva al server, quindi il rimando lo fa il browser.
+ * I vecchi link alle sezioni che hanno cambiato pagina portano alla pagina nuova: l'ancora non arriva al server, quindi il
+ * rimando lo fa il browser. `moves` = ancora di prima → indirizzo nuovo, con la sua ancora. Le mappe stanno in
+ * src/lib/accountPages.ts (le controlla accountPages.test.ts): /account#avatar, #showcase… dal 01/10/2026 in
+ * /account/profile; dal 29/11/2026 /account#stats e #comic-stats in /account/stats, #stream-tools in /account/twitch,
+ * #tracker in /account/tracker, e /account/tracker#twitch e #stats nelle pagine nuove.
  */
-export function AccountHashRedirect({ target }: { target: string }) {
+export function AccountHashRedirect({ moves }: { moves: Record<string, string> }) {
   useEffect(() => {
-    if (MOVED.has(window.location.hash)) window.location.replace(`${target}${window.location.hash}`);
-  }, [target]);
+    const to = moves[window.location.hash];
+    if (to) window.location.replace(to);
+  }, [moves]);
   return null;
 }

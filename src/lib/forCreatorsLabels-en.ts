@@ -122,7 +122,7 @@ export const en: ForCreatorsLabels = {
           },
           { text: "In Creator Dashboard → Extensions → My Extensions, press “Activate” on OriginsMeta Deck tracker and choose “Set as Overlay 1”." },
           { text: "Press the gear icon of the extension to open its configuration. Keep that page open." },
-          { text: "In another tab open the Tracker page of your account and, in the “Twitch extension” box, press “Create a code for Twitch”.", link: { label: "Create the code", path: "/account/tracker" } },
+          { text: "In another tab open the Twitch page of your account and press “Create a code for Twitch”.", link: { label: "Create the code", path: "/account/twitch" } },
           { text: "Back on Twitch, type the code and press “Link”. Then choose how viewers see the deck: “Like the app” (the same panels as the Tracker) or “Tab” (a small tab they open when they want)." },
           { text: "Go live and play with OriginsMeta Tracker open." },
         ],

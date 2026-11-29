@@ -1,0 +1,422 @@
+/*
+  Area account rifatta (29/11/2026, Pierluigi: "tutto chiaro leggibile e a prova di deficiente"): le schede in cima a ogni
+  pagina privata, l'indice di /account, "Per cominciare", i passi numerati di Tracker e Twitch e le righe dei mazzi.
+  Stessa palette del sito (blu notte, cornici celesti, menta per l'azione); niente kicker né freccine.
+*/
+@layer components {
+  /* le schede: sul telefono tre per riga, tutte in vista senza scorrere; da 768 px una riga sola */
+  .acc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 1.75rem;
+    border-radius: 16px;
+    border: 2px solid rgba(63, 196, 232, 0.35);
+    background: rgba(17, 10, 38, 0.6);
+  }
+  @media (min-width: 768px) {
+    .acc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      width: fit-content;
+      max-width: 100%;
+    }
+  }
+  .acc-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--color-pale);
+  }
+  .acc-tab:hover {
+    color: var(--color-mint);
+  }
+  .acc-tab.is-on {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  @media (max-width: 380px) {
+    .acc-tab {
+      padding-inline: 6px;
+      font-size: 0.88rem;
+    }
+  }
+
+  /* l'indice di /account: fermo sotto l'header mentre si scorre, sul telefono scorre di lato */
+  .acc-index {
+    position: sticky;
+    top: 64px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1.5rem;
+    padding: 6px 8px;
+    border-radius: 14px;
+    border: 2px solid rgba(63, 196, 232, 0.25);
+    background: rgba(17, 10, 38, 0.95);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .acc-index::-webkit-scrollbar {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .acc-index {
+      top: 56px;
+    }
+  }
+  .acc-index-label {
+    flex-shrink: 0;
+    padding-inline: 4px 6px;
+    font-size: 0.8rem;
+    color: var(--color-pale-muted);
+  }
+  .acc-index a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    color: var(--color-pale);
+  }
+  .acc-index a:hover {
+    color: var(--color-mint);
+    background: rgba(63, 196, 232, 0.1);
+  }
+  .acc-index a b {
+    min-width: 1.5em;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--color-night-3);
+    font-size: 0.78rem;
+    text-align: center;
+    color: var(--color-chalk);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* i passi numerati ("Per cominciare", Tracker, Twitch): numero, testo, il tasto a destra (sotto, sul telefono) */
+  .acc-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .acc-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--color-night-2);
+  }
+  @media (min-width: 640px) {
+    .acc-step.has-action {
+      grid-template-columns: auto 1fr auto;
+    }
+  }
+  .acc-step-num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--color-mint);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .acc-step-text {
+    min-width: 0;
+    color: var(--color-pale);
+    line-height: 1.45;
+  }
+  .acc-step-action {
+    grid-column: 2;
+    justify-self: start;
+  }
+  @media (min-width: 640px) {
+    .acc-step-action {
+      grid-column: auto;
+      justify-self: end;
+    }
+  }
+  .acc-step-wide {
+    grid-column: 1 / -1;
+  }
+
+  /* riga di una sezione vuota: una frase e un tasto, senza pannello */
+  .acc-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 0.75rem;
+    color: var(--color-pale-muted);
+  }
+
+  /* una nota in evidenza (rimandi fra le pagine) */
+  .acc-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px dashed rgba(63, 196, 232, 0.45);
+    color: var(--color-pale);
+  }
+
+  /* stato in una riga (Tracker collegato o no) */
+  .acc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-pale);
+  }
+  .acc-status::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--color-pale-muted);
+    flex-shrink: 0;
+  }
+  .acc-status.is-on::before {
+    background: var(--color-good);
+  }
+
+  /* le righe di "I tuoi mazzi" in «I miei numeri» */
+  .acc-decks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .acc-deck {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    background: var(--color-night-2);
+    color: inherit;
+  }
+  .acc-deck:hover,
+  .acc-deck:focus-visible {
+    border-color: rgba(63, 196, 232, 0.55);
+  }
+  .acc-deck.is-on {
+    border-color: var(--color-mint);
+    background: rgba(99, 230, 190, 0.08);
+  }
+  @media (min-width: 768px) {
+    .acc-deck {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+    }
+  }
+  .acc-deck-name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.3;
+    color: var(--color-chalk);
+  }
+  .acc-deck-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.82rem;
+    color: var(--color-pale-muted);
+  }
+  .acc-deck-num {
+    grid-column: 2;
+    font-size: 0.86rem;
+    color: var(--color-pale);
+    font-variant-numeric: tabular-nums;
+  }
+  .acc-deck-go {
+    grid-column: 2;
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--color-mint);
+  }
+  @media (min-width: 768px) {
+    .acc-deck-num,
+    .acc-deck-go {
+      grid-column: auto;
+      justify-self: end;
+      text-align: right;
+    }
+  }
+  .acc-pill {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(63, 196, 232, 0.5);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--color-pale);
+  }
+  .acc-pill.is-published {
+    border-color: var(--color-mint);
+    color: var(--color-mint);
+  }
+
+  /* la pagella: una carta per riga, due colonne da 1024 px; numeri e freccia a destra */
+  .acc-cards {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 1024px) {
+    .acc-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .acc-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--color-night-2);
+  }
+  .acc-card-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-chalk);
+    line-height: 1.25;
+  }
+  .acc-card-sub {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--color-pale-muted);
+  }
+  .acc-card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    max-width: 10rem;
+    text-align: right;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: var(--color-pale);
+    font-variant-numeric: tabular-nums;
+  }
+  .acc-card-verdict {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  /* «Togli X, metti Y» */
+  .acc-swap {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-night-2);
+  }
+  .acc-swap-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+  .acc-swap-line > b {
+    min-width: 4.5rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+  }
+
+  /* riquadro dei fatti in alto (Tu / Questa lista / La Leggendaria) */
+  .acc-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 10px;
+  }
+  .acc-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-night-2);
+  }
+  .acc-fact > span {
+    font-size: 0.82rem;
+    color: var(--color-pale-muted);
+  }
+  .acc-fact .sez-num {
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .acc-fact small {
+    font-size: 0.78rem;
+    color: var(--color-pale-muted);
+  }
+}
+
+@layer components {
+  /* la scelta della patch in «I miei numeri»: sempre in vista, va a capo */
+  .acc-patches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .acc-patch {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(63, 196, 232, 0.25);
+    line-height: 1.2;
+  }
+  .acc-patch b {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--color-chalk);
+  }
+  .acc-patch span {
+    font-size: 0.74rem;
+    color: var(--color-pale-muted);
+  }
+  .acc-patch:hover {
+    border-color: rgba(63, 196, 232, 0.6);
+  }
+  .acc-patch.is-on {
+    border-color: var(--color-mint);
+    background: rgba(99, 230, 190, 0.1);
+  }
+}

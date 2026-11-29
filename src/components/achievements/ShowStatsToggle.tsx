@@ -1,27 +1,37 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState, useTransition } from "react";
 import { saveShowStats, type ShowStatsState } from "@/lib/community/achievementActions";
 import type { AchievementLabels } from "@/lib/achievementLabels";
 
 /**
- * La casella "Mostra i numeri sulla vetrina del profilo" di /account (pacchetto TRAGUARDI, 27/09/2026). La casella è
- * controllata: React 19 svuota i moduli dopo un'azione riuscita, qui deve restare com'è stata salvata. Il messaggio
- * dopo il salvataggio sta in una regione `role="status"`.
+ * La casella "Mostra i numeri sulla vetrina del profilo" di /account/profile (pacchetto TRAGUARDI, 27/09/2026). Il messaggio
+ * dopo il salvataggio sta in una regione `role="status"`. Dal 29/11/2026 l'azione parte da onSubmit e non da
+ * `<form action>`: con `action` React 19 riportava il modulo ai valori iniziali dopo un salvataggio riuscito, e la
+ * casella appena spuntata tornava vuota accanto a "Salvato: i numeri si vedono" (la casella controllata non bastava:
+ * lo stato era già quello giusto e React non ridisegnava).
  */
 export function ShowStatsToggle({ initial, labels }: { initial: boolean; labels: AchievementLabels["account"] }) {
   const [checked, setChecked] = useState(initial);
   const [dirty, setDirty] = useState(false);
-  const [state, formAction, pending] = useActionState<ShowStatsState, FormData>(async (prev, fd) => {
-    const res = await saveShowStats(prev, fd);
-    if (typeof res.value === "boolean") setChecked(res.value);
-    setDirty(false);
-    return res;
-  }, {});
+  const [state, setState] = useState<ShowStatsState>({});
+  const [pending, startTransition] = useTransition();
   const message = pending ? labels.saving : dirty ? "" : state.error ? labels.errors[state.error] : state.ok ? (state.value ? labels.savedOn : labels.savedOff) : "";
 
   return (
-    <form action={formAction} className="card-night mt-4 p-5">
+    <form
+      className="card-night mt-4 p-5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(async () => {
+          const res = await saveShowStats({}, fd);
+          if (typeof res.value === "boolean") setChecked(res.value);
+          setDirty(false);
+          setState(res);
+        });
+      }}
+    >
       <label className="flex cursor-pointer items-start gap-3">
         <input
           type="checkbox"

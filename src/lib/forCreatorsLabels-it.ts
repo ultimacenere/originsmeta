@@ -122,7 +122,7 @@ export const it: ForCreatorsLabels = {
           },
           { text: "In Dashboard del creator → Estensioni → Le mie estensioni, premi «Attiva» su OriginsMeta Deck tracker e scegli «Imposta come Overlay 1»." },
           { text: "Premi l'ingranaggio dell'estensione per aprire la sua configurazione. Lascia aperta quella pagina." },
-          { text: "In un'altra scheda apri la pagina Tracker del tuo account e, nel riquadro «Estensione Twitch», premi «Crea un codice per Twitch».", link: { label: "Crea il codice", path: "/account/tracker" } },
+          { text: "In un'altra scheda apri la pagina Twitch del tuo account e premi «Crea un codice per Twitch».", link: { label: "Crea il codice", path: "/account/twitch" } },
           { text: "Torna su Twitch, scrivi il codice e premi «Collega». Poi scegli come chi guarda vede il mazzo: «Come l'app» (gli stessi pannelli del Tracker) o «Linguetta» (una linguetta che apre quando vuole)." },
           { text: "Vai in diretta e gioca con OriginsMeta Tracker aperto." },
         ],

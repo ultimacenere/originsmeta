@@ -760,6 +760,26 @@ Quando il canale Twitch ufficiale (twitch.tv/originstcg, profilo OriginsTCG del 
 - **Accesso**: riservate agli iscritti come la Panoramica (`ANALYTICS_SECTIONS` in `src/lib/membersOnly.ts` e matcher di `src/proxy.ts`); noindex, fuori da sitemap e hreflang. Per provarle in locale senza accesso: `ANALYTICS_MEMBERS_ONLY = false` solo sul proprio PC, mai nel commit.
 - **Copia del codice**: evento ★ `game_code_copy` con placement `analytics`.
 
+## Area account rifatta e «I miei numeri» (29/11/2026)
+
+Pierluigi: "voglio un rework della sezione privata dei profili utenti, voglio tutto chiaro leggibile e a prova di deficiente, aggiungi anche l analytics privato" (l'Analytics privato è il prototipo «Il tuo mazzo» del 27/11, che doveva andare "nella parte privata", con la possibilità di "flexare i suoi dati" sulla pagina pubblica).
+
+| Scheda | Indirizzo | Cosa c'è |
+| --- | --- | --- |
+| Il mio profilo | `/account` | chi sei, «Per cominciare» (solo le cose che mancano), indice fisso con i numeri, mazzi, mazzi torneo, privati, salvati, tier list, guide, fumetti, tornei, chi segui, Steam |
+| I miei numeri | `/account/stats` | l'Analytics personale: come vai nella patch, i tuoi mazzi e la pagella di uno (carta per carta, «Cosa cambierei», contro chi giocarlo), contro chi giochi, ultime partite, «Sulla tua pagina pubblica», visite e copie di mazzi e fumetti |
+| Pagina pubblica | `/account/profile` | come prima (nome, profilo, foto, vetrina, numeri sulla vetrina) |
+| Messaggi | `/account/messages` | come prima |
+| Tracker | `/account/tracker` | solo l'app: passi con il codice dentro il passo, PC collegati, cancellazione delle partite |
+| Twitch | `/account/twitch` | l'estensione Deck tracker con il SUO codice, comando !deck e overlay per OBS |
+
+- **Schede**: `AccountTabs` (`src/components/account/`, stili `.acc-*` in `account.css`), elenco e percorsi in `src/lib/accountPages.ts`; le pagine nuove stanno nel matcher di `src/proxy.ts`. Voce «I miei numeri» anche nel menu dell'account (`AccountMenu`).
+- **Vecchie ancore**: `/account#stats`, `#comic-stats`, `#stream-tools`, `#tracker` e `/account/tracker#twitch`, `#stats` portano alle pagine nuove (`ACCOUNT_MOVED`, `TRACKER_MOVED`, `AccountHashRedirect`). L'estensione già pubblicata su Twitch porta a `/account/tracker`: lì una riga in cima rimanda a Twitch; `twitch-extension/config.js` punta già a `/account/twitch` per il prossimo caricamento.
+- **I miei numeri**: le partite dell'utente (`tracked_matches` con la sua sessione) e i suoi mazzi del sito (pubblicati, nascosti, privati), confrontati con `tracker_stats_bundle` della patch scelta (`?patch=`, di default l'ultima in cui ha giocato). Una riga per lista esatta (`?deck=` = le 13 chiavi), oppure un codice del gioco incollato (`?code=`). Logica pura in `src/lib/tracker/myDecks.ts` (test `myDecks.test.ts`), pagella in `src/components/account/stats/DeckReportView.tsx`. Frecce e «differenza netta» solo quando gli intervalli al 95% non si toccano. Mai il numero di giocatori, mai la coda partita per partita.
+- **Numeri pubblici (il «flex»)**: privati di default; la casella in `/account/stats#public` li mostra su `/u/<nome>` (fascia «<nome> in partita», `ProfileInGame`): partite, vinte e perse, win rate per patch e Leggendarie, mai singole partite, avversari o orari. Blocco `-- ===== 29/11/2026: NUMERI DEL TRACKER IN PUBBLICO =====` di `schema.sql`: tabella `tracker_public_profiles` chiusa ai client, `tracker_public_set`, `tracker_public_mine`, `profile_tracker_public` (anon, solo somme). Nessuna grant su `public.profiles`. Il sito regge senza migrazione (la casella e la fascia non compaiono). **Migrazione da lanciare**: prova a secco `node scripts/tracker-public-dry-run.mjs`, poi `db-migrate`.
+- **Testi**: `src/lib/accountLabels.ts` (schede, riepilogo, Tracker, Twitch) e `src/lib/myStatsLabels.ts` («I miei numeri», fascia di /u), otto lingue; test `node --test src/lib/accountPages.test.ts` (chiavi, segnaposto, traduzioni vere, schede, ancore, link del codice per Twitch in /for-creators, /twitch e guide).
+- **Corretto lo stesso giorno**: «Mostra i numeri sulla vetrina» salvava, ma la casella tornava vuota (React 19 riporta il modulo ai valori iniziali dopo un'azione di `<form action>`): `ShowStatsToggle` e la casella nuova inviano da `onSubmit`.
+
 ## Tracker dei prezzi del Mercato di Steam (fase 1, 17/10/2026)
 
 Prezzo più basso in vendita e offerte di ogni carta, variante e oggetto di Origins TCG sul Mercato della Comunità di Steam, con lo storico costruito dal sito (Pierluigi: "il tool che risulterà un gamechanger è un tracker dei prezzi delle carte in tempo reale"). Il 17/10/2026 il mercato di Origins è chiuso (0 oggetti, anche per la demo): la fase 1 è il motore, pronto a registrare dal primo oggetto in vendita, provato su un gioco già sul mercato.

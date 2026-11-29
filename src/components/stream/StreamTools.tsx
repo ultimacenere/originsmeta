@@ -126,7 +126,7 @@ function StreamDetails({
   autoOpen: boolean;
   className: string;
   children: ReactNode;
-  /** ancora del pannello (/account#stream-tools, 30/09/2026: ci porta la guida pubblica all'overlay) */
+  /** ancora del pannello (/account/twitch#stream-tools dal 29/11/2026, prima /account#stream-tools: ci porta la guida pubblica all'overlay) */
   id?: string;
 }) {
   const ref = useRef<HTMLDetailsElement>(null);

@@ -11,6 +11,7 @@ import { ProfileNameEditor } from "@/components/ProfileNameEditor";
 import { profileNameLabels } from "@/lib/profileNameLabels";
 import { ShowcaseEditor } from "@/components/showcase/ShowcaseEditor";
 import { ShowStatsSetting } from "@/components/achievements/ShowStatsSetting";
+import { AccountTabs } from "@/components/account/AccountTabs";
 
 /**
  * "Modifica la mia pagina pubblica" (01/10/2026, Pierluigi: "dobbiamo spostare tutte le opzioni della pagina profilo
@@ -55,23 +56,20 @@ export default async function AccountProfilePage({ params }: { params: LocalePar
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <p className="text-sm">
-        <Link href={href(locale, "/account")} prefetch={false} className="link-mint font-bold">
-          ← {P.back}
-        </Link>
-      </p>
-      <h1 className="t-page mt-6">{P.title}</h1>
+      <AccountTabs locale={locale} active="public" />
+      <h1 className="t-page">{P.title}</h1>
       <p className="mt-4 max-w-2xl text-chalk-muted">{P.intro}</p>
       <div className="mt-6 flex flex-wrap items-center gap-2">
         {profile?.username ? (
           <Link href={href(locale, `/u/${profile.username}`)} className="btn btn-ink text-xs">
-            {c.account.publicPage} →
+            {c.account.publicPage}
           </Link>
         ) : null}
       </div>
-      <nav aria-label={P.jump} className="mt-6 flex flex-wrap gap-2">
+      <nav aria-label={P.jump} className="acc-index">
+        <span className="acc-index-label">{P.jump}</span>
         {jump.map((j) => (
-          <a key={j.id} href={`#${j.id}`} className="btn btn-ghost text-xs">
+          <a key={j.id} href={`#${j.id}`}>
             {j.label}
           </a>
         ))}

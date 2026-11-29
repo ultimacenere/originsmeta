@@ -14,6 +14,7 @@ import { ORIGINSMETA_DISCORD } from "@/lib/discord";
 import { ANALYTICS_PUBLIC } from "@/lib/community/badges";
 import { THEORY_DECKS_PATH, THEORY_PATH } from "@/lib/theoryCraftPaths";
 import { forCreatorsLabels } from "@/lib/forCreatorsLabels";
+import { accountLabels } from "@/lib/accountLabels";
 
 /**
  * `mobile`: le voci del sottomenu che vanno anche nella tendina del telefono e nel footer (oltre a quella principale).
@@ -201,6 +202,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             labels={{
               login: dict.nav.login,
               account: dict.nav.account,
+              // «I miei numeri» (29/11/2026), l'Analytics personale dell'area account
+              stats: accountLabels[locale].tabs.stats,
               builder: dict.nav.builder,
               // la voce verso /for-creators, che il menu mostra solo a chi ha un ruolo con vetrina (12/11/2026)
               creators: forCreatorsLabels[locale].entry.menu,

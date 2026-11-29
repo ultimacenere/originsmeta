@@ -18,7 +18,7 @@ import { NavLink } from "./NavLink";
 import { InboxEnvelope, InboxMenuLinks, useInboxStatus } from "./inbox/InboxIndicator";
 
 /** `creators`: la voce verso la pagina per i creator, che compare solo a chi ha un ruolo con vetrina (12/11/2026). */
-export type AccountLabels = { login: string; account: string; builder: string; creators: string; logout: string; player: string };
+export type AccountLabels = { login: string; account: string; stats: string; builder: string; creators: string; logout: string; player: string };
 
 type Session = { id: string; email?: string } | null | undefined;
 
@@ -172,8 +172,13 @@ function AccountDetails({
       {/* drop-fit (12/11/2026): mai più alto dello schermo, scorre dentro (telefono in orizzontale); vedi AutoCloseDetails */}
       <nav className="drop-fit absolute right-0 z-50 mt-2 w-56 rounded-xl border border-felt-line bg-felt-deep p-2 shadow-lift" aria-label={labels.account}>
         <p className="truncate px-3 py-1 font-mono text-[11px] text-chalk-muted">{profile?.username ? `@${profile.username}` : profileReady ? user.email : ""}</p>
-        <NavLink href={`/${locale}/account`} className="nav-link-block">
+        {/* exact: le pagine dell'area account hanno le loro voci e le loro schede (29/11/2026) */}
+        <NavLink href={`/${locale}/account`} exact className="nav-link-block">
           {labels.account}
+        </NavLink>
+        {/* «I miei numeri» (29/11/2026): le proprie partite del Tracker e la pagella dei propri mazzi */}
+        <NavLink href={`/${locale}/account/stats`} className="nav-link-block">
+          {labels.stats}
         </NavLink>
         <InboxMenuLinks locale={locale} status={inbox} />
         <NavLink href={`/${locale}/deck-builder`} className="nav-link-block">
