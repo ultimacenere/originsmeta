@@ -33,7 +33,7 @@ import { botMatch, isBotName, leagueMatch, SAME_VERSUS_MS, VERSUS_LOOKBACK_MS, t
 import { isLeagueText } from "../../../src/lib/tracker/queue";
 import { readNameText } from "./ocr";
 import { findGamePid } from "./gameProcess";
-import { lastActivity, readScanFrame, reconstruct, resultAround, scanFor, splitMatches, type CardInfo, type ScanFrame, type ScannedMatch } from "../shared/reconstruct";
+import { bannerAfterPlay, lastActivity, readScanFrame, reconstruct, resultAround, scanFor, splitMatches, type CardInfo, type ScanFrame, type ScannedMatch } from "../shared/reconstruct";
 
 /** La partita resta "dal vivo" nel pannello del mazzo fino a 10 minuti dopo l'ultimo fotogramma con il mana letto. */
 export const LIVE_MS = 10 * 60_000;
@@ -147,6 +147,11 @@ export class FrameRecorder {
   /** L'esito dello stendardo intorno a quell'ora, anche senza una partita ricostruita (vedi `resultAround`). */
   resultNear(atMs: number) {
     return resultAround(this.scans, atMs);
+  }
+
+  /** Lo stendardo a quell'ora chiude una partita vista (vedi `bannerAfterPlay`, 29/11/2026). */
+  playedBefore(atMs: number): boolean {
+    return Number.isFinite(atMs) && bannerAfterPlay(this.scans, atMs);
   }
 
   private ready = false;

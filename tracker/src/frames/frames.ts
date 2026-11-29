@@ -58,6 +58,8 @@ let screens: [number, number][] = [];
  * sposta tutto); si riparte quando la ripresa cambia misura.
  */
 const LAYOUT_VOTES = 15;
+/** Lato minimo di un fotogramma da leggere: sotto, `windowContent` (recognize.ts) non trova nemmeno la finestra del gioco. */
+const MIN_FRAME_PX = 200;
 let layout: { w: number; h: number; votes: string[]; at: Layout; key: string } | null = null;
 
 /**
@@ -170,7 +172,8 @@ async function start(sourceId: string, opts: { save: boolean; screens: [number, 
 function grab() {
   const w = video.videoWidth;
   const h = video.videoHeight;
-  if (busy || !w || !h) return;
+  // una finestra ridotta a icona può arrivare come un fotogramma minuscolo (1×1): non è il gioco, non si legge
+  if (busy || w < MIN_FRAME_PX || h < MIN_FRAME_PX) return;
   smallCtx.drawImage(video, 0, 0, SIGNATURE_W, SIGNATURE_H);
   const sig = frameSignature(smallCtx.getImageData(0, 0, SIGNATURE_W, SIGNATURE_H).data);
   // anche solo il riquadro delle magie che entra basta (19/11/2026, `frameChanged`)

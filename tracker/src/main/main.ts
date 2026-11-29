@@ -427,6 +427,12 @@ async function finishFromScreen(at: number) {
   const scan = frames.matchFor(at + 10_000);
   const seen = scan?.result ? { result: scan.result, resultAt: scan.resultAt } : frames.resultNear(at);
   if (!seen.result) return;
+  // niente partita senza gioco prima dello stendardo (29/11/2026, Ballfire: 12 sconfitte mai giocate col gioco in
+  // secondo piano): una schermata che somiglia allo stendardo, da sola, non è una partita
+  if (!frames.playedBefore(at)) {
+    frames.event("match-skipped", { source: "screen", reason: "no-play", result: seen.result });
+    return;
+  }
   const endedAt = new Date(seen.resultAt ?? at).toISOString();
   // contro un bot (nome della schermata VS, 14/10/2026): non si registra; resta il segnaposto in `fromScreen`, così la
   // stessa partita portata più tardi dalle statistiche del gioco si scarta

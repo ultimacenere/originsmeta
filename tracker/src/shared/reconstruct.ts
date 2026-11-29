@@ -886,6 +886,27 @@ export function resultAround(frames: readonly ScanFrame[], atMs: number): { resu
   return resultOf(frames.filter((f) => f.ms >= atMs - 5_000 && f.ms <= atMs + 60_000));
 }
 
+/**
+ * Lo stendardo comparso a `atMs` chiude una partita vista (29/11/2026, segnalazione di Ballfire del 20/11: 12 sconfitte
+ * mai giocate, con il gioco in secondo piano). Senza questo controllo bastavano due fotogrammi letti come stendardo,
+ * senza nessun segno di gioco: una schermata che ci somiglia, rimasta lì, diventava una sconfitta ogni 3 minuti
+ * (`NEAR_MS` di main.ts), e ogni ripartenza della ripresa la rileggeva.
+ * Vale solo se nei 3 minuti prima (`MATCH_GAP_MS`) si è giocato davvero PRIMA del primo stendardo confermato della
+ * finestra: mana confermato (`confirmMana`) o il tabellone con carte in almeno `BOARD_START_FRAMES` fotogrammi, fuori
+ * dai fotogrammi dello stendardo. Così uno stendardo rimasto a schermo dopo una partita vera non ne crea un'altra, e la
+ * partita in una finestra piccola (mana letto a tratti, 11/10/2026) resta buona: le carte sul tabellone si leggono.
+ */
+export function bannerAfterPlay(frames: readonly ScanFrame[], atMs: number): boolean {
+  const win = frames.filter((f) => f.ms >= atMs - MATCH_GAP_MS && f.ms <= atMs);
+  const banners = win.filter((f) => f.result === "W" || f.result === "L");
+  // il primo stendardo confermato da un altro entro 10 s; un fotogramma isolato (una dissolvenza) non conta
+  const first = banners.find((f) => banners.some((g) => g !== f && Math.abs(g.ms - f.ms) <= 10_000));
+  const limit = Math.min(first?.ms ?? atMs, atMs);
+  const before = confirmMana(win.filter((f) => f.ms < limit && !f.result));
+  if (before.some((f) => f.maxMana !== null)) return true;
+  return before.filter((f) => f.board.some(Boolean)).length >= BOARD_START_FRAMES;
+}
+
 /** L'esito più visto fra i fotogrammi dello stendardo, se lo confermano almeno `RESULT_FRAMES` fotogrammi. */
 function resultOf(frames: readonly ScanFrame[]): { result: "W" | "L" | null; resultAt: number | null } {
   const seen = frames.filter((f) => f.result === "W" || f.result === "L");
