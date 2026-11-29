@@ -1191,6 +1191,8 @@ export const es: Dictionary = {
     typeSpell: "Hechizos",
     typeLegendary: "Legendarias",
     typeHint: "Unidades: cartas con poder y salud que van al tablero. Hechizos: solo un efecto, sin poder ni salud.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Crea",
     viewDeck: "Ir al mazo",
     summaryBar: "Resumen del mazo",
   },

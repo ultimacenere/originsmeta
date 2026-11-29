@@ -1114,6 +1114,8 @@ export const de: Dictionary = {
     typeSpell: "Zauber",
     typeLegendary: "Legendäre",
     typeHint: "Charaktere: Karten mit Kraft und Leben, die aufs Spielfeld kommen. Zauber: nur ein Effekt, ohne Kraft und Leben.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Erschafft",
     viewDeck: "Zum Deck",
     summaryBar: "Deck-Übersicht",
   },

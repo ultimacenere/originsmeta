@@ -1205,6 +1205,8 @@ export const zhCn: Dictionary = {
     typeSpell: "法术",
     typeLegendary: "传说卡",
     typeHint: "角色：有力量和生命值、会上场的卡牌。法术：只有效果，没有力量和生命值。",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "生成",
     viewDeck: "前往卡组",
     summaryBar: "卡组概要",
   },

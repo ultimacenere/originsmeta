@@ -47,6 +47,8 @@ export type BuilderCard = {
   custom?: boolean;
   /** carta che oggi non è nel gioco, solo nel pool del Theory craft (29/10/2026) */
   theory?: boolean;
+  /** nomi delle carte create che il testo della carta genera (`createdChain`), mostrati sotto la riga nel deck builder */
+  creates?: string[];
 };
 
 export type DeckState = {

@@ -1538,9 +1538,18 @@
     position: relative;
     z-index: 1;
   }
+  /* Mazzo pieno: si sbiadisce il contenuto della riga, non la riga intera. `opacity` sulla riga sbiadiva anche
+     l'anteprima al passaggio del mouse (`.deck-peek`, figlia della riga), che così si leggeva male
+     (suggerimento di Trunk nel forum dei feedback, 10/10/2026). */
   .builder-row.is-full {
     cursor: default;
+    border-color: color-mix(in srgb, var(--color-sky) 45%, transparent);
+  }
+  .builder-row.is-full > :not(.deck-peek) {
     opacity: 0.45;
+  }
+  .builder-row.is-full::after {
+    opacity: 0.25;
   }
   .builder-row:hover {
     border-color: var(--color-mint);
@@ -1592,6 +1601,18 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--color-pale);
+    text-shadow: 0 1px 3px var(--color-felt-deep);
+  }
+  /* Le carte create che la carta genera, sotto le statistiche: una riga sola, il resto con i puntini. */
+  .builder-row-creates {
+    display: block;
+    overflow: hidden;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-pale);
+    text-overflow: ellipsis;
+    white-space: nowrap;
     text-shadow: 0 1px 3px var(--color-felt-deep);
   }
   .builder-row-copies {

@@ -1196,6 +1196,8 @@ export const fr: Dictionary = {
     typeSpell: "Sorts",
     typeLegendary: "Légendaires",
     typeHint: "Unités : cartes avec Puissance et Santé qui vont sur le plateau. Sorts : un effet seulement, sans Puissance ni Santé.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Crée",
     viewDeck: "Aller au deck",
     summaryBar: "Résumé du deck",
   },

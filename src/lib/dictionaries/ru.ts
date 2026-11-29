@@ -1115,6 +1115,8 @@ export const ru: Dictionary = {
     typeSpell: "Заклинания",
     typeLegendary: "Легендарные",
     typeHint: "Персонажи: карты с Силой и Здоровьем, которые выходят на поле. Заклинания: только эффект, без Силы и Здоровья.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Создаёт",
     viewDeck: "К колоде",
     summaryBar: "Сводка колоды",
   },

@@ -1184,6 +1184,8 @@ export const it: Dictionary = {
     typeSpell: "Magie",
     typeLegendary: "Leggendarie",
     typeHint: "Unità: carte con potere e salute che vanno sul tabellone. Magie: solo un effetto, senza potere né salute.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Genera",
     viewDeck: "Vai al mazzo",
     summaryBar: "Riepilogo del mazzo",
   },

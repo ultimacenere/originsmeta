@@ -1201,6 +1201,8 @@ export const en = {
     typeSpell: "Spells",
     typeLegendary: "Legendaries",
     typeHint: "Units: cards with power and health that go on the board. Spells: an effect only, no power or health.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Creates",
     viewDeck: "Go to the deck",
     summaryBar: "Deck summary",
   },

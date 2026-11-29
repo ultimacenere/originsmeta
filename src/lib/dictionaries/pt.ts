@@ -1193,6 +1193,8 @@ export const pt: Dictionary = {
     typeSpell: "Feitiços",
     typeLegendary: "Lendárias",
     typeHint: "Personagens: cartas com poder e vida que vão para o tabuleiro. Feitiços: só um efeito, sem poder nem vida.",
+    /** riga sotto le carte che ne creano altre (suggerimento di Trunk, 10/10/2026): "{label}: Pumpkin" */
+    createsLabel: "Cria",
     viewDeck: "Ir para o deck",
     summaryBar: "Resumo do deck",
   },

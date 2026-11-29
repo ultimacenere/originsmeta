@@ -7,7 +7,7 @@ import { RULES, emptyDeck, isComplete, manaCurve, maxSharedFor, sharedBaseCards,
 import { GAME_PREFIX, OM_PREFIX, baseKey, decodeGameCode, decodeOmCode, encodeGameCode, encodeOmCode, parseTextList, toTextList } from "@/lib/deckcode";
 import { BUILDER_STORAGE_KEY, PENDING_PUBLISH_KEY } from "@/lib/community/types";
 import { saveDeckPrivate, type ActionState } from "@/lib/community/actions";
-import { matchesPoolFilters, matchesSearch, POOL_COST_MAX, poolCost, searchHaystack, searchTerms, type PoolType } from "@/lib/cardSearch";
+import { matchesPoolFilters, matchesSearch, POOL_COST_MAX, poolCost, searchHaystack, searchTerms, type PoolAlignment, type PoolType } from "@/lib/cardSearch";
 import { legendaryParam, trackEvent, trackSearch } from "@/lib/analytics";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { supabaseEnabled } from "@/lib/supabase/env";
@@ -132,6 +132,13 @@ export type BuilderLabels = {
   /** didascalia sotto i pulsanti del tipo: che cosa sono unità e magie */
   typeHint: string;
   spell: string;
+  /** filtro per allineamento del pool (suggerimento di Trunk, 10/10/2026) */
+  filterAlignment: string;
+  alignGood: string;
+  alignNeutral: string;
+  alignEvil: string;
+  /** riga sotto le carte che ne creano altre: "{creates}: Pumpkin" */
+  creates: string;
 };
 
 type Persisted = { mode: "single" | "tournament"; active: number; decks: DeckState[]; keyMap: Record<string, string> };
@@ -140,6 +147,9 @@ type Persisted = { mode: "single" | "tournament"; active: number; decks: DeckSta
 type SaveResult = { code: string; ok: true; href: string } | { code: string; ok: false; error: string };
 
 const fmt = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
+
+/** Ordine del pool e delle carte del mazzo: Leggendarie, poi costo, poi nome (le carte senza costo in fondo). */
+const byPoolOrder = (a: BuilderCard, b: BuilderCard) => Number(b.legendary) - Number(a.legendary) || (a.mana ?? 99) - (b.mana ?? 99) || a.name.localeCompare(b.name);
 
 /**
  * Lucchetto dei tasti che richiedono un account (Pierluigi, 23/09/2026: "chiunque può creare un deck, solo chi è
@@ -238,6 +248,7 @@ export function DeckBuilder({
   const [submitting, startSubmit] = useTransition();
   const [q, setQ] = useState("");
   const [typeFilter, setTypeFilter] = useState<PoolType>("all");
+  const [alignFilter, setAlignFilter] = useState<PoolAlignment>("all");
   /** costi scelti, anche più di uno; vuoto = tutti */
   const [costFilter, setCostFilter] = useState<number[]>([]);
   /** Theory craft: tutte le carte, solo quelle del gioco o solo quelle non ancora nel gioco */
@@ -493,14 +504,15 @@ export function DeckBuilder({
     const terms = searchTerms(q);
     return pool
       .filter((c) => c.type !== "token")
-      // scelta la Leggendaria, le altre spariscono dalla lista
-      .filter((c) => !c.legendary || !deck.legendary || c.slug === deck.legendary)
-      .filter((c) => matchesPoolFilters(c, typeFilter, costFilter))
+      // scelta la Leggendaria, le altre spariscono dalla lista, tranne con il filtro "Leggendarie" acceso: lì si
+      // confrontano e un clic cambia quella del mazzo (suggerimento di Trunk, 10/10/2026)
+      .filter((c) => !c.legendary || !deck.legendary || c.slug === deck.legendary || typeFilter === "legendary")
+      .filter((c) => matchesPoolFilters(c, typeFilter, costFilter, alignFilter))
       .filter((c) => theoryFilter === "all" || (theoryFilter === "theory") === Boolean(c.theory))
       .filter((c) => matchesSearch(haystacks.get(c.slug) ?? "", terms))
-      .sort((a, b) => Number(b.legendary) - Number(a.legendary) || (a.mana ?? 99) - (b.mana ?? 99) || a.name.localeCompare(b.name));
-  }, [pool, haystacks, q, typeFilter, costFilter, theoryFilter, deck.legendary]);
-  const filtering = q.trim() !== "" || typeFilter !== "all" || costFilter.length > 0 || theoryFilter !== "all";
+      .sort(byPoolOrder);
+  }, [pool, haystacks, q, typeFilter, costFilter, alignFilter, theoryFilter, deck.legendary]);
+  const filtering = q.trim() !== "" || typeFilter !== "all" || costFilter.length > 0 || alignFilter !== "all" || theoryFilter !== "all";
   /* i pulsanti del costo: solo i costi che le carte del pool hanno davvero (8 = da 8 in su) */
   const poolCosts = useMemo(() => [...new Set(pool.filter((c) => c.type !== "token").map((c) => poolCost(c.mana)).filter((c): c is number => c !== null))].sort((a, b) => a - b), [pool]);
   /* misura della ricerca nel pool (view_search_results): parte quando si smette di scrivere, vedi trackSearch */
@@ -509,6 +521,7 @@ export function DeckBuilder({
     setQ("");
     setTypeFilter("all");
     setCostFilter([]);
+    setAlignFilter("all");
     setTheoryFilter("all");
   };
 
@@ -919,7 +932,13 @@ export function DeckBuilder({
 
   const issueText = (code: string) => (labels.issues as Record<string, string>)[code] ?? code;
   const slotCard = (slug: string) => lookup(slug);
-  const h3 = "mt-6 text-base font-bold text-chalk";
+  /* Le carte del mazzo nell'ordine del pool (costo, poi nome), non in quello in cui sono state aggiunte (suggerimento di
+     Trunk, 10/10/2026): l'ordine salvato resta quello di sempre, così codici e link non cambiano. */
+  const shownCards = deck.cards
+    .map((s) => ({ s, c: slotCard(s) }))
+    .filter((x): x is { s: string; c: BuilderCard } => Boolean(x.c))
+    .sort((a, b) => byPoolOrder(a.c, b.c));
+  const h3 ="mt-6 text-base font-bold text-chalk";
   const fieldCls = "rounded-lg border border-felt-line bg-felt-deep px-3 py-2 text-sm text-chalk";
   /* pastiglie dei filtri del pool, come quelle del costo in /cards */
   const chipCls = (on: boolean) => `min-h-9 rounded-full border-2 text-sm font-bold ${on ? "border-mint bg-mint text-ink" : "border-felt-line bg-felt-deep text-chalk hover:border-mint"}`;
@@ -1211,14 +1230,11 @@ export function DeckBuilder({
             </span>
           </h3>
           <ul className="mt-2 space-y-1.5">
-            {deck.cards.map((s) => {
-              const c = slotCard(s);
-              return c ? (
-                <li key={s}>
-                  <DeckRow card={c} copies={RULES.copiesPerCard} onRemove={() => removeCard(s)} labels={labels} theoryPill={theory?.pill} />
-                </li>
-              ) : null;
-            })}
+            {shownCards.map(({ s, c }) => (
+              <li key={s}>
+                <DeckRow card={c} copies={RULES.copiesPerCard} onRemove={() => removeCard(s)} labels={labels} theoryPill={theory?.pill} />
+              </li>
+            ))}
             {/* sul computer i segnaposto vuoti; sul telefono una riga sola con il contatore, che porta alle carte */}
             {Array.from({ length: freeSlots }).map((_, i) => (
               <li key={`empty-${i}`} className="hidden h-9 rounded-lg border border-dashed border-sky lg:block" aria-hidden="true" />
@@ -1439,6 +1455,21 @@ export function DeckBuilder({
               );
             })}
           </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterAlignment}>
+            <span className="kicker text-chalk-muted">{labels.filterAlignment}</span>
+            {(
+              [
+                ["all", labels.all],
+                ["good", labels.alignGood],
+                ["neutral", labels.alignNeutral],
+                ["evil", labels.alignEvil],
+              ] as const
+            ).map(([a, label]) => (
+              <button key={a} type="button" aria-pressed={alignFilter === a} onClick={() => setAlignFilter(a)} className={`${chipCls(alignFilter === a)} px-3`}>
+                {label}
+              </button>
+            ))}
+          </div>
           {/* Quante carte restano e "Azzera i filtri", solo mentre si filtra. Il conteggio sta in una regione che resta
               montata, così il lettore di schermo annuncia anche il primo cambio. */}
           <div className={filtering ? "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" : undefined}>
@@ -1477,6 +1508,7 @@ export function DeckBuilder({
                       <span className="builder-row-stats">
                         {c.type === "unit" ? `${c.power ?? "?"}/${c.health ?? "?"}` : labels.spell} · {c.sagaLabel}
                       </span>
+                      <RowCreates card={c} label={labels.creates} />
                     </span>
                     {/* Resta un segno dello stato, uguale su ogni riga. */}
                     <span className="builder-row-state" aria-hidden="true">
@@ -1660,6 +1692,16 @@ function RowName({ card, legendaryLabel, theoryPill }: { card: BuilderCard; lege
 /** Riga di una carta nel mazzo. L'anteprima al passaggio (`CardPeek`) è in `position: fixed` (vedi `.builder-row > .deck-peek`
  *  in globals.css, coordinate da `CardMentionEdges`): nessun contenitore con overflow la taglia. Costo in mana per primo,
  *  poi le copie: così il costo sta all'estremo sinistro, come nelle righe del pool. */
+/** Le carte create che la carta genera, sotto le statistiche: "Genera: Pumpkin" (suggerimento di Trunk, 10/10/2026). */
+function RowCreates({ card, label }: { card: BuilderCard; label: string }) {
+  if (!card.creates?.length) return null;
+  return (
+    <span className="builder-row-creates">
+      {label}: {card.creates.join(", ")}
+    </span>
+  );
+}
+
 function DeckRow({ card, copies, onRemove, labels, theoryPill }: { card: BuilderCard; copies: number; onRemove: () => void; labels: BuilderLabels; theoryPill?: string }) {
   const peek = hasPeek(card);
   return (
@@ -1674,6 +1716,7 @@ function DeckRow({ card, copies, onRemove, labels, theoryPill }: { card: Builder
       <span className="builder-row-text">
         <RowName card={card} legendaryLabel={labels.legendary} theoryPill={theoryPill} />
         <span className="builder-row-stats">{card.type === "unit" ? `${card.power ?? "?"}/${card.health ?? "?"}` : labels.spell}</span>
+        <RowCreates card={card} label={labels.creates} />
       </span>
       <button type="button" onClick={onRemove} className="builder-row-x" aria-label={`${labels.remove} ${card.name}`}>
         ✕
