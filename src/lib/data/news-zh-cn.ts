@@ -14,6 +14,156 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "kickstarter-final-week-promo-box-prestige-points": {
+    title: "Origins TCG Kickstarter 最后几天：21 张宣传卡全部进入 Promo Box，每位支持者获赠 Prestige Points 卡",
+    metaTitle: "Origins TCG Kickstarter：21 张宣传卡全部进入 Promo Box",
+    description:
+      "Origins TCG 的 Kickstarter 结束前，Koin 把全部 21 张延伸目标宣传卡放进 Apprentice 档起都有的 Alpha Alt Art Promo Box，为每位支持者加送一张 Prestige Points 卡，并再次限制 Myth 档：每个角色只有 10 个名额。",
+    summary:
+      "在 Origins TCG 的 Kickstarter 结束前五天，Koin Games 把全部 21 张延伸目标宣传卡放进了 Alpha Alt Art Promo Box，Apprentice 档及以上的每个档位都能获得，还为每位支持者加送一张 Prestige Points 卡。Myth 档再次限量，六张秘密宣传卡以加购项的形式推出，卡包在众筹结束前享 15% 折扣，众筹于北京时间 12月2日 16:01 结束。",
+    highlights: [
+      { label: "Promo Box", text: "Apprentice 档起包含全部 21 张宣传卡", anchor: "promo-box" },
+      { label: "每位支持者", text: "一张 Prestige Points 卡", anchor: "prestige-points" },
+      { label: "Myth 档", text: "再次限量，每个角色 10 个名额", anchor: "myth" },
+      { label: "秘密宣传卡", text: "三个加购项中的六张卡，仅限本周", anchor: "mi-mi-xuan-chuan-ka" },
+      { label: "15% 折扣", text: "bundle、box 和 case，截至 12月2日", anchor: "zhe-kou" },
+      { label: "开包", text: "2027年2月，随完整系列一起", anchor: "kai-bao" },
+    ],
+    body: `11月27日，也就是众筹结束前五天，Koin Games 通过 Kickstarter 和 Steam 上的一篇更新以及 CEO Tim Jooste 的一段视频，宣布了 Alpha Edition Kickstarter 的最后几项变化。众筹将于**北京时间 2026年12月2日 16:01**（08:01 UTC，太平洋时间 00:01）结束。北京时间 11月29日 21:10，众筹金额为 1,060,637 美元，来自 3,559 名支持者；Tim 在视频中称，在 Kickstarter 上获得支持最多的集换式卡牌游戏中，它排名第七。
+
+## 全部 21 张宣传卡都进入 Promo Box {#promo-box}
+
+**Alpha Alt Art Promo Box** 现在包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。11月27日之前，每张卡都要等众筹达到对应的延伸目标才会加入，而在 11月29日，总额仍低于 Dracula 的 125 万美元目标。Koin 写道，这些卡牌是这个盒子独占的。
+
+从 **Apprentice** 档（199 美元；Tim 在视频中说的是“200 美元档”）起，每个档位都包含这个盒子：选择了较低档位的支持者可以升级赞助来获得它。所有卡牌及其画师见我们的 [Kickstarter 攻略](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
+
+## 每位支持者一张 Prestige Points 卡 {#prestige-points}
+
+为了感谢众筹突破 100 万美元，每位支持者都会获得一张 **Prestige Points 卡**。Tim 在视频中解释说，它可以开启 Prestige 商店，在那里可以购买每个系列的限量物品，比如胶囊和 Prestige 收藏中的卡牌。正如 Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin) 中宣布的，Prestige 系统将随 12月8日的 0.9 更新上线。
+
+## Myth 档再次限量 {#myth}
+
+根据玩家的反馈，Koin 恢复了 Myth 档的限量：每个角色只有 **10 个 Myth 名额**。Tim 提到了 Winnie-the-Pooh、Death 和 Alice 的卡牌，并说已经有几个名额没了。带金色头像的 Legend 档此前已经售罄。
+
+## 六张秘密宣传卡，仅限本周 {#mi-mi-xuan-chuan-ka}
+
+在众筹结束前，每位支持者都可以加购**六张 Secret Alt Art Promo**：三幅手绘场景，每幅画着一对角色，分在两张卡上，把两张卡并排摆放，就能看到完整的画面。Tim 在视频中提到了其中一位画师 Daniel。
+
+- 每个加购项（add-on）包含一套两张的宣传卡和**两个 booster bundle**，每张宣传卡都装在黑色的 founders slab 中。
+- 三个加购组合每位支持者各限一个，这些加购项也是获得这些宣传卡的唯一途径。
+
+## 卡包在众筹结束前享 15% 折扣 {#zhe-kou}
+
+众筹结束前，bundle、box 和 case 加购项享 **15% 折扣**，因此 12月1日是最后一整天。每位支持者每种加购项最多 10 个。要加到已经完成的赞助中：Manage Pledge，确认你的档位，选择加购项，更新赞助。
+
+## 会有多少 Alpha 卡包 {#ka-bao-shu-liang}
+
+11月25日，Tim 在官方 Discord 上估计，Kickstarter 结束后将有**约 50 万包**，包括众筹前已经售出的 Alpha、Crimson Cup 的奖品和赠送活动：“不到 50 万包”，他认为对首印来说这个数量非常小。Alpha Edition 只通过 Kickstarter 销售，所以它的印量在众筹结束时确定，Koin 会公布这个数字。Koin 还计划提供实时数据，显示每张卡有多少份、未拆封产品有多少。
+
+## 什么时候可以开包 {#kai-bao}
+
+不会早于 **2027年2月**。11月6日和 8日，Tim 在官方 Discord 上写道，卡包将在完整的 Myths & Legends 系列推出当天进入游戏，这个系列共 218 张卡，包括最后四个首领；他还给出了奖励的顺序：12 月是 Collector Pass，12 月到 2 月之间是 Big Bob 等其他物品，2 月是 **Alpha Edition 卡包**。具体日期尚未公布。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 支持者和卡包的最终数量，Koin 会在众筹结束后公布。
+- 2 月的哪一天可以开包。
+
+档位、加购项和众筹链接见我们的 [Kickstarter 页面](/zh-cn/kickstarter)。
+
+来源：Koin Games 在 Kickstarter 和 Steam 上的更新（2026年11月27日）、Tim Jooste 在官方 YouTube 频道发布的视频、Koin 11月27日在 X 上的帖子，以及 Tim 在官方 Discord 上的消息（11月6日、8日和 25日）。`,
+    faq: [
+      {
+        q: "Origins TCG 的 Kickstarter 什么时候结束？",
+        a: "北京时间 2026年12月2日 16:01（08:01 UTC，太平洋时间 00:01）。加购项的 15% 折扣持续到那时，所以 12月1日是最后一整天。",
+      },
+      {
+        q: "Kickstarter 的哪些档位包含 Alpha Alt Art Promo Box？",
+        a: "Apprentice 档及以上的所有档位。自 11月27日起，这个盒子包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。",
+      },
+      {
+        q: "Origins TCG 的卡包什么时候可以打开？",
+        a: "2027年2月，完整的 Myths & Legends 系列进入游戏的那一天。Kickstarter 的 Alpha Edition 卡包也会在那时到来；具体日期尚未公布。",
+      },
+    ],
+  },
+  "origins-tcg-competitive-ecosystem-2027": {
+    title: "Origins TCG 2027年起的竞技赛事体系：每周挑战、月度锦标赛、Open Set Cup 和世界赛",
+    metaTitle: "Origins TCG 竞技赛事：从每周挑战到世界赛",
+    description:
+      "Koin 公布的 Origins TCG 2027年起竞技计划：游戏内的每周挑战、邀请制的月度锦标赛、每个系列一届向所有人开放的 Open Set Cup、全年累积的锦标赛积分、通往世界赛的两条路，以及 Koin 为官方锦标赛搭建的自有网站 Tournament Hub。",
+    summary:
+      "Koin Games 介绍了从 2027年初完整系列上线起，Origins TCG 的竞技赛事将如何运作。每周挑战通往邀请制的月度锦标赛，每个系列都有一届向所有人开放的大型杯赛，全年累积的锦标赛积分则通往世界锦标赛。官方锦标赛将迁移到 Koin 自己的 Tournament Hub。",
+    highlights: [
+      { label: "每周挑战", text: "在游戏内进行，没有开始时间", anchor: "mei-zhou-tiao-zhan" },
+      { label: "月度锦标赛", text: "邀请制，通过每周挑战晋级", anchor: "yue-du-jin-biao-sai" },
+      { label: "Open Set Cup", text: "每个系列一届，向所有人开放", anchor: "open-set-cup" },
+      { label: "世界赛", text: "赢下一届 Open Set Cup 或凭锦标赛积分", anchor: "ji-fen" },
+      { label: "Tournament Hub", text: "Koin 自己的官方锦标赛网站", anchor: "tournament-hub" },
+      { label: "按传奇卡牌颁奖", text: "每张传奇卡牌的最佳玩家可获一张宣传卡", anchor: "an-chuan-qi-ban-jiang" },
+    ],
+    body: `11月25日，负责 Koin Games 锦标赛的 apix 在 X 上发布了“Our vision for the competitive ecosystem of Origins”（我们对 Origins 竞技生态的愿景），官方账号也转发了这篇文章：这套体系将随 2027年初完整系列的上线正式启动。到目前为止，Origins 还没有锦标赛日程，只有 Crimson Cup 和 Harvest Bowl 这样的单次赛事。apix 写道，从某种意义上说，锦标赛这一块也还处于抢先体验阶段。
+
+## 每周挑战 {#mei-zhou-tiao-zhan}
+
+门槛最低的一级。理想情况下，它们完全在游戏内进行，感觉更像游戏里的挑战，而不是锦标赛：它们在一段固定的时间内开放，没有开始时间，每个人都可以在方便的时候参加。它们也是进入月度锦标赛的途径。
+
+## 邀请制的月度锦标赛 {#yue-du-jin-biao-sai}
+
+唯一的参赛途径是通过每周挑战获得资格。这些是真正的锦标赛，分为多个阶段，就像 Crimson Cup 和 Harvest Bowl 一样，有某种形式的直播、锦标赛宣传卡和锦标赛积分。赛制仍有待确定。月度锦标赛也是一条快速通道，可以让你跳过 Open Set Cup 的一部分赛程。
+
+## Open Set Cup {#open-set-cup}
+
+每个系列一届的大型公开赛，无需资格：所有人从第一天开始比赛，所以可能持续三天甚至更久。这是规模最大的锦标赛，奖品也最丰厚：宣传卡，还可能有未拆封的卡包、box 和奖金。获胜者可直接受邀参加世界锦标赛。
+
+## 世界锦标赛 {#shi-jie-jin-biao-sai}
+
+一项只属于世界顶尖玩家的锦标赛。参赛人数、线上还是线下、奖池、赛期以及可能的周边活动都还有待确定；在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#2027) 中，Tim Jooste 提到过 32 个席位。除了少数直接邀请外，玩家要通过锦标赛积分获得资格，也就是全年都要打出好成绩。
+
+## 锦标赛积分和天梯 {#ji-fen}
+
+“锦标赛积分”只是暂定的名称。全年的所有锦标赛都会发放积分，天梯也会，方式是定期截取排名快照：积分足够就能获得世界赛资格。这套系统奖励活跃度和稳定性，而且会公开透明，每个人都能跟踪自己的进度。因此通往世界赛的路有两条：赢下一届 Open Set Cup，或者攒够积分。
+
+## Koin 的 Tournament Hub {#tournament-hub}
+
+Koin 正在为官方锦标赛搭建自己的网站，其中会有“选手档案”，记录每位玩家的成绩和迈向世界赛的进度。之后的计划是开放给其他人举办自己的锦标赛，包括本地卡牌店。根据 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai)，从 12 月起，Koin 的锦标赛将在它自己的网站上进行。Koin 在 Kickstarter 的更新中写道，Harvest Bowl 的报名通过社区网站 OriginsMeta 进行，当时 Tournament Hub 还在建设中。
+
+## 本地卡牌店 {#ka-pai-dian}
+
+卡牌店将举办线下锦标赛，这些比赛会有专属的特别安排，但不会带来世界赛资格：Koin 无法预测一家店会举办多少场锦标赛、会有多少人参加，所以目前它们不在这个赛事体系之内。
+
+## 按传奇卡牌颁奖 {#an-chuan-qi-ban-jiang}
+
+在大型锦标赛中，使用某张传奇卡牌的玩家里排名最高的一位，无论总名次如何，都可能赢得这张传奇卡牌的一张特别宣传卡（Koin 称之为“best-of-prizing”）。这样奖励的不只是成绩，还有多样性；在不同赛制中如何运作仍在讨论中。
+
+## 2027年之前 {#2027-nian-zhi-qian}
+
+在这套体系启动之前，Koin 会继续举办单次锦标赛：Tim 在 State of Origins 中宣布了 12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的下一个杯赛。11月28日，Tim 在官方 Discord 上称接下来的锦标赛“对我们来说其实是测试”，并写道真正的锦标赛体验从 2 月开始。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 每种锦标赛的赛制、日期和奖品。
+- 锦标赛积分的正式名称，以及获得世界赛资格需要多少积分。
+- Tournament Hub 何时向社区和卡牌店开放。
+
+apix 在文章结尾征求大家的意见和问题。
+
+来源：apix 在 X 上发布的文章（2026年11月25日），同日由 @origins_tcg 转发；Koin 在 Kickstarter 上关于 Harvest Bowl 的更新；以及 Tim Jooste 在官方 Discord 上的消息（11月28日）。`,
+    faq: [
+      {
+        q: "如何获得 Origins TCG 世界锦标赛的参赛资格？",
+        a: "按照 Koin 的计划，有两条路：赢下一届 Open Set Cup，直接获得邀请；或者在一年中通过锦标赛和天梯排名快照攒够锦标赛积分。",
+      },
+      {
+        q: "Origins TCG 的竞技赛事体系什么时候启动？",
+        a: "随 2027年初完整的 Myths & Legends 系列上线而启动。在此之前，Koin 会举办单次锦标赛：12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的一个杯赛。",
+      },
+      {
+        q: "本地卡牌店的锦标赛会计入世界赛资格吗？",
+        a: "不会。卡牌店将举办有专属特别安排的线下锦标赛，但 Koin 不打算让它们提供世界赛资格，因为无法预测会举办多少场。",
+      },
+    ],
+  },
   "origins-tcg-tier-list-base-cards-patch-replay": {
     title: "Origins TCG 强度榜现在逐个补丁变化，基础卡也有了档位",
     metaTitle: "Origins TCG 强度榜：基础卡分档与补丁回放",

@@ -55,10 +55,12 @@ export function kickstarterPromoActive(now: Date, until: string | null = KICKSTA
  * Fino a quando lo slider della home resta fermo sulla slide del Kickstarter, senza rotazione automatica (Pierluigi,
  * 27/10/2026: "per questi giorni lo slider deve restare fisso sulla slide dell'alfa"); frecce, puntini e il tasto play
  * restano a chi guarda. `null` = finché non si toglie a mano, e comunque mai oltre la promozione.
+ * Dal 28/11/2026 lo slider non sta più fermo: in questo periodo gira solo fra la slide della Alpha e quella di OmniMeta
+ * Shop (Pierluigi: "facciamo girare quello e quello dell'alpha"; filtro nella home, src/app/[locale]/(home)/page.tsx).
  */
 export const KICKSTARTER_SLIDER_PINNED_UNTIL: string | null = null;
 
-/** Lo slider della home sta fermo sulla slide del Kickstarter (funzione pura, come `kickstarterPromoActive`). */
+/** Lo slider della home mostra solo la Alpha e lo shop (funzione pura, come `kickstarterPromoActive`). */
 export function kickstarterSliderPinned(now: Date, until: string | null = KICKSTARTER_SLIDER_PINNED_UNTIL, promoUntil: string | null = KICKSTARTER_PROMO_UNTIL): boolean {
   return kickstarterPromoActive(now, promoUntil) && kickstarterPromoActive(now, until);
 }

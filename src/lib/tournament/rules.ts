@@ -15,7 +15,7 @@ export const CHECKIN_CLOSES_MINUTES = 5;
 /** Minuti di assenza ammessi (vincolo tournaments_no_show_minutes_check); 15 è la scelta del torneo di ottobre. */
 export const NO_SHOW_RANGE = { min: 5, max: 60, default: 15 } as const;
 /** Arbitri per torneo al massimo (add_judge). */
-export const MAX_JUDGES = 10;
+export const MAX_JUDGES = 20;
 /** Un referto senza conferma da più di tanti minuti finisce nella coda "Da sistemare". */
 export const STALE_REPORT_MINUTES = 5;
 /** Una partita pronta da più di tanti minuti senza risultato finisce nella coda (un turno dura circa un'ora). */
@@ -95,10 +95,12 @@ export type QueueMatch = {
 };
 
 /** "banPending" dall'08/11/2026: partita pronta da più di BAN_WAIT_MINUTES (stages.ts) senza i due ban. */
-export type QueueKind = "disputed" | "bothAbsent" | "banPending" | "staleReport" | "long";
-export type QueueItem = { match: QueueMatch; kind: QueueKind; since: number };
+/** "judgeCalled" dal 28/11/2026: un giocatore ha chiamato un arbitro dalla stanza (judgeCall.ts), sempre in cima. */
+export type QueueKind = "judgeCalled" | "disputed" | "bothAbsent" | "banPending" | "staleReport" | "long";
+export type QueueItem = { match: QueueMatch; kind: QueueKind; since: number; call?: { note: string | null; caller: string | null } };
+export type QueueCall = { at: number; note: string | null; caller: string | null };
 
-const QUEUE_ORDER: Record<QueueKind, number> = { disputed: 0, bothAbsent: 1, banPending: 2, staleReport: 3, long: 4 };
+const QUEUE_ORDER: Record<QueueKind, number> = { judgeCalled: -1, disputed: 0, bothAbsent: 1, banPending: 2, staleReport: 3, long: 4 };
 
 /**
  * La coda "Da sistemare" degli arbitri: contestate; partite oltre il tempo di assenza con nessuno dei due presente (il
@@ -112,10 +114,17 @@ export function staffQueue(
     noShowMinutes?: number | null;
     /** 08/11/2026: ban fatti per partita (tournament_ban_progress), turni in cui il ban vale e minuti di attesa ammessi */
     bans?: { counts: Map<string, number>; applies: (round: number) => boolean; waitMinutes: number };
+    /** 28/11/2026: chiamate dell'arbitro aperte, per partita (tournament_judge_calls_open) */
+    calls?: Map<string, QueueCall>;
   },
 ): QueueItem[] {
   const out: QueueItem[] = [];
   for (const m of matches) {
+    const call = opts.calls?.get(m.id);
+    if (call) {
+      out.push({ match: m, kind: "judgeCalled", since: call.at, call: { note: call.note, caller: call.caller } });
+      continue;
+    }
     if (!m.player_a || !m.player_b) continue;
     const ready = m.ready_at ? Date.parse(m.ready_at) : NaN;
     if (m.status === "disputed") {

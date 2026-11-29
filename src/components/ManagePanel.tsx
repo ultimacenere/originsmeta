@@ -7,10 +7,12 @@ import type { Dictionary } from "@/lib/i18n";
 import { bracketSize, roundsOf } from "@/lib/tournament/bracket";
 import { fill, type TournamentMatch, type TournamentStatus } from "@/lib/tournament/types";
 import { LONG_MATCH_MINUTES, STALE_REPORT_MINUTES, checkinPhase, checkinWindow, formatCountdown, matchNeed, seatPlan, staffQueue, validNeedScore, type QueueKind } from "@/lib/tournament/rules";
-import { addJudge, cancelTournament, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchResult, staffCheckIn, startTournament } from "@/lib/tournament/actions";
+import { addJudge, cancelTournament, closeJudgeCall, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchResult, staffCheckIn, startTournament } from "@/lib/tournament/actions";
 import { BAN_WAIT_MINUTES } from "@/lib/tournament/stages";
+import type { JudgeCallLabels, OpenJudgeCall } from "@/lib/tournament/judgeCall";
 import type { StageLabels } from "@/lib/tournament/stageLabels";
 import { useNow } from "@/lib/useNow";
+import { useMounted } from "@/lib/useMounted";
 import { CopyButton } from "./CopyButton";
 import { LocalTime } from "./LocalTime";
 
@@ -51,6 +53,9 @@ type Props = {
   finishReady?: boolean;
   startNote?: string;
   extraErrors?: Record<string, string>;
+  /** 28/11/2026: chiamate dell'arbitro aperte (in cima a "Da sistemare") e i loro testi */
+  judgeCalls?: OpenJudgeCall[];
+  judgeLabels?: JudgeCallLabels;
 };
 
 export type ManagedStage = {
@@ -90,7 +95,7 @@ function shuffle<T>(list: T[]): T[] {
  * rilegge da sola ogni 20 secondi.
  */
 export function ManagePanel(props: Props) {
-  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors } = props;
+  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors, judgeCalls, judgeLabels } = props;
   const sl = stage?.labels ?? null;
   const x = labels;
   const m = x.manage;
@@ -156,17 +161,20 @@ export function ManagePanel(props: Props) {
   const final = total ? matches.find((mt) => mt.round === total && mt.position === 0) : undefined;
   const finalDone = finishReady ?? Boolean(final && final.winner && (final.status === "confirmed" || final.status === "bye"));
   const [report, setReport] = useState("");
+  const calls = useMemo(() => new Map((judgeCalls ?? []).map((c) => [c.matchId, { at: Date.parse(c.calledAt) || 0, note: c.note, caller: c.caller }])), [judgeCalls]);
   const banCounts = useMemo(() => new Map(Object.entries(stage?.banCounts ?? {})), [stage?.banCounts]);
   const queue =
     status === "running" && now !== null
-      ? staffQueue(matches, { now, noShowMinutes, bans: stage?.banRounds.length ? { counts: banCounts, applies: (r) => stage.banRounds.includes(r), waitMinutes: BAN_WAIT_MINUTES } : undefined })
+      ? staffQueue(matches, { now, noShowMinutes, calls, bans: stage?.banRounds.length ? { counts: banCounts, applies: (r) => stage.banRounds.includes(r), waitMinutes: BAN_WAIT_MINUTES } : undefined })
       : [];
   const matchName = (mt: { id: string; round: number }) => stage?.names[mt.id] ?? fill(m.roundTitle, { n: mt.round });
   const actionable = (mt: TournamentMatch) => Boolean(mt.player_a && mt.player_b) && (mt.status === "pending" || mt.status === "reported" || mt.status === "disputed");
   const cw = checkinWindow(startsAt);
   const phase = now === null ? null : checkinPhase(startsAt, now);
   const queueText = (kind: QueueKind) =>
-    kind === "banPending" ? fill(sl?.queueBanPending ?? "", { n: BAN_WAIT_MINUTES }) : fill(m.queueKinds[kind], { n: kind === "bothAbsent" ? (noShowMinutes ?? 0) : kind === "staleReport" ? STALE_REPORT_MINUTES : LONG_MATCH_MINUTES });
+    kind === "judgeCalled"
+      ? (judgeLabels?.queue ?? "")
+      : kind === "banPending" ? fill(sl?.queueBanPending ?? "", { n: BAN_WAIT_MINUTES }) : fill(m.queueKinds[kind], { n: kind === "bothAbsent" ? (noShowMinutes ?? 0) : kind === "staleReport" ? STALE_REPORT_MINUTES : LONG_MATCH_MINUTES });
   // a torneo in corso prima coda e turni, poi gli elenchi (06/11/2026): con 64 giocatori i turni stavano 2.500 px più in basso
   const later = status === "running" ? "order-1" : "";
 
@@ -184,14 +192,26 @@ export function ManagePanel(props: Props) {
           {queue.length ? (
             <ul className="mt-3 grid gap-2">
               {queue.map((q) => (
-                <li key={q.match.id} className={`flex flex-wrap items-center gap-2 rounded-lg border-2 bg-night-2/70 px-3 py-2 text-sm ${q.kind === "disputed" || q.kind === "bothAbsent" ? "border-bad" : "border-gold"}`}>
+                <li key={q.match.id} className={`flex flex-wrap items-center gap-2 rounded-lg border-2 bg-night-2/70 px-3 py-2 text-sm ${q.kind === "judgeCalled" || q.kind === "disputed" || q.kind === "bothAbsent" ? "border-bad" : "border-gold"}`}>
                   <span className="font-mono text-[11px] uppercase text-pale-muted">{matchName(q.match)}</span>
                   <span className="min-w-0 truncate text-pale">
                     {nameOf.get(q.match.player_a ?? "") ?? "?"} – {nameOf.get(q.match.player_b ?? "") ?? "?"}
                   </span>
-                  <span className={`font-semibold ${q.kind === "disputed" || q.kind === "bothAbsent" ? "text-bad" : "text-gold"}`}>{queueText(q.kind)}</span>
+                  <span className={`font-semibold ${q.kind === "judgeCalled" || q.kind === "disputed" || q.kind === "bothAbsent" ? "text-bad" : "text-gold"}`}>{queueText(q.kind)}</span>
+                  {q.kind === "judgeCalled" && q.call ? (
+                    <span className="min-w-0 text-[12px] text-pale [overflow-wrap:anywhere]">
+                      <LocalClock ms={q.since} />
+                      {q.call.caller && nameOf.get(q.call.caller) ? ` · ${fill(judgeLabels?.by ?? "{name}", { name: nameOf.get(q.call.caller) as string })}` : ""}
+                      {q.call.note ? ` · ${q.call.note}` : ""}
+                    </span>
+                  ) : null}
                   {q.kind === "disputed" && q.match.note ? <span className="font-mono text-[11px] text-pale-muted">{q.match.note}</span> : null}
                   <span className="ml-auto flex gap-1">
+                    {q.kind === "judgeCalled" ? (
+                      <button type="button" disabled={pending} onClick={() => run(() => closeJudgeCall(q.match.id))} className="btn btn-primary !px-2 !py-0.5 text-[11px]">
+                        {judgeLabels?.close}
+                      </button>
+                    ) : null}
                     {q.kind === "staleReport" && q.match.score_a != null && q.match.score_b != null ? (
                       <button type="button" disabled={pending} onClick={() => run(() => setMatchResult(q.match.id, slug, q.match.score_a as number, q.match.score_b as number, false))} className="btn btn-primary !px-2 !py-0.5 text-[11px]">
                         {fill(m.confirmReported, { a: q.match.score_a, b: q.match.score_b })}
@@ -589,4 +609,10 @@ function Feedback({ error, notice, className = "" }: { error: string | null; not
       </p>
     );
   return null;
+}
+
+/** Ora della chiamata (HH:MM nel fuso di chi guarda), scritta solo nel browser. */
+function LocalClock({ ms }: { ms: number }) {
+  const mounted = useMounted();
+  return <span className="font-mono">{mounted ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms)) : ""}</span>;
 }

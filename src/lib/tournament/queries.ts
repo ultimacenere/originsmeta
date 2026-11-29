@@ -2,6 +2,7 @@ import { supabasePublic, type Db } from "@/lib/supabase/public";
 import type { Locale } from "@/lib/i18n";
 import { canListTournaments, type Tournament, type TournamentInvite, type TournamentJudge, type TournamentMatch, type TournamentMessage, type TournamentPlayer } from "./types";
 import type { BanTally, MatchBan } from "./stages";
+import type { JudgeCall, OpenJudgeCall } from "./judgeCall";
 
 /**
  * Letture dei tornei. Con il client anonimo (`supabasePublic`, pagine ISR) si vede quello che le policy
@@ -287,4 +288,23 @@ export async function listMatchSideSwaps(client: Db | null, mid: string): Promis
   const { data, error } = await client.rpc("match_side_swaps", { mid });
   if (error) return [];
   return (Array.isArray(data) ? data : []) as SideSwapRow[];
+}
+
+/* ---------- 28/11/2026: chiamata dell'arbitro (blocco CHIAMATA DELL'ARBITRO di schema.sql) ---------- */
+
+/** La chiamata dell'arbitro di una partita (giocatori e staff); null se non c'è o se il database non è ancora migrato. */
+export async function getJudgeCall(client: Db | null, mid: string): Promise<JudgeCall | null> {
+  if (!client) return null;
+  const { data, error } = await client.rpc("match_judge_call", { mid });
+  if (error || !Array.isArray(data) || !data[0]) return null;
+  const r = data[0];
+  return { calledAt: r.called_at, note: r.note ?? null, handledAt: r.handled_at ?? null, caller: r.caller ?? null };
+}
+
+/** Chiamate aperte di un torneo per la coda dello staff; vuota se il database non è ancora migrato. */
+export async function listOpenJudgeCalls(client: Db | null, tid: string): Promise<OpenJudgeCall[]> {
+  if (!client) return [];
+  const { data, error } = await client.rpc("tournament_judge_calls_open", { tid });
+  if (error || !Array.isArray(data)) return [];
+  return data.map((r) => ({ matchId: r.match_id, calledAt: r.called_at, note: r.note ?? null, caller: r.caller ?? null }));
 }

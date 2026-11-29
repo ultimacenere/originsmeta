@@ -42,6 +42,14 @@ export const KICKSTARTER_GOALS_REACHED_USD = 750_000;
 /** "bringing the box to a total of 20 exclusive alt-art cards": l'ultimo stretch goal di carte, come lo scrive Koin. */
 export const KICKSTARTER_BOX_TOTAL = { cards: 20, usd: 4_750_000 } as const;
 
+/**
+ * Giorno da cui la Alpha Alt-Art Promo Box contiene tutte le promo degli stretch goal, qualunque cifra raggiunga la
+ * campagna: "All 21 Stretch Goal Promos are now in the Alt Art Promo Box" (aggiornamento di Koin su Kickstarter e Steam
+ * del 27/11/2026, a cinque giorni dalla fine). Da allora landing e guida mostrano tutte le promo della scatola insieme,
+ * senza le pastiglie degli stretch goal; `null` = la scatola cresce ancora con gli stretch goal (`promoUnlocked`).
+ */
+export const KICKSTARTER_BOX_ALL_IN: string | null = "2026-11-27";
+
 const DIR = "/media/kickstarter/promos";
 const box = (name: string, card: string, artist: string, goal: number): KickstarterPromo => ({ name, card, image: `${DIR}/box-${card}.webp`, artist, group: "box", goal });
 

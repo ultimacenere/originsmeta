@@ -146,6 +146,8 @@ export const ru: KickstarterLabels = {
       goal: "Цель кампании: {usd}",
       more: "Цели кампании, которые ещё не достигнуты ({n})",
       status: "Цели кампании по её странице по состоянию на {date}.",
+      allIn: "Каждый, кто поддержал кампанию на уровне Apprentice и выше, получает Alpha Alt-Art Promo Box. С {date} в ней все {n} промо — цели кампании (stretch goals) ждать не нужно. Koin пишет, что после Kickstarter эти карты больше не будут распространяться.",
+      allInStatus: "Содержимое коробки по объявлению Koin ({date}).",
     },
     golden: { title: "Golden Slab Promos", text: "Van Helsing с уровня Hero, Van Helsing и Rapunzel с уровня Champion." },
     oz: { title: "Premium Alternate Art Promo Set", text: "С уровня Icon: пять персонажей «Волшебника страны Оз» — Dorothy, Scarecrow, Tin Woodman, Cowardly Lion и Toto." },

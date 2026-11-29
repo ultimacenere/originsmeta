@@ -20,6 +20,156 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "kickstarter-final-week-promo-box-prestige-points": {
+    title: "Kickstarter d'Origins TCG, derniers jours : 21 promos dans la Promo Box, une carte Prestige Points pour tous",
+    metaTitle: "Kickstarter d'Origins TCG : les 21 promos dans la Promo Box",
+    description:
+      "Koin a mis les 21 promos dans la Promo Box dès Apprentice, offre une carte Prestige Points à chaque contributeur et limite de nouveau le palier Myth.",
+    summary:
+      "À cinq jours de la clôture du Kickstarter d'Origins TCG, Koin Games a mis les 21 promos des stretch goals dans l'Alpha Alt Art Promo Box, pour chaque palier à partir d'Apprentice, et ajoute une carte Prestige Points pour chaque contributeur. Le palier Myth est de nouveau limité, six promos secrètes arrivent en add-ons et les boosters coûtent 15 % de moins jusqu'à la fin, le 2 décembre à 09:01, heure de Paris.",
+    highlights: [
+      { label: "Promo Box", text: "les 21 promos à partir du palier Apprentice", anchor: "promo-box" },
+      { label: "Pour chaque contributeur", text: "une carte Prestige Points", anchor: "prestige-points" },
+      { label: "Palier Myth", text: "de nouveau limité à 10 par personnage", anchor: "myth" },
+      { label: "Promos secrètes", text: "six cartes dans trois add-ons, cette semaine seulement", anchor: "promos-secretes" },
+      { label: "15 % de remise", text: "bundles, boîtes et cases jusqu'au 2 décembre", anchor: "remise" },
+      { label: "Ouvrir les boosters", text: "février 2027, avec le set complet", anchor: "ouvrir-les-boosters" },
+    ],
+    body: `Koin Games a annoncé les derniers changements du Kickstarter de l'Alpha Edition le 27 novembre, à cinq jours de la fin, dans une mise à jour sur Kickstarter et Steam et dans une vidéo de son CEO, Tim Jooste. La campagne se termine le **2 décembre 2026 à 09:01, heure de Paris** (08:01 UTC). Le 29 novembre à 14:10, heure de Paris, elle en était à 1 060 637 dollars de 3 559 contributeurs ; dans la vidéo, Tim la présente comme le septième jeu de cartes à collectionner le plus financé de l'histoire de Kickstarter.
+
+## Les 21 promos dans la Promo Box {#promo-box}
+
+L'**Alpha Alt Art Promo Box** contient désormais les 21 promos des stretch goals, quel que soit le total atteint par la campagne. Jusqu'au 27 novembre, chaque carte n'entrait dans la boîte que lorsque la campagne atteignait son stretch goal, et le 29 novembre, le total était encore en dessous des 1,25 million de dollars de Dracula. Koin écrit que ces cartes sont exclusives à la boîte.
+
+La boîte est comprise dans chaque palier à partir d'**Apprentice** (199 $ ; dans la vidéo, Tim parle du « palier à 200 dollars ») : les contributeurs d'un palier inférieur peuvent passer à un palier supérieur pour l'obtenir. Toutes les cartes, avec leurs illustrateurs, sont dans notre [guide du Kickstarter](/fr/guides/origins-tcg-kickstarter#promos-alpha).
+
+## Une carte Prestige Points pour chaque contributeur {#prestige-points}
+
+En remerciement pour le million de dollars dépassé, chaque contributeur reçoit une **carte Prestige Points**. Dans la vidéo, Tim explique qu'elle ouvre la boutique Prestige, où vous achetez les objets limités de chaque set, comme les capsules et les cartes de la collection Prestige. Le système Prestige arrive avec la mise à jour 0.9 du 8 décembre, comme Tim l'avait annoncé dans le [State of Origins](/fr/news/state-of-origins-november-2026#mise-a-jour-0-9).
+
+## Le palier Myth de nouveau limité {#myth}
+
+Après les retours des joueurs, Koin rétablit la limite sur le palier Myth : seulement **10 places Myth par personnage**. Tim cite les cartes de Winnie-the-Pooh, Death et Alice et dit que quelques-unes sont déjà parties. Les paliers Legend, avec l'avatar doré, étaient déjà épuisés.
+
+## Six promos secrètes, cette semaine seulement {#promos-secretes}
+
+Jusqu'à la fin, chaque contributeur peut ajouter **six Secret Alt Art Promos** : trois scènes dessinées à la main, chacune avec une paire de personnages répartie sur deux cartes, si bien que la scène complète apparaît quand vous placez les deux cartes côte à côte. Dans la vidéo, Tim cite l'un des illustrateurs, Daniel.
+
+- Chaque add-on contient un set de deux promos et **deux booster bundles**, et chaque promo arrive dans un founders slab noir.
+- Chaque contributeur peut prendre un exemplaire de chacun des trois bundles, et ces add-ons sont le seul moyen d'obtenir les promos.
+
+## 15 % de remise sur les boosters jusqu'à la fin {#remise}
+
+Les add-ons de bundles, de boîtes et de cases coûtent **15 % de moins** jusqu'à la clôture de la campagne : le 1er décembre est donc le dernier jour complet. La limite est de 10 exemplaires de chaque add-on par contributeur. Pour les ajouter à une contribution déjà faite : Manage Pledge, confirmez votre palier, choisissez les add-ons, puis mettez à jour la contribution.
+
+## Combien de boosters Alpha il y aura {#combien-de-boosters}
+
+Sur le Discord officiel, le 25 novembre, Tim a estimé qu'il y aurait **environ 500 000 boosters** une fois le Kickstarter terminé, en comptant les boosters Alpha déjà vendus avant la campagne, les prix de la Crimson Cup et les giveaways : « moins d'un demi-million de boosters », un chiffre minuscule pour un premier tirage, selon lui. L'Alpha Edition n'est vendue que via le Kickstarter, donc son tirage est fixé à la fin de la campagne, et Koin l'annoncera. Koin prévoit aussi des données en temps réel sur le nombre d'exemplaires de chaque carte et sur la quantité de produits scellés qui existent.
+
+## Quand vous pourrez ouvrir les boosters {#ouvrir-les-boosters}
+
+Pas avant **février 2027**. Sur le Discord officiel, les 6 et 8 novembre, Tim a écrit que les boosters arriveront dans le jeu le jour où sortira le set complet Myths & Legends, 218 cartes avec les quatre derniers boss, et a donné cet ordre pour les récompenses : le Collector Pass en décembre, d'autres objets comme Big Bob entre décembre et février, les **boosters de l'Alpha Edition en février**. Le jour exact n'a pas été annoncé.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Le nombre final de contributeurs et de boosters, que Koin donnera après la clôture.
+- Le jour de février où vous pourrez ouvrir les boosters.
+
+Les paliers, les add-ons et le lien vers la campagne sont sur notre [page du Kickstarter](/fr/kickstarter).
+
+Sources : la mise à jour de Koin Games sur Kickstarter et Steam (27 novembre 2026), la vidéo de Tim Jooste sur la chaîne YouTube officielle, le post de Koin sur X du 27 novembre et les messages de Tim sur le Discord officiel (6, 8 et 25 novembre).`,
+    faq: [
+      {
+        q: "Quand se termine le Kickstarter d'Origins TCG ?",
+        a: "Le 2 décembre 2026 à 09:01, heure de Paris (08:01 UTC). La remise de 15 % sur les add-ons dure jusque-là, donc le 1er décembre est le dernier jour complet.",
+      },
+      {
+        q: "Quels paliers du Kickstarter reçoivent l'Alpha Alt Art Promo Box ?",
+        a: "Tous les paliers à partir d'Apprentice. Depuis le 27 novembre, la boîte contient les 21 promos des stretch goals, quel que soit le total atteint par la campagne.",
+      },
+      {
+        q: "Quand pourra-t-on ouvrir les boosters d'Origins TCG ?",
+        a: "En février 2027, le jour où le set complet Myths & Legends arrivera dans le jeu. Les boosters de l'Alpha Edition du Kickstarter arriveront aussi à ce moment-là ; le jour exact n'a pas été annoncé.",
+      },
+    ],
+  },
+  "origins-tcg-competitive-ecosystem-2027": {
+    title: "Le circuit compétitif d'Origins TCG dès 2027 : défis hebdomadaires, tournois mensuels, Open Set Cups et Worlds",
+    metaTitle: "Origins TCG compétitif : des défis hebdomadaires aux Worlds",
+    description:
+      "Compétition sur Origins TCG dès 2027, le plan de Koin : défis hebdomadaires, mensuels sur invitation, une Open Set Cup par set, points de tournoi et Worlds.",
+    summary:
+      "Koin Games a expliqué comment fonctionnera la compétition sur Origins TCG à partir de la sortie du set complet, début 2027. Les défis hebdomadaires mènent aux tournois mensuels sur invitation, chaque set a sa grande coupe ouverte à tous, et les points de tournoi gagnés pendant l'année mènent au Championnat du monde. Les tournois officiels passeront sur le Tournament Hub, le site de Koin.",
+    highlights: [
+      { label: "Défis hebdomadaires", text: "dans le jeu, sans heure de début", anchor: "hebdomadaires" },
+      { label: "Tournois mensuels", text: "sur invitation, via les défis hebdomadaires", anchor: "mensuels" },
+      { label: "Open Set Cups", text: "une par set, ouverte à tous", anchor: "open-set-cups" },
+      { label: "Worlds", text: "en gagnant une Open Set Cup ou avec les points de tournoi", anchor: "points" },
+      { label: "Tournament Hub", text: "le site de Koin pour les tournois officiels", anchor: "hub" },
+      { label: "Récompenses par Légendaire", text: "une promo pour le meilleur joueur avec chaque Légendaire", anchor: "recompenses-par-legendaire" },
+    ],
+    body: `Le 25 novembre, apix, qui organise les tournois de Koin Games, a publié sur X « Our vision for the competitive ecosystem of Origins », la vision du studio pour le jeu compétitif, et le compte officiel l'a relayé : le système démarre officiellement avec la sortie du set complet, début 2027. Jusqu'ici, Origins n'a pas eu de calendrier de tournois, seulement des événements ponctuels comme la Crimson Cup et la Harvest Bowl. D'une certaine façon, écrit apix, la scène des tournois est elle aussi en Accès anticipé.
+
+## Défis hebdomadaires {#hebdomadaires}
+
+La marche la plus accessible. L'idée est qu'ils se jouent entièrement dans le jeu et ressemblent davantage à un défi en jeu qu'à un tournoi : ils restent ouverts pendant une période donnée, sans heure de début, et chacun joue quand cela lui convient. Ils sont aussi la porte d'entrée des tournois mensuels.
+
+## Tournois mensuels sur invitation {#mensuels}
+
+La seule façon d'y entrer est de se qualifier via les défis hebdomadaires. Ce sont de vrais tournois en plusieurs phases, comme la Crimson Cup et la Harvest Bowl, avec une forme de diffusion, des cartes promo de tournoi et des points de tournoi. Les formats restent à décider. Les mensuels sont aussi une voie rapide qui permet de sauter une partie des Open Set Cups.
+
+## Les Open Set Cups {#open-set-cups}
+
+Un grand tournoi ouvert pour chaque set, sans qualification : tout le monde joue dès le premier jour, donc il peut durer trois jours ou plus. C'est le plus grand tournoi par sa taille, avec les plus gros prix : des promos et, peut-être, des boosters et des boîtes scellés et de l'argent. Les vainqueurs obtiennent une invitation directe au Championnat du monde.
+
+## Le Championnat du monde {#championnat-du-monde}
+
+Un tournoi exclusif pour les meilleurs joueurs du monde. Le nombre de joueurs, la formule en ligne ou en présentiel, la cagnotte, la durée et d'éventuels événements annexes restent à décider ; dans le [State of Origins](/fr/news/state-of-origins-november-2026#2027), Tim Jooste avait parlé de 32 places. À part quelques invitations directes, on se qualifie avec les points de tournoi, en jouant bien tout au long de l'année.
+
+## Points de tournoi et ladder {#points}
+
+« Points de tournoi » est un nom provisoire. Tous les tournois rapportent des points pendant l'année, et le ladder aussi, grâce à des relevés réguliers du classement : avec assez de points, vous vous qualifiez pour les Worlds. Le système récompense l'activité et la régularité, et il sera transparent, pour que chacun puisse suivre sa progression. Il y a donc deux chemins vers les Worlds : gagner une Open Set Cup ou accumuler des points.
+
+## Le Tournament Hub de Koin {#hub}
+
+Koin construit son propre site pour les tournois officiels, avec un « profil de compétiteur » qui garde la trace des résultats de chaque joueur et de sa progression vers les Worlds. Plus tard, l'idée est de l'ouvrir à d'autres pour qu'ils y organisent leurs propres tournois, boutiques de jeux comprises. À partir de décembre, selon le [State of Origins](/fr/news/state-of-origins-november-2026#tournois), les tournois de Koin se jouent sur son propre site. Pour la Harvest Bowl, indique la mise à jour Kickstarter de Koin, les inscriptions sont passées par OriginsMeta, un site de la communauté, pendant que le hub était en construction.
+
+## Les boutiques de jeux {#boutiques}
+
+Les boutiques organiseront des tournois en présentiel, qui auront un traitement spécial bien à eux, mais ils ne qualifieront pas pour les Worlds : Koin ne peut pas prévoir combien de tournois une boutique organisera ni combien de personnes viendront, donc pour l'instant ils restent en dehors du circuit.
+
+## Récompenses par Légendaire {#recompenses-par-legendaire}
+
+Dans les tournois majeurs, le joueur le mieux classé avec une Légendaire donnée pourrait gagner une promo spéciale de cette Légendaire, quelle que soit sa place au classement général (Koin appelle cela « best-of-prizing »). Cela récompense la variété des decks autant que les résultats ; son fonctionnement dans les différents formats reste à décider.
+
+## Avant 2027 {#avant-2027}
+
+En attendant que le circuit démarre, Koin continue avec des tournois ponctuels : dans le State of Origins, Tim avait annoncé un tournoi mensuel en décembre sans limite de joueurs, puis janvier et la prochaine coupe en février. Sur le Discord officiel, le 28 novembre, Tim a écrit que les prochains tournois sont « vraiment des tests pour nous » et que la vraie expérience des tournois commence en février.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Les formats, les dates et les prix de chaque type de tournoi.
+- Le nom définitif des points de tournoi et combien il en faudra pour les Worlds.
+- Quand le Tournament Hub s'ouvrira à la communauté et aux boutiques.
+
+apix termine l'article en demandant des avis et des questions.
+
+Sources : l'article d'apix sur X (25 novembre 2026), relayé le même jour par @origins_tcg, la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl et les messages de Tim Jooste sur le Discord officiel (28 novembre).`,
+    faq: [
+      {
+        q: "Comment se qualifier pour le Championnat du monde d'Origins TCG ?",
+        a: "Dans le plan de Koin, il y a deux chemins : gagner une Open Set Cup, qui donne une invitation directe, ou accumuler assez de points de tournoi pendant l'année, grâce aux tournois et aux relevés du classement du ladder.",
+      },
+      {
+        q: "Quand le circuit compétitif d'Origins TCG commence-t-il ?",
+        a: "Avec la sortie du set complet Myths & Legends, début 2027. D'ici là, Koin organise des tournois ponctuels : un tournoi mensuel en décembre sans limite de joueurs, puis janvier et une coupe en février.",
+      },
+      {
+        q: "Les tournois dans les boutiques de jeux comptent-ils pour les Worlds ?",
+        a: "Non. Les boutiques organiseront des tournois en présentiel avec leur propre traitement spécial, mais Koin ne prévoit pas qu'ils qualifient pour les Worlds, car il ne peut pas prévoir combien il y en aura.",
+      },
+    ],
+  },
   "origins-tcg-tier-list-base-cards-patch-replay": {
     title: "La tier list d’Origins TCG bouge désormais patch après patch, et les cartes de base ont leurs tiers",
     metaTitle: "Tier list Origins TCG : cartes de base et replay",

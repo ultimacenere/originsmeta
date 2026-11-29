@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { formatDate, type Locale } from "@/lib/i18n";
 import { fillKs, kickstarterLabels, type KickstarterLabels } from "@/lib/kickstarterLabels";
-import { KICKSTARTER_BOX_TOTAL, KICKSTARTER_PROMOS_READ, PROMO_IMAGE_SIZE, promosOf, promoUnlocked, type KickstarterPromo, type KickstarterPromoGroup } from "@/lib/kickstarterPromos";
+import { KICKSTARTER_BOX_ALL_IN, KICKSTARTER_BOX_TOTAL, KICKSTARTER_PROMOS_READ, PROMO_IMAGE_SIZE, promosOf, promoUnlocked, type KickstarterPromo, type KickstarterPromoGroup } from "@/lib/kickstarterPromos";
 import { formatUsd } from "@/lib/kickstarterTiers";
 
 /*
@@ -9,7 +9,8 @@ import { formatUsd } from "@/lib/kickstarterTiers";
   nella guida al Kickstarter, dopo la sezione delle promo (lì senza il testo della scatola, che la guida ha già). Componente server, nessun link (sulla landing l'unico obiettivo
   resta il tasto verso la campagna). Prima la Alpha Alt-Art Promo Box con gli stretch goal raggiunti in vista e gli altri
   a scomparsa (la pagina resta corta sul telefono), poi le promo dei livelli. Immagini intere, crediti impressi compresi;
-  sotto ogni carta nome e illustratore.
+  sotto ogni carta nome e illustratore. Dal 27/11/2026 (`KICKSTARTER_BOX_ALL_IN`) la scatola contiene tutte le promo:
+  stanno tutte nella griglia, senza pastiglie degli stretch goal, con il testo `allIn`.
 */
 
 type Variant = "landing" | "guide";
@@ -18,7 +19,7 @@ const PILL = "mt-1.5 inline-block rounded-full px-2 py-0.5 font-mono text-[11px]
 
 function status(p: KickstarterPromo, k: KickstarterLabels["promos"], locale: Locale): { text: string; className: string } | null {
   if (p.signed) return { text: k.signed, className: "bg-gold text-ink" };
-  if (p.group !== "box") return null;
+  if (p.group !== "box" || KICKSTARTER_BOX_ALL_IN) return null;
   if (p.goal === 0) return { text: k.box.start, className: "bg-mint text-ink" };
   if (promoUnlocked(p)) return { text: k.box.unlocked, className: "bg-mint text-ink" };
   return { text: fillKs(k.box.goal, { usd: formatUsd(locale, p.goal ?? 0) }), className: "border-2 border-sky text-chalk" };
@@ -47,7 +48,8 @@ export function KickstarterPromos({ locale, variant }: { locale: Locale; variant
   const k = kickstarterLabels[locale].promos;
   const landing = variant === "landing";
   const box = promosOf("box");
-  const reached = box.filter((p) => promoUnlocked(p) || p.goal === 0);
+  const allIn = KICKSTARTER_BOX_ALL_IN;
+  const reached = allIn ? box : box.filter((p) => promoUnlocked(p) || p.goal === 0);
   const locked = box.filter((p) => !reached.includes(p));
   const lockedGoals = new Set(locked.map((p) => p.goal)).size;
   // sulla landing ogni gruppo è un pannello; nella guida il testo sta già in un pannello, quindi niente cornici annidate
@@ -67,7 +69,13 @@ export function KickstarterPromos({ locale, variant }: { locale: Locale; variant
       <div className={panel}>
         <h3 className="t-item">{k.box.title}</h3>
         {/* nella guida lo dice già il paragrafo sopra la tabella degli stretch goal */}
-        {landing ? <p className="mt-2 max-w-3xl text-pale">{fillKs(k.box.text, { n: KICKSTARTER_BOX_TOTAL.cards, max: formatUsd(locale, KICKSTARTER_BOX_TOTAL.usd) })}</p> : null}
+        {landing ? (
+          <p className="mt-2 max-w-3xl text-pale">
+            {allIn
+              ? fillKs(k.box.allIn, { date: formatDate(locale, allIn), n: box.length })
+              : fillKs(k.box.text, { n: KICKSTARTER_BOX_TOTAL.cards, max: formatUsd(locale, KICKSTARTER_BOX_TOTAL.usd) })}
+          </p>
+        ) : null}
         <PromoGrid promos={reached} k={k} locale={locale} cols={boxCols} sizes={boxSizes} />
         {locked.length ? (
           <details className="mt-5">
@@ -75,7 +83,9 @@ export function KickstarterPromos({ locale, variant }: { locale: Locale; variant
             <PromoGrid promos={locked} k={k} locale={locale} cols={boxCols} sizes={boxSizes} />
           </details>
         ) : null}
-        <p className="mt-4 text-xs text-pale-muted">{fillKs(k.box.status, { date: formatDate(locale, KICKSTARTER_PROMOS_READ) })}</p>
+        <p className="mt-4 text-xs text-pale-muted">
+          {allIn ? fillKs(k.box.allInStatus, { date: formatDate(locale, allIn) }) : fillKs(k.box.status, { date: formatDate(locale, KICKSTARTER_PROMOS_READ) })}
+        </p>
       </div>
       <div className={landing ? "grid grid-cols-1 items-start gap-4 lg:grid-cols-3" : "grid gap-8"}>
         {groups.map((g) => (
