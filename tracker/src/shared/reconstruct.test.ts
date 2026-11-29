@@ -1,7 +1,7 @@
 /** Test della partita ricostruita dallo scanner (reconstruct.ts): `npm test` nella cartella tracker/. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyScan, confirmMana, lastActivity, OPP_HAND_STABLE, oppDrawnOf, readScanFrame, reconstruct, resultAround, scanFor, spellPlays, splitMatches, type CardInfo, type ScanFrame } from "./reconstruct";
+import { applyScan, bannerAfterPlay, confirmMana, lastActivity, OPP_HAND_STABLE, oppDrawnOf, readScanFrame, reconstruct, resultAround, scanFor, spellPlays, splitMatches, type CardInfo, type ScanFrame } from "./reconstruct";
 import { BOARD_SLOTS } from "./recognize";
 import type { TrackedMatch } from "../../../src/lib/tracker/match";
 
@@ -350,4 +350,26 @@ test("round 1 senza mana letto e pannelli nei round finali col mana coperto (13/
   assert.equal(lastActivity([...late, frame(200_000, null, { "me 1 1": "A" })]), 100_000);
   assert.equal(lastActivity([...late.slice(0, 2), { ...frame(50_000, null), result: "W" }, frame(60_000, null, { "me 1 1": "A" })]), 10_000);
   assert.equal(lastActivity([frame(0, null, { "me 1 1": "A" })]), null);
+});
+
+test("stendardo senza gioco prima: non è una partita (Ballfire, 20/11/2026: 12 sconfitte mai giocate col gioco in secondo piano)", () => {
+  const banner = (ms: number, result: "W" | "L" | null = "L"): ScanFrame => ({ ...frame(ms, null), result });
+  // fine di una partita vera: mana e carte fino a poco prima dello stendardo
+  const g = game(0);
+  assert.equal(bannerAfterPlay([...g, banner(40_000), banner(40_500)], 40_000), true);
+  // finestra piccola, mana mai confermato: bastano le carte sul tabellone in due fotogrammi
+  const small = [frame(10_000, null, { "me 1 1": "A" }), frame(11_000, null, { "me 1 1": "A", "opp 3 1": "X" }), banner(40_000), banner(40_500)];
+  assert.equal(bannerAfterPlay(small, 40_000), true);
+  // una schermata che somiglia allo stendardo, da sola o con un menu senza carte né mana
+  assert.equal(bannerAfterPlay([banner(40_000), banner(40_500)], 40_000), false);
+  assert.equal(bannerAfterPlay([frame(20_000, null), banner(40_000), banner(40_500)], 40_000), false);
+  // un "0/10" letto una volta in un menu non basta
+  assert.equal(bannerAfterPlay([frame(20_000, 10), banner(40_000), banner(40_500)], 40_000), false);
+  // lo stesso stendardo rimasto a schermo dopo una partita vera: 3 minuti dopo non è un'altra partita
+  const stuck = [...g, banner(40_000), banner(40_500), banner(100_000), frame(130_000, 4, { "me 1 1": "A" }), banner(150_000), banner(220_000), banner(220_500)];
+  assert.equal(bannerAfterPlay(stuck, 220_000), false);
+  // una partita giocata più di 3 minuti prima non conta
+  assert.equal(bannerAfterPlay([...g, banner(400_000), banner(400_500)], 400_000), false);
+  // un fotogramma isolato simile allo stendardo durante la partita non sposta il confine
+  assert.equal(bannerAfterPlay([banner(500), ...g.slice(2), banner(40_000), banner(40_500)], 40_000), true);
 });
