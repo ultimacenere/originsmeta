@@ -104,6 +104,16 @@ describe("filtri a pulsanti del deck builder", () => {
     assert.equal(poolCost(undefined), null);
     assert.equal(matchesPoolFilters({ type: "unit", legendary: false }, "all", [0]), false);
   });
+  test("allineamento: una scelta sola, le carte senza allineamento solo con Tutte", () => {
+    const good = { ...unit, alignment: "good" };
+    const evil = { ...legend, alignment: "evil" };
+    assert.ok(matchesPoolFilters(good, "all", [], "good"));
+    assert.equal(matchesPoolFilters(good, "all", [], "evil"), false);
+    assert.ok(matchesPoolFilters(evil, "legendary", [6], "evil"));
+    assert.equal(matchesPoolFilters(unit, "all", [], "neutral"), false);
+    assert.ok(matchesPoolFilters(unit, "all", [], "all"));
+    assert.ok(matchesPoolFilters(unit, "all", []));
+  });
   test("tipo e costo insieme", () => {
     assert.ok(matchesPoolFilters(unit, "unit", [2]));
     assert.equal(matchesPoolFilters(unit, "unit", [3]), false);

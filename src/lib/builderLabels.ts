@@ -4,6 +4,7 @@ import type { BuilderCard } from "@/lib/deckrules";
 import type { BuilderLabels } from "@/components/DeckBuilder";
 import type { PoolCard } from "@/components/PublishDeckForm";
 import { isTheoryCard } from "@/lib/theoryCraft";
+import { createdChain } from "@/lib/cardSynergy";
 
 /** Etichette del deck builder dal dizionario (usate da /deck-builder e dal builder dedicato ai tornei). */
 export function builderLabels(d: Dictionary): BuilderLabels {
@@ -104,6 +105,11 @@ export function builderLabels(d: Dictionary): BuilderLabels {
     typeLegendary: b.typeLegendary,
     typeHint: b.typeHint,
     spell: d.common.spell,
+    filterAlignment: d.common.alignment,
+    alignGood: d.common.good,
+    alignNeutral: d.common.neutral,
+    alignEvil: d.common.evil,
+    creates: b.createsLabel,
   };
 }
 
@@ -137,7 +143,17 @@ export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: 
       alignment: c.alignment,
       alignmentLabel: c.alignment && alignLabel ? alignLabel[c.alignment] : undefined,
       typeLabel: typeLabel ? typeLabel[c.type] : undefined,
+      // le carte create che il testo genera, in avanti (Van Helsing → Van Helsing's Tools → Holy Water…): le stesse della
+      // sezione "Carte che genera" della scheda carta (suggerimento di Trunk, 10/10/2026)
+      ...creates(c),
     }));
+}
+
+function creates(c: (typeof cards)[number]): { creates?: string[] } {
+  const names = createdChain(c, cards)
+    .flat()
+    .map((t) => t.name);
+  return names.length ? { creates: names } : {};
 }
 
 /**

@@ -50,8 +50,17 @@ export function poolCost(mana: number | null | undefined): number | null {
   return typeof mana === "number" ? Math.min(mana, POOL_COST_MAX) : null;
 }
 
-/** Vero se la carta passa il filtro del tipo e quello dei costi scelti. */
-export function matchesPoolFilters(card: { type: string; legendary: boolean; mana?: number | null }, type: PoolType, costs: readonly number[]): boolean {
+/** Filtro per allineamento del pool (suggerimento di Trunk, 10/10/2026): una scelta sola, "all" = nessun filtro. */
+export type PoolAlignment = "all" | "good" | "neutral" | "evil";
+
+/** Vero se la carta passa il filtro del tipo, quello dei costi scelti e quello dell'allineamento. */
+export function matchesPoolFilters(
+  card: { type: string; legendary: boolean; mana?: number | null; alignment?: string },
+  type: PoolType,
+  costs: readonly number[],
+  alignment: PoolAlignment = "all",
+): boolean {
+  if (alignment !== "all" && card.alignment !== alignment) return false;
   if (type === "legendary" && !card.legendary) return false;
   if ((type === "unit" || type === "spell") && (card.legendary || card.type !== type)) return false;
   if (costs.length) {
