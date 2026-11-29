@@ -146,6 +146,8 @@ export const fr: KickstarterLabels = {
       goal: "Stretch goal : {usd}",
       more: "Les stretch goals encore à débloquer ({n})",
       status: "Stretch goals tels que les affichait la page de la campagne le {date}.",
+      allIn: "Chaque contributeur à partir du palier Apprentice reçoit l'Alpha Alt-Art Promo Box. Depuis le {date}, elle contient les {n} promos, sans attendre les stretch goals. Koin écrit que ces cartes ne seront plus jamais distribuées après le Kickstarter.",
+      allInStatus: "Contenu de la boîte tel que Koin l'a annoncé le {date}.",
     },
     golden: { title: "Golden Slab Promos", text: "Van Helsing à partir du palier Hero ; Van Helsing et Rapunzel à partir de Champion." },
     oz: { title: "Premium Alternate Art Promo Set", text: "À partir du palier Icon : les cinq personnages du Magicien d'Oz, Dorothy, Scarecrow, Tin Woodman, Cowardly Lion et Toto." },

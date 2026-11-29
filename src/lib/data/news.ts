@@ -200,6 +200,437 @@ function withTranslations(item: RawNews): NewsItem {
 
 const raw: RawNews[] = [
   {
+    // Ultima settimana del Kickstarter dell'Alpha Edition (29/11/2026, giro delle fonti chiesto da Pierluigi, poi "Sì, tutte e due").
+    // Fonti: aggiornamento "HUGE Kickstarter Updates (Only 5 Days Left!)" su Kickstarter e su Steam (27/11, 20:48 UTC, gid
+    // 708915602349098653, letto dal feed RSS), video di Tim Jooste sul canale YouTube ufficiale (XxUogmGZf94, 4 min 33 s, sottotitoli
+    // automatici: "Coin" = Koin), post X di @origins_tcg del 27/11 (20:47 UTC: la carta Prestige Points è nel post e nel video, non
+    // nel testo di Steam), messaggi di Tim sul Discord ufficiale in #the-courtyard del 6/11 ("all packs are dropping in feb in game"),
+    // dell'8/11 ("Feb - Alpha Edition Packs") e del 25/11 (stima di circa 500.000 pacchetti; "under half a million packs"). Numeri
+    // della campagna letti il 29/11 alle 13:10 UTC (1.060.637 dollari, 3.559 sostenitori). Il link alla campagna passa dalla landing
+    // /kickstarter (link referral dichiarato). Copertina: la miniatura ufficiale del video, portata a 1600×900 senza ritagli.
+    slug: "kickstarter-final-week-promo-box-prestige-points",
+    image: "/media/news-kickstarter-final-week.webp",
+    url: "https://store.steampowered.com/news/app/4429430/view/708915602349098653",
+    source: "steam",
+    guides: ["origins-tcg-kickstarter", "collector-economy"],
+    date: "2026-11-27",
+    title: n(
+      "Origins TCG Kickstarter final days: all 21 promos in the Promo Box, a Prestige Points card for every backer",
+      "Kickstarter di Origins TCG, ultimi giorni: 21 promo nella Promo Box e una carta Prestige Points per tutti",
+      "Kickstarter de Origins TCG, últimos días: 21 promos en la Promo Box y una carta Prestige Points para todos",
+    ),
+    metaTitle: n(
+      "Origins TCG Kickstarter: all 21 promos in the box",
+      "Kickstarter di Origins TCG: tutte le 21 promo nella box",
+      "Kickstarter de Origins TCG: las 21 promos en la Promo Box",
+    ),
+    description: n(
+      "Koin put all 21 promos in the Alpha Promo Box from Apprentice up, gave every backer a Prestige Points card and limited the Myth tier again before the end.",
+      "Koin ha messo tutte le 21 promo nella Promo Box da Apprentice in su, regala una carta Prestige Points a ogni sostenitore e limita di nuovo i livelli Myth.",
+      "Koin puso las 21 promos en la Promo Box desde el nivel Apprentice, regala una carta Prestige Points a cada patrocinador y vuelve a limitar el nivel Myth.",
+    ),
+    summary: n(
+      "Five days before the Origins TCG Kickstarter closes, Koin Games has put all 21 stretch goal promos in the Alpha Alt Art Promo Box, for every tier from Apprentice up, and is adding a Prestige Points card for every backer. The Myth tier is limited again, six secret promos arrive as add-ons and packs are 15% off until the end, on 2 December at 08:01 UTC.",
+      "A cinque giorni dalla chiusura del Kickstarter di Origins TCG, Koin Games ha messo tutte le 21 promo degli stretch goal nella Alpha Alt Art Promo Box, per ogni livello da Apprentice in su, e aggiunge una carta Prestige Points per ogni sostenitore. Il livello Myth torna limitato, sei promo segrete arrivano negli add-on e i pacchetti costano il 15% in meno fino alla fine, il 2 dicembre alle 9:01 ora italiana.",
+      "A cinco días del cierre del Kickstarter de Origins TCG, Koin Games ha puesto las 21 promos de los stretch goals en la Alpha Alt Art Promo Box, para todos los niveles desde Apprentice, y añade una carta Prestige Points para cada patrocinador. El nivel Myth vuelve a estar limitado, seis promos secretas llegan como add-ons y los sobres tienen un 15 % de descuento hasta el final, el 2 de diciembre a las 08:01 UTC.",
+    ),
+    highlights: {
+      en: [
+        { label: "Promo Box", text: "all 21 promos from the Apprentice tier up", anchor: "promo-box" },
+        { label: "Every backer", text: "a Prestige Points card", anchor: "prestige-points" },
+        { label: "Myth tier", text: "limited again to 10 per character", anchor: "myth" },
+        { label: "Secret promos", text: "six cards in three add-ons, this week only", anchor: "secret-promos" },
+        { label: "15% off", text: "bundles, boxes and cases until 2 December", anchor: "discount" },
+        { label: "Opening packs", text: "February 2027, with the full set", anchor: "open-packs" },
+      ],
+      it: [
+        { label: "Promo Box", text: "tutte le 21 promo da Apprentice in su", anchor: "promo-box" },
+        { label: "Per ogni sostenitore", text: "una carta Prestige Points", anchor: "prestige-points" },
+        { label: "Livello Myth", text: "di nuovo limitato a 10 per personaggio", anchor: "myth" },
+        { label: "Promo segrete", text: "sei carte in tre add-on, solo questa settimana", anchor: "promo-segrete" },
+        { label: "Sconto del 15%", text: "bundle, box e case fino al 2 dicembre", anchor: "sconto" },
+        { label: "Aprire i pacchetti", text: "febbraio 2027, con il set completo", anchor: "aprire-pacchetti" },
+      ],
+      es: [
+        { label: "Promo Box", text: "las 21 promos desde el nivel Apprentice", anchor: "promo-box" },
+        { label: "Para cada patrocinador", text: "una carta Prestige Points", anchor: "prestige-points" },
+        { label: "Nivel Myth", text: "otra vez limitado a 10 por personaje", anchor: "myth" },
+        { label: "Promos secretas", text: "seis cartas en tres add-ons, solo esta semana", anchor: "promos-secretas" },
+        { label: "15 % de descuento", text: "bundles, cajas y cases hasta el 2 de diciembre", anchor: "descuento" },
+        { label: "Abrir los sobres", text: "febrero de 2027, con el set completo", anchor: "abrir-sobres" },
+      ],
+    },
+    faq: {
+      en: [
+        { q: "When does the Origins TCG Kickstarter end?", a: "On 2 December 2026 at 12:01 a.m. Pacific time, 08:01 UTC. The 15% discount on add-ons lasts until then, so 1 December is the last full day." },
+        { q: "Which Kickstarter tiers get the Alpha Alt Art Promo Box?", a: "Every tier from Apprentice up. Since 27 November the box holds all 21 stretch goal promos, whatever total the campaign reaches." },
+        { q: "When can you open Origins TCG packs?", a: "In February 2027, the day the full Myths & Legends set arrives in the game. The Alpha Edition packs from the Kickstarter arrive then too; the exact day has not been announced." },
+      ],
+      it: [
+        { q: "Quando finisce il Kickstarter di Origins TCG?", a: "Il 2 dicembre 2026 alle 9:01 ora italiana (00:01 ora del Pacifico). Lo sconto del 15% sugli add-on vale fino ad allora, quindi il 1° dicembre è l'ultimo giorno intero." },
+        { q: "Quali livelli del Kickstarter ricevono la Alpha Alt Art Promo Box?", a: "Tutti i livelli da Apprentice in su. Dal 27 novembre la scatola contiene tutte le 21 promo degli stretch goal, qualunque cifra raggiunga la campagna." },
+        { q: "Quando si possono aprire i pacchetti di Origins TCG?", a: "A febbraio 2027, il giorno in cui il set completo di Myths & Legends arriva nel gioco. Anche i pacchetti dell'Alpha Edition del Kickstarter arrivano allora; il giorno esatto non è stato annunciato." },
+      ],
+      es: [
+        { q: "¿Cuándo termina el Kickstarter de Origins TCG?", a: "El 2 de diciembre de 2026 a las 00:01, hora del Pacífico, las 08:01 UTC. El 15 % de descuento en los add-ons dura hasta entonces, así que el 1 de diciembre es el último día completo." },
+        { q: "¿Qué niveles del Kickstarter reciben la Alpha Alt Art Promo Box?", a: "Todos los niveles desde Apprentice. Desde el 27 de noviembre la caja contiene las 21 promos de los stretch goals, sea cual sea la cifra que alcance la campaña." },
+        { q: "¿Cuándo se pueden abrir los sobres de Origins TCG?", a: "En febrero de 2027, el día en que el set completo de Myths & Legends llega al juego. Los sobres de la Alpha Edition del Kickstarter también llegan entonces; el día exacto no se ha anunciado." },
+      ],
+    },
+    body: n(
+      `Koin Games announced its last changes to the Alpha Edition Kickstarter on 27 November, five days before the end, in an update on Kickstarter and Steam and in a video by its CEO, Tim Jooste. The campaign closes on **2 December 2026 at 12:01 a.m. Pacific time**, 08:01 UTC. On 29 November at 13:10 UTC it stood at $1,060,637 from 3,559 backers; in the video Tim calls it the seventh most backed trading card game on Kickstarter.
+
+## All 21 promos in the Promo Box {#promo-box}
+
+The **Alpha Alt Art Promo Box** now holds all 21 stretch goal promos, whatever total the campaign reaches. Until 27 November each card was added only when the campaign hit its stretch goal, and on 29 November the total was still below the $1.25 million of Dracula. Koin writes that these cards are exclusive to the box.
+
+The box comes with every tier from **Apprentice** up ($199; in the video Tim speaks of "the $200 level"): backers on a lower tier can upgrade their pledge to get it. All the cards, with their artists, are in our [Kickstarter guide](/en/guides/origins-tcg-kickstarter#alpha-promos).
+
+## A Prestige Points card for every backer {#prestige-points}
+
+As a thank-you for passing one million dollars, every backer gets a **Prestige Points card**. In the video Tim explains that it opens the Prestige shop, where you buy the limited items of each set, such as capsules and the cards of the Prestige collection. The Prestige system arrives with update 0.9 on 8 December, as Tim announced in the [State of Origins](/en/news/state-of-origins-november-2026#update-0-9).
+
+## The Myth tier is limited again {#myth}
+
+Koin is bringing back the limit on the Myth tier after players' feedback: only **10 Myth pledges per character**. Tim names the Winnie-the-Pooh, Death and Alice cards and says a few are already gone. The Legend tiers, with the golden avatar, had already sold out.
+
+## Six secret promos, this week only {#secret-promos}
+
+Until the end, every backer can add **six Secret Alt Art Promos**: three hand-drawn scenes, each with a pair of characters split over two cards, so the full scene appears when you put the two cards side by side. In the video Tim credits one of the artists, Daniel.
+
+- Each add-on holds one two-card promo set and **two booster bundles**, and every promo comes in a black founders slab.
+- Each backer can take one of each of the three bundles, and these add-ons are the only way to get the promos.
+
+## Packs 15% off until the end {#discount}
+
+Bundle, box and case add-ons are **15% off** until the campaign closes, which makes 1 December the last full day. The limit is 10 of each add-on per backer. To add them to a pledge you already made: Manage Pledge, confirm your tier, choose the add-ons, update the pledge.
+
+## How many Alpha packs will exist {#supply}
+
+On the official Discord, on 25 November, Tim estimated that **about 500,000 packs** will exist once the Kickstarter is over, counting the Alpha already sold before the campaign, the Crimson Cup prizes and the giveaways: "under half a million packs", which he called tiny for a first print. The Alpha Edition is sold only through the Kickstarter, so its supply is set when the campaign ends, and Koin will announce it. Koin also plans live data on how many copies of each card and how much sealed product exist.
+
+## When you can open the packs {#open-packs}
+
+Not before **February 2027**. On the official Discord, on 6 and 8 November, Tim wrote that the packs arrive in the game the day the full Myths & Legends set comes out, 218 cards with the last four bosses, and gave this order for the rewards: the Collector Pass in December, other items such as Big Bob between December and February, the **Alpha Edition packs in February**. The exact day has not been announced.
+
+## What we don't know yet {#unknown}
+
+- The final number of backers and packs, which Koin will give after the close.
+- The day in February when the packs can be opened.
+
+The tiers, the add-ons and the link to the campaign are on our [Kickstarter page](/en/kickstarter).
+
+Sources: Koin Games' update on Kickstarter and Steam (27 November 2026), Tim Jooste's video on the official YouTube channel, Koin's post on X of 27 November and Tim's messages on the official Discord (6, 8 and 25 November).`,
+      `Koin Games ha annunciato le ultime novità del Kickstarter dell'Alpha Edition il 27 novembre, a cinque giorni dalla fine, con un aggiornamento su Kickstarter e Steam e un video del suo CEO, Tim Jooste. La campagna chiude il **2 dicembre 2026 alle 9:01 ora italiana** (00:01 ora del Pacifico). Il 29 novembre alle 14:10 ora italiana era a 1.060.637 dollari da 3.559 sostenitori; nel video Tim la definisce il settimo gioco di carte collezionabili più finanziato di sempre su Kickstarter.
+
+## Tutte le 21 promo nella Promo Box {#promo-box}
+
+La **Alpha Alt Art Promo Box** ora contiene tutte le 21 promo degli stretch goal, qualunque cifra raggiunga la campagna. Fino al 27 novembre ogni carta entrava solo quando la campagna raggiungeva il suo stretch goal, e il 29 novembre il totale era ancora sotto gli 1,25 milioni di dollari di Dracula. Koin scrive che queste carte sono esclusive della scatola.
+
+La scatola spetta a ogni livello da **Apprentice** in su (199 dollari; nel video Tim parla del "livello da 200 dollari"): chi ha scelto un livello più basso può passare a un livello più alto per averla. Tutte le carte, con i loro illustratori, sono nella nostra [guida al Kickstarter](/it/guides/origins-tcg-kickstarter#promo-alpha).
+
+## Una carta Prestige Points per ogni sostenitore {#prestige-points}
+
+Per ringraziare del milione di dollari superato, ogni sostenitore riceve una **carta Prestige Points**. Nel video Tim spiega che apre il negozio Prestige, dove si comprano gli oggetti limitati di ogni set, come le capsule e le carte della collezione Prestige. Il sistema Prestige arriva con l'aggiornamento 0.9 dell'8 dicembre, come Tim aveva annunciato nello [State of Origins](/it/news/state-of-origins-november-2026#aggiornamento-0-9).
+
+## Il livello Myth torna limitato {#myth}
+
+Dopo le richieste dei giocatori Koin rimette il limite al livello Myth: solo **10 posti Myth per personaggio**. Tim cita le carte di Winnie-the-Pooh, Death e Alice e dice che qualcuna è già andata. I livelli Legend, con l'avatar dorato, erano già esauriti.
+
+## Sei promo segrete, solo questa settimana {#promo-segrete}
+
+Fino alla fine ogni sostenitore può aggiungere **sei Secret Alt Art Promo**: tre scene disegnate a mano, ognuna con una coppia di personaggi divisa su due carte, che si completa mettendo le due carte una accanto all'altra. Nel video Tim cita uno degli illustratori, Daniel.
+
+- Ogni add-on contiene un set di due promo e **due booster bundle**, e ogni promo arriva in uno slab nero da founder.
+- Ogni sostenitore può prendere uno per ciascuno dei tre bundle, e questi add-on sono l'unico modo per avere le promo.
+
+## Pacchetti scontati del 15% fino alla fine {#sconto}
+
+Gli add-on di bundle, box e case costano il **15% in meno** fino alla chiusura della campagna: il 1° dicembre è l'ultimo giorno intero. Il limite è di 10 per ogni add-on per sostenitore. Per aggiungerli a un contributo già fatto: Manage Pledge, si conferma il proprio livello, si scelgono gli add-on e si aggiorna il contributo.
+
+## Quanti pacchetti Alpha esisteranno {#quanti-pacchetti}
+
+Sul Discord ufficiale, il 25 novembre, Tim ha stimato che a Kickstarter finito esisteranno **circa 500.000 pacchetti**, contando le Alpha già vendute prima della campagna, i premi della Crimson Cup e i giveaway: "sotto il mezzo milione", pochissimi per una prima stampa, secondo lui. L'Alpha Edition si vende solo con il Kickstarter, quindi la sua tiratura si chiude con la campagna, e Koin la annuncerà. Koin prevede anche dati in tempo reale su quante copie esistono di ogni carta e dei prodotti sigillati.
+
+## Quando si aprono i pacchetti {#aprire-pacchetti}
+
+Non prima di **febbraio 2027**. Sul Discord ufficiale, il 6 e l'8 novembre, Tim ha scritto che i pacchetti arrivano nel gioco il giorno in cui esce il set completo di Myths & Legends, 218 carte con gli ultimi quattro boss, e ha dato quest'ordine per le ricompense: il Collector Pass a dicembre, gli altri oggetti come Big Bob fra dicembre e febbraio, i **pacchetti dell'Alpha Edition a febbraio**. Il giorno esatto non è stato annunciato.
+
+## Che cosa non sappiamo ancora {#non-sappiamo}
+
+- Il numero finale di sostenitori e di pacchetti, che Koin darà dopo la chiusura.
+- In quale giorno di febbraio si potranno aprire i pacchetti.
+
+Livelli, add-on e link alla campagna sono nella nostra [pagina sul Kickstarter](/it/kickstarter).
+
+Fonti: l'aggiornamento di Koin Games su Kickstarter e Steam (27 novembre 2026), il video di Tim Jooste sul canale YouTube ufficiale, il post di Koin su X del 27 novembre e i messaggi di Tim sul Discord ufficiale (6, 8 e 25 novembre).`,
+      `Koin Games anunció los últimos cambios del Kickstarter de la Alpha Edition el 27 de noviembre, a cinco días del final, con una actualización en Kickstarter y Steam, y con un vídeo de su CEO, Tim Jooste. La campaña cierra el **2 de diciembre de 2026 a las 00:01, hora del Pacífico**, las 08:01 UTC. El 29 de noviembre a las 13:10 UTC sumaba 1.060.637 dólares de 3.559 patrocinadores; en el vídeo Tim dice que es el séptimo juego de cartas coleccionables más financiado de Kickstarter.
+
+## Las 21 promos, en la Promo Box {#promo-box}
+
+La **Alpha Alt Art Promo Box** contiene ahora las 21 promos de los stretch goals, sea cual sea la cifra que alcance la campaña. Hasta el 27 de noviembre cada carta entraba solo cuando la campaña alcanzaba su stretch goal, y el 29 de noviembre el total seguía por debajo de los 1,25 millones de dólares de Dracula. Koin escribe que estas cartas son exclusivas de la caja.
+
+La caja está incluida en todos los niveles desde **Apprentice** (199 dólares; en el vídeo Tim habla del "nivel de 200 dólares"): quien eligió un nivel más bajo puede pasar a uno superior para conseguirla. Todas las cartas, con sus ilustradores, están en nuestra [guía del Kickstarter](/es/guides/origins-tcg-kickstarter#promos-alpha).
+
+## Una carta Prestige Points para cada patrocinador {#prestige-points}
+
+Para agradecer que se superara el millón de dólares, cada patrocinador recibe una **carta Prestige Points**. En el vídeo Tim explica que abre la tienda Prestige, donde se compran los objetos limitados de cada set, como las cápsulas y las cartas de la colección Prestige. El sistema Prestige llega con la actualización 0.9 del 8 de diciembre, como Tim anunció en el [State of Origins](/es/news/state-of-origins-november-2026#actualizacion-0-9).
+
+## El nivel Myth vuelve a estar limitado {#myth}
+
+Tras los comentarios de los jugadores, Koin vuelve a poner un límite al nivel Myth: solo **10 plazas Myth por personaje**. Tim menciona las cartas de Winnie-the-Pooh, Death y Alice y dice que algunas ya se han vendido. Los niveles Legend, con el avatar dorado, ya estaban agotados.
+
+## Seis promos secretas, solo esta semana {#promos-secretas}
+
+Hasta el final, cada patrocinador puede añadir **seis Secret Alt Art Promos**: tres escenas dibujadas a mano, cada una con una pareja de personajes repartida en dos cartas, de modo que la escena completa aparece al poner las dos cartas una al lado de la otra. En el vídeo Tim menciona a uno de los ilustradores, Daniel.
+
+- Cada add-on contiene un set de dos promos y **dos booster bundles**, y cada promo llega en un founders slab negro.
+- Cada patrocinador puede llevarse un ejemplar de cada uno de los tres bundles, y estos add-ons son la única forma de conseguir las promos.
+
+## Sobres con un 15 % de descuento hasta el final {#descuento}
+
+Los add-ons de bundles, cajas y cases tienen un **15 % de descuento** hasta el cierre de la campaña, así que el 1 de diciembre es el último día completo. El límite es de 10 de cada add-on por patrocinador. Para añadirlos a una contribución que ya hiciste: Manage Pledge, confirma tu nivel, elige los add-ons y actualiza la contribución.
+
+## Cuántos sobres Alpha existirán {#cuantos-sobres}
+
+En el Discord oficial, el 25 de noviembre, Tim calculó que cuando termine el Kickstarter existirán **unos 500.000 sobres**, contando la Alpha ya vendida antes de la campaña, los premios de la Crimson Cup y los giveaways: "menos de medio millón de sobres", muy pocos para una primera impresión, según él. La Alpha Edition solo se vende a través del Kickstarter, así que su tirada se cierra con la campaña, y Koin la anunciará. Koin también prevé datos en tiempo real sobre cuántas copias existen de cada carta y cuánto producto sellado hay.
+
+## Cuándo se pueden abrir los sobres {#abrir-sobres}
+
+No antes de **febrero de 2027**. En el Discord oficial, el 6 y el 8 de noviembre, Tim escribió que los sobres llegan al juego el día en que sale el set completo de Myths & Legends, 218 cartas con los cuatro últimos jefes, y dio este orden para las recompensas: el Collector Pass en diciembre, otros objetos como Big Bob entre diciembre y febrero, y los **sobres de la Alpha Edition en febrero**. El día exacto no se ha anunciado.
+
+## Lo que todavía no sabemos {#pendiente}
+
+- El número final de patrocinadores y de sobres, que Koin dará después del cierre.
+- Qué día de febrero se podrán abrir los sobres.
+
+Los niveles, los add-ons y el enlace a la campaña están en nuestra [página del Kickstarter](/es/kickstarter).
+
+Fuentes: la actualización de Koin Games en Kickstarter y en Steam (27 de noviembre de 2026), el vídeo de Tim Jooste en el canal oficial de YouTube, la publicación de Koin en X del 27 de noviembre y los mensajes de Tim en el Discord oficial (6, 8 y 25 de noviembre).`,
+    ),
+  },
+  {
+    // "Our vision for the competitive ecosystem of Origins", articolo X di apix (Koin Games) del 25/11/2026 (18:54 UTC), rilanciato
+    // da @origins_tcg alle 19:00 UTC ("Officially starting with our set launch in early 2027") e annunciato in #announcements del
+    // Discord ufficiale; testo intero letto con l'API pubblica di fxtwitter (blocchi dell'articolo). Altri fatti: aggiornamento di Koin
+    // sul Kickstarter dedicato all'Harvest Bowl (iscrizioni su OriginsMeta "while we work on our own tournament hub"), messaggi di Tim
+    // Jooste sul Discord ufficiale del 28/11 ("These next few tournaments are really tests for us. The real tourney experience will
+    // begin in Feb"). Copertina: la copertina di Beowulf, mai usata da news, guide o slider (il keyart di Puss in Boots è
+    // già di una guida; le immagini dell'articolo X non si usano come copertina).
+    slug: "origins-tcg-competitive-ecosystem-2027",
+    image: "/cards/cover/beowulf.webp",
+    url: "https://x.com/apixtwts/status/2125664405417496827",
+    source: "press",
+    guides: ["origins-tcg-ranked", "roadmap-and-dates"],
+    date: "2026-11-25",
+    title: n(
+      "Origins TCG's competitive circuit from 2027: weekly challenges, monthly tournaments, Open Set Cups and Worlds",
+      "Il circuito competitivo di Origins TCG dal 2027: sfide settimanali, tornei mensili, Open Set Cup e Mondiali",
+      "Circuito competitivo de Origins TCG desde 2027: desafíos semanales, torneos mensuales, Open Set Cups y Mundial",
+    ),
+    metaTitle: n(
+      "Origins TCG competitive circuit: from weeklies to Worlds",
+      "Origins TCG competitivo: dalle sfide settimanali ai Mondiali",
+      "Origins TCG competitivo: del desafío semanal al Mundial",
+    ),
+    description: n(
+      "Koin's plan for competitive Origins TCG from 2027: weekly challenges, invite-only monthlies, an Open Set Cup per set, tournament points and Worlds.",
+      "Il piano di Koin per l'Origins TCG competitivo dal 2027: sfide settimanali, tornei mensili su invito, una Open Set Cup per set, punti torneo e Mondiali.",
+      "El plan competitivo de Koin para Origins TCG desde 2027: desafíos semanales, mensuales por invitación, una Open Set Cup por set, puntos de torneo y Mundial.",
+    ),
+    summary: n(
+      "Koin Games has explained how competitive Origins TCG will work from the launch of the full set in early 2027. Weekly challenges lead to invite-only monthly tournaments, each set gets a big open cup, and tournament points earned over the year lead to a World Championship. Official tournaments will move to Koin's own Tournament Hub.",
+      "Koin Games ha spiegato come funzionerà l'Origins TCG competitivo dall'uscita del set completo, all'inizio del 2027. Le sfide settimanali portano ai tornei mensili su invito, ogni set ha una grande coppa aperta a tutti e i punti torneo accumulati durante l'anno portano ai Mondiali. I tornei ufficiali passeranno al Tournament Hub, il sito di Koin.",
+      "Koin Games ha explicado cómo funcionará el Origins TCG competitivo desde el lanzamiento del set completo, a principios de 2027. Los desafíos semanales llevan a torneos mensuales solo por invitación, cada set tendrá una gran copa abierta a todos y los puntos de torneo acumulados durante el año llevan al Campeonato Mundial. Los torneos oficiales pasarán al Tournament Hub, el sitio de Koin.",
+    ),
+    highlights: {
+      en: [
+        { label: "Weekly challenges", text: "in the game, with no start time", anchor: "weekly" },
+        { label: "Monthly tournaments", text: "invite only, through the weeklies", anchor: "monthly" },
+        { label: "Open Set Cups", text: "one per set, open to everyone", anchor: "open-set-cups" },
+        { label: "Worlds", text: "through an Open Set Cup win or tournament points", anchor: "points" },
+        { label: "Tournament Hub", text: "Koin's own site for official tournaments", anchor: "hub" },
+        { label: "Best-of prizing", text: "a promo for the best player with each Legendary", anchor: "best-of-prizing" },
+      ],
+      it: [
+        { label: "Sfide settimanali", text: "nel gioco, senza orario d'inizio", anchor: "settimanali" },
+        { label: "Tornei mensili", text: "su invito, dalle sfide settimanali", anchor: "mensili" },
+        { label: "Open Set Cup", text: "una per set, aperta a tutti", anchor: "open-set-cup" },
+        { label: "Mondiali", text: "vincendo una Open Set Cup o con i punti torneo", anchor: "punti" },
+        { label: "Tournament Hub", text: "il sito di Koin per i tornei ufficiali", anchor: "hub" },
+        { label: "Premi per Leggendaria", text: "una promo al migliore con ogni Leggendaria", anchor: "premi-leggendaria" },
+      ],
+      es: [
+        { label: "Desafíos semanales", text: "en el juego, sin hora de inicio", anchor: "semanales" },
+        { label: "Torneos mensuales", text: "solo por invitación, a través de los desafíos semanales", anchor: "mensuales" },
+        { label: "Open Set Cups", text: "una por set, abierta a todos", anchor: "open-set-cups" },
+        { label: "Mundial", text: "ganando una Open Set Cup o con los puntos de torneo", anchor: "puntos" },
+        { label: "Tournament Hub", text: "el sitio de Koin para los torneos oficiales", anchor: "hub" },
+        { label: "Premios por Legendaria", text: "una promo para el mejor jugador con cada Legendaria", anchor: "premios-legendaria" },
+      ],
+    },
+    faq: {
+      en: [
+        { q: "How do you qualify for the Origins TCG World Championship?", a: "In Koin's plan there are two ways: win an Open Set Cup, which gives a direct invite, or collect enough tournament points during the year from tournaments and ladder snapshots." },
+        { q: "When does the Origins TCG competitive circuit start?", a: "With the launch of the full Myths & Legends set in early 2027. Until then Koin runs one-off tournaments: a December monthly with no player cap, then January and a cup in February." },
+        { q: "Do tournaments in local game shops count for Worlds?", a: "No. Shops will host in-person tournaments with their own special treatment, but Koin does not plan to let them qualify players for Worlds, because it cannot predict how many will run." },
+      ],
+      it: [
+        { q: "Come ci si qualifica ai Mondiali di Origins TCG?", a: "Nel piano di Koin le strade sono due: vincere una Open Set Cup, che dà un invito diretto, oppure accumulare abbastanza punti torneo durante l'anno, fra tornei e fotografie della classifica." },
+        { q: "Quando parte il circuito competitivo di Origins TCG?", a: "Con l'uscita del set completo di Myths & Legends, all'inizio del 2027. Fino ad allora Koin organizza tornei singoli: un mensile a dicembre senza limite di giocatori, poi gennaio e una coppa a febbraio." },
+        { q: "I tornei nei negozi di giochi contano per i Mondiali?", a: "No. I negozi organizzeranno tornei dal vivo con un trattamento speciale, ma Koin non prevede che qualifichino ai Mondiali, perché non può sapere quanti se ne giocheranno." },
+      ],
+      es: [
+        { q: "¿Cómo te clasificas para el Campeonato Mundial de Origins TCG?", a: "En el plan de Koin hay dos caminos: ganar una Open Set Cup, que da una invitación directa, o acumular suficientes puntos de torneo durante el año, con los torneos y los cortes del ranking de la clasificatoria." },
+        { q: "¿Cuándo empieza el circuito competitivo de Origins TCG?", a: "Con el lanzamiento del set completo de Myths & Legends, a principios de 2027. Hasta entonces Koin organiza torneos sueltos: un mensual en diciembre sin límite de jugadores, luego el de enero y una copa en febrero." },
+        { q: "¿Los torneos en tiendas de juegos cuentan para el Mundial?", a: "No. Las tiendas organizarán torneos presenciales con un trato especial, pero Koin no prevé que clasifiquen para el Mundial, porque no puede saber cuántos se jugarán." },
+      ],
+    },
+    body: n(
+      `On 25 November apix, who organises Koin Games' tournaments, published "Our vision for the competitive ecosystem of Origins" on X, and the official account shared it: the system starts officially with the launch of the full set in early 2027. Until now Origins has had no tournament calendar, only one-off events such as the Crimson Cup and the Harvest Bowl. In a way, apix writes, the tournament scene is in Early Access too.
+
+## Weekly challenges {#weekly}
+
+The most accessible step. Ideally they run entirely in the game and feel more like an in-game challenge than a tournament: they stay open for a set period with no start time, so everyone plays when it suits them. They are also the way into the monthly tournaments.
+
+## Monthly tournaments, invite only {#monthly}
+
+The only way in is to qualify through the weekly challenges. They are proper tournaments in several stages, like the Crimson Cup and the Harvest Bowl, with some kind of broadcast, tournament promo cards and tournament points. Formats are still to be decided. The monthlies are also a fast track that lets you skip part of the Open Set Cups.
+
+## Open Set Cups {#open-set-cups}
+
+One big open tournament for each set, with no qualification: everyone plays from day one, so it can run for three days or more. It is the largest tournament by size and has the biggest prizes: promos and, potentially, sealed packs, boxes and money. The winners earn a direct invite to the World Championship.
+
+## The World Championship {#worlds}
+
+An exclusive tournament for the best players in the world. The number of players, online or in person, the prize pool, the length and any side events are still to be decided; in the [State of Origins](/en/news/state-of-origins-november-2026#2027) Tim Jooste spoke of 32 seats. Apart from a few direct invites, players qualify through tournament points, by performing well throughout the year.
+
+## Tournament points and the ladder {#points}
+
+"Tournament points" is a placeholder name. All the tournaments award points during the year, and so does the ladder, through regular snapshots of the rankings: with enough points you qualify for Worlds. The system rewards activity and consistency, and it will be transparent, so everyone can follow their progress. That makes two paths to Worlds: winning an Open Set Cup or collecting points.
+
+## Koin's Tournament Hub {#hub}
+
+Koin is building its own site for official tournaments, with a "competitor profile" that keeps track of each player's achievements and progress towards Worlds. Later the plan is to let others use it to run their own tournaments, local game shops included. From December, according to the [State of Origins](/en/news/state-of-origins-november-2026#tournaments), Koin's tournaments run on its own website. For the Harvest Bowl, Koin's Kickstarter update says, registrations ran through OriginsMeta, a community site, while the hub was being built.
+
+## Local game shops {#shops}
+
+Shops will host in-person tournaments, which will get their own special treatment, but they will not qualify you for Worlds: Koin cannot predict how many tournaments a shop will run or how many people will attend, so for now they stay outside the circuit.
+
+## Best-of prizing {#best-of-prizing}
+
+At major tournaments, the highest-placed player with a given Legendary could win a special promo of that Legendary, whatever their overall position. It rewards variety as well as results; how it works across the different formats is still being decided.
+
+## Before 2027 {#before-2027}
+
+Until the circuit starts, Koin keeps running one-off tournaments: in the State of Origins Tim announced a December monthly with no player cap, then January and the next cup in February. On the official Discord, on 28 November, Tim called the next tournaments "really tests for us" and wrote that the real tournament experience begins in February.
+
+## What we don't know yet {#unknown}
+
+- Formats, dates and prizes of each kind of tournament.
+- The final name of the tournament points and how many you need for Worlds.
+- When the Tournament Hub opens to the community and to shops.
+
+apix ends the article by asking for feedback and questions.
+
+Sources: apix's article on X (25 November 2026), shared the same day by @origins_tcg, Koin's Kickstarter update on the Harvest Bowl and Tim Jooste's messages on the official Discord (28 November).`,
+      `Il 25 novembre apix, che organizza i tornei di Koin Games, ha pubblicato su X "Our vision for the competitive ecosystem of Origins", la visione dello studio per il gioco competitivo, e l'account ufficiale l'ha rilanciata: il sistema parte ufficialmente con l'uscita del set completo, all'inizio del 2027. Finora Origins non ha avuto un calendario dei tornei, solo eventi singoli come la Crimson Cup e l'Harvest Bowl. In un certo senso, scrive apix, anche la scena dei tornei è in Accesso anticipato.
+
+## Sfide settimanali {#settimanali}
+
+Il gradino più accessibile. L'idea è che si giochino tutte dentro il gioco e somiglino più a una sfida che a un torneo: restano aperte per un certo periodo senza un orario d'inizio, così ognuno gioca quando vuole. Sono anche la strada per i tornei mensili.
+
+## Tornei mensili su invito {#mensili}
+
+Si entra solo qualificandosi con le sfide settimanali. Sono tornei veri, a più fasi come la Crimson Cup e l'Harvest Bowl, con una qualche diretta, carte promo da torneo e punti torneo. I formati sono ancora da decidere. I mensili sono anche una corsia preferenziale per saltare una parte delle Open Set Cup.
+
+## Le Open Set Cup {#open-set-cup}
+
+Un grande torneo aperto per ogni set, senza qualificazioni: tutti giocano dal primo giorno, quindi può durare tre giorni o più. È il torneo più grande e ha i premi più ricchi: promo e, forse, pacchetti e box sigillati e soldi. Chi vince riceve un invito diretto ai Mondiali.
+
+## I Mondiali {#mondiali}
+
+Un torneo esclusivo per i migliori giocatori del mondo. Numero di giocatori, online o dal vivo, montepremi, durata ed eventi collaterali sono ancora da decidere; nello [State of Origins](/it/news/state-of-origins-november-2026#2027) Tim Jooste aveva parlato di 32 posti. A parte pochi inviti diretti, ci si qualifica con i punti torneo, giocando bene per tutto l'anno.
+
+## Punti torneo e classifica {#punti}
+
+"Punti torneo" è un nome provvisorio. Tutti i tornei danno punti durante l'anno, e anche la classifica, con fotografie periodiche del ranking: con abbastanza punti ci si qualifica ai Mondiali. Il sistema premia costanza e partecipazione e sarà trasparente, così ognuno può seguire i suoi progressi. Le strade per i Mondiali sono quindi due: vincere una Open Set Cup o accumulare punti.
+
+## Il Tournament Hub di Koin {#hub}
+
+Koin sta costruendo un suo sito per i tornei ufficiali, con un "profilo da giocatore" che tiene i risultati di ognuno e il cammino verso i Mondiali. Più avanti vuole aprirlo ad altri per i loro tornei, compresi i negozi di giochi. Da dicembre, secondo lo [State of Origins](/it/news/state-of-origins-november-2026#tornei), i tornei di Koin si giocano sul suo sito. Per l'Harvest Bowl, scrive Koin nel suo aggiornamento del Kickstarter, le iscrizioni sono passate da OriginsMeta, un sito della community, mentre l'hub era in costruzione.
+
+## I negozi di giochi {#negozi}
+
+I negozi organizzeranno tornei dal vivo, con un trattamento speciale tutto loro, ma non qualificheranno ai Mondiali: Koin non può prevedere quanti tornei farà un negozio né quante persone verranno, quindi per ora restano fuori dal circuito.
+
+## Premi per Leggendaria {#premi-leggendaria}
+
+Nei tornei maggiori il giocatore meglio piazzato con una certa Leggendaria potrebbe vincere una promo speciale di quella Leggendaria, qualunque sia la sua posizione finale (Koin la chiama "best-of-prizing"). Premia la varietà dei mazzi oltre ai risultati; come funzionerà con i diversi formati è ancora da decidere.
+
+## Prima del 2027 {#prima-del-2027}
+
+Finché il circuito non parte, Koin continua con tornei singoli: nello State of Origins Tim aveva annunciato un torneo mensile a dicembre senza limite di giocatori, poi gennaio e la prossima coppa a febbraio. Sul Discord ufficiale, il 28 novembre, Tim ha scritto che i prossimi tornei sono "dei test" per loro e che la vera esperienza dei tornei comincia a febbraio.
+
+## Che cosa non sappiamo ancora {#non-sappiamo}
+
+- Formati, date e premi di ogni tipo di torneo.
+- Il nome definitivo dei punti torneo e quanti ne serviranno per i Mondiali.
+- Quando il Tournament Hub si aprirà alla community e ai negozi.
+
+apix chiude l'articolo chiedendo pareri e domande.
+
+Fonti: l'articolo di apix su X (25 novembre 2026), rilanciato lo stesso giorno da @origins_tcg, l'aggiornamento di Koin sul Kickstarter dedicato all'Harvest Bowl e i messaggi di Tim Jooste sul Discord ufficiale (28 novembre).`,
+      `El 25 de noviembre apix, que organiza los torneos de Koin Games, publicó en X "Our vision for the competitive ecosystem of Origins", la visión del estudio para el juego competitivo, y la cuenta oficial lo compartió: el sistema arranca oficialmente con el lanzamiento del set completo, a principios de 2027. Hasta ahora Origins no ha tenido un calendario de torneos, solo eventos sueltos como la Crimson Cup y la Harvest Bowl. En cierto modo, escribe apix, también la escena de torneos está en Acceso anticipado.
+
+## Desafíos semanales {#semanales}
+
+El escalón más accesible. La idea es que funcionen por completo dentro del juego y se parezcan más a un desafío del juego que a un torneo: permanecen abiertos durante un periodo fijo, sin hora de inicio, así que cada uno juega cuando le viene bien. También son la puerta de entrada a los torneos mensuales.
+
+## Torneos mensuales, solo por invitación {#mensuales}
+
+La única forma de entrar es clasificarse con los desafíos semanales. Son torneos de verdad, en varias fases como la Crimson Cup y la Harvest Bowl, con algún tipo de retransmisión, cartas promo de torneo y puntos de torneo. Los formatos aún están por decidir. Los mensuales son también una vía rápida para saltarse parte de las Open Set Cups.
+
+## Las Open Set Cups {#open-set-cups}
+
+Un gran torneo abierto para cada set, sin clasificación: todos juegan desde el primer día, así que puede durar tres días o más. Es el torneo más grande y el que da los mayores premios: promos y, posiblemente, sobres y cajas sellados y dinero. Los ganadores reciben una invitación directa al Campeonato Mundial.
+
+## El Campeonato Mundial {#mundial}
+
+Un torneo exclusivo para los mejores jugadores del mundo. El número de jugadores, si será en línea o presencial, la bolsa de premios, la duración y los posibles eventos paralelos aún están por decidir; en el [State of Origins](/es/news/state-of-origins-november-2026#2027) Tim Jooste habló de 32 plazas. Aparte de unas pocas invitaciones directas, los jugadores se clasifican con los puntos de torneo, rindiendo bien durante todo el año.
+
+## Puntos de torneo y clasificatoria {#puntos}
+
+"Puntos de torneo" es un nombre provisional. Todos los torneos dan puntos durante el año, y también la clasificatoria, con cortes periódicos del ranking: con suficientes puntos te clasificas para el Mundial. El sistema premia la actividad y la constancia, y será transparente, para que cada uno pueda seguir su progreso. Así que hay dos caminos hacia el Mundial: ganar una Open Set Cup o acumular puntos.
+
+## El Tournament Hub de Koin {#hub}
+
+Koin está construyendo su propio sitio para los torneos oficiales, con un "perfil de competidor" que guarda los logros de cada jugador y su progreso hacia el Mundial. Más adelante la idea es dejar que otros lo usen para organizar sus propios torneos, incluidas las tiendas de juegos. Desde diciembre, según el [State of Origins](/es/news/state-of-origins-november-2026#torneos), los torneos de Koin se juegan en su propio sitio. Para la Harvest Bowl, escribe Koin en su actualización del Kickstarter, las inscripciones pasaron por OriginsMeta, un sitio de la comunidad, mientras se construía el hub.
+
+## Las tiendas de juegos {#tiendas}
+
+Las tiendas organizarán torneos presenciales, que tendrán un trato especial propio, pero no clasificarán para el Mundial: Koin no puede prever cuántos torneos organizará una tienda ni cuántas personas irán, así que por ahora se quedan fuera del circuito.
+
+## Premios por Legendaria {#premios-legendaria}
+
+En los torneos importantes, el jugador mejor clasificado con una Legendaria concreta podría ganar una promo especial de esa Legendaria, sea cual sea su posición final (Koin lo llama "best-of-prizing"). Premia la variedad de los mazos además de los resultados; cómo funcionará en los distintos formatos aún está por decidir.
+
+## Antes de 2027 {#antes-de-2027}
+
+Hasta que arranque el circuito, Koin sigue con torneos sueltos: en el State of Origins Tim anunció un torneo mensual en diciembre sin límite de jugadores, luego el de enero y la próxima copa, en febrero. En el Discord oficial, el 28 de noviembre, Tim escribió que los próximos torneos son "pruebas" para ellos y que la verdadera experiencia de torneos empieza en febrero.
+
+## Lo que todavía no sabemos {#pendiente}
+
+- Formatos, fechas y premios de cada tipo de torneo.
+- El nombre definitivo de los puntos de torneo y cuántos harán falta para el Mundial.
+- Cuándo se abrirá el Tournament Hub a la comunidad y a las tiendas.
+
+apix cierra el artículo pidiendo opiniones y preguntas.
+
+Fuentes: el artículo de apix en X (25 de noviembre de 2026), compartido el mismo día por @origins_tcg, la actualización de Koin en Kickstarter sobre la Harvest Bowl y los mensajes de Tim Jooste en el Discord oficial (28 de noviembre).`,
+    ),
+  },
+  {
     // Tier list a replay delle patch (27/11/2026): Pierluigi ha scelto il replay fra tre prototipi e approvato la regola delle
     // carte base («Sì, va bene»), poi «Sì, news e main». Numeri letti dalla pagina /tier-list la sera del 27/11 (patch del
     // 23/11 e medie delle quattro patch). Copertina: la copertina di Queen of Hearts, mai usata da news, guide o slider (la

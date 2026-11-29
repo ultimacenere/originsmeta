@@ -150,6 +150,8 @@ export const zhCn: KickstarterLabels = {
       goal: "延伸目标：{usd}",
       more: "尚待解锁的延伸目标（{n}）",
       status: "延伸目标以众筹页面在 {date} 显示的为准。",
+      allIn: "Apprentice 档及以上的每位支持者都能获得 Alpha Alt-Art Promo Box。自 {date}起，它包含全部 {n} 张宣传卡，无需等待延伸目标达成。Koin 写道，这些卡牌在 Kickstarter 之后将永不再发放。",
+      allInStatus: "盒内内容以 Koin 在 {date}公布的为准。",
     },
     golden: { title: "Golden Slab Promos", text: "Hero 档起获得 Van Helsing；Champion 档及以上获得 Van Helsing 和 Rapunzel。" },
     oz: { title: "Premium Alternate Art Promo Set", text: "Icon 档及以上：《绿野仙踪》的五个角色 Dorothy、Scarecrow、Tin Woodman、Cowardly Lion 和 Toto。" },
