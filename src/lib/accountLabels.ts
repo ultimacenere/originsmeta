@@ -53,7 +53,7 @@ const en = {
     /** sotto il titolo di /account/tracker: le statistiche ora stanno in «I miei numeri» */
     intro: "The Windows app that records your Origins TCG games on its own. Here you link it to your account; your games and numbers are in “My stats”.",
     twitchMoved: "Looking for the code for the Twitch extension? It now lives in the Twitch tab.",
-    twitchMovedCta: "Go to Twitch",
+    twitchMovedCta: "Go to the Twitch tab",
     /** {n} = numero di PC, {time} = ultimo invio */
     statusOn: "Linked on {n} PC. Last games received: {time}.",
     statusOnOne: "Linked on 1 PC. Last games received: {time}.",
@@ -118,7 +118,7 @@ export const accountLabels: Record<Locale, AccountLabels> = {
     tracker: {
       intro: "L'app per Windows che registra da sola le tue partite di Origins TCG. Qui la colleghi al tuo account; le partite e i numeri li trovi in «I miei numeri».",
       twitchMoved: "Cerchi il codice per l'estensione di Twitch? Ora sta nella scheda Twitch.",
-      twitchMovedCta: "Vai a Twitch",
+      twitchMovedCta: "Vai alla scheda Twitch",
       statusOn: "Collegato su {n} PC. Ultime partite ricevute: {time}.",
       statusOnOne: "Collegato su 1 PC. Ultime partite ricevute: {time}.",
       statusNever: "Collegato, ma non è ancora arrivata nessuna partita: gioca con l'app aperta.",
