@@ -14,6 +14,109 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "harvest-bowl-baine1-wins": {
+    title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
+    metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",
+    description:
+      "Baine1 凭 Legion of the Dead 赢得 Origins TCG Harvest Bowl：从 8 号种子起步，在决赛中以 2-1 击败 donbaguar。本文介绍八强赛的全部比分、七轮瑞士轮、各名次的奖励，以及 Koin 的下一场锦标赛。",
+    summary:
+      "Baine1 凭 Legion of the Dead 赢得了 Harvest Bowl，这是 Koin Games 在 Origins TCG 抢先体验阶段举办的第一场锦标赛。七轮瑞士轮结束时，Baine1 是 8 号种子，随后先后击败唯一一位 7-0 全胜的 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。冠军可获得 1/1 的 Three Not So Little Pigs 奖杯卡、另外三张锦标赛宣传卡和 Harvest Bowl 卡背；Koin 的下一场锦标赛定于 12月19日和 20日。",
+    highlights: [
+      { label: "Baine1 夺冠", text: "凭 Legion of the Dead，从 8 号种子起步", anchor: "duo-guan" },
+      { label: "四分之一决赛场场爆冷", text: "四场都是低种子获胜，klasu 在瑞士轮 7-0 后出局", anchor: "ba-qiang" },
+      { label: "七轮瑞士轮", text: "八强由唯一的 7-0 和全部七个 6-1 战绩组成", anchor: "rui-shi-lun" },
+      { label: "奖励", text: "Baine1 获得四张宣传卡和卡背，前 128 名需填写 Koin 的表单", anchor: "jiang-li" },
+      { label: "下一场锦标赛", text: "12月19日和 20日，详情待公布", anchor: "xia-yi-chang" },
+      { label: "仍然缺少", text: "卡表，锦标赛关闭后公开", anchor: "hai-bu-zhi-dao" },
+    ],
+    body: `Baine1 赢得了 Harvest Bowl，Koin Games 称之为自己在 Origins TCG 抢先体验阶段的第一场锦标赛，比赛于 2026年11月28日和 29日在 OriginsMeta 的锦标赛平台上进行。在周日的决赛日，Baine1 以 8 号种子的身份打完七轮瑞士轮，随后在八强淘汰赛中连胜三场三局两胜的比赛。与 donbaguar 的决赛以 2-1 结束，时间是北京时间 11月30日 08:30 刚过（00:30 UTC 后不久），几分钟后 Koin 在 X 上公布了结果。
+
+## Baine1 凭 Legion of the Dead 夺冠 {#duo-guan}
+
+在 Koin 随结果发布的宣传图中，Baine1 的卡组是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，这张 7 法力的传奇法术会用 2/2 的 Zombie 填满你的场地。卡表的其余部分还没有公开：本次锦标赛使用一套主卡组加 3 张备牌，而参赛卡组尚未公布。
+
+Baine1 这一天的战绩：
+
+- **瑞士轮，6-1。** 先赢两场，第 3 轮以 0-2 负于 stefsot，之后连赢四场。按同分排名规则，这一成绩是 8 号种子，也是 6-1 战绩中排名最后的一个。
+- **四分之一决赛：** 2-0 击败在瑞士轮中七轮全胜的头号种子 klasu。
+- **半决赛：** 2-1 击败 ShinyQB。
+- **决赛：** 2-1 击败 donbaguar。
+
+## 八强 {#ba-qiang}
+
+八强采用单败淘汰，按瑞士轮的积分榜排定种子。四场四分之一决赛全部由种子排位较低的一方获胜，七场比赛中有四场打满了三局。
+
+**四分之一决赛**
+
+- Baine1（8）2-0 击败 klasu（1）
+- ShinyQB（5）2-0 击败 AlexSexy（4）
+- ragnarosich（7）2-1 击败 joshpaulwalsh（2）
+- donbaguar（6）2-0 击败 simotea3（3）
+
+**半决赛**
+
+- Baine1 2-1 击败 ShinyQB
+- donbaguar 2-1 击败 ragnarosich
+
+**决赛**
+
+- Baine1 2-1 击败 donbaguar
+
+积分榜、每一轮的配对和对阵表都在[决赛日的锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上。
+
+## 七轮瑞士轮 {#rui-shi-lun}
+
+决赛日于北京时间 11月29日 23:00（15:00 UTC）开始，共有 128 名玩家：周六两场资格赛各自的前 64 名，使用的是为各自资格赛提交的卡组。第 1 轮由从胜者组晋级的玩家对阵从败者组晋级的玩家。所有比赛均为三局两胜：第一局使用主卡组，之后最多可以换入 3 张备牌。
+
+klasu 是唯一一位打出 7-0 战绩的玩家，在最后一轮击败了 2 号种子 joshpaulwalsh。七名玩家打出 6-1，七人全部进入八强，按本次锦标赛规定的排名规则排序：先比积分，再依次比较对手胜率、小局胜率和对手小局胜率。另有 21 名玩家打出 5-2，离八强只差一场胜利。
+
+比赛打得很胶着：在实际进行的 393 场瑞士轮比赛中（不计轮空和以弃权判定的比赛），有 173 场打满三局，占 44%。
+
+## 两天，1,024 名玩家 {#liang-tian}
+
+11月28日（周六），1,024 名玩家参加了两场资格赛，均为 512 人的双败淘汰，分别于北京时间 28日 23:00 和 29日 05:00（15:00 和 21:00 UTC）开赛，每场的前 64 名进入周日的决赛日。Koin Games 的 CEO Tim Jooste 在 X 上写道，算上候补名单，报名人数超过了 1,400。Tim 还在 Discord 上补充说，每位玩家无需花一美元就能使用所有卡牌，并称这证明了从 Marvel Snap 式的模式转向 Koin 所说的 Free-2-Compete 是正确的决定。
+
+决赛日在官方 Twitch 频道进行了直播，直播录像分为两个视频，发布在官方 YouTube 频道上：[第一部分](https://www.youtube.com/watch?v=xKYBgdYdgAU)和[第二部分](https://www.youtube.com/watch?v=vvsCTQZjXNQ)。
+
+## 奖励 {#jiang-li}
+
+奖励是锦标赛宣传卡，而且可以叠加，正如 Koin 在 Kickstarter 上关于 Harvest Bowl 的更新中所写：
+
+- **冠军：** [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs) 的 Tournament Winner 宣传卡，一张只有冠军才会拥有的 1/1 奖杯卡
+- **前 4 名：** [Golden Egg](/zh-cn/cards/golden-egg) 宣传卡
+- **前 16 名：** [Scarecrow](/zh-cn/cards/scarecrow) 宣传卡
+- **前 32 名：** [Dorothy](/zh-cn/cards/dorothy) 宣传卡
+- **前 128 名**，也就是所有进入决赛日的玩家：Harvest Bowl 卡背
+
+因此，正如官方帖子所说，Baine1 将获得四张宣传卡和卡背，而 donbaguar、ShinyQB 和 ragnarosich 都会获得 Golden Egg、Scarecrow 和 Dorothy。为了领取奖励，Koin 请前 128 名填写一份表单，表单链接在[官方 Discord](https://discord.gg/originstcg) 的公告频道中；Koin 还请所有参赛的玩家对这次锦标赛提出反馈。
+
+## 下一场锦标赛：12月19日和 20日 {#xia-yi-chang}
+
+负责 Koin 锦标赛的 apix 在官方 Discord 上宣布，下一场锦标赛将在圣诞节前的最后一个周末举行，即 2026年12月19日和 20日，具体细节尚待公布。Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai) 中说，从 12 月起，Koin 将在自己的网站上举办锦标赛，不再有 Harvest Bowl 那样的人数上限。包括每周和每月锦标赛、Open Set Cup 和世界赛在内的竞技赛事体系，将随 2027年初的完整系列一起启动：[Koin 的计划](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- **卡表。** 在 OriginsMeta 上，锦标赛的卡组会在主办方关闭锦标赛后公开，而在撰写本文时，决赛日还没有关闭。Baine1 的卡组，我们只知道传奇卡牌。
+- 八强中其余玩家的传奇卡牌。
+- 奖励何时发放到玩家的账户。
+- 12月19日至 20日锦标赛的赛制、时间和报名方式。
+
+来源：Origins TCG 在 X 上附有 Baine1 宣传图的官方帖子（2026年11月30日 00:46 UTC）、apix 在官方 Discord 上的公告（11月30日）、Tim Jooste 在 X 上的帖子和在 Discord 上的消息（11月29日）、Koin 在 Kickstarter 上关于 Harvest Bowl 的更新（奖励信息），以及 OriginsMeta 上决赛日的积分榜和结果。`,
+    faq: [
+      {
+        q: "谁赢得了 Origins TCG Harvest Bowl？",
+        a: "Baine1，使用 Legion of the Dead。瑞士轮结束后，Baine1 是 8 号种子，随后先后击败了 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。",
+      },
+      {
+        q: "Harvest Bowl 的冠军能获得什么？",
+        a: "四张锦标赛宣传卡：1/1 的 Tournament Winner Three Not So Little Pigs、Golden Egg、Scarecrow 和 Dorothy，外加前 128 名都能获得的 Harvest Bowl 卡背。",
+      },
+      {
+        q: "Origins TCG 的下一场锦标赛是什么时候？",
+        a: "2026年12月19日和 20日，即圣诞节前的最后一个周末，这是 Koin 在 Discord 上宣布的。赛制和报名方式尚未公布。",
+      },
+    ],
+  },
   "kickstarter-final-week-promo-box-prestige-points": {
     title: "Origins TCG Kickstarter 最后几天：21 张宣传卡全部进入 Promo Box，每位支持者获赠 Prestige Points 卡",
     metaTitle: "Origins TCG Kickstarter：21 张宣传卡全部进入 Promo Box",

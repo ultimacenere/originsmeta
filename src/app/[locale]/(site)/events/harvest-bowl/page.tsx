@@ -235,7 +235,7 @@ export default async function HarvestBowlPage({ params }: { params: LocaleParams
           </ul>
           <p className="mt-3 text-sm text-chalk-muted">{L.decks.patch}</p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link href={href(locale, "/news/balance-patch-1117-sherwood-forest")} className="link-mint font-bold">
+            <Link href={href(locale, "/news/balance-patch-1123-harvest-bowl")} className="link-mint font-bold">
               {L.decks.patchLink} →
             </Link>
             <Link href={href(locale, "/deck-builder")} className="link-mint font-bold">

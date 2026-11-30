@@ -51,8 +51,8 @@ const en = {
       "Game 1 of every round is played with the main deck.",
       "In games 2 and 3 you can swap in any number of your sideboard cards.",
     ],
-    patch: "The tournament is played on the balance patch of 17 November, the last update before the event unless a hotfix is needed.",
-    patchLink: "What changed on 17 November",
+    patch: "The tournament is played on the balance patch of 23 November: Koin said there would be no more changes before the event.",
+    patchLink: "What changed on 23 November",
     builder: "Build and test your list",
   },
   prizes: {
@@ -138,8 +138,8 @@ const it: HarvestBowlLabels = {
       "La prima partita di ogni turno si gioca con il mazzo principale.",
       "Nella seconda e nella terza puoi inserire quante carte vuoi della riserva.",
     ],
-    patch: "Il torneo si gioca sulla patch di bilanciamento del 17 novembre, l'ultimo aggiornamento prima dell'evento salvo correzioni urgenti.",
-    patchLink: "Che cosa è cambiato il 17 novembre",
+    patch: "Il torneo si gioca sulla patch di bilanciamento del 23 novembre: Koin ha detto che fino all'evento non ci sarebbero state altre modifiche.",
+    patchLink: "Che cosa è cambiato il 23 novembre",
     builder: "Costruisci e prova la tua lista",
   },
   prizes: {
@@ -223,8 +223,8 @@ const es: HarvestBowlLabels = {
       "La primera partida de cada ronda se juega con el mazo principal.",
       "En la segunda y la tercera puedes meter todas las cartas del banquillo que quieras.",
     ],
-    patch: "El torneo se juega con el parche de equilibrio del 17 de noviembre, la última actualización antes del evento salvo correcciones urgentes.",
-    patchLink: "Qué cambió el 17 de noviembre",
+    patch: "El torneo se juega con el parche de equilibrio del 23 de noviembre: Koin dijo que no habría más cambios antes del evento.",
+    patchLink: "Qué cambió el 23 de noviembre",
     builder: "Construye y prueba tu lista",
   },
   prizes: {
@@ -308,8 +308,8 @@ const fr: HarvestBowlLabels = {
       "La première manche de chaque ronde se joue avec le deck principal.",
       "Dans les manches 2 et 3, vous pouvez intégrer autant de cartes de votre réserve que vous voulez.",
     ],
-    patch: "Le tournoi se joue sur le patch d'équilibrage du 17 novembre, la dernière mise à jour avant l'événement sauf correctif urgent.",
-    patchLink: "Ce qui a changé le 17 novembre",
+    patch: "Le tournoi se joue sur le patch d'équilibrage du 23 novembre : Koin a annoncé qu'il n'y aurait plus de changements avant l'événement.",
+    patchLink: "Ce qui a changé le 23 novembre",
     builder: "Construisez et testez votre liste",
   },
   prizes: {
@@ -393,8 +393,8 @@ const pt: HarvestBowlLabels = {
       "A primeira partida de cada rodada é jogada com o deck principal.",
       "Na segunda e na terceira você pode colocar quantas cartas do sideboard quiser.",
     ],
-    patch: "O torneio é jogado no patch de balanceamento de 17 de novembro, a última atualização antes do evento, salvo correções urgentes.",
-    patchLink: "O que mudou em 17 de novembro",
+    patch: "O torneio é jogado no patch de balanceamento de 23 de novembro: a Koin disse que não haveria mais mudanças antes do evento.",
+    patchLink: "O que mudou em 23 de novembro",
     builder: "Monte e teste a sua lista",
   },
   prizes: {
@@ -478,8 +478,8 @@ const de: HarvestBowlLabels = {
       "Spiel 1 jeder Runde wird mit dem Hauptdeck gespielt.",
       "In Spiel 2 und 3 darfst du beliebig viele Karten aus dem Sideboard hineinnehmen.",
     ],
-    patch: "Gespielt wird auf dem Balance-Patch vom 17. November, dem letzten Update vor dem Event, sofern kein Hotfix nötig ist.",
-    patchLink: "Was sich am 17. November geändert hat",
+    patch: "Gespielt wird auf dem Balance-Patch vom 23. November: Koin hat angekündigt, dass es vor dem Event keine weiteren Änderungen gibt.",
+    patchLink: "Was sich am 23. November geändert hat",
     builder: "Liste bauen und testen",
   },
   prizes: {
@@ -563,8 +563,8 @@ const ru: HarvestBowlLabels = {
       "Первая игра каждого раунда играется основной колодой.",
       "Во второй и третьей играх можно ввести сколько угодно карт из сайдборда.",
     ],
-    patch: "Турнир играется на балансном патче от 17 ноября — последнем обновлении перед событием, если не понадобится срочное исправление.",
-    patchLink: "Что изменилось 17 ноября",
+    patch: "Турнир играется на балансном патче от 23 ноября: Koin сообщает, что до события изменений больше не будет.",
+    patchLink: "Что изменилось 23 ноября",
     builder: "Соберите и проверьте свой список",
   },
   prizes: {
@@ -644,8 +644,8 @@ const zh: HarvestBowlLabels = {
   decks: {
     title: "卡组规则",
     items: ["一套主卡组加 3 张备牌，卡组列表公开。", "每轮第一局使用主卡组。", "第二局和第三局可以换入任意数量的备牌。"],
-    patch: "本次锦标赛使用 11 月 17 日的平衡补丁，这是赛前最后一次更新（除非需要紧急修复）。",
-    patchLink: "11月17日的改动",
+    patch: "本次锦标赛使用 11 月 23 日的平衡补丁：Koin 表示赛前不会再有改动。",
+    patchLink: "11月23日的改动",
     builder: "组建并测试你的卡组",
   },
   prizes: {

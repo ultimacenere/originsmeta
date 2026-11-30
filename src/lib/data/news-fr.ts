@@ -20,6 +20,109 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "harvest-bowl-baine1-wins": {
+    title: "Baine1, huitième tête de série, remporte la Harvest Bowl d'Origins TCG avec Legion of the Dead",
+    metaTitle: "Baine1 remporte la Harvest Bowl d'Origins TCG",
+    description:
+      "Baine1 gagne la Harvest Bowl d'Origins TCG avec Legion of the Dead : huitième tête de série, 2-1 en finale contre donbaguar. Top 8, lots, prochain tournoi.",
+    summary:
+      "Avec Legion of the Dead, Baine1 a remporté la Harvest Bowl, que Koin Games présente comme son premier tournoi d'Origins TCG en Accès anticipé. Huitième tête de série après sept rondes suisses, Baine1 a battu klasu, l'unique 7-0 de la journée, puis ShinyQB et, en finale, donbaguar 2-1. Le titre vaut la carte trophée Three Not So Little Pigs 1/1, trois autres promos de tournoi et le dos de carte de la Harvest Bowl ; le prochain tournoi de Koin a lieu les 19 et 20 décembre.",
+    highlights: [
+      { label: "Baine1 l'emporte", text: "avec Legion of the Dead, en partant huitième tête de série", anchor: "victoire" },
+      { label: "Des surprises dans tous les quarts", text: "la tête de série la moins bien classée gagne les quatre, klasu sort après un 7-0 en rondes suisses", anchor: "top-8" },
+      { label: "Sept rondes suisses", text: "au Top 8, le 7-0 et les sept bilans à 6-1", anchor: "rondes-suisses" },
+      { label: "Récompenses", text: "quatre promos et un dos de carte pour Baine1, un formulaire de Koin pour le Top 128", anchor: "recompenses" },
+      { label: "Prochain tournoi", text: "les 19 et 20 décembre, détails à venir", anchor: "prochain-tournoi" },
+      { label: "Ce qui manque encore", text: "les listes des decks, publiques une fois le tournoi clôturé", anchor: "a-savoir" },
+    ],
+    body: `Baine1 a remporté la Harvest Bowl, que Koin Games présente comme son premier tournoi de l'Accès anticipé d'Origins TCG et qui s'est jouée les 28 et 29 novembre 2026 sur la plateforme de tournois d'OriginsMeta. Dimanche, Baine1 a terminé les sept rondes suisses en huitième tête de série, puis a gagné trois matchs d'affilée au meilleur des trois manches dans le Top 8. La finale contre donbaguar s'est terminée sur un 2-1 le 30 novembre, peu après 01:30, heure de Paris (00:30 UTC), et quelques minutes plus tard, Koin a annoncé le résultat sur X.
+
+## Baine1 l'emporte avec Legion of the Dead {#victoire}
+
+Sur le visuel que Koin a publié avec le résultat, le deck de Baine1 est [Legion of the Dead](/fr/cards/legion-of-the-dead), le sort Légendaire à 7 mana qui remplit votre plateau de Zombies 2/2. Le reste de la liste n'est pas encore public : le tournoi se jouait avec un seul deck principal et une réserve de 3 cartes (sideboard), et les decks n'ont pas été publiés.
+
+La journée de Baine1 :
+
+- **Rondes suisses, 6-1.** Deux victoires, une défaite 0-2 contre stefsot à la troisième ronde, puis quatre victoires d'affilée. Selon les critères de départage, c'est la huitième tête de série, le dernier rang parmi les bilans à 6-1.
+- **Quart de finale :** 2-0 contre klasu, tête de série numéro 1, qui avait remporté les sept rondes suisses.
+- **Demi-finale :** 2-1 contre ShinyQB.
+- **Finale :** 2-1 contre donbaguar.
+
+## Le Top 8 {#top-8}
+
+Le Top 8 se jouait en élimination directe, avec les têtes de série établies d'après le classement des rondes suisses. Les quatre quarts de finale ont tous été gagnés par la tête de série la moins bien classée, et quatre matchs sur sept sont allés jusqu'à la troisième manche.
+
+**Quarts de finale**
+
+- Baine1 (8) bat klasu (1) 2-0
+- ShinyQB (5) bat AlexSexy (4) 2-0
+- ragnarosich (7) bat joshpaulwalsh (2) 2-1
+- donbaguar (6) bat simotea3 (3) 2-0
+
+**Demi-finales**
+
+- Baine1 bat ShinyQB 2-1
+- donbaguar bat ragnarosich 2-1
+
+**Finale**
+
+- Baine1 bat donbaguar 2-1
+
+Le classement, les appariements de chaque ronde et le tableau sont sur la [page du tournoi de la journée finale](/fr/tournaments/harvest-bowl-finals).
+
+## Sept rondes suisses {#rondes-suisses}
+
+La journée finale a commencé à 16:00, heure de Paris (15:00 UTC), avec 128 joueurs : les 64 premiers de chaque qualification du samedi, avec les decks qu'ils avaient remis pour leur qualification. À la première ronde, les joueurs qualifiés par le tableau des gagnants ont affronté ceux qui venaient du tableau des perdants. Tous les matchs se jouaient au meilleur des trois manches : la première manche avec le deck principal, puis jusqu'à 3 cartes de la réserve pouvaient entrer.
+
+Le seul 7-0 est celui de klasu, qui a battu à la dernière ronde la deuxième tête de série, joshpaulwalsh. Sept joueurs ont terminé à 6-1, et tous les sept sont entrés dans le Top 8, classés selon les critères de départage fixés pour le tournoi : les points de match, puis le pourcentage de matchs gagnés par les adversaires, le pourcentage de manches gagnées et le pourcentage de manches gagnées par les adversaires. Vingt et un autres ont terminé à 5-2, à une victoire du Top 8.
+
+Les matchs ont été serrés : sur les 393 matchs de rondes suisses réellement joués, sans compter les byes et les victoires par forfait, 173 sont allés jusqu'à la troisième manche, soit 44 %.
+
+## Deux jours, 1 024 joueurs {#deux-jours}
+
+Le samedi 28 novembre, 1 024 joueurs ont commencé les deux qualifications, des tableaux à double élimination de 512 joueurs, à 16:00 et à 22:00, heure de Paris (15:00 et 21:00 UTC), et les 64 premiers de chacune sont passés au dimanche. Tim Jooste, CEO de Koin Games, a écrit sur X que les inscriptions, liste d'attente comprise, avaient dépassé les 1 400. Sur Discord, Tim a ajouté que tous les joueurs avaient toutes les cartes à leur disposition sans dépenser un seul dollar, et y a vu la preuve que passer d'un modèle à la Marvel Snap à ce que Koin appelle le Free-2-Compete était la bonne décision.
+
+La journée finale a été diffusée en direct sur la chaîne Twitch officielle, et la retransmission se trouve sur la chaîne YouTube officielle, en deux vidéos : [partie 1](https://www.youtube.com/watch?v=xKYBgdYdgAU) et [partie 2](https://www.youtube.com/watch?v=vvsCTQZjXNQ).
+
+## Récompenses {#recompenses}
+
+Les récompenses sont des cartes promo de tournoi, et elles se cumulent, comme Koin l'a écrit dans sa mise à jour Kickstarter consacrée à la Harvest Bowl :
+
+- **Première place :** la promo Tournament Winner de [Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs), une carte trophée 1/1 réservée à qui remporte le tournoi
+- **Top 4 :** la promo de [Golden Egg](/fr/cards/golden-egg)
+- **Top 16 :** la promo de [Scarecrow](/fr/cards/scarecrow)
+- **Top 32 :** la promo de [Dorothy](/fr/cards/dorothy)
+- **Top 128**, c'est-à-dire tous ceux qui ont atteint la journée finale : le dos de carte de la Harvest Bowl
+
+Baine1 repart donc avec quatre cartes promo et le dos de carte, comme l'indique le post officiel, tandis que donbaguar, ShinyQB et ragnarosich reçoivent les trois promos Golden Egg, Scarecrow et Dorothy. Pour recevoir les récompenses, Koin demande au Top 128 de remplir un formulaire, dont le lien se trouve dans le salon des annonces du [Discord officiel](https://discord.gg/originstcg), et demande à tous ceux qui ont joué leur avis sur le tournoi.
+
+## Prochain tournoi : les 19 et 20 décembre {#prochain-tournoi}
+
+apix, qui organise les tournois de Koin, a annoncé sur le Discord officiel que le prochain tournoi aura lieu le dernier week-end avant Noël, les 19 et 20 décembre 2026, et que les détails restent à annoncer. Dans le [State of Origins](/fr/news/state-of-origins-november-2026#tournois), Tim a dit qu'à partir de décembre, Koin organise ses tournois sur son propre site, sans la limite de joueurs de la Harvest Bowl. Le circuit compétitif, avec des tournois hebdomadaires et mensuels, des Open Set Cups et les Worlds, démarre avec le set complet début 2027 : [le plan de Koin](/fr/news/origins-tcg-competitive-ecosystem-2027).
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- **Les listes des decks.** Sur OriginsMeta, les decks d'un tournoi deviennent publics quand les organisateurs le clôturent, et au moment où nous écrivons, la journée finale n'a pas encore été clôturée. Du deck de Baine1, nous ne connaissons que la Légendaire.
+- Les Légendaires des autres joueurs du Top 8.
+- Quand les récompenses arriveront sur les comptes des joueurs.
+- Le format, les horaires et les inscriptions du tournoi des 19 et 20 décembre.
+
+Sources : le post officiel d'Origins TCG sur X avec le visuel de Baine1 (30 novembre 2026, 00:46 UTC), l'annonce d'apix sur le Discord officiel (30 novembre), le post de Tim Jooste sur X et son message sur Discord (29 novembre), la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl pour les récompenses, ainsi que le classement et les résultats de la journée finale sur OriginsMeta.`,
+    faq: [
+      {
+        q: "Qui a remporté la Harvest Bowl d'Origins TCG ?",
+        a: "Baine1, avec Legion of the Dead. Huitième tête de série après les rondes suisses, Baine1 a battu klasu, ShinyQB et, en finale, donbaguar 2-1.",
+      },
+      {
+        q: "Quelle est la récompense de la première place à la Harvest Bowl ?",
+        a: "Quatre cartes promo de tournoi : la Tournament Winner 1/1 de Three Not So Little Pigs, Golden Egg, Scarecrow et Dorothy, plus le dos de carte de la Harvest Bowl, que reçoit tout le Top 128.",
+      },
+      {
+        q: "Quand a lieu le prochain tournoi d'Origins TCG ?",
+        a: "Les 19 et 20 décembre 2026, le dernier week-end avant Noël, comme Koin l'a annoncé sur Discord. Le format et les inscriptions n'ont pas encore été annoncés.",
+      },
+    ],
+  },
   "kickstarter-final-week-promo-box-prestige-points": {
     title: "Kickstarter d'Origins TCG, derniers jours : 21 promos dans la Promo Box, une carte Prestige Points pour tous",
     metaTitle: "Kickstarter d'Origins TCG : les 21 promos dans la Promo Box",
