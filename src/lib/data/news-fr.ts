@@ -30,16 +30,16 @@ export const frText: Record<string, NewsCopy> = {
     highlights: [
       { label: "Baine1 l'emporte", text: "avec Legion of the Dead, en partant huitième tête de série", anchor: "victoire" },
       { label: "Des surprises dans tous les quarts", text: "la tête de série la moins bien classée gagne les quatre, klasu sort après un 7-0 en rondes suisses", anchor: "top-8" },
+      { label: "Les decks", text: "Three Not So Little Pigs pour 70 des 128 joueurs, et la liste de Baine1", anchor: "decks" },
       { label: "Sept rondes suisses", text: "au Top 8, le 7-0 et les sept bilans à 6-1", anchor: "rondes-suisses" },
       { label: "Récompenses", text: "quatre promos et un dos de carte pour Baine1, un formulaire de Koin pour le Top 128", anchor: "recompenses" },
       { label: "Prochain tournoi", text: "les 19 et 20 décembre, détails à venir", anchor: "prochain-tournoi" },
-      { label: "Ce qui manque encore", text: "les listes des decks, publiques une fois le tournoi clôturé", anchor: "a-savoir" },
     ],
     body: `Baine1 a remporté la Harvest Bowl, que Koin Games présente comme son premier tournoi de l'Accès anticipé d'Origins TCG et qui s'est jouée les 28 et 29 novembre 2026 sur la plateforme de tournois d'OriginsMeta. Dimanche, Baine1 a terminé les sept rondes suisses en huitième tête de série, puis a gagné trois matchs d'affilée au meilleur des trois manches dans le Top 8. La finale contre donbaguar s'est terminée sur un 2-1 le 30 novembre, peu après 01:30, heure de Paris (00:30 UTC), et quelques minutes plus tard, Koin a annoncé le résultat sur X.
 
 ## Baine1 l'emporte avec Legion of the Dead {#victoire}
 
-Sur le visuel que Koin a publié avec le résultat, le deck de Baine1 est [Legion of the Dead](/fr/cards/legion-of-the-dead), le sort Légendaire à 7 mana qui remplit votre plateau de Zombies 2/2. Le reste de la liste n'est pas encore public : le tournoi se jouait avec un seul deck principal et une réserve de 3 cartes (sideboard), et les decks n'ont pas été publiés.
+Baine1 a joué [Legion of the Dead](/fr/cards/legion-of-the-dead), le sort Légendaire à 7 mana qui remplit votre plateau de Zombies 2/2, comme le montrait aussi le visuel publié par Koin avec le résultat. La liste complète, avec la réserve, se trouve plus bas, dans la partie consacrée aux decks.
 
 La journée de Baine1 :
 
@@ -69,6 +69,29 @@ Le Top 8 se jouait en élimination directe, avec les têtes de série établies 
 - Baine1 bat donbaguar 2-1
 
 Le classement, les appariements de chaque ronde et le tableau sont sur la [page du tournoi de la journée finale](/fr/tournaments/harvest-bowl-finals).
+
+## Les decks de la journée finale {#decks}
+
+Avec la clôture du tournoi, les listes des 128 joueurs de la journée finale sont devenues publiques sur la [page du tournoi](/fr/tournaments/harvest-bowl-finals). On jouait avec un seul deck principal, la Légendaire plus 12 cartes de base en deux exemplaires, et une réserve de 3 cartes au maximum.
+
+**Le deck de Baine1 :** [Legion of the Dead](/fr/cards/legion-of-the-dead) avec [Bagheera](/fr/cards/bagheera), [Roo](/fr/cards/roo), [Rumple](/fr/cards/rumple), [Ali Baba](/fr/cards/ali-baba), [Humpty](/fr/cards/humpty), [Spellbook](/fr/cards/spellbook), [Searing Light](/fr/cards/searing-light), [Boitata](/fr/cards/boitata), [Bridge Troll](/fr/cards/bridge-troll), [Paul Bunyan](/fr/cards/paul-bunyan), [Forbidden Knowledge](/fr/cards/forbidden-knowledge) et [Obliterate](/fr/cards/obliterate). Réserve : [Jack](/fr/cards/jack), [First Aid](/fr/cards/first-aid) et [Franken Bride](/fr/cards/franken-bride). Vous pouvez [ouvrir le deck dans le deck builder](/fr/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0) et y copier le code du jeu.
+
+Les Légendaires du Top 8 :
+
+| Tête de série | Nom | Légendaire | Résultat |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | Quarts |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | Quarts |
+| 3 | simotea3 | Three Not So Little Pigs | Quarts |
+| 4 | AlexSexy | Three Not So Little Pigs | Quarts |
+| 5 | ShinyQB | Van Helsing | Demi-finale |
+| 6 | donbaguar | Three Not So Little Pigs | Finale |
+| 7 | ragnarosich | Dracula | Demi-finale |
+| 8 | Baine1 | Legion of the Dead | Victoire |
+
+[Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs) était la Légendaire de 70 des 128 joueurs, soit 55 % des participants. Suivent [Van Helsing](/fr/cards/van-helsing) avec 20, Legion of the Dead avec 19, [King Arthur](/fr/cards/king-arthur) avec 7 et [Dracula](/fr/cards/dracula) avec 5 ; Robin Hood et Mulan comptaient deux joueurs chacune, Queen of Hearts, Merlin et Dr. Frank un chacune. Parmi les 19 decks Legion of the Dead, le mieux classé après les rondes suisses était celui de Baine1, à la huitième place ; les deux suivants ont terminé dixième et onzième.
+
+Parmi les cartes de base, Roo figurait dans 102 des 128 decks, Boitata dans 97, Bridge Troll et Obliterate dans 76. Boitata et Bridge Troll figuraient chacune dans sept des huit decks du Top 8.
 
 ## Sept rondes suisses {#rondes-suisses}
 
@@ -102,16 +125,22 @@ apix, qui organise les tournois de Koin, a annoncé sur le Discord officiel que 
 
 ## Ce que nous ne savons pas encore {#a-savoir}
 
-- **Les listes des decks.** Sur OriginsMeta, les decks d'un tournoi deviennent publics quand les organisateurs le clôturent, et au moment où nous écrivons, la journée finale n'a pas encore été clôturée. Du deck de Baine1, nous ne connaissons que la Légendaire.
-- Les Légendaires des autres joueurs du Top 8.
 - Quand les récompenses arriveront sur les comptes des joueurs.
 - Le format, les horaires et les inscriptions du tournoi des 19 et 20 décembre.
 
-Sources : le post officiel d'Origins TCG sur X avec le visuel de Baine1 (30 novembre 2026, 00:46 UTC), l'annonce d'apix sur le Discord officiel (30 novembre), le post de Tim Jooste sur X et son message sur Discord (29 novembre), la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl pour les récompenses, ainsi que le classement et les résultats de la journée finale sur OriginsMeta.`,
+Sources : le post officiel d'Origins TCG sur X avec le visuel de Baine1 (30 novembre 2026, 00:46 UTC), l'annonce d'apix sur le Discord officiel (30 novembre), le post de Tim Jooste sur X et son message sur Discord (29 novembre), la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl pour les récompenses, ainsi que le classement, les résultats et les listes des decks de la journée finale sur OriginsMeta.`,
     faq: [
       {
         q: "Qui a remporté la Harvest Bowl d'Origins TCG ?",
         a: "Baine1, avec Legion of the Dead. Huitième tête de série après les rondes suisses, Baine1 a battu klasu, ShinyQB et, en finale, donbaguar 2-1.",
+      },
+      {
+        q: "Quelle a été la Légendaire la plus jouée à la Harvest Bowl ?",
+        a: "Three Not So Little Pigs : 70 des 128 joueurs de la journée finale et quatre decks du Top 8, dont celui de donbaguar en finale. Suivent Van Helsing (20 joueurs) et Legion of the Dead (19).",
+      },
+      {
+        q: "Que contenait le deck de Baine1 ?",
+        a: "Legion of the Dead avec deux exemplaires de Bagheera, Roo, Rumple, Ali Baba, Humpty, Spellbook, Searing Light, Boitata, Bridge Troll, Paul Bunyan, Forbidden Knowledge et Obliterate, plus une réserve avec Jack, First Aid et Franken Bride.",
       },
       {
         q: "Quelle est la récompense de la première place à la Harvest Bowl ?",

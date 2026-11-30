@@ -24,16 +24,16 @@ export const zhCnText: Record<string, NewsCopy> = {
     highlights: [
       { label: "Baine1 夺冠", text: "凭 Legion of the Dead，从 8 号种子起步", anchor: "duo-guan" },
       { label: "四分之一决赛场场爆冷", text: "四场都是低种子获胜，klasu 在瑞士轮 7-0 后出局", anchor: "ba-qiang" },
+      { label: "卡组", text: "128 名玩家中有 70 人使用 Three Not So Little Pigs，另附 Baine1 的完整卡表", anchor: "ka-zu" },
       { label: "七轮瑞士轮", text: "八强由唯一的 7-0 和全部七个 6-1 战绩组成", anchor: "rui-shi-lun" },
       { label: "奖励", text: "Baine1 获得四张宣传卡和卡背，前 128 名需填写 Koin 的表单", anchor: "jiang-li" },
       { label: "下一场锦标赛", text: "12月19日和 20日，详情待公布", anchor: "xia-yi-chang" },
-      { label: "仍然缺少", text: "卡表，锦标赛关闭后公开", anchor: "hai-bu-zhi-dao" },
     ],
     body: `Baine1 赢得了 Harvest Bowl，Koin Games 称之为自己在 Origins TCG 抢先体验阶段的第一场锦标赛，比赛于 2026年11月28日和 29日在 OriginsMeta 的锦标赛平台上进行。在周日的决赛日，Baine1 以 8 号种子的身份打完七轮瑞士轮，随后在八强淘汰赛中连胜三场三局两胜的比赛。与 donbaguar 的决赛以 2-1 结束，时间是北京时间 11月30日 08:30 刚过（00:30 UTC 后不久），几分钟后 Koin 在 X 上公布了结果。
 
 ## Baine1 凭 Legion of the Dead 夺冠 {#duo-guan}
 
-在 Koin 随结果发布的宣传图中，Baine1 的卡组是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，这张 7 法力的传奇法术会用 2/2 的 Zombie 填满你的场地。卡表的其余部分还没有公开：本次锦标赛使用一套主卡组加 3 张备牌，而参赛卡组尚未公布。
+Baine1 使用的是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，这张 7 法力的传奇法术会用 2/2 的 Zombie 填满你的场地，Koin 随结果发布的宣传图也显示了这一点。包括备牌在内的完整卡表见下文的卡组部分。
 
 Baine1 这一天的战绩：
 
@@ -63,6 +63,29 @@ Baine1 这一天的战绩：
 - Baine1 2-1 击败 donbaguar
 
 积分榜、每一轮的配对和对阵表都在[决赛日的锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上。
+
+## 决赛日的卡组 {#ka-zu}
+
+锦标赛关闭后，决赛日全部 128 名玩家的卡表都已在[锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上公开。本次比赛使用一套主卡组：一张传奇卡牌加 12 张基础卡，每张两份，另有最多 3 张备牌。
+
+**Baine1 的卡组**：[Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，搭配 [Bagheera](/zh-cn/cards/bagheera)、[Roo](/zh-cn/cards/roo)、[Rumple](/zh-cn/cards/rumple)、[Ali Baba](/zh-cn/cards/ali-baba)、[Humpty](/zh-cn/cards/humpty)、[Spellbook](/zh-cn/cards/spellbook)、[Searing Light](/zh-cn/cards/searing-light)、[Boitata](/zh-cn/cards/boitata)、[Bridge Troll](/zh-cn/cards/bridge-troll)、[Paul Bunyan](/zh-cn/cards/paul-bunyan)、[Forbidden Knowledge](/zh-cn/cards/forbidden-knowledge) 和 [Obliterate](/zh-cn/cards/obliterate)。备牌：[Jack](/zh-cn/cards/jack)、[First Aid](/zh-cn/cards/first-aid) 和 [Franken Bride](/zh-cn/cards/franken-bride)。你可以[在卡组构筑器中打开这套卡组](/zh-cn/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0)，并在那里复制游戏代码。
+
+八强的传奇卡牌：
+
+| 种子 | 选手 | 传奇卡牌 | 成绩 |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | 八强 |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | 八强 |
+| 3 | simotea3 | Three Not So Little Pigs | 八强 |
+| 4 | AlexSexy | Three Not So Little Pigs | 八强 |
+| 5 | ShinyQB | Van Helsing | 四强 |
+| 6 | donbaguar | Three Not So Little Pigs | 亚军 |
+| 7 | ragnarosich | Dracula | 四强 |
+| 8 | Baine1 | Legion of the Dead | 冠军 |
+
+在 128 名玩家中，有 70 人使用 [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs)，占 55%。其后是 [Van Helsing](/zh-cn/cards/van-helsing)（20 人）、Legion of the Dead（19 人）、[King Arthur](/zh-cn/cards/king-arthur)（7 人）和 [Dracula](/zh-cn/cards/dracula)（5 人）；Robin Hood 和 Mulan 各 2 人，Queen of Hearts、Merlin 和 Dr. Frank 各 1 人。在 19 套 Legion of the Dead 卡组中，瑞士轮后排名最高的是 Baine1 的卡组，位列第 8；其后两套分别排在第 10 和第 11。
+
+基础卡中，Roo 出现在 128 套卡组中的 102 套里，Boitata 在 97 套里，Bridge Troll 和 Obliterate 各在 76 套里。八强的八套卡组中，Boitata 和 Bridge Troll 各出现在其中七套里。
 
 ## 七轮瑞士轮 {#rui-shi-lun}
 
@@ -96,16 +119,22 @@ klasu 是唯一一位打出 7-0 战绩的玩家，在最后一轮击败了 2 号
 
 ## 我们还不知道的 {#hai-bu-zhi-dao}
 
-- **卡表。** 在 OriginsMeta 上，锦标赛的卡组会在主办方关闭锦标赛后公开，而在撰写本文时，决赛日还没有关闭。Baine1 的卡组，我们只知道传奇卡牌。
-- 八强中其余玩家的传奇卡牌。
 - 奖励何时发放到玩家的账户。
 - 12月19日至 20日锦标赛的赛制、时间和报名方式。
 
-来源：Origins TCG 在 X 上附有 Baine1 宣传图的官方帖子（2026年11月30日 00:46 UTC）、apix 在官方 Discord 上的公告（11月30日）、Tim Jooste 在 X 上的帖子和在 Discord 上的消息（11月29日）、Koin 在 Kickstarter 上关于 Harvest Bowl 的更新（奖励信息），以及 OriginsMeta 上决赛日的积分榜和结果。`,
+来源：Origins TCG 在 X 上附有 Baine1 宣传图的官方帖子（2026年11月30日 00:46 UTC）、apix 在官方 Discord 上的公告（11月30日）、Tim Jooste 在 X 上的帖子和在 Discord 上的消息（11月29日）、Koin 在 Kickstarter 上关于 Harvest Bowl 的更新（奖励信息），以及 OriginsMeta 上决赛日的积分榜、结果和卡表。`,
     faq: [
       {
         q: "谁赢得了 Origins TCG Harvest Bowl？",
         a: "Baine1，使用 Legion of the Dead。瑞士轮结束后，Baine1 是 8 号种子，随后先后击败了 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。",
+      },
+      {
+        q: "Harvest Bowl 上使用最多的传奇卡牌是哪张？",
+        a: "Three Not So Little Pigs：决赛日 128 名玩家中有 70 人使用，八强中也有四套卡组使用它，包括决赛中 donbaguar 的卡组。其后是 Van Helsing（20 人）和 Legion of the Dead（19 人）。",
+      },
+      {
+        q: "Baine1 的卡组里有哪些卡？",
+        a: "传奇卡牌 Legion of the Dead，搭配 Bagheera、Roo、Rumple、Ali Baba、Humpty、Spellbook、Searing Light、Boitata、Bridge Troll、Paul Bunyan、Forbidden Knowledge 和 Obliterate 各两张，另有 Jack、First Aid 和 Franken Bride 三张备牌。",
       },
       {
         q: "Harvest Bowl 的冠军能获得什么？",

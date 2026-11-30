@@ -19,16 +19,16 @@ export const deText: Record<string, NewsCopy> = {
     highlights: [
       { label: "Baine1 gewinnt", text: "mit Legion of the Dead, von Setzplatz 8 aus", anchor: "sieg" },
       { label: "Überraschung in jedem Viertelfinale", text: "alle vier an die schlechter Gesetzten, klasu nach dem 7-0 im Schweizer System ausgeschieden", anchor: "top-8" },
+      { label: "Die Decks", text: "Three Not So Little Pigs bei 70 von 128 Spielern, dazu die Liste von Baine1", anchor: "decks" },
       { label: "Sieben Schweizer Runden", text: "in der Top 8 das 7-0 und alle sieben 6-1-Bilanzen", anchor: "schweizer-system" },
       { label: "Preise", text: "vier Promos und eine Kartenrückseite für Baine1, ein Formular von Koin für die Top 128", anchor: "preise" },
       { label: "Nächstes Turnier", text: "19. und 20. Dezember, Details folgen", anchor: "naechstes-turnier" },
-      { label: "Was noch fehlt", text: "die Decklists, öffentlich, sobald das Turnier abgeschlossen ist", anchor: "offen" },
     ],
     body: `Baine1 hat den Harvest Bowl gewonnen, den Koin Games als erstes Turnier im Early Access von Origins TCG bezeichnet, gespielt am 28. und 29. November 2026 auf der Turnierplattform von OriginsMeta. Am Sonntag beendete Baine1 die sieben Schweizer Runden auf Setzplatz 8 und gewann danach in der Top 8 drei Best-of-3-Matches in Folge. Das Finale gegen donbaguar endete in der Nacht zum 30. November kurz nach 1:30 Uhr MEZ (00:30 UTC) mit 2-1, und wenige Minuten später verkündete Koin das Ergebnis auf X.
 
 ## Baine1 gewinnt mit Legion of the Dead {#sieg}
 
-In der Grafik, die Koin mit dem Ergebnis veröffentlicht hat, ist das Deck von Baine1 [Legion of the Dead](/de/cards/legion-of-the-dead), der legendäre Zauber für 7 Mana, der dein Spielfeld mit 2/2-Zombies füllt. Der Rest der Liste ist noch nicht öffentlich: Gespielt wurde mit einem einzigen Hauptdeck und einem Sideboard aus 3 Karten, und die Decks wurden noch nicht veröffentlicht.
+Baine1 spielte [Legion of the Dead](/de/cards/legion-of-the-dead), den legendären Zauber für 7 Mana, der dein Spielfeld mit 2/2-Zombies füllt; das zeigte auch die Grafik, die Koin mit dem Ergebnis veröffentlicht hat. Die komplette Liste mit dem Sideboard steht weiter unten im Abschnitt über die Decks.
 
 Der Tag von Baine1:
 
@@ -58,6 +58,29 @@ Die Top 8 wurde im K.-o.-System gespielt, gesetzt nach der Tabelle des Schweizer
 - Baine1 schlägt donbaguar 2-1
 
 Tabelle, Paarungen jeder Runde und Turnierbaum stehen auf der [Turnierseite des Finaltags](/de/tournaments/harvest-bowl-finals).
+
+## Die Decks des Finaltags {#decks}
+
+Seit das Turnier abgeschlossen ist, sind die Decklists aller 128 Spieler des Finaltags auf der [Turnierseite](/de/tournaments/harvest-bowl-finals) öffentlich. Gespielt wurde mit einem einzigen Hauptdeck aus der Legendären und 12 Basiskarten in je zwei Exemplaren sowie einem Sideboard mit bis zu 3 Karten.
+
+**Das Deck von Baine1:** [Legion of the Dead](/de/cards/legion-of-the-dead) mit [Bagheera](/de/cards/bagheera), [Roo](/de/cards/roo), [Rumple](/de/cards/rumple), [Ali Baba](/de/cards/ali-baba), [Humpty](/de/cards/humpty), [Spellbook](/de/cards/spellbook), [Searing Light](/de/cards/searing-light), [Boitata](/de/cards/boitata), [Bridge Troll](/de/cards/bridge-troll), [Paul Bunyan](/de/cards/paul-bunyan), [Forbidden Knowledge](/de/cards/forbidden-knowledge) und [Obliterate](/de/cards/obliterate). Sideboard: [Jack](/de/cards/jack), [First Aid](/de/cards/first-aid) und [Franken Bride](/de/cards/franken-bride). Du kannst [das Deck im Deckbuilder öffnen](/de/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0) und dort den Spielcode kopieren.
+
+Die Legendären der Top 8:
+
+| Setzplatz | Name | Legendäre | Ergebnis |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | Viertelfinale |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | Viertelfinale |
+| 3 | simotea3 | Three Not So Little Pigs | Viertelfinale |
+| 4 | AlexSexy | Three Not So Little Pigs | Viertelfinale |
+| 5 | ShinyQB | Van Helsing | Halbfinale |
+| 6 | donbaguar | Three Not So Little Pigs | Finale |
+| 7 | ragnarosich | Dracula | Halbfinale |
+| 8 | Baine1 | Legion of the Dead | Sieg |
+
+[Three Not So Little Pigs](/de/cards/three-not-so-little-pigs) war die Legendäre von 70 der 128 Spieler, 55 % des Feldes. Dahinter folgten [Van Helsing](/de/cards/van-helsing) mit 20, Legion of the Dead mit 19, [King Arthur](/de/cards/king-arthur) mit 7 und [Dracula](/de/cards/dracula) mit 5; Robin Hood und Mulan kamen auf je zwei Spieler, Queen of Hearts, Merlin und Dr. Frank auf je einen. Unter den 19 Decks mit Legion of the Dead lag das von Baine1 nach dem Schweizer System am weitesten vorn, auf Platz 8; die nächsten beiden landeten auf den Plätzen 10 und 11.
+
+Bei den Basiskarten steckte Roo in 102 der 128 Decks, Boitata in 97, Bridge Troll und Obliterate in 76. Boitata und Bridge Troll waren jeweils in sieben der acht Decks der Top 8.
 
 ## Sieben Runden im Schweizer System {#schweizer-system}
 
@@ -91,16 +114,22 @@ apix, bei Koin für die Turniere zuständig, hat auf dem offiziellen Discord ang
 
 ## Was wir noch nicht wissen {#offen}
 
-- **Die Decklists.** Auf OriginsMeta werden die Decks eines Turniers öffentlich, wenn die Organisatoren es abschließen, und bei Redaktionsschluss war der Finaltag noch nicht abgeschlossen. Beim Deck von Baine1 kennen wir nur die Legendäre.
-- Die Legendären der anderen Spieler in der Top 8.
 - Wann die Preise in den Accounts der Spieler ankommen.
 - Format, Uhrzeiten und Anmeldung des Turniers am 19. und 20. Dezember.
 
-Quellen: der offizielle Post von Origins TCG auf X mit der Grafik von Baine1 (30. November 2026, 00:46 UTC), die Ankündigung von apix auf dem offiziellen Discord (30. November), Post auf X und Nachricht auf Discord von Tim Jooste (29. November), das Kickstarter-Update von Koin zum Harvest Bowl für die Preise sowie Tabelle und Ergebnisse des Finaltags auf OriginsMeta.`,
+Quellen: der offizielle Post von Origins TCG auf X mit der Grafik von Baine1 (30. November 2026, 00:46 UTC), die Ankündigung von apix auf dem offiziellen Discord (30. November), Post auf X und Nachricht auf Discord von Tim Jooste (29. November), das Kickstarter-Update von Koin zum Harvest Bowl für die Preise sowie Tabelle, Ergebnisse und Decklists des Finaltags auf OriginsMeta.`,
     faq: [
       {
         q: "Wer hat den Harvest Bowl von Origins TCG gewonnen?",
         a: "Baine1, mit Legion of the Dead. Nach dem Schweizer System auf Setzplatz 8 schlug Baine1 klasu, ShinyQB und im Finale donbaguar mit 2-1.",
+      },
+      {
+        q: "Welche Legendäre wurde beim Harvest Bowl am häufigsten gespielt?",
+        a: "Three Not So Little Pigs: 70 der 128 Spieler am Finaltag und vier Decks der Top 8, darunter das von donbaguar im Finale. Dahinter folgten Van Helsing (20 Spieler) und Legion of the Dead (19).",
+      },
+      {
+        q: "Was war im Deck von Baine1?",
+        a: "Legion of the Dead mit je zwei Exemplaren von Bagheera, Roo, Rumple, Ali Baba, Humpty, Spellbook, Searing Light, Boitata, Bridge Troll, Paul Bunyan, Forbidden Knowledge und Obliterate, dazu ein Sideboard mit Jack, First Aid und Franken Bride.",
       },
       {
         q: "Was bekommt man für den Sieg beim Harvest Bowl?",

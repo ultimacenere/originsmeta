@@ -17,16 +17,16 @@ export const ruText: Record<string, NewsCopy> = {
     highlights: [
       { label: "Победа Baine1", text: "с колодой Legion of the Dead, с восьмого номера посева", anchor: "pobeda" },
       { label: "Сюрприз в каждом четвертьфинале", text: "все четыре выиграли игроки, посеянные ниже; klasu выбывает после 7:0 в швейцарке", anchor: "top-8" },
+      { label: "Колоды", text: "Three Not So Little Pigs у 70 из 128 участников и полный список Baine1", anchor: "kolody" },
       { label: "Семь туров швейцарской системы", text: "в Top 8 — единственные 7:0 и все семь результатов 6:1", anchor: "shveytsarskaya-sistema" },
       { label: "Призы", text: "четыре промо и рубашка карт для Baine1, форма Koin для Top 128", anchor: "prizy" },
       { label: "Следующий турнир", text: "19 и 20 декабря, подробности позже", anchor: "sleduyushchiy-turnir" },
-      { label: "Чего пока нет", text: "списков колод: они станут публичными, когда турнир закроют", anchor: "chego-my-poka-ne-znaem" },
     ],
     body: `Победа в Harvest Bowl — турнире, который Koin Games называет своим первым турниром по Origins TCG в раннем доступе, — досталась Baine1. Турнир прошёл 28 и 29 ноября 2026 года на турнирной платформе OriginsMeta. В воскресенье семь туров швейцарской системы принесли Baine1 восьмой номер посева, а в Top 8 за этим последовали три выигранных подряд матча до двух побед. Финал против donbaguar закончился со счётом 2:1 вскоре после 03:30 по московскому времени 30 ноября (00:30 UTC), а через несколько минут Koin объявила результат в X.
 
 ## Победа Baine1 с колодой Legion of the Dead {#pobeda}
 
-На графике, которую Koin опубликовала вместе с результатом, колода Baine1 — [Legion of the Dead](/ru/cards/legion-of-the-dead), Легендарное заклинание за 7 маны, которое заполняет ваше поле персонажами Zombie 2/2. Остальная часть списка пока не раскрыта: турнир игрался одной основной колодой с сайдбордом из 3 карт, а колоды ещё не опубликованы.
+Колода Baine1 — [Legion of the Dead](/ru/cards/legion-of-the-dead), Легендарное заклинание за 7 маны, которое заполняет ваше поле персонажами Zombie 2/2; это видно и на графике, которую Koin опубликовала вместе с результатом. Полный список с сайдбордом — ниже, в разделе о колодах.
 
 День Baine1:
 
@@ -56,6 +56,29 @@ Top 8 проходил по системе одиночного выбывани
 - Baine1 обыгрывает donbaguar — 2:1
 
 Таблица, пары каждого тура и сетка — на [странице турнира финального дня](/ru/tournaments/harvest-bowl-finals).
+
+## Колоды финального дня {#kolody}
+
+После закрытия турнира списки колод всех 128 участников финального дня стали публичными на [странице турнира](/ru/tournaments/harvest-bowl-finals). Играли одной основной колодой — Легендарная карта и 12 базовых карт по две копии — и сайдбордом до 3 карт.
+
+**Колода Baine1:** Легендарная карта [Legion of the Dead](/ru/cards/legion-of-the-dead), базовые карты — [Bagheera](/ru/cards/bagheera), [Roo](/ru/cards/roo), [Rumple](/ru/cards/rumple), [Ali Baba](/ru/cards/ali-baba), [Humpty](/ru/cards/humpty), [Spellbook](/ru/cards/spellbook), [Searing Light](/ru/cards/searing-light), [Boitata](/ru/cards/boitata), [Bridge Troll](/ru/cards/bridge-troll), [Paul Bunyan](/ru/cards/paul-bunyan), [Forbidden Knowledge](/ru/cards/forbidden-knowledge) и [Obliterate](/ru/cards/obliterate). Сайдборд: [Jack](/ru/cards/jack), [First Aid](/ru/cards/first-aid) и [Franken Bride](/ru/cards/franken-bride). Колоду можно [открыть в конструкторе колод](/ru/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0) и скопировать там код игры.
+
+Легендарные карты Top 8:
+
+| Посев | Ник | Легендарная карта | Результат |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | Четвертьфинал |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | Четвертьфинал |
+| 3 | simotea3 | Three Not So Little Pigs | Четвертьфинал |
+| 4 | AlexSexy | Three Not So Little Pigs | Четвертьфинал |
+| 5 | ShinyQB | Van Helsing | Полуфинал |
+| 6 | donbaguar | Three Not So Little Pigs | Финал |
+| 7 | ragnarosich | Dracula | Полуфинал |
+| 8 | Baine1 | Legion of the Dead | Победа |
+
+[Three Not So Little Pigs](/ru/cards/three-not-so-little-pigs) — Легендарная карта 70 из 128 участников, 55% всех колод. Дальше идут [Van Helsing](/ru/cards/van-helsing) — 20, Legion of the Dead — 19, [King Arthur](/ru/cards/king-arthur) — 7 и [Dracula](/ru/cards/dracula) — 5; у Robin Hood и Mulan по два участника, у Queen of Hearts, Merlin и Dr. Frank — по одному. Среди 19 колод с Legion of the Dead после швейцарской системы выше всех стоит колода Baine1, на восьмом месте; следующие две — на десятом и одиннадцатом.
+
+Среди базовых карт Roo есть в 102 колодах из 128, Boitata — в 97, Bridge Troll и Obliterate — в 76. Boitata и Bridge Troll есть в семи из восьми колод Top 8.
 
 ## Семь туров швейцарской системы {#shveytsarskaya-sistema}
 
@@ -89,16 +112,22 @@ Top 8 проходил по системе одиночного выбывани
 
 ## Чего мы пока не знаем {#chego-my-poka-ne-znaem}
 
-- **Списки колод.** На OriginsMeta колоды турнира становятся публичными, когда организаторы его закрывают, а на момент написания финальный день ещё не был закрыт. Из колоды Baine1 мы знаем только Легендарную карту.
-- Легендарные карты остальных игроков Top 8.
 - Когда призы поступят на аккаунты игроков.
 - Формат, время и регистрация турнира 19–20 декабря.
 
-Источники: официальный пост Origins TCG в X с графикой Baine1 (30 ноября 2026 года, 00:46 UTC), объявление apix в официальном Discord (30 ноября), пост в X и сообщение в Discord (Тим Джусте, 29 ноября), обновление Koin на Kickstarter о Harvest Bowl (призы), а также таблица и результаты финального дня на OriginsMeta.`,
+Источники: официальный пост Origins TCG в X с графикой Baine1 (30 ноября 2026 года, 00:46 UTC), объявление apix в официальном Discord (30 ноября), пост в X и сообщение в Discord (Тим Джусте, 29 ноября), обновление Koin на Kickstarter о Harvest Bowl (призы), а также таблица, результаты и списки колод финального дня на OriginsMeta.`,
     faq: [
       {
         q: "Кто выиграл Harvest Bowl по Origins TCG?",
         a: "Baine1 с колодой Legion of the Dead. После швейцарской системы у Baine1 был восьмой номер посева, а затем — победы над klasu, ShinyQB и в финале над donbaguar со счётом 2:1.",
+      },
+      {
+        q: "Какая Легендарная карта была самой популярной на Harvest Bowl?",
+        a: "Three Not So Little Pigs: 70 из 128 участников финального дня и четыре колоды в Top 8, включая колоду donbaguar в финале. Дальше идут Van Helsing (20 участников) и Legion of the Dead (19).",
+      },
+      {
+        q: "Что было в колоде Baine1?",
+        a: "Легендарная карта Legion of the Dead и по две копии Bagheera, Roo, Rumple, Ali Baba, Humpty, Spellbook, Searing Light, Boitata, Bridge Troll, Paul Bunyan, Forbidden Knowledge и Obliterate, плюс сайдборд: Jack, First Aid и Franken Bride.",
       },
       {
         q: "Какой приз за первое место на Harvest Bowl?",
