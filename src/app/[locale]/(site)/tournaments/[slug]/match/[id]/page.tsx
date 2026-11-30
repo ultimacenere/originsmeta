@@ -4,7 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
 import { currentUser } from "@/lib/supabase/server";
-import { getFormatOptions, getMatch, getStageOptions, getTournament, listLegendaries, listMatchBans, listMatchSideSwaps, listMatches, listMessages, listPlayers, listSideboards, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
+import { getFormatOptions, getJudgeCall, getMatch, getStageOptions, getTournament, listLegendaries, listMatchBans, listMatchSideSwaps, listMatches, listMessages, listPlayers, listSideboards, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
+import { loadPublicTournament } from "@/lib/tournament/pageData";
 import { isStagedFormat } from "@/lib/tournament/formats";
 import { formatMatchName, formatView } from "@/lib/tournament/formatView";
 import { formatLabels } from "@/lib/tournament/formatLabels";
@@ -20,6 +21,8 @@ import { decodeOmCode } from "@/lib/deckcode";
 import { getCard } from "@/lib/data/cards";
 import { CardChip } from "@/components/CardChip";
 import { MatchRoom } from "@/components/MatchRoom";
+import { JudgeCallBox } from "@/components/JudgeCallBox";
+import { judgeCallLabels } from "@/lib/tournament/judgeCall";
 import { withCarriedParams } from "@/lib/analytics";
 
 type Params = Promise<{ locale: string; slug: string; id: string }>;
@@ -55,7 +58,11 @@ export default async function MatchPage({ params, searchParams }: { params: Para
   if (!user) redirect(`${href(locale, "/login")}?next=${encodeURIComponent(path)}`);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
-  const t = await getTournament(slug, supabase);
+  // 27/11/2026: per un torneo pubblico torneo, opzioni, iscritti e partite arrivano dalla cache della scheda (15 secondi,
+  // pageData.ts); la partita di questa stanza, le liste, i messaggi e il resto si leggono sempre con la sessione
+  // Il torneo (stato compreso) si legge sempre con la sessione: con la copia in cache, nei primi secondi dopo l'avvio
+  // la stanza poteva credere il torneo non ancora partito e nascondere la chat (Harvest Warm-up, 27/11/2026)
+  const [pub, t] = await Promise.all([loadPublicTournament(slug), getTournament(slug, supabase)]);
   if (!t) notFound();
   const match = await getMatch(id, supabase);
   if (!match || match.tournament_id !== t.id) notFound();
@@ -67,21 +74,24 @@ export default async function MatchPage({ params, searchParams }: { params: Para
   if (side === null && staff !== true) redirect(withCarriedParams(back, await searchParams));
 
   const staged = isStagedFormat(t.format);
-  const [players, decks, legendaries, allMatches, messages, screensA, screensB, stages, bans, fo, sides, sideSwaps] = await Promise.all([
-    listPlayers(t.id, supabase),
+  const [players, decks, legendaries, allMatches, messages, screensA, screensB, stages, bans, fo, sides, sideSwaps, judgeCall] = await Promise.all([
+    pub ? pub.players : listPlayers(t.id, supabase),
     listVisibleDecks(t.id, supabase),
     listLegendaries(t.id, supabase),
-    listMatches(t.id, supabase).then((ms) => withMatchStages(supabase, t.id, t.format, ms)),
+    // la copia in cache con questa partita letta adesso (fase e girone restano quelli della copia: non cambiano mai)
+    pub ? pub.matches.map((m) => (m.id === match.id ? { ...m, ...match } : m)) : listMatches(t.id, supabase).then((ms) => withMatchStages(supabase, t.id, t.format, ms)),
     listMessages(match.id, supabase),
     signedScreens(supabase, match.id, match.player_a),
     signedScreens(supabase, match.id, match.player_b),
     // 08/11/2026: fase finale in pausa e ban (letture che reggono il database non ancora migrato)
-    getStageOptions(supabase, t.id),
+    pub ? pub.core.stages : getStageOptions(supabase, t.id),
     listMatchBans(supabase, match.id),
     // 09/11/2026: sideboard (riserve visibili con le regole delle liste e scambi dichiarati)
-    getFormatOptions(supabase, t.id),
+    pub ? pub.core.formatOptions : getFormatOptions(supabase, t.id),
     listSideboards(supabase, t.id),
     listMatchSideSwaps(supabase, match.id),
+    // 28/11/2026: chiamata dell'arbitro (lettura che regge il database non ancora migrato)
+    getJudgeCall(supabase, match.id),
   ]);
   const sl = stageLabels[locale];
   const fl = formatLabels[locale];
@@ -189,6 +199,19 @@ export default async function MatchPage({ params, searchParams }: { params: Para
         {x.deckModes[t.deck_mode]} · {bestOfLabel(x, matchBestOf(t.best_of, t.final_best_of, match.round, rounds))}
         {isFinal ? ` · ${l.finalNote}` : ""}
       </p>
+
+      {/* 28/11/2026 (Harvest Bowl): «Chiama un arbitro» per i giocatori, la chiamata aperta per lo staff */}
+      <div className="mt-4">
+        <JudgeCallBox
+          matchId={match.id}
+          mode={side ? "player" : "staff"}
+          initial={judgeCall}
+          open={Boolean(side) && t.status === "running" && bothPlayers}
+          callerName={judgeCall?.caller ? (nameOf.get(judgeCall.caller) ?? null) : null}
+          labels={judgeCallLabels[locale]}
+          errors={{ ...(x.errors as Record<string, string>), ...extraErrors }}
+        />
+      </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {deckBlock(match.player_a, side === "a" ? l.yourDecks : side === "b" ? l.opponentDecks : names.a)}

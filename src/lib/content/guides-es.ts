@@ -311,7 +311,7 @@ En el playtest cerrado, según los jugadores del foro de Steam el 14 de septiemb
 
 ## Qué hará OriginsMeta con la clasificatoria {#originsmeta}
 
-Las finales de la Crimson Cup se jugaron el 25 de octubre de 2026. El 9 de noviembre de 2026 OriginsMeta publicó su primera [tier list](/es/tier-list), de las Legendarias: el win rate del parche actual con las partidas registradas en OriginsMeta Tracker, contando los dos lados de cada partida ([Analytics](/es/analytics)), corregido con la Crimson Cup. Los mazos y las cartas base llegarán después.
+Las finales de la Crimson Cup se jugaron el 25 de octubre de 2026. El 9 de noviembre de 2026 OriginsMeta publicó su primera [tier list](/es/tier-list), de las Legendarias: el win rate del parche actual con las partidas registradas en OriginsMeta Tracker, contando los dos lados de cada partida ([Analytics](/es/analytics)), corregido con la Crimson Cup. Desde el 27 de noviembre de 2026 las cartas base también tienen sus tiers, según el winrate de los mazos que las llevan frente a la media del parche; los mazos llegarán después.
 
 ## Lo que aún no sabemos {#lo-que-no-sabemos}
 
@@ -1397,7 +1397,7 @@ Fuentes: la [página de Origins TCG en Steam](https://store.steampowered.com/app
   "origins-tcg-kickstarter": {
     title: "Kickstarter de Origins TCG: niveles, promos, cifras y fechas de la Alpha Edition",
     metaTitle: "Kickstarter de Origins TCG: niveles y promos de la Alpha",
-    excerpt: "El Kickstarter de la Alpha Edition de Origins TCG está abierto hasta el 2 de diciembre de 2026: 1.018.433 dólares de 2.872 patrocinadores el 9 de noviembre.",
+    excerpt: "El Kickstarter de la Alpha Edition de Origins TCG está abierto hasta el 2 de diciembre de 2026: 1.060.637 dólares de 3.559 patrocinadores el 29 de noviembre.",
     faq: [
       {
         q: "¿Cuándo empezó el Kickstarter de Origins TCG?",
@@ -1421,12 +1421,18 @@ Fuentes: la [página de Origins TCG en Steam](https://store.steampowered.com/app
       },
       {
         q: "¿Qué es la Alpha Alt-Art Promo Box?",
-        a: "Una caja de cartas con ilustración alternativa exclusivas del Kickstarter, en todos los niveles desde Apprentice. Empieza con Van Helsing y crece con los stretch goals, hasta 20 cartas con 4,75 millones de dólares; Koin escribe que estas cartas no volverán a distribuirse después de la campaña. La campaña cierra el 2 de diciembre de 2026.",
+        a: "Una caja de cartas con ilustración alternativa exclusivas del Kickstarter, en todos los niveles desde Apprentice. Empezó con Van Helsing y creció con los stretch goals; desde el 27 de noviembre de 2026 contiene las 21 promos, sea cual sea la cifra que alcance la campaña. Koin escribe que estas cartas no volverán a distribuirse después de la campaña. La campaña cierra el 2 de diciembre de 2026.",
+      },
+      {
+        q: "¿Cuándo se pueden abrir los sobres de la Alpha Edition?",
+        a: "En febrero de 2027, el día en que el set completo de Myths & Legends llega al juego, según el CEO de Koin Games en el Discord oficial; el día exacto no se ha anunciado. El Collector Pass empieza antes, con la actualización 0.9 del 8 de diciembre de 2026.",
       },
     ],
     body: `## La fecha: 27 de octubre, confirmada por Koin Games {#fecha}
 
 El Kickstarter de la **Myths & Legends Alpha Edition** está abierto desde el **27 de octubre de 2026**: ese día Koin Games lo anunció en Steam con la publicación "The Origins Kickstarter is LIVE". El Alpha Set "Myths & Legends", exclusivo del Kickstarter, tiene 218 cartas que Koin irá publicando a lo largo del Acceso anticipado ("that we'll gradually release throughout early access"). La fecha la había dado el CEO de Koin Games, **Tim Jooste**, que escribió "back the Alpha Edition Kickstarter (Oct 27th)" en una [publicación en X del 17 de septiembre de 2026](https://x.com/TimothyJooste/status/2100700207285445011), compartida por la cuenta del estudio; el **25 de septiembre de 2026** el menú principal de la demo mostraba el recuadro del Kickstarter con **"Coming soon – Oct 27"** y **"Preregister for 15% off"**, mientras la pantalla de carga anunciaba la Alpha Edition.
+
+*Actualización del 29 de noviembre de 2026: desde el 27 de noviembre [las 21 promos](/es/guides/origins-tcg-kickstarter#promos-alpha) están en la Promo Box en todos los niveles desde Apprentice, cada patrocinador recibe una carta Prestige Points y los niveles Myth vuelven a estar limitados a 10 por personaje. También añadimos [las cifras](/es/guides/origins-tcg-kickstarter#cifras) del 29 de noviembre y el mes en que se abren los sobres, febrero de 2027. Los detalles, en [nuestro artículo](/es/news/kickstarter-final-week-promo-box-prestige-points).*
 
 *Actualización del 9 de noviembre de 2026: añadimos [la campaña en cifras](/es/guides/origins-tcg-kickstarter#cifras), leídas en la página de la campaña: 1.018.433 dólares de 2.872 patrocinadores.*
 
@@ -1436,15 +1442,15 @@ El Kickstarter de la **Myths & Legends Alpha Edition** está abierto desde el **
 
 ## La campaña en cifras {#cifras}
 
-| Dato | 9 de noviembre de 2026 |
+| Dato | 29 de noviembre de 2026 |
 | --- | --- |
-| Recaudado | 1.018.433 dólares |
-| Patrocinadores | 2.872 |
+| Recaudado | 1.060.637 dólares |
+| Patrocinadores | 3.559 |
 | Stretch goals superados | todos hasta 1.000.000 de dólares (la versión móvil llega antes) |
-| Próxima promo | Dracula, con 1.250.000 dólares |
+| Promo Box | las 21 promos, desde el 27 de noviembre |
 | Cierre | 2 de diciembre de 2026, 08:01 UTC |
 
-Son las cifras de la [página de la campaña](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) el 9 de noviembre de 2026 a las 00:19 de Italia (23:19 UTC del 8 de noviembre), y cambian cada día. Los stretch goals están en la [tabla de más abajo](/es/guides/origins-tcg-kickstarter#promos-alpha).
+Son las cifras de la [página de la campaña](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) el 29 de noviembre de 2026 a las 14:10, hora de Italia (13:10 UTC), y cambian cada día. Los stretch goals están en la [tabla de más abajo](/es/guides/origins-tcg-kickstarter#promos-alpha).
 
 ## Lo que se ha anunciado
 
@@ -1470,7 +1476,7 @@ En la Alpha Edition, **las cajas y los cases solo se venden en preventa**: cuand
 
 ## Las promos Alpha y los stretch goals {#promos-alpha}
 
-Las cartas promo de la Alpha Edition tienen **ilustraciones alternativas**, distintas de las de las cartas del juego, y Koin las muestra en su estuche de calificación. El 30 de octubre de 2026 Koin Games añadió las imágenes a su media kit para creadores, y la página de la campaña indica qué nivel incluye cada promo. La **Alpha Alt-Art Promo Box**, en todos los niveles desde Apprentice, empieza con un Van Helsing con ilustración alternativa y suma cartas con los stretch goals; Koin escribe que estas cartas "no volverán a distribuirse nunca después de que termine este Kickstarter". Los demás stretch goals tienen que ver con el juego:
+Las cartas promo de la Alpha Edition tienen **ilustraciones alternativas**, distintas de las de las cartas del juego, y Koin las muestra en su estuche de calificación. El 30 de octubre de 2026 Koin Games añadió las imágenes a su media kit para creadores, y la página de la campaña indica qué nivel incluye cada promo. La **Alpha Alt-Art Promo Box**, en todos los niveles desde Apprentice, empezó con un Van Helsing con ilustración alternativa y fue sumando cartas con los stretch goals, y desde el 27 de noviembre de 2026 contiene las 21 promos, sea cual sea el total final; Koin escribe que estas cartas "no volverán a distribuirse nunca después de que termine este Kickstarter". Los demás stretch goals tienen que ver con el juego:
 
 | Stretch goal | Qué añade |
 | --- | --- |
@@ -1497,7 +1503,7 @@ Las cartas promo de la Alpha Edition tienen **ilustraciones alternativas**, dist
 | 4.750.000 dólares | Shield Maiden y Red Knight |
 | 5.000.000 de dólares | Mascotas coleccionables |
 
-El 30 de octubre de 2026 la página de la campaña daba por alcanzados los stretch goals hasta 750.000 dólares, Mulan incluida. Si se alcanzan todos los de las promos, hasta 4,75 millones de dólares, la caja tendrá 20 cartas con ilustración alternativa, como escribe Koin. Los niveles añaden más promos: las Golden Slab Promos desde Hero, el set de El mago de Oz desde Icon, los retratos numerados en los niveles Myth y los firmados en los niveles Legend. Aquí están, con las imágenes que ha publicado Koin.
+El 27 de noviembre de 2026 Koin puso en la caja las 21 promos de la tabla, sin esperar a los stretch goals; el 29 de noviembre la campaña había superado los de hasta 1.000.000 de dólares, y los que tienen que ver con el juego siguen dependiendo del total. Los niveles añaden más promos: las Golden Slab Promos desde Hero, el set de El mago de Oz desde Icon, los retratos numerados en los niveles Myth, otra vez limitados a 10 por personaje desde el 27 de noviembre, y los firmados en los niveles Legend. Aquí están, con las imágenes que ha publicado Koin.
 
 ## Intercambio y propiedad
 
@@ -1515,6 +1521,8 @@ Con el Kickstarter se compran coleccionables, no fuerza: en Origins, las partida
 - Del 19 al 26 de octubre de 2026: Steam Next Fest, con la Crimson Cup (del 19 al 25 de octubre).
 - 27 de octubre de 2026: fin de la demo y Acceso anticipado en Steam, con la versión 0.8; abre el Kickstarter de la Alpha Edition (fecha anunciada por el CEO de Koin Games el 17 de septiembre).
 - 2 de diciembre de 2026: cierra el Kickstarter, a las 08:01 UTC, según la página de la campaña.
+- 8 de diciembre de 2026: actualización 0.9, con el Collector Pass y Prestige.
+- Febrero de 2027: el set completo de Myths & Legends llega al juego, y con él los sobres, incluidos los de la Alpha Edition (el CEO de Koin Games en el Discord oficial).
 - Hacia el 17 de marzo de 2027: versión 1.0, según la página de Steam (fecha indicativa).
 - 2027: versión móvil.
 

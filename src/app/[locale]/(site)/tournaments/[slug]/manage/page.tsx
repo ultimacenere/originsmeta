@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { href, siteUrl } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
 import { currentUser } from "@/lib/supabase/server";
-import { getFormatOptions, getInviteCode, getStageOptions, getTournament, listBanProgress, listBanStats, listInvites, listJudges, listMatches, listPlayers, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
+import { getFormatOptions, getInviteCode, getStageOptions, getTournament, listBanProgress, listOpenJudgeCalls, listBanStats, listInvites, listJudges, listMatches, listPlayers, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
 import { defaultSwissRounds, groupCount, groupsProblem, isStagedFormat, openStageMatches } from "@/lib/tournament/formats";
 import { formatMatchNames, formatRoundTitle, formatView } from "@/lib/tournament/formatView";
 import { formatLabels } from "@/lib/tournament/formatLabels";
@@ -26,6 +26,7 @@ import { authorName } from "@/lib/community/util";
 import { decodeOmCode } from "@/lib/deckcode";
 import { getCard } from "@/lib/data/cards";
 import { CardChip } from "@/components/CardChip";
+import { judgeCallLabels } from "@/lib/tournament/judgeCall";
 import { ManagePanel, type ManagedPlayer } from "@/components/ManagePanel";
 import { TournamentForm } from "@/components/TournamentForm";
 import { Bracket } from "@/components/Bracket";
@@ -69,7 +70,7 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
   if (!canAdmin && !isJudge) redirect(withCarriedParams(back, await searchParams));
 
   const staged = isStagedFormat(t.format);
-  const [players, matches, invites, inviteCode, decks, stages, banProgress, banStats, fo] = await Promise.all([
+  const [players, matches, invites, inviteCode, decks, stages, banProgress, banStats, fo, judgeCalls] = await Promise.all([
     listPlayers(t.id, supabase),
     listMatches(t.id, supabase).then((ms) => withMatchStages(supabase, t.id, t.format, ms)),
     canAdmin ? listInvites(supabase, t.id) : Promise.resolve([]),
@@ -80,6 +81,8 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
     listBanProgress(supabase, t.id),
     listBanStats(supabase, t.id),
     getFormatOptions(supabase, t.id),
+    // 28/11/2026: chiamate dell'arbitro aperte (vuote se il database non è ancora migrato)
+    t.status === "running" ? listOpenJudgeCalls(supabase, t.id) : Promise.resolve([]),
   ]);
   const sl = stageLabels[locale];
   const fl = formatLabels[locale];
@@ -264,6 +267,8 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
           finishReady={finishReady}
           startNote={startNote}
           extraErrors={allErrors}
+          judgeCalls={judgeCalls}
+          judgeLabels={judgeCallLabels[locale]}
         />
       </div>
 

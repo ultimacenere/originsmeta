@@ -1117,6 +1117,11 @@ export type Database = {
       mark_match_seen: { Args: { mid: string }; Returns: boolean };
       claim_no_show: { Args: { mid: string }; Returns: undefined };
       /** 08/11/2026, blocco BRACKET E TOP CUT */
+      /** 28/11/2026, blocco CHIAMATA DELL'ARBITRO */
+      judge_call: { Args: { mid: string; p_note: string }; Returns: string };
+      judge_call_close: { Args: { mid: string }; Returns: undefined };
+      match_judge_call: { Args: { mid: string }; Returns: { called_at: string; note: string | null; handled_at: string | null; caller: string | null }[] };
+      tournament_judge_calls_open: { Args: { tid: string }; Returns: { match_id: string; called_at: string; note: string | null; caller: string | null }[] };
       ban_deck: { Args: { mid: string; idx: number }; Returns: undefined };
       match_bans: { Args: { mid: string }; Returns: { user_id: string; target: string; deck: number | null; legendary: string | null; created_at: string }[] };
       release_top_cut: { Args: { tid: string }; Returns: number };

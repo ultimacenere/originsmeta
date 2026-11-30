@@ -20,6 +20,9 @@ import { kickstarterPromoActive } from "@/lib/kickstarter";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { TournamentPromoDialog } from "@/components/TournamentPromo";
 import { SupportPopup } from "@/components/SupportPopup";
+
+/** Popup "Sostieni OriginsMeta": spento dal 28/11/2026, da riaccendere il 29/11 (Pierluigi). */
+const SUPPORT_POPUP_ON = false;
 import { TOURNAMENT_PROMO, promoActive } from "@/lib/tournamentPromo";
 import { tournamentPromoText } from "@/lib/tournamentPromoLabels";
 import { NitroAds } from "@/components/ads/NitroAds";
@@ -163,9 +166,13 @@ export default async function LocaleLayout({ children, params }: Props) {
             labels={tournamentPromoText(l, d.tournaments, promo)}
           />
         ) : null}
-        {/* Popup "Sostieni OriginsMeta" col tasto PayPal (25/11/2026): a ogni visita, anche a chi l'ha già visto. Con la
-            pubblicità di Nitro accesa non c'è (Pierluigi, 26/11/2026: "il pop up quando la pubblicità è attiva verrà rimosso") */}
-        {adsEnabled() ? null : <SupportPopup locale={l} donateLabel={d.nav.donate} donateAria={d.nav.donateAria} />}
+        {/* Popup "Sostieni OriginsMeta" col tasto PayPal (25/11/2026): a ogni visita, anche a chi l'ha già visto */}
+        {/* Spento il 28/11/2026 durante l'Harvest Bowl (Pierluigi: "lo riattiviamo domani"): per riaccenderlo
+            rimettere SUPPORT_POPUP_ON a true. Con la pubblicità di Nitro accesa non c'è comunque (Pierluigi, 26/11/2026:
+            "il pop up quando la pubblicità è attiva verrà rimosso") */}
+        {SUPPORT_POPUP_ON && !adsEnabled() ? (
+          <SupportPopup locale={l} donateLabel={d.nav.donate} donateAria={d.nav.donateAria} />
+        ) : null}
         {/* Pubblicità con Nitro (14/11/2026): script, spazi di tutte le pagine e finestra del consenso per l'UE, solo con
             gli annunci accesi (NITRO_SITE_ID in src/lib/ads/nitro.ts) e prima del nostro banner, che dove vale il GDPR lascia
             il posto alla finestra di Nitro */}

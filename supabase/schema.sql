@@ -5877,6 +5877,20 @@ begin
 end $$;
 revoke all on function public.tm_promote_waitlist(uuid) from public, anon, authenticated;
 
+-- 26/11/2026: più posti, la lista d'attesa entra subito. Chi allarga un torneo (per esempio da 8 a 16) si aspetta che
+-- chi aspettava entri, in ordine di arrivo; prima restava in lista e i nuovi iscritti gli passavano davanti
+-- (ZeKiriam, torneo OM-BTLL). Vale solo con il check-in (senza non c'è lista d'attesa) e finché il check-in è aperto.
+create or replace function public.tournaments_promote_on_resize()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.size > old.size then perform public.tm_promote_waitlist(new.id); end if;
+  return null;
+end $$;
+revoke all on function public.tournaments_promote_on_resize() from public, anon, authenticated;
+drop trigger if exists tournaments_promote_on_resize on public.tournaments;
+create trigger tournaments_promote_on_resize after update of size on public.tournaments
+  for each row execute function public.tournaments_promote_on_resize();
+
 -- Avvio automatico (torneo pieno, mazzi di tutti): mai con il check-in, che parte all'ora d'inizio.
 create or replace function public.tm_autostart(tid uuid)
 returns void language plpgsql set search_path = public, pg_temp as $$
@@ -5913,7 +5927,7 @@ begin
     raise exception 'invite_required';
   end if;
   if exists (select 1 from public.tournament_players where tournament_id = tid and user_id = auth.uid()) then raise exception 'already_joined'; end if;
-  if exists (select 1 from public.tournament_judges where tournament_id = tid and user_id = auth.uid()) then raise exception 'judge_is_player'; end if;
+  -- 27/11/2026: un arbitro può anche giocare (Pier: «se hanno arbitri giocatori non è roba che compete a noi»)
   select count(*) filter (where status = 'registered'), count(*) filter (where status = 'waitlist') into n, w from public.tournament_players where tournament_id = tid;
   if n >= t.size then
     -- lista d'attesa solo con il check-in, al massimo quanto i posti
@@ -6293,8 +6307,8 @@ begin
   select id into target from public.profiles where lower(username) = lower(btrim(replace(uname, '@', ''))) limit 1;
   if target is null then raise exception 'user_not_found'; end if;
   if target = t.organizer then raise exception 'already_staff'; end if;
-  if exists (select 1 from public.tournament_players p where p.tournament_id = tid and p.user_id = target and p.status in ('registered', 'waitlist')) then raise exception 'judge_is_player'; end if;
-  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 10 then raise exception 'too_many_judges'; end if;
+  -- 27/11/2026: anche un iscritto può fare l'arbitro, lo decide l'organizzatore
+  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 20 then raise exception 'too_many_judges'; end if;
   insert into public.tournament_judges (tournament_id, user_id, added_by) values (tid, target, auth.uid()) on conflict (tournament_id, user_id) do nothing;
 end $$;
 revoke all on function public.add_judge(uuid, text) from public, anon;
@@ -11420,3 +11434,92 @@ begin
 end $$;
 revoke all on function public.tournament_announcement_delete(bigint) from public, anon;
 grant execute on function public.tournament_announcement_delete(bigint) to authenticated;
+
+-- =====================================================================================================
+-- ===== 28/11/2026: CHIAMATA DELL'ARBITRO =====
+-- Richiesta di Pierluigi del 28/11/2026, durante l'Harvest Bowl: «riusciamo ad aggiungere un tasto per chiamare i
+-- giudici?». Dalla stanza della partita uno dei due giocatori chiama un arbitro, con una nota breve facoltativa (fino a
+-- 200 caratteri); la chiamata compare in cima alla coda «Da sistemare» della gestione del torneo, dove organizzatore,
+-- arbitri e admin la segnano come gestita. Una riga per partita: finché la chiamata è aperta non si ripete prima di
+-- 3 minuti (JUDGE_CALL_REPEAT_MINUTES di src/lib/tournament/judgeCall.ts). Nessun client legge o scrive la tabella:
+-- passa tutto dalle funzioni qui sotto. Il sito regge senza questo blocco (letture vuote, tasto con l'errore generico).
+-- Idempotente: si può lanciare più volte.
+create table if not exists public.tournament_judge_calls (
+  match_id uuid primary key references public.tournament_matches(id) on delete cascade,
+  tournament_id uuid not null references public.tournaments(id) on delete cascade,
+  called_by uuid references public.profiles(id) on delete set null,
+  note text check (note is null or char_length(note) <= 200),
+  called_at timestamptz not null default now(),
+  handled_at timestamptz,
+  handled_by uuid references public.profiles(id) on delete set null
+);
+create index if not exists tournament_judge_calls_open_idx on public.tournament_judge_calls (tournament_id) where handled_at is null;
+alter table public.tournament_judge_calls enable row level security;
+revoke all on table public.tournament_judge_calls from public, anon, authenticated;
+
+-- Chiamata: solo uno dei due giocatori della partita, solo a torneo in corso.
+create or replace function public.judge_call(mid uuid, p_note text)
+returns timestamptz language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  v_status text;
+  c public.tournament_judge_calls%rowtype;
+  v_note text := nullif(left(btrim(regexp_replace(coalesce(p_note, ''), '\s+', ' ', 'g')), 200), '');
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into m from public.tournament_matches where id = mid;
+  if not found then raise exception 'not_found'; end if;
+  if auth.uid() is distinct from m.player_a and auth.uid() is distinct from m.player_b then raise exception 'forbidden'; end if;
+  select t.status into v_status from public.tournaments t where t.id = m.tournament_id;
+  if v_status is distinct from 'running' then raise exception 'not_running'; end if;
+  select * into c from public.tournament_judge_calls where match_id = mid for update;
+  if found and c.handled_at is null and c.called_at > now() - interval '3 minutes' then raise exception 'judge_call_recent'; end if;
+  insert into public.tournament_judge_calls (match_id, tournament_id, called_by, note, called_at, handled_at, handled_by)
+  values (mid, m.tournament_id, auth.uid(), v_note, now(), null, null)
+  on conflict (match_id) do update
+    set called_by = excluded.called_by, note = excluded.note, called_at = excluded.called_at, handled_at = null, handled_by = null;
+  return now();
+end $$;
+revoke all on function public.judge_call(uuid, text) from public, anon;
+grant execute on function public.judge_call(uuid, text) to authenticated;
+
+-- Chiusura: organizzatore, arbitri e admin (is_tournament_staff).
+create or replace function public.judge_call_close(mid uuid)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare c public.tournament_judge_calls%rowtype;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into c from public.tournament_judge_calls where match_id = mid for update;
+  if not found then raise exception 'not_found'; end if;
+  if not public.is_tournament_staff(c.tournament_id) then raise exception 'forbidden'; end if;
+  update public.tournament_judge_calls set handled_at = coalesce(handled_at, now()), handled_by = coalesce(handled_by, auth.uid()) where match_id = mid;
+end $$;
+revoke all on function public.judge_call_close(uuid) from public, anon;
+grant execute on function public.judge_call_close(uuid) to authenticated;
+
+-- La chiamata di una partita, per i due giocatori e lo staff del torneo.
+create or replace function public.match_judge_call(mid uuid)
+returns table (called_at timestamptz, note text, handled_at timestamptz, caller uuid)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select c.called_at, c.note, c.handled_at, c.called_by
+  from public.tournament_judge_calls c
+  join public.tournament_matches m on m.id = c.match_id
+  where c.match_id = mid and auth.uid() is not null
+    and (m.player_a = auth.uid() or m.player_b = auth.uid() or public.is_tournament_staff(m.tournament_id));
+$$;
+revoke all on function public.match_judge_call(uuid) from public, anon;
+grant execute on function public.match_judge_call(uuid) to authenticated;
+
+-- Le chiamate aperte di un torneo, per la coda «Da sistemare» (solo lo staff del torneo).
+create or replace function public.tournament_judge_calls_open(tid uuid)
+returns table (match_id uuid, called_at timestamptz, note text, caller uuid)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select c.match_id, c.called_at, c.note, c.called_by
+  from public.tournament_judge_calls c
+  where c.tournament_id = tid and c.handled_at is null and public.is_tournament_staff(tid)
+  order by c.called_at;
+$$;
+revoke all on function public.tournament_judge_calls_open(uuid) from public, anon;
+grant execute on function public.tournament_judge_calls_open(uuid) to authenticated;
+
+comment on table public.tournament_judge_calls is 'Chiamate dell''arbitro dalla stanza della partita (28/11/2026): una riga per partita, scritta solo da judge_call e judge_call_close.';

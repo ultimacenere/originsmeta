@@ -20,6 +20,301 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "harvest-bowl-baine1-wins": {
+    title: "Baine1, huitième tête de série, remporte la Harvest Bowl d'Origins TCG avec Legion of the Dead",
+    metaTitle: "Baine1 remporte la Harvest Bowl d'Origins TCG",
+    description:
+      "Baine1 gagne la Harvest Bowl d'Origins TCG avec Legion of the Dead : huitième tête de série, 2-1 en finale contre donbaguar. Top 8, lots, prochain tournoi.",
+    summary:
+      "Avec Legion of the Dead, Baine1 a remporté la Harvest Bowl, que Koin Games présente comme son premier tournoi d'Origins TCG en Accès anticipé. Huitième tête de série après sept rondes suisses, Baine1 a battu klasu, l'unique 7-0 de la journée, puis ShinyQB et, en finale, donbaguar 2-1. Le titre vaut la carte trophée Three Not So Little Pigs 1/1, trois autres promos de tournoi et le dos de carte de la Harvest Bowl ; le prochain tournoi de Koin a lieu les 19 et 20 décembre.",
+    highlights: [
+      { label: "Baine1 l'emporte", text: "avec Legion of the Dead, en partant huitième tête de série", anchor: "victoire" },
+      { label: "Des surprises dans tous les quarts", text: "la tête de série la moins bien classée gagne les quatre, klasu sort après un 7-0 en rondes suisses", anchor: "top-8" },
+      { label: "Les decks", text: "Three Not So Little Pigs pour 70 des 128 joueurs, et la liste de Baine1", anchor: "decks" },
+      { label: "Sept rondes suisses", text: "au Top 8, le 7-0 et les sept bilans à 6-1", anchor: "rondes-suisses" },
+      { label: "Récompenses", text: "quatre promos et un dos de carte pour Baine1, un formulaire de Koin pour le Top 128", anchor: "recompenses" },
+      { label: "Prochain tournoi", text: "les 19 et 20 décembre, détails à venir", anchor: "prochain-tournoi" },
+    ],
+    body: `Baine1 a remporté la Harvest Bowl, que Koin Games présente comme son premier tournoi de l'Accès anticipé d'Origins TCG et qui s'est jouée les 28 et 29 novembre 2026 sur la plateforme de tournois d'OriginsMeta. Dimanche, Baine1 a terminé les sept rondes suisses en huitième tête de série, puis a gagné trois matchs d'affilée au meilleur des trois manches dans le Top 8. La finale contre donbaguar s'est terminée sur un 2-1 le 30 novembre, peu après 01:30, heure de Paris (00:30 UTC), et quelques minutes plus tard, Koin a annoncé le résultat sur X.
+
+## Baine1 l'emporte avec Legion of the Dead {#victoire}
+
+Baine1 a joué [Legion of the Dead](/fr/cards/legion-of-the-dead), le sort Légendaire à 7 mana qui remplit votre plateau de Zombies 2/2, comme le montrait aussi le visuel publié par Koin avec le résultat. La liste complète, avec la réserve, se trouve plus bas, dans la partie consacrée aux decks.
+
+La journée de Baine1 :
+
+- **Rondes suisses, 6-1.** Deux victoires, une défaite 0-2 contre stefsot à la troisième ronde, puis quatre victoires d'affilée. Selon les critères de départage, c'est la huitième tête de série, le dernier rang parmi les bilans à 6-1.
+- **Quart de finale :** 2-0 contre klasu, tête de série numéro 1, qui avait remporté les sept rondes suisses.
+- **Demi-finale :** 2-1 contre ShinyQB.
+- **Finale :** 2-1 contre donbaguar.
+
+## Le Top 8 {#top-8}
+
+Le Top 8 se jouait en élimination directe, avec les têtes de série établies d'après le classement des rondes suisses. Les quatre quarts de finale ont tous été gagnés par la tête de série la moins bien classée, et quatre matchs sur sept sont allés jusqu'à la troisième manche.
+
+**Quarts de finale**
+
+- Baine1 (8) bat klasu (1) 2-0
+- ShinyQB (5) bat AlexSexy (4) 2-0
+- ragnarosich (7) bat joshpaulwalsh (2) 2-1
+- donbaguar (6) bat simotea3 (3) 2-0
+
+**Demi-finales**
+
+- Baine1 bat ShinyQB 2-1
+- donbaguar bat ragnarosich 2-1
+
+**Finale**
+
+- Baine1 bat donbaguar 2-1
+
+Le classement, les appariements de chaque ronde et le tableau sont sur la [page du tournoi de la journée finale](/fr/tournaments/harvest-bowl-finals).
+
+## Les decks de la journée finale {#decks}
+
+Avec la clôture du tournoi, les listes des 128 joueurs de la journée finale sont devenues publiques sur la [page du tournoi](/fr/tournaments/harvest-bowl-finals). On jouait avec un seul deck principal, la Légendaire plus 12 cartes de base en deux exemplaires, et une réserve de 3 cartes au maximum.
+
+**Le deck de Baine1 :** [Legion of the Dead](/fr/cards/legion-of-the-dead) avec [Bagheera](/fr/cards/bagheera), [Roo](/fr/cards/roo), [Rumple](/fr/cards/rumple), [Ali Baba](/fr/cards/ali-baba), [Humpty](/fr/cards/humpty), [Spellbook](/fr/cards/spellbook), [Searing Light](/fr/cards/searing-light), [Boitata](/fr/cards/boitata), [Bridge Troll](/fr/cards/bridge-troll), [Paul Bunyan](/fr/cards/paul-bunyan), [Forbidden Knowledge](/fr/cards/forbidden-knowledge) et [Obliterate](/fr/cards/obliterate). Réserve : [Jack](/fr/cards/jack), [First Aid](/fr/cards/first-aid) et [Franken Bride](/fr/cards/franken-bride). Vous pouvez [ouvrir le deck dans le deck builder](/fr/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0) et y copier le code du jeu.
+
+Les Légendaires du Top 8 :
+
+| Tête de série | Nom | Légendaire | Résultat |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | Quarts |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | Quarts |
+| 3 | simotea3 | Three Not So Little Pigs | Quarts |
+| 4 | AlexSexy | Three Not So Little Pigs | Quarts |
+| 5 | ShinyQB | Van Helsing | Demi-finale |
+| 6 | donbaguar | Three Not So Little Pigs | Finale |
+| 7 | ragnarosich | Dracula | Demi-finale |
+| 8 | Baine1 | Legion of the Dead | Victoire |
+
+[Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs) était la Légendaire de 70 des 128 joueurs, soit 55 % des participants. Suivent [Van Helsing](/fr/cards/van-helsing) avec 20, Legion of the Dead avec 19, [King Arthur](/fr/cards/king-arthur) avec 7 et [Dracula](/fr/cards/dracula) avec 5 ; Robin Hood et Mulan comptaient deux joueurs chacune, Queen of Hearts, Merlin et Dr. Frank un chacune. Parmi les 19 decks Legion of the Dead, le mieux classé après les rondes suisses était celui de Baine1, à la huitième place ; les deux suivants ont terminé dixième et onzième.
+
+Parmi les cartes de base, Roo figurait dans 102 des 128 decks, Boitata dans 97, Bridge Troll et Obliterate dans 76. Boitata et Bridge Troll figuraient chacune dans sept des huit decks du Top 8.
+
+## Sept rondes suisses {#rondes-suisses}
+
+La journée finale a commencé à 16:00, heure de Paris (15:00 UTC), avec 128 joueurs : les 64 premiers de chaque qualification du samedi, avec les decks qu'ils avaient remis pour leur qualification. À la première ronde, les joueurs qualifiés par le tableau des gagnants ont affronté ceux qui venaient du tableau des perdants. Tous les matchs se jouaient au meilleur des trois manches : la première manche avec le deck principal, puis jusqu'à 3 cartes de la réserve pouvaient entrer.
+
+Le seul 7-0 est celui de klasu, qui a battu à la dernière ronde la deuxième tête de série, joshpaulwalsh. Sept joueurs ont terminé à 6-1, et tous les sept sont entrés dans le Top 8, classés selon les critères de départage fixés pour le tournoi : les points de match, puis le pourcentage de matchs gagnés par les adversaires, le pourcentage de manches gagnées et le pourcentage de manches gagnées par les adversaires. Vingt et un autres ont terminé à 5-2, à une victoire du Top 8.
+
+Les matchs ont été serrés : sur les 393 matchs de rondes suisses réellement joués, sans compter les byes et les victoires par forfait, 173 sont allés jusqu'à la troisième manche, soit 44 %.
+
+## Deux jours, 1 024 joueurs {#deux-jours}
+
+Le samedi 28 novembre, 1 024 joueurs ont commencé les deux qualifications, des tableaux à double élimination de 512 joueurs, à 16:00 et à 22:00, heure de Paris (15:00 et 21:00 UTC), et les 64 premiers de chacune sont passés au dimanche. Tim Jooste, CEO de Koin Games, a écrit sur X que les inscriptions, liste d'attente comprise, avaient dépassé les 1 400. Sur Discord, Tim a ajouté que tous les joueurs avaient toutes les cartes à leur disposition sans dépenser un seul dollar, et y a vu la preuve que passer d'un modèle à la Marvel Snap à ce que Koin appelle le Free-2-Compete était la bonne décision.
+
+La journée finale a été diffusée en direct sur la chaîne Twitch officielle, et la retransmission se trouve sur la chaîne YouTube officielle, en deux vidéos : [partie 1](https://www.youtube.com/watch?v=xKYBgdYdgAU) et [partie 2](https://www.youtube.com/watch?v=vvsCTQZjXNQ).
+
+## Récompenses {#recompenses}
+
+Les récompenses sont des cartes promo de tournoi, et elles se cumulent, comme Koin l'a écrit dans sa mise à jour Kickstarter consacrée à la Harvest Bowl :
+
+- **Première place :** la promo Tournament Winner de [Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs), une carte trophée 1/1 réservée à qui remporte le tournoi
+- **Top 4 :** la promo de [Golden Egg](/fr/cards/golden-egg)
+- **Top 16 :** la promo de [Scarecrow](/fr/cards/scarecrow)
+- **Top 32 :** la promo de [Dorothy](/fr/cards/dorothy)
+- **Top 128**, c'est-à-dire tous ceux qui ont atteint la journée finale : le dos de carte de la Harvest Bowl
+
+Baine1 repart donc avec quatre cartes promo et le dos de carte, comme l'indique le post officiel, tandis que donbaguar, ShinyQB et ragnarosich reçoivent les trois promos Golden Egg, Scarecrow et Dorothy. Pour recevoir les récompenses, Koin demande au Top 128 de remplir un formulaire, dont le lien se trouve dans le salon des annonces du [Discord officiel](https://discord.gg/originstcg), et demande à tous ceux qui ont joué leur avis sur le tournoi.
+
+## Prochain tournoi : les 19 et 20 décembre {#prochain-tournoi}
+
+apix, qui organise les tournois de Koin, a annoncé sur le Discord officiel que le prochain tournoi aura lieu le dernier week-end avant Noël, les 19 et 20 décembre 2026, et que les détails restent à annoncer. Dans le [State of Origins](/fr/news/state-of-origins-november-2026#tournois), Tim a dit qu'à partir de décembre, Koin organise ses tournois sur son propre site, sans la limite de joueurs de la Harvest Bowl. Le circuit compétitif, avec des tournois hebdomadaires et mensuels, des Open Set Cups et les Worlds, démarre avec le set complet début 2027 : [le plan de Koin](/fr/news/origins-tcg-competitive-ecosystem-2027).
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Quand les récompenses arriveront sur les comptes des joueurs.
+- Le format, les horaires et les inscriptions du tournoi des 19 et 20 décembre.
+
+Sources : le post officiel d'Origins TCG sur X avec le visuel de Baine1 (30 novembre 2026, 00:46 UTC), l'annonce d'apix sur le Discord officiel (30 novembre), le post de Tim Jooste sur X et son message sur Discord (29 novembre), la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl pour les récompenses, ainsi que le classement, les résultats et les listes des decks de la journée finale sur OriginsMeta.`,
+    faq: [
+      {
+        q: "Qui a remporté la Harvest Bowl d'Origins TCG ?",
+        a: "Baine1, avec Legion of the Dead. Huitième tête de série après les rondes suisses, Baine1 a battu klasu, ShinyQB et, en finale, donbaguar 2-1.",
+      },
+      {
+        q: "Quelle a été la Légendaire la plus jouée à la Harvest Bowl ?",
+        a: "Three Not So Little Pigs : 70 des 128 joueurs de la journée finale et quatre decks du Top 8, dont celui de donbaguar en finale. Suivent Van Helsing (20 joueurs) et Legion of the Dead (19).",
+      },
+      {
+        q: "Que contenait le deck de Baine1 ?",
+        a: "Legion of the Dead avec deux exemplaires de Bagheera, Roo, Rumple, Ali Baba, Humpty, Spellbook, Searing Light, Boitata, Bridge Troll, Paul Bunyan, Forbidden Knowledge et Obliterate, plus une réserve avec Jack, First Aid et Franken Bride.",
+      },
+      {
+        q: "Quelle est la récompense de la première place à la Harvest Bowl ?",
+        a: "Quatre cartes promo de tournoi : la Tournament Winner 1/1 de Three Not So Little Pigs, Golden Egg, Scarecrow et Dorothy, plus le dos de carte de la Harvest Bowl, que reçoit tout le Top 128.",
+      },
+      {
+        q: "Quand a lieu le prochain tournoi d'Origins TCG ?",
+        a: "Les 19 et 20 décembre 2026, le dernier week-end avant Noël, comme Koin l'a annoncé sur Discord. Le format et les inscriptions n'ont pas encore été annoncés.",
+      },
+    ],
+  },
+  "kickstarter-final-week-promo-box-prestige-points": {
+    title: "Kickstarter d'Origins TCG, derniers jours : 21 promos dans la Promo Box, une carte Prestige Points pour tous",
+    metaTitle: "Kickstarter d'Origins TCG : les 21 promos dans la Promo Box",
+    description:
+      "Koin a mis les 21 promos dans la Promo Box dès Apprentice, offre une carte Prestige Points à chaque contributeur et limite de nouveau le palier Myth.",
+    summary:
+      "À cinq jours de la clôture du Kickstarter d'Origins TCG, Koin Games a mis les 21 promos des stretch goals dans l'Alpha Alt Art Promo Box, pour chaque palier à partir d'Apprentice, et ajoute une carte Prestige Points pour chaque contributeur. Le palier Myth est de nouveau limité, six promos secrètes arrivent en add-ons et les boosters coûtent 15 % de moins jusqu'à la fin, le 2 décembre à 09:01, heure de Paris.",
+    highlights: [
+      { label: "Promo Box", text: "les 21 promos à partir du palier Apprentice", anchor: "promo-box" },
+      { label: "Pour chaque contributeur", text: "une carte Prestige Points", anchor: "prestige-points" },
+      { label: "Palier Myth", text: "de nouveau limité à 10 par personnage", anchor: "myth" },
+      { label: "Promos secrètes", text: "six cartes dans trois add-ons, cette semaine seulement", anchor: "promos-secretes" },
+      { label: "15 % de remise", text: "bundles, boîtes et cases jusqu'au 2 décembre", anchor: "remise" },
+      { label: "Ouvrir les boosters", text: "février 2027, avec le set complet", anchor: "ouvrir-les-boosters" },
+    ],
+    body: `Koin Games a annoncé les derniers changements du Kickstarter de l'Alpha Edition le 27 novembre, à cinq jours de la fin, dans une mise à jour sur Kickstarter et Steam et dans une vidéo de son CEO, Tim Jooste. La campagne se termine le **2 décembre 2026 à 09:01, heure de Paris** (08:01 UTC). Le 29 novembre à 14:10, heure de Paris, elle en était à 1 060 637 dollars de 3 559 contributeurs ; dans la vidéo, Tim la présente comme le septième jeu de cartes à collectionner le plus financé de l'histoire de Kickstarter.
+
+## Les 21 promos dans la Promo Box {#promo-box}
+
+L'**Alpha Alt Art Promo Box** contient désormais les 21 promos des stretch goals, quel que soit le total atteint par la campagne. Jusqu'au 27 novembre, chaque carte n'entrait dans la boîte que lorsque la campagne atteignait son stretch goal, et le 29 novembre, le total était encore en dessous des 1,25 million de dollars de Dracula. Koin écrit que ces cartes sont exclusives à la boîte.
+
+La boîte est comprise dans chaque palier à partir d'**Apprentice** (199 $ ; dans la vidéo, Tim parle du « palier à 200 dollars ») : les contributeurs d'un palier inférieur peuvent passer à un palier supérieur pour l'obtenir. Toutes les cartes, avec leurs illustrateurs, sont dans notre [guide du Kickstarter](/fr/guides/origins-tcg-kickstarter#promos-alpha).
+
+## Une carte Prestige Points pour chaque contributeur {#prestige-points}
+
+En remerciement pour le million de dollars dépassé, chaque contributeur reçoit une **carte Prestige Points**. Dans la vidéo, Tim explique qu'elle ouvre la boutique Prestige, où vous achetez les objets limités de chaque set, comme les capsules et les cartes de la collection Prestige. Le système Prestige arrive avec la mise à jour 0.9 du 8 décembre, comme Tim l'avait annoncé dans le [State of Origins](/fr/news/state-of-origins-november-2026#mise-a-jour-0-9).
+
+## Le palier Myth de nouveau limité {#myth}
+
+Après les retours des joueurs, Koin rétablit la limite sur le palier Myth : seulement **10 places Myth par personnage**. Tim cite les cartes de Winnie-the-Pooh, Death et Alice et dit que quelques-unes sont déjà parties. Les paliers Legend, avec l'avatar doré, étaient déjà épuisés.
+
+## Six promos secrètes, cette semaine seulement {#promos-secretes}
+
+Jusqu'à la fin, chaque contributeur peut ajouter **six Secret Alt Art Promos** : trois scènes dessinées à la main, chacune avec une paire de personnages répartie sur deux cartes, si bien que la scène complète apparaît quand vous placez les deux cartes côte à côte. Dans la vidéo, Tim cite l'un des illustrateurs, Daniel.
+
+- Chaque add-on contient un set de deux promos et **deux booster bundles**, et chaque promo arrive dans un founders slab noir.
+- Chaque contributeur peut prendre un exemplaire de chacun des trois bundles, et ces add-ons sont le seul moyen d'obtenir les promos.
+
+## 15 % de remise sur les boosters jusqu'à la fin {#remise}
+
+Les add-ons de bundles, de boîtes et de cases coûtent **15 % de moins** jusqu'à la clôture de la campagne : le 1er décembre est donc le dernier jour complet. La limite est de 10 exemplaires de chaque add-on par contributeur. Pour les ajouter à une contribution déjà faite : Manage Pledge, confirmez votre palier, choisissez les add-ons, puis mettez à jour la contribution.
+
+## Combien de boosters Alpha il y aura {#combien-de-boosters}
+
+Sur le Discord officiel, le 25 novembre, Tim a estimé qu'il y aurait **environ 500 000 boosters** une fois le Kickstarter terminé, en comptant les boosters Alpha déjà vendus avant la campagne, les prix de la Crimson Cup et les giveaways : « moins d'un demi-million de boosters », un chiffre minuscule pour un premier tirage, selon lui. L'Alpha Edition n'est vendue que via le Kickstarter, donc son tirage est fixé à la fin de la campagne, et Koin l'annoncera. Koin prévoit aussi des données en temps réel sur le nombre d'exemplaires de chaque carte et sur la quantité de produits scellés qui existent.
+
+## Quand vous pourrez ouvrir les boosters {#ouvrir-les-boosters}
+
+Pas avant **février 2027**. Sur le Discord officiel, les 6 et 8 novembre, Tim a écrit que les boosters arriveront dans le jeu le jour où sortira le set complet Myths & Legends, 218 cartes avec les quatre derniers boss, et a donné cet ordre pour les récompenses : le Collector Pass en décembre, d'autres objets comme Big Bob entre décembre et février, les **boosters de l'Alpha Edition en février**. Le jour exact n'a pas été annoncé.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Le nombre final de contributeurs et de boosters, que Koin donnera après la clôture.
+- Le jour de février où vous pourrez ouvrir les boosters.
+
+Les paliers, les add-ons et le lien vers la campagne sont sur notre [page du Kickstarter](/fr/kickstarter).
+
+Sources : la mise à jour de Koin Games sur Kickstarter et Steam (27 novembre 2026), la vidéo de Tim Jooste sur la chaîne YouTube officielle, le post de Koin sur X du 27 novembre et les messages de Tim sur le Discord officiel (6, 8 et 25 novembre).`,
+    faq: [
+      {
+        q: "Quand se termine le Kickstarter d'Origins TCG ?",
+        a: "Le 2 décembre 2026 à 09:01, heure de Paris (08:01 UTC). La remise de 15 % sur les add-ons dure jusque-là, donc le 1er décembre est le dernier jour complet.",
+      },
+      {
+        q: "Quels paliers du Kickstarter reçoivent l'Alpha Alt Art Promo Box ?",
+        a: "Tous les paliers à partir d'Apprentice. Depuis le 27 novembre, la boîte contient les 21 promos des stretch goals, quel que soit le total atteint par la campagne.",
+      },
+      {
+        q: "Quand pourra-t-on ouvrir les boosters d'Origins TCG ?",
+        a: "En février 2027, le jour où le set complet Myths & Legends arrivera dans le jeu. Les boosters de l'Alpha Edition du Kickstarter arriveront aussi à ce moment-là ; le jour exact n'a pas été annoncé.",
+      },
+    ],
+  },
+  "origins-tcg-competitive-ecosystem-2027": {
+    title: "Le circuit compétitif d'Origins TCG dès 2027 : défis hebdomadaires, tournois mensuels, Open Set Cups et Worlds",
+    metaTitle: "Origins TCG compétitif : des défis hebdomadaires aux Worlds",
+    description:
+      "Compétition sur Origins TCG dès 2027, le plan de Koin : défis hebdomadaires, mensuels sur invitation, une Open Set Cup par set, points de tournoi et Worlds.",
+    summary:
+      "Koin Games a expliqué comment fonctionnera la compétition sur Origins TCG à partir de la sortie du set complet, début 2027. Les défis hebdomadaires mènent aux tournois mensuels sur invitation, chaque set a sa grande coupe ouverte à tous, et les points de tournoi gagnés pendant l'année mènent au Championnat du monde. Les tournois officiels passeront sur le Tournament Hub, le site de Koin.",
+    highlights: [
+      { label: "Défis hebdomadaires", text: "dans le jeu, sans heure de début", anchor: "hebdomadaires" },
+      { label: "Tournois mensuels", text: "sur invitation, via les défis hebdomadaires", anchor: "mensuels" },
+      { label: "Open Set Cups", text: "une par set, ouverte à tous", anchor: "open-set-cups" },
+      { label: "Worlds", text: "en gagnant une Open Set Cup ou avec les points de tournoi", anchor: "points" },
+      { label: "Tournament Hub", text: "le site de Koin pour les tournois officiels", anchor: "hub" },
+      { label: "Récompenses par Légendaire", text: "une promo pour le meilleur joueur avec chaque Légendaire", anchor: "recompenses-par-legendaire" },
+    ],
+    body: `Le 25 novembre, apix, qui organise les tournois de Koin Games, a publié sur X « Our vision for the competitive ecosystem of Origins », la vision du studio pour le jeu compétitif, et le compte officiel l'a relayé : le système démarre officiellement avec la sortie du set complet, début 2027. Jusqu'ici, Origins n'a pas eu de calendrier de tournois, seulement des événements ponctuels comme la Crimson Cup et la Harvest Bowl. D'une certaine façon, écrit apix, la scène des tournois est elle aussi en Accès anticipé.
+
+## Défis hebdomadaires {#hebdomadaires}
+
+La marche la plus accessible. L'idée est qu'ils se jouent entièrement dans le jeu et ressemblent davantage à un défi en jeu qu'à un tournoi : ils restent ouverts pendant une période donnée, sans heure de début, et chacun joue quand cela lui convient. Ils sont aussi la porte d'entrée des tournois mensuels.
+
+## Tournois mensuels sur invitation {#mensuels}
+
+La seule façon d'y entrer est de se qualifier via les défis hebdomadaires. Ce sont de vrais tournois en plusieurs phases, comme la Crimson Cup et la Harvest Bowl, avec une forme de diffusion, des cartes promo de tournoi et des points de tournoi. Les formats restent à décider. Les mensuels sont aussi une voie rapide qui permet de sauter une partie des Open Set Cups.
+
+## Les Open Set Cups {#open-set-cups}
+
+Un grand tournoi ouvert pour chaque set, sans qualification : tout le monde joue dès le premier jour, donc il peut durer trois jours ou plus. C'est le plus grand tournoi par sa taille, avec les plus gros prix : des promos et, peut-être, des boosters et des boîtes scellés et de l'argent. Les vainqueurs obtiennent une invitation directe au Championnat du monde.
+
+## Le Championnat du monde {#championnat-du-monde}
+
+Un tournoi exclusif pour les meilleurs joueurs du monde. Le nombre de joueurs, la formule en ligne ou en présentiel, la cagnotte, la durée et d'éventuels événements annexes restent à décider ; dans le [State of Origins](/fr/news/state-of-origins-november-2026#2027), Tim Jooste avait parlé de 32 places. À part quelques invitations directes, on se qualifie avec les points de tournoi, en jouant bien tout au long de l'année.
+
+## Points de tournoi et ladder {#points}
+
+« Points de tournoi » est un nom provisoire. Tous les tournois rapportent des points pendant l'année, et le ladder aussi, grâce à des relevés réguliers du classement : avec assez de points, vous vous qualifiez pour les Worlds. Le système récompense l'activité et la régularité, et il sera transparent, pour que chacun puisse suivre sa progression. Il y a donc deux chemins vers les Worlds : gagner une Open Set Cup ou accumuler des points.
+
+## Le Tournament Hub de Koin {#hub}
+
+Koin construit son propre site pour les tournois officiels, avec un « profil de compétiteur » qui garde la trace des résultats de chaque joueur et de sa progression vers les Worlds. Plus tard, l'idée est de l'ouvrir à d'autres pour qu'ils y organisent leurs propres tournois, boutiques de jeux comprises. À partir de décembre, selon le [State of Origins](/fr/news/state-of-origins-november-2026#tournois), les tournois de Koin se jouent sur son propre site. Pour la Harvest Bowl, indique la mise à jour Kickstarter de Koin, les inscriptions sont passées par OriginsMeta, un site de la communauté, pendant que le hub était en construction.
+
+## Les boutiques de jeux {#boutiques}
+
+Les boutiques organiseront des tournois en présentiel, qui auront un traitement spécial bien à eux, mais ils ne qualifieront pas pour les Worlds : Koin ne peut pas prévoir combien de tournois une boutique organisera ni combien de personnes viendront, donc pour l'instant ils restent en dehors du circuit.
+
+## Récompenses par Légendaire {#recompenses-par-legendaire}
+
+Dans les tournois majeurs, le joueur le mieux classé avec une Légendaire donnée pourrait gagner une promo spéciale de cette Légendaire, quelle que soit sa place au classement général (Koin appelle cela « best-of-prizing »). Cela récompense la variété des decks autant que les résultats ; son fonctionnement dans les différents formats reste à décider.
+
+## Avant 2027 {#avant-2027}
+
+En attendant que le circuit démarre, Koin continue avec des tournois ponctuels : dans le State of Origins, Tim avait annoncé un tournoi mensuel en décembre sans limite de joueurs, puis janvier et la prochaine coupe en février. Sur le Discord officiel, le 28 novembre, Tim a écrit que les prochains tournois sont « vraiment des tests pour nous » et que la vraie expérience des tournois commence en février.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Les formats, les dates et les prix de chaque type de tournoi.
+- Le nom définitif des points de tournoi et combien il en faudra pour les Worlds.
+- Quand le Tournament Hub s'ouvrira à la communauté et aux boutiques.
+
+apix termine l'article en demandant des avis et des questions.
+
+Sources : l'article d'apix sur X (25 novembre 2026), relayé le même jour par @origins_tcg, la mise à jour Kickstarter de Koin consacrée à la Harvest Bowl et les messages de Tim Jooste sur le Discord officiel (28 novembre).`,
+    faq: [
+      {
+        q: "Comment se qualifier pour le Championnat du monde d'Origins TCG ?",
+        a: "Dans le plan de Koin, il y a deux chemins : gagner une Open Set Cup, qui donne une invitation directe, ou accumuler assez de points de tournoi pendant l'année, grâce aux tournois et aux relevés du classement du ladder.",
+      },
+      {
+        q: "Quand le circuit compétitif d'Origins TCG commence-t-il ?",
+        a: "Avec la sortie du set complet Myths & Legends, début 2027. D'ici là, Koin organise des tournois ponctuels : un tournoi mensuel en décembre sans limite de joueurs, puis janvier et une coupe en février.",
+      },
+      {
+        q: "Les tournois dans les boutiques de jeux comptent-ils pour les Worlds ?",
+        a: "Non. Les boutiques organiseront des tournois en présentiel avec leur propre traitement spécial, mais Koin ne prévoit pas qu'ils qualifient pour les Worlds, car il ne peut pas prévoir combien il y en aura.",
+      },
+    ],
+  },
+  "origins-tcg-tier-list-base-cards-patch-replay": {
+    title: "La tier list d’Origins TCG bouge désormais patch après patch, et les cartes de base ont leurs tiers",
+    metaTitle: "Tier list Origins TCG : cartes de base et replay",
+    description: "La tier list d’Origins TCG sur OriginsMeta montre Légendaires et cartes de base patch après patch : les 118 cartes de base ont leurs tiers grâce au Tracker.",
+    summary: "La tier list d’OriginsMeta est devenue un replay : lancez-le et Légendaires et cartes de base changent de tier patch après patch, du 29 septembre au 23 novembre. Les cartes de base ont des tiers pour la première fois, face à la moyenne de chaque patch : sur le dernier, 13 sont en S.",
+    highlights: [
+      { label: "Cartes de base", text: "13 en tier S sur le patch du 23 novembre", anchor: "cartes-de-base" },
+      { label: "Comment", text: "le win rate des decks qui contiennent la carte, face à la moyenne du patch", anchor: "methode" },
+      { label: "Légendaires", text: "la tier list du 9 novembre, puis patch après patch", anchor: "legendaires" },
+      { label: "Ce qu’elle ne dit pas", text: "parties enregistrées seulement ; les decks viendront ensuite", anchor: "limites" },
+    ],
+    body: "Dès aujourd’hui, la [tier list d’Origins TCG](/fr/tier-list) est un replay. Lancez-le et les cartes glissent d’un tier à l’autre, patch après patch, avec les notes du patch à côté de celles qui ont changé. Touchez une carte pour voir son histoire : win rate, tier à chaque patch, pourquoi elle a bougé, la tier list de la communauté et les votes. Et pour la première fois, les cartes de base ont aussi un tier.\n\n## Les cartes de base sur le dernier patch {#cartes-de-base}\n\nSur le patch du 23 novembre 2026, avec les chiffres lus le 27 novembre, 13 cartes de base sont en tier S :\n\n| Carte | Win rate des decks qui la contiennent | Parties |\n| --- | --- | --- |\n| [Itsy Bitsy Spider](/fr/cards/itsy-bitsy-spider) | 66,5 % | 215 |\n| [Beauty](/fr/cards/beauty) | 63,6 % | 382 |\n| [Beast](/fr/cards/beast) | 63,3 % | 431 |\n| [Galahad](/fr/cards/galahad) | 62,9 % | 353 |\n| [Banshee](/fr/cards/banshee) | 62,5 % | 160 |\n| [Humpty](/fr/cards/humpty) | 60,1 % | 466 |\n| [Ali Baba](/fr/cards/ali-baba) | 59,9 % | 925 |\n| [Thumbelina](/fr/cards/thumbelina) | 59,7 % | 318 |\n| [Aladdin](/fr/cards/aladdin) | 58,7 % | 189 |\n| [Three Blind Mice](/fr/cards/three-blind-mice) | 58,3 % | 216 |\n| [Tin Woodman](/fr/cards/tin-woodman) | 58,2 % | 244 |\n| [Bagheera](/fr/cards/bagheera) | 57,9 % | 530 |\n| [Roo](/fr/cards/roo) | 56,2 % | 1 487 |\n\nLa moyenne du patch est de 51,3 %. Beauty, Ali Baba et Roo sont les seules cartes de base en S sur les quatre patchs depuis le 29 septembre. Le patch du 23 novembre est encore jeune : 58 des 118 cartes de base n’ont pas encore assez de parties pour un tier, et les chiffres se mettent à jour toutes les quelques minutes. Toutes les cartes sont dans la [section Cartes de base](/fr/tier-list#cards).\n\n## Comment les cartes de base sont classées {#methode}\n\n- **Face à la moyenne du patch, pas face à 50 %.** Pour les cartes, le Tracker ne connaît bien que le deck de celui qui enregistre : de l’adversaire, il ne voit que les cartes jouées. Le win rate d’une carte est celui des decks qui la contiennent, et ceux qui enregistrent gagnent plus de la moitié de leurs parties : 60,1 % sur le patch du 29 septembre, 56,2 % sur celui du 4 novembre, 50,5 % le 17 novembre, 51,3 % le 23 novembre. La ligne est donc la moyenne du patch.\n- **Les mêmes seuils que les Légendaires.** S si le bas de l’intervalle à 95 % est au-dessus de la moyenne, A à partir de la moyenne, B jusqu’à 5 points en dessous, C jusqu’à 10 en dessous, D plus bas. Sous 100 parties : non classée.\n- **Les decks, pas la carte seule.** Le chiffre dépend aussi de la Légendaire et des autres cartes du deck.\n\n## Les Légendaires patch après patch {#legendaires}\n\nLa première image reste la tier list publiée le 9 novembre ([l’article](/fr/news/origins-tcg-tier-list-legendaries-november-2026)). Les images suivantes appliquent la même règle aux chiffres du Tracker de chaque patch, et la page les présente comme la règle appliquée, pas comme une nouvelle tier list publiée. Le plus grand saut est celui de King Arthur : de A à C avec le patch du 17 novembre, puis B avec celui du 23 novembre. Three Not So Little Pigs est la seule Légendaire en S sur toutes les images.\n\n## Ce qu’elle ne dit pas {#limites}\n\n- Seules comptent les parties enregistrées avec OriginsMeta Tracker, toutes les files ensemble.\n- Un patch qui vient de sortir a peu de parties : les tiers se stabilisent dans les jours qui suivent.\n- Ce n’est pas encore un classement des decks : il viendra ensuite. En attendant, il y a [les decks](/fr/decks), chacun avec son win rate quand quelqu’un le joue, et les chiffres d’[Analytics](/fr/analytics).",
+  },
   "state-of-origins-november-2026": {
     title: "State of Origins : la mise à jour 0.9 avec Prestige et Collector Pass le 8 décembre, tournois sans limite",
     metaTitle: "Origins TCG 0.9 le 8 décembre : le State of Origins",

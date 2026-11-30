@@ -146,6 +146,8 @@ export const pt: KickstarterLabels = {
       goal: "Stretch goal: {usd}",
       more: "Os stretch goals que ainda faltam ({n})",
       status: "Stretch goals como a página da campanha os mostrava em {date}.",
+      allIn: "Todo apoiador a partir do nível Apprentice recebe a Alpha Alt-Art Promo Box. Desde {date}, ela contém todas as {n} promos, sem esperar os stretch goals. A Koin escreve que essas cartas não serão mais distribuídas depois do Kickstarter.",
+      allInStatus: "Conteúdo da caixa como a Koin o anunciou em {date}.",
     },
     golden: { title: "Golden Slab Promos", text: "Van Helsing a partir do nível Hero; Van Helsing e Rapunzel a partir do Champion." },
     oz: { title: "Premium Alternate Art Promo Set", text: "A partir do nível Icon: os cinco personagens de O Mágico de Oz, Dorothy, Scarecrow, Tin Woodman, Cowardly Lion e Toto." },

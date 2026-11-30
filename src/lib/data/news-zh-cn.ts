@@ -14,6 +14,301 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "harvest-bowl-baine1-wins": {
+    title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
+    metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",
+    description:
+      "Baine1 凭 Legion of the Dead 赢得 Origins TCG Harvest Bowl：从 8 号种子起步，在决赛中以 2-1 击败 donbaguar。本文介绍八强赛的全部比分、七轮瑞士轮、各名次的奖励，以及 Koin 的下一场锦标赛。",
+    summary:
+      "Baine1 凭 Legion of the Dead 赢得了 Harvest Bowl，这是 Koin Games 在 Origins TCG 抢先体验阶段举办的第一场锦标赛。七轮瑞士轮结束时，Baine1 是 8 号种子，随后先后击败唯一一位 7-0 全胜的 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。冠军可获得 1/1 的 Three Not So Little Pigs 奖杯卡、另外三张锦标赛宣传卡和 Harvest Bowl 卡背；Koin 的下一场锦标赛定于 12月19日和 20日。",
+    highlights: [
+      { label: "Baine1 夺冠", text: "凭 Legion of the Dead，从 8 号种子起步", anchor: "duo-guan" },
+      { label: "四分之一决赛场场爆冷", text: "四场都是低种子获胜，klasu 在瑞士轮 7-0 后出局", anchor: "ba-qiang" },
+      { label: "卡组", text: "128 名玩家中有 70 人使用 Three Not So Little Pigs，另附 Baine1 的完整卡表", anchor: "ka-zu" },
+      { label: "七轮瑞士轮", text: "八强由唯一的 7-0 和全部七个 6-1 战绩组成", anchor: "rui-shi-lun" },
+      { label: "奖励", text: "Baine1 获得四张宣传卡和卡背，前 128 名需填写 Koin 的表单", anchor: "jiang-li" },
+      { label: "下一场锦标赛", text: "12月19日和 20日，详情待公布", anchor: "xia-yi-chang" },
+    ],
+    body: `Baine1 赢得了 Harvest Bowl，Koin Games 称之为自己在 Origins TCG 抢先体验阶段的第一场锦标赛，比赛于 2026年11月28日和 29日在 OriginsMeta 的锦标赛平台上进行。在周日的决赛日，Baine1 以 8 号种子的身份打完七轮瑞士轮，随后在八强淘汰赛中连胜三场三局两胜的比赛。与 donbaguar 的决赛以 2-1 结束，时间是北京时间 11月30日 08:30 刚过（00:30 UTC 后不久），几分钟后 Koin 在 X 上公布了结果。
+
+## Baine1 凭 Legion of the Dead 夺冠 {#duo-guan}
+
+Baine1 使用的是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，这张 7 法力的传奇法术会用 2/2 的 Zombie 填满你的场地，Koin 随结果发布的宣传图也显示了这一点。包括备牌在内的完整卡表见下文的卡组部分。
+
+Baine1 这一天的战绩：
+
+- **瑞士轮，6-1。** 先赢两场，第 3 轮以 0-2 负于 stefsot，之后连赢四场。按同分排名规则，这一成绩是 8 号种子，也是 6-1 战绩中排名最后的一个。
+- **四分之一决赛：** 2-0 击败在瑞士轮中七轮全胜的头号种子 klasu。
+- **半决赛：** 2-1 击败 ShinyQB。
+- **决赛：** 2-1 击败 donbaguar。
+
+## 八强 {#ba-qiang}
+
+八强采用单败淘汰，按瑞士轮的积分榜排定种子。四场四分之一决赛全部由种子排位较低的一方获胜，七场比赛中有四场打满了三局。
+
+**四分之一决赛**
+
+- Baine1（8）2-0 击败 klasu（1）
+- ShinyQB（5）2-0 击败 AlexSexy（4）
+- ragnarosich（7）2-1 击败 joshpaulwalsh（2）
+- donbaguar（6）2-0 击败 simotea3（3）
+
+**半决赛**
+
+- Baine1 2-1 击败 ShinyQB
+- donbaguar 2-1 击败 ragnarosich
+
+**决赛**
+
+- Baine1 2-1 击败 donbaguar
+
+积分榜、每一轮的配对和对阵表都在[决赛日的锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上。
+
+## 决赛日的卡组 {#ka-zu}
+
+锦标赛关闭后，决赛日全部 128 名玩家的卡表都已在[锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上公开。本次比赛使用一套主卡组：一张传奇卡牌加 12 张基础卡，每张两份，另有最多 3 张备牌。
+
+**Baine1 的卡组**：[Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，搭配 [Bagheera](/zh-cn/cards/bagheera)、[Roo](/zh-cn/cards/roo)、[Rumple](/zh-cn/cards/rumple)、[Ali Baba](/zh-cn/cards/ali-baba)、[Humpty](/zh-cn/cards/humpty)、[Spellbook](/zh-cn/cards/spellbook)、[Searing Light](/zh-cn/cards/searing-light)、[Boitata](/zh-cn/cards/boitata)、[Bridge Troll](/zh-cn/cards/bridge-troll)、[Paul Bunyan](/zh-cn/cards/paul-bunyan)、[Forbidden Knowledge](/zh-cn/cards/forbidden-knowledge) 和 [Obliterate](/zh-cn/cards/obliterate)。备牌：[Jack](/zh-cn/cards/jack)、[First Aid](/zh-cn/cards/first-aid) 和 [Franken Bride](/zh-cn/cards/franken-bride)。你可以[在卡组构筑器中打开这套卡组](/zh-cn/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0)，并在那里复制游戏代码。
+
+八强的传奇卡牌：
+
+| 种子 | 选手 | 传奇卡牌 | 成绩 |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | 八强 |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | 八强 |
+| 3 | simotea3 | Three Not So Little Pigs | 八强 |
+| 4 | AlexSexy | Three Not So Little Pigs | 八强 |
+| 5 | ShinyQB | Van Helsing | 四强 |
+| 6 | donbaguar | Three Not So Little Pigs | 亚军 |
+| 7 | ragnarosich | Dracula | 四强 |
+| 8 | Baine1 | Legion of the Dead | 冠军 |
+
+在 128 名玩家中，有 70 人使用 [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs)，占 55%。其后是 [Van Helsing](/zh-cn/cards/van-helsing)（20 人）、Legion of the Dead（19 人）、[King Arthur](/zh-cn/cards/king-arthur)（7 人）和 [Dracula](/zh-cn/cards/dracula)（5 人）；Robin Hood 和 Mulan 各 2 人，Queen of Hearts、Merlin 和 Dr. Frank 各 1 人。在 19 套 Legion of the Dead 卡组中，瑞士轮后排名最高的是 Baine1 的卡组，位列第 8；其后两套分别排在第 10 和第 11。
+
+基础卡中，Roo 出现在 128 套卡组中的 102 套里，Boitata 在 97 套里，Bridge Troll 和 Obliterate 各在 76 套里。八强的八套卡组中，Boitata 和 Bridge Troll 各出现在其中七套里。
+
+## 七轮瑞士轮 {#rui-shi-lun}
+
+决赛日于北京时间 11月29日 23:00（15:00 UTC）开始，共有 128 名玩家：周六两场资格赛各自的前 64 名，使用的是为各自资格赛提交的卡组。第 1 轮由从胜者组晋级的玩家对阵从败者组晋级的玩家。所有比赛均为三局两胜：第一局使用主卡组，之后最多可以换入 3 张备牌。
+
+klasu 是唯一一位打出 7-0 战绩的玩家，在最后一轮击败了 2 号种子 joshpaulwalsh。七名玩家打出 6-1，七人全部进入八强，按本次锦标赛规定的排名规则排序：先比积分，再依次比较对手胜率、小局胜率和对手小局胜率。另有 21 名玩家打出 5-2，离八强只差一场胜利。
+
+比赛打得很胶着：在实际进行的 393 场瑞士轮比赛中（不计轮空和以弃权判定的比赛），有 173 场打满三局，占 44%。
+
+## 两天，1,024 名玩家 {#liang-tian}
+
+11月28日（周六），1,024 名玩家参加了两场资格赛，均为 512 人的双败淘汰，分别于北京时间 28日 23:00 和 29日 05:00（15:00 和 21:00 UTC）开赛，每场的前 64 名进入周日的决赛日。Koin Games 的 CEO Tim Jooste 在 X 上写道，算上候补名单，报名人数超过了 1,400。Tim 还在 Discord 上补充说，每位玩家无需花一美元就能使用所有卡牌，并称这证明了从 Marvel Snap 式的模式转向 Koin 所说的 Free-2-Compete 是正确的决定。
+
+决赛日在官方 Twitch 频道进行了直播，直播录像分为两个视频，发布在官方 YouTube 频道上：[第一部分](https://www.youtube.com/watch?v=xKYBgdYdgAU)和[第二部分](https://www.youtube.com/watch?v=vvsCTQZjXNQ)。
+
+## 奖励 {#jiang-li}
+
+奖励是锦标赛宣传卡，而且可以叠加，正如 Koin 在 Kickstarter 上关于 Harvest Bowl 的更新中所写：
+
+- **冠军：** [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs) 的 Tournament Winner 宣传卡，一张只有冠军才会拥有的 1/1 奖杯卡
+- **前 4 名：** [Golden Egg](/zh-cn/cards/golden-egg) 宣传卡
+- **前 16 名：** [Scarecrow](/zh-cn/cards/scarecrow) 宣传卡
+- **前 32 名：** [Dorothy](/zh-cn/cards/dorothy) 宣传卡
+- **前 128 名**，也就是所有进入决赛日的玩家：Harvest Bowl 卡背
+
+因此，正如官方帖子所说，Baine1 将获得四张宣传卡和卡背，而 donbaguar、ShinyQB 和 ragnarosich 都会获得 Golden Egg、Scarecrow 和 Dorothy。为了领取奖励，Koin 请前 128 名填写一份表单，表单链接在[官方 Discord](https://discord.gg/originstcg) 的公告频道中；Koin 还请所有参赛的玩家对这次锦标赛提出反馈。
+
+## 下一场锦标赛：12月19日和 20日 {#xia-yi-chang}
+
+负责 Koin 锦标赛的 apix 在官方 Discord 上宣布，下一场锦标赛将在圣诞节前的最后一个周末举行，即 2026年12月19日和 20日，具体细节尚待公布。Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai) 中说，从 12 月起，Koin 将在自己的网站上举办锦标赛，不再有 Harvest Bowl 那样的人数上限。包括每周和每月锦标赛、Open Set Cup 和世界赛在内的竞技赛事体系，将随 2027年初的完整系列一起启动：[Koin 的计划](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 奖励何时发放到玩家的账户。
+- 12月19日至 20日锦标赛的赛制、时间和报名方式。
+
+来源：Origins TCG 在 X 上附有 Baine1 宣传图的官方帖子（2026年11月30日 00:46 UTC）、apix 在官方 Discord 上的公告（11月30日）、Tim Jooste 在 X 上的帖子和在 Discord 上的消息（11月29日）、Koin 在 Kickstarter 上关于 Harvest Bowl 的更新（奖励信息），以及 OriginsMeta 上决赛日的积分榜、结果和卡表。`,
+    faq: [
+      {
+        q: "谁赢得了 Origins TCG Harvest Bowl？",
+        a: "Baine1，使用 Legion of the Dead。瑞士轮结束后，Baine1 是 8 号种子，随后先后击败了 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。",
+      },
+      {
+        q: "Harvest Bowl 上使用最多的传奇卡牌是哪张？",
+        a: "Three Not So Little Pigs：决赛日 128 名玩家中有 70 人使用，八强中也有四套卡组使用它，包括决赛中 donbaguar 的卡组。其后是 Van Helsing（20 人）和 Legion of the Dead（19 人）。",
+      },
+      {
+        q: "Baine1 的卡组里有哪些卡？",
+        a: "传奇卡牌 Legion of the Dead，搭配 Bagheera、Roo、Rumple、Ali Baba、Humpty、Spellbook、Searing Light、Boitata、Bridge Troll、Paul Bunyan、Forbidden Knowledge 和 Obliterate 各两张，另有 Jack、First Aid 和 Franken Bride 三张备牌。",
+      },
+      {
+        q: "Harvest Bowl 的冠军能获得什么？",
+        a: "四张锦标赛宣传卡：1/1 的 Tournament Winner Three Not So Little Pigs、Golden Egg、Scarecrow 和 Dorothy，外加前 128 名都能获得的 Harvest Bowl 卡背。",
+      },
+      {
+        q: "Origins TCG 的下一场锦标赛是什么时候？",
+        a: "2026年12月19日和 20日，即圣诞节前的最后一个周末，这是 Koin 在 Discord 上宣布的。赛制和报名方式尚未公布。",
+      },
+    ],
+  },
+  "kickstarter-final-week-promo-box-prestige-points": {
+    title: "Origins TCG Kickstarter 最后几天：21 张宣传卡全部进入 Promo Box，每位支持者获赠 Prestige Points 卡",
+    metaTitle: "Origins TCG Kickstarter：21 张宣传卡全部进入 Promo Box",
+    description:
+      "Origins TCG 的 Kickstarter 结束前，Koin 把全部 21 张延伸目标宣传卡放进 Apprentice 档起都有的 Alpha Alt Art Promo Box，为每位支持者加送一张 Prestige Points 卡，并再次限制 Myth 档：每个角色只有 10 个名额。",
+    summary:
+      "在 Origins TCG 的 Kickstarter 结束前五天，Koin Games 把全部 21 张延伸目标宣传卡放进了 Alpha Alt Art Promo Box，Apprentice 档及以上的每个档位都能获得，还为每位支持者加送一张 Prestige Points 卡。Myth 档再次限量，六张秘密宣传卡以加购项的形式推出，卡包在众筹结束前享 15% 折扣，众筹于北京时间 12月2日 16:01 结束。",
+    highlights: [
+      { label: "Promo Box", text: "Apprentice 档起包含全部 21 张宣传卡", anchor: "promo-box" },
+      { label: "每位支持者", text: "一张 Prestige Points 卡", anchor: "prestige-points" },
+      { label: "Myth 档", text: "再次限量，每个角色 10 个名额", anchor: "myth" },
+      { label: "秘密宣传卡", text: "三个加购项中的六张卡，仅限本周", anchor: "mi-mi-xuan-chuan-ka" },
+      { label: "15% 折扣", text: "bundle、box 和 case，截至 12月2日", anchor: "zhe-kou" },
+      { label: "开包", text: "2027年2月，随完整系列一起", anchor: "kai-bao" },
+    ],
+    body: `11月27日，也就是众筹结束前五天，Koin Games 通过 Kickstarter 和 Steam 上的一篇更新以及 CEO Tim Jooste 的一段视频，宣布了 Alpha Edition Kickstarter 的最后几项变化。众筹将于**北京时间 2026年12月2日 16:01**（08:01 UTC，太平洋时间 00:01）结束。北京时间 11月29日 21:10，众筹金额为 1,060,637 美元，来自 3,559 名支持者；Tim 在视频中称，在 Kickstarter 上获得支持最多的集换式卡牌游戏中，它排名第七。
+
+## 全部 21 张宣传卡都进入 Promo Box {#promo-box}
+
+**Alpha Alt Art Promo Box** 现在包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。11月27日之前，每张卡都要等众筹达到对应的延伸目标才会加入，而在 11月29日，总额仍低于 Dracula 的 125 万美元目标。Koin 写道，这些卡牌是这个盒子独占的。
+
+从 **Apprentice** 档（199 美元；Tim 在视频中说的是“200 美元档”）起，每个档位都包含这个盒子：选择了较低档位的支持者可以升级赞助来获得它。所有卡牌及其画师见我们的 [Kickstarter 攻略](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
+
+## 每位支持者一张 Prestige Points 卡 {#prestige-points}
+
+为了感谢众筹突破 100 万美元，每位支持者都会获得一张 **Prestige Points 卡**。Tim 在视频中解释说，它可以开启 Prestige 商店，在那里可以购买每个系列的限量物品，比如胶囊和 Prestige 收藏中的卡牌。正如 Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin) 中宣布的，Prestige 系统将随 12月8日的 0.9 更新上线。
+
+## Myth 档再次限量 {#myth}
+
+根据玩家的反馈，Koin 恢复了 Myth 档的限量：每个角色只有 **10 个 Myth 名额**。Tim 提到了 Winnie-the-Pooh、Death 和 Alice 的卡牌，并说已经有几个名额没了。带金色头像的 Legend 档此前已经售罄。
+
+## 六张秘密宣传卡，仅限本周 {#mi-mi-xuan-chuan-ka}
+
+在众筹结束前，每位支持者都可以加购**六张 Secret Alt Art Promo**：三幅手绘场景，每幅画着一对角色，分在两张卡上，把两张卡并排摆放，就能看到完整的画面。Tim 在视频中提到了其中一位画师 Daniel。
+
+- 每个加购项（add-on）包含一套两张的宣传卡和**两个 booster bundle**，每张宣传卡都装在黑色的 founders slab 中。
+- 三个加购组合每位支持者各限一个，这些加购项也是获得这些宣传卡的唯一途径。
+
+## 卡包在众筹结束前享 15% 折扣 {#zhe-kou}
+
+众筹结束前，bundle、box 和 case 加购项享 **15% 折扣**，因此 12月1日是最后一整天。每位支持者每种加购项最多 10 个。要加到已经完成的赞助中：Manage Pledge，确认你的档位，选择加购项，更新赞助。
+
+## 会有多少 Alpha 卡包 {#ka-bao-shu-liang}
+
+11月25日，Tim 在官方 Discord 上估计，Kickstarter 结束后将有**约 50 万包**，包括众筹前已经售出的 Alpha、Crimson Cup 的奖品和赠送活动：“不到 50 万包”，他认为对首印来说这个数量非常小。Alpha Edition 只通过 Kickstarter 销售，所以它的印量在众筹结束时确定，Koin 会公布这个数字。Koin 还计划提供实时数据，显示每张卡有多少份、未拆封产品有多少。
+
+## 什么时候可以开包 {#kai-bao}
+
+不会早于 **2027年2月**。11月6日和 8日，Tim 在官方 Discord 上写道，卡包将在完整的 Myths & Legends 系列推出当天进入游戏，这个系列共 218 张卡，包括最后四个首领；他还给出了奖励的顺序：12 月是 Collector Pass，12 月到 2 月之间是 Big Bob 等其他物品，2 月是 **Alpha Edition 卡包**。具体日期尚未公布。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 支持者和卡包的最终数量，Koin 会在众筹结束后公布。
+- 2 月的哪一天可以开包。
+
+档位、加购项和众筹链接见我们的 [Kickstarter 页面](/zh-cn/kickstarter)。
+
+来源：Koin Games 在 Kickstarter 和 Steam 上的更新（2026年11月27日）、Tim Jooste 在官方 YouTube 频道发布的视频、Koin 11月27日在 X 上的帖子，以及 Tim 在官方 Discord 上的消息（11月6日、8日和 25日）。`,
+    faq: [
+      {
+        q: "Origins TCG 的 Kickstarter 什么时候结束？",
+        a: "北京时间 2026年12月2日 16:01（08:01 UTC，太平洋时间 00:01）。加购项的 15% 折扣持续到那时，所以 12月1日是最后一整天。",
+      },
+      {
+        q: "Kickstarter 的哪些档位包含 Alpha Alt Art Promo Box？",
+        a: "Apprentice 档及以上的所有档位。自 11月27日起，这个盒子包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。",
+      },
+      {
+        q: "Origins TCG 的卡包什么时候可以打开？",
+        a: "2027年2月，完整的 Myths & Legends 系列进入游戏的那一天。Kickstarter 的 Alpha Edition 卡包也会在那时到来；具体日期尚未公布。",
+      },
+    ],
+  },
+  "origins-tcg-competitive-ecosystem-2027": {
+    title: "Origins TCG 2027年起的竞技赛事体系：每周挑战、月度锦标赛、Open Set Cup 和世界赛",
+    metaTitle: "Origins TCG 竞技赛事：从每周挑战到世界赛",
+    description:
+      "Koin 公布的 Origins TCG 2027年起竞技计划：游戏内的每周挑战、邀请制的月度锦标赛、每个系列一届向所有人开放的 Open Set Cup、全年累积的锦标赛积分、通往世界赛的两条路，以及 Koin 为官方锦标赛搭建的自有网站 Tournament Hub。",
+    summary:
+      "Koin Games 介绍了从 2027年初完整系列上线起，Origins TCG 的竞技赛事将如何运作。每周挑战通往邀请制的月度锦标赛，每个系列都有一届向所有人开放的大型杯赛，全年累积的锦标赛积分则通往世界锦标赛。官方锦标赛将迁移到 Koin 自己的 Tournament Hub。",
+    highlights: [
+      { label: "每周挑战", text: "在游戏内进行，没有开始时间", anchor: "mei-zhou-tiao-zhan" },
+      { label: "月度锦标赛", text: "邀请制，通过每周挑战晋级", anchor: "yue-du-jin-biao-sai" },
+      { label: "Open Set Cup", text: "每个系列一届，向所有人开放", anchor: "open-set-cup" },
+      { label: "世界赛", text: "赢下一届 Open Set Cup 或凭锦标赛积分", anchor: "ji-fen" },
+      { label: "Tournament Hub", text: "Koin 自己的官方锦标赛网站", anchor: "tournament-hub" },
+      { label: "按传奇卡牌颁奖", text: "每张传奇卡牌的最佳玩家可获一张宣传卡", anchor: "an-chuan-qi-ban-jiang" },
+    ],
+    body: `11月25日，负责 Koin Games 锦标赛的 apix 在 X 上发布了“Our vision for the competitive ecosystem of Origins”（我们对 Origins 竞技生态的愿景），官方账号也转发了这篇文章：这套体系将随 2027年初完整系列的上线正式启动。到目前为止，Origins 还没有锦标赛日程，只有 Crimson Cup 和 Harvest Bowl 这样的单次赛事。apix 写道，从某种意义上说，锦标赛这一块也还处于抢先体验阶段。
+
+## 每周挑战 {#mei-zhou-tiao-zhan}
+
+门槛最低的一级。理想情况下，它们完全在游戏内进行，感觉更像游戏里的挑战，而不是锦标赛：它们在一段固定的时间内开放，没有开始时间，每个人都可以在方便的时候参加。它们也是进入月度锦标赛的途径。
+
+## 邀请制的月度锦标赛 {#yue-du-jin-biao-sai}
+
+唯一的参赛途径是通过每周挑战获得资格。这些是真正的锦标赛，分为多个阶段，就像 Crimson Cup 和 Harvest Bowl 一样，有某种形式的直播、锦标赛宣传卡和锦标赛积分。赛制仍有待确定。月度锦标赛也是一条快速通道，可以让你跳过 Open Set Cup 的一部分赛程。
+
+## Open Set Cup {#open-set-cup}
+
+每个系列一届的大型公开赛，无需资格：所有人从第一天开始比赛，所以可能持续三天甚至更久。这是规模最大的锦标赛，奖品也最丰厚：宣传卡，还可能有未拆封的卡包、box 和奖金。获胜者可直接受邀参加世界锦标赛。
+
+## 世界锦标赛 {#shi-jie-jin-biao-sai}
+
+一项只属于世界顶尖玩家的锦标赛。参赛人数、线上还是线下、奖池、赛期以及可能的周边活动都还有待确定；在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#2027) 中，Tim Jooste 提到过 32 个席位。除了少数直接邀请外，玩家要通过锦标赛积分获得资格，也就是全年都要打出好成绩。
+
+## 锦标赛积分和天梯 {#ji-fen}
+
+“锦标赛积分”只是暂定的名称。全年的所有锦标赛都会发放积分，天梯也会，方式是定期截取排名快照：积分足够就能获得世界赛资格。这套系统奖励活跃度和稳定性，而且会公开透明，每个人都能跟踪自己的进度。因此通往世界赛的路有两条：赢下一届 Open Set Cup，或者攒够积分。
+
+## Koin 的 Tournament Hub {#tournament-hub}
+
+Koin 正在为官方锦标赛搭建自己的网站，其中会有“选手档案”，记录每位玩家的成绩和迈向世界赛的进度。之后的计划是开放给其他人举办自己的锦标赛，包括本地卡牌店。根据 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai)，从 12 月起，Koin 的锦标赛将在它自己的网站上进行。Koin 在 Kickstarter 的更新中写道，Harvest Bowl 的报名通过社区网站 OriginsMeta 进行，当时 Tournament Hub 还在建设中。
+
+## 本地卡牌店 {#ka-pai-dian}
+
+卡牌店将举办线下锦标赛，这些比赛会有专属的特别安排，但不会带来世界赛资格：Koin 无法预测一家店会举办多少场锦标赛、会有多少人参加，所以目前它们不在这个赛事体系之内。
+
+## 按传奇卡牌颁奖 {#an-chuan-qi-ban-jiang}
+
+在大型锦标赛中，使用某张传奇卡牌的玩家里排名最高的一位，无论总名次如何，都可能赢得这张传奇卡牌的一张特别宣传卡（Koin 称之为“best-of-prizing”）。这样奖励的不只是成绩，还有多样性；在不同赛制中如何运作仍在讨论中。
+
+## 2027年之前 {#2027-nian-zhi-qian}
+
+在这套体系启动之前，Koin 会继续举办单次锦标赛：Tim 在 State of Origins 中宣布了 12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的下一个杯赛。11月28日，Tim 在官方 Discord 上称接下来的锦标赛“对我们来说其实是测试”，并写道真正的锦标赛体验从 2 月开始。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 每种锦标赛的赛制、日期和奖品。
+- 锦标赛积分的正式名称，以及获得世界赛资格需要多少积分。
+- Tournament Hub 何时向社区和卡牌店开放。
+
+apix 在文章结尾征求大家的意见和问题。
+
+来源：apix 在 X 上发布的文章（2026年11月25日），同日由 @origins_tcg 转发；Koin 在 Kickstarter 上关于 Harvest Bowl 的更新；以及 Tim Jooste 在官方 Discord 上的消息（11月28日）。`,
+    faq: [
+      {
+        q: "如何获得 Origins TCG 世界锦标赛的参赛资格？",
+        a: "按照 Koin 的计划，有两条路：赢下一届 Open Set Cup，直接获得邀请；或者在一年中通过锦标赛和天梯排名快照攒够锦标赛积分。",
+      },
+      {
+        q: "Origins TCG 的竞技赛事体系什么时候启动？",
+        a: "随 2027年初完整的 Myths & Legends 系列上线而启动。在此之前，Koin 会举办单次锦标赛：12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的一个杯赛。",
+      },
+      {
+        q: "本地卡牌店的锦标赛会计入世界赛资格吗？",
+        a: "不会。卡牌店将举办有专属特别安排的线下锦标赛，但 Koin 不打算让它们提供世界赛资格，因为无法预测会举办多少场。",
+      },
+    ],
+  },
+  "origins-tcg-tier-list-base-cards-patch-replay": {
+    title: "Origins TCG 强度榜现在逐个补丁变化，基础卡也有了档位",
+    metaTitle: "Origins TCG 强度榜：基础卡分档与补丁回放",
+    description: "OriginsMeta 上的 Origins TCG 强度榜现在逐个补丁展示传说卡和基础卡：118 张基础卡依据 Tracker 数据分档，与每个补丁的平均胜率比较，并附有回放、卡牌改动说明和完整的分档规则，方便查看每张卡在各个补丁中的变化和原因。",
+    summary: "OriginsMeta 的强度榜变成了回放：点击播放，传说卡和基础卡从 9 月 29 日到 11 月 23 日逐个补丁换档。基础卡第一次有了档位，与每个补丁的平均胜率比较：最新补丁中有 13 张在 S 档。",
+    highlights: [
+      { label: "基础卡", text: "11 月 23 日补丁中 13 张在 S 档", anchor: "jichu-ka" },
+      { label: "方法", text: "带这张卡的卡组胜率，与补丁平均胜率比较", anchor: "fangfa" },
+      { label: "传说卡", text: "11 月 9 日的强度榜，之后逐个补丁", anchor: "chuanshuo-ka" },
+      { label: "它没说什么", text: "只计入记录的对局；卡组随后推出", anchor: "juxian" },
+    ],
+    body: "从今天起，[Origins TCG 强度榜](/zh-cn/tier-list)变成了回放。点击播放，卡牌逐个补丁在各档之间移动，有改动的卡旁边附有补丁说明。点击一张卡，就能看到它的变化：胜率、每个补丁的档位、为什么移动、社区强度榜和评分。基础卡也第一次有了档位。\n\n## 最新补丁中的基础卡 {#jichu-ka}\n\n在 2026 年 11 月 23 日的补丁中（数据读取于 11 月 27 日），有 13 张基础卡在 S 档：\n\n| 卡牌 | 带这张卡的卡组胜率 | 对局 |\n| --- | --- | --- |\n| [Itsy Bitsy Spider](/zh-cn/cards/itsy-bitsy-spider) | 66.5% | 215 |\n| [Beauty](/zh-cn/cards/beauty) | 63.6% | 382 |\n| [Beast](/zh-cn/cards/beast) | 63.3% | 431 |\n| [Galahad](/zh-cn/cards/galahad) | 62.9% | 353 |\n| [Banshee](/zh-cn/cards/banshee) | 62.5% | 160 |\n| [Humpty](/zh-cn/cards/humpty) | 60.1% | 466 |\n| [Ali Baba](/zh-cn/cards/ali-baba) | 59.9% | 925 |\n| [Thumbelina](/zh-cn/cards/thumbelina) | 59.7% | 318 |\n| [Aladdin](/zh-cn/cards/aladdin) | 58.7% | 189 |\n| [Three Blind Mice](/zh-cn/cards/three-blind-mice) | 58.3% | 216 |\n| [Tin Woodman](/zh-cn/cards/tin-woodman) | 58.2% | 244 |\n| [Bagheera](/zh-cn/cards/bagheera) | 57.9% | 530 |\n| [Roo](/zh-cn/cards/roo) | 56.2% | 1,487 |\n\n该补丁的平均胜率为 51.3%。Beauty、Ali Baba 和 Roo 是 9 月 29 日以来在全部四个补丁中都位于 S 档的仅有的基础卡。11 月 23 日的补丁还很新：118 张基础卡中有 58 张的对局还不足以分档，数据每隔几分钟更新一次。所有卡牌都在[基础卡部分](/zh-cn/tier-list#cards)。\n\n## 基础卡如何分档 {#fangfa}\n\n- **与补丁平均胜率比较，而不是与 50% 比较。** 对卡牌来说，Tracker 只清楚记录者自己的卡组：对手那边只能看到打出的卡。一张卡的胜率是带这张卡的卡组的胜率，而记录者赢下了一半以上的对局：9 月 29 日补丁为 60.1%，11 月 4 日补丁为 56.2%，11 月 17 日为 50.5%，11 月 23 日为 51.3%。所以基准线是补丁的平均胜率。\n- **与传说卡相同的门槛。** 95% 区间的下限高于平均为 S，达到平均为 A，低于平均 5 个百分点以内为 B，10 个百分点以内为 C，更低为 D。不足 100 局：不分档。\n- **是卡组，不是单张卡。** 这个数字也取决于传说卡和卡组中的其他卡牌。\n\n## 逐个补丁的传说卡 {#chuanshuo-ka}\n\n第一帧仍是 11 月 9 日发布的强度榜（[文章](/zh-cn/news/origins-tcg-tier-list-legendaries-november-2026)）。之后各帧把同一规则用于每个补丁的 Tracker 数据，页面将它们标为按规则计算，而不是新发布的强度榜。最大的跳跃来自 King Arthur：在 11 月 17 日补丁从 A 变为 C，随后在 11 月 23 日补丁变为 B。Three Not So Little Pigs 是唯一在每一帧都位于 S 档的传说卡。\n\n## 它没说什么 {#juxian}\n\n- 只计入用 OriginsMeta Tracker 记录的对局，所有队列合并计算。\n- 刚发布的补丁对局很少：档位会在之后几天稳定下来。\n- 这还不是卡组排名：卡组随后推出。在此之前，可以看[卡组](/zh-cn/decks)（有人使用时会显示各自的胜率）和 [Analytics](/zh-cn/analytics) 中的数据。",
+  },
   "state-of-origins-november-2026": {
     title: "State of Origins：带来 Prestige 和 Collector Pass 的 0.9 更新定于 12月8日，12 月起锦标赛不限人数",
     metaTitle: "Origins TCG 0.9 更新 12月8日上线：State of Origins",

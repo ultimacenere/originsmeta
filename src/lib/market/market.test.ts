@@ -39,6 +39,8 @@ import {
   workflowDispatchRequest,
   sortBoard,
   defaultSortDir,
+  familyOf,
+  piecePartsOf,
   type BoardItem,
   // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 } from "./market.ts";
@@ -47,7 +49,7 @@ import { marketLabels } from "../marketLabels.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { MARKET_PUBLIC, canSeeMarket } from "../community/badges.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { ANALYTICS_MEMBERS_ONLY, MARKET_MEMBERS_ONLY, membersOnlySection } from "../membersOnly.ts";
+import { ANALYTICS_MEMBERS_ONLY, ANALYTICS_SECTIONS, MARKET_MEMBERS_ONLY, membersOnlySection } from "../membersOnly.ts";
 
 const steamRow = (over: Record<string, unknown> = {}, desc: Record<string, unknown> = {}) => ({
   strHash: "Dracula Crimson Cup Tournament Card | Top 32_unique",
@@ -73,7 +75,7 @@ const steamRow = (over: Record<string, unknown> = {}, desc: Record<string, unkno
 const steamPage = (results: unknown[], total = results.length) => ({ data: { start: 0, total_count: total, grouping: 1, facets: [], results } });
 
 describe("pagina di Steam", () => {
-  test("legge prezzo senza commissioni, offerte, tipo e icona", () => {
+  test("legge prezzo (commissioni comprese), offerte, tipo e icona", () => {
     const page = parseSearchPage(steamPage([steamRow()], 1));
     assert.deepEqual(page, {
       total: 1,
@@ -327,6 +329,21 @@ describe("tabellone e storico", () => {
   });
 });
 
+describe("famiglie e parti del nome (vetrina, 28/11/2026)", () => {
+  test("Origins: i pezzi di una carta stanno insieme; la controfigura per skin, senza usura né StatTrak", () => {
+    assert.equal(familyOf("origins", { card: "dracula", name: "Unique Dracula Crimson Cup Tournament Card | Top 32", kind: "card" }), "card:dracula");
+    assert.equal(familyOf("standin", { card: null, name: "StatTrak™ AK-47 | Nightwish (Field-Tested)", kind: "card" }), "card:AK-47 | Nightwish");
+    assert.equal(familyOf("standin", { card: null, name: "AK-47 | Nightwish (Factory New)", kind: "card" }), "card:AK-47 | Nightwish");
+    assert.equal(familyOf("standin", { card: null, name: "Dreams & Nightmares Case", kind: "pack" }), "pack:Dreams & Nightmares Case");
+  });
+  test("collezione, livello e rarità dal nome di Steam", () => {
+    assert.deepEqual(piecePartsOf("Dracula Crimson Cup Tournament Card | Top 32_unique", "Dracula"), { set: "Crimson Cup", tier: "Top 32", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Lightning Strike GDC 2026 Tournament Card | Top 8_unique", "Lightning Strike"), { set: "GDC 2026", tier: "Top 8", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Mulan Alpha Prestige | Prestige III_unique", "Mulan"), { set: "Alpha Prestige", tier: "Prestige III", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Merlin", "Merlin"), { set: null, tier: null, rarity: null });
+  });
+});
+
 describe("testi nelle cinque lingue", () => {
   const TITLE_MAX = 60;
   const fullTitle = (t: string) => (/origins tcg|originsmeta/i.test(t) ? t : `${t} · Origins TCG`);
@@ -404,11 +421,16 @@ describe("Mercato e Analytics riservati agli iscritti (03/11/2026)", () => {
       assert.deepEqual(membersOnlySection(`/${l}/analytics`), { locale: l, section: "analytics" }, l);
     }
     for (const p of ["/it/analytics/crimson-cup", "/it/analytics/crimson-cup/playoffs", "/it/tracker", "/it/marketing", "/xx/market", "/market", "/it/tournaments"]) assert.equal(membersOnlySection(p), null, p);
+    // le sezioni di Analytics (27/11/2026) sono riservate come la Panoramica; la Crimson Cup e un percorso a caso no
+    for (const p of ["/it/analytics/legendaries", "/en/analytics/legendaries/merlin", "/zh-cn/analytics/decks", "/de/analytics/cards", "/fr/analytics/matchups", "/es/analytics/trends", "/pt/analytics/match", "/ru/analytics/locations"])
+      assert.equal(membersOnlySection(p)?.section, "analytics", p);
+    assert.equal(membersOnlySection("/it/analytics/legendaries-x"), null);
   });
   test("il proxy fa passare /analytics e scambia la pagina per chi non ha l'accesso", () => {
     const proxy = fs.readFileSync(new URL("../../proxy.ts", import.meta.url), "utf8");
     assert.match(proxy, /"\/:locale\(en\|it\|es\|fr\|pt\|de\|ru\|zh-cn\)\/analytics"/);
     assert.match(proxy, /if \(gate && !data\?\.claims\?\.sub\) return membersOnly\(\);/);
+    for (const sec of ANALYTICS_SECTIONS) assert.ok(proxy.includes(`analytics/:section(`) && proxy.includes(sec), `sezione ${sec} nel matcher`);
     assert.match(proxy, /members-only/);
   });
   test("pagina riservata e lucchetto nelle quattro lingue", () => {
