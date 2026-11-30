@@ -145,6 +145,8 @@
  *                         di /xx/kickstarter)
  *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider)
  *                         home, verso omnimeta.shop/login (28/11/2026)
+ *     site_switch         clic su un altro sito del gruppo nella tendina del logo   site (id di SITES in siteSwitcher.ts:
+ *                         (SiteSwitcher, 01/12/2026)                              omnimeta-shop)
  *     creator_apply_click clic su "Chiedi il ruolo Creator" della pagina      placement (hero | join | twitch: il passo
  *                         /for-creators (30/10/2026; apre la casella dello staff     zero della pagina /twitch, 12/11/2026)
  *                         con la richiesta già scritta: il messaggio inviato è message_sent)
@@ -317,6 +319,7 @@ export type EventParams = {
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
   shop_click: { placement: "slider" };
+  site_switch: { site: string };
   creator_apply_click: { placement: string };
   creator_kit_download: { file: string; placement: string };
   for_creators_open: { placement: ForCreatorsPlacement };
@@ -389,6 +392,7 @@ export const VERCEL_PROPS = {
   kickstarter_click: ["placement"],
   kickstarter_landing_open: ["placement"],
   shop_click: ["placement"],
+  site_switch: ["site"],
   creator_apply_click: ["placement"],
   creator_kit_download: ["file", "placement"],
   for_creators_open: ["placement"],

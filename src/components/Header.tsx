@@ -1,6 +1,5 @@
-import Link from "@/components/IntentLink";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
-import { Wordmark } from "./Wordmark";
+import { SiteSwitcher } from "./SiteSwitcher";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { LockMark } from "./LockMark";
 import { MARKET_PUBLIC } from "@/lib/community/badges";
@@ -154,10 +153,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           altrimenti la riga sbordava di 18 px. La ricerca delle carte, che stava qui dal 15/09/2026 (fra 768 e 1279 px da
           160 px, oltre da 112), è stata tolta il 07/10/2026 per fare posto al tasto PayPal: si cerca da /cards. */}
       <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 max-[359px]:gap-1 max-[359px]:px-3 sm:gap-3 sm:px-6 xl:gap-2">
-        <Link href={href(locale)} className="flex shrink-0 items-center gap-2" aria-label={dict.meta.siteName}>
-          {/* il nome del sito lo dice l'aria-label del link qui sopra: l'immagine resta muta */}
-          <Wordmark height={30} className="max-[359px]:!h-6" />
-        </Link>
+        {/* il logo è la tendina dei siti del gruppo (01/12/2026): OriginsMeta e OmniMeta Shop, src/lib/siteSwitcher.ts */}
+        <SiteSwitcher locale={locale} siteName={dict.meta.siteName} />
         {/* voce della pagina corrente: aria-current="page"; aspetto (riposo, passaggio, attiva) tutto in .nav-link */}
         <nav className="ml-1 hidden shrink-0 items-center gap-0.5 xl:flex" aria-label={dict.nav.mainNav}>
           {items.map((it) =>

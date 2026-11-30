@@ -82,7 +82,7 @@ describe("i menu dell'header usano il pannello che scorre", () => {
   });
   test("ogni tendina fatta con AutoCloseDetails ha il pannello con .drop-fit", () => {
     const users = [...tsxFiles("src/components"), ...tsxFiles("src/app")].filter((f) => !f.endsWith("/AutoCloseDetails.tsx") && /<AutoCloseDetails\b/.test(read(f)));
-    assert.deepEqual(users.sort(), ["src/components/AccountMenu.tsx", "src/components/Header.tsx", "src/components/LocaleSwitcher.tsx"]);
+    assert.deepEqual(users.sort(), ["src/components/AccountMenu.tsx", "src/components/Header.tsx", "src/components/LocaleSwitcher.tsx", "src/components/SiteSwitcher.tsx"]);
     for (const file of users) {
       const src = read(file);
       const menus = src.match(/<AutoCloseDetails\b/g)?.length ?? 0;
