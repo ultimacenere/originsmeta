@@ -12,6 +12,7 @@ import { authorHandle, authorName } from "@/lib/community/util";
 import { HARVEST_BOWL, fixedTimes, type HarvestStageKey } from "@/lib/harvestBowl";
 import { harvestPageData, type HarvestTournament } from "@/lib/harvestBowlData";
 import { fillHarvest, harvestBowlLabels, type HarvestBowlLabels } from "@/lib/harvestBowlLabels";
+import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 
 /*
   Pagina dell'Harvest Bowl (19/11/2026, Pierluigi: "fai una pagina evento per il torneo come suggeriva il piano e mettiamoci
@@ -167,6 +168,12 @@ export default async function HarvestBowlPage({ params }: { params: LocaleParams
                 </Link>
               ) : null,
             )}
+          </div>
+          {/* le statistiche dei quattro tornei (30/11/2026) */}
+          <div className="mt-5">
+            <Link href={href(locale, "/analytics/harvest-bowl")} prefetch={false} className="btn btn-primary text-sm">
+              {harvestStatsLabels[locale].promo} →
+            </Link>
           </div>
           <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <a href={HARVEST_BOWL.rulebook} target="_blank" rel="noopener noreferrer" className="link-mint font-bold">

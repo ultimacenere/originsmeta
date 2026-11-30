@@ -18,6 +18,7 @@ import { ANALYTICS_PUBLIC } from "./community/badges";
 import { ANALYTICS_MEMBERS_ONLY } from "./membersOnly";
 import { crimsonQualifiers } from "./data/crimsonCup";
 import { withStats } from "./crimsonCup";
+import { harvestStats } from "./data/harvestBowlStats";
 import { HARVEST_BOWL } from "./harvestBowl";
 
 /**
@@ -224,6 +225,8 @@ export function sitemapPages(data: CommunityData): SitemapPage[] {
     // Il tabellone dei playoff della Crimson Cup (25/10/2026): riletto da Tourney Bot ogni minuto mentre si gioca; la data
     // è quella del modello della pagina.
     { path: "/analytics/crimson-cup/playoffs", section: "pages", route: "/analytics/crimson-cup/playoffs", dates: [] },
+    // Harvest Bowl in numeri (30/11/2026): tornei chiusi, numeri statici; la data è quella della lettura.
+    { path: "/analytics/harvest-bowl", section: "pages", route: "/analytics/harvest-bowl", dates: [harvestStats.read] },
     // Il database cambia con la più recente delle sue schede (nella lingua della pagina).
     { path: "/cards", section: "pages", route: "/cards", dates: (l) => [latestDay(cardDatesBy(l).flat())] },
     // I Luoghi cambiano con la rotazione del gioco (una patch) o con una verifica nel gioco.

@@ -37,6 +37,7 @@ import { CreatorVideoRail, type RailVideo } from "@/components/CreatorVideoRail"
 import { kickstarterPromoActive, kickstarterSliderPinned } from "@/lib/kickstarter";
 import { SHOP_URL, shopSlideLabels } from "@/lib/shopSlide";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
+import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 import { KickstarterBar } from "@/components/KickstarterBar";
 import { eventPath } from "@/lib/event/links";
 
@@ -278,7 +279,6 @@ export default async function Home({ params }: { params: LocaleParams }) {
   const sl = d.home.slides;
   const mv = d.home.moves;
   // Testo alternativo delle slide: sta nel dizionario (campo `alt`), così segue la lingua della pagina.
-  const ks = kickstarterLabels[locale].slide;
   const ksBar = kickstarterLabels[locale].bar;
   const now = new Date();
   const kickstarterPromo = kickstarterPromoActive(now);
@@ -288,18 +288,19 @@ export default async function Home({ params }: { params: LocaleParams }) {
   // OmniMeta Shop (28/11/2026): sito a parte, acquisti non ancora aperti (testi e immagine in src/lib/shopSlide.ts)
   const shop = shopSlideLabels[locale];
   const shopSlide: Slide = { src: "/media/omnimeta-shop-slide.webp", ...shop, href: SHOP_URL, outbound: true, ownImage: true, event: "shop_click" };
+  const hs = harvestStatsLabels[locale].slide;
+  const harvestSlide: Slide = { src: "/media/news-harvest-bowl-final-day.webp", alt: hs.alt, kicker: hs.kicker, title: hs.title, text: hs.text, cta: hs.cta, href: href(locale, "/analytics/harvest-bowl") };
   const allSlides: Slide[] = [
     // Attrix Showmatch (16/11/2026, a diretta in corso; Pierluigi: "SUBITO LINK IN HOME NELLO SLIDER!"): prima slide della
     // home italiana fino al 23/11 (l'evento e la sua pagina sono solo in italiano), anche con lo slider fermo sulla prima.
     // Immagine: l'illustrazione ufficiale "The Club" del media kit (contenuto, mai design).
     // Dopo la diretta (stessa sera) in tutte le lingue, con il messaggio ai vincitori (ATTRIX_SLIDE).
     ...(now.getTime() < ATTRIX_SLIDE_UNTIL ? [{ src: "/media/art-the-club.webp", ...ATTRIX_SLIDE[locale], href: `${eventPath("attrix-showmatch")}#codice` }] : []),
-    // Prima slide dal 26/10/2026, finché dura la promozione (KICKSTARTER_PROMO_UNTIL): il Kickstarter della Alpha Edition,
-    // verso la landing /kickstarter (Tim Jooste di Koin, 26/10/2026: "make it the front page of Origins Meta"). Immagine:
-    // la key art di Goldi del media kit, l'eroina della copertina dei pacchetti di Myths & Legends.
-    ...(kickstarterPromo
-      ? [{ src: "/media/keyart-goldi.webp", alt: ks.alt, kicker: ks.kicker, title: ks.title, text: ks.text, cta: ks.cta, href: href(locale, "/kickstarter"), event: "kickstarter_landing_open" }]
-      : []),
+    // Prima slide dal 30/11/2026 (Pierluigi: "rimuovi lo slider del kickstarter e sostituiscilo con uno slide che porta alla
+    // pagina delle statistiche"): le statistiche dell'Harvest Bowl, /analytics/harvest-bowl. Immagine: la copertina della news
+    // sulla giornata finale. Dal 26/10 al 30/11/2026 qui c'era la slide del Kickstarter della Alpha Edition (keyart-goldi,
+    // verso /kickstarter); la barra del Kickstarter sotto lo slider resta finché dura la promozione.
+    harvestSlide,
     shopSlide,
     // Prima slide dal 12/10/2026 al 26/10/2026: OriginsMeta Tracker 0.4.0 per tutti, verso la pagina dell'app. Immagine: uno screenshot
     // dell'app sopra una partita (contenuto, mai design; è la copertina della news upgrade-meta-1011, qui non è una news). È nostra: niente credito "Immagini ufficiali © Koin Games" (`ownImage`, 12/10/2026).
@@ -314,8 +315,9 @@ export default async function Home({ params }: { params: LocaleParams }) {
     { src: "/media/ls-real-collecting.webp", ...sl.realCollecting, href: href(locale, "/guides/collector-economy") },
     { src: "/media/ls-collect-them-all.webp", ...sl.collectAll, href: href(locale, "/cards") },
   ];
-  // Finché dura la promozione della Alpha: solo la sua slide e quella dello shop, che girano; dopo, tutte (lo shop per primo)
-  const slides = sliderPinned ? allSlides.filter((s) => s.src === "/media/keyart-goldi.webp" || s === shopSlide) : allSlides;
+  // Finché dura la promozione della Alpha lo slider gira su due slide: dal 30/11/2026 le statistiche dell'Harvest Bowl (al posto
+  // della Alpha) e lo shop; dopo, tutte
+  const slides = sliderPinned ? allSlides.filter((s) => s === harvestSlide || s === shopSlide) : allSlides;
   /* Le tre mosse che fanno crescere il sito: un verbo, una riga, un link (UX-1 del 21/09/2026) */
   const moves = [
     { id: "build", ...mv.build, cta: d.home.decksCta, to: "/deck-builder" },
