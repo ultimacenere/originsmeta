@@ -10,7 +10,7 @@ Il lato sito è in `src/lib/tracker/live.ts` (forma dello stato), `src/lib/twitc
 
 ## File del pacchetto
 
-Solo questi file vanno nello zip, alla radice (niente cartelle):
+Solo questi file e cartelle vanno nello zip, alla radice (niente cartella `twitch-extension/` che li contiene):
 
 | File | Cosa fa |
 | --- | --- |
@@ -43,10 +43,17 @@ pannello c'è sempre "OriginsMeta · non affiliato a Koin Games" nella lingua de
 Da PowerShell, nella cartella `twitch-extension`:
 
 ```powershell
-Compress-Archive -Force -DestinationPath ..\originsmeta-deck-tracker.zip -Path video_overlay.html, mobile.html, config.html, common.js, overlay.js, config.js, style.css, config.css
+tar.exe -a -c -f ..\originsmeta-deck-tracker.zip video_overlay.html mobile.html config.html common.js overlay.js config.js style.css config.css panels.js panels.css fonts game
 ```
 
-Lo zip deve avere i file alla radice (niente cartella `twitch-extension/` dentro). Si carica nella console in
+`tar.exe` (dentro Windows 10 e 11) e non `Compress-Archive`: quello di Windows PowerShell 5.1 scrive i percorsi con la
+barra rovesciata (`fonts\oswald-latin.woff2`), e sul server di Twitch le cartelle non si ritrovano.
+
+Prima si rigenerano pannelli e carta con `npm run twitch-panels` nella cartella `tracker/`. Lo zip deve avere i file
+alla radice (niente cartella `twitch-extension/` dentro); `fonts/` e `game/` restano cartelle, perché le pagine le
+chiamano così. Dal 02/12/2026 la carta è sempre quella disegnata (`KOIN_RENDERS_ON = false` in `src/game-card/model.ts`):
+nessuna immagine da `cdn.origins-tcg.com`, le allowlist restano solo `https://originsmeta.com`. Lo zip va caricato solo
+dopo che il sito con il Tracker V2.0 è online (`parseLiveState` con carte e luoghi). Si carica nella console in
 Files → Upload Version Assets.
 
 ## Console di dev.twitch.tv

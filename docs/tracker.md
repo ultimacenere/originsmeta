@@ -1089,3 +1089,51 @@ Correzione, sul branch e non ancora in una release:
 Conseguenza voluta: se l'app parte con la partita già all'ultimo round e vede solo lo stendardo, l'esito non si registra.
 Le partite finte già sul sito si tolgono a mano (`scripts/tracker-fix-match.mjs`). Per vedere quale schermata veniva letta
 come stendardo servirebbe una sessione con `npm run frames` e il gioco in alt-tab.
+
+## Tracker V2.0 (2.0.0) per la versione 0.9 del gioco (17/11–02/12/2026, da pubblicare)
+
+Nome deciso da Pierluigi il 17/11: «Tracker V2.0», versione 2.0.0 (tag delle release `analytics-v2.0.0`, sulla scia di
+`analytics-v0.5.4`). Branch `claude/tracker-v2-release` (dal lavoro di `claude/tracker-v2` e
+`claude/tracker-v2-demo-716f03`, unito con main il 02/12). Le guide di Koin per i tool e gli esempi della build 400 sono
+**riservati**: stanno solo nel Drive (`10_Materiale_Koin/riservato-scorpio-v0.9-esempi-2026-11-16`), mai nel repository
+né nelle build; i test li leggono solo se la variabile `OM_V09_SAMPLES` punta alla cartella, altrimenti usano fixture
+nostre scritte da zero.
+
+**Come funziona.** Dalla 0.9 il gioco scrive, per i programmi come il nostro, un registro della partita (`latest.json` e
+un `.jsonl` per partita) e lo stato dello schermo per gli overlay (`state.json`), se `CompanionFiles.ini` nella sua
+cartella dei dati li accende. L'app scrive quel file (sezioni `[MatchLog]` e `[StreamOverlay]`, il resto non si tocca;
+`tracker/src/main/companionFiles.ts`), acceso di default e spegnibile da Setup → «File del gioco (v0.9)»; lo stato acceso o
+spento lo legge dalle righe di `Player.log`. Il gioco non viene mai modificato.
+
+| Pezzo | Dove |
+| --- | --- |
+| Lettore del registro (puro, eventi e chiavi sconosciuti ignorati, null tollerati) | `src/lib/tracker/matchlog.ts` (test `matchlog.test.ts`) |
+| L'app segue il registro e registra a fine partita (`end`/`result`; Abort no) | `tracker/src/main/matchLogWatcher.ts` |
+| Deck tracker, cimiteri esatti, mulligan, mana, torri, luoghi dal registro | `tracker/src/shared/fromMatchLog.ts` |
+| Zone dell'estensione Twitch dai rettangoli di `state.json` | `src/lib/tracker/streamState.ts`, `tracker/src/main/streamStateWatcher.ts` |
+| Code registrate | `MATCHLOG_QUEUES` di matchlog.ts: Ranked = classificata, Casual = normale (decisione del 02/12), Room (amichevoli), Practice, Boss, Tutorial no |
+
+Il nome dell'avversario nel registro è un codice di 16 caratteri: non si legge. I bot si riconoscono dalla coda
+(Practice, Boss, Tutorial), non dal nome. Con il registro attivo lo scanner dello schermo va in pausa («Match log on»
+in `Player.log`); con il gioco prima della 0.9, o con i file spenti, tutto come nella 0.5.x, compresa la correzione delle
+partite finte del 29/11. Schermo e statistiche 0.8 saltano le partite che il registro ha già portato (`nearLog`).
+
+**Carta dell'anteprima.** Dal 24/11 i render di `cdn.origins-tcg.com` sono la carta da collezione (cornice bianca, testo
+vuoto, niente costo né statistiche) e le maschere del 14/11 non servono più: `KOIN_RENDERS_ON = false` in
+`src/game-card/model.ts`, overlay ed estensione mostrano la carta disegnata, la stessa del sito. Si riaccende solo con i
+render della carta in partita, rifacendo le maschere con `scripts/game-card-masks.mjs`.
+
+**Prove senza il gioco.** `node tracker/scripts/demo-data.mjs <cartella>` (storico finto) e
+`node tracker/scripts/demo-match.mjs <cartella dati finta> [--speed 1] [--loop]` (registro, `Player.log` e `state.json`
+di una partita da 8 round scritti dal vivo); l'app con `ORIGINSMETA_TRACKER_DATA` e `ORIGINSMETA_TRACKER_GAMEDATA` e
+`--demo-unlocked` (solo fuori dall'app impacchettata).
+
+**Prima della release** (la decide Pierluigi):
+1. Prova con il gioco 0.9 vero: almeno una classificata e una Casual, il registro acceso dall'app, l'esito e le giocate
+   nello storico, l'estensione in una diretta di prova.
+2. Merge del branch su main e deploy del sito (`parseLiveState` con carte e luoghi serve all'estensione).
+3. Build dell'app (`npm run package` in `tracker/`), zip `OriginsMeta-Tracker-win-x64.zip`, release su GitHub
+   `analytics-v2.0.0`, copia di riserva su Vercel Blob con `TRACKER_MIRROR_URL` in `src/lib/trackerDownload.ts` (il test
+   `trackerDownload.test.ts` resta rosso finché non punta allo zip della 2.0.0).
+4. Estensione Twitch: zip come nel README di `twitch-extension/`, versione nuova nella console (account di Pierluigi),
+   poi la revisione di Twitch.
