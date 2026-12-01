@@ -16,8 +16,9 @@ import type { Locale } from "@/lib/i18n";
  * OmniMeta Shop è il mercato fra giocatori delle carte di Origins TCG (sito a parte, repository `omnimeta-shop`), in
  * pubblico sul sito dal 28/11/2026 (slide della home, `shopSlide.ts`). Il suo logo è quello nuovo a graffiti nello stile
  * di OriginsMeta (1/12/2026, Pierluigi: "occhio che sta cambiando il logo di omnimeta shop, prendete quello giusto"):
- * `src/brand/logo.svg` del repository dello shop, commit 7e22704, scritto da `scripts/make-logo.mjs`. Quando lo shop
- * cambia logo si ricopia quel file.
+ * `src/brand/logo.svg` del repository dello shop, scritto da `scripts/make-logo.mjs`; dal commit fab0f55 «OMNI» ha il
+ * gradiente in stile Instagram. Quando lo shop cambia logo si ricopia quel file **con un nome nuovo** (il commit dello
+ * shop nel nome): /media/ ha un giorno di cache nel browser, e con lo stesso nome chi è già passato vedrebbe il vecchio.
  */
 export type SiteId = "originsmeta" | "forevermeta" | "guildrunmeta" | "d5meta" | "omnimeta-shop";
 
@@ -82,7 +83,7 @@ export const SITES: readonly Site[] = [
     url: "https://omnimeta.shop",
     // lo shop non ha lingue nell'indirizzo
     locales: [],
-    logo: { src: "/media/sites/omnimeta-shop-logo.svg", width: 752, height: 205 },
+    logo: { src: "/media/sites/omnimeta-shop-logo-fab0f55.svg", width: 752, height: 205 },
   },
 ];
 
