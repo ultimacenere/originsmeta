@@ -266,13 +266,15 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 | 11月4日 | [补丁说明](/zh-cn/news/balance-patch-1104-cyber-queen)：十张卡调整，Cyber Queen 成为第 11 号首领 |
 | 11月6日 | 官方 Discord 上的[路线图 AMA](/zh-cn/news/origins-tcg-roadmap-ama-recap)：直到 2 月的抢先体验计划 |
 | 11月10日 | [0.8.2 补丁](/zh-cn/news/patch-notes-0-8-2)：封堵排位中的漏洞，减少掉线，改进 PvP 新玩家的匹配；没有卡牌改动 |
+| 11月17日 | [平衡补丁](/zh-cn/news/balance-patch-1117-sherwood-forest)：九张卡牌平衡调整，Dr. Frank 降到 5 费，Sherwood Forest 改为稀有 |
+| 11月23日 | Harvest Bowl 前的[平衡补丁](/zh-cn/news/balance-patch-1123-harvest-bowl)：Glinda 和 Sandman 生命 -1，Sorcerer's Apprentice 改为 6 费，随机生成不再产生传奇卡牌 |
 
 ## 接下来
 
 - **现在。** Origins TCG 已在 Steam 免费开启抢先体验，而 Alpha Edition 的 Kickstarter 正在进行中，日期由 Koin Games 的 CEO 于 9月17日公布：详情见我们的 [Kickstarter 攻略](/zh-cn/guides/origins-tcg-kickstarter)。
-- **2026年11月17日。** 平衡补丁，预计会调整 Sherwood Forest。
-- **2026年11月。** 抢先体验的第一场月度锦标赛，采用 Conquest 赛制，约 400 个名额；Koin 将在 11月9日那一周公布细节。
-- **2026年12月2日。** 当前排位赛季结束，第一次大型更新上线：Collector Pass、Prestige、胶囊、新地点和称号。之后一个赛季持续到 1 月中旬，另一个从 1 月中旬到 2 月。
+- **2026年11月28–29日。** Harvest Bowl，Koin Games 为抢先体验举办的 11 月锦标赛：周六进行两场各 512 人的双败淘汰资格赛，周日由最强的 128 人进行决赛日，使用一套卡组加 3 张备牌，在 OriginsMeta 上进行。赛程、规则和报名见[我们的 Harvest Bowl 页面](/zh-cn/events/harvest-bowl)。
+- **2026年12月2日。** Season 2 开始：根据 [Koin 的收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2)，试玩版和任务奖励将被移除，排位奖励将无法再获得，Van Helsing 轮换出局。Kickstarter 也在同一天结束。
+- **2026年12月8日。** 0.9 更新，也是第一次大型更新：Collector Pass、Prestige、胶囊、新地点和称号。Koin 把它从 12月3日推迟，好让每位 Kickstarter 支持者都从第一天开始（[State of Origins](/zh-cn/news/state-of-origins-november-2026)）。从 12 月起，Koin 的锦标赛在其官网上进行，不设人数上限。之后一个赛季持续到 1 月中旬，另一个从 1 月中旬到 2 月。
 - **2027年2月。** 完整的 Myths and Legends 系列，约 218 张卡，同时发放所有 Kickstarter 奖励；标准版进入实体店。
 - **抢先体验结束时。** Myths and Legends Open，面向通过月度锦标赛晋级的玩家。
 - **2027年3月17日前后。** 1.0 版本：Steam 页面写道，Koin 的目标是“大约在 2027年3月17日”结束抢先体验，这个日期可能会变。
@@ -533,7 +535,7 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
   "origins-tcg-kickstarter": {
     title: "Origins TCG Kickstarter：Alpha Edition 回报档位、宣传卡、数据与日期",
     metaTitle: "Origins TCG Kickstarter：Alpha Edition 档位与宣传卡",
-    excerpt: "Origins TCG 的 Alpha Edition Kickstarter 众筹开放至 2026年12月2日：截至 11月9日，2,872 名支持者已筹得 1,018,433 美元。本攻略整理八档回报、Alpha 异画宣传卡、延伸目标、卡牌交易方式与关键日期，并说明支持众筹为什么不会影响排位赛的公平竞技。",
+    excerpt: "Origins TCG 的 Alpha Edition Kickstarter 众筹开放至 2026年12月2日：截至 11月29日，3,559 名支持者已筹得 1,060,637 美元。本攻略整理八档回报、Alpha 异画宣传卡、延伸目标、卡牌交易方式与关键日期，并说明支持众筹为什么不会影响排位赛的公平竞技。",
     faq: [
       {
         q: "Origins TCG 的 Kickstarter 是什么时候开始的？",
@@ -557,7 +559,11 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
       },
       {
         q: "Alpha Alt-Art Promo Box 是什么？",
-        a: "一盒 Kickstarter 独占的异画卡牌，Apprentice 档及以上的每位支持者都能获得。它从 Van Helsing 开始，随延伸目标不断增加，在 475 万美元时达到 20 张；Koin 写道，众筹结束后这些卡牌将不再发放。众筹于 2026年12月2日结束。",
+        a: "一盒 Kickstarter 独占的异画卡牌，Apprentice 档及以上的每位支持者都能获得。它起初只有 Van Helsing，随延伸目标不断增加；自 2026年11月27日起，无论众筹最终筹到多少，它都包含全部 21 张宣传卡。Koin 写道，众筹结束后这些卡牌将不再发放。众筹于 2026年12月2日结束。",
+      },
+      {
+        q: "Alpha Edition 的补充包什么时候可以打开？",
+        a: "据 Koin Games 的 CEO 在官方 Discord 上所说，是在 2027年2月，完整的 Myths & Legends 系列进入游戏的那一天；具体日期尚未公布。Collector Pass 更早开始，随 2026年12月8日的 0.9 更新推出。",
       },
     ],
     body: `## 日期：众筹于 10月27日开启 {#ri-qi}
@@ -565,6 +571,8 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
 **Myths & Legends Alpha Edition** 的 Kickstarter 于 **2026年10月27日**开启：Koin Games 在 17:02 UTC 于 Steam 发布公告 [“The Origins Kickstarter is LIVE”](https://store.steampowered.com/news/app/4429430/view/1847286114049705)，宣布众筹开启，同一天 Origins TCG 转入抢先体验。“Myths & Legends”系列的 Alpha 印量为 Kickstarter 独占，用 Koin 的话说，这个系列共有 218 张卡，“我们将在整个抢先体验期间逐步推出”。八档回报见[我们关于回报档位的文章](/zh-cn/news/kickstarter-alpha-edition-reward-tiers)，众筹链接在本页顶部的方框中。
 
 这个日期最早来自 Koin Games 的 CEO **Tim Jooste**：他在 [2026年9月17日的一条 X 帖子](https://x.com/TimothyJooste/status/2100700207285445011)中写道“back the Alpha Edition Kickstarter (Oct 27th)”，工作室的账号转发了这条帖子。**2026年9月25日**，试玩版的主菜单也显示了 Kickstarter 方框，上面写着 **“Coming soon – Oct 27”** 和 **“Preregister for 15% off”**，而加载画面在宣传 Alpha Edition。
+
+*2026年11月29日更新：自 11月27日起，[全部 21 张宣传卡](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)都已放进 Promo Box，Apprentice 档及以上都能获得；每位支持者都会获得一张 Prestige Points 卡，Myth 档再次限量，每个角色 10 个名额。另外新增了 11月29日的[众筹数据](/zh-cn/guides/origins-tcg-kickstarter#shu-ju)和开包的月份：2027年2月。详情见[我们的文章](/zh-cn/news/kickstarter-final-week-promo-box-prestige-points)。*
 
 *2026年11月9日更新：新增[众筹数据](/zh-cn/guides/origins-tcg-kickstarter#shu-ju)，读取自众筹页面：2,872 名支持者筹得 1,018,433 美元。*
 
@@ -574,15 +582,15 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
 
 ## 众筹数据 {#shu-ju}
 
-| 项目 | 2026年11月9日 |
+| 项目 | 2026年11月29日 |
 | --- | --- |
-| 已筹金额 | 1,018,433 美元 |
-| 支持者 | 2,872 名 |
+| 已筹金额 | 1,060,637 美元 |
+| 支持者 | 3,559 名 |
 | 已达成的延伸目标 | 100 万美元及以下的全部目标（手机版提前上线） |
-| 下一张宣传卡 | Dracula，125 万美元 |
+| Promo Box | 全部 21 张宣传卡，自 11月27日起 |
 | 结束时间 | 2026年12月2日 08:01 UTC |
 
-以上是 2026年11月9日意大利时间 00:19（11月8日 23:19 UTC）[众筹页面](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition)上的数据，每天都在变化。延伸目标见[下方表格](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
+以上是北京时间 2026年11月29日 21:10（13:10 UTC）[众筹页面](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition)上的数据，每天都在变化。延伸目标见[下方表格](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
 
 ## 已公布的内容
 
@@ -608,7 +616,7 @@ Koin Games 在 [founder.origins-tcg.com](https://founder.origins-tcg.com) 运营
 
 ## Alpha 宣传卡与延伸目标 {#alpha-xuan-chuan-ka}
 
-Alpha Edition 的宣传卡采用**异画**，与游戏中的卡牌不同，Koin 展示它们时都装在评级壳里。2026年10月30日，Koin Games 把这些图片加入了面向创作者的媒体资料包，众筹页面也写明了哪一档包含哪张宣传卡。**Alpha Alt-Art Promo Box** 面向 Apprentice 档及以上的每位支持者，从一张异画 Van Helsing 开始，随延伸目标不断加卡；Koin 写道，这些卡牌“在本次 Kickstarter 结束后将不再发放”。其他延伸目标则与游戏本身有关：
+Alpha Edition 的宣传卡采用**异画**，与游戏中的卡牌不同，Koin 展示它们时都装在评级壳里。2026年10月30日，Koin Games 把这些图片加入了面向创作者的媒体资料包，众筹页面也写明了哪一档包含哪张宣传卡。**Alpha Alt-Art Promo Box** 面向 Apprentice 档及以上的每位支持者，起初是一张异画 Van Helsing，之后随延伸目标不断加卡，而自 2026年11月27日起，无论最终总额是多少，它都包含全部 21 张宣传卡；Koin 写道，这些卡牌“在本次 Kickstarter 结束后将不再发放”。其他延伸目标则与游戏本身有关：
 
 | 延伸目标 | 新增内容 |
 | --- | --- |
@@ -635,7 +643,7 @@ Alpha Edition 的宣传卡采用**异画**，与游戏中的卡牌不同，Koin 
 | $4,750,000 | Shield Maiden 和 Red Knight |
 | $5,000,000 | Pets，可收藏的宠物伙伴 |
 
-2026年10月30日，众筹页面显示 75 万美元及以下的目标均已达成，包括 Mulan。正如 Koin 所写，如果 475 万美元以内的宣传卡目标全部达成，这个盒子将包含 20 张异画卡牌。各档位还会加送更多宣传卡：Hero 档起有 Golden Slab Promos，Icon 档起有 Wizard of Oz 系列，Myth 档有带编号的肖像卡，Legend 档有签名肖像卡。下面是它们，配有 Koin 发布的图片。
+2026年11月27日，Koin 没有等待延伸目标达成，就把表中的全部 21 张宣传卡放进了这个盒子；截至 11月29日，众筹已达成 100 万美元及以下的目标，与游戏本身有关的延伸目标仍取决于总额。各档位还会加送更多宣传卡：Hero 档起有 Golden Slab Promos，Icon 档起有 Wizard of Oz 系列，Myth 档有带编号的肖像卡（自 11月27日起再次限量，每个角色 10 个名额），Legend 档有签名肖像卡。下面是它们，配有 Koin 发布的图片。
 
 ## 交易与所有权
 
@@ -653,6 +661,8 @@ Alpha Edition 的宣传卡采用**异画**，与游戏中的卡牌不同，Koin 
 - 2026年10月19–26日：Steam Next Fest，期间举行 Crimson Cup（10月19–25日），CoachCrono 夺冠。
 - 2026年10月27日：试玩版结束，Origins TCG 在 Steam 转入抢先体验（0.8 更新）；Alpha Edition 的 Kickstarter 开启（日期由 Koin Games 的 CEO 于 9月17日公布）。
 - 2026年12月2日：根据众筹页面，Kickstarter 于 08:01 UTC 结束。
+- 2026年12月8日：0.9 更新，带来 Collector Pass 和 Prestige。
+- 2027年2月：完整的 Myths & Legends 系列进入游戏，补充包也随之到来，包括 Alpha Edition 的补充包（据 Koin Games 的 CEO 在官方 Discord 上所说）。
 - 2027年3月17日前后：根据 Steam 页面，推出 1.0 版本（日期可能会变）。
 - 2027年：手机版。
 

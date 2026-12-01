@@ -26,6 +26,7 @@ export const fr: Dictionary = {
     locations: "Lieux",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "Marché",
+    marketTracker: "Market tracker",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "réservé",
     analytics: "Analytics",
@@ -138,7 +139,7 @@ export const fr: Dictionary = {
     stats: "Stats",
     unknownStats: "stats pas encore publiées",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "Stats du patch du 4 novembre 2026 : les 130 cartes de la collection du jeu ont été vérifiées dans le jeu le 11 novembre 2026, sur la version 0.8.2 de l'Accès anticipé, et les équilibrages viennent des patch notes officielles.",
+    asOf: "Stats du patch du 23 novembre 2026 : les 130 cartes de la collection du jeu ont été vérifiées dans le jeu le 25 novembre 2026, sur la version 0.8.2 de l'Accès anticipé, et les équilibrages viennent des patch notes officielles.",
     alignment: "Alignement",
     good: "Good",
     evil: "Evil",
@@ -294,7 +295,7 @@ export const fr: Dictionary = {
     legendNote: "Les cartes Légendaires mènent le deck : une par deck, marquée de l'étoile. Les sagas sont un classement propre à OriginsMeta, par légende d'origine ; le jeu ne les affiche pas.",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "Les coûts, les stats, les raretés, les alignements et les textes des cartes jouables ont été vérifiés dans le jeu le 11 novembre 2026, en français, anglais, italien, espagnol, portugais, allemand, russe et chinois simplifié ; les changements d'équilibrage viennent des patch notes officielles. Les cartes créées et retirées ne sont pas dans la collection du jeu : elles n'y ont donc pas été vérifiées, et le texte des cartes créées est celui des fichiers du jeu. Texte des cartes © Koin Games. Les sagas, les notes d'origine et le texte des cartes retirées dans les langues autres que l'anglais sont d'OriginsMeta.",
+      "Les coûts, les stats, les raretés, les alignements et les textes des cartes jouables ont été vérifiés dans le jeu le 25 novembre 2026, en français, anglais, italien, espagnol, portugais, allemand, russe et chinois simplifié ; les changements d'équilibrage viennent des patch notes officielles. Les cartes créées et retirées ne sont pas dans la collection du jeu : elles n'y ont donc pas été vérifiées, et le texte des cartes créées est celui des fichiers du jeu. Texte des cartes © Koin Games. Les sagas, les notes d'origine et le texte des cartes retirées dans les langues autres que l'anglais sont d'OriginsMeta.",
     detailKicker: "Carte",
     collectible: "Carte à collectionner",
     changesTitle: "Historique des équilibrages",
@@ -373,8 +374,8 @@ export const fr: Dictionary = {
        del 25/09/2026), senza "decks" e "cartes", che sono di /decks e /cards (revisione dell'Ondata 1) */
     title: "Tier list Origins TCG",
     metaTitle: "Tier list et meta d'Origins TCG",
-    intro: "Decks, Légendaires et cartes de base. La première tier list d'OriginsMeta, du 9 novembre 2026, classe les Légendaires : le win rate du patch en cours, en comptant les deux côtés de chaque partie enregistrée avec OriginsMeta Tracker, corrigé par la Crimson Cup. Les decks et les cartes de base suivront ; en attendant, les classements en direct.",
-    description: "Tier list d'Origins TCG (Koin Games), 9 nov. 2026 : les Légendaires de S à D selon le win rate du patch en cours et la Crimson Cup, et classements en direct.",
+    intro: "Decks, Légendaires et cartes de base, patch après patch. Les Légendaires partent de la première tier list d’OriginsMeta, du 9 novembre 2026 : les win rates du patch, en comptant les deux côtés de chaque partie enregistrée avec OriginsMeta Tracker, corrigés avec la Crimson Cup ; la même règle suit les patchs suivants. Les cartes de base ont des tiers depuis le 27 novembre 2026 : le win rate des decks qui les contiennent, face à la moyenne du patch. Les decks arrivent ensuite ; en attendant, les classements en direct.",
+    description: "Tier list Origins TCG (Koin Games) : Légendaires et cartes de base de S à D patch après patch, d’après les win rates d’OriginsMeta Tracker et la Crimson Cup.",
     /* testo dei link verso /tier-list e /decks dalle pagine vicine (community, più giocate); la classifica non c'è ancora
        e il testo non la promette (revisione dell'Ondata 1) */
     mainText: "La tier list et les classements en direct :",
@@ -391,6 +392,7 @@ export const fr: Dictionary = {
       "Légendaires : le win rate du patch en cours d'après les parties enregistrées avec OriginsMeta Tracker, en comptant les deux côtés de chaque partie où la Légendaire adverse est connue.",
       "S si elle reste au-dessus de 50 % même à la borne basse de l'intervalle à 95 % ; A dès 50 %, B dès 45 %, C dès 40 %, D en dessous. Moins de 100 parties : pas classée.",
       "La Crimson Cup fait monter une Légendaire d'un tier si elle a été bannie dans au moins 30 % de ses parties et a atteint les finales, sauf si sa carte a changé depuis. Chaque changement est daté et expliqué dans une actu.",
+      "Cartes de base : le win rate des decks qui les contiennent, face à la moyenne de toutes les parties enregistrées dans le même patch (le Tracker ne connaît bien que le deck de celui qui enregistre). S si le bas de l’intervalle à 95 % est au-dessus de la moyenne, A à partir de la moyenne, B jusqu’à 5 points en dessous, C jusqu’à 10 en dessous, D plus bas.",
     ],
     tiers: {
       S: "Définit la meta",
@@ -436,7 +438,7 @@ export const fr: Dictionary = {
     lineStatus: "État",
     lineMeasure: "Mesure",
     officialSourceText: "win rate du patch en cours (Analytics, les deux côtés de chaque partie) et chiffres officiels de la Crimson Cup",
-    officialStatusText: "Légendaires classées le 9 nov. 2026 ; decks et cartes de base ensuite",
+    officialStatusText: "Légendaires depuis le 9 nov. 2026, cartes de base depuis le 27 nov. 2026 ; decks ensuite",
     officialEmpty: "Les tiers d'OriginsMeta viennent uniquement des résultats des tournois. Au 9 novembre 2026, les classements en direct sont :",
     meanwhileDecks: "En attendant : les decks les mieux notés par la communauté",
     meanwhileLegendaries: "En attendant : les Légendaires présentes dans le plus de decks publiés",
@@ -1821,8 +1823,7 @@ export const fr: Dictionary = {
       no_show_too_early: "C'est trop tôt : attendez la fin du délai d'absence.",
       opponent_present: "Votre adversaire est là (il a ouvert la salle, écrit dans le chat ou déclaré un résultat) : pas de forfait.",
       already_staff: "Cet utilisateur gère déjà le tournoi.",
-      judge_is_player: "Un arbitre ne peut pas jouer dans le même tournoi.",
-      too_many_judges: "Au plus 10 arbitres par tournoi.",
+      too_many_judges: "Au plus 20 arbitres par tournoi.",
       finalBestOf: "Choisissez la durée de la finale.",
       noShow: "Absence : de 5 à 60 minutes, ou vide.",
     },

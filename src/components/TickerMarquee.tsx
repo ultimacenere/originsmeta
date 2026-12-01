@@ -1,10 +1,11 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useLiveUsers } from "@/lib/liveClient";
 import { liveOrder } from "@/lib/twitchLive";
 import { fillCreator, type LiveStripLabels } from "@/lib/creatorLabels";
+import { calendarCube } from "@/lib/calendarDay";
 
 /** La voce "Ora live" (28/09/2026): indirizzo della pagina /live nella lingua e le sue etichette. */
 export type TickerLive = LiveStripLabels & { href: string };
@@ -19,7 +20,18 @@ export type TickerItem = {
   title: string;
   where: string;
   isNext: boolean;
+  /**
+   * Solo i tornei della community (/api/calendar, 24/11/2026): l'orario vero, con il fuso. La rotta è uguale per tutti e
+   * scrive il giorno in UTC; il browser lo rifà nel fuso di chi guarda (`inLocalDay`).
+   */
+  startsAt?: string;
 };
+
+/** Data, numero e mese del cubetto di un torneo nel fuso di chi guarda; se l'orario non si legge resta quello della rotta. */
+function inLocalDay(it: TickerItem, locale: string): TickerItem {
+  const cube = it.startsAt ? calendarCube(it.startsAt, locale) : null;
+  return cube ? { ...it, ...cube } : it;
+}
 
 type Props = {
   items: TickerItem[];
@@ -42,11 +54,12 @@ type Props = {
  * "Ora live" (28/09/2026, idea di Davdas ripresa da Pierluigi: "nel calendario, di fianco al logo di Origins, prima che
  * parta il giro di date"): subito dopo il blocco col logo, un cubetto magenta con quanti creator sono in diretta su
  * Origins TCG e il link alla pagina /live. Lo stato arriva nel browser da /api/live (`useLiveUsers`, stessa promessa
- * del badge LIVE, riletta ogni due minuti a scheda visibile): il layout resta statico. Nessuno in diretta, nessuna voce.
+ * del badge LIVE, riletta ogni cinque minuti a scheda visibile dal 14/11/2026): il layout resta statico. Nessuno in diretta, nessuna voce.
  * Le due copie del nastro la mostrano insieme (stessa promessa), la seconda nascosta ai lettori di schermo come le date.
  */
 function LiveChip({ live, hidden }: { live: TickerLive; hidden: boolean }) {
-  const state = useLiveUsers(120_000);
+  // ogni 5 minuti a scheda visibile (dal 14/11/2026, piano costi: prima 2; la striscia è su ogni pagina)
+  const state = useLiveUsers(300_000);
   const names = state ? liveOrder(state.users) : [];
   if (!names.length) return null;
   const line = names.length === 1 ? fillCreator(live.one, { name: names[0] }) : fillCreator(live.many, { n: names.length });
@@ -120,7 +133,7 @@ export function TickerMarquee({ items: base, empty, ariaLabel, nextLabel, prevLa
       .then((r) => (r.ok ? r.json() : null))
       .then((data: Record<string, TickerItem[]> | null) => {
         const list = data?.[locale];
-        if (alive && Array.isArray(list) && list.length) setExtra(list);
+        if (alive && Array.isArray(list) && list.length) setExtra(list.map((it) => inLocalDay(it, locale)));
       })
       .catch(() => {
         /* la striscia resta con i soli eventi ufficiali */

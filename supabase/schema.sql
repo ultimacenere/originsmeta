@@ -5877,6 +5877,20 @@ begin
 end $$;
 revoke all on function public.tm_promote_waitlist(uuid) from public, anon, authenticated;
 
+-- 26/11/2026: più posti, la lista d'attesa entra subito. Chi allarga un torneo (per esempio da 8 a 16) si aspetta che
+-- chi aspettava entri, in ordine di arrivo; prima restava in lista e i nuovi iscritti gli passavano davanti
+-- (ZeKiriam, torneo OM-BTLL). Vale solo con il check-in (senza non c'è lista d'attesa) e finché il check-in è aperto.
+create or replace function public.tournaments_promote_on_resize()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.size > old.size then perform public.tm_promote_waitlist(new.id); end if;
+  return null;
+end $$;
+revoke all on function public.tournaments_promote_on_resize() from public, anon, authenticated;
+drop trigger if exists tournaments_promote_on_resize on public.tournaments;
+create trigger tournaments_promote_on_resize after update of size on public.tournaments
+  for each row execute function public.tournaments_promote_on_resize();
+
 -- Avvio automatico (torneo pieno, mazzi di tutti): mai con il check-in, che parte all'ora d'inizio.
 create or replace function public.tm_autostart(tid uuid)
 returns void language plpgsql set search_path = public, pg_temp as $$
@@ -5913,7 +5927,7 @@ begin
     raise exception 'invite_required';
   end if;
   if exists (select 1 from public.tournament_players where tournament_id = tid and user_id = auth.uid()) then raise exception 'already_joined'; end if;
-  if exists (select 1 from public.tournament_judges where tournament_id = tid and user_id = auth.uid()) then raise exception 'judge_is_player'; end if;
+  -- 27/11/2026: un arbitro può anche giocare (Pier: «se hanno arbitri giocatori non è roba che compete a noi»)
   select count(*) filter (where status = 'registered'), count(*) filter (where status = 'waitlist') into n, w from public.tournament_players where tournament_id = tid;
   if n >= t.size then
     -- lista d'attesa solo con il check-in, al massimo quanto i posti
@@ -6293,8 +6307,8 @@ begin
   select id into target from public.profiles where lower(username) = lower(btrim(replace(uname, '@', ''))) limit 1;
   if target is null then raise exception 'user_not_found'; end if;
   if target = t.organizer then raise exception 'already_staff'; end if;
-  if exists (select 1 from public.tournament_players p where p.tournament_id = tid and p.user_id = target and p.status in ('registered', 'waitlist')) then raise exception 'judge_is_player'; end if;
-  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 10 then raise exception 'too_many_judges'; end if;
+  -- 27/11/2026: anche un iscritto può fare l'arbitro, lo decide l'organizzatore
+  if (select count(*) from public.tournament_judges j where j.tournament_id = tid) >= 20 then raise exception 'too_many_judges'; end if;
   insert into public.tournament_judges (tournament_id, user_id, added_by) values (tid, target, auth.uid()) on conflict (tournament_id, user_id) do nothing;
 end $$;
 revoke all on function public.add_judge(uuid, text) from public, anon;
@@ -11153,3 +11167,359 @@ begin
 end $$;
 revoke all on function public.community_event_forget(text) from public, anon;
 grant execute on function public.community_event_forget(text) to authenticated;
+
+-- ===== 17/11/2026: STEAM, ACCOUNT DOPPI =====
+-- =====================================================================================================
+-- 17/11/2026 — ACCOUNT DOPPI DA "CONTINUA CON STEAM" (messaggio di Tankready allo staff, girato da Pierluigi: "Tankready
+--   non riesce a collegare il suo steam id"). Chi ha già un account del sito (Discord o email) ed entra con "Continua con
+--   Steam" prima di aver collegato Steam si ritrova un secondo account, nuovo e vuoto, nato con Steam (indirizzo tecnico,
+--   nessun altro modo per entrare). Dall'account di sempre "Collega Steam" rispondeva poi 'taken' ("già collegato a un
+--   altro profilo"). Tankready: account tankready del 05/11 e tankready-1 nato con Steam il 14/11.
+--
+--   steam_account_empty(uid)  l'account non ha niente: nessuna riga lo nomina in una tabella (fuori dallo schema auth) che
+--                             ha una chiave esterna verso public.profiles(id) o auth.users(id), tranne il profilo stesso e
+--                             il collegamento con Steam. Sono esattamente le righe che la cancellazione dell'account si
+--                             porterebbe via (o che la bloccherebbero): una tabella nuova conta da sola, senza toccare questa
+--                             funzione. Una tabella che non si riesce a leggere conta come "non vuoto".
+--   steam_link_claim(k, id)   come steam_link_set (solo con il segreto del server, per lo SteamID appena confermato da Steam
+--                             alla rotta di ritorno), ma quando lo SteamID è collegato a un account nato con Steam, senza
+--                             altri modi per entrare (steam_account_only) e vuoto, cancella quell'account e collega lo
+--                             SteamID all'iscritto della sessione: chi ha appena dimostrato su Steam di essere il padrone
+--                             dell'account Steam era l'unico che poteva entrare nell'account vuoto. Esito 'merged'; gli altri
+--                             come steam_link_set. Se l'account nato con Steam ha qualcosa (mazzi, voti, iscrizioni, foto…)
+--                             resta 'taken' e lo si sistema a mano.
+--
+--   La rotta /auth/steam/callback chiama steam_link_claim solo quando steam_link_set risponde 'taken'; senza questo blocco
+--   l'esito resta 'taken' come prima (il sito regge). Nessuna tabella nuova, nessuna grant né revoke su public.profiles.
+--   Idempotente. Prova a secco: node scripts/steam-claim-dry-run.mjs (src/lib/steam/steam.test.ts controlla il blocco).
+-- =====================================================================================================
+
+create or replace function public.steam_account_empty(p_uid uuid)
+returns boolean language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare
+  r record;
+  found boolean;
+begin
+  if p_uid is null then return false; end if;
+  for r in
+    select distinct c.conrelid::regclass as tbl, a.attname as col
+      from pg_constraint c
+      join pg_class t on t.oid = c.conrelid
+      join pg_namespace n on n.oid = t.relnamespace
+      join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+     where c.contype = 'f'
+       and c.confrelid in ('public.profiles'::regclass, 'auth.users'::regclass)
+       and n.nspname <> 'auth'
+       and c.conrelid not in ('public.profiles'::regclass, 'public.steam_links'::regclass)
+  loop
+    begin
+      execute format('select exists (select 1 from %s where %I = $1)', r.tbl, r.col) into found using p_uid;
+    exception when others then
+      return false;
+    end;
+    if found then return false; end if;
+  end loop;
+  return true;
+end $$;
+revoke all on function public.steam_account_empty(uuid) from public, anon, authenticated;
+
+create or replace function public.steam_link_claim(p_key text, p_steam_id text)
+returns text language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  uid uuid := auth.uid();
+  current_id text;
+  holder uuid;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden' using errcode = '42501'; end if;
+  if uid is null then raise exception 'not_logged_in' using errcode = '42501'; end if;
+  if p_steam_id is null or p_steam_id !~ '^7656119[0-9]{10}$' then return 'invalid'; end if;
+  if not exists (select 1 from public.profiles p where p.id = uid) then return 'invalid'; end if;
+  perform pg_advisory_xact_lock(hashtext('steam_link:' || p_steam_id));
+  select l.steam_id into current_id from public.steam_links l where l.user_id = uid;
+  if current_id = p_steam_id then return 'same'; end if;
+  if current_id is not null then return 'other'; end if;
+  select l.user_id into holder from public.steam_links l where l.steam_id = p_steam_id;
+  if holder is null then
+    insert into public.steam_links (user_id, steam_id) values (uid, p_steam_id);
+    return 'ok';
+  end if;
+  if not public.steam_account_only(holder) or not public.steam_account_empty(holder) then return 'taken'; end if;
+  begin
+    -- si porta via profilo e collegamento (on delete cascade); se qualcosa la blocca, non cambia niente
+    delete from auth.users u where u.id = holder;
+  exception when foreign_key_violation then
+    return 'taken';
+  end;
+  insert into public.steam_links (user_id, steam_id) values (uid, p_steam_id);
+  return 'merged';
+exception when unique_violation then
+  return case when exists (select 1 from public.steam_links l where l.user_id = uid) then 'other' else 'taken' end;
+end $$;
+revoke all on function public.steam_link_claim(text, text) from public, anon;
+grant execute on function public.steam_link_claim(text, text) to authenticated;
+comment on function public.steam_link_claim(text, text) is 'Come steam_link_set, ma sposta lo SteamID da un account vuoto nato con Steam (che si cancella) all''iscritto della sessione (17/11/2026, rotta /auth/steam/callback).';
+
+-- ===== 19/11/2026: ANNUNCI DEI TORNEI =====
+-- =====================================================================================================
+-- 19/11/2026 — ANNUNCI DEI TORNEI (Pierluigi: "fai una pagina evento per il torneo come suggeriva il piano e mettiamoci
+--   una lavagna annunci per apix, a quanto pare vuole fare annunci a tutti i partecipanti al torneo"). L'organizzatore di un
+--   torneo, i suoi arbitri e gli admin del sito (is_tournament_staff) scrivono un annuncio rivolto a uno o più tornei
+--   (Harvest Bowl: le due qualificazioni insieme, poi la finale). L'annuncio si legge sulla scheda di ogni torneo a cui è
+--   rivolto e sulla pagina dell'evento (/events/harvest-bowl); a chi è iscritto, anche in lista d'attesa, arriva un avviso
+--   nella busta del sito (tipo `tournament_announcement`, uno per annuncio e per persona anche se è iscritta a più tornei).
+--
+--   tournament_announcements   l'annuncio: tornei a cui è rivolto (1-8), autore, titolo, testo (Markdown ridotto del sito,
+--                              src/lib/userMarkdown.ts), link facoltativo (https), in evidenza sì/no, numero di destinatari
+--                              dell'avviso, date di creazione e di modifica. Lo legge chi può vedere almeno uno dei tornei
+--                              (can_view_tournament: tutti per un torneo pubblico). Nessuno lo scrive direttamente.
+--   tournament_announcement_post(tids, title, body, link, pinned)   pubblica e manda l'avviso; chi chiama dev'essere staff
+--                              di TUTTI i tornei scelti. Esito {id, recipients}; errori not_logged_in, invalid, not_found,
+--                              forbidden, too_many (al massimo 20 annunci l'ora per autore).
+--   tournament_announcement_edit(id, title, body, link, pinned)     corregge (niente nuovo avviso); edited_at se cambia il testo.
+--   tournament_announcement_delete(id)                               cancella l'annuncio e gli avvisi non ancora letti.
+--   Modifica e cancellazione: staff di tutti i tornei dell'annuncio (o admin del sito).
+--
+--   Limiti uguali nel codice (src/lib/tournament/announcements.ts; announcements.test.ts li confronta con questo blocco).
+--   Il sito regge senza questo blocco: la bacheca dice "non ancora attiva" e la pagina dell'evento non la mostra.
+--   Nessuna grant né revoke su public.profiles. Idempotente. Prova a secco: node scripts/announcements-dry-run.mjs.
+-- =====================================================================================================
+
+create table if not exists public.tournament_announcements (
+  id bigint generated always as identity primary key,
+  tournament_ids uuid[] not null check (cardinality(tournament_ids) between 1 and 8 and array_position(tournament_ids, null) is null),
+  author uuid references public.profiles(id) on delete set null,
+  title text not null check (char_length(title) between 3 and 120),
+  body text not null default '' check (char_length(body) <= 2000),
+  link_url text check (link_url is null or (char_length(link_url) <= 300 and link_url ~ '^https://[^[:space:]<>"]+$')),
+  pinned boolean not null default false,
+  recipients integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  edited_at timestamptz
+);
+create index if not exists tournament_announcements_tids_idx on public.tournament_announcements using gin (tournament_ids);
+create index if not exists tournament_announcements_author_idx on public.tournament_announcements (author, created_at desc);
+drop trigger if exists tournament_announcements_touch on public.tournament_announcements;
+create trigger tournament_announcements_touch before update on public.tournament_announcements
+  for each row execute function public.touch_updated_at();
+comment on table public.tournament_announcements is 'Annunci dello staff di un torneo ai suoi iscritti (19/11/2026, Harvest Bowl). Li scrivono solo tournament_announcement_post/edit/delete; li legge chi vede almeno uno dei tornei.';
+
+alter table public.tournament_announcements enable row level security;
+drop policy if exists "announcements read with tournament" on public.tournament_announcements;
+create policy "announcements read with tournament" on public.tournament_announcements for select to anon, authenticated
+  using (exists (select 1 from unnest(tournament_ids) as x(tid) where public.can_view_tournament(x.tid)));
+-- Nessuna scrittura diretta: policy restrittive, come per gli avvisi. Le funzioni security definer non le vedono.
+drop policy if exists "announcements no direct insert" on public.tournament_announcements;
+create policy "announcements no direct insert" on public.tournament_announcements as restrictive for insert to anon, authenticated with check (false);
+drop policy if exists "announcements no direct update" on public.tournament_announcements;
+create policy "announcements no direct update" on public.tournament_announcements as restrictive for update to anon, authenticated using (false) with check (false);
+drop policy if exists "announcements no direct delete" on public.tournament_announcements;
+create policy "announcements no direct delete" on public.tournament_announcements as restrictive for delete to anon, authenticated using (false);
+revoke all on public.tournament_announcements from anon, authenticated;
+-- la sola lettura, per colonna: fuori `recipients`, che lo staff riceve dall'esito della pubblicazione
+grant select (id, tournament_ids, author, title, body, link_url, pinned, created_at, updated_at, edited_at) on public.tournament_announcements to anon, authenticated;
+
+-- Il tipo di avviso nuovo (elenco uguale a NOTIFICATION_KINDS in src/lib/community/notifications.ts).
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check check (kind in ('deck_published', 'live', 'guide_published', 'comic_published', 'deck_set_published', 'match_ready', 'deck_comment', 'comment_reply', 'tournament_announcement')) not valid;
+alter table public.notification_events drop constraint if exists notification_events_kind_check;
+alter table public.notification_events add constraint notification_events_kind_check check (kind in ('deck_published', 'live', 'guide_published', 'comic_published', 'deck_set_published', 'match_ready', 'deck_comment', 'comment_reply', 'tournament_announcement')) not valid;
+
+-- Testo pulito: a capo di Windows tolti, spazi e a capo in testa e in coda tolti.
+create or replace function public.ta_clean(s text)
+returns text language sql immutable set search_path = public, pg_temp as $$
+  select btrim(replace(coalesce(s, ''), chr(13), ''), ' ' || chr(9) || chr(10));
+$$;
+revoke all on function public.ta_clean(text) from public, anon, authenticated;
+
+-- Chi chiama è staff di tutti i tornei dell'elenco (l'elenco non è vuoto e i tornei esistono).
+create or replace function public.ta_staff_of_all(tids uuid[])
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null
+    and coalesce(cardinality(tids), 0) > 0
+    and (select count(*) from public.tournaments t where t.id = any (tids)) = cardinality(tids)
+    and not exists (select 1 from unnest(tids) as x(tid) where not public.is_tournament_staff(x.tid));
+$$;
+revoke all on function public.ta_staff_of_all(uuid[]) from public, anon, authenticated;
+
+create or replace function public.tournament_announcement_post(p_tids uuid[], p_title text, p_body text, p_link text, p_pinned boolean)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_tids uuid[];
+  v_title text := public.ta_clean(p_title);
+  v_body text := public.ta_clean(p_body);
+  v_link text := nullif(public.ta_clean(p_link), '');
+  v_id bigint;
+  v_n integer := 0;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select coalesce(array_agg(distinct x), '{}') into v_tids from unnest(coalesce(p_tids, '{}'::uuid[])) as u(x) where x is not null;
+  if cardinality(v_tids) < 1 or cardinality(v_tids) > 8
+     or char_length(v_title) < 3 or char_length(v_title) > 120 or char_length(v_body) > 2000
+     or (v_link is not null and (char_length(v_link) > 300 or v_link !~ '^https://[^[:space:]<>"]+$')) then
+    raise exception 'invalid';
+  end if;
+  if (select count(*) from public.tournaments t where t.id = any (v_tids)) <> cardinality(v_tids) then raise exception 'not_found'; end if;
+  if not public.ta_staff_of_all(v_tids) then raise exception 'forbidden'; end if;
+  -- un autore alla volta: il conteggio dell'ultima ora non si scavalca con due richieste insieme
+  perform pg_advisory_xact_lock(hashtext('tournament_announcement:' || auth.uid()::text));
+  if (select count(*) from public.tournament_announcements a where a.author = auth.uid() and a.created_at > now() - interval '1 hour') >= 20 then
+    raise exception 'too_many';
+  end if;
+  insert into public.tournament_announcements (tournament_ids, author, title, body, link_url, pinned)
+    values (v_tids, auth.uid(), v_title, v_body, v_link, coalesce(p_pinned, false))
+    returning id into v_id;
+  -- l'avviso: a ogni iscritto (anche in lista d'attesa) una volta sola, verso il primo dei suoi tornei in ordine di
+  -- inizio; un errore qui non ferma l'annuncio
+  begin
+    insert into public.notifications (user_id, kind, actor_id, target, event_key)
+    select distinct on (p.user_id) p.user_id, 'tournament_announcement', auth.uid(), '/tournaments/' || t.slug, 'announcement:' || v_id
+      from public.tournament_players p
+      join public.tournaments t on t.id = p.tournament_id
+     where p.tournament_id = any (v_tids)
+       and p.status in ('registered', 'waitlist')
+       and p.user_id <> auth.uid()
+       and t.slug ~ '^[a-z0-9-]{1,90}$'
+     order by p.user_id, t.starts_at, t.id
+    on conflict (user_id, kind, event_key) do nothing;
+    get diagnostics v_n = row_count;
+    insert into public.notification_events (kind, event_key, actor_id, recipients)
+      values ('tournament_announcement', 'announcement:' || v_id, auth.uid(), v_n)
+      on conflict (kind, actor_id, event_key) do nothing;
+  exception when others then
+    raise notice 'tournament_announcement_post, avvisi: %', sqlerrm;
+    v_n := 0;
+  end;
+  update public.tournament_announcements set recipients = v_n where id = v_id;
+  return jsonb_build_object('id', v_id, 'recipients', v_n);
+end $$;
+revoke all on function public.tournament_announcement_post(uuid[], text, text, text, boolean) from public, anon;
+grant execute on function public.tournament_announcement_post(uuid[], text, text, text, boolean) to authenticated;
+
+create or replace function public.tournament_announcement_edit(p_id bigint, p_title text, p_body text, p_link text, p_pinned boolean)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  a public.tournament_announcements%rowtype;
+  v_title text := public.ta_clean(p_title);
+  v_body text := public.ta_clean(p_body);
+  v_link text := nullif(public.ta_clean(p_link), '');
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into a from public.tournament_announcements where id = p_id for update;
+  if not found then raise exception 'not_found'; end if;
+  if not public.is_admin() and not public.ta_staff_of_all(a.tournament_ids) then raise exception 'forbidden'; end if;
+  if char_length(v_title) < 3 or char_length(v_title) > 120 or char_length(v_body) > 2000
+     or (v_link is not null and (char_length(v_link) > 300 or v_link !~ '^https://[^[:space:]<>"]+$')) then
+    raise exception 'invalid';
+  end if;
+  update public.tournament_announcements
+     set title = v_title, body = v_body, link_url = v_link, pinned = coalesce(p_pinned, false),
+         edited_at = case when a.title is distinct from v_title or a.body is distinct from v_body or a.link_url is distinct from v_link then now() else a.edited_at end
+   where id = p_id;
+end $$;
+revoke all on function public.tournament_announcement_edit(bigint, text, text, text, boolean) from public, anon;
+grant execute on function public.tournament_announcement_edit(bigint, text, text, text, boolean) to authenticated;
+
+create or replace function public.tournament_announcement_delete(p_id bigint)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  a public.tournament_announcements%rowtype;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into a from public.tournament_announcements where id = p_id for update;
+  if not found then raise exception 'not_found'; end if;
+  if not public.is_admin() and not public.ta_staff_of_all(a.tournament_ids) then raise exception 'forbidden'; end if;
+  delete from public.notifications where kind = 'tournament_announcement' and event_key = 'announcement:' || p_id and read_at is null;
+  delete from public.tournament_announcements where id = p_id;
+end $$;
+revoke all on function public.tournament_announcement_delete(bigint) from public, anon;
+grant execute on function public.tournament_announcement_delete(bigint) to authenticated;
+
+-- =====================================================================================================
+-- ===== 28/11/2026: CHIAMATA DELL'ARBITRO =====
+-- Richiesta di Pierluigi del 28/11/2026, durante l'Harvest Bowl: «riusciamo ad aggiungere un tasto per chiamare i
+-- giudici?». Dalla stanza della partita uno dei due giocatori chiama un arbitro, con una nota breve facoltativa (fino a
+-- 200 caratteri); la chiamata compare in cima alla coda «Da sistemare» della gestione del torneo, dove organizzatore,
+-- arbitri e admin la segnano come gestita. Una riga per partita: finché la chiamata è aperta non si ripete prima di
+-- 3 minuti (JUDGE_CALL_REPEAT_MINUTES di src/lib/tournament/judgeCall.ts). Nessun client legge o scrive la tabella:
+-- passa tutto dalle funzioni qui sotto. Il sito regge senza questo blocco (letture vuote, tasto con l'errore generico).
+-- Idempotente: si può lanciare più volte.
+create table if not exists public.tournament_judge_calls (
+  match_id uuid primary key references public.tournament_matches(id) on delete cascade,
+  tournament_id uuid not null references public.tournaments(id) on delete cascade,
+  called_by uuid references public.profiles(id) on delete set null,
+  note text check (note is null or char_length(note) <= 200),
+  called_at timestamptz not null default now(),
+  handled_at timestamptz,
+  handled_by uuid references public.profiles(id) on delete set null
+);
+create index if not exists tournament_judge_calls_open_idx on public.tournament_judge_calls (tournament_id) where handled_at is null;
+alter table public.tournament_judge_calls enable row level security;
+revoke all on table public.tournament_judge_calls from public, anon, authenticated;
+
+-- Chiamata: solo uno dei due giocatori della partita, solo a torneo in corso.
+create or replace function public.judge_call(mid uuid, p_note text)
+returns timestamptz language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  v_status text;
+  c public.tournament_judge_calls%rowtype;
+  v_note text := nullif(left(btrim(regexp_replace(coalesce(p_note, ''), '\s+', ' ', 'g')), 200), '');
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into m from public.tournament_matches where id = mid;
+  if not found then raise exception 'not_found'; end if;
+  if auth.uid() is distinct from m.player_a and auth.uid() is distinct from m.player_b then raise exception 'forbidden'; end if;
+  select t.status into v_status from public.tournaments t where t.id = m.tournament_id;
+  if v_status is distinct from 'running' then raise exception 'not_running'; end if;
+  select * into c from public.tournament_judge_calls where match_id = mid for update;
+  if found and c.handled_at is null and c.called_at > now() - interval '3 minutes' then raise exception 'judge_call_recent'; end if;
+  insert into public.tournament_judge_calls (match_id, tournament_id, called_by, note, called_at, handled_at, handled_by)
+  values (mid, m.tournament_id, auth.uid(), v_note, now(), null, null)
+  on conflict (match_id) do update
+    set called_by = excluded.called_by, note = excluded.note, called_at = excluded.called_at, handled_at = null, handled_by = null;
+  return now();
+end $$;
+revoke all on function public.judge_call(uuid, text) from public, anon;
+grant execute on function public.judge_call(uuid, text) to authenticated;
+
+-- Chiusura: organizzatore, arbitri e admin (is_tournament_staff).
+create or replace function public.judge_call_close(mid uuid)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare c public.tournament_judge_calls%rowtype;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into c from public.tournament_judge_calls where match_id = mid for update;
+  if not found then raise exception 'not_found'; end if;
+  if not public.is_tournament_staff(c.tournament_id) then raise exception 'forbidden'; end if;
+  update public.tournament_judge_calls set handled_at = coalesce(handled_at, now()), handled_by = coalesce(handled_by, auth.uid()) where match_id = mid;
+end $$;
+revoke all on function public.judge_call_close(uuid) from public, anon;
+grant execute on function public.judge_call_close(uuid) to authenticated;
+
+-- La chiamata di una partita, per i due giocatori e lo staff del torneo.
+create or replace function public.match_judge_call(mid uuid)
+returns table (called_at timestamptz, note text, handled_at timestamptz, caller uuid)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select c.called_at, c.note, c.handled_at, c.called_by
+  from public.tournament_judge_calls c
+  join public.tournament_matches m on m.id = c.match_id
+  where c.match_id = mid and auth.uid() is not null
+    and (m.player_a = auth.uid() or m.player_b = auth.uid() or public.is_tournament_staff(m.tournament_id));
+$$;
+revoke all on function public.match_judge_call(uuid) from public, anon;
+grant execute on function public.match_judge_call(uuid) to authenticated;
+
+-- Le chiamate aperte di un torneo, per la coda «Da sistemare» (solo lo staff del torneo).
+create or replace function public.tournament_judge_calls_open(tid uuid)
+returns table (match_id uuid, called_at timestamptz, note text, caller uuid)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select c.match_id, c.called_at, c.note, c.called_by
+  from public.tournament_judge_calls c
+  where c.tournament_id = tid and c.handled_at is null and public.is_tournament_staff(tid)
+  order by c.called_at;
+$$;
+revoke all on function public.tournament_judge_calls_open(uuid) from public, anon;
+grant execute on function public.tournament_judge_calls_open(uuid) to authenticated;
+
+comment on table public.tournament_judge_calls is 'Chiamate dell''arbitro dalla stanza della partita (28/11/2026): una riga per partita, scritta solo da judge_call e judge_call_close.';

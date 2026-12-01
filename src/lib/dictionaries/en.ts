@@ -19,6 +19,7 @@ export const en = {
     locations: "Locations",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "Market",
+    marketTracker: "Market tracker",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "reserved",
     analytics: "Analytics",
@@ -134,7 +135,7 @@ export const en = {
     stats: "Stats",
     unknownStats: "stats not yet published",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "Stats as of the patch of 4 November 2026: the 130 cards of the game's collection were checked in the game on 11 November 2026, on Early Access version 0.8.2, and balance changes come from the official patch notes.",
+    asOf: "Stats as of the patch of 23 November 2026: the 130 cards of the game's collection were checked in the game on 25 November 2026, on Early Access version 0.8.2, and balance changes come from the official patch notes.",
     alignment: "Alignment",
     good: "Good",
     evil: "Evil",
@@ -290,7 +291,7 @@ export const en = {
     legendNote: "Legendary cards lead a deck: one per deck, marked with the star. Sagas are OriginsMeta's own grouping by source legend; the game does not expose them.",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "Costs, stats, rarities, alignments and texts of the playable cards were checked in the game on 11 November 2026, in English, Italian, Spanish, French, Portuguese, German, Russian and Simplified Chinese; balance changes come from the official patch notes. Created and removed cards are not in the game's collection, so they have not been checked in the game; the text of created cards is the one in the game's files. Card text © Koin Games. Sagas, origin notes and the text of removed cards in languages other than English are by OriginsMeta.",
+      "Costs, stats, rarities, alignments and texts of the playable cards were checked in the game on 25 November 2026, in English, Italian, Spanish, French, Portuguese, German, Russian and Simplified Chinese; balance changes come from the official patch notes. Created and removed cards are not in the game's collection, so they have not been checked in the game; the text of created cards is the one in the game's files. Card text © Koin Games. Sagas, origin notes and the text of removed cards in languages other than English are by OriginsMeta.",
     detailKicker: "Card",
     collectible: "Collectible card",
     changesTitle: "Balance history",
@@ -371,8 +372,8 @@ export const en = {
        del 25/09/2026), senza "decks" e "cards", che sono di /decks e /cards (revisione dell'Ondata 1) */
     title: "Origins TCG tier list",
     metaTitle: "Origins TCG tier list and meta",
-    intro: "Decks, Legendaries and base cards. OriginsMeta's first tier list, of 9 November 2026, ranks the Legendaries: win rates on the current patch, counting both sides of every game recorded with OriginsMeta Tracker, adjusted by the Crimson Cup. Decks and base cards come next; meanwhile, the live rankings.",
-    description: "Origins TCG tier list (Koin Games), 9 Nov 2026: the Legendaries ranked S to D from win rates on the current patch and the Crimson Cup, plus live rankings.",
+    intro: "Decks, Legendaries and base cards, patch by patch. Legendaries start from OriginsMeta's first tier list, of 9 November 2026: the patch win rates, counting both sides of every game recorded with OriginsMeta Tracker, adjusted with the Crimson Cup; the same rule follows the later patches. Base cards have tiers since 27 November 2026: the win rate of the decks that run them, against the patch average. Decks come next; meanwhile, the live rankings.",
+    description: "Origins TCG tier list (Koin Games): Legendaries and base cards from S to D, patch by patch, from OriginsMeta Tracker win rates and the Crimson Cup.",
     /* testo dei link verso /tier-list e /decks dalle pagine vicine (community, più giocate); la classifica non c'è ancora
        e il testo non la promette (revisione dell'Ondata 1) */
     mainText: "The tier list and the live rankings:",
@@ -389,6 +390,7 @@ export const en = {
       "Legendaries: the win rate on the current patch from the games recorded with OriginsMeta Tracker, counting both sides of every game where the opposing Legendary is known.",
       "S if it stays above 50% even at the low end of the 95% interval; A from 50%, B from 45%, C from 40%, D below. Under 100 games: not ranked.",
       "The Crimson Cup moves a Legendary up one tier if it was banned in at least 30% of its matches and reached the finals, unless its card changed afterwards. Every change is dated and explained in a news article.",
+      "Base cards: the win rate of the decks that run them, against the average of all games recorded in the same patch (the Tracker only knows the recorder's deck well). S if the low end of the 95% interval is above the average, A from the average, B down to 5 points below, C down to 10 below, D further down.",
     ],
     tiers: {
       S: "Defines the meta",
@@ -434,7 +436,7 @@ export const en = {
     lineStatus: "Status",
     lineMeasure: "Measure",
     officialSourceText: "win rates on the current patch (Analytics, both sides of every game) and the official Crimson Cup numbers",
-    officialStatusText: "Legendaries ranked on 9 Nov 2026; decks and base cards next",
+    officialStatusText: "Legendaries since 9 Nov 2026, base cards since 27 Nov 2026; decks next",
     officialEmpty: "OriginsMeta tiers come only from tournament results. As of 9 November 2026, the live rankings are:",
     meanwhileDecks: "Meanwhile: the community's best-rated decks",
     meanwhileLegendaries: "Meanwhile: the Legendaries in the most published decks",
@@ -1826,8 +1828,7 @@ export const en = {
       no_show_too_early: "It's too early: wait until the no-show time is over.",
       opponent_present: "Your opponent is here (opened the room, wrote in the chat or reported): no forfeit.",
       already_staff: "This user already manages the tournament.",
-      judge_is_player: "A judge can't play in the same tournament.",
-      too_many_judges: "At most 10 judges per tournament.",
+      too_many_judges: "At most 20 judges per tournament.",
       finalBestOf: "Pick the final's length.",
       noShow: "No-show: from 5 to 60 minutes, or empty.",
     },

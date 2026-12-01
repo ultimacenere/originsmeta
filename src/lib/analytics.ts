@@ -37,7 +37,8 @@
  *     deck_complete       il mazzo del builder arriva a 25 carte, una volta per    placement
  *                         casella e per scheda (di nuovo solo dopo "Svuota mazzo")
  *   ★ game_code_copy      copia RIUSCITA del codice del gioco (KGBLDC…)           placement (builder | tournament_builder |
- *                                                                                 deck_page | deck_header | decks_list)
+ *                                                                                 deck_page | deck_header | decks_list | profile |
+ *                                                                                 analytics)
  *     copy_nudge_view     dopo una copia del codice del gioco, il riquadro "entra   placement (dove si è copiato: quello di
  *                         nel Discord / segui l'autore" (CopyNudge, 09/11/2026;     game_code_copy)
  *                         al massimo una volta al giorno per browser)
@@ -142,6 +143,10 @@
  *                         di una scheda carta (27/10/2026; card dal 02/11/2026;
  *                         le visite alla landing sono le pagine viste
  *                         di /xx/kickstarter)
+ *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider)
+ *                         home, verso omnimeta.shop/login (28/11/2026)
+ *     site_switch         clic su un altro sito del network nella tendina del logo site (id di SITES in siteSwitcher.ts:
+ *                         (SiteSwitcher, 01/12/2026)                              forevermeta, guildrunmeta, d5meta)
  *     creator_apply_click clic su "Chiedi il ruolo Creator" della pagina      placement (hero | join | twitch: il passo
  *                         /for-creators (30/10/2026; apre la casella dello staff     zero della pagina /twitch, 12/11/2026)
  *                         con la richiesta già scritta: il messaggio inviato è message_sent)
@@ -175,12 +180,15 @@
  *                                                                                 limit | too_many | closed | …)
  *     event_redeem_signin   "Accedi e riscatta": verso l'accesso con il codice     placement
  *                         tenuto nel browser
+ *     steam_new_choice      primo accesso con Steam senza un account collegato     choice (create: "Crea l'account con
+ *                         (18/11/2026, src/lib/steam/firstLogin.ts): la scelta    Steam" | existing: Discord o email da
+ *                         fatta sulla pagina di accesso                           "Ho già un account")
  *
  * Per vedere i parametri nei rapporti di GA4 vanno registrati in Amministrazione → Definizioni personalizzate, tutti
  * con ambito "evento" (method e search_term GA4 li ha già):
  *   - dimensioni personalizzate: lang, locale, placement, target, server, cta, legendary, source, kind, stars, score,
  *     vote_type, search_area, destination, section, tier_source, card, visibility, deck_mode, guide_lang, comic_lang, provider,
- *     host, tool, format, category, tournament;
+ *     host, tool, format, category, tournament, choice;
  *   - metriche personalizzate (numeri da sommare, unità "standard"): results, size, sources, cards.
  * `lang` va a GA4 con ogni evento (dal percorso); `locale` è il parametro dei tre eventi nati con a9400e8 e resta per
  * non rompere i rapporti già impostati: hanno lo stesso valore.
@@ -284,7 +292,7 @@ export type EventParams = {
   message_read: { placement: "account" | "staff_area" };
   follow: { placement: "profile" | "deck_page" | "guide_page" | "comic_page" };
   unfollow: { placement: "profile" | "deck_page" | "guide_page" | "comic_page" | "account" };
-  notification_open: { kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" };
+  notification_open: { kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement" };
   faq_ask: { sources: number };
   steam_click: { target: string; placement: string; cta: string };
   discord_click: { server: DiscordServer; placement: string; cta: string };
@@ -310,6 +318,8 @@ export type EventParams = {
   analytics_download: { placement: "top" | "install" | "twitch" };
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
+  shop_click: { placement: "slider" };
+  site_switch: { site: string };
   creator_apply_click: { placement: string };
   creator_kit_download: { file: string; placement: string };
   for_creators_open: { placement: ForCreatorsPlacement };
@@ -317,6 +327,7 @@ export type EventParams = {
   tournament_promo_view: { tournament: string };
   tournament_promo_click: { tournament: string };
   tournament_promo_close: { tournament: string; method: "close" | "later" | "esc" | "backdrop" };
+  steam_new_choice: { choice: "create" | "existing" };
   event_channel_click: { placement: "clock" | "talent"; channel: string };
   event_code_redeem: { result: string };
   event_redeem_signin: { placement: string };
@@ -380,6 +391,8 @@ export const VERCEL_PROPS = {
   analytics_download: ["placement"],
   kickstarter_click: ["placement"],
   kickstarter_landing_open: ["placement"],
+  shop_click: ["placement"],
+  site_switch: ["site"],
   creator_apply_click: ["placement"],
   creator_kit_download: ["file", "placement"],
   for_creators_open: ["placement"],
@@ -387,6 +400,7 @@ export const VERCEL_PROPS = {
   tournament_promo_view: ["tournament"],
   tournament_promo_click: ["tournament"],
   tournament_promo_close: ["method", "tournament"],
+  steam_new_choice: ["choice"],
   event_channel_click: ["placement", "channel"],
   event_code_redeem: ["result"],
   event_redeem_signin: ["placement"],

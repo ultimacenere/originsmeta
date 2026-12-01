@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { href, formatDate, formatDateShort, type Locale } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
 import { latestPatch, movers, patchLabel, patches, type ChangeKind } from "@/lib/data/cards";
@@ -24,7 +24,7 @@ import { changeLabel } from "@/lib/linkLabels";
 import { supabaseEnabled } from "@/lib/supabase/env";
 import { COMMUNITY_MIN_LISTS } from "@/lib/tierstats";
 import { TierInvite } from "@/components/TierInvite";
-import { listPublishedComics } from "@/lib/community/comicQueries";
+import { homeComics } from "@/lib/community/communityPageCache";
 import { comicFeedCards, mergeFeed, splitHomeFeed, type ComicFeedCard } from "@/lib/community/comics";
 import { fillLabel } from "@/lib/community/deckQuality";
 import { authorName } from "@/lib/community/util";
@@ -35,16 +35,89 @@ import { creatorVideoLabels } from "@/lib/creatorVideoLabels";
 import { videoLabels } from "@/lib/videoLabels";
 import { CreatorVideoRail, type RailVideo } from "@/components/CreatorVideoRail";
 import { kickstarterPromoActive, kickstarterSliderPinned } from "@/lib/kickstarter";
+import { SHOP_URL, shopSlideLabels } from "@/lib/shopSlide";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
+import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 import { KickstarterBar } from "@/components/KickstarterBar";
+import { eventPath } from "@/lib/event/links";
+
+/** Fino a quando la slide dell'Attrix Showmatch sta nella home (16/11/2026: fino alla fine del 22/11, ora italiana). */
+const ATTRIX_SLIDE_UNTIL = Date.parse("2026-11-23T00:00:00+01:00");
+
+/**
+ * Slide dell'Attrix Showmatch dopo la diretta (16/11/2026, Pierluigi: "Congratulazioni a tutti i 120 vincitori del
+ * giveaway / Hai vinto una busta di carte?? riscatta il codice qua!! con il link. Fallo in tutte le lingue!", poi "vai
+ * 110 pacchetti, domani facciamo il giveaway nostro": i codici dati agli streamer sono 110, i 15 dell'estrazione di
+ * OriginsMeta vengono dopo). In tutte le lingue; il tasto porta al riquadro del riscatto (#codice) della pagina
+ * dell'evento, che esiste solo in italiano.
+ */
+const ATTRIX_SLIDE: Record<Locale, Omit<Slide, "src" | "href">> = {
+  it: {
+    kicker: "Attrix Showmatch · 16 novembre",
+    title: "Congratulazioni a tutti i 110 vincitori del giveaway!",
+    text: "Hai vinto una busta di carte? Riscatta qui il tuo codice!",
+    cta: "Riscatta il codice",
+    alt: "Illustrazione ufficiale di Origins TCG: personaggi del gioco giocano a carte ai tavoli di un locale, The Club, con un grande acquario sullo sfondo.",
+  },
+  en: {
+    kicker: "Attrix Showmatch · 16 November",
+    title: "Congratulations to all 110 giveaway winners!",
+    text: "Did you win a card pack? Redeem your code here!",
+    cta: "Redeem your code",
+    alt: "Official Origins TCG artwork: game characters playing cards at the tables of a club, The Club, with a large aquarium in the background.",
+  },
+  es: {
+    kicker: "Attrix Showmatch · 16 de noviembre",
+    title: "¡Enhorabuena a los 110 ganadores del sorteo!",
+    text: "¿Has ganado un sobre de cartas? ¡Canjea tu código aquí!",
+    cta: "Canjear el código",
+    alt: "Ilustración oficial de Origins TCG: personajes del juego juegan a las cartas en las mesas de un local, The Club, con un gran acuario al fondo.",
+  },
+  fr: {
+    kicker: "Attrix Showmatch · 16 novembre",
+    title: "Félicitations aux 110 gagnants du giveaway !",
+    text: "Vous avez gagné un booster de cartes ? Échangez votre code ici !",
+    cta: "Échanger le code",
+    alt: "Illustration officielle d’Origins TCG : des personnages du jeu jouent aux cartes aux tables d’un club, The Club, avec un grand aquarium en arrière-plan.",
+  },
+  pt: {
+    kicker: "Attrix Showmatch · 16 de novembro",
+    title: "Parabéns aos 110 vencedores do sorteio!",
+    text: "Você ganhou um pacote de cartas? Resgate seu código aqui!",
+    cta: "Resgatar o código",
+    alt: "Ilustração oficial de Origins TCG: personagens do jogo jogam cartas nas mesas de um clube, The Club, com um grande aquário ao fundo.",
+  },
+  de: {
+    kicker: "Attrix Showmatch · 16. November",
+    title: "Glückwunsch an alle 110 Gewinner des Giveaways!",
+    text: "Du hast ein Kartenpack gewonnen? Löse deinen Code hier ein!",
+    cta: "Code einlösen",
+    alt: "Offizielle Illustration von Origins TCG: Figuren aus dem Spiel spielen Karten an den Tischen eines Clubs, The Club, mit einem großen Aquarium im Hintergrund.",
+  },
+  ru: {
+    kicker: "Attrix Showmatch · 16 ноября",
+    title: "Поздравляем всех 110 победителей розыгрыша!",
+    text: "Вы выиграли набор карт? Активируйте код здесь!",
+    cta: "Активировать код",
+    alt: "Официальная иллюстрация Origins TCG: персонажи игры играют в карты за столиками клуба The Club, на заднем плане — большой аквариум.",
+  },
+  "zh-cn": {
+    kicker: "Attrix Showmatch · 11 月 16 日",
+    title: "恭喜全部 110 位抽奖获奖者！",
+    text: "你赢得了一包卡牌吗？在这里兑换你的代码！",
+    cta: "兑换代码",
+    alt: "Origins TCG 官方插画：游戏角色在一家名为 The Club 的俱乐部里围桌打牌，背景是一个巨大的水族箱。",
+  },
+};
 
 /**
  * Dal 29/09/2026 (pacchetto FUMETTI, Pierluigi: i fumetti di Vega "come news") le news in evidenza e la bacheca mostrano
- * anche i fumetti dei creator, che stanno nel database: la home è in ISR (ogni 5 minuti, e le Server Action dei fumetti
+ * anche i fumetti dei creator, che stanno nel database: la home è in ISR (ogni 30 minuti dal 14/11/2026, prima 5 sulla
+ * carta e 1 di fatto per la fetch dei fumetti a 60 s, vedi `HOME_REVALIDATE` in communityPageCache.ts; le Server Action dei fumetti
  * la rinnovano subito). Un errore del database lancia e resta la pagina di prima; con la community spenta o la tabella
  * che non c'è, solo le news del sito come prima.
  */
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale, dict } = await resolveLocale(params);
@@ -179,7 +252,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
   const economyGuide = getGuide(locale, "collector-economy");
   // News del sito e fumetti in un solo elenco, dal più recente (mergeFeed in comics.ts): tre in evidenza, con al massimo
   // un fumetto (splitHomeFeed, 19/10/2026), e sei in bacheca
-  const feed = mergeFeed(newsInLocale(locale), comicFeedCards(await listPublishedComics(9), locale, supabaseUrl, authorName));
+  const feed = mergeFeed(newsInLocale(locale), comicFeedCards(await homeComics(9), locale, supabaseUrl, authorName));
   const { featured, board } = splitHomeFeed(feed);
   const C = comicLabels[locale];
   // Video dei creator sotto le news in evidenza (08/10/2026): dai feed YouTube dei profili vetrina, cache di mezz'ora
@@ -206,19 +279,29 @@ export default async function Home({ params }: { params: LocaleParams }) {
   const sl = d.home.slides;
   const mv = d.home.moves;
   // Testo alternativo delle slide: sta nel dizionario (campo `alt`), così segue la lingua della pagina.
-  const ks = kickstarterLabels[locale].slide;
   const ksBar = kickstarterLabels[locale].bar;
   const now = new Date();
   const kickstarterPromo = kickstarterPromoActive(now);
-  // Dal 27/10/2026 lo slider resta fermo sulla prima slide, quella del Kickstarter (KICKSTARTER_SLIDER_PINNED_UNTIL)
+  // Dal 27/10/2026 lo slider stava fermo sulla slide del Kickstarter (KICKSTARTER_SLIDER_PINNED_UNTIL); dal 28/11/2026 gira,
+  // ma solo fra la Alpha e OmniMeta Shop, in quest'ordine (Pierluigi: "facciamo girare quello e quello dell'alpha").
   const sliderPinned = kickstarterSliderPinned(now);
-  const slides: Slide[] = [
-    // Prima slide dal 26/10/2026, finché dura la promozione (KICKSTARTER_PROMO_UNTIL): il Kickstarter della Alpha Edition,
-    // verso la landing /kickstarter (Tim Jooste di Koin, 26/10/2026: "make it the front page of Origins Meta"). Immagine:
-    // la key art di Goldi del media kit, l'eroina della copertina dei pacchetti di Myths & Legends.
-    ...(kickstarterPromo
-      ? [{ src: "/media/keyart-goldi.webp", alt: ks.alt, kicker: ks.kicker, title: ks.title, text: ks.text, cta: ks.cta, href: href(locale, "/kickstarter"), event: "kickstarter_landing_open" }]
-      : []),
+  // OmniMeta Shop (28/11/2026): sito a parte, acquisti non ancora aperti (testi e immagine in src/lib/shopSlide.ts)
+  const shop = shopSlideLabels[locale];
+  const shopSlide: Slide = { src: "/media/omnimeta-shop-slide.webp", ...shop, href: SHOP_URL, outbound: true, ownImage: true, event: "shop_click" };
+  const hs = harvestStatsLabels[locale].slide;
+  const harvestSlide: Slide = { src: "/media/news-harvest-bowl-final-day.webp", alt: hs.alt, kicker: hs.kicker, title: hs.title, text: hs.text, cta: hs.cta, href: href(locale, "/analytics/harvest-bowl") };
+  const allSlides: Slide[] = [
+    // Attrix Showmatch (16/11/2026, a diretta in corso; Pierluigi: "SUBITO LINK IN HOME NELLO SLIDER!"): prima slide della
+    // home italiana fino al 23/11 (l'evento e la sua pagina sono solo in italiano), anche con lo slider fermo sulla prima.
+    // Immagine: l'illustrazione ufficiale "The Club" del media kit (contenuto, mai design).
+    // Dopo la diretta (stessa sera) in tutte le lingue, con il messaggio ai vincitori (ATTRIX_SLIDE).
+    ...(now.getTime() < ATTRIX_SLIDE_UNTIL ? [{ src: "/media/art-the-club.webp", ...ATTRIX_SLIDE[locale], href: `${eventPath("attrix-showmatch")}#codice` }] : []),
+    // Prima slide dal 30/11/2026 (Pierluigi: "rimuovi lo slider del kickstarter e sostituiscilo con uno slide che porta alla
+    // pagina delle statistiche"): le statistiche dell'Harvest Bowl, /analytics/harvest-bowl. Immagine: la copertina della news
+    // sulla giornata finale. Dal 26/10 al 30/11/2026 qui c'era la slide del Kickstarter della Alpha Edition (keyart-goldi,
+    // verso /kickstarter); la barra del Kickstarter sotto lo slider resta finché dura la promozione.
+    harvestSlide,
+    shopSlide,
     // Prima slide dal 12/10/2026 al 26/10/2026: OriginsMeta Tracker 0.4.0 per tutti, verso la pagina dell'app. Immagine: uno screenshot
     // dell'app sopra una partita (contenuto, mai design; è la copertina della news upgrade-meta-1011, qui non è una news). È nostra: niente credito "Immagini ufficiali © Koin Games" (`ownImage`, 12/10/2026).
     { src: "/media/analytics/tracker-cover.webp", ...sl.tracker, href: href(locale, "/tracker"), ownImage: true },
@@ -232,6 +315,9 @@ export default async function Home({ params }: { params: LocaleParams }) {
     { src: "/media/ls-real-collecting.webp", ...sl.realCollecting, href: href(locale, "/guides/collector-economy") },
     { src: "/media/ls-collect-them-all.webp", ...sl.collectAll, href: href(locale, "/cards") },
   ];
+  // Finché dura la promozione della Alpha lo slider gira su due slide: dal 30/11/2026 le statistiche dell'Harvest Bowl (al posto
+  // della Alpha) e lo shop; dopo, tutte
+  const slides = sliderPinned ? allSlides.filter((s) => s === harvestSlide || s === shopSlide) : allSlides;
   /* Le tre mosse che fanno crescere il sito: un verbo, una riga, un link (UX-1 del 21/09/2026) */
   const moves = [
     { id: "build", ...mv.build, cta: d.home.decksCta, to: "/deck-builder" },
@@ -282,7 +368,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
       {/* Quando il canale ufficiale di Origins TCG è in diretta su Twitch, al posto dello slider c'è la diretta (18/10/2026,
           OfficialLiveHero: lo decide il browser con /api/live, la home resta ISR e nell'HTML c'è sempre lo slider) */}
       <OfficialLiveHero locale={locale} labels={officialLiveLabels[locale]} playerLabels={creatorLabels[locale].liveNow.page} privacyHref={`${href(locale, "/privacy")}#video`}>
-        <HeroSlider slides={slides} labels={d.home.slider} interval={4500} autoplay={!sliderPinned} />
+        <HeroSlider slides={slides} labels={d.home.slider} interval={4500} />
       </OfficialLiveHero>
       {/* La barra del Kickstarter della Alpha Edition: in home sotto lo slider, non sopra il menu (Pierluigi, 27/10/2026) */}
       {kickstarterPromo ? (

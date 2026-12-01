@@ -21,6 +21,7 @@ export const it: Dictionary = {
     locations: "Luoghi",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "Mercato",
+    marketTracker: "Market tracker",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "riservato",
     analytics: "Analytics",
@@ -132,7 +133,7 @@ export const it: Dictionary = {
     updated: "Aggiornato",
     stats: "Statistiche",
     unknownStats: "statistiche non ancora pubblicate",
-    asOf: "Statistiche alla patch del 4 novembre 2026: le 130 carte della collezione del gioco sono state verificate nel gioco l'11 novembre 2026, sulla versione 0.8.2 dell'Accesso anticipato, e i bilanciamenti vengono dalle patch notes ufficiali.",
+    asOf: "Statistiche alla patch del 23 novembre 2026: le 130 carte della collezione del gioco sono state verificate nel gioco il 25 novembre 2026, sulla versione 0.8.2 dell'Accesso anticipato, e i bilanciamenti vengono dalle patch notes ufficiali.",
     alignment: "Allineamento",
     good: "Good",
     evil: "Evil",
@@ -286,7 +287,7 @@ export const it: Dictionary = {
     countRemoved: "rimosse nelle build precedenti",
     legendNote: "Le carte Leggendarie guidano il mazzo: una per mazzo, segnate con la stella. Le saghe sono una classificazione di OriginsMeta per leggenda d'origine; il gioco non le espone.",
     sourceNote:
-      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco l'11 novembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
+      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco il 25 novembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
     detailKicker: "Carta",
     collectible: "Carta da collezione",
     changesTitle: "Storico bilanciamenti",
@@ -365,8 +366,8 @@ export const it: Dictionary = {
        del 25/09/2026), senza "mazzi" e "carte", che sono di /decks e /cards (revisione dell'Ondata 1) */
     title: "Tier list di Origins TCG",
     metaTitle: "Tier list e meta di Origins TCG",
-    intro: "Mazzi, Leggendarie e carte base. La prima tier list di OriginsMeta, del 9 novembre 2026, classifica le Leggendarie: i win rate della patch in corso, contando i due lati di ogni partita registrata con OriginsMeta Tracker, corretti con la Crimson Cup. Mazzi e carte base arrivano dopo; intanto, le classifiche vive.",
-    description: "Tier list di Origins TCG (Koin Games), 9 nov 2026: le Leggendarie da S a D dai win rate della patch in corso e dalla Crimson Cup, più le classifiche vive.",
+    intro: "Mazzi, Leggendarie e carte base, patch dopo patch. Le Leggendarie partono dalla prima tier list di OriginsMeta, del 9 novembre 2026: i win rate della patch, contando i due lati di ogni partita registrata con OriginsMeta Tracker, corretti con la Crimson Cup; la stessa regola segue le patch dopo. Le carte base hanno fasce dal 27 novembre 2026: il win rate dei mazzi che le contengono, contro la media della patch. I mazzi arrivano dopo; intanto, le classifiche vive.",
+    description: "Tier list di Origins TCG (Koin Games): Leggendarie e carte base da S a D patch dopo patch, dai win rate di OriginsMeta Tracker e dalla Crimson Cup.",
     /* testo dei link verso /tier-list e /decks dalle pagine vicine (community, più giocate); la classifica non c'è ancora
        e il testo non la promette (revisione dell'Ondata 1) */
     mainText: "La tier list e le classifiche vive:",
@@ -383,6 +384,7 @@ export const it: Dictionary = {
       "Leggendarie: il win rate della patch in corso dalle partite registrate con OriginsMeta Tracker, contando i due lati di ogni partita in cui la Leggendaria avversaria è nota.",
       "S se resta sopra il 50% anche nel bordo basso dell'intervallo al 95%; A dal 50%, B dal 45%, C dal 40%, D sotto. Sotto le 100 partite: non classificata.",
       "La Crimson Cup alza una Leggendaria di una fascia se è stata bannata in almeno il 30% delle sue partite ed è arrivata alle finali, a meno che la carta sia cambiata dopo. Ogni spostamento è datato e spiegato in una news.",
+      "Carte base: il win rate dei mazzi che le contengono, contro la media di tutte le partite registrate nella stessa patch (il Tracker conosce bene solo il mazzo di chi registra). S se il bordo basso dell'intervallo al 95% sta sopra la media, A dalla media, B fino a 5 punti sotto, C fino a 10 sotto, D più in basso.",
     ],
     tiers: {
       S: "Definisce il meta",
@@ -428,7 +430,7 @@ export const it: Dictionary = {
     lineStatus: "Stato",
     lineMeasure: "Misura",
     officialSourceText: "win rate della patch in corso (Analytics, i due lati di ogni partita) e numeri ufficiali della Crimson Cup",
-    officialStatusText: "Leggendarie classificate il 9 nov 2026; mazzi e carte base dopo",
+    officialStatusText: "Leggendarie dal 9 nov 2026, carte base dal 27 nov 2026; mazzi dopo",
     officialEmpty: "Le fasce di OriginsMeta nascono solo dai risultati dei tornei. Al 9 novembre 2026 le classifiche vive sono:",
     meanwhileDecks: "Intanto: i mazzi più votati dalla community",
     meanwhileLegendaries: "Intanto: le Leggendarie nei mazzi più pubblicati",
@@ -1808,8 +1810,7 @@ export const it: Dictionary = {
       no_show_too_early: "È presto: aspetta che passi il tempo di assenza.",
       opponent_present: "L'avversario è presente (ha aperto la stanza, scritto in chat o refertato): niente tavolino.",
       already_staff: "Questo utente gestisce già il torneo.",
-      judge_is_player: "Un arbitro non può giocare nello stesso torneo.",
-      too_many_judges: "Al massimo 10 arbitri per torneo.",
+      too_many_judges: "Al massimo 20 arbitri per torneo.",
       finalBestOf: "Scegli la durata della finale.",
       noShow: "Assenza: da 5 a 60 minuti, oppure vuoto.",
     },

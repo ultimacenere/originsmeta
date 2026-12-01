@@ -2,18 +2,21 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { SteamButton } from "./SteamButton";
 
 export type Slide = {
   src: string;
   alt: string;
-  kicker: string;
+  /** riga sopra il titolo; facoltativa: la slide dello shop (28/11/2026) non ce l'ha, come vuole la grafica del 12/11 */
+  kicker?: string;
   title: string;
   text: string;
   href: string;
   /** link esterno (Steam): apre come <a>, altrimenti Link interno */
   external?: boolean;
+  /** link verso un altro sito che non è Steam (OmniMeta Shop, 28/11/2026): <a> con il tasto primario, nella stessa scheda */
+  outbound?: boolean;
   cta: string;
   /** immagine nostra (uno screenshot di OriginsMeta Tracker, 12/10/2026): niente credito "Immagini ufficiali © Koin Games" su questa slide */
   ownImage?: boolean;
@@ -236,7 +239,7 @@ export function HeroSlider({ slides, labels, interval = 4500, autoplay = true }:
                   aria-hidden={on ? undefined : true}
                   inert={!on}
                 >
-                  <p className="truncate text-[13px] font-bold text-mint">{s.kicker}</p>
+                  {s.kicker ? <p className="truncate text-[13px] font-bold text-mint">{s.kicker}</p> : null}
                   {/* Non è un titolo di sezione: l'unico H1 della pagina è quello (nascosto alla vista) in cima al main della home */}
                   <p className="mt-1 line-clamp-1 font-display text-xl font-extrabold leading-tight text-sky sm:line-clamp-2 sm:text-3xl">{s.title}</p>
                   <p className="mt-1 line-clamp-2 text-sm text-chalk-muted sm:line-clamp-none">{s.text}</p>
@@ -245,6 +248,10 @@ export function HeroSlider({ slides, labels, interval = 4500, autoplay = true }:
                       <SteamButton href={s.href} variant="green" size="sm">
                         {s.cta}
                       </SteamButton>
+                    ) : s.outbound ? (
+                      <a href={s.href} className="btn btn-primary text-xs" data-om-event={s.event} data-om-placement={s.event ? "slider" : undefined}>
+                        {s.cta}
+                      </a>
                     ) : (
                       // il link c'è nell'HTML di ogni slide, ma si precarica solo quando la slide è quella visibile
                       // con `event` il clic conta anche come quell'evento, con placement "slider" (lo stesso `section` di home_route)
@@ -265,7 +272,7 @@ export function HeroSlider({ slides, labels, interval = 4500, autoplay = true }:
           </div>
           {/* annuncio della slide scelta dall'utente (frecce, puntini, swipe), muto mentre la rotazione è automatica */}
           <p className="sr-only" aria-live={rotating ? "off" : "polite"} aria-atomic="true">
-            {announced ? `${slides[index].kicker}: ${slides[index].title}` : ""}
+            {announced ? [slides[index].kicker, slides[index].title].filter(Boolean).join(": ") : ""}
           </p>
           <div className="hidden items-center gap-3 sm:flex">
             {controls}

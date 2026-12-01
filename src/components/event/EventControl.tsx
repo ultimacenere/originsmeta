@@ -1,14 +1,15 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { addCodes, controlAction, createEvent, forgetWinners, loadControl, rotateControl, syncMods, type ControlOp } from "@/lib/event/actions";
+import { addCodes, controlAction, createEvent, forgetWinners, loadControl, rotateControl, streamerCodes, syncMods, type ControlOp, type StreamerCodes } from "@/lib/event/actions";
 import { deckByPlayer, drawOf, lastRound, roundComplete, spinsLeft, spinsOfDraw } from "@/lib/event/engine";
-import { formatRemaining, giveawayClock } from "@/lib/event/clock";
-import { emptyConfig, totalPacks } from "@/lib/event/config";
+import { formatRemaining, formatSlotMinutes, giveawayClock, leaderOf, slotGroups } from "@/lib/event/clock";
+import { emptyConfig, eventPacks, totalPacks } from "@/lib/event/config";
+import { formatCode } from "@/lib/event/codes";
 import { pct, standings } from "@/lib/event/swiss";
 import { eventLabels as L, fillEvent } from "@/lib/event/labels";
-import { eventPath, overlayPath } from "@/lib/event/links";
-import type { Assignment, ControlEvent } from "@/lib/event/types";
+import { eventPath, eventShortLink, overlayPath } from "@/lib/event/links";
+import type { Assignment, ControlEvent, EventConfig } from "@/lib/event/types";
 import { EventWheel } from "./EventWheel";
 import { ToolHead, ToolHero, ToolShell } from "./EventTool";
 
@@ -31,6 +32,132 @@ function tokenFromHash(): string | null {
 
 function errText(code: string): string {
   return (L.control.errors as Record<string, string>)[code] ?? fillEvent(L.control.error, { msg: code });
+}
+
+/**
+ * I codici di ogni streamer, da consegnare a mano (14/11/2026, nota della riunione: lo streamer fa l'estrazione con il
+ * suo bot e dà i codici in privato). Solo per lo staff: la regia lo mostra quando la configurazione ha `manualCodes`.
+ */
+function StreamerCodesPanel({ slug, config }: { slug: string; config: EventConfig }) {
+  const [busy, setBusy] = useState(false);
+  const [list, setList] = useState<StreamerCodes[] | null>(null);
+  const [free, setFree] = useState(0);
+  const [misplaced, setMisplaced] = useState(0);
+  const [msg, setMsg] = useState<string | null>(null);
+  // codici nascosti di default (16/11/2026, a diretta in corso; Pierluigi: "TASTO PER NASCONDERE I CODICI GENERATI"): la
+  // regia può essere a schermo; «Copia i codici» li copia lo stesso
+  const [showCodes, setShowCodes] = useState(false);
+  const run = useCallback(
+    async (prepare: boolean) => {
+      setBusy(true);
+      setMsg(null);
+      try {
+        let r = await streamerCodes(slug, prepare);
+        // passaggi cambiati (16/11/2026): i codici rimasti su quelli di prima si riallineano solo dopo la conferma
+        if (r.ok && prepare && r.misplaced > 0 && window.confirm(fillEvent(L.control.streamers.realignConfirm, { n: r.misplaced }))) {
+          r = await streamerCodes(slug, true, true);
+        }
+        if (r.ok) {
+          setList(r.streamers);
+          setFree(r.free);
+          setMisplaced(r.misplaced);
+          if (prepare && r.released > 0) setMsg(fillEvent(L.control.streamers.realigned, { n: r.released }));
+          else if (prepare && r.misplaced === 0) setMsg(L.control.streamers.prepared);
+        } else setMsg(errText(r.error));
+      } catch {
+        setMsg(errText("unavailable"));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [slug],
+  );
+  // si rilegge all'apertura e quando cambiano i passaggi (16/11/2026: con l'elenco letto sui passaggi di prima la regia
+  // andava in errore appena salvata una configurazione con meno slot)
+  const slotsKey = config.slots.map((s) => `${s.channel}:${s.packs}`).join(",");
+  /* eslint-disable react-hooks/set-state-in-effect -- lettura all'apertura e a passaggi cambiati (le altre le fanno i tasti) */
+  useEffect(() => {
+    void run(false);
+  }, [run, slotsKey]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const groups = slotGroups(config.slots);
+  const blockOf = (slot: number) => groups.findIndex((g) => g.includes(slot)) + 1;
+  const talentOf = (ch: string) => config.talent.find((t) => t.twitch === ch);
+  // gli slot dell'elenco che esistono ancora e sono di quel canale (l'elenco può essere di una lettura di prima)
+  const slotsOf = (s: StreamerCodes) => s.slots.filter((slot) => config.slots[slot]?.channel === s.channel);
+  const ready = (list ?? []).reduce((n, s) => n + s.codes.length, 0);
+  const message = (s: StreamerCodes) =>
+    [
+      fillEvent(L.control.streamers.messageHead, { name: config.name }),
+      ...slotsOf(s).flatMap((slot) => [
+        "",
+        fillEvent(L.control.streamers.block, { n: blockOf(slot), packs: config.slots[slot].packs }),
+        ...s.codes.filter((c) => c.slot === slot).map((c) => formatCode(c.code)),
+      ]),
+      "",
+      fillEvent(L.control.streamers.messageEnd, { url: `https://${eventShortLink(slug)}` }),
+    ].join("\n");
+
+  return (
+    <section className="ev-panel is-wide" aria-labelledby="ctl-streamers">
+      <ToolHead id="ctl-streamers" k={L.control.kickers.backstage}>
+        {L.control.streamers.title}
+      </ToolHead>
+      <p className="ev-tool-text">{L.control.streamers.intro}</p>
+      <div className="ev-cta">
+        <button type="button" className="btn btn-primary text-xs" disabled={busy} onClick={() => void run(true)}>
+          {L.control.streamers.prepare}
+        </button>
+        <button type="button" className="btn btn-ghost text-xs" disabled={busy} onClick={() => void run(false)}>
+          {L.control.streamers.refresh}
+        </button>
+        <button type="button" className="btn btn-ghost text-xs" aria-pressed={showCodes} onClick={() => setShowCodes((v) => !v)}>
+          {showCodes ? L.control.streamers.hideCodes : L.control.streamers.showCodes}
+        </button>
+      </div>
+      {list && !showCodes ? <p className="ev-note">{L.control.streamers.codesHidden}</p> : null}
+      <p role="status" className="ev-tool-status">
+        {busy ? "…" : msg}
+      </p>
+      {list ? <p className="ev-note">{fillEvent(L.control.streamers.total, { ready, packs: totalPacks(config.slots), free })}</p> : null}
+      {list && misplaced > 0 ? <p className="ev-note">{fillEvent(L.control.streamers.misplaced, { n: misplaced })}</p> : null}
+      {list && !ready ? <p className="ev-note">{L.control.streamers.none}</p> : null}
+      {list && ready ? (
+        <ul className="ev-list ev-list--two">
+          {list.map((s) => {
+            const t = talentOf(s.channel);
+            return (
+              <li key={s.channel} className="ev-streamer">
+                <span className="ev-list-name">{t?.name ?? s.channel}</span>
+                <span className="ev-list-sub">{fillEvent(L.control.streamers.count, { ready: s.codes.length, packs: s.packs, redeemed: s.codes.filter((c) => c.redeemed).length })}</span>
+                {t?.user ? (
+                  <a className="ev-list-sub underline" href={`/it/u/${t.user}`} target="_blank" rel="noopener noreferrer">
+                    {L.control.streamers.profile}
+                  </a>
+                ) : null}
+                <CopyLink text={message(s)} label={L.control.streamers.copy} />
+                {slotsOf(s).map((slot) => (
+                  <p key={slot} className="ev-streamer-codes">
+                    <b>{fillEvent(L.control.streamers.block, { n: blockOf(slot), packs: config.slots[slot].packs })}</b>{" "}
+                    {showCodes
+                      ? s.codes
+                          .filter((c) => c.slot === slot)
+                          .map((c) => (
+                            <code key={c.code} className={c.redeemed ? "is-redeemed" : undefined} title={c.redeemed ? L.control.streamers.redeemed : undefined}>
+                              {formatCode(c.code)}
+                            </code>
+                          ))
+                      : null}
+                  </p>
+                ))}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </section>
+  );
 }
 
 function CopyLink({ text, label }: { text: string; label: string }) {
@@ -124,7 +251,12 @@ export function EventControl({ slug }: { slug: string }) {
           setRevealSpin(false);
           setSpin({ deck: r.assignment.deck, key: Date.now() });
         }
-        setMsg(L.control.saved);
+        if (op.type === "reset") {
+          setLastSpin(null);
+          setSpin(null);
+          setRevealSpin(true);
+        }
+        setMsg(op.type === "reset" ? L.control.reset.done : L.control.saved);
       } else {
         setMsg(errText(r.error));
         if (r.errors) setErrors(r.errors);
@@ -198,6 +330,11 @@ export function EventControl({ slug }: { slug: string }) {
   const assigned = deckByPlayer(state);
   const draw = drawOf(state);
   const drawSpins = spinsOfDraw(state, draw);
+  // finché la ruota gira, il giro appena uscito non compare né nell'elenco né nei giri rimasti (14/11/2026, nota della
+  // riunione: "la ruota mostra il risultato prima di fermarsi")
+  const isSpinning = (a: Assignment) => Boolean(lastSpin && !revealSpin && a.deck === lastSpin.deck && a.at === lastSpin.at);
+  const shownSpins = drawSpins.filter((a) => !isSpinning(a));
+  const shownLeft = left + (drawSpins.length - shownSpins.length);
   const lastAssignment = state.assignments[state.assignments.length - 1];
   // l'ultimo giro si annulla finché dopo non è nato un turno; un'estrazione aperta e ancora vuota si richiude
   const canUndoSpin = drawSpins.length ? last <= (lastAssignment?.afterRound ?? 0) : draw > 1;
@@ -213,7 +350,9 @@ export function EventControl({ slug }: { slug: string }) {
   const deckName = (id: string | undefined) => config.decks.find((d) => d.id === id)?.name ?? "—";
   const rows = standings(config.talent.filter((t) => t.role === "player").map((t) => t.id), state.matches);
   const slotCodes = new Map(event.slotCodes.map((s) => [s.slot, s]));
-  const packs = totalPacks(config.slots);
+  const packs = eventPacks(config);
+  // i canali di un passaggio (più di uno quando gli slot partono insieme)
+  const channelsOf = (group: number[]) => group.map((i) => config.slots[i]?.channel ?? "").join(" + ");
   const controlLink = event.controlToken ? `${origin}${eventPath(slug, "/regia")}#k=${event.controlToken}` : null;
 
   return (
@@ -224,6 +363,20 @@ export function EventControl({ slug }: { slug: string }) {
             {L.control.publicPage}
           </a>
           <CopyLink text={`${origin}${overlayPath(slug)}`} label={L.control.overlay} />
+          {/* in cima e sempre attivo (14/11/2026, Pierluigi: "il tasto è invisibile": in fondo e spento a giveaway avviato) */}
+          {event.controlToken ? (
+            <button
+              type="button"
+              className="btn btn-danger text-xs"
+              disabled={busy}
+              title={L.control.reset.note}
+              onClick={() => {
+                if (window.confirm(L.control.reset.confirm)) void act({ type: "reset" });
+              }}
+            >
+              {L.control.reset.button}
+            </button>
+          ) : null}
         </div>
         <p role="status" className="ev-tool-status">
           {busy ? "…" : msg}
@@ -266,7 +419,7 @@ export function EventControl({ slug }: { slug: string }) {
             <div className="ev-wheel-side">
               <p className="ev-wheel-left">
                 {draw > 1 ? `${fillEvent(L.control.wheel.draw, { n: draw })} · ` : ""}
-                {left ? fillEvent(L.control.wheel.left, { n: left }) : L.control.wheel.none}
+                {shownLeft ? fillEvent(L.control.wheel.left, { n: shownLeft }) : L.control.wheel.none}
               </p>
               {lastSpin && revealSpin ? <p className="ev-result">{fillEvent(L.control.wheel.result, { players: lastSpin.players.map(name).join(" e "), deck: deckName(lastSpin.deck) })}</p> : null}
               <div className="ev-cta">
@@ -277,8 +430,8 @@ export function EventControl({ slug }: { slug: string }) {
                   {drawSpins.length || draw === 1 ? L.control.wheel.undo : fillEvent(L.control.wheel.undoDraw, { n: draw })}
                 </button>
               </div>
-              {drawSpins.length ? <ol className="ev-decks ev-assigned">{drawSpins.map(assignedRow)}</ol> : null}
-              {!left && state.assignments.length ? (
+              {shownSpins.length ? <ol className="ev-decks ev-assigned">{shownSpins.map(assignedRow)}</ol> : null}
+              {!shownLeft && state.assignments.length ? (
                 <div className="ev-newdraw">
                   <button
                     type="button"
@@ -406,12 +559,12 @@ export function EventControl({ slug }: { slug: string }) {
           <p className={`ev-ctl-clock is-${clock.status}`}>
             {clock.status === "running" || clock.status === "paused" ? (
               <>
-                <span className="ev-ctl-clock-ch">{clock.slot?.channel}</span>
+                <span className="ev-ctl-clock-ch">{channelsOf(clock.group)}</span>
                 {clock.status === "paused" ? <span className="ev-ctl-clock-note">{L.control.giveaway.pause}</span> : null}
                 <span className="ev-ctl-clock-time">{formatRemaining(clock.remainingMs)}</span>
               </>
             ) : (
-              <span className="ev-ctl-clock-ch">{clock.status === "done" ? L.overlay.done : clock.next ? `${L.overlay.next}: ${clock.next.slot.channel}` : "—"}</span>
+              <span className="ev-ctl-clock-ch">{clock.status === "done" ? L.overlay.done : clock.next ? `${L.overlay.next}: ${channelsOf(clock.next.group)}` : "—"}</span>
             )}
           </p>
           <div className="ev-cta">
@@ -441,17 +594,19 @@ export function EventControl({ slug }: { slug: string }) {
           <ol className="ev-ctl-slots">
             {config.slots.map((s, i) => {
               const sc = slotCodes.get(i);
-              const current = clock.index === i;
+              const current = clock.group.includes(i);
               return (
                 <li key={i} className={`ev-ctl-slot${current ? " is-current" : ""}`}>
                   <span className="ev-ctl-slot-n">{fillEvent(L.control.giveaway.slot, { n: i + 1 })}</span>
                   <span className="ev-ctl-slot-ch">{s.channel}</span>
                   <span className="ev-ctl-slot-info">
-                    {s.packs} · {s.minutes} min · {fillEvent(L.control.giveaway.codes, { assigned: sc?.assigned ?? 0, packs: s.packs, redeemed: sc?.redeemed ?? 0 })}
+                    {s.packs} · {s.together ? fillEvent(L.control.giveaway.with, { n: leaderOf(config.slots, i) + 1 }) : formatSlotMinutes(s.minutes)} · {fillEvent(L.control.giveaway.codes, { assigned: sc?.assigned ?? 0, packs: s.packs, redeemed: sc?.redeemed ?? 0 })}
                   </span>
-                  <button type="button" className="btn btn-ghost text-[11px]" disabled={busy} onClick={() => act({ type: "giveaway", op: "start", index: i })}>
-                    {L.control.giveaway.startFrom}
-                  </button>
+                  {s.together ? null : (
+                    <button type="button" className="btn btn-ghost text-[11px]" disabled={busy} onClick={() => act({ type: "giveaway", op: "start", index: i })}>
+                      {L.control.giveaway.startFrom}
+                    </button>
+                  )}
                 </li>
               );
             })}
@@ -466,29 +621,40 @@ export function EventControl({ slug }: { slug: string }) {
               {L.control.codes.title}
             </ToolHead>
             <p className="ev-tool-text">{fillEvent(L.control.codes.stats, event.codes)}</p>
-            {packs ? <p className="ev-note">{fillEvent(L.control.codes.packsHint, { packs })}</p> : null}
-            <div className="ev-tool-row">
-              <label className="ev-tool-label">
-                {L.control.codes.howMany}
-                <input type="number" min={1} max={500} value={codeCount} onChange={(e) => setCodeCount(Math.max(1, Math.min(500, Number(e.target.value) || 1)))} className="ev-tool-input ev-tool-input--num" />
-              </label>
-              <button
-                type="button"
-                className="btn btn-primary text-xs"
-                disabled={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  const r = await addCodes(slug, token, codeCount);
-                  setBusy(false);
-                  setMsg(r.ok ? `${L.control.saved}: ${r.total}` : errText(r.error));
-                  await load(token);
-                }}
-              >
-                {L.control.codes.add}
-              </button>
-            </div>
+            {/* "Genera codici" solo per lo staff (16/11/2026, riunione del 15/11: un clic per sbaglio dei caster in diretta) */}
+            {event.controlToken ? (
+              <>
+                {packs ? <p className="ev-note">{fillEvent(L.control.codes.packsHint, { packs })}</p> : null}
+                <div className="ev-tool-row">
+                  <label className="ev-tool-label">
+                    {L.control.codes.howMany}
+                    <input type="number" min={1} max={500} value={codeCount} onChange={(e) => setCodeCount(Math.max(1, Math.min(500, Number(e.target.value) || 1)))} className="ev-tool-input ev-tool-input--num" />
+                  </label>
+                  <button
+                    type="button"
+                    className="btn btn-primary text-xs"
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      const r = await addCodes(slug, codeCount);
+                      setBusy(false);
+                      setMsg(r.ok ? `${L.control.saved}: ${r.total}` : errText(r.error));
+                      await load(token);
+                    }}
+                  >
+                    {L.control.codes.add}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <p className="ev-note">{L.control.codes.staffOnly}</p>
+            )}
           </section>
 
+          {/* codici consegnati a mano (14/11/2026): al posto dei link dei mod, i codici di ogni streamer, solo per lo staff */}
+          {config.manualCodes ? (
+            event.controlToken ? <StreamerCodesPanel slug={slug} config={config} /> : null
+          ) : (
           <section className="ev-panel" aria-labelledby="ctl-mods">
             <ToolHead id="ctl-mods" k={L.control.kickers.backstage}>
               {L.control.mods.title}
@@ -523,6 +689,7 @@ export function EventControl({ slug }: { slug: string }) {
               <p className="ev-note">{L.control.mods.none}</p>
             )}
           </section>
+          )}
 
           <section className="ev-panel is-wide" aria-labelledby="ctl-redeem">
             <ToolHead id="ctl-redeem" k={L.control.kickers.backstage}>

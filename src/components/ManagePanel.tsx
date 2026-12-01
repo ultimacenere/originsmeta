@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
 import type { Dictionary } from "@/lib/i18n";
 import { bracketSize, roundsOf } from "@/lib/tournament/bracket";
 import { fill, type TournamentMatch, type TournamentStatus } from "@/lib/tournament/types";
 import { LONG_MATCH_MINUTES, STALE_REPORT_MINUTES, checkinPhase, checkinWindow, formatCountdown, matchNeed, seatPlan, staffQueue, validNeedScore, type QueueKind } from "@/lib/tournament/rules";
-import { addJudge, cancelTournament, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchResult, staffCheckIn, startTournament } from "@/lib/tournament/actions";
+import { addJudge, cancelTournament, closeJudgeCall, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchResult, staffCheckIn, startTournament } from "@/lib/tournament/actions";
 import { BAN_WAIT_MINUTES } from "@/lib/tournament/stages";
+import type { JudgeCallLabels, OpenJudgeCall } from "@/lib/tournament/judgeCall";
 import type { StageLabels } from "@/lib/tournament/stageLabels";
 import { useNow } from "@/lib/useNow";
+import { useMounted } from "@/lib/useMounted";
 import { CopyButton } from "./CopyButton";
 import { LocalTime } from "./LocalTime";
 
@@ -51,6 +53,9 @@ type Props = {
   finishReady?: boolean;
   startNote?: string;
   extraErrors?: Record<string, string>;
+  /** 28/11/2026: chiamate dell'arbitro aperte (in cima a "Da sistemare") e i loro testi */
+  judgeCalls?: OpenJudgeCall[];
+  judgeLabels?: JudgeCallLabels;
 };
 
 export type ManagedStage = {
@@ -90,7 +95,7 @@ function shuffle<T>(list: T[]): T[] {
  * rilegge da sola ogni 20 secondi.
  */
 export function ManagePanel(props: Props) {
-  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors } = props;
+  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors, judgeCalls, judgeLabels } = props;
   const sl = stage?.labels ?? null;
   const x = labels;
   const m = x.manage;
@@ -98,6 +103,10 @@ export function ManagePanel(props: Props) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // dove mostrare l'esito dell'ultima azione (27/11/2026, apix su OM-XU74: "adding judges doesnt work"): l'avviso stava solo
+  // in cima al pannello, migliaia di pixel sopra la sezione degli arbitri con 747 iscritti, e chi premeva "Aggiungi
+  // arbitro" con un nome che il sito non conosce non vedeva niente. Le azioni delle sezioni in fondo lo mostrano accanto.
+  const [place, setPlace] = useState<FeedbackPlace>(null);
   const [inviteName, setInviteName] = useState("");
   const [judgeName, setJudgeName] = useState("");
   const live = status === "running" || (status === "open" && checkin);
@@ -121,10 +130,11 @@ export function ManagePanel(props: Props) {
   const nameOf = useMemo(() => new Map(players.map((p) => [p.user_id, p.name])), [players]);
   const plan = checkin ? seatPlan(players.map((p) => ({ user_id: p.user_id, status: p.status, checked_in_at: p.checkedInAt, decks_submitted: p.decks, created_at: p.createdAt })), size) : null;
 
-  const run = (fn: () => Promise<Result>, afterHref?: string) =>
+  const run = (fn: () => Promise<Result>, afterHref?: string, where: FeedbackPlace = null) =>
     start(async () => {
       setError(null);
       setNotice(null);
+      setPlace(where);
       const r = await fn();
       if (r.error) {
         setError(x.errors[r.error as keyof typeof x.errors] ?? sl?.errors[r.error as keyof StageLabels["errors"]] ?? extraErrors?.[r.error] ?? x.errors.db);
@@ -151,32 +161,26 @@ export function ManagePanel(props: Props) {
   const final = total ? matches.find((mt) => mt.round === total && mt.position === 0) : undefined;
   const finalDone = finishReady ?? Boolean(final && final.winner && (final.status === "confirmed" || final.status === "bye"));
   const [report, setReport] = useState("");
+  const calls = useMemo(() => new Map((judgeCalls ?? []).map((c) => [c.matchId, { at: Date.parse(c.calledAt) || 0, note: c.note, caller: c.caller }])), [judgeCalls]);
   const banCounts = useMemo(() => new Map(Object.entries(stage?.banCounts ?? {})), [stage?.banCounts]);
   const queue =
     status === "running" && now !== null
-      ? staffQueue(matches, { now, noShowMinutes, bans: stage?.banRounds.length ? { counts: banCounts, applies: (r) => stage.banRounds.includes(r), waitMinutes: BAN_WAIT_MINUTES } : undefined })
+      ? staffQueue(matches, { now, noShowMinutes, calls, bans: stage?.banRounds.length ? { counts: banCounts, applies: (r) => stage.banRounds.includes(r), waitMinutes: BAN_WAIT_MINUTES } : undefined })
       : [];
   const matchName = (mt: { id: string; round: number }) => stage?.names[mt.id] ?? fill(m.roundTitle, { n: mt.round });
   const actionable = (mt: TournamentMatch) => Boolean(mt.player_a && mt.player_b) && (mt.status === "pending" || mt.status === "reported" || mt.status === "disputed");
   const cw = checkinWindow(startsAt);
   const phase = now === null ? null : checkinPhase(startsAt, now);
   const queueText = (kind: QueueKind) =>
-    kind === "banPending" ? fill(sl?.queueBanPending ?? "", { n: BAN_WAIT_MINUTES }) : fill(m.queueKinds[kind], { n: kind === "bothAbsent" ? (noShowMinutes ?? 0) : kind === "staleReport" ? STALE_REPORT_MINUTES : LONG_MATCH_MINUTES });
+    kind === "judgeCalled"
+      ? (judgeLabels?.queue ?? "")
+      : kind === "banPending" ? fill(sl?.queueBanPending ?? "", { n: BAN_WAIT_MINUTES }) : fill(m.queueKinds[kind], { n: kind === "bothAbsent" ? (noShowMinutes ?? 0) : kind === "staleReport" ? STALE_REPORT_MINUTES : LONG_MATCH_MINUTES });
   // a torneo in corso prima coda e turni, poi gli elenchi (06/11/2026): con 64 giocatori i turni stavano 2.500 px più in basso
   const later = status === "running" ? "order-1" : "";
 
   return (
     <div className="grid gap-6">
-      {error ? (
-        <p role="alert" className="alert-bad">
-          {error}
-        </p>
-      ) : null}
-      {notice && !error ? (
-        <p role="status" className="alert-good">
-          {notice}
-        </p>
-      ) : null}
+      {place === null ? <Feedback error={error} notice={notice} /> : null}
       {live ? <p className="text-xs text-pale-muted">{m.autoRefresh}</p> : null}
 
       {/* Da sistemare (torneo in corso) */}
@@ -188,14 +192,26 @@ export function ManagePanel(props: Props) {
           {queue.length ? (
             <ul className="mt-3 grid gap-2">
               {queue.map((q) => (
-                <li key={q.match.id} className={`flex flex-wrap items-center gap-2 rounded-lg border-2 bg-night-2/70 px-3 py-2 text-sm ${q.kind === "disputed" || q.kind === "bothAbsent" ? "border-bad" : "border-gold"}`}>
+                <li key={q.match.id} className={`flex flex-wrap items-center gap-2 rounded-lg border-2 bg-night-2/70 px-3 py-2 text-sm ${q.kind === "judgeCalled" || q.kind === "disputed" || q.kind === "bothAbsent" ? "border-bad" : "border-gold"}`}>
                   <span className="font-mono text-[11px] uppercase text-pale-muted">{matchName(q.match)}</span>
                   <span className="min-w-0 truncate text-pale">
                     {nameOf.get(q.match.player_a ?? "") ?? "?"} – {nameOf.get(q.match.player_b ?? "") ?? "?"}
                   </span>
-                  <span className={`font-semibold ${q.kind === "disputed" || q.kind === "bothAbsent" ? "text-bad" : "text-gold"}`}>{queueText(q.kind)}</span>
+                  <span className={`font-semibold ${q.kind === "judgeCalled" || q.kind === "disputed" || q.kind === "bothAbsent" ? "text-bad" : "text-gold"}`}>{queueText(q.kind)}</span>
+                  {q.kind === "judgeCalled" && q.call ? (
+                    <span className="min-w-0 text-[12px] text-pale [overflow-wrap:anywhere]">
+                      <LocalClock ms={q.since} />
+                      {q.call.caller && nameOf.get(q.call.caller) ? ` · ${fill(judgeLabels?.by ?? "{name}", { name: nameOf.get(q.call.caller) as string })}` : ""}
+                      {q.call.note ? ` · ${q.call.note}` : ""}
+                    </span>
+                  ) : null}
                   {q.kind === "disputed" && q.match.note ? <span className="font-mono text-[11px] text-pale-muted">{q.match.note}</span> : null}
                   <span className="ml-auto flex gap-1">
+                    {q.kind === "judgeCalled" ? (
+                      <button type="button" disabled={pending} onClick={() => run(() => closeJudgeCall(q.match.id))} className="btn btn-primary !px-2 !py-0.5 text-[11px]">
+                        {judgeLabels?.close}
+                      </button>
+                    ) : null}
                     {q.kind === "staleReport" && q.match.score_a != null && q.match.score_b != null ? (
                       <button type="button" disabled={pending} onClick={() => run(() => setMatchResult(q.match.id, slug, q.match.score_a as number, q.match.score_b as number, false))} className="btn btn-primary !px-2 !py-0.5 text-[11px]">
                         {fill(m.confirmReported, { a: q.match.score_a, b: q.match.score_b })}
@@ -263,6 +279,7 @@ export function ManagePanel(props: Props) {
           {m.players} <span className="font-mono text-sm font-normal text-pale-muted">{registered.length}/{size}</span>
           {waitlist.length ? <span className="ml-2 font-mono text-sm font-normal text-gold">+{waitlist.length}</span> : null}
         </h2>
+        {place === "players" ? <Feedback error={error} notice={notice} className="mt-3" /> : null}
         {players.length ? (
           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {[...registered, ...waitlist, ...players.filter((p) => p.status !== "registered" && p.status !== "waitlist")].map((p) => {
@@ -276,7 +293,7 @@ export function ManagePanel(props: Props) {
                   {checkin && inGame && status === "open" ? <span className={`font-mono text-[11px] ${p.checkedInAt ? "text-good" : "text-pale-muted"}`}>{p.checkedInAt ? m.checkedIn : m.notCheckedIn}</span> : null}
                   <span className="ml-auto flex gap-1">
                     {checkin && inGame && status === "open" && p.decks ? (
-                      <button type="button" disabled={pending} onClick={() => run(() => staffCheckIn(id, slug, p.user_id, Boolean(p.checkedInAt)))} className="btn btn-ink !px-2 !py-0.5 text-[11px]">
+                      <button type="button" disabled={pending} onClick={() => run(() => staffCheckIn(id, slug, p.user_id, Boolean(p.checkedInAt)), undefined, "players")} className="btn btn-ink !px-2 !py-0.5 text-[11px]">
                         {p.checkedInAt ? m.staffUndo : m.staffCheckIn}
                       </button>
                     ) : null}
@@ -285,7 +302,7 @@ export function ManagePanel(props: Props) {
                         type="button"
                         disabled={pending}
                         onClick={() => {
-                          if (window.confirm(m.dropConfirm)) run(() => dropPlayer(id, slug, p.user_id));
+                          if (window.confirm(m.dropConfirm)) run(() => dropPlayer(id, slug, p.user_id), undefined, "players");
                         }}
                         className="btn btn-danger !px-2 !py-0.5 text-[11px]"
                       >
@@ -313,11 +330,15 @@ export function ManagePanel(props: Props) {
               e.preventDefault();
               const name = judgeName.trim();
               if (!name) return;
-              run(async () => {
-                const r = await addJudge(id, slug, name);
-                if (!r.error) setJudgeName("");
-                return r;
-              });
+              run(
+                async () => {
+                  const r = await addJudge(id, slug, name);
+                  if (!r.error) setJudgeName("");
+                  return r;
+                },
+                undefined,
+                "judges",
+              );
             }}
           >
             <label className="block text-sm">
@@ -328,12 +349,13 @@ export function ManagePanel(props: Props) {
               {m.addJudge}
             </button>
           </form>
+          {place === "judges" ? <Feedback error={error} notice={notice} className="mt-3" /> : null}
           {judges.length ? (
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {judges.map((j) => (
                 <li key={j.user_id} className="flex items-center gap-2 rounded-lg border border-sky bg-night-2/60 px-3 py-2 text-sm">
                   <span className="min-w-0 truncate text-pale">{j.name}</span>
-                  <button type="button" disabled={pending} onClick={() => run(() => removeJudge(id, slug, j.user_id))} className="ml-auto btn btn-danger !px-2 !py-0.5 text-[11px]">
+                  <button type="button" disabled={pending} onClick={() => run(() => removeJudge(id, slug, j.user_id), undefined, "judges")} className="ml-auto btn btn-danger !px-2 !py-0.5 text-[11px]">
                     {m.revoke}
                   </button>
                 </li>
@@ -361,7 +383,7 @@ export function ManagePanel(props: Props) {
                 disabled={pending}
                 title={m.rotateInviteHint}
                 onClick={() => {
-                  if (window.confirm(m.rotateInviteHint)) run(() => rotateInviteCode(id, slug));
+                  if (window.confirm(m.rotateInviteHint)) run(() => rotateInviteCode(id, slug), undefined, "invites");
                 }}
                 className="btn btn-ghost text-xs"
               >
@@ -375,11 +397,15 @@ export function ManagePanel(props: Props) {
               e.preventDefault();
               const name = inviteName.trim();
               if (!name) return;
-              run(async () => {
-                const r = await invitePlayer(id, slug, name);
-                if (!r.error) setInviteName("");
-                return r;
-              });
+              run(
+                async () => {
+                  const r = await invitePlayer(id, slug, name);
+                  if (!r.error) setInviteName("");
+                  return r;
+                },
+                undefined,
+                "invites",
+              );
             }}
           >
             <label className="block text-sm">
@@ -390,6 +416,7 @@ export function ManagePanel(props: Props) {
               {m.invite}
             </button>
           </form>
+          {place === "invites" ? <Feedback error={error} notice={notice} className="mt-3" /> : null}
           <p className="mt-4 kicker text-pale-muted">{m.invited}</p>
           {invites.length ? (
             <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -397,7 +424,7 @@ export function ManagePanel(props: Props) {
                 <li key={i.user_id} className="flex items-center gap-2 rounded-lg border border-sky bg-night-2/60 px-3 py-2 text-sm">
                   <span className="min-w-0 truncate text-pale">{i.name}</span>
                   {i.registered ? <span className="font-mono text-[11px] text-good">✓</span> : null}
-                  <button type="button" disabled={pending} onClick={() => run(() => revokeInvite(id, slug, i.user_id))} className="ml-auto btn btn-danger !px-2 !py-0.5 text-[11px]">
+                  <button type="button" disabled={pending} onClick={() => run(() => revokeInvite(id, slug, i.user_id), undefined, "invites")} className="ml-auto btn btn-danger !px-2 !py-0.5 text-[11px]">
                     {m.revoke}
                   </button>
                 </li>
@@ -563,4 +590,29 @@ function MatchEditor({ mt, nameOf, need, labels, disabled, matchHref, stageName,
       ) : null}
     </li>
   );
+}
+
+/** Sezione del pannello in cui mostrare l'esito dell'ultima azione; null = in cima, come prima. */
+type FeedbackPlace = "players" | "judges" | "invites" | null;
+
+function Feedback({ error, notice, className = "" }: { error: string | null; notice: string | null; className?: string }) {
+  if (error)
+    return (
+      <p role="alert" className={`alert-bad ${className}`}>
+        {error}
+      </p>
+    );
+  if (notice)
+    return (
+      <p role="status" className={`alert-good ${className}`}>
+        {notice}
+      </p>
+    );
+  return null;
+}
+
+/** Ora della chiamata (HH:MM nel fuso di chi guarda), scritta solo nel browser. */
+function LocalClock({ ms }: { ms: number }) {
+  const mounted = useMounted();
+  return <span className="font-mono">{mounted ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms)) : ""}</span>;
 }

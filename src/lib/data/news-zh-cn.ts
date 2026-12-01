@@ -14,6 +14,736 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "harvest-bowl-baine1-wins": {
+    title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
+    metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",
+    description:
+      "Baine1 凭 Legion of the Dead 赢得 Origins TCG Harvest Bowl：从 8 号种子起步，在决赛中以 2-1 击败 donbaguar。本文介绍八强赛的全部比分、七轮瑞士轮、各名次的奖励，以及 Koin 的下一场锦标赛。",
+    summary:
+      "Baine1 凭 Legion of the Dead 赢得了 Harvest Bowl，这是 Koin Games 在 Origins TCG 抢先体验阶段举办的第一场锦标赛。七轮瑞士轮结束时，Baine1 是 8 号种子，随后先后击败唯一一位 7-0 全胜的 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。冠军可获得 1/1 的 Three Not So Little Pigs 奖杯卡、另外三张锦标赛宣传卡和 Harvest Bowl 卡背；Koin 的下一场锦标赛定于 12月19日和 20日。",
+    highlights: [
+      { label: "Baine1 夺冠", text: "凭 Legion of the Dead，从 8 号种子起步", anchor: "duo-guan" },
+      { label: "四分之一决赛场场爆冷", text: "四场都是低种子获胜，klasu 在瑞士轮 7-0 后出局", anchor: "ba-qiang" },
+      { label: "卡组", text: "128 名玩家中有 70 人使用 Three Not So Little Pigs，另附 Baine1 的完整卡表", anchor: "ka-zu" },
+      { label: "七轮瑞士轮", text: "八强由唯一的 7-0 和全部七个 6-1 战绩组成", anchor: "rui-shi-lun" },
+      { label: "奖励", text: "Baine1 获得四张宣传卡和卡背，前 128 名需填写 Koin 的表单", anchor: "jiang-li" },
+      { label: "下一场锦标赛", text: "12月19日和 20日，详情待公布", anchor: "xia-yi-chang" },
+    ],
+    body: `Baine1 赢得了 Harvest Bowl，Koin Games 称之为自己在 Origins TCG 抢先体验阶段的第一场锦标赛，比赛于 2026年11月28日和 29日在 OriginsMeta 的锦标赛平台上进行。在周日的决赛日，Baine1 以 8 号种子的身份打完七轮瑞士轮，随后在八强淘汰赛中连胜三场三局两胜的比赛。与 donbaguar 的决赛以 2-1 结束，时间是北京时间 11月30日 08:30 刚过（00:30 UTC 后不久），几分钟后 Koin 在 X 上公布了结果。
+
+## Baine1 凭 Legion of the Dead 夺冠 {#duo-guan}
+
+Baine1 使用的是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，这张 7 法力的传奇法术会用 2/2 的 Zombie 填满你的场地，Koin 随结果发布的宣传图也显示了这一点。包括备牌在内的完整卡表见下文的卡组部分。
+
+Baine1 这一天的战绩：
+
+- **瑞士轮，6-1。** 先赢两场，第 3 轮以 0-2 负于 stefsot，之后连赢四场。按同分排名规则，这一成绩是 8 号种子，也是 6-1 战绩中排名最后的一个。
+- **四分之一决赛：** 2-0 击败在瑞士轮中七轮全胜的头号种子 klasu。
+- **半决赛：** 2-1 击败 ShinyQB。
+- **决赛：** 2-1 击败 donbaguar。
+
+## 八强 {#ba-qiang}
+
+八强采用单败淘汰，按瑞士轮的积分榜排定种子。四场四分之一决赛全部由种子排位较低的一方获胜，七场比赛中有四场打满了三局。
+
+**四分之一决赛**
+
+- Baine1（8）2-0 击败 klasu（1）
+- ShinyQB（5）2-0 击败 AlexSexy（4）
+- ragnarosich（7）2-1 击败 joshpaulwalsh（2）
+- donbaguar（6）2-0 击败 simotea3（3）
+
+**半决赛**
+
+- Baine1 2-1 击败 ShinyQB
+- donbaguar 2-1 击败 ragnarosich
+
+**决赛**
+
+- Baine1 2-1 击败 donbaguar
+
+积分榜、每一轮的配对和对阵表都在[决赛日的锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上。
+
+## 决赛日的卡组 {#ka-zu}
+
+锦标赛关闭后，决赛日全部 128 名玩家的卡表都已在[锦标赛页面](/zh-cn/tournaments/harvest-bowl-finals)上公开。本次比赛使用一套主卡组：一张传奇卡牌加 12 张基础卡，每张两份，另有最多 3 张备牌。
+
+**Baine1 的卡组**：[Legion of the Dead](/zh-cn/cards/legion-of-the-dead)，搭配 [Bagheera](/zh-cn/cards/bagheera)、[Roo](/zh-cn/cards/roo)、[Rumple](/zh-cn/cards/rumple)、[Ali Baba](/zh-cn/cards/ali-baba)、[Humpty](/zh-cn/cards/humpty)、[Spellbook](/zh-cn/cards/spellbook)、[Searing Light](/zh-cn/cards/searing-light)、[Boitata](/zh-cn/cards/boitata)、[Bridge Troll](/zh-cn/cards/bridge-troll)、[Paul Bunyan](/zh-cn/cards/paul-bunyan)、[Forbidden Knowledge](/zh-cn/cards/forbidden-knowledge) 和 [Obliterate](/zh-cn/cards/obliterate)。备牌：[Jack](/zh-cn/cards/jack)、[First Aid](/zh-cn/cards/first-aid) 和 [Franken Bride](/zh-cn/cards/franken-bride)。你可以[在卡组构筑器中打开这套卡组](/zh-cn/deck-builder#OM1.eyJuIjoiQmFpbmUxIC0gSGFydmVzdCBCb3dsIiwibCI6ImxlZ2lvbi1vZi10aGUtZGVhZCIsImMiOlsicnVtcGxlIiwic2VhcmluZy1saWdodCIsImh1bXB0eSIsInJvbyIsImFsaS1iYWJhIiwiYnJpZGdlLXRyb2xsIiwic3BlbGxib29rIiwiYm9pdGF0YSIsIm9ibGl0ZXJhdGUiLCJwYXVsLWJ1bnlhbiIsImZvcmJpZGRlbi1rbm93bGVkZ2UiLCJiYWdoZWVyYSJdLCJ4IjpbXX0)，并在那里复制游戏代码。
+
+八强的传奇卡牌：
+
+| 种子 | 选手 | 传奇卡牌 | 成绩 |
+| --- | --- | --- | --- |
+| 1 | klasu | Van Helsing | 八强 |
+| 2 | joshpaulwalsh | Three Not So Little Pigs | 八强 |
+| 3 | simotea3 | Three Not So Little Pigs | 八强 |
+| 4 | AlexSexy | Three Not So Little Pigs | 八强 |
+| 5 | ShinyQB | Van Helsing | 四强 |
+| 6 | donbaguar | Three Not So Little Pigs | 亚军 |
+| 7 | ragnarosich | Dracula | 四强 |
+| 8 | Baine1 | Legion of the Dead | 冠军 |
+
+在 128 名玩家中，有 70 人使用 [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs)，占 55%。其后是 [Van Helsing](/zh-cn/cards/van-helsing)（20 人）、Legion of the Dead（19 人）、[King Arthur](/zh-cn/cards/king-arthur)（7 人）和 [Dracula](/zh-cn/cards/dracula)（5 人）；Robin Hood 和 Mulan 各 2 人，Queen of Hearts、Merlin 和 Dr. Frank 各 1 人。在 19 套 Legion of the Dead 卡组中，瑞士轮后排名最高的是 Baine1 的卡组，位列第 8；其后两套分别排在第 10 和第 11。
+
+基础卡中，Roo 出现在 128 套卡组中的 102 套里，Boitata 在 97 套里，Bridge Troll 和 Obliterate 各在 76 套里。八强的八套卡组中，Boitata 和 Bridge Troll 各出现在其中七套里。
+
+## 七轮瑞士轮 {#rui-shi-lun}
+
+决赛日于北京时间 11月29日 23:00（15:00 UTC）开始，共有 128 名玩家：周六两场资格赛各自的前 64 名，使用的是为各自资格赛提交的卡组。第 1 轮由从胜者组晋级的玩家对阵从败者组晋级的玩家。所有比赛均为三局两胜：第一局使用主卡组，之后最多可以换入 3 张备牌。
+
+klasu 是唯一一位打出 7-0 战绩的玩家，在最后一轮击败了 2 号种子 joshpaulwalsh。七名玩家打出 6-1，七人全部进入八强，按本次锦标赛规定的排名规则排序：先比积分，再依次比较对手胜率、小局胜率和对手小局胜率。另有 21 名玩家打出 5-2，离八强只差一场胜利。
+
+比赛打得很胶着：在实际进行的 393 场瑞士轮比赛中（不计轮空和以弃权判定的比赛），有 173 场打满三局，占 44%。
+
+## 两天，1,024 名玩家 {#liang-tian}
+
+11月28日（周六），1,024 名玩家参加了两场资格赛，均为 512 人的双败淘汰，分别于北京时间 28日 23:00 和 29日 05:00（15:00 和 21:00 UTC）开赛，每场的前 64 名进入周日的决赛日。Koin Games 的 CEO Tim Jooste 在 X 上写道，算上候补名单，报名人数超过了 1,400。Tim 还在 Discord 上补充说，每位玩家无需花一美元就能使用所有卡牌，并称这证明了从 Marvel Snap 式的模式转向 Koin 所说的 Free-2-Compete 是正确的决定。
+
+决赛日在官方 Twitch 频道进行了直播，直播录像分为两个视频，发布在官方 YouTube 频道上：[第一部分](https://www.youtube.com/watch?v=xKYBgdYdgAU)和[第二部分](https://www.youtube.com/watch?v=vvsCTQZjXNQ)。
+
+## 奖励 {#jiang-li}
+
+奖励是锦标赛宣传卡，而且可以叠加，正如 Koin 在 Kickstarter 上关于 Harvest Bowl 的更新中所写：
+
+- **冠军：** [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs) 的 Tournament Winner 宣传卡，一张只有冠军才会拥有的 1/1 奖杯卡
+- **前 4 名：** [Golden Egg](/zh-cn/cards/golden-egg) 宣传卡
+- **前 16 名：** [Scarecrow](/zh-cn/cards/scarecrow) 宣传卡
+- **前 32 名：** [Dorothy](/zh-cn/cards/dorothy) 宣传卡
+- **前 128 名**，也就是所有进入决赛日的玩家：Harvest Bowl 卡背
+
+因此，正如官方帖子所说，Baine1 将获得四张宣传卡和卡背，而 donbaguar、ShinyQB 和 ragnarosich 都会获得 Golden Egg、Scarecrow 和 Dorothy。为了领取奖励，Koin 请前 128 名填写一份表单，表单链接在[官方 Discord](https://discord.gg/originstcg) 的公告频道中；Koin 还请所有参赛的玩家对这次锦标赛提出反馈。
+
+## 下一场锦标赛：12月19日和 20日 {#xia-yi-chang}
+
+负责 Koin 锦标赛的 apix 在官方 Discord 上宣布，下一场锦标赛将在圣诞节前的最后一个周末举行，即 2026年12月19日和 20日，具体细节尚待公布。Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai) 中说，从 12 月起，Koin 将在自己的网站上举办锦标赛，不再有 Harvest Bowl 那样的人数上限。包括每周和每月锦标赛、Open Set Cup 和世界赛在内的竞技赛事体系，将随 2027年初的完整系列一起启动：[Koin 的计划](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 奖励何时发放到玩家的账户。
+- 12月19日至 20日锦标赛的赛制、时间和报名方式。
+
+来源：Origins TCG 在 X 上附有 Baine1 宣传图的官方帖子（2026年11月30日 00:46 UTC）、apix 在官方 Discord 上的公告（11月30日）、Tim Jooste 在 X 上的帖子和在 Discord 上的消息（11月29日）、Koin 在 Kickstarter 上关于 Harvest Bowl 的更新（奖励信息），以及 OriginsMeta 上决赛日的积分榜、结果和卡表。`,
+    faq: [
+      {
+        q: "谁赢得了 Origins TCG Harvest Bowl？",
+        a: "Baine1，使用 Legion of the Dead。瑞士轮结束后，Baine1 是 8 号种子，随后先后击败了 klasu 和 ShinyQB，并在决赛中以 2-1 战胜 donbaguar。",
+      },
+      {
+        q: "Harvest Bowl 上使用最多的传奇卡牌是哪张？",
+        a: "Three Not So Little Pigs：决赛日 128 名玩家中有 70 人使用，八强中也有四套卡组使用它，包括决赛中 donbaguar 的卡组。其后是 Van Helsing（20 人）和 Legion of the Dead（19 人）。",
+      },
+      {
+        q: "Baine1 的卡组里有哪些卡？",
+        a: "传奇卡牌 Legion of the Dead，搭配 Bagheera、Roo、Rumple、Ali Baba、Humpty、Spellbook、Searing Light、Boitata、Bridge Troll、Paul Bunyan、Forbidden Knowledge 和 Obliterate 各两张，另有 Jack、First Aid 和 Franken Bride 三张备牌。",
+      },
+      {
+        q: "Harvest Bowl 的冠军能获得什么？",
+        a: "四张锦标赛宣传卡：1/1 的 Tournament Winner Three Not So Little Pigs、Golden Egg、Scarecrow 和 Dorothy，外加前 128 名都能获得的 Harvest Bowl 卡背。",
+      },
+      {
+        q: "Origins TCG 的下一场锦标赛是什么时候？",
+        a: "2026年12月19日和 20日，即圣诞节前的最后一个周末，这是 Koin 在 Discord 上宣布的。赛制和报名方式尚未公布。",
+      },
+    ],
+  },
+  "kickstarter-final-week-promo-box-prestige-points": {
+    title: "Origins TCG Kickstarter 最后几天：21 张宣传卡全部进入 Promo Box，每位支持者获赠 Prestige Points 卡",
+    metaTitle: "Origins TCG Kickstarter：21 张宣传卡全部进入 Promo Box",
+    description:
+      "Origins TCG 的 Kickstarter 结束前，Koin 把全部 21 张延伸目标宣传卡放进 Apprentice 档起都有的 Alpha Alt Art Promo Box，为每位支持者加送一张 Prestige Points 卡，并再次限制 Myth 档：每个角色只有 10 个名额。",
+    summary:
+      "在 Origins TCG 的 Kickstarter 结束前五天，Koin Games 把全部 21 张延伸目标宣传卡放进了 Alpha Alt Art Promo Box，Apprentice 档及以上的每个档位都能获得，还为每位支持者加送一张 Prestige Points 卡。Myth 档再次限量，六张秘密宣传卡以加购项的形式推出，卡包在众筹结束前享 15% 折扣，众筹于北京时间 12月2日 16:01 结束。",
+    highlights: [
+      { label: "Promo Box", text: "Apprentice 档起包含全部 21 张宣传卡", anchor: "promo-box" },
+      { label: "每位支持者", text: "一张 Prestige Points 卡", anchor: "prestige-points" },
+      { label: "Myth 档", text: "再次限量，每个角色 10 个名额", anchor: "myth" },
+      { label: "秘密宣传卡", text: "三个加购项中的六张卡，仅限本周", anchor: "mi-mi-xuan-chuan-ka" },
+      { label: "15% 折扣", text: "bundle、box 和 case，截至 12月2日", anchor: "zhe-kou" },
+      { label: "开包", text: "2027年2月，随完整系列一起", anchor: "kai-bao" },
+    ],
+    body: `11月27日，也就是众筹结束前五天，Koin Games 通过 Kickstarter 和 Steam 上的一篇更新以及 CEO Tim Jooste 的一段视频，宣布了 Alpha Edition Kickstarter 的最后几项变化。众筹将于**北京时间 2026年12月2日 16:01**（08:01 UTC，太平洋时间 00:01）结束。北京时间 11月29日 21:10，众筹金额为 1,060,637 美元，来自 3,559 名支持者；Tim 在视频中称，在 Kickstarter 上获得支持最多的集换式卡牌游戏中，它排名第七。
+
+## 全部 21 张宣传卡都进入 Promo Box {#promo-box}
+
+**Alpha Alt Art Promo Box** 现在包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。11月27日之前，每张卡都要等众筹达到对应的延伸目标才会加入，而在 11月29日，总额仍低于 Dracula 的 125 万美元目标。Koin 写道，这些卡牌是这个盒子独占的。
+
+从 **Apprentice** 档（199 美元；Tim 在视频中说的是“200 美元档”）起，每个档位都包含这个盒子：选择了较低档位的支持者可以升级赞助来获得它。所有卡牌及其画师见我们的 [Kickstarter 攻略](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
+
+## 每位支持者一张 Prestige Points 卡 {#prestige-points}
+
+为了感谢众筹突破 100 万美元，每位支持者都会获得一张 **Prestige Points 卡**。Tim 在视频中解释说，它可以开启 Prestige 商店，在那里可以购买每个系列的限量物品，比如胶囊和 Prestige 收藏中的卡牌。正如 Tim 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin) 中宣布的，Prestige 系统将随 12月8日的 0.9 更新上线。
+
+## Myth 档再次限量 {#myth}
+
+根据玩家的反馈，Koin 恢复了 Myth 档的限量：每个角色只有 **10 个 Myth 名额**。Tim 提到了 Winnie-the-Pooh、Death 和 Alice 的卡牌，并说已经有几个名额没了。带金色头像的 Legend 档此前已经售罄。
+
+## 六张秘密宣传卡，仅限本周 {#mi-mi-xuan-chuan-ka}
+
+在众筹结束前，每位支持者都可以加购**六张 Secret Alt Art Promo**：三幅手绘场景，每幅画着一对角色，分在两张卡上，把两张卡并排摆放，就能看到完整的画面。Tim 在视频中提到了其中一位画师 Daniel。
+
+- 每个加购项（add-on）包含一套两张的宣传卡和**两个 booster bundle**，每张宣传卡都装在黑色的 founders slab 中。
+- 三个加购组合每位支持者各限一个，这些加购项也是获得这些宣传卡的唯一途径。
+
+## 卡包在众筹结束前享 15% 折扣 {#zhe-kou}
+
+众筹结束前，bundle、box 和 case 加购项享 **15% 折扣**，因此 12月1日是最后一整天。每位支持者每种加购项最多 10 个。要加到已经完成的赞助中：Manage Pledge，确认你的档位，选择加购项，更新赞助。
+
+## 会有多少 Alpha 卡包 {#ka-bao-shu-liang}
+
+11月25日，Tim 在官方 Discord 上估计，Kickstarter 结束后将有**约 50 万包**，包括众筹前已经售出的 Alpha、Crimson Cup 的奖品和赠送活动：“不到 50 万包”，他认为对首印来说这个数量非常小。Alpha Edition 只通过 Kickstarter 销售，所以它的印量在众筹结束时确定，Koin 会公布这个数字。Koin 还计划提供实时数据，显示每张卡有多少份、未拆封产品有多少。
+
+## 什么时候可以开包 {#kai-bao}
+
+不会早于 **2027年2月**。11月6日和 8日，Tim 在官方 Discord 上写道，卡包将在完整的 Myths & Legends 系列推出当天进入游戏，这个系列共 218 张卡，包括最后四个首领；他还给出了奖励的顺序：12 月是 Collector Pass，12 月到 2 月之间是 Big Bob 等其他物品，2 月是 **Alpha Edition 卡包**。具体日期尚未公布。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 支持者和卡包的最终数量，Koin 会在众筹结束后公布。
+- 2 月的哪一天可以开包。
+
+档位、加购项和众筹链接见我们的 [Kickstarter 页面](/zh-cn/kickstarter)。
+
+来源：Koin Games 在 Kickstarter 和 Steam 上的更新（2026年11月27日）、Tim Jooste 在官方 YouTube 频道发布的视频、Koin 11月27日在 X 上的帖子，以及 Tim 在官方 Discord 上的消息（11月6日、8日和 25日）。`,
+    faq: [
+      {
+        q: "Origins TCG 的 Kickstarter 什么时候结束？",
+        a: "北京时间 2026年12月2日 16:01（08:01 UTC，太平洋时间 00:01）。加购项的 15% 折扣持续到那时，所以 12月1日是最后一整天。",
+      },
+      {
+        q: "Kickstarter 的哪些档位包含 Alpha Alt Art Promo Box？",
+        a: "Apprentice 档及以上的所有档位。自 11月27日起，这个盒子包含全部 21 张延伸目标宣传卡，无论众筹最终筹到多少。",
+      },
+      {
+        q: "Origins TCG 的卡包什么时候可以打开？",
+        a: "2027年2月，完整的 Myths & Legends 系列进入游戏的那一天。Kickstarter 的 Alpha Edition 卡包也会在那时到来；具体日期尚未公布。",
+      },
+    ],
+  },
+  "origins-tcg-competitive-ecosystem-2027": {
+    title: "Origins TCG 2027年起的竞技赛事体系：每周挑战、月度锦标赛、Open Set Cup 和世界赛",
+    metaTitle: "Origins TCG 竞技赛事：从每周挑战到世界赛",
+    description:
+      "Koin 公布的 Origins TCG 2027年起竞技计划：游戏内的每周挑战、邀请制的月度锦标赛、每个系列一届向所有人开放的 Open Set Cup、全年累积的锦标赛积分、通往世界赛的两条路，以及 Koin 为官方锦标赛搭建的自有网站 Tournament Hub。",
+    summary:
+      "Koin Games 介绍了从 2027年初完整系列上线起，Origins TCG 的竞技赛事将如何运作。每周挑战通往邀请制的月度锦标赛，每个系列都有一届向所有人开放的大型杯赛，全年累积的锦标赛积分则通往世界锦标赛。官方锦标赛将迁移到 Koin 自己的 Tournament Hub。",
+    highlights: [
+      { label: "每周挑战", text: "在游戏内进行，没有开始时间", anchor: "mei-zhou-tiao-zhan" },
+      { label: "月度锦标赛", text: "邀请制，通过每周挑战晋级", anchor: "yue-du-jin-biao-sai" },
+      { label: "Open Set Cup", text: "每个系列一届，向所有人开放", anchor: "open-set-cup" },
+      { label: "世界赛", text: "赢下一届 Open Set Cup 或凭锦标赛积分", anchor: "ji-fen" },
+      { label: "Tournament Hub", text: "Koin 自己的官方锦标赛网站", anchor: "tournament-hub" },
+      { label: "按传奇卡牌颁奖", text: "每张传奇卡牌的最佳玩家可获一张宣传卡", anchor: "an-chuan-qi-ban-jiang" },
+    ],
+    body: `11月25日，负责 Koin Games 锦标赛的 apix 在 X 上发布了“Our vision for the competitive ecosystem of Origins”（我们对 Origins 竞技生态的愿景），官方账号也转发了这篇文章：这套体系将随 2027年初完整系列的上线正式启动。到目前为止，Origins 还没有锦标赛日程，只有 Crimson Cup 和 Harvest Bowl 这样的单次赛事。apix 写道，从某种意义上说，锦标赛这一块也还处于抢先体验阶段。
+
+## 每周挑战 {#mei-zhou-tiao-zhan}
+
+门槛最低的一级。理想情况下，它们完全在游戏内进行，感觉更像游戏里的挑战，而不是锦标赛：它们在一段固定的时间内开放，没有开始时间，每个人都可以在方便的时候参加。它们也是进入月度锦标赛的途径。
+
+## 邀请制的月度锦标赛 {#yue-du-jin-biao-sai}
+
+唯一的参赛途径是通过每周挑战获得资格。这些是真正的锦标赛，分为多个阶段，就像 Crimson Cup 和 Harvest Bowl 一样，有某种形式的直播、锦标赛宣传卡和锦标赛积分。赛制仍有待确定。月度锦标赛也是一条快速通道，可以让你跳过 Open Set Cup 的一部分赛程。
+
+## Open Set Cup {#open-set-cup}
+
+每个系列一届的大型公开赛，无需资格：所有人从第一天开始比赛，所以可能持续三天甚至更久。这是规模最大的锦标赛，奖品也最丰厚：宣传卡，还可能有未拆封的卡包、box 和奖金。获胜者可直接受邀参加世界锦标赛。
+
+## 世界锦标赛 {#shi-jie-jin-biao-sai}
+
+一项只属于世界顶尖玩家的锦标赛。参赛人数、线上还是线下、奖池、赛期以及可能的周边活动都还有待确定；在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#2027) 中，Tim Jooste 提到过 32 个席位。除了少数直接邀请外，玩家要通过锦标赛积分获得资格，也就是全年都要打出好成绩。
+
+## 锦标赛积分和天梯 {#ji-fen}
+
+“锦标赛积分”只是暂定的名称。全年的所有锦标赛都会发放积分，天梯也会，方式是定期截取排名快照：积分足够就能获得世界赛资格。这套系统奖励活跃度和稳定性，而且会公开透明，每个人都能跟踪自己的进度。因此通往世界赛的路有两条：赢下一届 Open Set Cup，或者攒够积分。
+
+## Koin 的 Tournament Hub {#tournament-hub}
+
+Koin 正在为官方锦标赛搭建自己的网站，其中会有“选手档案”，记录每位玩家的成绩和迈向世界赛的进度。之后的计划是开放给其他人举办自己的锦标赛，包括本地卡牌店。根据 [State of Origins](/zh-cn/news/state-of-origins-november-2026#jin-biao-sai)，从 12 月起，Koin 的锦标赛将在它自己的网站上进行。Koin 在 Kickstarter 的更新中写道，Harvest Bowl 的报名通过社区网站 OriginsMeta 进行，当时 Tournament Hub 还在建设中。
+
+## 本地卡牌店 {#ka-pai-dian}
+
+卡牌店将举办线下锦标赛，这些比赛会有专属的特别安排，但不会带来世界赛资格：Koin 无法预测一家店会举办多少场锦标赛、会有多少人参加，所以目前它们不在这个赛事体系之内。
+
+## 按传奇卡牌颁奖 {#an-chuan-qi-ban-jiang}
+
+在大型锦标赛中，使用某张传奇卡牌的玩家里排名最高的一位，无论总名次如何，都可能赢得这张传奇卡牌的一张特别宣传卡（Koin 称之为“best-of-prizing”）。这样奖励的不只是成绩，还有多样性；在不同赛制中如何运作仍在讨论中。
+
+## 2027年之前 {#2027-nian-zhi-qian}
+
+在这套体系启动之前，Koin 会继续举办单次锦标赛：Tim 在 State of Origins 中宣布了 12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的下一个杯赛。11月28日，Tim 在官方 Discord 上称接下来的锦标赛“对我们来说其实是测试”，并写道真正的锦标赛体验从 2 月开始。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 每种锦标赛的赛制、日期和奖品。
+- 锦标赛积分的正式名称，以及获得世界赛资格需要多少积分。
+- Tournament Hub 何时向社区和卡牌店开放。
+
+apix 在文章结尾征求大家的意见和问题。
+
+来源：apix 在 X 上发布的文章（2026年11月25日），同日由 @origins_tcg 转发；Koin 在 Kickstarter 上关于 Harvest Bowl 的更新；以及 Tim Jooste 在官方 Discord 上的消息（11月28日）。`,
+    faq: [
+      {
+        q: "如何获得 Origins TCG 世界锦标赛的参赛资格？",
+        a: "按照 Koin 的计划，有两条路：赢下一届 Open Set Cup，直接获得邀请；或者在一年中通过锦标赛和天梯排名快照攒够锦标赛积分。",
+      },
+      {
+        q: "Origins TCG 的竞技赛事体系什么时候启动？",
+        a: "随 2027年初完整的 Myths & Legends 系列上线而启动。在此之前，Koin 会举办单次锦标赛：12 月不设人数上限的月度锦标赛，之后是 1 月，以及 2 月的一个杯赛。",
+      },
+      {
+        q: "本地卡牌店的锦标赛会计入世界赛资格吗？",
+        a: "不会。卡牌店将举办有专属特别安排的线下锦标赛，但 Koin 不打算让它们提供世界赛资格，因为无法预测会举办多少场。",
+      },
+    ],
+  },
+  "origins-tcg-tier-list-base-cards-patch-replay": {
+    title: "Origins TCG 强度榜现在逐个补丁变化，基础卡也有了档位",
+    metaTitle: "Origins TCG 强度榜：基础卡分档与补丁回放",
+    description: "OriginsMeta 上的 Origins TCG 强度榜现在逐个补丁展示传说卡和基础卡：118 张基础卡依据 Tracker 数据分档，与每个补丁的平均胜率比较，并附有回放、卡牌改动说明和完整的分档规则，方便查看每张卡在各个补丁中的变化和原因。",
+    summary: "OriginsMeta 的强度榜变成了回放：点击播放，传说卡和基础卡从 9 月 29 日到 11 月 23 日逐个补丁换档。基础卡第一次有了档位，与每个补丁的平均胜率比较：最新补丁中有 13 张在 S 档。",
+    highlights: [
+      { label: "基础卡", text: "11 月 23 日补丁中 13 张在 S 档", anchor: "jichu-ka" },
+      { label: "方法", text: "带这张卡的卡组胜率，与补丁平均胜率比较", anchor: "fangfa" },
+      { label: "传说卡", text: "11 月 9 日的强度榜，之后逐个补丁", anchor: "chuanshuo-ka" },
+      { label: "它没说什么", text: "只计入记录的对局；卡组随后推出", anchor: "juxian" },
+    ],
+    body: "从今天起，[Origins TCG 强度榜](/zh-cn/tier-list)变成了回放。点击播放，卡牌逐个补丁在各档之间移动，有改动的卡旁边附有补丁说明。点击一张卡，就能看到它的变化：胜率、每个补丁的档位、为什么移动、社区强度榜和评分。基础卡也第一次有了档位。\n\n## 最新补丁中的基础卡 {#jichu-ka}\n\n在 2026 年 11 月 23 日的补丁中（数据读取于 11 月 27 日），有 13 张基础卡在 S 档：\n\n| 卡牌 | 带这张卡的卡组胜率 | 对局 |\n| --- | --- | --- |\n| [Itsy Bitsy Spider](/zh-cn/cards/itsy-bitsy-spider) | 66.5% | 215 |\n| [Beauty](/zh-cn/cards/beauty) | 63.6% | 382 |\n| [Beast](/zh-cn/cards/beast) | 63.3% | 431 |\n| [Galahad](/zh-cn/cards/galahad) | 62.9% | 353 |\n| [Banshee](/zh-cn/cards/banshee) | 62.5% | 160 |\n| [Humpty](/zh-cn/cards/humpty) | 60.1% | 466 |\n| [Ali Baba](/zh-cn/cards/ali-baba) | 59.9% | 925 |\n| [Thumbelina](/zh-cn/cards/thumbelina) | 59.7% | 318 |\n| [Aladdin](/zh-cn/cards/aladdin) | 58.7% | 189 |\n| [Three Blind Mice](/zh-cn/cards/three-blind-mice) | 58.3% | 216 |\n| [Tin Woodman](/zh-cn/cards/tin-woodman) | 58.2% | 244 |\n| [Bagheera](/zh-cn/cards/bagheera) | 57.9% | 530 |\n| [Roo](/zh-cn/cards/roo) | 56.2% | 1,487 |\n\n该补丁的平均胜率为 51.3%。Beauty、Ali Baba 和 Roo 是 9 月 29 日以来在全部四个补丁中都位于 S 档的仅有的基础卡。11 月 23 日的补丁还很新：118 张基础卡中有 58 张的对局还不足以分档，数据每隔几分钟更新一次。所有卡牌都在[基础卡部分](/zh-cn/tier-list#cards)。\n\n## 基础卡如何分档 {#fangfa}\n\n- **与补丁平均胜率比较，而不是与 50% 比较。** 对卡牌来说，Tracker 只清楚记录者自己的卡组：对手那边只能看到打出的卡。一张卡的胜率是带这张卡的卡组的胜率，而记录者赢下了一半以上的对局：9 月 29 日补丁为 60.1%，11 月 4 日补丁为 56.2%，11 月 17 日为 50.5%，11 月 23 日为 51.3%。所以基准线是补丁的平均胜率。\n- **与传说卡相同的门槛。** 95% 区间的下限高于平均为 S，达到平均为 A，低于平均 5 个百分点以内为 B，10 个百分点以内为 C，更低为 D。不足 100 局：不分档。\n- **是卡组，不是单张卡。** 这个数字也取决于传说卡和卡组中的其他卡牌。\n\n## 逐个补丁的传说卡 {#chuanshuo-ka}\n\n第一帧仍是 11 月 9 日发布的强度榜（[文章](/zh-cn/news/origins-tcg-tier-list-legendaries-november-2026)）。之后各帧把同一规则用于每个补丁的 Tracker 数据，页面将它们标为按规则计算，而不是新发布的强度榜。最大的跳跃来自 King Arthur：在 11 月 17 日补丁从 A 变为 C，随后在 11 月 23 日补丁变为 B。Three Not So Little Pigs 是唯一在每一帧都位于 S 档的传说卡。\n\n## 它没说什么 {#juxian}\n\n- 只计入用 OriginsMeta Tracker 记录的对局，所有队列合并计算。\n- 刚发布的补丁对局很少：档位会在之后几天稳定下来。\n- 这还不是卡组排名：卡组随后推出。在此之前，可以看[卡组](/zh-cn/decks)（有人使用时会显示各自的胜率）和 [Analytics](/zh-cn/analytics) 中的数据。",
+  },
+  "state-of-origins-november-2026": {
+    title: "State of Origins：带来 Prestige 和 Collector Pass 的 0.9 更新定于 12月8日，12 月起锦标赛不限人数",
+    metaTitle: "Origins TCG 0.9 更新 12月8日上线：State of Origins",
+    description:
+      "Koin Games 的 CEO Tim Jooste 在 State of Origins 中宣布：带来 Prestige 和 Collector Pass 的 0.9 更新推迟到 12月8日，12 月起锦标赛不设人数上限，2027年还将推出手机版、完整系列和实体店活动。",
+    summary:
+      "Koin Games 的 CEO Tim Jooste 在一段 7 分钟的视频中，讲解了从现在到 2027年初会发生什么。带来 Prestige 和 Collector Pass 的 0.9 更新推迟到 12月8日，好让每位 Kickstarter 支持者都能从第一天开始。从 12 月起，锦标赛将在 Koin 自己的网站上进行，不设人数上限；2027年则会带来手机版、完整系列和实体店活动。",
+    body: `Koin Games 的 CEO Tim Jooste 于太平洋时间 11月24日晚（欧洲时间 11月25日）在官方 YouTube 频道发布了“The State of Origins Trading Card Game November 2026 (Unedited)”，并在官方 Discord 上发布了摘要。在不到 7 分钟的时间里，他谈到了 Harvest Bowl、Kickstarter 的结束、0.9 更新和 2027年。
+
+## 0.9 更新将于 12月8日上线 {#0-9-geng-xin}
+
+大型内容更新推迟到 12月8日。Tim 在 Discord 上写道，更新的上线日期是“12/8, not 12/3”，也就是 12月8日，而不是 12月3日。原因在于 Kickstarter：众筹于 12月2日结束，在此之前 Kickstarter 不会告诉 Koin 谁购买了 Collector Pass。为了不让非支持者在第一批 Myths & Legends Prestige 卡牌上抢先一步，Koin 选择多等几天，好让每位支持者都从第一天开始。
+
+0.9 更新带来 Prestige 系统，包括 Collector Pass 和 Prestige Point Pass：
+
+- **Collector Pass。** 拥有它的支持者从 12月8日起每周都能获得收藏品。据 Tim 说，通过 Kickstarter 购买是它今后最划算的价格。
+- **Prestige。** 用 Prestige 点数，你可以逐步获取一套限量收藏：胶囊、3D 角色、表情和 48 张 Prestige 卡牌，仅在 Myths & Legends 系列的前半段提供。它们从 Monochromatic 到 Black and White，再到 Cyberpunk，最受追捧的是艺术家样卡（artist proof）。这些卡牌从不出现在卡包中，只能在接下来大约两个月内获得。
+- Tim 说，有些玩家已经打算同时叠加五个 Prestige pass。
+
+## 试玩版奖励：最后几天 {#shi-wan-ban-jiang-li}
+
+Tim 提醒观众，试玩版奖励“大约 7 天后”就会消失。Koin [11月20日的收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2)给出了具体日期：12月2日，届时 Season 2 开始，排位奖励将无法再获得。
+
+## Harvest Bowl 和接下来的锦标赛 {#jin-biao-sai}
+
+Koin 原本预计 Harvest Bowl 会有约 500 名玩家。Tim 在 Discord 上称报名人数为 1,529 人，视频中则说约有 500 人在候补名单上，而奖品是 32 张卡牌，没有现金奖励。正如 Koin 11月19日在 X 上所写，1,024 个名额在不到 24 小时内就被抢光。两场资格赛的候补名单都在 OriginsMeta 上：[资格赛 1](/zh-cn/tournaments/harvest-bowl-qualifier-1)和[资格赛 2](/zh-cn/tournaments/harvest-bowl-qualifier-2)。
+
+从 12 月起，Koin 将在自己的网站上举办锦标赛，不设人数上限：先是 12 月的月度锦标赛，然后是 1 月，再然后是 2 月的下一个杯赛。Tim 说，“如果有 3,000 人想参赛”，团队也会尽量容纳所有人。
+
+## Steam 市场和 Kickstarter {#kickstarter}
+
+- **市场。** 据 Tim 说，游戏中有 56 张可交易的卡牌，其中有几张在 Steam 内外以超过 1,000 美元的价格售出。
+- **Kickstarter。** 现在是最后一周，众筹于 12月2日结束。Tim 预告，即将发布的 Kickstarter 更新视频会有三条消息：每位支持者都有一份礼物，还有一件会让 200 美元档支持者“非常、非常兴奋”的事。在回报档位中，Apprentice 档为 199 美元。
+
+所有档位和日期见我们的 [Kickstarter 攻略](/zh-cn/guides/origins-tcg-kickstarter)。
+
+## 2027年 {#2027}
+
+- **竞技赛事。** 周赛、月赛、杯赛和 bowl 赛，然后是 Masters：每年一次，也是规模最大的公开赛事；最后是 Worlds，只有 32 个席位，奖池丰厚，还有独家收藏品和独一无二的卡牌。
+- **实体店。** 已有超过 100 家门店表示有兴趣参与实体店首发。“Tell your LGS about Origins”日（向你常去的本地卡牌店介绍 Origins）即将到来，Koin 还将招募一支线下团队：Origins Champions。
+- **手机版。** Tim 在 Discord 上还提到了完整系列和开包。
+
+Tim 给出的数字：60,000 次下载。11月24日，Koin 还在 X 上宣布，游戏在 Steam 上的评测已超过 1,000 篇。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- Kickstarter 的三条消息：Koin 会在另一个视频中公布。
+- Season 2 是否仍于 12月2日开始：视频推迟的是 0.9 更新，而不是赛季。
+- 12月8日更新的具体时间。
+
+来源：Tim Jooste 在 Origins Trading Card Game 官方 YouTube 频道发布的视频（2026年11月24日，太平洋时间）、他在官方 Discord 上的消息，以及 Koin 11月19日和 24日在 X 上的帖子。`,
+    highlights: [
+      { label: "0.9 更新 12月8日上线", text: "Prestige 和 Collector Pass，从 12月3日推迟", anchor: "0-9-geng-xin" },
+      { label: "试玩版奖励", text: "最后几天可以获得，截至 12月2日", anchor: "shi-wan-ban-jiang-li" },
+      { label: "不限人数的锦标赛", text: "Harvest Bowl 报名 1,529 人，12 月起在 Koin 的网站上进行", anchor: "jin-biao-sai" },
+      { label: "Kickstarter", text: "最后一周，每位支持者都有礼物", anchor: "kickstarter" },
+      { label: "2027年", text: "Masters、Worlds、实体店、手机版", anchor: "2027" },
+    ],
+    faq: [
+      {
+        q: "Origins TCG 的 0.9 更新什么时候上线？",
+        a: "2026年12月8日。Koin 把它从 12月3日推迟，好让每位 Kickstarter 支持者都能从第一天开始使用 Collector Pass。",
+      },
+      {
+        q: "Origins TCG 的 0.9 更新有什么内容？",
+        a: "Prestige 系统，包括 Collector Pass 和 Prestige Point Pass：Collector Pass 持有者每周获得收藏品，还有一套限量收藏，包括 48 张 Prestige 卡牌、胶囊、3D 角色和表情。",
+      },
+      {
+        q: "Origins TCG 以后的锦标赛会限制人数吗？",
+        a: "不会。从 12 月的月度锦标赛起，Koin 将在自己的网站上举办锦标赛，没有 Harvest Bowl 那样的限制；Harvest Bowl 的 1,024 个名额不到一天就满了。",
+      },
+    ],
+  },
+  "balance-patch-1123-harvest-bowl": {
+    title: "Origins TCG 11月23日补丁说明：Glinda 和 Sandman 生命 -1，Sorcerer's Apprentice 改为 6 费",
+    metaTitle: "Origins TCG 11月23日补丁：Glinda 和 Sandman 削弱",
+    description:
+      "Origins TCG 2026年11月23日平衡补丁说明，赶在 Harvest Bowl 之前上线：Glinda 变为 2/3，Sandman 变为 1/2，Sorcerer's Apprentice 改为 6 法力 4/4，随机生成不再产生传奇卡牌。",
+    summary:
+      "上一个补丁之后仅六天，Koin Games 于 11月23日推出了第二次平衡更新，依据社区投票制定，瞄准的是 Harvest Bowl。Glinda 和 Sandman 生命 -1，Sorcerer's Apprentice 改为 6 费并变为 4/4，随机生成卡牌也不再产生传奇卡牌。",
+    body: `## 何时上线 {#he-shi-shang-xian}
+
+Koin Games 于 2026年11月23日（周一）安装了 Origins TCG 抢先体验阶段的第三个平衡补丁。服务器停机约一小时：官方 Discord 在 UTC 时间 17:56 宣布停机，19:19 宣布恢复（中欧时间 18:56 和 20:19），并请玩家重启游戏。Steam 帖子“Balance Update... Update”发布于 UTC 时间 17:58。
+
+这次补丁距离 [11月17日补丁](/zh-cn/news/balance-patch-1117-sherwood-forest)仅六天，距离 11月28日和 29日的锦标赛 [Harvest Bowl](/zh-cn/events/harvest-bowl) 还有五天。当天晚上，Koin 在 X 上写道，Harvest Bowl 之前不会再有任何改动。
+
+## 为什么一周内再出一个补丁 {#wei-shen-me}
+
+11月17日的补丁反响不佳。11月19日，Koin Games 的 CEO Tim Jooste 在官方 Discord 上写道，团队“这周掉了链子”，并承诺推出问卷调查、VIP 测试小组、开发日志，以及更多双向沟通。
+
+11月19日至20日，Koin 在官方 Discord 上发起了四次投票。对于 Glinda（45%）、Sorcerer's Apprentice（48%）和 Sandman（45%），胜出的选项都是：这张卡急需在锦标赛前进行平衡调整。关于随机生成卡牌，59% 的人投票认为它永远不应产生传奇卡牌。
+
+11月20日，Koin 团队的 apix 宣布了将于周一（23日）推出的改动。Koin 表示，他们把玩家反馈与对局数据和自身的设计目标结合起来，并在发布前与 Grandmaster 玩家和内容创作者测试了这些方案。
+
+## 所有改动 {#suo-you-gai-dong}
+
+格式：法力 · 力量/生命。
+
+| 卡牌 | 改动前 | 改动后 | 改了什么 |
+| --- | --- | --- | --- |
+| Glinda | 4 · 2/4 | 4 · 2/3 | 生命 -1 |
+| Sandman | 2 · 1/3 | 2 · 1/2 | 生命 -1 |
+| Sorcerer's Apprentice | 5 · 3/4 | 6 · 4/4 | 费用增加 1，力量 +1 |
+
+除了这三张卡，还有一条玩法规则改动：随机生成不再产生传奇卡牌。没有任何卡牌改动文本。
+
+## Glinda：2/3 {#glinda}
+
+Glinda 是一张 4 法力的稀有卡，每当你打出法术时，使你的友方角色获得力量 +1。据 Koin 说，她让快攻卡组的续航超出了预期，因为她能扛住 [Rain of Arrows](/zh-cn/cards/rain-of-arrows) 这样的解场卡，而 Rain of Arrows 会对所有敌方角色造成 2 点伤害。生命降到 3 之后，情况就不同了。Koin 说曾考虑削得更狠，但考虑到其他改动，决定到此为止，如有需要还可以再调整。
+
+## Sandman：1/2 {#sandman}
+
+Sandman 是一张 2 法力的普通卡，使你的法术费用减少 1。看起来改动不大，但据 Koin 说，生命 -1 会让第一回合就能对付他的 2 费角色大大增加。Koin 希望他仍然是法术卡组的好用工具，也能服务于未来计划中的流派。
+
+## Sorcerer's Apprentice：6 法力，4/4 {#sorcerers-apprentice}
+
+六天前，Sorcerer's Apprentice 仍是 5 法力，从 2/3 变成了 3/4。Koin 原本把它设计为节奏较慢的控制卡组的终结手段，但 Pigs 这样的快攻流派用上了它。现在它是 6 费 4/4：快攻卡组在前期和中期能从它身上得到的强度变少了，慢速卡组用它收尾时则更有力。它的能力不变：每当你打出法术时，它会在一个随机格子上召唤一个 1/1 的 Broomstick。
+
+## 不再随机生成传奇卡牌 {#sui-ji-chuan-qi}
+
+会生成随机卡牌的卡，今后只会产生非传奇卡牌。在现有卡牌中，Humpty 就是其中之一：死亡时，将一张随机卡牌加入你的手牌。Koin 表示这是玩家要求的改动，并且随着卡池扩大，可能会重新考虑这条限制。
+
+## OriginsMeta 上的变化 {#originsmeta}
+
+- [卡牌数据库](/zh-cn/cards)、[卡组构筑器](/zh-cn/deck-builder)和 [MetaShifting](/zh-cn/metashifting) 已经显示新数值。卡牌文本仍是 11月11日在游戏中读取的版本。
+- 如果你在补丁前发布过卡组，它的页面会提供“更新到版本 EA · 11月23日”：你可以更换卡牌，同时保留名称、攻略和链接。
+- [Analytics](/zh-cn/analytics) 会继续显示上一个补丁的数据，直到这个补丁有了第一批记录的对局。
+- 等这个补丁有了足够的对局，我们会重新解读我们的[强度榜](/zh-cn/tier-list)。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 到底哪些卡牌算作随机生成：补丁说明没有列出。
+- Harvest Bowl 之后 Glinda 是否还会改动：Koin 说如有需要可以进一步调整。
+
+来源：Origins TCG 官方 Discord 上 11月20日的公告以及 11月19日和 20日的投票、Steam 上的帖子“Balance Update... Update”（2026年11月23日，UTC 时间 17:58），以及 Koin 同一天在 X 上的帖子。`,
+    highlights: [
+      { label: "三张卡牌有改动", text: "Glinda 2/3，Sandman 1/2，Sorcerer's Apprentice 6 法力 4/4", anchor: "suo-you-gai-dong" },
+      { label: "不再随机生成传奇卡牌", text: "随机生成只会产生非传奇卡牌", anchor: "sui-ji-chuan-qi" },
+      { label: "为什么是现在", text: "四次社区投票，以及 11月28–29日的 Harvest Bowl", anchor: "wei-shen-me" },
+      { label: "锦标赛前的最后一次改动", text: "Koin 表示 Harvest Bowl 之前不会再有其他改动", anchor: "he-shi-shang-xian" },
+      { label: "OriginsMeta 上的变化", text: "卡牌和卡组构筑器已经更新", anchor: "originsmeta" },
+    ],
+    faq: [
+      {
+        q: "Origins TCG 11月23日的补丁改了什么？",
+        a: "Glinda 从 2/4 变为 2/3，Sandman 从 1/3 变为 1/2，Sorcerer's Apprentice 则从 5 法力 3/4 变为 6 法力 4/4。随机生成卡牌不再产生传奇卡牌。",
+      },
+      {
+        q: "Origins TCG 中随机生成的卡牌还会是传奇卡牌吗？",
+        a: "不会。自 2026年11月23日的补丁起，会生成随机卡牌的卡只会产生非传奇卡牌。随着卡池扩大，Koin 可能会重新考虑这条规则。",
+      },
+      {
+        q: "Harvest Bowl 之前还会有平衡改动吗？",
+        a: "不会。11月23日，Koin 在 X 上写道，在 2026年11月28日和 29日的锦标赛 Harvest Bowl 之前不会再有任何改动。",
+      },
+    ],
+  },
+  "origins-tcg-collecting-guide-season-2": {
+    title: "Koin 的 Origins TCG 收藏指南：12月2日 Season 2 开始，评级、Prestige 和 2 月推出的 Set 1",
+    metaTitle: "Origins TCG 收藏指南：Season 2 与 Prestige",
+    description:
+      "Koin Games 11月20日发布的 Origins TCG 收藏指南：12月2日 Season 2 开始时哪些奖励会消失，从 1 到 10 的即时评级、Collector Pass、Prestige，以及 2 月推出、共 218 张卡的 Set 1。",
+    summary:
+      "11月20日，Koin Games 发布了 Origins TCG 收藏指南。最紧迫的部分：Season 2 于 12月2日开始，试玩版、任务和排位奖励将随之永久消失。指南还介绍了收藏卡、从 1 到 10 的即时评级、Collector Pass、Prestige，以及 2 月推出的 Set 1 的 218 张卡牌。",
+    body: `2026年11月20日，Koin Games 发布了“Your ultimate guide to collecting in Origins Trading Card Game”。这是一篇发在 X 上的长文，把面向收藏者的已上线内容和即将推出的内容集中到了一起。以下是要点，先从日期说起。
+
+## 12月2日结束的内容 {#season-2}
+
+Season 2 于 2026年12月2日开始。当天：
+
+- 试玩版和任务奖励将被移除；
+- 排位奖励将无法再获得；
+- 排位排行榜的奖品轮换，[Van Helsing](/zh-cn/cards/van-helsing) 轮换出局。
+
+如果你想要本赛季的奖励，就必须在那之前拿到。Kickstarter 也在同一天结束。11月24日，Koin 在 X 上写道，冲榜还剩 7 天，目前领先的是 Hikkikomori。
+
+**11月25日更新。** 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026) 中，Tim Jooste 把带来 Prestige 和 Collector Pass 的 0.9 更新推迟到 12月8日。Season 2 的日期没有改变。
+
+## 免费竞技 {#mian-fei-jing-ji}
+
+据 Koin 说，每位玩家都能在几小时内获得竞技所需的全部卡牌：打几场对局，击败一个首领，它的卡组就归你了，卡组按固定顺序解锁。花钱永远买不到更强的卡牌，卡包只是外观，并且完全可选。第一个系列 Myths and Legends 共有 218 张卡，于 2 月推出。
+
+## 收藏卡 {#shou-cang-ka}
+
+收藏卡就是你免费获得的同一个角色的升级版：尺寸大约大 30%，人物突破卡框，带有 3D 景深效果、更大的名牌和黑色卡框。在对局中，它的效果与免费版本完全相同。
+
+共有八个稀有度等级，最高为 Storybook 卡牌，大约每 1,200 包出 1 张；在有人抽到之前，Koin 不会公开它们的卡图。Set 1 的 218 张卡中约有 70 张拥有异画，分布在六个等级中，系列中还包括错误卡，也就是数字版的印刷错误卡。
+
+## 即时评级 {#ji-shi-ping-ji}
+
+每张收藏卡在你抽到的那一刻就会完成评级，无需寄送、费用或等待。评级从 1 到 10，最高为 PRISTINE，10 分卡带有特殊效果。低评级显示的是数字故障效果，而不是折痕；和 Counter-Strike 一样，种子（seed）决定图案出现的位置和颜色。评级卡放在外观卡壳中，卡册和奖杯室也即将推出。
+
+## 五种收藏方式 {#wu-zhong-fang-shi}
+
+- **卡包。** 每包 5 张收藏卡；异画只能从卡包中获得。
+- **Collector Pass。** 一次性购买，每个账号限一个，不可交易：每周只要达到最低 XP，你就能免费选择一项：在 48 张卡的 Prestige 系列中抽一次、一个胶囊或一个表情。指南原本计划在 12 月初推出；它将于 12月8日随 0.9 更新上线。Kickstarter 的每个档位都包含它，最低为 24 美元的 Worthy 档。
+- **Prestige。** 通过游玩获得：48 张带有“early access”标志的卡牌，其特殊工艺从不出现在卡包中（Monochromatic、Black and White、Cyberpunk，以及一个尚未公开的第四等级）。游戏进入 Prestige 2 后，Prestige 1 将无法再获得。你最多可以同时升级 5 个 Prestige Pass。
+- **锦标赛。** 只能赢取的宣传卡：Crimson Cup 冠军带走了一张独一无二的金色 Dracula，Harvest Bowl 也会颁发宣传卡。
+- **Kickstarter。** 目前获得 Alpha 版本的唯一途径。
+
+胶囊包含表情、头像、卡背和一款指挥官皮肤，会随时间轮换，胶囊独占的内容也会随之下架。
+
+## Alpha 和印量 {#alpha}
+
+Alpha 是 Set 1 的首印，只通过 Kickstarter 销售：它不会再回归，并包含近 30 种永远不会在游戏中生产的变体。奖励为数字形式，通过 Steam 发放，计划于 2027年2月交付。每种卡图变体的数量等于该档位及更高档位的支持者人数；Legend 档每档限 10 名支持者，还会额外获得一张带编号的签名头像宣传卡。未来的系列将先开放预购窗口，由此决定印量。
+
+## Steam 市场、合成升级和存世量数据 {#shi-chang}
+
+卡牌皮肤和其他外观物品在 Steam 社区市场交易，价格由玩家决定，并适用 Steam 的规则。2027年，一个仿照 Counter-Strike 的 trade-up（合成升级）系统将把多张多余的普通收藏品合成为一张稀有卡。Koin 还计划提供存世量数据（population data），显示每种评级卡和未拆封产品还剩多少。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- Prestige 第四等级的名称。在 11月25日的视频中，Tim 称艺术家样卡（artist proof）是最受追捧的。
+- 单独购买 Collector Pass 的价格。
+- Storybook 卡牌长什么样。
+
+我们的[收藏经济攻略](/zh-cn/guides/collector-economy)介绍了基础知识。来源：Koin Games 2026年11月20日发布在 X 上的文章。`,
+    highlights: [
+      { label: "12月2日结束的内容", text: "试玩版、任务和排位奖励；Van Helsing 轮换出局", anchor: "season-2" },
+      { label: "免费竞技", text: "几小时内获得所有竞技卡牌，卡包只是外观", anchor: "mian-fei-jing-ji" },
+      { label: "收藏卡", text: "八个稀有度等级，最高为 Storybook，每 1,200 包出 1 张", anchor: "shou-cang-ka" },
+      { label: "即时评级", text: "从 1 到 10，最高为 PRISTINE", anchor: "ji-shi-ping-ji" },
+      { label: "Collector Pass 和 Prestige", text: "48 张 Prestige 卡牌，从不出现在卡包中", anchor: "wu-zhong-fang-shi" },
+      { label: "Alpha 和 Kickstarter", text: "约 30 种永远不会在游戏中生产的变体", anchor: "alpha" },
+    ],
+    faq: [
+      {
+        q: "2026年12月2日 Origins TCG 会发生什么？",
+        a: "Season 2 开始：试玩版和任务奖励将被移除，排位奖励将无法再获得，排行榜奖品轮换，Van Helsing 轮换出局。Kickstarter 也在同一天结束。",
+      },
+      {
+        q: "Origins TCG 的评级是怎么运作的？",
+        a: "每张收藏卡在你抽到的那一刻就会获得 1 到 10 的评级，最高为 PRISTINE。低评级会显示数字故障效果，图案由种子决定，所以同一评级的卡牌外观也可能不同。",
+      },
+      {
+        q: "在 Origins TCG 中竞技需要花钱吗？",
+        a: "不需要。据 Koin 说，所有竞技卡牌都能在几小时内免费获得，卡包里只有外观收藏版，在对局中的效果与免费卡牌完全相同。",
+      },
+    ],
+  },
+  "magicofhands-giveaway-kickstarter-bundles": {
+    title: "MagicOfHands 赠送活动：凭你的最佳操作赢取 3 份 Origins TCG Kickstarter 礼包",
+    metaTitle: "Origins TCG 赠送活动：赢取 Kickstarter 礼包",
+    description:
+      "MagicOfHands 将向最佳游戏片段送出 3 份 Origins TCG 的 Kickstarter 礼包（bundle）。本文介绍如何在 X 上参加、奖品内容和截止日期：12月2日。整理自他在 X 上发布的活动帖子和全部五张规则说明图。",
+    summary:
+      "Origins TCG 社区创作者 MagicOfHands 在 X 上送出三份 Alpha Edition 的 Kickstarter 礼包：一份 99 美元的 Aspirant 和两份 24 美元的 Worthy。三个最佳游戏片段获胜，截止日期为 12月2日。",
+    body: `Origins TCG 社区创作者 MagicOfHands 在 X 上发起了赠送活动，奖品是**三份 Alpha Edition 的 Kickstarter 礼包**：一份 **99 美元的 Aspirant** 和两份 **24 美元的 Worthy**。由他亲自挑选的三个最佳游戏片段获胜，截止日期为 **12月2日**。
+
+<p class="news-cta"><a class="btn btn-primary" href="https://x.com/magicofhandss/status/2123377556858474857" target="_blank" rel="noopener">在 X 上参加 →</a> <a class="btn btn-ghost" href="https://x.com/magicofhandss" target="_blank" rel="noopener">关注 @magicofhandss</a></p>
+
+## 三步参加 {#canjia}
+
+1. **在 X 上关注 [@magicofhandss](https://x.com/magicofhandss)。**
+2. **在[活动帖子](https://x.com/magicofhandss/status/2123377556858474857)下留言**，即可参加赠送活动。
+3. **赢得比赛**：提交你最好的 Origins TCG 游戏片段（方法见下文）。
+
+注意：**只关注是不够的**。他在说明图里写得很清楚：想获奖，必须提交片段。
+
+## 片段比赛 {#bisai}
+
+- **引用转发（quote）这条帖子**，并附上你最好的 Origins TCG 游戏片段。
+- **什么都可以**：疯狂连招、精准预判、幸运抽牌。
+- **前三名获奖**：MagicOfHands 会亲自挑选三个最佳片段。
+
+## 奖品 {#jiangpin}
+
+| 名次 | 奖品 |
+| --- | --- |
+| 第 1 名 | Aspirant Bundle（99 美元） |
+| 第 2 名 | Worthy Bundle（24 美元） |
+| 第 3 名 | Worthy Bundle（24 美元） |
+
+**Aspirant**（99 美元）：Alpha Supporter Title、Founder Collector Capsule（头像、卡背、一个 Founder 表情和一个 Founder slab）、永久的 Origins TCG Collector Pass、一个密封的 24 包 Alpha Booster Box、Big Bob Commander，以及含 3 个表情的 Big Bob Emote Pack。
+
+**Worthy**（24 美元）：Alpha Supporter Title、永久的 Origins TCG Collector Pass 和一个密封的 6 包 Alpha Booster Bundle。
+
+![Koin Games 的 Worthy 档位图（24 美元）：一个密封的 6 包 Alpha Booster Bundle 和 Collector Pass](/media/kickstarter/worthy.webp)
+
+活动的全部档位见我们的文章：[Kickstarter 的八个支持档位](/zh-cn/news/kickstarter-alpha-edition-reward-tiers)。
+
+## 截止日期和发放 {#jiezhi}
+
+- **片段须在 12月2日前提交**，Kickstarter 众筹也在同一天结束。
+- **这些是上线前的奖品**：礼包目前还不在游戏里。
+- **游戏上线时发放**，与 Kickstarter 回报一起到账。
+
+## 需要 Kickstarter 支持者账号 {#kickstarter}
+
+- **领取奖品**需要成为 Kickstarter 的支持者（backer）。
+- **只需 1 美元**即可激活支持者账号。
+- **没有风险**：只有获奖了才需要 pledge。
+
+众筹怎么运作，请看我们的 [Kickstarter 指南](/zh-cn/guides/origins-tcg-kickstarter)。关于赠送活动的任何问题，都可以在 X 上私信 MagicOfHands。
+
+<p class="news-cta"><a class="btn btn-primary" href="https://x.com/magicofhandss/status/2123377556858474857" target="_blank" rel="noopener">在 X 上参加 →</a> <a class="btn btn-ghost" href="https://x.com/magicofhandss" target="_blank" rel="noopener">关注 @magicofhandss</a></p>`,
+    highlights: [
+      { label: "奖品", text: "一份 99 美元的 Aspirant Bundle 和两份 24 美元的 Worthy Bundle", anchor: "jiangpin" },
+      { label: "如何参加", text: "关注 @magicofhandss，在帖子下留言，提交你最好的片段", anchor: "canjia" },
+      { label: "片段比赛", text: "引用转发帖子并附上片段；前三名由 MagicOfHands 挑选", anchor: "bisai" },
+      { label: "截止日期", text: "12月2日；礼包在游戏上线时发放", anchor: "jiezhi" },
+      { label: "Kickstarter 账号", text: "领奖需要成为支持者，1 美元即可", anchor: "kickstarter" },
+    ],
+    faq: [
+      {
+        q: "只在 X 上关注 MagicOfHands 就能获奖吗？",
+        a: "不能。关注 @magicofhandss 并在帖子下留言可以参加赠送活动，但奖品归于三个最佳 Origins TCG 游戏片段，片段需在 12月2日前以引用转发他的帖子的方式发布。",
+      },
+      {
+        q: "获奖者什么时候拿到礼包？",
+        a: "游戏上线时，与 Kickstarter 回报一起发放：这些礼包是上线前的奖品，目前还不在游戏里。",
+      },
+      {
+        q: "必须支持 Kickstarter 才能获奖吗？",
+        a: "领取奖品需要一个 Kickstarter 支持者账号，1 美元即可激活。MagicOfHands 表示没有风险：只有获奖了才需要 pledge。",
+      },
+    ],
+  },
+  "attrix-showmatch-giveaway-winners": {
+    title: "Attrix Showmatch：OriginsMeta 抽奖的 15 位获奖者",
+    metaTitle: "Attrix Showmatch：15 位抽奖获奖者",
+    description:
+      "我们从昨晚 Attrix Showmatch 活动的参与者中抽出了 15 位获奖者，他们将在游戏中收到一包 Origins TCG 卡牌。恭喜所有获奖者！本文列出全部 15 位获奖者的名字；每位获奖者都已在 OriginsMeta 网站上收到一条附有兑换代码的消息，可以在活动页面兑换，兑换时请使用自己的账号。",
+    summary:
+      "我们从昨晚活动 Attrix Showmatch 的参与者中抽出了 15 位获奖者：他们将在游戏中收到一包 Origins 卡牌。恭喜！",
+    body: `我们从昨晚活动 Attrix Showmatch 的参与者中抽出了 15 位获奖者：他们将在游戏中收到一包 Origins 卡牌！
+
+## 恭喜 {#gong-xi}
+
+1. don-h
+2. hexyxi
+3. giuliap-cel
+4. magicofhandss
+5. ak-dabmaster420
+6. calculette
+7. ferartero14
+8. pafstar
+9. xalon0
+10. lucabellomaria
+11. ottobrown97
+12. ollaretheg
+13. bendragon-96
+14. bailey01527
+15. sbarz
+
+每位获奖者都已在网站上收到一条附有代码的消息，可以在[活动页面](/zh-cn/events/attrix-showmatch)兑换。`,
+  },
+  "balance-patch-1117-sherwood-forest": {
+    title: "Origins TCG 11月17日补丁说明：Dr. Frank 降到 5 费，Genie 变为 3/2，Sherwood Forest 改为稀有",
+    metaTitle: "Origins TCG 11月17日补丁：Dr. Frank 5 费，Sherwood 变稀有",
+    description:
+      "Origins TCG 2026年11月17日平衡补丁说明：Dr. Frank 和 Imhotep 费用减少 1，Genie 变为 3/2，Morgan le Fay 变为 1/1，Sorcerer's Apprentice 和 Kanga 变强，地点 Sherwood Forest 从普通改为稀有。",
+    summary:
+      "2026年11月17日，Koin Games 推出了 Origins TCG 抢先体验的第二个平衡补丁，服务器为安装更新停机一到两小时。九张卡牌只改了费用或数值：Dr. Frank、Imhotep 和 Zombie 费用减少 1，Sorcerer's Apprentice 和 Kanga 变强，Genie、Morgan le Fay、Asanbosam 和 Broomstick 变弱。地点 Sherwood Forest 从普通改为稀有，因为它召唤的 Merry Men 把墓地塞满了。",
+    highlights: [
+      { label: "九张卡牌有改动", text: "五个增强、四个削弱，只改费用和数值", anchor: "suo-you-gai-dong" },
+      { label: "Dr. Frank 降到 5 费", text: "Relentless 卡组的传奇卡牌，仍是 2/2", anchor: "dr-frank" },
+      { label: "Genie 变为 3/2", text: "两周前刚降过费用", anchor: "genie" },
+      { label: "Imhotep 和 Zombie 费用减少 1", anchor: "geng-pian-yi" },
+      { label: "Sorcerer's Apprentice 和 Kanga 变强", text: "3/4 和 2/4", anchor: "bian-qiang" },
+      { label: "Morgan le Fay、Asanbosam 和 Broomstick 变弱", anchor: "bian-ruo" },
+      { label: "Sherwood Forest 改为稀有", text: "墓地里的 Merry Men 会变少", anchor: "sherwood" },
+      { label: "OriginsMeta 上的变化", text: "卡牌和卡组构筑器已经更新", anchor: "originsmeta" },
+    ],
+    body: `## 何时上线 {#he-shi-shang-xian}
+
+Koin Games 于 2026年11月17日在官方 Discord 和 Steam 上发布了补丁说明，Steam 帖子发布于 UTC 时间 18:00（北京时间 11月18日 02:00），服务器为安装更新停机一到两小时。这就是 Koin 在[路线图 AMA](/zh-cn/news/origins-tcg-roadmap-ama-recap) 中预告在 11月17日推出的平衡补丁，也是抢先体验阶段继 [11月4日补丁](/zh-cn/news/balance-patch-1104-cyber-queen)之后的第二个平衡补丁。和上一个一样，它没有版本号。
+
+## 所有改动 {#suo-you-gai-dong}
+
+格式：法力 · 力量/生命。
+
+| 卡牌 | 改动前 | 改动后 | 改了什么 |
+| --- | --- | --- | --- |
+| Dr. Frank | 6 · 2/2 | 5 · 2/2 | 费用减少 1 |
+| Imhotep | 4 · 2/2 | 3 · 2/2 | 费用减少 1 |
+| Zombie | 2 · 2/2 | 1 · 2/2 | 费用减少 1 |
+| Sorcerer's Apprentice | 5 · 2/3 | 5 · 3/4 | 力量 +1，生命 +1 |
+| Kanga | 3 · 2/3 | 3 · 2/4 | 生命 +1 |
+| Genie | 5 · 4/4 | 5 · 3/2 | 力量 -1，生命 -2 |
+| Morgan le Fay | 2 · 1/3 | 2 · 1/1 | 生命 -2 |
+| Asanbosam | 3 · 5/5 | 3 · 5/4 | 生命 -1 |
+| Broomstick | 1 · 1/1 | 2 · 1/1 | 费用增加 1 |
+
+五个增强、四个削弱，全部是角色。没有任何卡牌改动文本或能力，只改了费用和数值。Zombie 和 Broomstick 是衍生卡，由其他卡牌放入场上。唯一的另一项改动是一个地点的稀有度，也就是下文的 Sherwood Forest。
+
+## Dr. Frank 降到 5 费 {#dr-frank}
+
+Dr. Frank 是 Relentless 卡组的传奇卡牌，11月4日随[他的八张卡](/zh-cn/news/dr-frank-boss-new-cards)一起进入游戏。这次他从 6 法力降到 5 法力，仍是 2/2。战斗前，他会从你的墓地召唤一个随机角色到一个随机格子上：降到 5 费后，他可以早一个回合登场。
+
+在我们 11月9日的[第一份强度榜](/zh-cn/news/origins-tcg-tier-list-legendaries-november-2026)中，Dr. Frank 位于 D 级：在 11月4日补丁中用 OriginsMeta Tracker 记录的 596 场对局里，胜率为 39.8%。这是他登场以来的第一次改动。
+
+## Genie 变为 3/2 {#genie}
+
+11月4日的补丁让 Genie 从 6 法力降到了 5 法力。这次费用不变，但力量 -1、生命 -2：从 4/4 变为 3/2。能力没有变：展示时，弃掉你的手牌，并将 3 个随机法术加入你的手牌。
+
+## Imhotep 和 Zombie 费用减少 1 {#geng-pian-yi}
+
+Imhotep 从 4 法力降到 3 法力，仍是 2/2：死亡时，对此处所有敌方角色造成 2 点伤害。2/2 的衍生卡 Zombie 现在只要 1 费。当 [Necromancer](/zh-cn/cards/necromancer) 把两个 Zombie 加入你的手牌时，也就是它弃掉的牌不是邪恶卡牌时，这个费用才有意义；[Legion of the Dead](/zh-cn/cards/legion-of-the-dead) 则会直接把它们放到场上。
+
+## Sorcerer's Apprentice 和 Kanga 变强 {#bian-qiang}
+
+Sorcerer's Apprentice 仍是 5 法力，从 2/3 变为 3/4：每当你打出法术时，它会在一个随机格子上召唤一个 Broomstick。Kanga 仍是 3 法力，生命 +1，变为 2/4：战斗前，她使本回合移动过的友方角色获得力量 +1、生命 +1。
+
+## Morgan le Fay、Asanbosam 和 Broomstick 变弱 {#bian-ruo}
+
+Morgan le Fay 是 Dr. Frank 的八张卡之一，仍是 2 法力，但从 1/3 变为 1/1。展示时，弃掉你最右边的一张牌，并将一个随机法术加入你的手牌，其费用减少 2 点。Asanbosam 费用和力量不变，生命 -1，变为 5/4：展示时，随机弃掉一张费用为偶数的牌。Sorcerer's Apprentice 和 [Animate Object](/zh-cn/cards/animate-object) 召唤的 1/1 Broomstick 现在需要 2 费。
+
+## Sherwood Forest 改为稀有 {#sherwood}
+
+唯一一项与卡牌无关的改动：地点 Sherwood Forest 从普通改为稀有。这个地点会召唤 Merry Men，也就是 Robin Hood 一伙的 1/1 角色；据 Koin 说，这些 Merry Men 把墓地塞满了。对于像 Dr. Frank 这样从墓地随机召回角色的卡组来说，墓地里满是 Merry Men，就意味着更有可能召回一个 1/1。Koin 写道，他们听取了玩家的意见，让这片森林变得稀疏了。
+
+在[路线图 AMA](/zh-cn/news/origins-tcg-roadmap-ama-recap#sherwood) 中，Koin 曾解释过这个问题：目前普通地点很少，所以大约每三场对局就有一场会出现 Sherwood，而正式上线时普通地点会超过 50 个。改为稀有后，它出现的次数应该会减少。它的效果和其他地点都在我们的[地点页面](/zh-cn/locations)上。
+
+## OriginsMeta 上的变化 {#originsmeta}
+
+- [卡牌数据库](/zh-cn/cards)、[卡组构筑器](/zh-cn/deck-builder)和 [MetaShifting](/zh-cn/metashifting) 已经显示新数值。这九张卡的文本仍是 11月11日在游戏中读取的版本。
+- 如果你在补丁前发布过卡组，它的页面会提供“更新到版本 EA · 11月17日”：你可以更换卡牌，同时保留名称、攻略和链接。
+- [Analytics](/zh-cn/analytics) 会继续显示 11月4日补丁的数据，直到新补丁有了第一批记录的对局。
+- 我们的[传奇卡牌强度榜](/zh-cn/tier-list)基于 11月4日补丁的对局：等这个补丁有了足够的对局，我们会重新读取数据，并在新闻中解释每一次变动。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 稀有地点比普通地点少出现多少。
+- 等更多地点加入后，Sherwood Forest 会不会改回普通：在 AMA 中，Koin 说的是暂时改为稀有。
+- 下一个平衡补丁的日期：在 AMA 中，Koin 说平衡补丁大约每两周一次。
+
+来源：Origins TCG 官方 Discord 上的 11月17日补丁说明，以及 Steam 上的帖子“Enough with the Merry Men!!!”及其配图（2026年11月17日，UTC 18:00）。`,
+    faq: [
+      { q: "Origins TCG 2026年11月17日的补丁改了什么？", a: "九张卡牌改动了费用或数值：Dr. Frank、Imhotep 和 Zombie 费用减少 1，Sorcerer's Apprentice 和 Kanga 变强，Genie、Morgan le Fay、Asanbosam 和 Broomstick 变弱。地点 Sherwood Forest 从普通改为稀有。没有卡牌改动文本。" },
+      { q: "11月17日补丁后 Dr. Frank 多少费？", a: "5 法力，原来是 6 法力，仍是 2/2。这是他 11月4日作为 Relentless 卡组的传奇卡牌进入游戏以来的第一次改动。" },
+      { q: "Sherwood Forest 为什么改为稀有？", a: "Koin 写道，它召唤的 Merry Men 把墓地塞满了。在路线图 AMA 中，Koin 解释过目前普通地点很少，所以大约每三场对局就有一场会出现 Sherwood；改为稀有后，它出现的次数应该会减少。" },
+      { q: "11月17日的补丁改动了卡牌文本吗？", a: "没有。九项改动都只涉及费用、力量或生命，卡牌文本仍是 2026年11月11日在游戏中读取的版本。" },
+    ],
+  },
   "patch-notes-0-8-2": {
     title: "Origins TCG 0.8.2 补丁：封堵漏洞、减少掉线，新玩家的 PvP 起步更公平",
     metaTitle: "Origins TCG 0.8.2 补丁说明：公平竞技与掉线修复",

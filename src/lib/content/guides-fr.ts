@@ -16,7 +16,7 @@ export const frText: Record<GuideSlug, GuideCopy> = {
     faq: [
       {
         q: "Combien de Légendaires y a-t-il dans Origins TCG ?",
-        a: "Douze jouables : Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs et Robin Hood, vérifiées dans le jeu le 22 septembre 2026, et Dr. Frank, entré dans le jeu avec le patch du 4 novembre 2026 et pas encore vérifié dans le jeu. La base de données d'OriginsMeta en conserve huit autres qui ne sont plus dans le jeu.",
+        a: "Douze jouables : Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs et Robin Hood, toutes vérifiées dans le jeu le 25 novembre 2026. Dr. Frank est entré dans le jeu avec le patch du 4 novembre 2026. La base de données d'OriginsMeta en conserve huit autres qui ne sont plus dans le jeu.",
       },
       {
         q: "Combien de Légendaires un deck peut-il avoir ?",
@@ -34,7 +34,7 @@ export const frText: Record<GuideSlug, GuideCopy> = {
     body: `
 ## En bref {#en-bref}
 
-- **Douze Légendaires** sont jouables dans Origins TCG, gratuit sur Steam en Accès anticipé depuis le 27 octobre 2026 : six coûtent 4 mana, une 5, une 6, trois 7 et une 8. La douzième, Dr. Frank, est entrée dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen).
+- **Douze Légendaires** sont jouables dans Origins TCG, gratuit sur Steam en Accès anticipé depuis le 27 octobre 2026 : six coûtent 4 mana, deux 5, trois 7 et une 8. La douzième, Dr. Frank, est entrée dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) et coûte 5 depuis le [patch du 17 novembre 2026](/fr/news/balance-patch-1117-sherwood-forest).
 - Onze sont des unités et une est un sort, Legion of the Dead. Cinq sont Good, quatre Evil et trois Neutral.
 - Quatre d'entre elles créent d'autres cartes par leur texte : Dracula, Van Helsing, Legion of the Dead et Three Not So Little Pigs.
 - Sur les onze qui étaient dans le jeu avant novembre, sept ont changé dans les patchs d'équilibrage entre août et le 21 septembre 2026 ; Dracula, Van Helsing, Legion of the Dead et Robin Hood non. Le [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 n'en a rééquilibré aucune, les patch notes de la 0.8 (27 octobre 2026, Accès anticipé) ne citent aucun changement de carte, et le patch du 4 novembre 2026 a fait de Dorothy une 3/3.
@@ -52,8 +52,8 @@ Les Légendaires ci-dessous sont classées par coût et, à coût égal, par ord
 | [Queen of Hearts](/fr/cards/queen-of-hearts) | 4 | 3/3 | Evil | 2 |
 | [Van Helsing](/fr/cards/van-helsing) | 4 | 3/4 | Good | 3 |
 | [Wicked Stepmother](/fr/cards/wicked-stepmother) | 4 | 4/6 | Evil | 0 |
+| [Dr. Frank](/fr/cards/dr-frank) | 5 | 2/2 | Evil | 0 |
 | [Merlin](/fr/cards/merlin) | 5 | 5/5 | Neutral | 1 |
-| [Dr. Frank](/fr/cards/dr-frank) | 6 | 2/2 | Evil | 0 |
 | [King Arthur](/fr/cards/king-arthur) | 7 | 7/7 | Good | 2 |
 | [Legion of the Dead](/fr/cards/legion-of-the-dead) | 7 | sort | Neutral | 2 |
 | [Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
@@ -67,7 +67,7 @@ La dernière colonne compte les decks que chaque Légendaire mène parmi les 20 
 - **Votre adversaire la voit.** Le patch 0.6.1 du playtest fermé (14 août 2026) a ajouté un aperçu de la Légendaire adverse pendant le mulligan, d'après les [notes de patch officielles](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **En Conquest, elle donne son nom au deck.** À la Crimson Cup, chaque joueur apporte trois decks, et quand vous bannissez un deck de votre adversaire, vous n'en voyez que la Légendaire ([règles de la Crimson Cup](/fr/news/crimson-cup-format-check-in)). Les annonces ne disent pas si les trois Légendaires doivent être différentes ; à Big Bob's Playtest Battle, elles devaient l'être. Comment assembler les trois decks : notre [guide du Conquest](/fr/guides/origins-tcg-conquest).
 
-Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dans le jeu en français le 8 octobre 2026, sauf celui de Dr. Frank : il est entré dans le jeu le 4 novembre 2026 et nous n'y avons pas encore lu sa carte, donc son texte en français est notre traduction, avec le glossaire du jeu. Coûts et statistiques ont été vérifiés carte par carte le 22 septembre 2026. Les sagas et les notes sur chaque légende sont d'OriginsMeta. Les patchs sont ceux suivis dans [MetaShifting](/fr/metashifting) : les mises à jour 0.6.1, 0.6.2 et 0.6.3 du playtest (août 2026), le patch de la démo du 21 septembre 2026, le patch 0.7 du 29 septembre 2026, qui n'a rééquilibré aucune Légendaire, et le patch du 4 novembre 2026, qui a fait de Dorothy une 3/3 et a introduit Dr. Frank. Le pouvoir légendaire n'est pas traité ici : nous ne l'avons pas encore transcrit du jeu, et la fiche de chaque carte le montrera quand ce sera fait.
+Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dans le jeu en français. Coûts et statistiques ont été vérifiés carte par carte le 25 novembre 2026 ; les changements suivants viennent des notes de patch. Les sagas et les notes sur chaque légende sont d'OriginsMeta. Les patchs sont ceux suivis dans [MetaShifting](/fr/metashifting) : les mises à jour 0.6.1, 0.6.2 et 0.6.3 du playtest (août 2026), le patch de la démo du 21 septembre 2026, le patch 0.7 du 29 septembre 2026, qui n'a rééquilibré aucune Légendaire, le patch du 4 novembre 2026, qui a fait de Dorothy une 3/3 et a introduit Dr. Frank, et le patch du 17 novembre 2026, qui a baissé de 1 le coût de Dr. Frank. Le pouvoir légendaire de chacune, tel que le jeu le montre, est sur sa fiche.
 
 ## Dorothy {#dorothy}
 
@@ -153,6 +153,20 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 - **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
 - **Fiche.** [Wicked Stepmother, carte Légendaire : statistiques et texte](/fr/cards/wicked-stepmother).
 
+## Dr. Frank {#dr-frank}
+
+**5 mana · 2/2 · unité · Evil** · Saga : Horreur gothique
+
+> Avant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
+
+- **La Légendaire la plus récente.** Il est entré dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) comme Légendaire du deck Relentless que pilote Cyber Queen, le boss n° 11, avec sept autres cartes ([les huit cartes de Dr. Frank](/fr/news/dr-frank-boss-new-cards)). Le texte ci-dessus est celui lu dans le jeu le 25 novembre 2026.
+- **La légende.** Victor Frankenstein, l'étudiant qui assembla une créature vivante dans le roman de Mary Shelley de 1818.
+- **Les cartes qui l'accompagnent.** [It's Alive](/fr/cards/its-alive), un sort à 3 mana qui fait la même chose une fois, et les deux cartes avec Renaissance, [Frank's Monster](/fr/cards/franks-monster) et [Franken Bride](/fr/cards/franken-bride). Son pouvoir légendaire vous met It's Alive! en main en début de partie.
+- **Patchs.** Patch du 17 novembre 2026 : mana 6 → 5 ([notes de patch](/fr/news/balance-patch-1117-sherwood-forest)).
+- **Decks sur OriginsMeta au 25 septembre 2026.** Aucun : il n'était pas encore dans le jeu. Les decks qui l'utilisent aujourd'hui sont comptés sur [Les plus jouées](/fr/tier-list/most-played).
+- **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
+- **Fiche.** [Dr. Frank, carte Légendaire : statistiques et texte](/fr/cards/dr-frank).
+
 ## Merlin {#merlin}
 
 **5 mana · 5/5 · unité · Neutral** · Saga : Légende arthurienne
@@ -164,20 +178,6 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 - **Decks sur OriginsMeta au 25 septembre 2026.** Un : Spellcast.
 - **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
 - **Fiche.** [Merlin, carte Légendaire : statistiques et texte](/fr/cards/merlin).
-
-## Dr. Frank {#dr-frank}
-
-**6 mana · 2/2 · unité · Evil** · Saga : Horreur gothique
-
-> Avant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
-
-- **La Légendaire la plus récente.** Il est entré dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) comme Légendaire du deck Relentless que pilote Cyber Queen, le boss n° 11, avec sept autres cartes ([les huit cartes de Dr. Frank](/fr/news/dr-frank-boss-new-cards)). Le texte ci-dessus est celui de la carte officielle, traduit par nos soins avec le glossaire du jeu : nous ne l'avons pas encore lu dans le jeu.
-- **La légende.** Victor Frankenstein, l'étudiant qui assembla une créature vivante dans le roman de Mary Shelley de 1818.
-- **Les cartes qui l'accompagnent.** [It's Alive](/fr/cards/its-alive), un sort à 3 mana qui fait la même chose une fois, et les deux cartes avec Renaissance, [Frank's Monster](/fr/cards/franks-monster) et [Franken Bride](/fr/cards/franken-bride). Dans les aperçus des créateurs, son pouvoir légendaire vous met It's Alive en main en début de partie.
-- **Patchs.** Aucun changement depuis son entrée dans le jeu.
-- **Decks sur OriginsMeta au 25 septembre 2026.** Aucun : il n'était pas encore dans le jeu. Les decks qui l'utilisent aujourd'hui sont comptés sur [Les plus jouées](/fr/tier-list/most-played).
-- **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
-- **Fiche.** [Dr. Frank, carte Légendaire : statistiques et texte](/fr/cards/dr-frank).
 
 ## King Arthur {#king-arthur}
 
@@ -243,7 +243,7 @@ Notre base de données conserve aussi huit Légendaires qui ne sont plus dans le
 
 ## D'où viennent les chiffres {#sources}
 
-- **Cartes :** la [base de données des cartes](/fr/cards) d'OriginsMeta : coûts, statistiques et textes anglais des cartes jouables vérifiés un par un dans le jeu le 22 septembre 2026, textes italiens et espagnols lus dans le jeu le 25 septembre 2026, textes français le 8 octobre 2026. Les statistiques sont celles du patch du 4 novembre 2026. Le coût, les statistiques et le texte de Dr. Frank sont ceux de la carte officielle que Koin Games a dévoilée le 2 novembre 2026, pas encore vérifiés dans le jeu.
+- **Cartes :** la [base de données des cartes](/fr/cards) d'OriginsMeta : coûts, statistiques et textes des cartes jouables vérifiés un par un dans le jeu le 25 novembre 2026, dans toutes les langues du site. Les statistiques sont celles du patch du 17 novembre 2026.
 - **Patchs :** les notes de patch officielles sur Steam, carte par carte dans [MetaShifting](/fr/metashifting).
 - **Decks :** les 20 decks publiés sur OriginsMeta du 15 septembre à 20:00 CEST le 25 septembre 2026 ([tous les decks d'Origins TCG](/fr/decks)) ; le décompte suivant est sur [Les plus jouées](/fr/tier-list/most-played).
 
@@ -312,7 +312,7 @@ Dans le playtest fermé, d'après des joueurs sur le forum Steam le 14 septembre
 
 ## Ce qu'OriginsMeta fera du mode classé {#originsmeta}
 
-Les finales de la Crimson Cup se sont jouées le 25 octobre 2026. Le 9 novembre 2026, OriginsMeta a publié sa première [tier list](/fr/tier-list), celle des Légendaires : le win rate du patch en cours d'après les parties enregistrées avec OriginsMeta Tracker, en comptant les deux côtés de chaque partie ([Analytics](/fr/analytics)), corrigé par la Crimson Cup. Les decks et les cartes de base suivront.
+Les finales de la Crimson Cup se sont jouées le 25 octobre 2026. Le 9 novembre 2026, OriginsMeta a publié sa première [tier list](/fr/tier-list), celle des Légendaires : le win rate du patch en cours d'après les parties enregistrées avec OriginsMeta Tracker, en comptant les deux côtés de chaque partie ([Analytics](/fr/analytics)), corrigé par la Crimson Cup. Depuis le 27 novembre 2026, les cartes de base ont aussi leurs tiers, d’après le win rate des decks qui les contiennent face à la moyenne du patch ; les decks suivront.
 
 ## Ce que nous ne savons pas encore {#inconnues}
 
@@ -806,7 +806,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Pegasus](/fr/cards/pegasus) | 3 | 2/4 ; après s'être déplacé, il double sa Puissance |
 | [Flying Monkey](/fr/cards/flying-monkey) | 3 | 4/1 ; À la révélation déplace N'IMPORTE QUEL autre personnage vers un emplacement aléatoire ici |
 | [Wicked Witch of the West](/fr/cards/wicked-witch-of-the-west) | 3 | 1/5 ; quand elle survit à des dégâts, elle ajoute un Flying Monkey à votre main et se déplace d'une case vers la gauche |
-| [Kanga](/fr/cards/kanga) | 3 | 2/3 ; avant le combat, les alliés qui se sont déplacés cette manche gagnent +1⚔️/+1❤️ |
+| [Kanga](/fr/cards/kanga) | 3 | 2/4 ; avant le combat, les alliés qui se sont déplacés cette manche gagnent +1⚔️/+1❤️ |
 | [En Passant](/fr/cards/en-passant) | 3 | Sort : déplacez un allié et infligez sa Puissance au personnage en face |
 | [Spellbook](/fr/cards/spellbook) | 4 | Sort : désormais, un sort aléatoire en main à chaque manche, défaussé avant le combat |
 | [Magic Carpet](/fr/cards/magic-carpet) | 4 | 4/4 ; À la révélation déplace vos autres alliés d'une case vers la gauche, ou d'une case vers la droite |
@@ -895,7 +895,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Bagheera](/fr/cards/bagheera) | 2 | 1/1 ; À la révélation sur une case centrale, il gagne +2⚔️/+2❤️ |
 | [Morgiana](/fr/cards/morgiana) | 2 | 2/3 ; empêche TOUTES les capacités À la révélation de se déclencher dans son lieu |
 | [Mind Palace](/fr/cards/mind-palace) | 3 | Sort : piochez 2 cartes |
-| [Asanbosam](/fr/cards/asanbosam) | 3 | 5/5 ; À la révélation défausse une carte aléatoire de coût pair |
+| [Asanbosam](/fr/cards/asanbosam) | 3 | 5/4 ; À la révélation défausse une carte aléatoire de coût pair |
 | [Golden Egg](/fr/cards/golden-egg) | 3 | 0/1 ; À la mort il invoque une Golden Goose (5/5) sur sa case |
 | [Flying Monkey](/fr/cards/flying-monkey) | 3 | 4/1 ; À la révélation déplace N'IMPORTE QUEL autre personnage vers un emplacement aléatoire ici |
 | [En Passant](/fr/cards/en-passant) | 3 | Sort : déplacez un allié et infligez sa Puissance au personnage en face |
@@ -910,7 +910,7 @@ Dix unités et trois sorts. Les trois cartes bon marché ne sont pas du rempliss
 Trois cartes font les dégâts — **Boogeyman, Asanbosam et Impundulu** — et tout le reste existe pour les protéger ou leur ouvrir la voie.
 
 - **Boogeyman** est un 7/7 pour quatre mana, le meilleur rapport de la liste, avec un piège : à la révélation, il détruit l'allié de son lieu avec la Puissance la plus basse, lui compris. Posez-le dans une ligne vide et il se tue lui-même ; posez-le à côté d'un [Golden Egg](/fr/cards/golden-egg) et c'est l'Œuf qui meurt, laissant une Golden Goose 5/5 sur sa case. C'est le combo que l'auteur désigne : deux cartes, un 7/7 et un 5/5.
-- **Asanbosam** est un 5/5 pour trois, et à la révélation il fait défausser à l'adversaire une carte aléatoire de coût pair.
+- **Asanbosam** est un 5/4 pour trois, et à la révélation il fait défausser à l'adversaire une carte aléatoire de coût pair.
 - **Impundulu** transforme chaque attaque en un [Lightning Strike](/fr/cards/lightning-strike) dans votre main : des dégâts répétables, à condition de les dépenser avant le combat suivant.
 
 La **Légendaire** clôt la partie plus qu'elle ne l'ouvre : à sept mana, *Remplissez votre plateau de Zombies* prend toutes les cases libres d'un coup. Elle est à son meilleur la manche qui suit un échange qui a vidé votre côté, ou dans les deux lieux que vous ne disputiez pas.
@@ -932,7 +932,7 @@ La note de l'auteur est courte et claire : **Bagheera et Thumbelina sont des d�
 ## Manche par manche
 
 1. **Manches 1–2 : prendre de l'espace à bas prix.** Bagheera au centre, Thumbelina là où vous vous attendez à combattre, Bullseye sur tout ce qui a trois de Santé.
-2. **Manche 3 : la première menace.** Asanbosam en 5/5, ou le Golden Egg dans la ligne où Boogeyman arrivera la manche suivante.
+2. **Manche 3 : la première menace.** Asanbosam en 5/4, ou le Golden Egg dans la ligne où Boogeyman arrivera la manche suivante.
 3. **Manche 4 : Boogeyman.** Sur l'Œuf si vous l'avez, sinon à côté du plus petit corps que vous pouvez vous permettre de perdre — et jamais dans une ligne vide.
 4. **Manches 5–6 : pression et cartes.** Impundulu commence à produire des Strikes ; Mind Palace recharge la main. L'auteur est explicite là-dessus : sans Mind Palace, le deck se retrouve sans cartes trop tôt.
 5. **Manche 7 : Legion of the Dead.** Chaque case libre devient un 2/2. Comptez les cases avant de la jouer : après une manche où vous avez beaucoup échangé, elle vaut deux ou trois corps de plus.
@@ -1299,12 +1299,14 @@ Le deck n'est étiqueté que pour le ladder, mais il s'intègre dans une sélect
 | 4 novembre | [Notes de patch](/fr/news/balance-patch-1104-cyber-queen) : dix cartes rééquilibrées, Cyber Queen est le boss n° 11 |
 | 6 novembre | [AMA sur la feuille de route](/fr/news/origins-tcg-roadmap-ama-recap) sur le Discord officiel : le plan de l'Accès anticipé jusqu'en février |
 | 10 novembre | [Patch 0.8.2](/fr/news/patch-notes-0-8-2) : exploits du mode classé colmatés, moins de déconnexions, meilleur matchmaking pour les débutants en PvP ; aucun changement de cartes |
+| 17 novembre | [Patch d'équilibrage](/fr/news/balance-patch-1117-sherwood-forest) : neuf cartes rééquilibrées, Dr. Frank coûte 5, Sherwood Forest devient rare |
+| 23 novembre | [Patch d'équilibrage](/fr/news/balance-patch-1123-harvest-bowl) avant la Harvest Bowl : Glinda et Sandman perdent 1 Santé, Sorcerer's Apprentice coûte 6, la génération aléatoire ne crée plus de Légendaires |
 
 ## Ce qui vient ensuite
 
-- **17 novembre 2026.** Patch d'équilibrage, avec un changement attendu sur Sherwood Forest.
-- **Novembre 2026.** Le premier tournoi mensuel de l'Accès anticipé, au format Conquest avec environ 400 places ; Koin donne les détails la semaine du 9 novembre.
-- **2 décembre 2026.** Fin de la saison classée en cours et première grande mise à jour : Collector Pass, Prestige, capsules, nouveaux lieux et titres. Suivent une saison jusqu'à la mi-janvier et une de la mi-janvier à février. Voir notre [guide du mode classé](/fr/guides/origins-tcg-ranked).
+- **28–29 novembre 2026.** La Harvest Bowl, le tournoi de novembre de Koin Games pour l'Accès anticipé : le samedi, deux qualifications en double élimination de 512 joueurs, le dimanche, la journée finale avec les 128 meilleurs, avec un deck plus une réserve de 3 cartes, jouée sur OriginsMeta. Horaires, règles et inscription sur [notre page de la Harvest Bowl](/fr/events/harvest-bowl).
+- **2 décembre 2026.** Début de la Season 2 : les récompenses de la démo et des missions sont retirées, celles du mode classé ne peuvent plus être obtenues et Van Helsing sort de la rotation, d'après le [guide de Koin sur la collection](/fr/news/origins-tcg-collecting-guide-season-2). Le Kickstarter se termine le même jour.
+- **8 décembre 2026.** Mise à jour 0.9, la première grande mise à jour : Collector Pass, Prestige, capsules, nouveaux lieux et titres. Koin l'a décalée du 3 décembre pour que tous les contributeurs du Kickstarter commencent dès le premier jour ([State of Origins](/fr/news/state-of-origins-november-2026)). À partir de décembre, les tournois de Koin se jouent sur son propre site, sans limite de joueurs. Suivent une saison jusqu'à la mi-janvier et une de la mi-janvier à février. Voir notre [guide du mode classé](/fr/guides/origins-tcg-ranked).
 - **Février 2027.** Le set complet Myths and Legends, environ 218 cartes, avec toutes les récompenses du Kickstarter ; l'édition standard arrive en boutique.
 - **Fin de l'Accès anticipé.** Le Myths and Legends Open, pour ceux qui se qualifient par les tournois mensuels.
 - **Pendant l'Accès anticipé.** Koin publiera progressivement les 218 cartes de l'Alpha Set « Myths & Legends », l'exclusivité du Kickstarter, d'après le post Steam du 27 octobre 2026.
@@ -1562,7 +1564,7 @@ Sources : la page Origins TCG sur Steam (lue le 28 octobre 2026), le post « G
   "origins-tcg-kickstarter": {
     title: "Kickstarter d'Origins TCG : paliers, promos, chiffres et dates de l'Alpha Edition",
     metaTitle: "Kickstarter d'Origins TCG : paliers et promos de l'Alpha",
-    excerpt: "Le Kickstarter de l'Alpha Edition d'Origins TCG est ouvert jusqu'au 2 décembre 2026 : 1 018 433 dollars de 2 872 contributeurs le 9 novembre, paliers, promos.",
+    excerpt: "Le Kickstarter de l'Alpha Edition d'Origins TCG court jusqu'au 2 décembre 2026 : 1 060 637 dollars de 3 559 contributeurs le 29 novembre, paliers et promos.",
     faq: [
       {
         q: "Quand a commencé le Kickstarter d'Origins TCG ?",
@@ -1586,12 +1588,18 @@ Sources : la page Origins TCG sur Steam (lue le 28 octobre 2026), le post « G
       },
       {
         q: "Qu'est-ce que l'Alpha Alt-Art Promo Box ?",
-        a: "Une boîte de cartes en illustration alternative exclusives au Kickstarter, pour chaque contributeur à partir du palier Apprentice. Elle commence avec Van Helsing et grandit avec les stretch goals, jusqu'à 20 cartes à 4,75 millions de dollars ; Koin écrit que ces cartes ne seront plus distribuées après la campagne. La campagne se termine le 2 décembre 2026.",
+        a: "Une boîte de cartes en illustration alternative exclusives au Kickstarter, pour chaque contributeur à partir du palier Apprentice. Elle a commencé avec Van Helsing et s'est enrichie avec les stretch goals ; depuis le 27 novembre 2026, elle contient les 21 promos, quel que soit le total atteint par la campagne. Koin écrit que ces cartes ne seront plus distribuées après la campagne. La campagne se termine le 2 décembre 2026.",
+      },
+      {
+        q: "Quand pourra-t-on ouvrir les boosters de l'Alpha Edition ?",
+        a: "En février 2027, le jour où le set complet Myths & Legends arrivera dans le jeu, selon le CEO de Koin Games sur le Discord officiel ; le jour exact n'a pas été annoncé. Le Collector Pass commence plus tôt, avec la mise à jour 0.9 du 8 décembre 2026.",
       },
     ],
     body: `## La date : 27 octobre, confirmée par Koin Games {#date}
 
 Le Kickstarter de la **Myths & Legends Alpha Edition** est ouvert depuis le **27 octobre 2026** : Koin Games l'a annoncé sur Steam le jour même, dans le post « The Origins Kickstarter is LIVE ». L'Alpha Set « Myths & Legends », exclusivité Kickstarter, compte 218 cartes, que Koin publiera progressivement pendant l'Accès anticipé du jeu, d'après le même post. La date avait été donnée par le CEO de Koin Games, **Tim Jooste**, qui avait écrit « back the Alpha Edition Kickstarter (Oct 27th) » dans un [post sur X du 17 septembre 2026](https://x.com/TimothyJooste/status/2100700207285445011), que le compte du studio a partagé.
+
+*Mise à jour du 29 novembre 2026 : depuis le 27 novembre, [les 21 promos](/fr/guides/origins-tcg-kickstarter#promos-alpha) sont dans la Promo Box à partir du palier Apprentice, chaque contributeur reçoit une carte Prestige Points et les paliers Myth sont de nouveau limités à 10 par personnage. Nous avons aussi ajouté [les chiffres](/fr/guides/origins-tcg-kickstarter#chiffres) du 29 novembre et le mois où les boosters pourront être ouverts, février 2027. Les détails sont dans [notre article](/fr/news/kickstarter-final-week-promo-box-prestige-points).*
 
 *Mise à jour du 9 novembre 2026 : ajout de [la campagne en chiffres](/fr/guides/origins-tcg-kickstarter#chiffres), lue sur la page de la campagne : 1 018 433 dollars de 2 872 contributeurs.*
 
@@ -1601,15 +1609,15 @@ Le Kickstarter de la **Myths & Legends Alpha Edition** est ouvert depuis le **27
 
 ## La campagne en chiffres {#chiffres}
 
-| Donnée | 9 novembre 2026 |
+| Donnée | 29 novembre 2026 |
 | --- | --- |
-| Collectés | 1 018 433 dollars |
-| Contributeurs | 2 872 |
+| Collectés | 1 060 637 dollars |
+| Contributeurs | 3 559 |
 | Stretch goals dépassés | tous jusqu'à 1 000 000 de dollars (la version mobile arrive plus tôt) |
-| Prochaine promo | Dracula, à 1 250 000 dollars |
+| Promo Box | les 21 promos, depuis le 27 novembre |
 | Clôture | 2 décembre 2026, 08:01 UTC |
 
-Ce sont les chiffres de la [page de la campagne](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) le 9 novembre 2026 à 00:19, heure italienne (23:19 UTC le 8 novembre), et ils changent chaque jour. Les stretch goals sont dans le [tableau plus bas](/fr/guides/origins-tcg-kickstarter#promos-alpha).
+Ce sont les chiffres de la [page de la campagne](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) le 29 novembre 2026 à 14:10, heure de Paris (13:10 UTC), et ils changent chaque jour. Les stretch goals sont dans le [tableau plus bas](/fr/guides/origins-tcg-kickstarter#promos-alpha).
 
 ## Ce qui a été annoncé
 
@@ -1635,7 +1643,7 @@ Pour l'Alpha Edition, **les boîtes et les cases sont vendues uniquement en pré
 
 ## Les promos Alpha et les stretch goals {#promos-alpha}
 
-Les cartes promo de l'Alpha Edition ont des **illustrations alternatives**, différentes de celles des cartes du jeu, et Koin les montre dans leur boîtier de gradation. Le 30 octobre 2026, Koin Games a ajouté les images à son kit média pour les créateurs, et la page de la campagne indique quel palier comprend quelle promo. L'**Alpha Alt-Art Promo Box**, pour chaque contributeur à partir du palier Apprentice, commence avec un Van Helsing en illustration alternative et s'enrichit de cartes avec les stretch goals ; Koin écrit que ces cartes « ne seront plus jamais distribuées après la fin de ce Kickstarter ». Les autres stretch goals concernent le jeu :
+Les cartes promo de l'Alpha Edition ont des **illustrations alternatives**, différentes de celles des cartes du jeu, et Koin les montre dans leur boîtier de gradation. Le 30 octobre 2026, Koin Games a ajouté les images à son kit média pour les créateurs, et la page de la campagne indique quel palier comprend quelle promo. L'**Alpha Alt-Art Promo Box**, pour chaque contributeur à partir du palier Apprentice, a commencé avec un Van Helsing en illustration alternative et s'est enrichie de cartes avec les stretch goals, et depuis le 27 novembre 2026 elle contient les 21 promos, quel que soit le total final ; Koin écrit que ces cartes « ne seront plus jamais distribuées après la fin de ce Kickstarter ». Les autres stretch goals concernent le jeu :
 
 | Stretch goal | Ce qu'il ajoute |
 | --- | --- |
@@ -1662,7 +1670,7 @@ Les cartes promo de l'Alpha Edition ont des **illustrations alternatives**, diff
 | 4 750 000 dollars | Shield Maiden et Red Knight |
 | 5 000 000 de dollars | Des compagnons à collectionner |
 
-Le 30 octobre 2026, la page de la campagne affichait comme atteints les stretch goals jusqu'à 750 000 dollars, Mulan comprise. Si tous ceux des promos sont atteints, jusqu'à 4,75 millions de dollars, la boîte contiendra 20 cartes en illustration alternative, comme l'écrit Koin. Les paliers ajoutent d'autres promos : les Golden Slab Promos dès Hero, le set du Magicien d'Oz dès Icon, les portraits numérotés dans les paliers Myth et les portraits signés dans les paliers Legend. Les voici, avec les images publiées par Koin.
+Le 27 novembre 2026, Koin a mis dans la boîte les 21 promos du tableau, sans attendre les stretch goals ; le 29 novembre, la campagne avait dépassé les stretch goals jusqu'à 1 000 000 de dollars, et ceux qui concernent le jeu dépendent encore du total. Les paliers ajoutent d'autres promos : les Golden Slab Promos dès Hero, le set du Magicien d'Oz dès Icon, les portraits numérotés dans les paliers Myth, de nouveau limités à 10 par personnage depuis le 27 novembre, et les portraits signés dans les paliers Legend. Les voici, avec les images publiées par Koin.
 
 ## Échanges et propriété
 
@@ -1679,6 +1687,8 @@ Soutenir le Kickstarter achète des objets de collection, pas de la force : le 
 - 19–26 octobre 2026 : Steam Next Fest, avec le mode classé dans la démo et la Crimson Cup (19–25 octobre).
 - 27 octobre 2026 : ouverture du Kickstarter de l'Alpha Edition (date donnée par le CEO de Koin Games le 17 septembre) et fin de la démo : Origins TCG passe en Accès anticipé sur Steam.
 - 2 décembre 2026 : clôture du Kickstarter, à 08:01 UTC, d'après la page de la campagne.
+- 8 décembre 2026 : mise à jour 0.9, avec le Collector Pass et le système Prestige.
+- Février 2027 : le set complet Myths & Legends arrive dans le jeu, et avec lui les boosters, y compris ceux de l'Alpha Edition (le CEO de Koin Games sur le Discord officiel).
 - Vers le 17 mars 2027 : version 1.0, d'après la page Steam (date indicative).
 - 2027 : mobile.
 

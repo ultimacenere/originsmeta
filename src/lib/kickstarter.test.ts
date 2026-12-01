@@ -41,6 +41,7 @@ import { zhCn } from "./kickstarterLabels-zh-cn.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { KICKSTARTER_TIERS, KICKSTARTER_TIERS_PUBLIC, formatUsd, tierRange } from "./kickstarterTiers.ts";
 import {
+  KICKSTARTER_BOX_ALL_IN,
   KICKSTARTER_BOX_TOTAL,
   KICKSTARTER_GOALS_REACHED_USD,
   KICKSTARTER_PROMOS,
@@ -151,6 +152,11 @@ describe("promo Alpha (30/10/2026)", () => {
     assert.ok(goals.includes(KICKSTARTER_GOALS_REACHED_USD), "la soglia raggiunta è quella di uno stretch goal");
     assert.deepEqual(promosOf("box").filter((p: Promo) => promoUnlocked(p)).map((p: Promo) => p.name), ["Van Helsing", "Sherlock", "Watson", "Queen of Hearts", "Mulan"]);
     assert.match(KICKSTARTER_PROMOS_READ, /^\d{4}-\d{2}-\d{2}$/);
+  });
+  test("dal 27/11/2026 la scatola contiene tutte le 21 promo, come scrive Koin", () => {
+    // "All 21 Stretch Goal Promos are now in the Alt Art Promo Box" (Kickstarter e Steam, 27/11/2026)
+    assert.equal(KICKSTARTER_BOX_ALL_IN, "2026-11-27");
+    assert.equal(promosOf("box").length, 21);
   });
   test("solo i profili hanno la versione firmata, e una sola", () => {
     assert.deepEqual(promos.filter((p) => p.signed).map((p) => `${p.group} ${p.card}`), ["profile winnie-the-pooh"]);

@@ -18,6 +18,8 @@ import { ANALYTICS_PUBLIC } from "./community/badges";
 import { ANALYTICS_MEMBERS_ONLY } from "./membersOnly";
 import { crimsonQualifiers } from "./data/crimsonCup";
 import { withStats } from "./crimsonCup";
+import { harvestStats } from "./data/harvestBowlStats";
+import { HARVEST_BOWL } from "./harvestBowl";
 
 /**
  * Le pagine della sitemap, divise per sezione e per lingua (Ondata 2 del piano SEO/GEO, 25/09/2026: TECH-07, TRJ-06,
@@ -223,6 +225,8 @@ export function sitemapPages(data: CommunityData): SitemapPage[] {
     // Il tabellone dei playoff della Crimson Cup (25/10/2026): riletto da Tourney Bot ogni minuto mentre si gioca; la data
     // è quella del modello della pagina.
     { path: "/analytics/crimson-cup/playoffs", section: "pages", route: "/analytics/crimson-cup/playoffs", dates: [] },
+    // Harvest Bowl in numeri (30/11/2026): tornei chiusi, numeri statici; la data è quella della lettura.
+    { path: "/analytics/harvest-bowl", section: "pages", route: "/analytics/harvest-bowl", dates: [harvestStats.read] },
     // Il database cambia con la più recente delle sue schede (nella lingua della pagina).
     { path: "/cards", section: "pages", route: "/cards", dates: (l) => [latestDay(cardDatesBy(l).flat())] },
     // I Luoghi cambiano con la rotazione del gioco (una patch) o con una verifica nel gioco.
@@ -249,6 +253,8 @@ export function sitemapPages(data: CommunityData): SitemapPage[] {
       : []),
     // Calendario: eventi ufficiali (data del modello, events.ts) e tornei della community.
     { path: "/tournaments", section: "pages", route: "/tournaments", dates: [latestTournament] },
+    // L'Harvest Bowl (19/11/2026): pagina dell'evento finché è indicizzabile (HARVEST_BOWL.indexable). Date del modello.
+    ...(HARVEST_BOWL.indexable ? [{ path: HARVEST_BOWL.path, section: "pages", route: "/events/harvest-bowl", dates: [] } satisfies SitemapPage] : []),
     // /faq è l'unica pagina con dati strutturati FAQPage. Le sue date sono quelle del modello.
     { path: "/faq", section: "pages", route: "/faq", dates: [] },
     { path: "/about", section: "pages", route: "/about", dates: [] },

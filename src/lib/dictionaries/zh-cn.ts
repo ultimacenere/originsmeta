@@ -25,6 +25,7 @@ export const zhCn: Dictionary = {
     locations: "地点",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "市场",
+    marketTracker: "市场追踪器",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "限定开放",
     analytics: "Analytics",
@@ -140,7 +141,7 @@ export const zhCn: Dictionary = {
     stats: "数据",
     unknownStats: "数据尚未公布",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "数据截至 2026年11月4日的补丁：游戏收藏中的 130 张卡牌已于 2026年11月11日在游戏中核对（抢先体验 0.8.2 版本），平衡说明来自官方补丁说明。",
+    asOf: "数据截至 2026年11月23日的补丁：游戏收藏中的 130 张卡牌已于 2026年11月25日在游戏中核对（抢先体验 0.8.2 版本），平衡说明来自官方补丁说明。",
     alignment: "阵营",
     good: "Good",
     evil: "Evil",
@@ -296,7 +297,7 @@ export const zhCn: Dictionary = {
     legendNote: "传说卡是卡组的核心：每套卡组一张，以星标标记。系列是 OriginsMeta 按传说来源做的分组，游戏中并不显示。",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "可用卡牌的费用、数据、稀有度、阵营和文本已于 2026年11月11日在游戏中核对（英语、意大利语、西班牙语、法语、葡萄牙语、德语、俄语和简体中文）；平衡改动来自官方补丁说明。衍生卡和已移除的卡牌不在游戏收藏中，因此未在游戏中核对；衍生卡的文本来自游戏文件。卡牌文本 © Koin Games。系列、来源说明，以及已移除卡牌除英语外各语言的文本均由 OriginsMeta 编写。",
+      "可用卡牌的费用、数据、稀有度、阵营和文本已于 2026年11月25日在游戏中核对（英语、意大利语、西班牙语、法语、葡萄牙语、德语、俄语和简体中文）；平衡改动来自官方补丁说明。衍生卡和已移除的卡牌不在游戏收藏中，因此未在游戏中核对；衍生卡的文本来自游戏文件。卡牌文本 © Koin Games。系列、来源说明，以及已移除卡牌除英语外各语言的文本均由 OriginsMeta 编写。",
     detailKicker: "卡牌",
     collectible: "可收藏卡牌",
     changesTitle: "平衡调整历史",
@@ -377,8 +378,8 @@ export const zhCn: Dictionary = {
        del 25/09/2026), senza "decks" e "cards", che sono di /decks e /cards (revisione dell'Ondata 1) */
     title: "Origins TCG 强度榜",
     metaTitle: "Origins TCG 强度榜与当前 Meta 环境",
-    intro: "卡组、传说卡和基础卡。OriginsMeta 于 2026年11月9日发布第一版强度榜，先为传说卡划分档位：依据当前补丁的胜率（OriginsMeta Tracker 记录的每局对局双方都计入），并参考 Crimson Cup 的结果进行修正。卡组和基础卡随后推出；在此之前，请看实时榜单。",
-    description: "Origins TCG（Koin Games）强度榜，更新于 2026年11月9日：根据当前补丁的胜率（OriginsMeta Tracker 记录的对局，双方都计入）和 Crimson Cup 官方数据，把传说卡分为 S 到 D 五档；卡组和基础卡随后推出，在此之前可以参考社区强度榜、卡牌评分和使用率最高的卡牌。",
+    intro: "卡组、传说卡和基础卡，逐个补丁查看。传说卡以 OriginsMeta 于 2026年11月9日发布的第一版强度榜为起点：依据补丁胜率（OriginsMeta Tracker 记录的每局对局双方都计入），并参考 Crimson Cup 修正；之后的补丁沿用同一规则。基础卡自 2026年11月27日起分档：带这张卡的卡组胜率，与该补丁的平均胜率比较。卡组随后推出；在此之前，请看实时榜单。",
+    description: "Origins TCG（Koin Games）强度榜：传说卡和基础卡从 S 到 D 逐个补丁分档，依据 OriginsMeta Tracker 记录的对局胜率和 Crimson Cup 的结果，附每个补丁的回放、卡牌改动和分档规则的详细说明。",
     /* testo dei link verso /tier-list e /decks dalle pagine vicine (community, più giocate); la classifica non c'è ancora
        e il testo non la promette (revisione dell'Ondata 1) */
     mainText: "强度榜与实时榜单：",
@@ -395,6 +396,7 @@ export const zhCn: Dictionary = {
       "传说卡：依据 OriginsMeta Tracker 记录的当前补丁对局胜率，在已知对手传说卡的对局中，双方都计入。",
       "即使取 95% 区间的下限仍高于 50% 为 S；50% 起为 A，45% 起为 B，40% 起为 C，低于 40% 为 D。不足 100 局：不分档。",
       "如果一张传说卡在 Crimson Cup 中至少 30% 的对局被禁用并进入决赛，就上调一档，除非这张卡之后改动过。每次变动都会注明日期并在新闻中说明。",
+      "基础卡：带这张卡的卡组胜率，与同一补丁所有记录对局的平均胜率比较（Tracker 只清楚记录者自己的卡组）。95% 区间的下限高于平均为 S，达到平均为 A，低于平均 5 个百分点以内为 B，10 个百分点以内为 C，更低为 D。",
     ],
     tiers: {
       S: "定义环境",
@@ -440,7 +442,7 @@ export const zhCn: Dictionary = {
     lineStatus: "状态",
     lineMeasure: "衡量",
     officialSourceText: "当前补丁的胜率（Analytics，每局双方都计入）和 Crimson Cup 官方数据",
-    officialStatusText: "传说卡已于 2026年11月9日分档；卡组和基础卡随后推出",
+    officialStatusText: "传说卡自 2026年11月9日、基础卡自 2026年11月27日起分档；卡组随后推出",
     officialEmpty: "OriginsMeta 的档位只依据锦标赛成绩。截至 2026年11月9日，实时榜单包括：",
     meanwhileDecks: "在此之前：社区评分最高的卡组",
     meanwhileLegendaries: "在此之前：发布最多的卡组中的传说卡",
@@ -1830,8 +1832,7 @@ export const zhCn: Dictionary = {
       no_show_too_early: "太早了：请等缺席时限结束。",
       opponent_present: "你的对手已到场（打开过房间、在聊天中发过言或上报过结果）：不能判弃权。",
       already_staff: "这名用户已经在管理这场锦标赛。",
-      judge_is_player: "裁判不能参加同一场锦标赛。",
-      too_many_judges: "每场锦标赛最多 10 名裁判。",
+      too_many_judges: "每场锦标赛最多 20 名裁判。",
       finalBestOf: "请选择决赛长度。",
       noShow: "缺席时限：5 到 60 分钟，或留空。",
     },

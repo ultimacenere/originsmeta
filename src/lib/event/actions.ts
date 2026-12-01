@@ -4,8 +4,8 @@ import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { parseConfig, configWarnings } from "./config";
 import { pauseRun, resumeRun, skipRun, startRun, stopRun } from "./clock";
-import { cryptoRand, newDraw, nextRound, setWinner, spin, undoRound, undoSpin } from "./engine";
-import { isCodeShape, normalizeCode, twitchLogin } from "./codes";
+import { cryptoRand, newDraw, nextRound, resetState, setWinner, spin, undoRound, undoSpin } from "./engine";
+import { isCodeShape, misplacedCodes, normalizeCode, staffWinnerLogin, twitchLogin } from "./codes";
 import { parseControlEvent, parseModEvent } from "./view";
 import type { AssignResult, AssignStatus, Assignment, ControlEvent, EventConfig, EventState, ModEvent, RedeemStatus } from "./types";
 
@@ -61,6 +61,7 @@ export type ControlOp =
   | { type: "undoRound" }
   | { type: "winner"; match: string; winner: string | null }
   | { type: "giveaway"; op: "start" | "skip" | "pause" | "resume" | "stop"; index?: number }
+  | { type: "reset" }
   | { type: "config"; config: unknown };
 
 /** Una mossa della regia. Con "spin" torna anche il giro della ruota, per l'animazione. */
@@ -123,8 +124,16 @@ export async function controlAction(
         const run = ev.state.giveaway;
         const index = Number.isInteger(op.index) && (op.index as number) >= 0 && (op.index as number) < slots.length ? (op.index as number) : 0;
         const next =
-          op.op === "start" ? startRun(now, index) : op.op === "skip" ? skipRun(slots, run, now) : op.op === "pause" ? pauseRun(slots, run, now) : op.op === "resume" ? resumeRun(run, now) : stopRun();
+          op.op === "start" ? startRun(now, index, slots) : op.op === "skip" ? skipRun(slots, run, now) : op.op === "pause" ? pauseRun(slots, run, now) : op.op === "resume" ? resumeRun(run, now) : stopRun();
         state = { ...ev.state, giveaway: next };
+        break;
+      }
+      case "reset": {
+        // solo lo staff: il database restituisce il link della regia solo a lui, a chi entra con il link dei caster no
+        if (!ev.controlToken) return { ok: false, error: "forbidden" };
+        const r = resetState(ev.state);
+        if (!r.ok) return { ok: false, error: r.error };
+        state = r.state;
         break;
       }
       default:
@@ -177,12 +186,16 @@ export async function forgetWinners(slug: string): Promise<{ ok: true; cleared: 
   return { ok: true, cleared: data };
 }
 
-/** La regia genera `count` codici in più (al massimo 500 per evento). */
-export async function addCodes(slug: string, token: string | null, count: number): Promise<{ ok: true; total: number } | ActionError> {
+/**
+ * Lo staff genera `count` codici in più (al massimo 500 per evento). Dal 16/11/2026 solo lo staff (riunione del 15/11:
+ * "accesso alla generazione codici va rimosso dalla vista dei caster", un clic per sbaglio in diretta): il link della
+ * regia non si passa più, quindi il database lo permette solo a chi ha l'accesso fatto da staff.
+ */
+export async function addCodes(slug: string, count: number): Promise<{ ok: true; total: number } | ActionError> {
   if (!okSlug(slug) || !Number.isInteger(count) || count < 1 || count > 500) return { ok: false, error: "bad_count" };
   const sb = await supabaseServer();
   if (!sb) return { ok: false, error: "unavailable" };
-  const { data, error } = await sb.rpc("community_event_codes_add", { p_slug: slug, p_token: tokenOrNull(token), p_count: count });
+  const { data, error } = await sb.rpc("community_event_codes_add", { p_slug: slug, p_token: null, p_count: count });
   if (error || typeof data !== "number") return { ok: false, error: errorCode(error) };
   return { ok: true, total: data };
 }
@@ -195,6 +208,106 @@ export async function syncMods(slug: string, token: string | null): Promise<{ ok
   const { error } = await sb.rpc("community_event_mods_sync", { p_slug: slug, p_token: tokenOrNull(token) });
   if (error) return { ok: false, error: errorCode(error) };
   return { ok: true };
+}
+
+/* ---------- codici per gli streamer (14/11/2026) ---------- */
+
+export type StreamerCodes = { channel: string; packs: number; slots: number[]; codes: { code: string; slot: number; redeemed: boolean }[] };
+
+/**
+ * I codici di ogni streamer, per consegnarli a mano (14/11/2026, nota della riunione di Pierluigi e Dav: "generare 125
+ * codici dal sistema, distribuirli manualmente agli streamer", che fanno l'estrazione con il loro bot). Solo lo staff
+ * (la regia senza link). Con `prepare` ogni slot riceve un codice per pacchetto: il database li dà solo attraverso il
+ * link del mod del canale (community_event_assign), a un vincitore di comodo per pacchetto (`staffWinnerLogin`), e un
+ * codice si riscatta solo se è stato dato a uno slot. Si può rifare: gli stessi nomi riprendono gli stessi codici.
+ * Nessuna migrazione: sono le funzioni del 10/11.
+ *
+ * Dopo un cambio dei passaggi (16/11/2026, schema finale di Dav: da 17 slot a 14) i codici restano legati agli indici di
+ * prima: `misplaced` conta quelli fuori posto (anche dei canali tolti dai passaggi) e "Prepara" non assegna niente
+ * finché non si conferma `realign`, che li libera (community_event_release, con il link del mod del loro canale; mai i
+ * riscattati) e poi assegna come sempre. I codici liberati tornano nel mucchio e il database li ridà per primi, anche a
+ * un altro streamer: dopo un riallineamento i messaggi già mandati vanno rifatti tutti.
+ */
+export async function streamerCodes(
+  slug: string,
+  prepare: boolean,
+  realign = false,
+): Promise<{ ok: true; streamers: StreamerCodes[]; free: number; misplaced: number; released: number } | ActionError> {
+  if (!okSlug(slug)) return { ok: false, error: "not_found" };
+  const sb = await supabaseServer();
+  if (!sb) return { ok: false, error: "unavailable" };
+  const first = await readControl(slug, null);
+  if (!first.ok) return first;
+  if (!first.event.controlToken) return { ok: false, error: "forbidden" };
+  let event = first.event;
+  const channels = [...new Set(event.config.slots.map((s) => s.channel).filter(Boolean))];
+  // i link dei mod servono a chiedere i codici al database: quelli che mancano si creano
+  if (channels.some((ch) => !first.event.mods.some((m) => m.channel === ch))) {
+    const { error } = await sb.rpc("community_event_mods_sync", { p_slug: slug, p_token: null });
+    if (error) return { ok: false, error: errorCode(error) };
+    const again = await readControl(slug, null);
+    if (!again.ok) return again;
+    event = again.event;
+  }
+  const slots = event.config.slots;
+  const tokenOf = new Map(event.mods.map((m) => [m.channel, m.token]));
+  // i codici di ogni canale che ha un link del mod, anche di chi non è più nei passaggi
+  const readCodes = async (): Promise<Map<string, ModEvent["codes"]> | Error> => {
+    const views = await Promise.all(
+      event.mods.map(async (m) => {
+        const { data, error } = await sb.rpc("community_event_mod_view", { p_slug: slug, p_token: m.token });
+        if (error) throw new Error(errorCode(error));
+        return [m.channel, parseModEvent(data)?.codes ?? []] as const;
+      }),
+    ).catch((e: Error) => e);
+    return views instanceof Error ? views : new Map(views);
+  };
+  const misplacedOf = (codesOf: Map<string, ModEvent["codes"]>) => [...codesOf].map(([ch, codes]) => ({ ch, list: misplacedCodes(slots, ch, codes) }));
+  let codesOf = await readCodes();
+  if (codesOf instanceof Error) return { ok: false, error: codesOf.message };
+  const before = misplacedOf(codesOf);
+  const misplacedBefore = before.reduce((n, x) => n + x.list.length, 0);
+  let released = 0;
+  if (prepare && misplacedBefore > 0 && realign) {
+    const jobs = before.flatMap(({ ch, list }) => list.map((code) => ({ code, token: tokenOf.get(ch) })));
+    // a gruppi: il database li fa comunque uno alla volta (lucchetto dell'evento)
+    for (let i = 0; i < jobs.length; i += 8) {
+      const done = await Promise.all(
+        jobs.slice(i, i + 8).map(async ({ code, token }) => {
+          if (!token) return "skip";
+          const { data, error } = await sb.rpc("community_event_release", { p_slug: slug, p_token: token, p_code: code });
+          return error ? new Error(errorCode(error)) : String(data);
+        }),
+      );
+      const failed = done.find((x): x is Error => x instanceof Error);
+      if (failed) return { ok: false, error: failed.message };
+      released += done.filter((x) => x === "ok").length;
+    }
+  }
+  if (prepare && (misplacedBefore === 0 || realign)) {
+    for (const [i, s] of slots.entries()) {
+      const token = tokenOf.get(s.channel);
+      if (!token || s.packs < 1) continue;
+      const logins = Array.from({ length: s.packs }, (_, k) => staffWinnerLogin(i, k));
+      const { error } = await sb.rpc("community_event_assign", { p_slug: slug, p_token: token, p_slot: i, p_logins: logins });
+      if (error) return { ok: false, error: errorCode(error) };
+    }
+    codesOf = await readCodes();
+    if (codesOf instanceof Error) return { ok: false, error: codesOf.message };
+  }
+  const misplaced = misplacedOf(codesOf).reduce((n, x) => n + x.list.length, 0);
+  const streamers = channels.map((ch) => {
+    const mine = slots.flatMap((s, i) => (s.channel === ch ? [i] : []));
+    const codes = (codesOf.get(ch) ?? []).filter((c) => slots[c.slot]?.channel === ch);
+    return {
+      channel: ch,
+      packs: mine.reduce((n, i) => n + slots[i].packs, 0),
+      slots: mine,
+      codes: codes.map((c) => ({ code: c.code, slot: c.slot, redeemed: c.redeemed })).sort((a, b) => a.slot - b.slot || a.code.localeCompare(b.code)),
+    };
+  });
+  const fresh = await readControl(slug, null);
+  return { ok: true, streamers, free: fresh.ok ? Math.max(0, fresh.event.codes.total - fresh.event.codes.assigned) : 0, misplaced, released };
 }
 
 /* ---------- mod ---------- */

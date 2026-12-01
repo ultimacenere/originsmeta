@@ -144,6 +144,8 @@ export const en = {
       goal: "Stretch goal: {usd}",
       more: "Stretch goals still to unlock ({n})",
       status: "Stretch goals as the campaign page showed them on {date}.",
+      allIn: "Every backer from the Apprentice tier up gets the Alpha Alt-Art Promo Box. Since {date} it holds all {n} promos, without waiting for the stretch goals. Koin writes that these cards will never be distributed again after the Kickstarter.",
+      allInStatus: "Contents of the box as Koin announced them on {date}.",
     },
     golden: { title: "Golden Slab Promos", text: "Van Helsing from the Hero tier; Van Helsing and Rapunzel from Champion up." },
     oz: { title: "Premium Alternate Art Promo Set", text: "From the Icon tier up: the five Wizard of Oz characters, Dorothy, Scarecrow, Tin Woodman, Cowardly Lion and Toto." },

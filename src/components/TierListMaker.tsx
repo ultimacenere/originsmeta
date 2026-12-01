@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { initials } from "@/lib/cardArt";
 import { saveTierList, type TierActionState } from "@/lib/community/tierActions";
 import { trackEvent } from "@/lib/analytics";
@@ -52,7 +52,7 @@ import { CardPeek, hasPeek } from "./CardPeek";
  */
 
 /** Il minimo di una carta che serve al tabellone e all'anteprima: la pagina lo ricava da `builderPool`. */
-export type TierCard = Pick<BuilderCard, "slug" | "name" | "legendary" | "mana" | "power" | "health" | "thumb" | "image" | "ability" | "alignment" | "alignmentLabel" | "typeLabel">;
+export type TierCard = Pick<BuilderCard, "slug" | "name" | "legendary" | "mana" | "power" | "health" | "thumb" | "image" | "ability" | "alignment" | "alignmentLabel" | "typeLabel"> & Partial<Pick<BuilderCard, "type" | "art">>;
 
 export type TierMakerLabels = {
   tabsLabel: string;

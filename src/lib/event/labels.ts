@@ -8,6 +8,25 @@ export function fillEvent(text: string, vars: Record<string, string | number>): 
   return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
+/** "A", "A e B", "A, B e C" (i canali di un passaggio con più canali insieme). */
+export function joinNames(names: readonly string[]): string {
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}`;
+}
+
+/** Durata da leggere: "2 ore", "1 ora e 30 minuti", "7 minuti e 30 secondi". */
+export function formatDuration(minutes: number): string {
+  const sec = Math.round(Math.max(0, minutes) * 60);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  const parts: string[] = [];
+  if (h) parts.push(h === 1 ? "1 ora" : `${h} ore`);
+  if (m) parts.push(m === 1 ? "1 minuto" : `${m} minuti`);
+  if (s) parts.push(s === 1 ? "1 secondo" : `${s} secondi`);
+  return parts.length ? joinNames(parts) : "0 minuti";
+}
+
 export const eventLabels = {
   meta: {
     title: "{name}: i creator italiani di Origins TCG",
@@ -37,6 +56,8 @@ export const eventLabels = {
     live: "Giveaway in corso su",
     paused: "Giveaway in pausa su",
     write: "Scrivi {keyword} in chat",
+    /** con i codici consegnati a mano (14/11/2026): ogni streamer usa il suo bot */
+    writeManual: "Partecipa al giveaway in chat",
     left: "Mancano",
     next: "Poi su",
     nextAt: "Prossimo giveaway su",
@@ -44,9 +65,12 @@ export const eventLabels = {
     waiting: "Il giveaway parte durante la diretta: la pagina ti dice dove e quanto manca.",
     done: "Il giveaway è finito: grazie a tutti! Hai vinto un codice? Riscattalo qui sotto.",
     goTo: "Vai al canale",
+    goToName: "Vai da {name}",
     days: "g",
     packs: "{n} pacchetti",
     packsOne: "1 pacchetto",
+    packsEach: "{n} pacchetti per canale",
+    channelSoon: "un canale da svelare",
     units: { d: "giorni", d1: "giorno", h: "ore", m: "min", s: "sec" },
     startsInDays: "L'evento inizia tra {d} giorni",
     startsTomorrow: "L'evento inizia domani",
@@ -114,19 +138,36 @@ export const eventLabels = {
       "Vai su quel canale e scrivi {keyword} in chat finché il tempo non scade: una volta basta.",
       "Allo scadere i vincitori vengono estratti a caso fra chi ha scritto il comando, e il mod del canale manda a ognuno un codice in privato su Twitch.",
       "Riscatta il codice qui sotto: serve un account gratuito su OriginsMeta (Discord, email o Steam).",
-      "Dopo il riscatto il sito ti dice come ricevere il pacchetto fisico.",
     ],
+    /** con i codici consegnati a mano (14/11/2026): ogni streamer fa l'estrazione con il bot del suo canale */
+    stepsManual: [
+      "Durante la diretta il giveaway passa da un canale all'altro: in cima alla pagina vedi su quale canale è attivo e quanto manca.",
+      "Vai su quel canale e partecipa al giveaway in chat: lo streamer ti dice come.",
+      "Allo scadere il bot del canale estrae i vincitori, e ognuno riceve un codice in privato su Twitch.",
+      "Riscatta il codice qui sotto: serve un account gratuito su OriginsMeta (Discord, email o Steam), anche fatto dopo aver vinto.",
+    ],
+    codeOnce: "Ogni codice vale un pacchetto e si riscatta una volta sola.",
+    /** l'ultimo passo, quando la configurazione non dice come si riceve il pacchetto (`pickup`) */
+    stepPickup: "Dopo il riscatto il sito ti dice come ricevere il pacchetto.",
     schedule: "I passaggi del giveaway",
     slot: "{channel}: {packs}, {minutes} min",
     onePerPerson: "Si vince una volta sola in tutto l'evento: chi ha già vinto non viene più estratto.",
     manyPerPerson: "Puoi vincere più di una volta durante la serata, ma non due volte nello stesso passaggio.",
     total: "{packs} pacchetti in {slots} passaggi",
+    totalTime: "{packs} pacchetti in {slots} passaggi, {duration} in tutto.",
+    totalEach: "{packs} pacchetti in {slots} passaggi da {each}, {duration} in tutto.",
+    together: "Quando un passaggio ha due canali, il giveaway gira su tutti e due insieme, ognuno con i suoi pacchetti.",
+    packsSplit: "{list} pacchetti",
     minutes: "{n} min",
     channelSoon: "Canale da svelare",
+    finalTitle: "Dopo l'evento",
+    finalName: "OriginsMeta",
+    finalPlus: "Più {packs} all'estrazione dopo l'evento.",
   },
   redeem: {
     title: "Riscatta il codice",
     intro: "Hai vinto nel giveaway? Scrivi qui il codice che ti ha mandato il mod del canale.",
+    introManual: "Hai vinto nel giveaway? Scrivi qui il codice che ti hanno mandato in privato su Twitch.",
     label: "Il tuo codice",
     placeholder: "ABCDE-FGHJK",
     submit: "Riscatta",
@@ -136,7 +177,7 @@ export const eventLabels = {
     shape: "Il codice ha 10 tra lettere e cifre, come ABCDE-FGHJK.",
     mine: "I tuoi codici riscattati",
     pickup: "Come ricevere il pacchetto",
-    pickupPending: "Le istruzioni per ricevere il pacchetto fisico arrivano qui a breve: ti scriveremo anche nella casella messaggi del sito.",
+    pickupPending: "Le istruzioni per ricevere il pacchetto arrivano qui a breve: ti scriveremo anche nella casella messaggi del sito.",
     result: {
       ok: "Codice riscattato: il pacchetto è tuo!",
       mine: "Questo codice l'hai già riscattato tu.",
@@ -170,6 +211,13 @@ export const eventLabels = {
     forgetNote: "Solo staff, a pacchetti consegnati: toglie dai codici le impronte dei nomi Twitch e gli account che li hanno riscattati (lo promette l'informativa privacy). Restano i conteggi e la pagina.",
     forgetConfirm: "Togliere impronte e account da tutti i codici di questo evento? Non si torna indietro.",
     forgetDone: "Dati tolti da {n} codici.",
+    reset: {
+      title: "Azzera le prove",
+      note: "Solo staff, per le prove prima della diretta: ruota, turni e risultati tornano all'inizio e il giveaway si ferma. Configurazione e codici restano come sono, e i codici già dati restano dati.",
+      button: "Azzera le prove",
+      confirm: "Azzerare le prove? Ruota, turni e risultati tornano all'inizio e il giveaway si ferma. Configurazione e codici restano. Non si torna indietro.",
+      done: "Prove azzerate: si riparte da zero.",
+    },
     wheel: {
       title: "Ruota dei mazzi",
       spin: "Gira la ruota",
@@ -203,6 +251,7 @@ export const eventLabels = {
       stop: "Ferma tutto",
       stopConfirm: "Fermare il giveaway? L'orologio torna al primo slot.",
       slot: "Slot {n}",
+      with: "insieme allo slot {n}",
       codes: "codici dati {assigned}/{packs}, riscattati {redeemed}",
     },
     codes: {
@@ -210,7 +259,30 @@ export const eventLabels = {
       stats: "{total} codici: {assigned} dati, {redeemed} riscattati.",
       add: "Genera codici",
       howMany: "Quanti",
-      packsHint: "Gli slot danno {packs} pacchetti: tieni qualche codice in più (le note dicono 150 per 125).",
+      packsHint: "Il giveaway dà {packs} pacchetti in tutto: tieni qualche codice in più (le note dicono 150 per 125).",
+      staffOnly: "I codici li genera e li consegna lo staff.",
+    },
+    streamers: {
+      title: "Codici per gli streamer",
+      intro: "Ogni streamer riceve i suoi codici, uno per pacchetto dei suoi blocchi, e li dà ai vincitori estratti con il bot del suo canale; chi vince li riscatta sulla pagina dell'evento, anche iscrivendosi dopo. «Prepara i codici» li assegna ai passaggi: si può premere più volte, quelli già pronti restano gli stessi. Se i passaggi cambiano, li riallinea ai passaggi nuovi: poi il messaggio va rimandato a tutti.",
+      prepare: "Prepara i codici",
+      refresh: "Aggiorna",
+      prepared: "Codici pronti",
+      misplaced: "{n} codici sono rimasti sui passaggi di prima: «Prepara i codici» li riallinea.",
+      realignConfirm: "I passaggi sono cambiati: {n} codici sono rimasti su quelli di prima. Tornano liberi e si riassegnano ai passaggi nuovi, anche a streamer diversi, quindi i messaggi già mandati non valgono più e vanno rimandati a tutti. Continuo?",
+      realigned: "Codici pronti: {n} riallineati ai passaggi nuovi. Rimanda a tutti gli streamer il messaggio nuovo.",
+      showCodes: "Mostra i codici",
+      hideCodes: "Nascondi i codici",
+      codesHidden: "Codici nascosti, così non si vedono se la regia è in onda: «Copia i codici» li copia lo stesso.",
+      total: "{ready} codici pronti per {packs} pacchetti dei passaggi · {free} codici liberi",
+      count: "{ready}/{packs} pronti · {redeemed} riscattati",
+      block: "Blocco {n} · {packs}",
+      copy: "Copia i codici",
+      profile: "Profilo sul sito",
+      none: "Nessun codice pronto: premi «Prepara i codici».",
+      redeemed: "riscattato",
+      messageHead: "{name}: i tuoi codici per il giveaway, uno per vincitore.",
+      messageEnd: "Dai ogni codice a un solo vincitore, in privato su Twitch: si riscatta su {url} con un account gratuito su OriginsMeta, anche fatto dopo aver vinto. Non mostrare i codici in diretta.",
     },
     mods: {
       title: "Link dei mod",
@@ -302,6 +374,7 @@ export const eventLabels = {
   overlay: {
     live: "GIVEAWAY ORA SU",
     write: "Scrivi {keyword} in chat",
+    writeManual: "Partecipa al giveaway in chat",
     next: "Prossimo",
     startsIn: "Si parte tra",
     waiting: "Giveaway in arrivo",
