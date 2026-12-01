@@ -13,7 +13,9 @@ import type { Locale } from "@/lib/i18n";
  *
  * OmniMeta Shop è il mercato fra giocatori delle carte di Origins TCG (sito a parte, repository `omnimeta-shop`), in
  * pubblico sul sito dal 28/11/2026 (slide della home, `shopSlide.ts`). La descrizione non dice che si può già comprare:
- * gli acquisti non sono ancora aperti.
+ * gli acquisti non sono ancora aperti. Icona: la O menta sul quadrato notte del logo nuovo dello shop (1/12/2026, «scritta a
+ * graffiti nello stile di OriginsMeta», commit 7e22704 del repository dello shop: è il suo src/app/icon.svg); quando lo
+ * shop cambia icona si ricopia il file.
  */
 export type SiteId = "originsmeta" | "omnimeta-shop";
 
