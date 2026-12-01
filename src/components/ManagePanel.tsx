@@ -7,7 +7,9 @@ import type { Dictionary } from "@/lib/i18n";
 import { bracketSize, roundsOf } from "@/lib/tournament/bracket";
 import { fill, type TournamentMatch, type TournamentStatus } from "@/lib/tournament/types";
 import { LONG_MATCH_MINUTES, STALE_REPORT_MINUTES, checkinPhase, checkinWindow, formatCountdown, matchNeed, seatPlan, staffQueue, validNeedScore, type QueueKind } from "@/lib/tournament/rules";
-import { addJudge, cancelTournament, closeJudgeCall, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchResult, staffCheckIn, startTournament } from "@/lib/tournament/actions";
+import { addJudge, cancelTournament, closeJudgeCall, dropPlayer, finishTournament, invitePlayer, releaseTopCut, removeJudge, revokeInvite, rotateInviteCode, setMatchDoubleLoss, setMatchDraw, setMatchResult, setPlayerPaid, staffCheckIn, startTournament } from "@/lib/tournament/actions";
+import { drawAllowed, drawGameOptions, isDoubleLoss, isDraw } from "@/lib/tournament/results";
+import type { DrawFeeLabels } from "@/lib/tournament/drawFeeLabels";
 import { BAN_WAIT_MINUTES } from "@/lib/tournament/stages";
 import type { JudgeCallLabels, OpenJudgeCall } from "@/lib/tournament/judgeCall";
 import type { StageLabels } from "@/lib/tournament/stageLabels";
@@ -56,6 +58,10 @@ type Props = {
   /** 28/11/2026: chiamate dell'arbitro aperte (in cima a "Da sistemare") e i loro testi */
   judgeCalls?: OpenJudgeCall[];
   judgeLabels?: JudgeCallLabels;
+  /** 02/12/2026: pareggio e doppia sconfitta imposti dallo staff (results.ts); senza, i tasti non ci sono */
+  resultLabels?: DrawFeeLabels["results"];
+  /** 02/12/2026: torneo con la quota d'iscrizione: chi lo staff ha segnato come pagato (null = nessuna quota) */
+  payments?: { paidIds: string[]; labels: DrawFeeLabels["fee"] } | null;
 };
 
 export type ManagedStage = {
@@ -95,7 +101,7 @@ function shuffle<T>(list: T[]): T[] {
  * rilegge da sola ogni 20 secondi.
  */
 export function ManagePanel(props: Props) {
-  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors, judgeCalls, judgeLabels } = props;
+  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors, judgeCalls, judgeLabels, resultLabels, payments = null } = props;
   const sl = stage?.labels ?? null;
   const x = labels;
   const m = x.manage;
@@ -159,7 +165,9 @@ export function ManagePanel(props: Props) {
   for (const mt of matches) rounds.set(mt.round, [...(rounds.get(mt.round) ?? []), mt]);
   const total = finalRound ?? (matches.length ? roundsOf(matches.filter((mt) => mt.round === 1).length * 2) : 0);
   const final = total ? matches.find((mt) => mt.round === total && mt.position === 0) : undefined;
-  const finalDone = finishReady ?? Boolean(final && final.winner && (final.status === "confirmed" || final.status === "bye"));
+  // 02/12/2026: anche una finale chiusa senza vincitore (doppia sconfitta, o bye vuoto) chiude il torneo
+  const finalDone = finishReady ?? Boolean(final && (final.status === "bye" || (final.status === "confirmed" && (final.winner || isDoubleLoss(final)))));
+  const paid = useMemo(() => new Set(payments?.paidIds ?? []), [payments?.paidIds]);
   const [report, setReport] = useState("");
   const calls = useMemo(() => new Map((judgeCalls ?? []).map((c) => [c.matchId, { at: Date.parse(c.calledAt) || 0, note: c.note, caller: c.caller }])), [judgeCalls]);
   const banCounts = useMemo(() => new Map(Object.entries(stage?.banCounts ?? {})), [stage?.banCounts]);
@@ -210,6 +218,19 @@ export function ManagePanel(props: Props) {
                     {q.kind === "judgeCalled" ? (
                       <button type="button" disabled={pending} onClick={() => run(() => closeJudgeCall(q.match.id))} className="btn btn-primary !px-2 !py-0.5 text-[11px]">
                         {judgeLabels?.close}
+                      </button>
+                    ) : null}
+                    {/* 02/12/2026: nessuno dei due si è presentato → doppia sconfitta in un clic (richiesta di Dogma) */}
+                    {q.kind === "bothAbsent" && resultLabels ? (
+                      <button
+                        type="button"
+                        disabled={pending}
+                        onClick={() => {
+                          if (window.confirm(resultLabels.doubleLossConfirm)) run(() => setMatchDoubleLoss(q.match.id, slug));
+                        }}
+                        className="btn btn-danger !px-2 !py-0.5 text-[11px]"
+                      >
+                        {resultLabels.doubleLoss}
                       </button>
                     ) : null}
                     {q.kind === "staleReport" && q.match.score_a != null && q.match.score_b != null ? (
@@ -279,6 +300,11 @@ export function ManagePanel(props: Props) {
           {m.players} <span className="font-mono text-sm font-normal text-pale-muted">{registered.length}/{size}</span>
           {waitlist.length ? <span className="ml-2 font-mono text-sm font-normal text-gold">+{waitlist.length}</span> : null}
         </h2>
+        {payments ? (
+          <p className="mt-1 text-xs text-pale-muted">
+            <span className="font-mono text-pale">{fill(payments.labels.paidCount, { n: players.filter((p) => paid.has(p.user_id)).length, total: players.filter((p) => p.status !== "dropped" && p.status !== "disqualified").length })}</span> · {payments.labels.paidHint}
+          </p>
+        ) : null}
         {place === "players" ? <Feedback error={error} notice={notice} className="mt-3" /> : null}
         {players.length ? (
           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -291,7 +317,13 @@ export function ManagePanel(props: Props) {
                   {wpos ? <span className="font-mono text-[11px] text-gold">{fill(m.waitlisted, { n: wpos })}</span> : null}
                   <span className={`font-mono text-[11px] ${!inGame ? "text-pale-muted" : p.decks ? "text-good" : "text-gold"}`}>{!inGame ? m.dropped : p.decks ? m.decksOk : m.decksMissing}</span>
                   {checkin && inGame && status === "open" ? <span className={`font-mono text-[11px] ${p.checkedInAt ? "text-good" : "text-pale-muted"}`}>{p.checkedInAt ? m.checkedIn : m.notCheckedIn}</span> : null}
+                  {payments && paid.has(p.user_id) ? <span className="font-mono text-[11px] text-good">✓ {payments.labels.paid}</span> : null}
                   <span className="ml-auto flex gap-1">
+                    {payments && status !== "cancelled" ? (
+                      <button type="button" disabled={pending} onClick={() => run(() => setPlayerPaid(id, slug, p.user_id, !paid.has(p.user_id)), undefined, "players")} className="btn btn-ink !px-2 !py-0.5 text-[11px]">
+                        {paid.has(p.user_id) ? payments.labels.unmark : payments.labels.markPaid}
+                      </button>
+                    ) : null}
                     {checkin && inGame && status === "open" && p.decks ? (
                       <button type="button" disabled={pending} onClick={() => run(() => staffCheckIn(id, slug, p.user_id, Boolean(p.checkedInAt)), undefined, "players")} className="btn btn-ink !px-2 !py-0.5 text-[11px]">
                         {p.checkedInAt ? m.staffUndo : m.staffCheckIn}
@@ -477,6 +509,7 @@ export function ManagePanel(props: Props) {
       {/* Risultati e scambi: un turno per riquadro, aperti solo quelli con partite da sistemare */}
       {status === "running" ? (
         <>
+          {resultLabels ? <p className="text-xs text-pale-muted">{resultLabels.hint}</p> : null}
           {[...rounds.entries()].map(([round, list]) => {
             const open = list.some(actionable);
             const need = matchNeed(bestOf, finalBestOf, round, total);
@@ -498,7 +531,20 @@ export function ManagePanel(props: Props) {
                     .sort((a, b) => a.position - b.position)
                     .map((mt) => (
                       // la chiave cambia con il punteggio: le caselle ripartono dal referto appena arrivato, non da 0–0
-                      <MatchEditor key={`${mt.id}:${mt.status}:${mt.score_a}:${mt.score_b}`} mt={mt} nameOf={nameOf} need={need} labels={x} disabled={pending} matchHref={`${tournamentHref}/match/${mt.id}`} stageName={stage?.names[mt.id]} onSave={(a, b, forfeit) => run(() => setMatchResult(mt.id, slug, a, b, forfeit))} />
+                      <MatchEditor
+                        key={`${mt.id}:${mt.status}:${mt.score_a}:${mt.score_b}:${mt.note ?? ""}`}
+                        mt={mt}
+                        nameOf={nameOf}
+                        need={need}
+                        labels={x}
+                        disabled={pending}
+                        matchHref={`${tournamentHref}/match/${mt.id}`}
+                        stageName={stage?.names[mt.id]}
+                        onSave={(a, b, forfeit) => run(() => setMatchResult(mt.id, slug, a, b, forfeit))}
+                        rl={resultLabels}
+                        onDraw={(g) => run(() => setMatchDraw(mt.id, slug, g))}
+                        onDoubleLoss={() => run(() => setMatchDoubleLoss(mt.id, slug))}
+                      />
                     ))}
                 </ul>
               </details>
@@ -537,16 +583,44 @@ export function ManagePanel(props: Props) {
   );
 }
 
-function MatchEditor({ mt, nameOf, need, labels, disabled, matchHref, stageName, onSave }: { mt: TournamentMatch; nameOf: Map<string, string>; need: number; labels: Dictionary["tournaments"]; disabled: boolean; matchHref: string; stageName?: string; onSave: (a: number, b: number, forfeit: boolean) => void }) {
+function MatchEditor({
+  mt,
+  nameOf,
+  need,
+  labels,
+  disabled,
+  matchHref,
+  stageName,
+  onSave,
+  rl,
+  onDraw,
+  onDoubleLoss,
+}: {
+  mt: TournamentMatch;
+  nameOf: Map<string, string>;
+  need: number;
+  labels: Dictionary["tournaments"];
+  disabled: boolean;
+  matchHref: string;
+  stageName?: string;
+  onSave: (a: number, b: number, forfeit: boolean) => void;
+  /** 02/12/2026: pareggio (solo svizzera e gironi) e doppia sconfitta (partite aperte) */
+  rl?: DrawFeeLabels["results"];
+  onDraw: (games: number) => void;
+  onDoubleLoss: () => void;
+}) {
   const m = labels.manage;
   const [a, setA] = useState<number>(mt.score_a ?? 0);
   const [b, setB] = useState<number>(mt.score_b ?? 0);
   const [forfeit, setForfeit] = useState(false);
+  const [drawGames, setDrawGames] = useState(0);
   const ready = Boolean(mt.player_a && mt.player_b);
+  const open = mt.status === "pending" || mt.status === "reported" || mt.status === "disputed";
+  const canDraw = Boolean(rl) && drawAllowed(mt.stage);
   const tone = mt.status === "disputed" ? "border-bad" : mt.status === "reported" ? "border-gold" : mt.status === "confirmed" ? "border-good/60" : "border-sky";
   const names = [mt.player_a, mt.player_b].map((id) => (id ? (nameOf.get(id) ?? "?") : mt.status === "bye" ? "bye" : labels.tbd));
   const valid = validNeedScore(need, a, b) && (!forfeit || Math.min(a, b) === 0);
-  const note = mt.note === "no_show" ? m.noteNoShow : mt.note === "drop" ? m.noteDrop : mt.note;
+  const note = mt.note === "no_show" ? m.noteNoShow : mt.note === "drop" ? m.noteDrop : isDraw(mt) ? (rl?.noteDraw ?? mt.note) : isDoubleLoss(mt) ? (rl?.noteDoubleLoss ?? mt.note) : mt.note;
   return (
     <li className={`rounded-lg border-2 bg-night-2/70 p-3 ${tone}`}>
       {stageName ? <p className="mb-1 font-mono text-[10px] uppercase text-mint">{stageName}</p> : null}
@@ -586,6 +660,43 @@ function MatchEditor({ mt, nameOf, need, labels, disabled, matchHref, stageName,
           <button type="button" disabled={disabled || !valid} onClick={() => onSave(a, b, forfeit)} className="btn btn-ink !px-2 !py-1 text-[11px]">
             {m.setResult}
           </button>
+        </div>
+      ) : null}
+      {rl && ready && mt.status !== "bye" && (canDraw || open) ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+          {canDraw ? (
+            <>
+              <select value={drawGames} onChange={(e) => setDrawGames(Number(e.target.value))} aria-label={rl.drawGames} title={rl.drawGames} className="rounded border border-sky bg-night px-1 py-1 font-mono text-pale">
+                {drawGameOptions(need).map((g) => (
+                  <option key={g} value={g}>
+                    {g}–{g}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  if (window.confirm(fill(rl.drawConfirm, { n: drawGames }))) onDraw(drawGames);
+                }}
+                className="btn btn-ink !px-2 !py-1 text-[11px]"
+              >
+                {rl.draw}
+              </button>
+            </>
+          ) : null}
+          {open ? (
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => {
+                if (window.confirm(rl.doubleLossConfirm)) onDoubleLoss();
+              }}
+              className="btn btn-danger !px-2 !py-1 text-[11px]"
+            >
+              {rl.doubleLoss}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </li>

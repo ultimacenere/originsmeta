@@ -7,11 +7,12 @@ import { NO_SHOW_RANGE } from "./rules";
 import { TOP_CUTS } from "./stages";
 import { FORMATS, GROUP_ADVANCE_RANGE, GROUP_SEEDINGS, GROUP_SIZE_RANGE, SIDEBOARD_RANGE, SWISS_ROUNDS_RANGE, type GroupSeeding, type TournamentFormat } from "./formats";
 import { DE_ONLY_SIZES, DE_POOLS_RANGE, DE_QUALIFY_OPTIONS, deMinPlayers } from "./doubleElim";
+import { cleanEntryFee, cleanPayPal } from "./entryFee";
 import { BEST_OF_OPTIONS, CONQUEST_DECKS_RANGE, COVER_BUCKET, COVER_PRESETS, DECK_MODES, DEFAULT_COVER, TOURNAMENT_SIZES, VISIBILITIES, canListTournaments, type DeckMode, type Visibility } from "./types";
 
 /** Validazione lato server del modulo "Organizza un torneo" (creazione e modifica). Solo testo semplice, niente HTML. */
 
-export type TournamentFormError = "name" | "startsAt" | "size" | "deckMode" | "conquestDecks" | "conquestMin" | "bestOf" | "finalBestOf" | "noShow" | "lang" | "discord" | "cover" | "listing" | "visibility" | "topCut" | "deckBan" | "format" | "swissRounds" | "groups" | "sideboard" | "doubleElim";
+export type TournamentFormError = "name" | "startsAt" | "size" | "deckMode" | "conquestDecks" | "conquestMin" | "bestOf" | "finalBestOf" | "noShow" | "lang" | "discord" | "cover" | "listing" | "visibility" | "topCut" | "deckBan" | "format" | "swissRounds" | "groups" | "sideboard" | "doubleElim" | "entryFee" | "paypal" | "paypalNeedsFee";
 
 const LIMITS = { nameMin: 3, nameMax: 60, textMax: 2000 };
 const DISCORD_HOSTS = ["discord.gg", "discord.com", "discordapp.com"];
@@ -154,6 +155,12 @@ export function parseTournamentForm(
   const rules = text(fd, "rules", LIMITS.textMax);
   const discord = cleanDiscord(String(fd.get("discord_url") ?? ""));
   if (!discord.ok) return { ok: false, error: "discord" };
+  // 02/12/2026: quota d'iscrizione e link PayPal dell'organizzatore (il pagamento non passa dal sito)
+  const fee = cleanEntryFee(String(fd.get("entry_fee") ?? ""));
+  if (!fee.ok) return { ok: false, error: "entryFee" };
+  const paypal = cleanPayPal(String(fd.get("paypal_url") ?? ""));
+  if (!paypal.ok) return { ok: false, error: "paypal" };
+  if (paypal.value && !fee.value) return { ok: false, error: "paypalNeedsFee" };
 
   const canList = canListTournaments(ctx.profile);
   const cover = checkCover(String(fd.get("cover_url") ?? ""), ctx.userId, canList, ctx.currentCover);
@@ -202,8 +209,26 @@ export function parseTournamentForm(
       discord_url: discord.value,
       listed,
       visibility,
+      entry_fee: fee.value,
+      paypal_url: paypal.value,
     },
   };
+}
+
+/** Campi della quota d'iscrizione (02/12/2026): un database non ancora migrato non ha le colonne. */
+const FEE_KEYS = ["entry_fee", "paypal_url"] as const;
+
+/** La riga ha una quota o un link PayPal da scrivere (senza colonne non si può: "feeOff"). */
+export function usesEntryFee(row: object): boolean {
+  const r = row as { entry_fee?: string | null; paypal_url?: string | null };
+  return Boolean(r.entry_fee || r.paypal_url);
+}
+
+/** La riga senza i campi della quota: per scrivere su un database non ancora migrato un torneo senza quota. */
+export function withoutEntryFee<T extends Record<string, unknown>>(row: T): T {
+  const out: Record<string, unknown> = { ...row };
+  for (const k of FEE_KEYS) delete out[k];
+  return out as T;
 }
 
 /**

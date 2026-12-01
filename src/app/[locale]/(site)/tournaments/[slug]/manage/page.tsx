@@ -4,7 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { href, siteUrl } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
 import { currentUser } from "@/lib/supabase/server";
-import { getFormatOptions, getInviteCode, getStageOptions, getTournament, listBanProgress, listOpenJudgeCalls, listBanStats, listInvites, listJudges, listMatches, listPlayers, listVisibleDecks, withMatchStages } from "@/lib/tournament/queries";
+import { getFormatOptions, getInviteCode, getStageOptions, getTournament, listBanProgress, listOpenJudgeCalls, listBanStats, listInvites, listJudges, listMatches, listPaidIds, listPlayers, listVisibleDecks, readEntryFee, withMatchStages } from "@/lib/tournament/queries";
+import { drawFeeLabels } from "@/lib/tournament/drawFeeLabels";
 import { defaultSwissRounds, groupCount, groupsProblem, isStagedFormat, openStageMatches } from "@/lib/tournament/formats";
 import { formatMatchNames, formatRoundTitle, formatView } from "@/lib/tournament/formatView";
 import { formatLabels } from "@/lib/tournament/formatLabels";
@@ -70,7 +71,7 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
   if (!canAdmin && !isJudge) redirect(withCarriedParams(back, await searchParams));
 
   const staged = isStagedFormat(t.format);
-  const [players, matches, invites, inviteCode, decks, stages, banProgress, banStats, fo, judgeCalls] = await Promise.all([
+  const [players, matches, invites, inviteCode, decks, stages, banProgress, banStats, fo, judgeCalls, fee, paidIds] = await Promise.all([
     listPlayers(t.id, supabase),
     listMatches(t.id, supabase).then((ms) => withMatchStages(supabase, t.id, t.format, ms)),
     canAdmin ? listInvites(supabase, t.id) : Promise.resolve([]),
@@ -83,7 +84,11 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
     getFormatOptions(supabase, t.id),
     // 28/11/2026: chiamate dell'arbitro aperte (vuote se il database non è ancora migrato)
     t.status === "running" ? listOpenJudgeCalls(supabase, t.id) : Promise.resolve([]),
+    // 02/12/2026: quota e link PayPal dell'organizzatore, chi lo staff ha segnato come pagato (vuoti senza migrazione)
+    readEntryFee(supabase, t.id),
+    listPaidIds(supabase, t.id),
   ]);
+  const dfl = drawFeeLabels[locale];
   const sl = stageLabels[locale];
   const fl = formatLabels[locale];
   const dl = doubleElimLabels[locale];
@@ -173,7 +178,7 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
   const finishReady = fv ? (fv.qualifier ? matches.length > 0 && fv.open === 0 : fv.bracket.length ? undefined : t.format === "swiss" && !stages.top_cut && curRound >= 1 && openStageMatches(matches).length === 0) : undefined;
   // ... e in fondo alla pagina il riquadro "Chiudi il torneo" dice che finisce con i qualificati
   const panelLabels = fv?.qualifier ? { ...x, manage: { ...x.manage, finishTitle: dl.closeTitle, finishHint: dl.closeHint, finish: dl.close } } : x;
-  const allErrors: Record<string, string> = { ...(sl.errors as Record<string, string>), ...(fl.errors as Record<string, string>), ...(dl.errors as Record<string, string>) };
+  const allErrors: Record<string, string> = { ...(sl.errors as Record<string, string>), ...(fl.errors as Record<string, string>), ...(dl.errors as Record<string, string>), ...(dfl.errors as Record<string, string>) };
   const deMatches = matches.filter((mt) => mt.stage === "upper" || mt.stage === "lower");
 
   return (
@@ -269,6 +274,8 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
           extraErrors={allErrors}
           judgeCalls={judgeCalls}
           judgeLabels={judgeCallLabels[locale]}
+          resultLabels={dfl.results}
+          payments={fee ? { paidIds, labels: dfl.fee } : null}
         />
       </div>
 
@@ -396,6 +403,7 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
               stageText={sl}
               formatText={fl}
               deText={dl}
+              feeText={dfl}
               initial={{
                 id: t.id,
                 status: t.status,
@@ -429,6 +437,8 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
                 discord_url: t.discord_url,
                 listed: t.listed,
                 visibility: t.visibility,
+                entry_fee: fee?.entry_fee ?? null,
+                paypal_url: fee?.paypal_url ?? null,
               }}
             />
           </div>

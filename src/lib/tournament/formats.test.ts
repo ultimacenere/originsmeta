@@ -294,7 +294,7 @@ describe("gironi", () => {
     }
   });
   test("chi passa: i primi K di ogni girone, prima i primi poi i secondi, a pari piazzamento per percentuali", () => {
-    const g = (grp: number, user_id: string, points: number, mw: number, gw = 0.5): ReturnType<typeof standings>[number] => ({ user_id, grp, rank: 0, points, wins: points / 3, losses: 0, byes: 0, played: 3, mw, gw, omw: 0.5, ogw: 0.5, dropped: false });
+    const g = (grp: number, user_id: string, points: number, mw: number, gw = 0.5): ReturnType<typeof standings>[number] => ({ user_id, grp, rank: 0, points, wins: points / 3, draws: 0, losses: 0, byes: 0, played: 3, mw, gw, omw: 0.5, ogw: 0.5, dropped: false });
     const rows = [g(0, "a1", 9, 1), g(0, "a2", 6, 0.66), g(0, "a3", 0, 0.33), g(1, "b1", 6, 0.66, 0.6), g(1, "b2", 6, 0.66, 0.55), g(1, "b3", 3, 0.33)];
     assert.deepEqual(
       groupQualifiers(rows, 2).map((r) => r.user_id),

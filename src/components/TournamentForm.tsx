@@ -17,6 +17,8 @@ import { GROUP_ADVANCE_RANGE, GROUP_SIZE_RANGE, SIDEBOARD_RANGE, SWISS_PRESET, S
 import type { FormatLabels } from "@/lib/tournament/formatLabels";
 import { DE_ONLY_SIZES, DE_POOLS_RANGE, DE_QUALIFY_DEFAULT, DE_QUALIFY_OPTIONS } from "@/lib/tournament/doubleElim";
 import type { DoubleElimLabels } from "@/lib/tournament/doubleElimLabels";
+import { ENTRY_FEE_MAX, PAYPAL_URL_MAX } from "@/lib/tournament/entryFee";
+import type { DrawFeeLabels } from "@/lib/tournament/drawFeeLabels";
 import { shrinkImage } from "@/lib/shrinkImage";
 import { trackEvent, type EventParams } from "@/lib/analytics";
 
@@ -59,6 +61,9 @@ export type TournamentInitial = {
   discord_url: string | null;
   listed: boolean;
   visibility: Visibility;
+  /** 02/12/2026: quota d'iscrizione e link PayPal dell'organizzatore (il pagamento non passa dal sito) */
+  entry_fee?: string | null;
+  paypal_url?: string | null;
 };
 
 type Props = {
@@ -79,6 +84,8 @@ type Props = {
   formatText?: FormatLabels;
   /** testi della doppia eliminazione (10/11/2026); senza, il formato non si offre */
   deText?: DoubleElimLabels;
+  /** testi della quota d'iscrizione (02/12/2026); senza, i campi non ci sono */
+  feeText?: DrawFeeLabels;
 };
 
 /**
@@ -107,7 +114,7 @@ const MAX_UPLOAD = 1024 * 1024;
 /** Copertine mostrate prima di "Mostra tutte": le 20 del media kit insieme erano un muro di immagini. */
 const COVERS_SHOWN = 8;
 /** Errori che riguardano campi dentro "Altre opzioni": quando arrivano, il blocco si apre da solo. */
-const MORE_ERRORS = new Set(["discord", "cover", "listing", "listing_not_allowed", "visibility", "lang", "private_not_listed"]);
+const MORE_ERRORS = new Set(["discord", "cover", "listing", "listing_not_allowed", "visibility", "lang", "private_not_listed", "entryFee", "paypal", "paypalNeedsFee", "feeOff"]);
 /** Posti proposti all'inizio (prima era scritto nel campo): il preset del formato a bracket li porta a 256. */
 const DEFAULT_SIZE = 8;
 
@@ -144,7 +151,7 @@ export function TournamentForm(props: Props) {
   return <TournamentFormInner {...props} />;
 }
 
-function TournamentFormInner({ locale, userId, canList, labels, loginHref, mode = "create", initial, contactEmail, stageText, formatText, deText }: Props) {
+function TournamentFormInner({ locale, userId, canList, labels, loginHref, mode = "create", initial, contactEmail, stageText, formatText, deText, feeText }: Props) {
   const sl = stageText;
   const fl = formatText;
   const dl = deText;
@@ -282,7 +289,7 @@ function TournamentFormInner({ locale, userId, canList, labels, loginHref, mode 
     }
   };
 
-  const errorText = state.error ? (x.errors[state.error as keyof typeof x.errors] ?? sl?.errors[state.error as keyof StageLabels["errors"]] ?? fl?.errors[state.error as keyof FormatLabels["errors"]] ?? dl?.errors[state.error as keyof DoubleElimLabels["errors"]] ?? x.errors.db) : null;
+  const errorText = state.error ? (x.errors[state.error as keyof typeof x.errors] ?? sl?.errors[state.error as keyof StageLabels["errors"]] ?? fl?.errors[state.error as keyof FormatLabels["errors"]] ?? dl?.errors[state.error as keyof DoubleElimLabels["errors"]] ?? feeText?.errors[state.error as keyof DrawFeeLabels["errors"]] ?? x.errors.db) : null;
   const uploaded = !(COVER_PRESETS as readonly string[]).includes(cover);
   const shownCovers = allCovers ? COVER_PRESETS : COVER_PRESETS.filter((p, i) => i < COVERS_SHOWN || p === cover);
   const [howToBefore, howToAfter] = c.listedHowTo.split("{email}");
@@ -774,6 +781,24 @@ function TournamentFormInner({ locale, userId, canList, labels, loginHref, mode 
               </select>
             </label>
           </div>
+
+          {feeText ? (
+            <fieldset className="grid gap-4 rounded-xl border-2 border-sky/60 p-4">
+              <legend className="kicker px-1 text-mint">{feeText.fee.formTitle}</legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block text-sm">
+                  <span className="kicker text-mint">{feeText.fee.fee}</span>
+                  <input name="entry_fee" maxLength={ENTRY_FEE_MAX} placeholder={feeText.fee.feePlaceholder} defaultValue={initial?.entry_fee ?? ""} autoComplete="off" className={inputCls} />
+                  <span className="mt-1 block text-xs text-pale-muted">{feeText.fee.feeHint}</span>
+                </label>
+                <label className="block text-sm">
+                  <span className="kicker text-mint">{feeText.fee.paypal}</span>
+                  <input name="paypal_url" type="text" inputMode="url" spellCheck={false} maxLength={PAYPAL_URL_MAX} placeholder="https://paypal.me/…" defaultValue={initial?.paypal_url ?? ""} autoComplete="off" className={inputCls} />
+                </label>
+              </div>
+              <p className="rounded-lg border border-gold bg-gold/10 p-3 text-xs text-pale">{feeText.fee.paypalHint}</p>
+            </fieldset>
+          ) : null}
 
           <fieldset>
             <legend className="kicker text-mint">{c.visibility}</legend>

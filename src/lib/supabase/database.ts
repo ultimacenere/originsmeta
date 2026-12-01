@@ -303,6 +303,12 @@ export type TournamentRow = {
   de_pool_size?: number | null;
   /** 11/11/2026 (blocco QUALIFICAZIONE SENZA FASE FINALE): doppia eliminazione che finisce con i suoi qualificati */
   de_qualifier?: boolean;
+  /**
+   * 02/12/2026 (blocco PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE): quota scritta dall'organizzatore e il suo link
+   * PayPal. Facoltativi come i campi dei formati: li legge readEntryFee (queries.ts), che regge il database non migrato.
+   */
+  entry_fee?: string | null;
+  paypal_url?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -348,6 +354,8 @@ export type TournamentAnnouncementRow = {
   edited_at: string | null;
 };
 export type TournamentMessageRow = { id: number; match_id: string; user_id: string; body: string; created_at: string };
+/** 02/12/2026: "pagato" segnato dallo staff del torneo; lo leggono lo staff e il giocatore stesso, si scrive con tournament_set_paid. */
+export type TournamentPaymentRow = { tournament_id: string; user_id: string; paid_at: string; marked_by: string | null };
 /** 08/11/2026: un ban per giocatore e partita; nessun client legge la tabella (match_bans, tournament_ban_stats). */
 export type TournamentBanRow = { match_id: string; user_id: string; target: string; deck: number; legendary: string | null; created_at: string };
 export type TournamentMatchRow = {
@@ -915,6 +923,12 @@ export type Database = {
           },
         ];
       };
+      tournament_payments: {
+        Row: TournamentPaymentRow;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       tournament_bans: {
         Row: TournamentBanRow;
         Insert: never;
@@ -1120,6 +1134,10 @@ export type Database = {
       /** 28/11/2026, blocco CHIAMATA DELL'ARBITRO */
       judge_call: { Args: { mid: string; p_note: string }; Returns: string };
       judge_call_close: { Args: { mid: string }; Returns: undefined };
+      /** 02/12/2026, blocco PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE */
+      set_match_draw: { Args: { mid: string; games?: number }; Returns: undefined };
+      set_match_double_loss: { Args: { mid: string }; Returns: undefined };
+      tournament_set_paid: { Args: { tid: string; uid: string; paid: boolean }; Returns: undefined };
       match_judge_call: { Args: { mid: string }; Returns: { called_at: string; note: string | null; handled_at: string | null; caller: string | null }[] };
       tournament_judge_calls_open: { Args: { tid: string }; Returns: { match_id: string; called_at: string; note: string | null; caller: string | null }[] };
       ban_deck: { Args: { mid: string; idx: number }; Returns: undefined };

@@ -1,6 +1,7 @@
 import Link from "@/components/IntentLink";
 import type { Dictionary } from "@/lib/i18n";
 import { fill, type TournamentMatch } from "@/lib/tournament/types";
+import { isDoubleLoss, isDraw } from "@/lib/tournament/results";
 import { groupLetter } from "@/lib/tournament/formats";
 import type { FormatLabels } from "@/lib/tournament/formatLabels";
 
@@ -60,6 +61,8 @@ export function FormatRounds({ matches, names, total, groups, dict, labels, open
                       <span className="font-mono text-xs text-pale-muted">{m.status === "bye" ? "" : (m.score_b ?? "·")}</span>
                     </span>
                     {m.status === "disputed" || m.status === "reported" ? <span className="font-mono text-[10px] uppercase text-gold">{x.manage.statuses[m.status]}</span> : null}
+                    {/* 02/12/2026: pareggio e doppia sconfitta decisi dallo staff */}
+                    {isDraw(m) ? <span className="font-mono text-[10px] uppercase text-sky">{fl.drawTag}</span> : isDoubleLoss(m) ? <span className="font-mono text-[10px] uppercase text-bad">{fl.doubleLossTag}</span> : null}
                   </>
                 );
                 const cls = `flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-sm ${mine ? "border-mint bg-mint/10" : "border-sky/60 bg-night/60"}`;

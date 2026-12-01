@@ -6,8 +6,11 @@
  * classifica con le funzioni del database).
  *
  * Scelte nostre, non regole del gioco (Origins TCG non ha un regolamento dei tornei svizzeri): spareggi e minimo del 33%
- * come nel regolamento dei tornei di Magic: The Gathering, bye che vale una vittoria, nessun pareggio (ogni partita ha un
- * vincitore, come nel resto del Tournament Organizer), ultimo spareggio l'id dell'utente.
+ * come nel regolamento dei tornei di Magic: The Gathering, bye che vale una vittoria, ultimo spareggio l'id dell'utente.
+ * Dal 02/12/2026 (richiesta di Dogma, blocco "02/12/2026: PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE"): lo staff può
+ * chiudere una partita svizzera o dei gironi in pareggio (1 punto a testa, come in Magic: la % di vittorie diventa punti
+ * / 3 × partite) e qualsiasi partita aperta con la doppia sconfitta (0 punti a tutti e due, che escono dal torneo). Le
+ * due righe non hanno vincitore: le distingue `note` ('draw', 'double_loss'), vedi results.ts.
  *
  * Funzioni pure, senza import a runtime: le usano pagine, componenti client, script e test.
  */
@@ -36,8 +39,10 @@ export type GroupSeeding = (typeof GROUP_SEEDINGS)[number];
 /** Carte della sideboard (M) (vincolo tournaments_sideboard_check): un mazzo ha 12 carte base. */
 export const SIDEBOARD_RANGE = { min: 1, max: 12, default: 5 } as const;
 
-/** Punti per una vittoria (bye compreso); il pareggio non esiste. */
+/** Punti per una vittoria (bye compreso). */
 export const WIN_POINTS = 3;
+/** Punti per un pareggio (02/12/2026), come nel regolamento di Magic; la doppia sconfitta ne vale 0. */
+export const DRAW_POINTS = 1;
 /** Minimo delle percentuali negli spareggi (OMW%, GW%, OGW%), come nel regolamento di Magic. */
 export const PCT_FLOOR = 0.33;
 /** Passi massimi della ricerca degli abbinamenti senza rivincite (uguale a `budget` di tm_swiss_pairs). */
@@ -175,6 +180,8 @@ export type FormatMatch = {
   status: string;
   stage?: string | null;
   grp?: number | null;
+  /** 02/12/2026: 'draw' e 'double_loss' sulle partite chiuse senza vincitore */
+  note?: string | null;
 };
 
 export type StandingRow = {
@@ -185,6 +192,8 @@ export type StandingRow = {
   rank: number;
   points: number;
   wins: number;
+  /** pareggi (02/12/2026); nel database sono points - 3 × wins */
+  draws: number;
   losses: number;
   byes: number;
   played: number;
@@ -205,7 +214,7 @@ const round6 = (x: number) => Math.round(x * 1e6) / 1e6;
  */
 export function standings(matches: FormatMatch[], opts: { upTo?: number; dropped?: Iterable<string>; include?: { user_id: string; grp: number | null }[] } = {}): StandingRow[] {
   const dropped = new Set(opts.dropped ?? []);
-  type Res = { opp: string | null; won: boolean; gf: number; ga: number; bye: boolean };
+  type Res = { opp: string | null; won: boolean; drawn: boolean; gf: number; ga: number; bye: boolean };
   const res = new Map<string, { grp: number | null; list: Res[] }>();
   const add = (uid: string, grp: number | null, r: Res) => {
     const cur = res.get(uid) ?? { grp: null, list: [] };
@@ -216,27 +225,33 @@ export function standings(matches: FormatMatch[], opts: { upTo?: number; dropped
   for (const m of matches) {
     if (m.stage !== "swiss" && m.stage !== "group") continue;
     if (m.status !== "confirmed" && m.status !== "bye") continue;
-    if (!m.winner || !m.player_a) continue;
+    if (!m.player_a) continue;
+    // senza vincitore contano solo il pareggio e la doppia sconfitta (02/12/2026), con i due giocatori
+    const noWinner = !m.winner && m.status === "confirmed" && Boolean(m.player_b) && (m.note === "draw" || m.note === "double_loss");
+    if (!m.winner && !noWinner) continue;
     if (opts.upTo !== undefined && m.round > opts.upTo) continue;
     const grp = m.grp ?? null;
-    add(m.player_a, grp, { opp: m.player_b, won: m.winner === m.player_a, gf: m.score_a ?? 0, ga: m.score_b ?? 0, bye: !m.player_b });
-    if (m.player_b) add(m.player_b, grp, { opp: m.player_a, won: m.winner === m.player_b, gf: m.score_b ?? 0, ga: m.score_a ?? 0, bye: false });
+    const drawn = noWinner && m.note === "draw";
+    add(m.player_a, grp, { opp: m.player_b, won: m.winner === m.player_a, drawn, gf: m.score_a ?? 0, ga: m.score_b ?? 0, bye: !m.player_b });
+    if (m.player_b) add(m.player_b, grp, { opp: m.player_a, won: m.winner === m.player_b, drawn, gf: m.score_b ?? 0, ga: m.score_a ?? 0, bye: false });
   }
-  const base = new Map<string, { grp: number | null; played: number; wins: number; losses: number; byes: number; gf: number; gp: number; mw: number; gw: number }>();
+  const base = new Map<string, { grp: number | null; played: number; wins: number; draws: number; losses: number; byes: number; gf: number; gp: number; mw: number; gw: number }>();
   for (const [uid, { grp, list }] of res) {
     const played = list.length;
     const wins = list.filter((r) => r.won).length;
+    const draws = list.filter((r) => r.drawn).length;
     const gf = list.reduce((s, r) => s + r.gf, 0);
     const gp = list.reduce((s, r) => s + r.gf + r.ga, 0);
     base.set(uid, {
       grp,
       played,
       wins,
-      losses: played - wins,
+      draws,
+      losses: played - wins - draws,
       byes: list.filter((r) => r.bye).length,
       gf,
       gp,
-      mw: Math.max(wins / played, PCT_FLOOR),
+      mw: Math.max((wins * WIN_POINTS + draws * DRAW_POINTS) / (WIN_POINTS * played), PCT_FLOOR),
       gw: gp > 0 ? Math.max(gf / gp, PCT_FLOOR) : PCT_FLOOR,
     });
   }
@@ -245,11 +260,11 @@ export function standings(matches: FormatMatch[], opts: { upTo?: number; dropped
     const opps = (res.get(uid)?.list ?? []).filter((r) => !r.bye && r.opp && base.has(r.opp)).map((r) => base.get(r.opp as string)!);
     const omw = opps.length ? opps.reduce((s, o) => s + o.mw, 0) / opps.length : PCT_FLOOR;
     const ogw = opps.length ? opps.reduce((s, o) => s + o.gw, 0) / opps.length : PCT_FLOOR;
-    rows.push({ user_id: uid, grp: b.grp, rank: 0, points: b.wins * WIN_POINTS, wins: b.wins, losses: b.losses, byes: b.byes, played: b.played, mw: round6(b.mw), gw: round6(b.gw), omw: round6(omw), ogw: round6(ogw), dropped: dropped.has(uid) });
+    rows.push({ user_id: uid, grp: b.grp, rank: 0, points: b.wins * WIN_POINTS + b.draws * DRAW_POINTS, wins: b.wins, draws: b.draws, losses: b.losses, byes: b.byes, played: b.played, mw: round6(b.mw), gw: round6(b.gw), omw: round6(omw), ogw: round6(ogw), dropped: dropped.has(uid) });
   }
   for (const p of opts.include ?? []) {
     if (base.has(p.user_id)) continue;
-    rows.push({ user_id: p.user_id, grp: p.grp, rank: 0, points: 0, wins: 0, losses: 0, byes: 0, played: 0, mw: 0, gw: 0, omw: 0, ogw: 0, dropped: dropped.has(p.user_id) });
+    rows.push({ user_id: p.user_id, grp: p.grp, rank: 0, points: 0, wins: 0, draws: 0, losses: 0, byes: 0, played: 0, mw: 0, gw: 0, omw: 0, ogw: 0, dropped: dropped.has(p.user_id) });
   }
   rows.sort(compareStanding);
   const next = new Map<number | null, number>();

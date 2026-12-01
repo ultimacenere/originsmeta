@@ -8,13 +8,14 @@ import { rpcErrorCode } from "./rpcErrorCode";
 import { decodeOmCode, encodeOmCode } from "@/lib/deckcode";
 import { checkDeck } from "@/lib/community/util";
 import { validateConquest, type DeckState } from "@/lib/deckrules";
-import { isMissingColumn, newSlug, parseTournamentForm, splitCodes, usesStageOptions, withoutQualifierOff, withoutStageOptions } from "./util";
+import { isMissingColumn, newSlug, parseTournamentForm, splitCodes, usesEntryFee, usesStageOptions, withoutEntryFee, withoutQualifierOff, withoutStageOptions } from "./util";
 import { decksRequired } from "./types";
 import { notifyIfStarted, notifyMatchResult, notifyTournamentCreated, notifyTournamentFinished } from "./notify";
 import { STAGE_RPC_ERRORS } from "./stageLabels";
 import { FORMAT_RPC_ERRORS } from "./formatLabels";
 import { JUDGE_RPC_ERRORS, cleanJudgeNote } from "./judgeCall";
 import { sideboardProblem, swapsProblem, type SideSwap } from "./formats";
+import { RESULT_RPC_ERRORS } from "./results";
 import { getCard } from "@/lib/data/cards";
 
 /**
@@ -92,14 +93,24 @@ const RPC_ERRORS = [
   ...FORMAT_RPC_ERRORS,
   // 28/11/2026, blocco CHIAMATA DELL'ARBITRO
   ...JUDGE_RPC_ERRORS,
+  // 02/12/2026, blocco PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE
+  ...RESULT_RPC_ERRORS,
 ];
+/** Funzioni del blocco del 02/12/2026: se il database non le ha ancora, PostgREST risponde "Could not find the function". */
+const RESULT_RPCS = /set_match_draw|set_match_double_loss|tournament_set_paid/;
 function rpcError(e: { message?: string } | null | undefined): string {
   const m = e?.message ?? "";
+  if (RESULT_RPCS.test(m) && /could not find the function|does not exist/i.test(m)) return "resultsOff";
   // il codice più lungo contenuto nel messaggio: "user_not_found" contiene "not_found" (27/11/2026, rpcErrorCode.ts)
   return rpcErrorCode(m, RPC_ERRORS) ?? "db";
 }
 
 const UUID = /^[0-9a-f-]{36}$/i;
+
+/** Colonna mancante della quota d'iscrizione (database senza il blocco del 02/12/2026). */
+function missingFeeColumn(e: { code?: string; message?: string } | null | undefined): boolean {
+  return isMissingColumn(e) && /entry_fee|paypal_url/.test(e?.message ?? "");
+}
 
 async function organizerContext() {
   const { supabase, user } = await currentUser();
@@ -121,8 +132,14 @@ export async function createTournament(_prev: TournamentActionState, formData: F
     // 05/10/2026: niente .select() sull'insert. Con "insert … returning" Postgres controlla la riga nuova anche con la
     // policy di lettura (can_view_tournament), che dentro la stessa istruzione non la vede ancora: l'inserimento veniva
     // rifiutato ("new row violates row-level security policy", provato su PGlite). Si inserisce e poi si rilegge.
-    const row = { ...parsed.row, slug, organizer: ctx.user.id };
+    let row = { ...parsed.row, slug, organizer: ctx.user.id };
     let { error } = await ctx.supabase.from("tournaments").insert(row);
+    // database senza il blocco della quota (02/12/2026): un torneo senza quota si crea lo stesso, con la quota no
+    if (missingFeeColumn(error)) {
+      if (usesEntryFee(row)) return { error: "feeOff" };
+      row = withoutEntryFee(row);
+      ({ error } = await ctx.supabase.from("tournaments").insert(row));
+    }
     // database senza il blocco QUALIFICAZIONE SENZA FASE FINALE (11/11/2026): una doppia eliminazione con la fase finale si crea lo stesso
     const plain = error && isMissingColumn(error) ? withoutQualifierOff(row) : null;
     if (plain) ({ error } = await ctx.supabase.from("tournaments").insert(plain));
@@ -262,6 +279,28 @@ export async function setMatchResult(matchId: string, slug: string, a: number, b
   const r = await organizerRpc(slug, "live", (sb) => sb.rpc("set_match_result", { mid: matchId, a, b, forfeit: Boolean(forfeit) }));
   if (r.ok) notifyMatchResult(matchId);
   return r;
+}
+
+/**
+ * Pareggio imposto dallo staff (02/12/2026, richiesta di Dogma): solo svizzera e gironi, `games` vittorie a testa (meno
+ * di quelle che servono). Le regole le controlla set_match_draw; niente annuncio su Discord (il canale annuncia solo il
+ * tabellone, dove il pareggio non esiste).
+ */
+export async function setMatchDraw(matchId: string, slug: string, games: number): Promise<Simple> {
+  if (!UUID.test(matchId) || !Number.isInteger(games) || games < 0 || games > 2) return { error: "bad_score" };
+  return organizerRpc(slug, "live", (sb) => sb.rpc("set_match_draw", { mid: matchId, games }));
+}
+
+/** Doppia sconfitta imposta dallo staff (02/12/2026): tutti e due perdono ed escono dal torneo (set_match_double_loss). */
+export async function setMatchDoubleLoss(matchId: string, slug: string): Promise<Simple> {
+  if (!UUID.test(matchId)) return { error: "not_found" };
+  return organizerRpc(slug, "live", (sb) => sb.rpc("set_match_double_loss", { mid: matchId }));
+}
+
+/** "Pagato" segnato a mano dallo staff del torneo (02/12/2026): solo un promemoria dell'organizzatore, nessun pagamento passa dal sito. */
+export async function setPlayerPaid(id: string, slug: string, uid: string, paid: boolean): Promise<Simple> {
+  if (!UUID.test(id) || !UUID.test(uid)) return { error: "not_found" };
+  return organizerRpc(slug, "live", (sb) => sb.rpc("tournament_set_paid", { tid: id, uid, paid: Boolean(paid) }));
 }
 
 /** Referto di un giocatore (fase 3): il secondo referto uguale conferma, diverso contesta. */
@@ -476,16 +515,22 @@ export async function updateTournament(_prev: TournamentActionState, formData: F
   // solo gli iscritti veri: chi è in lista d'attesa (05/10/2026) non occupa un posto
   const { count } = await ctx.supabase.from("tournament_players").select("user_id", { count: "exact", head: true }).eq("tournament_id", id).eq("status", "registered");
   const registered = Number(count ?? 0);
-  const { name, cover_url, description, rules, discord_url, listed, lang, visibility } = parsed.row;
-  const patch =
+  const { name, cover_url, description, rules, discord_url, listed, lang, visibility, entry_fee, paypal_url } = parsed.row;
+  let patch =
     current.status === "open"
       ? (() => {
           if (parsed.row.size < registered) return null;
           return { ...parsed.row, lang };
         })()
-      : { name, cover_url, description, rules, discord_url, listed, lang, visibility };
+      : { name, cover_url, description, rules, discord_url, listed, lang, visibility, entry_fee, paypal_url };
   if (!patch) return { error: "sizeTooSmall" };
   let { data, error } = await ctx.supabase.from("tournaments").update(patch).eq("id", id).select("slug").maybeSingle();
+  // database senza il blocco della quota (02/12/2026): la modifica passa senza la quota, se non ce n'è una da scrivere
+  if (missingFeeColumn(error)) {
+    if (usesEntryFee(patch)) return { error: "feeOff" };
+    patch = withoutEntryFee(patch);
+    ({ data, error } = await ctx.supabase.from("tournaments").update(patch).eq("id", id).select("slug").maybeSingle());
+  }
   // database senza il blocco QUALIFICAZIONE SENZA FASE FINALE (11/11/2026): la modifica passa senza la colonna spenta
   const plain = error && isMissingColumn(error) ? withoutQualifierOff(patch) : null;
   if (plain) ({ data, error } = await ctx.supabase.from("tournaments").update(plain).eq("id", id).select("slug").maybeSingle());

@@ -11523,3 +11523,548 @@ revoke all on function public.tournament_judge_calls_open(uuid) from public, ano
 grant execute on function public.tournament_judge_calls_open(uuid) to authenticated;
 
 comment on table public.tournament_judge_calls is 'Chiamate dell''arbitro dalla stanza della partita (28/11/2026): una riga per partita, scritta solo da judge_call e judge_call_close.';
+
+-- =====================================================================================================
+-- ===== 02/12/2026: PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE =====
+-- Richieste di Dogma (organizzatore, tag RIFT) sul Discord ufficiale, accolte da Pierluigi il 02/12/2026:
+-- 1) PAREGGIO ("draw options let us enforce a time limit"): lo mette solo lo staff del torneo (set_match_draw), solo in
+--    svizzera e nei gironi, con le vittorie uguali per parte (0-0, 1-1, 2-2: meno di quelle che servono a vincere).
+--    Vale 1 punto a testa (3 la vittoria, come nel regolamento dei tornei di Magic): la % di vittorie diventa punti /
+--    (3 × partite), sempre con il minimo del 33%; GW% conta le partite vinte come prima. Nell'eliminazione diretta
+--    (tabellone, Top, doppia eliminazione) il pareggio non esiste: qualcuno deve passare, quindi lo staff mette il
+--    vincitore (per esempio chi era avanti allo scadere) oppure la doppia sconfitta. Riga: status 'confirmed', winner
+--    null, note 'draw'.
+-- 2) DOPPIA SCONFITTA ("double drop no shows without the system giving someone a win"): lo staff chiude una partita
+--    aperta con la sconfitta di tutti e due (set_match_double_loss): 0 punti, punteggio 0-0, e i due escono dal torneo
+--    (ritirati), come nel regolamento di Magic per chi non si presenta. Nei gironi le altre partite dei due le vincono
+--    gli avversari a tavolino (tm_drop). Nell'eliminazione diretta nessuno passa: chi aspetta nella partita dopo passa
+--    con un bye; se anche l'altra parte è vuota il vuoto va avanti. Riga: status 'confirmed', winner null, note
+--    'double_loss'. Si corregge con "Imposta il risultato" finché la partita dopo non è partita (i due tornano in gara),
+--    tranne nei gironi, dove le altre partite sono già state chiuse.
+-- 3) QUOTA D'ISCRIZIONE: l'organizzatore scrive una quota (testo libero, fino a 60 caratteri) e, se vuole, il suo link
+--    PayPal (paypal.me, paypal.com o py.pl, https). Il sito mostra solo il link: nessun pagamento passa da OriginsMeta,
+--    che non incassa, non rimborsa e non gestisce premi (decisione di Pierluigi: "chi organizza aggiunge il suo paypal
+--    e gestisce lui le iscrizioni, noi non abbiamo responsabilità né siamo coinvolti"). Lo staff del torneo può segnare
+--    a mano chi ha pagato (tournament_payments: lo vedono lo staff e il giocatore stesso; non è un obbligo per
+--    iscriversi).
+-- Il sito regge senza questo blocco: i tasti nuovi rispondono "non ancora attivo", la quota non si mostra. Idempotente.
+
+-- ---------- punteggi uguali solo per pareggio e doppia sconfitta ----------
+do $$
+declare c record;
+begin
+  for c in
+    select conname from pg_constraint
+     where conrelid = 'public.tournament_matches'::regclass and contype = 'c' and pg_get_constraintdef(oid) ilike '%score_a <> score_b%'
+  loop
+    execute format('alter table public.tournament_matches drop constraint %I', c.conname);
+  end loop;
+end $$;
+alter table public.tournament_matches add constraint tournament_matches_scores_check
+  check (score_a is null or score_b is null or score_a <> score_b or (winner is null and note in ('draw', 'double_loss')));
+
+-- Partita del tabellone (fase null) che non manda avanti nessuno: un bye vuoto o una doppia sconfitta.
+create or replace function public.tm_se_feeder_void(tid uuid, rnd int, pos int)
+returns boolean language sql stable set search_path = public, pg_temp as $$
+  select coalesce((
+    select (m.status = 'bye' and m.winner is null) or (m.status = 'confirmed' and m.winner is null and m.note = 'double_loss')
+      from public.tournament_matches m
+     where m.tournament_id = tid and m.stage is null and m.round = rnd and m.position = pos
+  ), false);
+$$;
+revoke all on function public.tm_se_feeder_void(uuid, int, int) from public, anon, authenticated;
+
+-- Una partita del tabellone con un lato vuoto per sempre diventa un bye: chi c'è passa (un ritirato no, il bye resta
+-- vuoto); con tutti e due i lati vuoti il bye è vuoto e il vuoto va avanti.
+create or replace function public.tm_se_settle(nid uuid)
+returns void language plpgsql set search_path = public, pg_temp as $$
+declare
+  nm public.tournament_matches%rowtype;
+  void_a boolean;
+  void_b boolean;
+  w uuid;
+begin
+  select * into nm from public.tournament_matches where id = nid for update;
+  if not found or nm.stage is not null or nm.status <> 'pending' then return; end if;
+  void_a := nm.player_a is null and public.tm_se_feeder_void(nm.tournament_id, nm.round - 1, nm.position * 2);
+  void_b := nm.player_b is null and public.tm_se_feeder_void(nm.tournament_id, nm.round - 1, nm.position * 2 + 1);
+  if not ((void_a and void_b) or (void_a and nm.player_b is not null) or (void_b and nm.player_a is not null)) then return; end if;
+  w := coalesce(nm.player_a, nm.player_b);
+  if w is not null and exists (select 1 from public.tournament_players p where p.tournament_id = nm.tournament_id and p.user_id = w and p.status = 'dropped') then
+    w := null;
+  end if;
+  update public.tournament_matches set status = 'bye', winner = w, ready_at = null, score_a = null, score_b = null where id = nid;
+  delete from public.tournament_bans where match_id = nid;
+  perform public.tm_propagate(nid);
+end $$;
+revoke all on function public.tm_se_settle(uuid) from public, anon, authenticated;
+
+-- Propagazione (come nel blocco DOPPIA ELIMINAZIONE) più: una partita dei gironi senza vincitore (pareggio, doppia
+-- sconfitta) rende pronte le prossime dei due; una partita del tabellone senza vincitore (doppia sconfitta, bye vuoto)
+-- sistema la partita dopo, dove chi aspetta passa con un bye.
+create or replace function public.tm_propagate(mid uuid)
+returns void language plpgsql set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  nm public.tournament_matches%rowtype;
+  drop_a boolean;
+  drop_b boolean;
+  w uuid;
+  need int;
+begin
+  select * into m from public.tournament_matches where id = mid;
+  if not found then return; end if;
+  if m.stage in ('upper', 'lower') then
+    perform public.tm_de_propagate(mid);
+    return;
+  elsif m.stage = 'group' then
+    if m.status in ('confirmed', 'bye') then
+      perform public.tm_group_ready(m.tournament_id, m.player_a);
+      perform public.tm_group_ready(m.tournament_id, m.player_b);
+    end if;
+    return;
+  elsif m.stage is not null then
+    return;
+  end if;
+  select * into nm from public.tournament_matches where tournament_id = m.tournament_id and round = m.round + 1 and position = m.position / 2 and stage is null for update;
+  if not found then return; end if;
+  if m.winner is null then
+    if (m.status = 'bye') or (m.status = 'confirmed' and m.note = 'double_loss') then perform public.tm_se_settle(nm.id); end if;
+    return;
+  end if;
+  if m.position % 2 = 0 then
+    if nm.player_a is distinct from m.winner then
+      update public.tournament_matches set player_a = m.winner, seen_a = null, ready_at = null where id = nm.id;
+      delete from public.tournament_bans where match_id = nm.id;
+    end if;
+  else
+    if nm.player_b is distinct from m.winner then
+      update public.tournament_matches set player_b = m.winner, seen_b = null, ready_at = null where id = nm.id;
+      delete from public.tournament_bans where match_id = nm.id;
+    end if;
+  end if;
+  select * into nm from public.tournament_matches where id = nm.id;
+  if nm.status <> 'pending' then return; end if;
+  if nm.player_a is null or nm.player_b is null then
+    perform public.tm_se_settle(nm.id);
+    return;
+  end if;
+  select coalesce(bool_or(p.user_id = nm.player_a and p.status = 'dropped'), false), coalesce(bool_or(p.user_id = nm.player_b and p.status = 'dropped'), false)
+    into drop_a, drop_b
+    from public.tournament_players p where p.tournament_id = nm.tournament_id and p.user_id in (nm.player_a, nm.player_b);
+  if drop_a or drop_b then
+    need := public.tm_need(nm.tournament_id, nm.round);
+    w := case when drop_a and not drop_b then nm.player_b else nm.player_a end;
+    update public.tournament_matches
+       set winner = w, status = 'confirmed', forfeit = true, reported_by = null, note = 'drop',
+           score_a = case when w = nm.player_a then need else 0 end, score_b = case when w = nm.player_b then need else 0 end
+     where id = nm.id;
+    perform public.tm_propagate(nm.id);
+    return;
+  end if;
+  if nm.ready_at is null and not public.tm_held(nm.tournament_id, nm.round) then
+    update public.tournament_matches set ready_at = now() where id = nm.id;
+    perform public.tm_notify_ready(nm.id);
+  end if;
+end $$;
+revoke all on function public.tm_propagate(uuid) from public, anon, authenticated;
+
+-- Doppia eliminazione (come nel blocco DOPPIA ELIMINAZIONE) più: una doppia sconfitta è un lato vuoto per sempre, anche
+-- nel tabellone dei vincenti. Uguale a feederVoid di doubleElim.ts.
+create or replace function public.tm_de_side_void(tid uuid, psize int, u int, stg text, loc int, pool int, idx int, side int)
+returns boolean language plpgsql stable set search_path = public, pg_temp as $$
+declare
+  fs text;
+  fl int;
+  fi int;
+  gives_loser boolean;
+  r int;
+  st text;
+  w uuid;
+  nt text;
+begin
+  if stg = 'upper' then
+    if loc <= 1 then return false; end if;
+    fs := 'upper'; fl := loc - 1; fi := 2 * idx + side; gives_loser := false;
+  elsif loc = 1 then
+    fs := 'upper'; fl := 1; fi := 2 * idx + side; gives_loser := true;
+  elsif loc % 2 = 0 then
+    if side = 0 then
+      fs := 'lower'; fl := loc - 1; fi := idx; gives_loser := false;
+    else
+      r := loc / 2 + 1;
+      fs := 'upper'; fl := r; fi := public.tm_de_flip(psize, r, idx); gives_loser := true;
+    end if;
+  else
+    fs := 'lower'; fl := loc - 1; fi := 2 * idx + side; gives_loser := false;
+  end if;
+  select m.status, m.winner, m.note into st, w, nt from public.tournament_matches m where m.id = public.tm_de_match(tid, psize, u, fs, fl, pool, fi);
+  return coalesce((st = 'bye' and (gives_loser or w is null)) or (st = 'confirmed' and w is null and nt = 'double_loss'), false);
+end $$;
+revoke all on function public.tm_de_side_void(uuid, int, int, text, int, int, int, int) from public, anon, authenticated;
+
+-- Dopo una doppia sconfitta nella qualificazione non va avanti nessuno: si sistemano le partite dove sarebbero andati
+-- vincitore e perdente (chi c'è dall'altra parte passa con un bye). Il resto come nel blocco DOPPIA ELIMINAZIONE.
+create or replace function public.tm_de_propagate(mid uuid)
+returns void language plpgsql set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  psize int;
+  q int;
+  u int;
+  l int;
+  loc int;
+  c int;
+  pool int;
+  idx int;
+  loser uuid;
+  lid uuid;
+  nid uuid;
+begin
+  select * into m from public.tournament_matches where id = mid;
+  if not found or m.stage is null or m.stage not in ('upper', 'lower') or m.status not in ('confirmed', 'bye') then return; end if;
+  if m.status = 'confirmed' and m.winner is null then
+    if m.note = 'double_loss' then
+      foreach nid in array public.tm_de_next(mid) loop
+        perform public.tm_de_settle(nid);
+      end loop;
+    end if;
+    return;
+  end if;
+  select t.de_pool_size, t.de_qualify into psize, q from public.tournaments t where t.id = m.tournament_id;
+  u := public.tm_de_upper(psize, q);
+  l := 2 * u - 2;
+  loc := case when m.stage = 'upper' then m.round else m.round - u end;
+  c := public.tm_de_count(psize, m.stage, loc);
+  pool := m.position / c;
+  idx := m.position % c;
+  loser := case when m.status = 'bye' then null when m.winner = m.player_a then m.player_b else m.player_a end;
+  if m.stage = 'upper' then
+    if loc < u then
+      perform public.tm_de_place(m.tournament_id, psize, u, 'upper', loc + 1, pool, idx >> 1, idx & 1, m.winner);
+    end if;
+    if m.status = 'bye' then
+      lid := case when loc = 1 then public.tm_de_match(m.tournament_id, psize, u, 'lower', 1, pool, idx >> 1)
+                  else public.tm_de_match(m.tournament_id, psize, u, 'lower', 2 * loc - 2, pool, public.tm_de_flip(psize, loc, idx)) end;
+      if lid is not null then perform public.tm_de_settle(lid); end if;
+    elsif loc = 1 then
+      perform public.tm_de_place(m.tournament_id, psize, u, 'lower', 1, pool, idx >> 1, idx & 1, loser);
+    else
+      perform public.tm_de_place(m.tournament_id, psize, u, 'lower', 2 * loc - 2, pool, public.tm_de_flip(psize, loc, idx), 1, loser);
+    end if;
+  elsif loc < l then
+    if loc % 2 = 1 then
+      perform public.tm_de_place(m.tournament_id, psize, u, 'lower', loc + 1, pool, idx, 0, m.winner);
+    else
+      perform public.tm_de_place(m.tournament_id, psize, u, 'lower', loc + 1, pool, idx >> 1, idx & 1, m.winner);
+    end if;
+  end if;
+end $$;
+revoke all on function public.tm_de_propagate(uuid) from public, anon, authenticated;
+
+-- ---------- classifica con i pareggi ----------
+-- Come nel blocco SVIZZERA, GIRONI E SIDEBOARD, più: il pareggio vale 1 punto, la doppia sconfitta 0 (una sconfitta per
+-- tutti e due, e i due sono avversari l'uno dell'altro per OMW% e OGW%). Le colonne restano quelle di prima: i pareggi
+-- sono points - 3 × wins, le sconfitte losses. Uguale a standings di src/lib/tournament/formats.ts.
+create or replace function public.tm_standings(tid uuid)
+returns table (user_id uuid, grp int, rank int, points int, wins int, losses int, byes int, played int, mw numeric, gw numeric, omw numeric, ogw numeric, dropped boolean)
+language sql stable set search_path = public, pg_temp as $$
+  with ms as (
+    select m.player_a, m.player_b, m.winner, m.score_a, m.score_b, m.status, m.grp, (m.winner is null and m.note = 'draw') as drawn
+      from public.tournament_matches m
+     where m.tournament_id = tid and m.stage in ('swiss', 'group') and m.status in ('confirmed', 'bye')
+       and (m.winner is not null or (m.status = 'confirmed' and m.player_b is not null and m.note in ('draw', 'double_loss')))
+  ), res as (
+    select ms.player_a as uid, ms.player_b as opp, ms.grp, coalesce(ms.winner = ms.player_a, false) as won, ms.drawn,
+           coalesce(ms.score_a, 0) as gf, coalesce(ms.score_b, 0) as ga, ms.player_b is null as bye from ms
+    union all
+    select ms.player_b, ms.player_a, ms.grp, coalesce(ms.winner = ms.player_b, false), ms.drawn,
+           coalesce(ms.score_b, 0), coalesce(ms.score_a, 0), false from ms where ms.player_b is not null
+  ), base as (
+    select res.uid, max(res.grp) as grp, count(*)::int as played, (count(*) filter (where res.won))::int as wins,
+           (count(*) filter (where res.drawn))::int as draws,
+           (count(*) filter (where not res.won and not res.drawn))::int as losses, (count(*) filter (where res.bye))::int as byes,
+           sum(res.gf)::int as gf, sum(res.gf + res.ga)::int as gp
+      from res group by res.uid
+  ), pct as (
+    select base.*, greatest((base.wins * 3 + base.draws)::numeric / (3 * base.played), 0.33) as mw,
+           case when base.gp > 0 then greatest(base.gf::numeric / base.gp, 0.33) else 0.33 end as gw
+      from base
+  ), opp as (
+    select res.uid, avg(pct.mw) as omw, avg(pct.gw) as ogw
+      from res join pct on pct.uid = res.opp
+     where not res.bye
+     group by res.uid
+  ), full_rows as (
+    select pct.uid, pct.grp, pct.wins * 3 + pct.draws as points, pct.wins, pct.losses, pct.byes, pct.played,
+           round(pct.mw, 6) as mw, round(pct.gw, 6) as gw, round(coalesce(opp.omw, 0.33), 6) as omw, round(coalesce(opp.ogw, 0.33), 6) as ogw,
+           coalesce((select p.status = 'dropped' from public.tournament_players p where p.tournament_id = tid and p.user_id = pct.uid), false) as dropped
+      from pct left join opp on opp.uid = pct.uid
+  )
+  select f.uid, f.grp,
+         (row_number() over (partition by f.grp order by f.points desc, f.omw desc, f.gw desc, f.ogw desc, f.uid))::int,
+         f.points, f.wins, f.losses, f.byes, f.played, f.mw, f.gw, f.omw, f.ogw, f.dropped
+    from full_rows f;
+$$;
+revoke all on function public.tm_standings(uuid) from public, anon, authenticated;
+
+-- Turno svizzero (come nel blocco SVIZZERA, GIRONI E SIDEBOARD) con l'ordine per punti invece che per vittorie: con i
+-- pareggi un 1-0-1 (4 punti) sta sopra un 1-1 (3 punti).
+create or replace function public.tm_swiss_round(tid uuid, rnd int)
+returns int language plpgsql set search_path = public, pg_temp as $$
+declare
+  ids uuid[];
+  hb boolean[];
+  pa int[];
+  pb int[];
+  partner int[];
+  n int;
+  need int;
+  made int;
+begin
+  select coalesce(array_agg(x.user_id order by x.rk), '{}'), coalesce(array_agg(x.bye order by x.rk), '{}')
+    into ids, hb
+    from (
+      select s.user_id, s.bye, row_number() over (order by s.points desc, random()) as rk
+        from (
+          select p.user_id,
+                 3 * (select count(*) from public.tournament_matches m where m.tournament_id = tid and m.stage = 'swiss' and m.winner = p.user_id and m.status in ('confirmed', 'bye'))
+                 + (select count(*) from public.tournament_matches m where m.tournament_id = tid and m.stage = 'swiss' and m.status = 'confirmed' and m.winner is null and m.note = 'draw' and (m.player_a = p.user_id or m.player_b = p.user_id)) as points,
+                 exists (select 1 from public.tournament_matches m where m.tournament_id = tid and m.stage = 'swiss' and m.status = 'bye' and m.player_a = p.user_id) as bye
+            from public.tournament_players p
+           where p.tournament_id = tid and p.status = 'registered'
+        ) s
+    ) x;
+  n := coalesce(array_length(ids, 1), 0);
+  if n < 2 then raise exception 'too_few_players'; end if;
+  select coalesce(array_agg(ia.o::int order by m.id), '{}'), coalesce(array_agg(ib.o::int order by m.id), '{}')
+    into pa, pb
+    from public.tournament_matches m
+    join unnest(ids) with ordinality as ia(u, o) on ia.u = m.player_a
+    join unnest(ids) with ordinality as ib(u, o) on ib.u = m.player_b
+   where m.tournament_id = tid and m.stage = 'swiss';
+  partner := public.tm_swiss_pairs(n, hb, pa, pb);
+  need := public.tm_need(tid, rnd);
+  insert into public.tournament_matches (tournament_id, round, position, stage, player_a, player_b, winner, status, score_a, score_b)
+  select tid, rnd, (row_number() over (order by (p.j = 0), p.i) - 1)::int, 'swiss',
+         ids[p.i], case when p.j > 0 then ids[p.j] end,
+         case when p.j = 0 then ids[p.i] end,
+         case when p.j = 0 then 'bye' else 'pending' end,
+         case when p.j = 0 then need end,
+         case when p.j = 0 then 0 end
+    from (select g.i, partner[g.i] as j from generate_series(1, n) as g(i)) p
+   where p.j = 0 or p.j > p.i;
+  get diagnostics made = row_count;
+  return made;
+end $$;
+revoke all on function public.tm_swiss_round(uuid, int) from public, anon, authenticated;
+
+-- Correggere una doppia sconfitta: i due tornano in gara. Nei gironi no: le loro altre partite le hanno già vinte gli
+-- avversari a tavolino.
+create or replace function public.tm_undo_double_loss(m public.tournament_matches)
+returns void language plpgsql set search_path = public, pg_temp as $$
+begin
+  if not (m.status = 'confirmed' and m.winner is null and m.note = 'double_loss') then return; end if;
+  if m.stage = 'group' then raise exception 'double_loss_final'; end if;
+  update public.tournament_players set status = 'registered'
+   where tournament_id = m.tournament_id and user_id in (m.player_a, m.player_b) and status = 'dropped';
+end $$;
+revoke all on function public.tm_undo_double_loss(public.tournament_matches) from public, anon, authenticated;
+
+-- Risultato imposto dallo staff (come nel blocco DOPPIA ELIMINAZIONE) più: corregge anche un pareggio o una doppia
+-- sconfitta (il segno 'draw' / 'double_loss' si toglie).
+create or replace function public.set_match_result(mid uuid, a int, b int, forfeit boolean default false)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  nm public.tournament_matches%rowtype;
+  t public.tournaments%rowtype;
+  need int;
+  w uuid;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into m from public.tournament_matches where id = mid;
+  if not found then raise exception 'not_found'; end if;
+  select * into t from public.tournaments where id = m.tournament_id for update;
+  select * into m from public.tournament_matches where id = mid for update;
+  if not public.is_tournament_staff(t.id) then raise exception 'forbidden'; end if;
+  if t.status <> 'running' then raise exception 'not_running'; end if;
+  if m.player_a is null or m.player_b is null then raise exception 'not_ready'; end if;
+  need := public.tm_need(t.id, m.round);
+  if a is null or b is null or a < 0 or b < 0 or greatest(a, b) <> need or least(a, b) >= need then raise exception 'bad_score'; end if;
+  if forfeit and least(a, b) <> 0 then raise exception 'bad_score'; end if;
+  w := case when a > b then m.player_a else m.player_b end;
+  if m.stage in ('upper', 'lower') then
+    if exists (select 1 from public.tournament_matches x where x.tournament_id = t.id and x.stage is null) then raise exception 'next_match_started'; end if;
+    if exists (select 1 from public.tournament_matches x where x.id = any(public.tm_de_next(mid)) and x.status <> 'pending') then raise exception 'next_match_started'; end if;
+  elsif m.stage is not null then
+    if m.stage = 'champion' or exists (select 1 from public.tournament_matches x where x.tournament_id = t.id and (x.stage is null or x.stage = 'champion')) then
+      raise exception 'next_match_started';
+    end if;
+  else
+    select * into nm from public.tournament_matches where tournament_id = m.tournament_id and round = m.round + 1 and position = m.position / 2 and stage is null;
+    if found and nm.status <> 'pending' then raise exception 'next_match_started'; end if;
+    if found and m.winner is not null and m.winner <> w then
+      if (m.position % 2 = 0 and nm.player_a is distinct from m.winner) or (m.position % 2 = 1 and nm.player_b is distinct from m.winner) then raise exception 'next_match_started'; end if;
+    end if;
+  end if;
+  perform public.tm_undo_double_loss(m);
+  update public.tournament_matches
+     set score_a = a, score_b = b, winner = w, status = 'confirmed', forfeit = set_match_result.forfeit, reported_by = null,
+         note = case when note in ('draw', 'double_loss') then null else note end
+   where id = mid;
+  perform public.tm_propagate(mid);
+end $$;
+revoke all on function public.set_match_result(uuid, int, int, boolean) from public, anon;
+grant execute on function public.set_match_result(uuid, int, int, boolean) to authenticated;
+
+-- Pareggio imposto dallo staff: solo svizzera e gironi, finché la fase finale non è partita; `games` = partite vinte da
+-- ognuno (0 .. vittorie che servono - 1).
+create or replace function public.set_match_draw(mid uuid, games int default 0)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  t public.tournaments%rowtype;
+  need int;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into m from public.tournament_matches where id = mid;
+  if not found then raise exception 'not_found'; end if;
+  select * into t from public.tournaments where id = m.tournament_id for update;
+  select * into m from public.tournament_matches where id = mid for update;
+  if not public.is_tournament_staff(t.id) then raise exception 'forbidden'; end if;
+  if t.status <> 'running' then raise exception 'not_running'; end if;
+  if m.player_a is null or m.player_b is null then raise exception 'not_ready'; end if;
+  if m.stage is null or m.stage not in ('swiss', 'group') then raise exception 'draw_not_allowed'; end if;
+  if exists (select 1 from public.tournament_matches x where x.tournament_id = t.id and (x.stage is null or x.stage = 'champion')) then raise exception 'next_match_started'; end if;
+  need := public.tm_need(t.id, m.round);
+  if games is null or games < 0 or games >= need then raise exception 'bad_score'; end if;
+  perform public.tm_undo_double_loss(m);
+  update public.tournament_matches
+     set score_a = games, score_b = games, winner = null, status = 'confirmed', forfeit = false, reported_by = null, note = 'draw'
+   where id = mid;
+  perform public.tm_propagate(mid);
+end $$;
+revoke all on function public.set_match_draw(uuid, int) from public, anon;
+grant execute on function public.set_match_draw(uuid, int) to authenticated;
+
+-- Doppia sconfitta imposta dallo staff (nessuno dei due si è presentato): solo su una partita aperta con i due
+-- giocatori. Tutti e due perdono ed escono dal torneo.
+create or replace function public.set_match_double_loss(mid uuid)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  m public.tournament_matches%rowtype;
+  t public.tournaments%rowtype;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into m from public.tournament_matches where id = mid;
+  if not found then raise exception 'not_found'; end if;
+  select * into t from public.tournaments where id = m.tournament_id for update;
+  select * into m from public.tournament_matches where id = mid for update;
+  if not public.is_tournament_staff(t.id) then raise exception 'forbidden'; end if;
+  if t.status <> 'running' then raise exception 'not_running'; end if;
+  if m.player_a is null or m.player_b is null then raise exception 'not_ready'; end if;
+  if m.status not in ('pending', 'reported', 'disputed') then raise exception 'already_confirmed'; end if;
+  update public.tournament_matches
+     set winner = null, status = 'confirmed', forfeit = true, reported_by = null, note = 'double_loss', score_a = 0, score_b = 0
+   where id = mid;
+  update public.tournament_players set status = 'dropped'
+   where tournament_id = t.id and user_id in (m.player_a, m.player_b) and status = 'registered';
+  -- nei gironi le altre partite dei due le vincono gli avversari a tavolino; altrove i due non hanno altre partite aperte
+  perform public.tm_drop(t.id, m.player_a);
+  perform public.tm_drop(t.id, m.player_b);
+  perform public.tm_propagate(mid);
+end $$;
+revoke all on function public.set_match_double_loss(uuid) from public, anon;
+grant execute on function public.set_match_double_loss(uuid) to authenticated;
+
+-- Chiusura (come nel blocco QUALIFICAZIONE SENZA FASE FINALE) più: una finale chiusa senza vincitore (doppia sconfitta,
+-- o bye vuoto perché le due semifinali sono finite così) chiude il torneo senza campione.
+create or replace function public.finish_tournament(tid uuid, report text default null)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  t public.tournaments%rowtype;
+  last_round int;
+  f public.tournament_matches%rowtype;
+  champ uuid;
+  u int;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  select * into t from public.tournaments where id = tid for update;
+  if not found then raise exception 'not_found'; end if;
+  if not public.is_tournament_staff(tid) then raise exception 'forbidden'; end if;
+  if t.status <> 'running' then raise exception 'not_running'; end if;
+  if t.format = 'double_elim' and t.de_qualifier then
+    if exists (select 1 from public.tournament_matches m where m.tournament_id = tid and m.status in ('pending', 'reported', 'disputed')) then raise exception 'round_open'; end if;
+    u := public.tm_de_upper(t.de_pool_size, t.de_qualify);
+    if not exists (
+      select 1 from public.tournament_matches m
+       where m.tournament_id = tid and m.status in ('confirmed', 'bye')
+         and ((m.stage = 'upper' and m.round = u) or (m.stage = 'lower' and m.round = u + 2 * u - 2))
+    ) then raise exception 'final_not_played'; end if;
+  elsif t.format in ('swiss', 'groups', 'double_elim') and not exists (select 1 from public.tournament_matches m where m.tournament_id = tid and m.stage is null) then
+    if t.format <> 'swiss' or t.top_cut is not null then raise exception 'final_not_played'; end if;
+    if exists (select 1 from public.tournament_matches m where m.tournament_id = tid and m.status in ('pending', 'reported', 'disputed')) then raise exception 'round_open'; end if;
+    if not exists (select 1 from public.tournament_matches m where m.tournament_id = tid and m.stage = 'champion') then
+      select s.user_id into champ from public.tm_standings(tid) s where not s.dropped order by s.rank limit 1;
+      if champ is null then raise exception 'final_not_played'; end if;
+      insert into public.tournament_matches (tournament_id, round, position, stage, player_a, winner, status)
+      select tid, max(m.round) + 1, 0, 'champion', champ, champ, 'bye' from public.tournament_matches m where m.tournament_id = tid;
+    end if;
+  else
+    select max(round) into last_round from public.tournament_matches where tournament_id = tid and (stage is null or t.format = 'single_elim');
+    select * into f from public.tournament_matches where tournament_id = tid and round = last_round and position = 0 and (stage is null or t.format = 'single_elim');
+    if not found or f.status not in ('confirmed', 'bye') then raise exception 'final_not_played'; end if;
+    if f.winner is null and not (f.status = 'bye' or f.note = 'double_loss') then raise exception 'final_not_played'; end if;
+  end if;
+  update public.tournaments set status = 'finished', report = left(coalesce(finish_tournament.report, ''), 2000) where id = tid;
+end $$;
+revoke all on function public.finish_tournament(uuid, text) from public, anon;
+grant execute on function public.finish_tournament(uuid, text) to authenticated;
+
+-- ---------- quota d'iscrizione e link PayPal dell'organizzatore ----------
+-- Testo libero (fino a 60 caratteri, niente < > né caratteri di controllo) e link https verso PayPal: solo i domini di
+-- PayPal, solo con la quota scritta. Uguali a cleanEntryFee e cleanPayPal di src/lib/tournament/entryFee.ts.
+alter table public.tournaments add column if not exists entry_fee text;
+alter table public.tournaments add column if not exists paypal_url text;
+alter table public.tournaments drop constraint if exists tournaments_entry_fee_check;
+alter table public.tournaments add constraint tournaments_entry_fee_check
+  check (entry_fee is null or (char_length(entry_fee) between 1 and 60 and entry_fee = btrim(entry_fee) and entry_fee !~ '[<>[:cntrl:]]'));
+alter table public.tournaments drop constraint if exists tournaments_paypal_url_check;
+alter table public.tournaments add constraint tournaments_paypal_url_check
+  check (paypal_url is null or (entry_fee is not null and char_length(paypal_url) <= 300 and paypal_url ~ '^https://(www\.)?(paypal\.me|paypal\.com|py\.pl)/[A-Za-z0-9._~%/?&=+-]+$'));
+
+-- Chi ha pagato, segnato a mano dallo staff del torneo. Lo leggono lo staff del torneo e il giocatore stesso; si scrive
+-- solo con tournament_set_paid.
+create table if not exists public.tournament_payments (
+  tournament_id uuid not null references public.tournaments(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  paid_at timestamptz not null default now(),
+  marked_by uuid references public.profiles(id) on delete set null,
+  primary key (tournament_id, user_id)
+);
+alter table public.tournament_payments enable row level security;
+revoke all on table public.tournament_payments from public, anon, authenticated;
+grant select on table public.tournament_payments to authenticated;
+drop policy if exists "tournament staff and payer read payments" on public.tournament_payments;
+create policy "tournament staff and payer read payments" on public.tournament_payments for select
+  using (user_id = auth.uid() or public.is_tournament_staff(tournament_id));
+
+create or replace function public.tournament_set_paid(tid uuid, uid uuid, paid boolean)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  if not exists (select 1 from public.tournaments t where t.id = tid) then raise exception 'not_found'; end if;
+  if not public.is_tournament_staff(tid) then raise exception 'forbidden'; end if;
+  if not exists (select 1 from public.tournament_players p where p.tournament_id = tid and p.user_id = uid) then raise exception 'not_registered'; end if;
+  if paid then
+    insert into public.tournament_payments (tournament_id, user_id, paid_at, marked_by) values (tid, uid, now(), auth.uid())
+    on conflict (tournament_id, user_id) do update set paid_at = now(), marked_by = auth.uid();
+  else
+    delete from public.tournament_payments where tournament_id = tid and user_id = uid;
+  end if;
+end $$;
+revoke all on function public.tournament_set_paid(uuid, uuid, boolean) from public, anon;
+grant execute on function public.tournament_set_paid(uuid, uuid, boolean) to authenticated;
+
+comment on table public.tournament_payments is 'Quote d''iscrizione segnate a mano dallo staff del torneo (02/12/2026): il pagamento va direttamente all''organizzatore, OriginsMeta non incassa.';

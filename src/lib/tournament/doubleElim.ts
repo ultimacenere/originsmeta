@@ -157,6 +157,8 @@ export type DeMatch = {
   player_b: string | null;
   winner: string | null;
   status: "pending" | "confirmed" | "bye";
+  /** 02/12/2026: 'double_loss' sulle partite chiuse con la doppia sconfitta (results.ts) */
+  note?: string | null;
 };
 
 /**
@@ -217,11 +219,14 @@ function simOf(plan: DePlan, matches: DeMatch[]): Sim {
   };
 }
 
-/** Il lato del feeder non manderà nessuno: bye dei vincenti (nessun perdente) o bye vuoto dei perdenti. */
+/**
+ * Il lato del feeder non manderà nessuno: bye dei vincenti (nessun perdente), bye vuoto o doppia sconfitta (02/12/2026:
+ * né vincitore né perdente). Uguale a tm_de_side_void.
+ */
 function feederVoid(sim: Sim, pool: number, f: DeFeeder | null): boolean {
   if (!f) return false;
   const m = sim.find(f.stage, f.local, pool, f.index);
-  return m.status === "bye" && (f.gives === "loser" || !m.winner);
+  return (m.status === "bye" && (f.gives === "loser" || !m.winner)) || (m.status === "confirmed" && !m.winner && m.note === "double_loss");
 }
 
 function place(sim: Sim, pool: number, t: DeTarget, uid: string | null) {
@@ -248,6 +253,11 @@ function settle(sim: Sim, pool: number, nm: DeMatch) {
 /** Manda vincitore e perdente di una partita chiusa ai posti dopo (come tm_de_propagate). */
 function dePropagate(sim: Sim, m: DeMatch) {
   const s = deSlotOf(sim.plan, m)!;
+  // doppia sconfitta (02/12/2026): non va avanti nessuno, chi aspetta nelle partite dopo passa con un bye
+  if (m.status === "confirmed" && !m.winner) {
+    for (const t of [deWinnerTo(sim.plan, s), deLoserTo(sim.plan, s)]) if (t !== "qualified" && t !== "out") settle(sim, s.pool, sim.find(t.stage, t.local, s.pool, t.index));
+    return;
+  }
   const loser = m.status === "bye" ? null : m.winner === m.player_a ? m.player_b : m.player_a;
   place(sim, s.pool, deWinnerTo(sim.plan, s), m.winner);
   // un bye dei vincenti non manda nessuno nei perdenti: il posto è vuoto, e chi è dall'altra parte (se c'è) passa
@@ -267,6 +277,15 @@ export function deReport(plan: DePlan, matches: DeMatch[], m: DeMatch, aWins: bo
   if (m.status !== "pending" || !m.player_a || !m.player_b) throw new Error("not_ready");
   m.winner = aWins ? m.player_a : m.player_b;
   m.status = "confirmed";
+  dePropagate(simOf(plan, matches), m);
+}
+
+/** Chiude una partita con la doppia sconfitta (02/12/2026, come set_match_double_loss): nessuno dei due va avanti. */
+export function deDoubleLoss(plan: DePlan, matches: DeMatch[], m: DeMatch): void {
+  if (m.status !== "pending" || !m.player_a || !m.player_b) throw new Error("not_ready");
+  m.winner = null;
+  m.status = "confirmed";
+  m.note = "double_loss";
   dePropagate(simOf(plan, matches), m);
 }
 
