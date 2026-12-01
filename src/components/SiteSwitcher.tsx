@@ -1,13 +1,13 @@
 import Link from "@/components/IntentLink";
 import { href, type Locale } from "@/lib/i18n";
-import { CURRENT_SITE, SITES, siteSwitcherLabels } from "@/lib/siteSwitcher";
+import { CURRENT_SITE, LOGO_HEIGHT, SITES, siteSwitcherLabels } from "@/lib/siteSwitcher";
 import { AutoCloseDetails } from "./AutoCloseDetails";
 import { Wordmark } from "./Wordmark";
 
 /**
  * Il logo in alto a sinistra è la tendina dei siti del gruppo (01/12/2026, Pierluigi: "vorrei che il logo stesso
  * diventasse un menu a tendina che selezionando si salta da un sito all'altro"). Il logo resta com'è, con accanto una
- * piccola freccia; al clic si apre l'elenco di `SITES` (src/lib/siteSwitcher.ts): il sito attuale segnato come attivo,
+ * piccola freccia; al clic si apre l'elenco di `SITES` (src/lib/siteSwitcher.ts), fatto dei soli loghi: il sito attuale acceso,
  * che porta alla home, e gli altri siti. Si chiude al clic fuori, con Esc (il fuoco torna sul logo) e al cambio pagina
  * (AutoCloseDetails); da tastiera: Tab sul logo, Invio o Spazio per aprire, Tab fra le voci. Il tasto è un <summary>,
  * che i lettori di schermo annunciano come pulsante con lo stato aperto/chiuso; il nome del sito lo dice il suo
@@ -34,24 +34,20 @@ export function SiteSwitcher({ locale, siteName }: { locale: Locale; siteName: s
       }
     >
       {/* drop-fit: mai più alta dello schermo, scorre dentro (vedi AutoCloseDetails). left-0: si apre sotto il logo */}
-      <nav aria-label={t.menu} className="drop-fit absolute left-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-felt-line bg-felt-deep p-1.5 shadow-lift">
-        <ul className="flex flex-col gap-0.5">
+      {/* solo i loghi (Pierluigi: "voglio solo i loghi senza spiegazioni nella tendina"): il nome sta nell'alt dell'immagine,
+          il sito attuale ha il fondo acceso e aria-current */}
+      <nav aria-label={t.menu} className="drop-fit absolute left-0 z-50 mt-2 w-max max-w-[calc(100vw-2rem)] rounded-xl border border-felt-line bg-felt-deep p-1.5 shadow-lift">
+        <ul className="flex flex-col gap-1">
           {SITES.map((site) => {
             const current = site.id === CURRENT_SITE;
+            const width = Math.round((site.logo.width / site.logo.height) * LOGO_HEIGHT);
             const body = (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={site.icon} alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" loading="lazy" decoding="async" />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="font-display text-sm font-bold">{site.name}</span>
-                    {current ? <span className="rounded-full bg-mint/15 px-1.5 py-px text-[10px] font-bold text-mint">{t.current}</span> : null}
-                  </span>
-                  <span className="mt-0.5 block text-xs leading-snug text-chalk-muted">{site.description[locale]}</span>
-                </span>
-              </>
+              // misure fisse e niente lazy: dentro il <details> chiuso un'immagine lazy non parte e all'apertura la
+              // tendina si disegnerebbe larga zero; i loghi sono due file piccoli
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={site.logo.src} alt={site.name} width={width} height={LOGO_HEIGHT} className="block max-w-full" style={{ width, height: LOGO_HEIGHT }} decoding="async" />
             );
-            const rowClass = `flex items-start gap-3 rounded-lg px-2.5 py-2 transition ${current ? "bg-night-3 text-mint" : "text-chalk hover:bg-night-2 hover:text-mint"}`;
+            const rowClass = `flex items-center rounded-lg px-4 py-2.5 transition ${current ? "bg-night-3" : "hover:bg-night-2"}`;
             return (
               <li key={site.id}>
                 {current ? (
