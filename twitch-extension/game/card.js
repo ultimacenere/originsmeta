@@ -990,6 +990,7 @@
     if (/^C\d{5}_[A-Z]{2}$/.test(k)) return `${RENDER_BASE}${k}_V00000.webp`;
     return null;
   }
+  var KOIN_RENDERS_ON = false;
   function renderShape(c) {
     return c.type === "spell" ? "spell" : c.legendary ? "legendary" : "unit";
   }
@@ -1067,7 +1068,7 @@
     }
   }
   function build(c, lang, className = "", opts = {}) {
-    const rtree = opts.render ? gameCardRenderTree(c, lang, className) : null;
+    const rtree = opts.render && KOIN_RENDERS_ON ? gameCardRenderTree(c, lang, className) : null;
     if (rtree) return buildRender(c, lang, rtree, !!opts.tips);
     const card = make(gameCardTree(c, lang, className));
     const tips = opts.tips ? gameCardTipsTree(c, lang) : null;

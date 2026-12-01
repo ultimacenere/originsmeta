@@ -2,7 +2,7 @@
  * La carta del gioco nel DOM (app OriginsMeta Tracker ed estensione Twitch): l'albero di ./model.ts costruito con
  * createElement/textContent, mai innerHTML (regole di Twitch e CSP dell'app). Lo stile è in ./theme.css e ./card.css.
  */
-import { gameCardRenderTree, gameCardTipsTree, gameCardTree, gameLocationTree, type GameCardInput, type GameCardLang, type GcNode } from "./model";
+import { gameCardRenderTree, gameCardTipsTree, gameCardTree, gameLocationTree, KOIN_RENDERS_ON, type GameCardInput, type GameCardLang, type GcNode } from "./model";
 
 /** Il riquadro di un luogo (nome e testo dal registro della partita della v0.9). */
 export function buildLocation(name: string, text: string, lang: GameCardLang): HTMLElement {
@@ -76,7 +76,7 @@ export function fit(card: Element) {
  * contenitore).
  */
 export function build(c: GameCardInput, lang: GameCardLang, className = "", opts: { tips?: boolean; render?: boolean } = {}): HTMLElement {
-  const rtree = opts.render ? gameCardRenderTree(c, lang, className) : null;
+  const rtree = opts.render && KOIN_RENDERS_ON ? gameCardRenderTree(c, lang, className) : null;
   if (rtree) return buildRender(c, lang, rtree, !!opts.tips);
   const card = make(gameCardTree(c, lang, className)) as HTMLElement;
   const tips = opts.tips ? gameCardTipsTree(c, lang) : null;

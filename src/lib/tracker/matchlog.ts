@@ -26,9 +26,9 @@ export const isCardKey = (k: unknown): k is string => typeof k === "string" && C
 
 /**
  * Le code del registro e che cosa diventano per il sito: "ranked", "normal", oppure null = la partita non si registra.
- * **Unico punto da cambiare** per le scelte di Pierluigi (17/11/2026, ancora aperte: amichevoli e Casual): per ora come
- * fino alla 0.8, cioè classificate e normali sì, allenamento, boss e tutorial no (sono contro i bot), amichevoli no (il
- * gioco non le scriveva). Una coda che la guida non elenca non si registra finché non la si aggiunge qui.
+ * **Unico punto da cambiare** per le scelte di Pierluigi (decise il 02/12/2026: amichevoli fuori, Casual come le partite
+ * normali): classificate e normali sì, allenamento, boss e tutorial no (sono contro i bot), amichevoli (`Room`) no.
+ * Una coda che la guida non elenca non si registra finché non la si aggiunge qui.
  */
 export const MATCHLOG_QUEUES: Record<string, TrackQueue | null> = {
   Ranked: "ranked",

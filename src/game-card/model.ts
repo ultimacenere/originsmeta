@@ -345,6 +345,16 @@ export function renderUrl(key: string | undefined): string | null {
   if (/^C\d{5}_[A-Z]{2}$/.test(k)) return `${RENDER_BASE}${k}_V00000.webp`;
   return null;
 }
+/**
+ * I render di Koin si usano solo se mostrano la carta com'è in partita (02/12/2026). Dal 24/11 i render su
+ * cdn.origins-tcg.com sono la carta da collezione (cornice bianca, riquadro del testo vuoto, niente costo né statistiche):
+ * nessuna maschera li fa tornare uguali alla carta del gioco, che è la regola ("le carte sul sito, sul tracker e
+ * sull'overlay devono risultare identiche a quelle in gioco"). Spenti, overlay del Tracker ed estensione Twitch mostrano la
+ * carta disegnata da questo modello (la stessa del sito) e nessuna immagine arriva dal CDN di Koin. Si riaccende quando
+ * Koin dà i render della carta in partita, rifacendo le maschere con scripts/game-card-masks.mjs.
+ */
+export const KOIN_RENDERS_ON = false;
+
 /** La forma della carta nel render, per la maschera che toglie lo sfondo grigio (scripts/game-card-masks.mjs). */
 export function renderShape(c: GameCardInput): "unit" | "spell" | "legendary" {
   return c.type === "spell" ? "spell" : c.legendary ? "legendary" : "unit";
