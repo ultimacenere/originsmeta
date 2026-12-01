@@ -19,14 +19,16 @@ import type { Locale } from "@/lib/i18n";
  * `src/brand/logo.svg` del repository dello shop, commit 7e22704, scritto da `scripts/make-logo.mjs`. Quando lo shop
  * cambia logo si ricopia quel file.
  */
-export type SiteId = "originsmeta" | "omnimeta-shop";
+export type SiteId = "originsmeta" | "forevermeta" | "guildrunmeta" | "d5meta" | "omnimeta-shop";
 
 export type Site = {
   id: SiteId;
   /** nome del sito, uguale in tutte le lingue: alt del logo */
   name: string;
-  /** indirizzo completo; per il sito attuale è la home e il componente usa quella nella lingua della pagina */
+  /** indirizzo della home, senza la barra finale; per il sito attuale il componente usa la home nella lingua della pagina */
   url: string;
+  /** lingue del sito: il link porta a `<url>/<lingua>` quando la lingua della pagina c'è, altrimenti alla home (che sceglie da sé) */
+  locales: readonly string[];
   /** logo intero (la scritta) in public/, con le misure del file: si disegna alto `LOGO_HEIGHT` */
   logo: { src: string; width: number; height: number };
 };
@@ -36,21 +38,58 @@ export const LOGO_HEIGHT = 36;
 
 export const CURRENT_SITE: SiteId = "originsmeta";
 
+/**
+ * Tutti i siti del network online, nello stesso ordine su ogni sito (01/12/2026, Pierluigi: "collega sempre nel menu a
+ * tendina anche gli altri siti, e il menu a tendina va su tutti i siti del network, tutti connessi tra di loro"). Fuori,
+ * finché non aprono: DeadlockMeta (deadlockmeta.me parcheggiato, repository solo locale) e l'hub OmniMeta (omnimeta.me
+ * non ancora online). I loghi sono copie dei file dei loro repository (`src/brand/logo.svg` di ForeverMeta, GuildrunMeta e
+ * dello shop, rifatti a graffiti l'1/12/2026; D5Meta dal suo `Wordmark.tsx`, con il colore del testo scritto nel file):
+ * quando un sito cambia logo si ricopia il file.
+ */
 export const SITES: readonly Site[] = [
   {
     id: "originsmeta",
     name: "OriginsMeta",
     url: "https://originsmeta.com",
+    locales: ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"],
     // lo stesso file del logo dell'header (Wordmark.tsx), rapporto 3,25:1
     logo: { src: "/media/logo-originsmeta.webp", width: 640, height: 197 },
+  },
+  {
+    id: "forevermeta",
+    name: "ForeverMeta",
+    url: "https://forevermeta.me",
+    locales: ["en", "it", "es"],
+    logo: { src: "/media/sites/forevermeta-logo.svg", width: 870, height: 199 },
+  },
+  {
+    id: "guildrunmeta",
+    name: "GuildrunMeta",
+    url: "https://guildrunmeta.com",
+    locales: ["en", "it", "es"],
+    logo: { src: "/media/sites/guildrunmeta-logo.svg", width: 811, height: 205 },
+  },
+  {
+    id: "d5meta",
+    name: "D5Meta",
+    url: "https://d5meta.me",
+    locales: ["en", "it", "es", "fr"],
+    logo: { src: "/media/sites/d5meta-logo.svg", width: 430, height: 100 },
   },
   {
     id: "omnimeta-shop",
     name: "OmniMeta Shop",
     url: "https://omnimeta.shop",
+    // lo shop non ha lingue nell'indirizzo
+    locales: [],
     logo: { src: "/media/sites/omnimeta-shop-logo.svg", width: 752, height: 205 },
   },
 ];
+
+/** Dove porta la voce di un altro sito: la sua home nella lingua della pagina, se ce l'ha. */
+export function siteHref(site: Site, locale: string): string {
+  return site.locales.includes(locale) ? `${site.url}/${locale}` : site.url;
+}
 
 export type SiteSwitcherLabels = {
   /** nome della tendina per i lettori di schermo */

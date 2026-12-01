@@ -1,6 +1,6 @@
 import Link from "@/components/IntentLink";
 import { href, type Locale } from "@/lib/i18n";
-import { CURRENT_SITE, LOGO_HEIGHT, SITES, siteSwitcherLabels } from "@/lib/siteSwitcher";
+import { CURRENT_SITE, LOGO_HEIGHT, SITES, siteHref, siteSwitcherLabels } from "@/lib/siteSwitcher";
 import { AutoCloseDetails } from "./AutoCloseDetails";
 import { Wordmark } from "./Wordmark";
 
@@ -55,7 +55,7 @@ export function SiteSwitcher({ locale, siteName }: { locale: Locale; siteName: s
                     {body}
                   </Link>
                 ) : (
-                  <a href={site.url} className={rowClass} data-om-event="site_switch" data-om-site={site.id}>
+                  <a href={siteHref(site, locale)} className={rowClass} data-om-event="site_switch" data-om-site={site.id}>
                     {body}
                   </a>
                 )}

@@ -8,25 +8,40 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { CURRENT_SITE, SITES, siteSwitcherLabels } from "./siteSwitcher.ts";
+import { CURRENT_SITE, SITES, siteHref, siteSwitcherLabels } from "./siteSwitcher.ts";
 
 // le lingue del sito (i18n.ts non si importa: carica i dizionari)
 const locales = ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"] as const;
 const filled = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
-test("il sito attuale c'è una volta ed è il primo", () => {
+test("il sito attuale c'è una volta (l'ordine è lo stesso su ogni sito del network)", () => {
   assert.equal(SITES.filter((s) => s.id === CURRENT_SITE).length, 1);
-  assert.equal(SITES[0].id, CURRENT_SITE);
 });
 
-test("per ora OriginsMeta e OmniMeta Shop (gli altri siti si aggiungono qui)", () => {
+test("tutti i siti online del network, nello stesso ordine su ogni sito", () => {
   assert.deepEqual(
     SITES.map((s) => [s.id, s.url]),
     [
       ["originsmeta", "https://originsmeta.com"],
+      ["forevermeta", "https://forevermeta.me"],
+      ["guildrunmeta", "https://guildrunmeta.com"],
+      ["d5meta", "https://d5meta.me"],
       ["omnimeta-shop", "https://omnimeta.shop"],
     ],
   );
+});
+
+test("il link porta alla stessa lingua quando l'altro sito ce l'ha, altrimenti alla home", () => {
+  const by = (id: string) => SITES.find((s) => s.id === id)!;
+  assert.equal(siteHref(by("forevermeta"), "it"), "https://forevermeta.me/it");
+  assert.equal(siteHref(by("forevermeta"), "ru"), "https://forevermeta.me");
+  assert.equal(siteHref(by("d5meta"), "fr"), "https://d5meta.me/fr");
+  assert.equal(siteHref(by("omnimeta-shop"), "it"), "https://omnimeta.shop");
+  for (const s of SITES) {
+    assert.ok(!s.url.endsWith("/"), `${s.id}: niente barra finale`);
+    for (const l of s.locales) assert.ok((locales as readonly string[]).includes(l), `${s.id}: lingua ${l} sconosciuta`);
+  }
+  assert.deepEqual([...by("originsmeta").locales].sort(), [...locales].sort(), "OriginsMeta ha le sue otto lingue");
 });
 
 test("id e indirizzi unici, https, nomi pieni", () => {
