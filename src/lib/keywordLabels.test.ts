@@ -106,3 +106,20 @@ describe("glossario del traduttore dei mazzi", () => {
     for (const row of GAME_KEYWORDS as readonly (readonly string[])[]) assert.ok((TRANSLATION_SYSTEM as string).includes(row.join(" = ")), row.join(" = "));
   });
 });
+
+// Feedback del 05/10/2026 (sbardi, /it/cards): col filtro effetto "Pesca" Ali Baba non usciva, perché l'import non le dava
+// il tag Draw. Ogni carta attiva che nel testo inglese fa pescare deve averlo (correzioni in card-lore.ts, `keywords`).
+describe("tag Draw", () => {
+  test("ogni carta attiva che pesca ha il tag Draw", () => {
+    const all = JSON.parse(readFileSync(new URL("./data/woo-cards.json", import.meta.url), "utf8")) as {
+      cards: { slug: string; status: string; ability?: string; keywords?: string[] }[];
+    };
+    const lore = cardLore as Record<string, { en?: string; keywords?: string[] }>;
+    const missing = all.cards
+      .filter((c) => c.status === "active")
+      .filter((c) => /\bdraws? (a|\d|two|three|cards?)\b/i.test(lore[c.slug]?.en || c.ability || ""))
+      .filter((c) => !(lore[c.slug]?.keywords ?? c.keywords ?? []).includes("Draw"))
+      .map((c) => c.slug);
+    assert.deepEqual(missing, []);
+  });
+});
