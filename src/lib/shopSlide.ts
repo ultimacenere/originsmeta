@@ -16,6 +16,9 @@ import type { Locale } from "@/lib/i18n";
  */
 export const SHOP_URL = "https://omnimeta.shop/login";
 
+/** La home dello shop: dove porta la voce Market del menu (01/12/2026). */
+export const SHOP_HOME_URL = "https://omnimeta.shop";
+
 export type ShopSlideLabels = { title: string; text: string; cta: string; alt: string };
 
 export const shopSlideLabels: Record<Locale, ShopSlideLabels> = {

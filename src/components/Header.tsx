@@ -13,6 +13,7 @@ import { ORIGINSMETA_DISCORD } from "@/lib/discord";
 import { ANALYTICS_PUBLIC } from "@/lib/community/badges";
 import { THEORY_DECKS_PATH, THEORY_PATH } from "@/lib/theoryCraftPaths";
 import { forCreatorsLabels } from "@/lib/forCreatorsLabels";
+import { SHOP_HOME_URL } from "@/lib/shopSlide";
 
 /**
  * `mobile`: le voci del sottomenu che vanno anche nella tendina del telefono e nel footer (oltre a quella principale).
@@ -20,7 +21,16 @@ import { forCreatorsLabels } from "@/lib/forCreatorsLabels";
  * ora sono la voce "Analytics", che con OriginsMeta Tracker chiuso non c'è; i ruoli in prova arrivano all'app dal menu
  * dell'account, `AnalyticsNavLink`.)
  */
-type NavItem = { label: string; path: string; locked?: boolean; sub?: { label: string; path: string; mobile?: boolean; locked?: boolean }[] };
+type NavSub = { label: string; path: string; mobile?: boolean; locked?: boolean; external?: string };
+type NavItem = { label: string; path: string; locked?: boolean; external?: string; sub?: NavSub[] };
+
+/**
+ * Dove porta una voce: `external` per un altro sito (01/12/2026: la voce Market porta a OmniMeta Shop), altrimenti la
+ * pagina del sito nella lingua. Per le voci esterne `path` è solo la chiave della voce, non un indirizzo.
+ */
+export function navHref(locale: Locale, it: { path: string; external?: string }): string {
+  return it.external ?? href(locale, it.path);
+}
 
 /**
  * Lingue in cui il Deck builder, con il Draft, sta nel sottomenu Mazzi invece che fra le voci principali (28/10/2026,
@@ -126,7 +136,19 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
     // mercato e il suo lucchetto nel main menu, voglio che gli utenti vedano"; il 18/10 era stato per poche ore nel
     // sottomenu Database): con il lucchetto finché è in prova riservata (MARKET_PUBLIC spento: "solo io e Davdas")
     // senza lucchetto dal 03/11/2026: aperto agli iscritti (src/lib/membersOnly.ts), chi non lo è trova l'invito a registrarsi
-    { label: dict.nav.market, path: "/market", locked: !MARKET_PUBLIC && !MARKET_MEMBERS_ONLY },
+    // Market porta a OmniMeta Shop e il tracker dei prezzi sta nel sottomenu (01/12/2026, Pierluigi: "rimuovere dalla
+    // tendina il market che verrà collegato solo ad originsmeta attraverso la voce del menu Market, il tool vivrà nella voce
+    // market tracker nel sotto menu di market"): lo shop non è più nella tendina dei siti del logo. La voce principale si
+    // accende sulle pagine del tracker (`also` dalle voci del sottomenu); il lucchetto sta sul tracker
+    {
+      label: dict.nav.market,
+      path: "/shop",
+      external: SHOP_HOME_URL,
+      sub: [
+        { label: "OmniMeta Shop", path: "/shop", external: SHOP_HOME_URL },
+        { label: dict.nav.marketTracker, path: "/market", mobile: true, locked: !MARKET_PUBLIC && !MARKET_MEMBERS_ONLY },
+      ],
+    },
   ];
 }
 
@@ -163,14 +185,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <div key={it.path} className="nav-drop">
                 {/* la voce si accende anche nelle pagine del sottomenu (12/10/2026: /cards e /cards/<slug> accendono la voce
                     delle guide, dove ora stanno le Carte) */}
-                <NavLink href={href(locale, it.path)} also={it.sub.map((s) => href(locale, s.path))}>
+                <NavLink href={navHref(locale, it)} also={it.sub.map((s) => navHref(locale, s))}>
                   {it.label}
                 </NavLink>
                 <div className="nav-drop-panel">
                   <div className="nav-drop-box" role="group" aria-label={it.label}>
                     {it.sub.map((s) => (
                       // esatta solo la voce uguale a quella principale (/tier-list, /decks…): /cards/<slug> accende "Carte"
-                      <NavLink key={s.path} href={href(locale, s.path)} exact={s.path === it.path} className="nav-link-block">
+                      <NavLink key={s.path} href={navHref(locale, s)} exact={s.path === it.path} className="nav-link-block">
                         {s.label}
                         {s.locked ? <LockMark label={dict.nav.locked} /> : null}
                       </NavLink>
@@ -179,7 +201,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 </div>
               </div>
             ) : (
-              <NavLink key={it.path} href={href(locale, it.path)}>
+              <NavLink key={it.path} href={navHref(locale, it)}>
                 {it.label}
                 {it.locked ? <LockMark label={dict.nav.locked} /> : null}
               </NavLink>
@@ -228,14 +250,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <nav className="drop-fit absolute right-0 mt-2 w-76 max-w-[calc(100vw-1.5rem)] rounded-xl border border-felt-line bg-felt-deep p-2 shadow-lift sm:w-60" aria-label={dict.nav.menu}>
             {/* nella tendina la pagina corrente ha la barra verticale di .nav-link-block */}
             {items.flatMap((it) => [
-              <NavLink key={it.path} href={href(locale, it.path)} className="nav-link-block">
+              <NavLink key={it.path} href={navHref(locale, it)} className="nav-link-block">
                 {it.label}
                 {it.locked ? <LockMark label={dict.nav.locked} /> : null}
               </NavLink>,
               ...(it.sub ?? [])
                 .filter((s) => s.mobile)
                 .map((s) => (
-                  <NavLink key={s.path} href={href(locale, s.path)} className="nav-link-block pl-6">
+                  <NavLink key={s.path} href={navHref(locale, s)} className="nav-link-block pl-6">
                     {s.label}
                     {s.locked ? <LockMark label={dict.nav.locked} /> : null}
                   </NavLink>

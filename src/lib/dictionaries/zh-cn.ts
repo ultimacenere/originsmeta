@@ -25,6 +25,7 @@ export const zhCn: Dictionary = {
     locations: "地点",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "市场",
+    marketTracker: "市场追踪器",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "限定开放",
     analytics: "Analytics",

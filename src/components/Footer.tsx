@@ -6,7 +6,7 @@ import { creatorLabels } from "@/lib/creatorLabels";
 import { forCreatorsLabels } from "@/lib/forCreatorsLabels";
 import { FOR_CREATORS_PATH, forCreatorsTrack } from "@/lib/forCreators";
 import { Wordmark } from "./Wordmark";
-import { navItems } from "./Header";
+import { navHref, navItems } from "./Header";
 import { LockMark } from "./LockMark";
 import { NEW_TAB_HINT_ID, NEW_TAB_REL, NewTabIcon, SteamLogo } from "./SteamButton";
 import { DiscordButton, DiscordLogo } from "./DiscordButton";
@@ -112,7 +112,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               .flatMap((it) => [it, ...(it.sub ?? []).filter((s) => s.mobile)])
               .map((it) => (
                 <li key={it.path}>
-                  <Link className={linkCls} href={href(locale, it.path)}>
+                  <Link className={linkCls} href={navHref(locale, it)}>
                     {it.label}
                     {"locked" in it && it.locked ? <LockMark label={dict.nav.locked} /> : null}
                   </Link>

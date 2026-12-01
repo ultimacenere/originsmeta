@@ -26,6 +26,7 @@ export const fr: Dictionary = {
     locations: "Lieux",
     // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
     market: "Marché",
+    marketTracker: "Market tracker",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "réservé",
     analytics: "Analytics",

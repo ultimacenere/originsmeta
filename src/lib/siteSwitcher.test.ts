@@ -8,17 +8,28 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { CURRENT_SITE, SITES, siteHref, siteSwitcherLabels } from "./siteSwitcher.ts";
+import { CURRENT_SITE, SITES, otherSites, siteHref, siteSwitcherLabels } from "./siteSwitcher.ts";
 
 // le lingue del sito (i18n.ts non si importa: carica i dizionari)
 const locales = ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"] as const;
 const filled = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
-test("il sito attuale c'è una volta (l'ordine è lo stesso su ogni sito del network)", () => {
+test("il sito attuale c'è una volta nell'elenco (l'ordine è lo stesso su ogni sito del network)", () => {
   assert.equal(SITES.filter((s) => s.id === CURRENT_SITE).length, 1);
 });
 
-test("tutti i siti online del network, nello stesso ordine su ogni sito", () => {
+test("nella tendina solo gli altri siti: al sito attuale porta la casetta", () => {
+  assert.deepEqual(
+    otherSites().map((s) => s.id),
+    ["forevermeta", "guildrunmeta", "d5meta"],
+  );
+  assert.deepEqual(
+    otherSites("d5meta").map((s) => s.id),
+    ["originsmeta", "forevermeta", "guildrunmeta"],
+  );
+});
+
+test("tutti i siti fan online del network, nello stesso ordine su ogni sito (lo shop no: sta nel menu Market)", () => {
   assert.deepEqual(
     SITES.map((s) => [s.id, s.url]),
     [
@@ -26,7 +37,6 @@ test("tutti i siti online del network, nello stesso ordine su ogni sito", () => 
       ["forevermeta", "https://forevermeta.me"],
       ["guildrunmeta", "https://guildrunmeta.com"],
       ["d5meta", "https://d5meta.me"],
-      ["omnimeta-shop", "https://omnimeta.shop"],
     ],
   );
 });
@@ -36,7 +46,6 @@ test("il link porta alla stessa lingua quando l'altro sito ce l'ha, altrimenti a
   assert.equal(siteHref(by("forevermeta"), "it"), "https://forevermeta.me/it");
   assert.equal(siteHref(by("forevermeta"), "ru"), "https://forevermeta.me");
   assert.equal(siteHref(by("d5meta"), "fr"), "https://d5meta.me/fr");
-  assert.equal(siteHref(by("omnimeta-shop"), "it"), "https://omnimeta.shop");
   for (const s of SITES) {
     assert.ok(!s.url.endsWith("/"), `${s.id}: niente barra finale`);
     for (const l of s.locales) assert.ok((locales as readonly string[]).includes(l), `${s.id}: lingua ${l} sconosciuta`);
@@ -67,14 +76,6 @@ test("ogni logo esiste in public/, con le misure del file", () => {
   }
 });
 
-test("lo shop usa il logo nuovo a graffiti (1/12/2026), non il simbolo «In custodia»", () => {
-  const shop = SITES.find((s) => s.id === "omnimeta-shop");
-  assert.ok(shop);
-  const svg = fs.readFileSync(`public${shop.logo.src}`, "utf8");
-  assert.match(svg, /viewBox="0 0 752 205\.1"/);
-  assert.match(svg, /id="oro"/, "«SHOP» color oro");
-});
-
 test("etichette della tendina nelle otto lingue", () => {
   assert.deepEqual(Object.keys(siteSwitcherLabels).sort(), [...locales].sort());
   for (const l of locales) {
@@ -89,10 +90,24 @@ test("l'header usa la tendina al posto del link del logo; nella tendina solo i l
   assert.doesNotMatch(header, /<Wordmark\b/, "il logo sta dentro SiteSwitcher");
   const sw = fs.readFileSync("src/components/SiteSwitcher.tsx", "utf8");
   assert.match(sw, /data-om-event="site_switch" data-om-site=\{site\.id\}/);
-  assert.match(sw, /aria-current="true"/);
+  assert.match(sw, /\{otherSites\(\)\.map\(/, "la tendina non mostra il sito attuale");
   assert.match(sw, /alt=\{site\.name\}/, "il nome del sito sta nell'alt del logo");
   assert.doesNotMatch(sw, /description/, "niente spiegazioni nella tendina");
+  assert.match(sw, /aria-label=\{t\.home\}/, "la casetta accanto al logo ha il nome Home tradotto");
   const analytics = fs.readFileSync("src/lib/analytics.ts", "utf8");
   assert.match(analytics, /site_switch: \{ site: string \};/);
   assert.match(analytics, /site_switch: \["site"\],/);
+});
+
+test("la voce Market porta a OmniMeta Shop e il Market tracker sta nel sottomenu", () => {
+  const header = fs.readFileSync("src/components/Header.tsx", "utf8");
+  assert.match(header, /label: dict\.nav\.market,\s+path: "\/shop",\s+external: SHOP_HOME_URL,/);
+  assert.match(header, /\{ label: dict\.nav\.marketTracker, path: "\/market", mobile: true,/);
+  assert.match(fs.readFileSync("src/lib/shopSlide.ts", "utf8"), /export const SHOP_HOME_URL = "https:\/\/omnimeta\.shop";/);
+  for (const l of locales) {
+    const d = fs.readFileSync(`src/lib/dictionaries/${l}.ts`, "utf8");
+    assert.match(d, /marketTracker: "[^"]+",/, l);
+  }
+  const footer = fs.readFileSync("src/components/Footer.tsx", "utf8");
+  assert.match(footer, /href=\{navHref\(locale, it\)\}/, "anche il footer porta lo shop fuori dal sito");
 });

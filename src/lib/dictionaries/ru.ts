@@ -29,6 +29,7 @@ export const ru: Dictionary = {
     guides: "Гайды",
     locations: "Локации",
     market: "Рынок",
+    marketTracker: "Трекер рынка",
     locked: "доступ ограничен",
     analytics: "Analytics",
     tracker: "Tracker",
