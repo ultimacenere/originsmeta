@@ -14,6 +14,83 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "collector-pass-prestige-update-0-9": {
+    title: "Origins TCG 0.9 更新 12月8日上线：Collector Pass 和 Prestige 如何运作",
+    metaTitle: "Origins TCG 的 Collector Pass 和 Prestige：0.9 带来什么",
+    description:
+      "Origins TCG 的 0.9 更新将于 12月8日上线，带来 Collector Pass 和 Prestige：每周收藏品、从不出现在卡包中的 Prestige 卡牌、最多可同时叠加五张的 Prestige Points 卡，以及价格等仍不清楚的内容。",
+    summary:
+      "Origins TCG 的 0.9 更新定于 2026年12月8日上线，带来 Collector Pass 和 Prestige 系统。有了 Collector Pass（Kickstarter 的每个档位都包含），你每周可以选择一件限量收藏品；Prestige 卡牌从不出现在卡包中，而 Prestige Points 卡最多可同时叠加五张，能让你有更多选择。下面逐点整理了 Koin 的全部官方说法，以及仍然缺少的信息，首先是价格。",
+    highlights: [
+      { label: "12月8日", text: "0.9 更新带来 Collector Pass 和 Prestige", anchor: "ri-qi" },
+      { label: "Collector Pass", text: "每周选一样：Prestige 卡牌、胶囊或表情", anchor: "collector-pass" },
+      { label: "Prestige 卡牌", text: "从不出现在卡包中，四个等级，第一套收藏有 48 张卡", anchor: "prestige" },
+      { label: "Prestige Points 卡", text: "最多同时叠加五张，获得更多选择", anchor: "prestige-points" },
+      { label: "0.9 还带来", text: "带墓地查看器的过往对局记录", anchor: "hai-dai-lai" },
+      { label: "尚未公布", text: "价格、补丁说明和更新的具体时间", anchor: "hai-bu-zhi-dao" },
+    ],
+    body: `Origins TCG 的 0.9 更新定于 2026年12月8日上线，带来 Collector Pass 和 Prestige 系统，也就是 Koin Games 称为“Play to Collect”的那部分游戏内容。我们在这里汇总了 Koin 迄今在 Kickstarter 更新、X 和官方 Discord 上正式公布的全部信息，并注明了每一点的来源。价格和一些数字仍然缺失，列在文末。
+
+## 12月8日，随 0.9 更新上线 {#ri-qi}
+
+11月25日，Koin Games 的 CEO Tim Jooste 在官方 Discord 的公告频道写道，内容更新将于 12月8日上线，而不是 12月3日。在 12月2日众筹结束之前，Kickstarter 不会告诉 Koin 谁购买了 Collector Pass，而 Koin 不希望没有通行证的玩家在第一批 Myths & Legends Prestige 卡牌上抢先一步：这样，每位支持者都能从第一天开始。详见我们[关于 State of Origins 的文章](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin)。
+
+11月30日，负责 Koin 社区事务的 apix 在 Discord 上确认，Kickstarter 的第一批物品将随 0.9 更新到来，首先是 Collector Pass。补丁说明还没有发布。
+
+## Collector Pass {#collector-pass}
+
+Koin 称之为 Lifetime Collector Pass，并在 11月8日的 Kickstarter 更新 #7 中承诺提供“weekly cosmetics & perks”（每周外观物品和福利）。根据 11月19日的更新 #10，它是一次性购买，此后每周都能为你带来可交易的限量外观物品，永久有效。Tim 把它描述为 Origins 版的 Counter-Strike Prime Pass。
+
+- **每周。** 你进行游戏、获得 XP，然后打开每周补给包，从三个选项中选一个：一张 Prestige 卡牌、一个胶囊或一个表情（更新 #10）。11月22日，Tim 在 Discord 上解释说，这些选项每周随机变化，并且仅限当前赛季，也就是大约三个月：一个总是该系列 Prestige 收藏中的一张卡牌，一个是角色胶囊，比如 Death 的胶囊，第三个则是另一种物品。
+- **能获得什么。** 除了 Prestige 卡牌、胶囊和表情，Tim 还列出了卡背、头像和卡牌的外观卡壳（Discord，11月8日）。
+- **谁能拥有。** Kickstarter 的每个档位都包含一个，最低为 24 美元的 Worthy 档：在回报页面上，它是“Origins Collector Pass (Kickstarter Discount)”。Koin 11月20日的[收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2#wu-zhong-fang-shi)明确指出，每个账号限一个，且不可交易。对于分期付款的支持者，apix 写道，通行证会在 12 月到账，如果付款被取消，Koin 会移除这些物品。
+- **价格。** Koin 还没有公布它在 Kickstarter 之外的售价。Tim 在 State of Origins 中说，Kickstarter 是今后获得它最划算的途径。
+
+## Prestige 卡牌 {#prestige}
+
+Prestige 卡牌是游戏标志性卡图的强化版本，拥有各自的配色、全息图案、动画和背景。它们只面向 Collector Pass 持有者，需要用 Prestige Points 获得（更新 #10）。11月18日，Tim 在 Discord 上补充说，它们从不出现在卡包中：只能通过游玩或在锦标赛中获得。
+
+- **四个等级。** Prestige 系统有四个稀有度等级（Tim，11月18日）。在 State of Origins 中，它们从 Monochromatic 到 Black and White，再到 Cyberpunk，最受追捧的是艺术家样卡（artist proof）。
+- **Myths & Legends 的两套收藏。** 11月8日，Tim 把第一个系列分为两个 Prestige 系列：Prestige 1 是 48 张游戏中已有角色的卡牌，Prestige 2 是 48 张将在接下来三个月随新首领推出的卡牌。根据 Koin 的指南，游戏进入 Prestige 2 后，Prestige 1 将无法再获得。11月25日，Tim 给出了另一个总数：第一个系列有 88 种 Prestige 变体。
+- **Trade-up。** Tim 描述了 Prestige 各等级之间的 trade-up（合成升级）：用一定数量的某一等级卡牌换一张下一等级的卡牌。收藏补充包中的基础卡牌可以换成第一等级，反之则不行，Kickstarter 的物品也都不能通过这种方式获得。Koin 11月20日的指南把 trade-up 系统安排在 2027年。
+- **限量。** 每件收藏品都有固定的印量或印制窗口。Tim 在 11月8日写道：“once they are gone they are gone forever”（一旦没了，就永远没了）。
+
+## Prestige Points 卡 {#prestige-points}
+
+Collector Pass 每周提供一次选择。想要更多，Koin 出售 Prestige Points 卡，Tim 也称之为 Prestige Pass，11月8日还称之为“battle pass 系统”：最多可以同时叠加五张，用点数在 Prestige 收藏中多抽几次，或者换取更多胶囊（Discord，11月19日和 22日）。11月25日，Tim 写道，这个系统的设计是：在 Collector Pass 之外每周再用五张点数卡，只需适量游玩就能解锁全部内容。价格尚未公布。
+
+Tim 还解释说，对于未来的系列，预购窗口结束后剩下的散包将通过 Prestige Points 系统在游戏内出售。为了感谢众筹突破 100 万美元，每位 Kickstarter 支持者都会获得一张 Prestige Points 卡：见[我们 11月27日的文章](/zh-cn/news/kickstarter-final-week-promo-box-prestige-points#prestige-points)。
+
+## 0.9 还带来什么 {#hai-dai-lai}
+
+- **过往对局记录。** 有玩家问如何回看之前的回合和对局，Koin 的 Sylvermyst 于 11月18日在 Discord 上回复说，这项功能将随 0.9 推出，还会附带墓地查看器。
+- **错误修复**，会随“the bigger December update”（12 月那次更大的更新）到来（apix，11月18日）。
+- **不包括卡包。** apix 在 11月30日写道，卡包计划于 2027年2月推出：[什么时候可以开包](/zh-cn/news/kickstarter-final-week-promo-box-prestige-points#kai-bao)。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- **价格**：Collector Pass 在 Kickstarter 之外的价格，以及 Prestige Points 卡的价格。
+- **具体日期和时间。** Tim 给出的是 12月8日；11月30日，apix 写道，0.9 是“planned for this week”（计划在本周）。补丁说明还没有发布。
+- 每周补给包需要**多少 XP**，一次 trade-up 需要**多少张卡**。
+- 第一个系列有**多少张 Prestige 卡牌**：48 + 48（Tim，11月8日）还是 88 种变体（Tim，11月25日）。
+- **trade-up 什么时候推出**：Tim 描述过它，Koin 的指南则把它安排在 2027年。
+
+来源：Kickstarter 更新 #7（11月8日）和 #10（11月19日）以及众筹的回报页面，于 2026年12月1日查阅；Tim Jooste 在官方 Discord 上的消息（11月8日、18日、19日、22日和 25日）和 State of Origins 视频（11月24日）；Koin Games 的 apix（11月18日、23日和 30日）和 Sylvermyst（11月18日）在 Discord 上的消息；Koin 在 X 上发布的收藏指南（11月20日）。`,
+    faq: [
+      {
+        q: "Collector Pass 和 Prestige 什么时候进入 Origins TCG？",
+        a: "随 0.9 更新到来，Tim Jooste 把日期定在 2026年12月8日。Koin 还没有公布补丁说明和更新的具体时间。",
+      },
+      {
+        q: "Origins TCG 的 Collector Pass 能带来什么？",
+        a: "每周获得足够的 XP 后，你可以从三件限量收藏品中选择一件：一张 Prestige 卡牌、一个胶囊或一个表情。它是一次性购买，Kickstarter 的每个档位都包含一个。",
+      },
+      {
+        q: "在 Origins TCG 中如何获得更多 Prestige 卡牌？",
+        a: "通过 Prestige Points 卡：在 Collector Pass 之外，最多可同时叠加五张。Prestige 卡牌从不出现在卡包中。Koin 还没有公布价格。",
+      },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
     metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",

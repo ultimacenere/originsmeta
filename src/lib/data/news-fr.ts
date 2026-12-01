@@ -20,6 +20,83 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "collector-pass-prestige-update-0-9": {
+    title: "La mise à jour 0.9 d'Origins TCG le 8 décembre : comment fonctionnent Collector Pass et Prestige",
+    metaTitle: "Collector Pass et Prestige : ce qu'apporte Origins TCG 0.9",
+    description:
+      "Mise à jour 0.9 d'Origins TCG le 8 décembre : Collector Pass et Prestige, objets hebdomadaires, cartes Prestige, cartes de points et zones d'ombre.",
+    summary:
+      "La mise à jour 0.9 d'Origins TCG, prévue pour le 8 décembre 2026, apporte le Collector Pass et le système Prestige. Avec le pass, compris dans tous les paliers du Kickstarter, vous choisissez chaque semaine un objet de collection limité ; les cartes Prestige n'apparaissent jamais dans les boosters, et les cartes Prestige Points, jusqu'à cinq à la fois, vous donnent plus de choix. Voici tout ce que Koin a dit officiellement, point par point, et ce qui manque encore, à commencer par les prix.",
+    highlights: [
+      { label: "8 décembre", text: "la mise à jour 0.9 apporte le Collector Pass et Prestige", anchor: "8-decembre" },
+      { label: "Collector Pass", text: "un choix par semaine : une carte Prestige, une capsule ou une emote", anchor: "collector-pass" },
+      { label: "Cartes Prestige", text: "jamais dans les boosters, quatre niveaux, une première collection de 48 cartes", anchor: "prestige" },
+      { label: "Cartes Prestige Points", text: "jusqu'à cinq à la fois, pour plus de choix", anchor: "prestige-points" },
+      { label: "Également dans la 0.9", text: "un historique des parties passées, avec une vue du cimetière", anchor: "egalement" },
+      { label: "Ce qui manque", text: "les prix, les notes de patch et l'heure de la mise à jour", anchor: "a-savoir" },
+    ],
+    body: `La mise à jour 0.9 d'Origins TCG est prévue pour le 8 décembre 2026 et apporte le Collector Pass et le système Prestige, la partie du jeu que Koin Games appelle « Play to Collect ». Nous avons réuni ici tout ce que Koin a dit officiellement jusqu'à présent, dans les mises à jour du Kickstarter, sur X et sur le Discord officiel, avec la source de chaque point. Il manque encore les prix et quelques chiffres : vous les trouverez à la fin.
+
+## Le 8 décembre, avec la mise à jour 0.9 {#8-decembre}
+
+Le 25 novembre, Tim Jooste, CEO de Koin Games, a écrit dans le salon des annonces du Discord officiel que la mise à jour de contenu sort le 8 décembre, et non le 3. Jusqu'à la clôture de la campagne, le 2 décembre, Kickstarter ne dit pas à Koin qui a acheté un Collector Pass, et Koin ne voulait pas que les joueurs sans le pass prennent de l'avance sur les premières cartes Prestige de Myths & Legends : ainsi, tous les contributeurs commencent dès le premier jour. Plus de détails dans notre [article sur le State of Origins](/fr/news/state-of-origins-november-2026#mise-a-jour-0-9).
+
+Le 30 novembre, apix, qui s'occupe de la communauté chez Koin, a confirmé sur Discord que les premiers objets du Kickstarter, à commencer par le Collector Pass, arrivent avec la mise à jour 0.9. Les notes de patch ne sont pas encore sorties.
+
+## Le Collector Pass {#collector-pass}
+
+Koin l'appelle Lifetime Collector Pass et, dans la mise à jour n° 7 du Kickstarter, le 8 novembre, a promis « weekly cosmetics & perks ». Selon la mise à jour n° 10 du 19 novembre, c'est un achat unique qui vous donne chaque semaine, pour toujours, des objets cosmétiques limités et échangeables. Tim le décrit comme la version d'Origins du Prime Pass de Counter-Strike.
+
+- **Chaque semaine.** Vous jouez, gagnez de l'XP et ouvrez un colis hebdomadaire avec trois choix : une carte Prestige, une capsule ou une emote (mise à jour n° 10). Le 22 novembre, Tim a expliqué sur Discord que les choix changent au hasard chaque semaine et sont limités à la saison, environ trois mois : l'un est toujours une carte de la collection Prestige du set, un autre une capsule de personnage, comme celle de Death, et le troisième un autre objet.
+- **Ce qu'il peut donner.** En plus des cartes Prestige, des capsules et des emotes, Tim cite des dos de carte, des avatars et des slabs cosmétiques pour vos cartes (Discord, 8 novembre).
+- **Qui l'obtient.** Tous les paliers du Kickstarter en comprennent un, à partir de Worthy à 24 $ : sur la page des récompenses, il figure sous le nom « Origins Collector Pass (Kickstarter Discount) ». Le [guide de Koin sur la collection](/fr/news/origins-tcg-collecting-guide-season-2#facons) du 20 novembre précise qu'il y en a un par compte et qu'il n'est pas échangeable. Pour les contributeurs qui paient en plusieurs fois, apix a écrit que le pass arrive en décembre et que Koin retire les objets si les paiements sont annulés.
+- **Prix.** Koin n'a pas annoncé le prix du pass en dehors du Kickstarter. Dans le State of Origins, Tim a dit que le Kickstarter est le meilleur rapport qualité-prix que vous aurez jamais pour l'obtenir.
+
+## Les cartes Prestige {#prestige}
+
+Les cartes Prestige sont des versions améliorées des illustrations emblématiques du jeu, avec leurs propres couleurs, motifs holographiques, animations et arrière-plans. Elles sont réservées aux détenteurs du Collector Pass, et vous les obtenez avec des Prestige Points (mise à jour n° 10). Sur Discord, le 18 novembre, Tim a ajouté qu'elles n'apparaissent jamais dans les boosters : vous les gagnez uniquement en jouant ou en tournoi.
+
+- **Quatre niveaux.** Le système Prestige compte quatre niveaux de rareté (Tim, 18 novembre). Dans le State of Origins, ils vont de Monochromatic à Black and White, puis Cyberpunk, avec les artist proofs comme pièces les plus recherchées.
+- **Deux collections pour Myths & Legends.** Le 8 novembre, Tim a divisé le premier set en deux sets Prestige : Prestige 1, 48 cartes de personnages déjà dans le jeu, et Prestige 2, 48 cartes qui arrivent avec les nouveaux boss au cours des trois prochains mois. Selon le guide de Koin, une fois que le jeu passe à Prestige 2, Prestige 1 ne peut plus être obtenu. Le 25 novembre, Tim a donné un autre total : 88 variantes Prestige dans le premier set.
+- **Trade-up.** Tim a décrit un trade-up entre les niveaux Prestige : un certain nombre de cartes d'un niveau contre une carte du niveau suivant. Les cartes de base des boosters de collection peuvent être échangées contre des cartes du premier niveau, pas l'inverse, et aucun objet du Kickstarter ne peut être obtenu de cette façon. Le guide de Koin du 20 novembre place le système de trade-up en 2027.
+- **En quantité limitée.** Chaque objet de collection a un tirage ou une fenêtre d'impression fixe : « once they are gone they are gone forever », a écrit Tim le 8 novembre.
+
+## Les cartes Prestige Points {#prestige-points}
+
+Le Collector Pass donne un choix par semaine. Pour en avoir plus, Koin vend des cartes Prestige Points, que Tim a aussi appelées Prestige Passes et, le 8 novembre, « un système de battle pass » : vous pouvez en cumuler jusqu'à cinq à la fois et utiliser les points pour plus de tirages dans la collection Prestige ou pour plus de capsules (Discord, 19 et 22 novembre). Le 25 novembre, Tim a écrit que le système est conçu pour que, avec cinq cartes de points par semaine en plus du Collector Pass, vous puissiez tout débloquer avec un temps de jeu raisonnable. Le prix n'a pas été annoncé.
+
+Tim a aussi expliqué que, pour les futurs sets, les boosters à l'unité restants après la période de précommande seront vendus dans le jeu via le système des Prestige Points. Chaque contributeur du Kickstarter reçoit une carte Prestige Points en remerciement pour le million de dollars dépassé : [notre article du 27 novembre](/fr/news/kickstarter-final-week-promo-box-prestige-points#prestige-points).
+
+## Également dans la 0.9 {#egalement}
+
+- **Un historique des parties.** À une question sur la façon de revoir les tours et les parties passées, Sylvermyst, de Koin, a répondu sur Discord le 18 novembre que cette fonction arrive dans la 0.9, avec en plus une vue du cimetière.
+- **Des corrections de bugs**, dans « the bigger December update » (apix, 18 novembre).
+- **Pas les boosters.** Les boosters sont prévus pour février 2027, a écrit apix le 30 novembre : [quand vous pourrez ouvrir les boosters](/fr/news/kickstarter-final-week-promo-box-prestige-points#ouvrir-les-boosters).
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- **Les prix** du Collector Pass en dehors du Kickstarter et des cartes Prestige Points.
+- **Le jour et l'heure.** Tim a indiqué le 8 décembre ; le 30 novembre, apix a écrit que la 0.9 était « planned for this week ». Il n'y a pas encore de notes de patch.
+- **Combien d'XP** il faut pour le colis hebdomadaire, et **combien de cartes** demande un trade-up.
+- **Combien de cartes Prestige** compte le premier set : 48 + 48 (Tim, 8 novembre) ou 88 variantes (Tim, 25 novembre).
+- **Quand arrive le trade-up** : Tim l'a décrit, le guide de Koin le place en 2027.
+
+Sources : les mises à jour n° 7 (8 novembre) et n° 10 (19 novembre) du Kickstarter et la page des récompenses de la campagne, lues le 1er décembre 2026 ; les messages de Tim Jooste sur le Discord officiel (8, 18, 19, 22 et 25 novembre) et la vidéo State of Origins (24 novembre) ; les messages d'apix (18, 23 et 30 novembre) et de Sylvermyst (18 novembre), de Koin Games, sur Discord ; le guide de Koin sur la collection, publié sur X (20 novembre).`,
+    faq: [
+      {
+        q: "Quand le Collector Pass et le système Prestige arrivent-ils dans Origins TCG ?",
+        a: "Avec la mise à jour 0.9, que Tim Jooste a fixée au 8 décembre 2026. Koin n'a pas encore publié les notes de patch ni l'heure de la mise à jour.",
+      },
+      {
+        q: "Que donne le Collector Pass d'Origins TCG ?",
+        a: "Chaque semaine, après avoir gagné assez d'XP, vous choisissez un objet de collection limité parmi trois : une carte Prestige, une capsule ou une emote. C'est un achat unique, et tous les paliers du Kickstarter en comprennent un.",
+      },
+      {
+        q: "Comment obtenir plus de cartes Prestige dans Origins TCG ?",
+        a: "Avec les cartes Prestige Points, jusqu'à cinq à la fois en plus du Collector Pass. Les cartes Prestige n'apparaissent jamais dans les boosters. Koin n'a pas encore annoncé les prix.",
+      },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1, huitième tête de série, remporte la Harvest Bowl d'Origins TCG avec Legion of the Dead",
     metaTitle: "Baine1 remporte la Harvest Bowl d'Origins TCG",
