@@ -65,8 +65,8 @@ const en = {
   what: {
     title: "What it does",
     items: [
-      "Records every match on its own, 15 seconds after the end: result, deck, rounds. It never touches the game: it reads the files Origins TCG saves on your PC and watches only the game's window.",
-      "Reads the cards from the screen: the cards played by you and by your opponent, round by round, and the opposing Legendary from the opening screen.",
+      "Records every match on its own, 15 seconds after the end: result, deck, rounds. It never modifies the game: it reads the files Origins TCG saves on your PC (from 0.9 also the match log) and watches only the game's window.",
+      "Reads the cards played by you and by your opponent, round by round, and the opposing Legendary: with 0.9 from the match log the game writes, before that from the screen.",
       "Deck tracker: a panel next to the game with the deck selected in the game, updated live with the copies you've played and the cards your opponent has revealed.",
       "An overlay above the game and a source for OBS, for streamers: deck, session and last match.",
       "Linked to your OriginsMeta account, it brings your matches to the site: your stats in your account and, for everyone, the anonymous win rates of Legendaries, decks and cards.",
@@ -96,7 +96,7 @@ const en = {
     /** testo del link del passo 5, verso /account/tracker */
     linkText: "the Tracker page of your account",
     /** il percorso in breve, sopra i passi: un'etichetta per passo, link ai passi */
-    path: ["Sign in", "Download", "Extract", "Open", "Link", "Scanner", "Play"],
+    path: ["Sign in", "Download", "Extract", "Open", "Link", "Files", "Play"],
     /** passo 1: il tasto per chi non ha fatto l'accesso e la riga per chi l'ha fatto */
     signInCta: "Sign in or create your account",
     signedIn: "You're signed in: go on to step 2.",
@@ -111,7 +111,7 @@ const en = {
       { title: "Extract the zip", text: "Open the Downloads folder, right-click the zip and choose “Extract All…”, then “Extract”. A new folder opens: the app is in there.", hint: "Don't open the app from inside the zip: it doesn't start or it complains about a missing .dll file. Always from the extracted folder." },
       { title: "Open the app", text: "In the extracted folder open “OriginsMeta Tracker-win32-x64” and double-click “OriginsMeta Tracker.exe”, the one with the OriginsMeta icon. The first time, Windows may show the blue warning below.", hint: "“Unknown publisher” is expected: the app isn't digitally signed yet. Click “More info”, check that the app is “OriginsMeta Tracker.exe”, then “Run anyway”." },
       { title: "Link your account", text: "The app opens on “Link the app to your OriginsMeta account”. Open {link}, press “Create a code”, type the code in the app and press “Link”.", hint: "The code lasts 10 minutes and works once: if it's expired, create a new one. Use the same OriginsMeta account you signed in with." },
-      { title: "Keep the scanner on", text: "Once linked, a short tutorial opens (“Next”, or “Skip”). Then the app says “The screen scanner is on”: press “Got it”. The scanner reads the cards played from the game window.", hint: "Pressed “Turn it off”? Switch it back on in Setup → Screen scanner: without it, matches are saved with result and deck only." },
+      { title: "Keep the game files on", text: "Once linked, a short tutorial opens (“Next”, or “Skip”) and the app says “The screen scanner is on”: press “Got it”. With Origins TCG 0.9 the app turns on the game files by itself (Setup → Game files (v0.9)): plays, result and deck come from the game itself, and the scanner stays as a backup.", hint: "In Setup → Game files (v0.9) it should say “The game is writing them”. If it says they're off, play a match: they start from the next one. With the game before 0.9 the scanner does the work, as always." },
       { title: "Play a match", text: "Open Origins TCG and play: a few seconds after the end the match shows up in the app and then in your account. The Deck tracker and the overlay for OBS are in the app's Setup.", hint: "Can't see the panels above the game? Play in windowed or borderless mode: in exclusive fullscreen Windows hides them." },
     ] as Step[],
     /** l'avviso SmartScreen del passo 4: i testi che mostra Windows in inglese */
@@ -134,7 +134,7 @@ const en = {
       items: [
         "The X on the app's window closes it. To keep it running, minimize it: its icon stays next to the clock.",
         "Updates are automatic: when a new version is downloading, wait for the app to restart before opening the game.",
-        "The screen scanner only looks at the game window, and no image leaves your PC: only the card ids reach the site.",
+        "With 0.9 the cards come from the game files. The screen scanner, as a backup, only looks at the game window, and no image leaves your PC: only the card ids reach the site.",
       ],
       discord: "Still stuck? Ask us on Discord",
     },
@@ -146,7 +146,7 @@ const en = {
   },
   privacy: {
     title: "Your data",
-    text: "The app reads only the game's files and window, and no image leaves your PC. It works only linked to your OriginsMeta account: only match data and card identifiers reach the site, never names of players. You can unlink it and delete everything from your account.",
+    text: "The app reads the game's files and window and writes only the small file that turns on the match log provided by Origins TCG (CompanionFiles.ini); no image leaves your PC. It works only linked to your OriginsMeta account: only match data and card identifiers reach the site, never names of players. You can unlink it and delete everything from your account.",
     link: "Privacy policy",
   },
   koin: {
@@ -192,8 +192,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "Che cosa fa",
       items: [
-        "Registra da sola ogni partita, 15 secondi dopo la fine: esito, mazzo, round. Non tocca mai il gioco: legge i file che Origins TCG salva sul tuo PC e guarda solo la finestra del gioco.",
-        "Legge le carte dallo schermo: quelle giocate da te e dall'avversario, round per round, e la Leggendaria avversaria dalla schermata iniziale.",
+        "Registra da sola ogni partita, 15 secondi dopo la fine: esito, mazzo, round. Non modifica mai il gioco: legge i file che Origins TCG salva sul tuo PC (dalla 0.9 anche il registro della partita) e guarda solo la finestra del gioco.",
+        "Legge le carte giocate da te e dall'avversario, round per round, e la Leggendaria avversaria: con la 0.9 dal registro della partita che scrive il gioco, prima dallo schermo.",
         "Deck tracker: un pannello accanto al gioco con il mazzo scelto nel gioco, aggiornato dal vivo con le copie che hai giocato e le carte che l'avversario ha rivelato.",
         "Overlay sopra il gioco e sorgente per OBS, per chi fa dirette: mazzo, sessione e ultima partita.",
         "Collegata al tuo account OriginsMeta, porta le partite sul sito: le tue statistiche nel tuo account e, per tutti, i win rate anonimi di Leggendarie, mazzi e carte.",
@@ -221,7 +221,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       needs: "Ti servono: un PC con Windows 10 o 11 a 64 bit, Origins TCG installato da Steam e un account OriginsMeta gratuito.",
       /** testo del link del passo 5, verso /account/tracker */
       linkText: "la pagina Tracker del tuo account",
-      path: ["Accedi", "Scarica", "Estrai", "Apri", "Collega", "Scanner", "Gioca"],
+      path: ["Accedi", "Scarica", "Estrai", "Apri", "Collega", "File", "Gioca"],
       signInCta: "Accedi o crea l'account",
       signedIn: "Hai già fatto l'accesso: vai al passo 2.",
       started: "Download partito. Ora estrai lo zip: passo 3 ↓",
@@ -234,7 +234,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "Estrai lo zip", text: "Apri la cartella Download, tasto destro sullo zip, «Estrai tutto…» e poi «Estrai». Si apre una cartella nuova: l'app è lì dentro.", hint: "Non aprire l'app da dentro lo zip: non parte o si lamenta di un file .dll mancante. Sempre dalla cartella estratta." },
         { title: "Apri l'app", text: "Nella cartella estratta apri «OriginsMeta Tracker-win32-x64» e fai doppio clic su «OriginsMeta Tracker.exe», quello con l'icona di OriginsMeta. La prima volta Windows può mostrare l'avviso blu qui sotto.", hint: "«Autore sconosciuto» è normale: l'app non ha ancora la firma digitale. Fai clic su «Ulteriori informazioni», controlla che l'app sia «OriginsMeta Tracker.exe» e poi su «Esegui comunque»." },
         { title: "Collega il tuo account", text: "L'app si apre su «Collega l'app al tuo account OriginsMeta». Apri {link}, premi «Crea un codice», scrivi il codice nell'app e premi «Collega».", hint: "Il codice vale 10 minuti e si usa una volta: se è scaduto, creane uno nuovo. Usa lo stesso account OriginsMeta con cui hai fatto l'accesso." },
-        { title: "Tieni acceso lo scanner", text: "Appena collegata, parte un breve tutorial («Avanti», oppure «Salta»). Poi l'app dice «Lo scanner dello schermo è acceso»: premi «Ho capito». Lo scanner legge le carte giocate dalla finestra del gioco.", hint: "Hai premuto «Spegnilo»? Lo riaccendi da Setup → Scanner dello schermo: senza, le partite si salvano solo con esito e mazzo." },
+        { title: "Tieni accesi i file del gioco", text: "Appena collegata, parte un breve tutorial («Avanti», oppure «Salta») e l'app dice «Lo scanner dello schermo è acceso»: premi «Ho capito». Con Origins TCG 0.9 l'app accende da sola i file del gioco (Setup → File del gioco (v0.9)): giocate, esito e mazzo arrivano dal gioco stesso, e lo scanner resta di riserva.", hint: "In Setup → File del gioco (v0.9) deve esserci «Il gioco li sta scrivendo». Se dice che sono spenti, gioca una partita: partono da quella dopo. Con il gioco prima della 0.9 lavora lo scanner, come sempre." },
         { title: "Gioca una partita", text: "Apri Origins TCG e gioca: pochi secondi dopo la fine la partita compare nell'app e poi nel tuo account. Deck tracker e overlay per OBS stanno nel Setup dell'app.", hint: "Non vedi i pannelli sopra il gioco? Gioca in finestra o in finestra senza bordi: a schermo intero esclusivo Windows li nasconde." },
       ],
       smartscreen: {
@@ -255,7 +255,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "La X della finestra dell'app la chiude. Per tenerla accesa riducila a icona: l'icona resta vicino all'orologio.",
           "Gli aggiornamenti sono automatici: quando sta scaricando una versione nuova, aspetta che l'app si riavvii prima di aprire il gioco.",
-          "Lo scanner dello schermo guarda solo la finestra del gioco e nessuna immagine esce dal tuo PC: al sito arrivano solo gli id delle carte.",
+          "Con la 0.9 le carte arrivano dai file del gioco. Lo scanner dello schermo, di riserva, guarda solo la finestra del gioco e nessuna immagine esce dal tuo PC: al sito arrivano solo gli id delle carte.",
         ],
         discord: "Non riesci ancora? Chiedici su Discord",
       },
@@ -267,7 +267,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "I tuoi dati",
-      text: "L'app legge solo i file e la finestra del gioco, e nessuna immagine esce dal tuo PC. Funziona solo collegata al tuo account OriginsMeta: al sito arrivano solo i dati delle partite e gli identificativi delle carte, mai nomi di giocatori. Puoi scollegarla e cancellare tutto dal tuo account.",
+      text: "L'app legge i file e la finestra del gioco e scrive solo il piccolo file che accende il registro della partita previsto da Origins TCG (CompanionFiles.ini); nessuna immagine esce dal tuo PC. Funziona solo collegata al tuo account OriginsMeta: al sito arrivano solo i dati delle partite e gli identificativi delle carte, mai nomi di giocatori. Puoi scollegarla e cancellare tutto dal tuo account.",
       link: "Informativa privacy",
     },
     koin: {
@@ -306,8 +306,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "Qué hace",
       items: [
-        "Registra sola cada partida, 15 segundos después del final: resultado, mazo, rondas. Nunca toca el juego: lee los archivos que Origins TCG guarda en tu PC y mira solo la ventana del juego.",
-        "Lee las cartas de la pantalla: las que jugaron tú y tu rival, ronda a ronda, y la Legendaria rival de la pantalla inicial.",
+        "Registra sola cada partida, 15 segundos después del final: resultado, mazo, rondas. Nunca modifica el juego: lee los archivos que Origins TCG guarda en tu PC (desde la 0.9 también el registro de la partida) y mira solo la ventana del juego.",
+        "Lee las cartas que jugaron tú y tu rival, ronda a ronda, y la Legendaria rival: con la 0.9, del registro de la partida que escribe el juego; antes, de la pantalla.",
         "Deck tracker: un panel junto al juego con el mazo elegido en el juego, actualizado en directo con las copias que jugaste y las cartas que reveló tu rival.",
         "Overlay sobre el juego y fuente para OBS, para quien hace directos: mazo, sesión y última partida.",
         "Vinculada a tu cuenta de OriginsMeta, lleva tus partidas al sitio: tus estadísticas en tu cuenta y, para todos, el win rate anónimo de Legendarias, mazos y cartas.",
@@ -335,7 +335,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       needs: "Necesitas: un PC con Windows 10 u 11 de 64 bits, Origins TCG instalado desde Steam y una cuenta gratuita de OriginsMeta.",
       /** testo del link del passo 5, verso /account/tracker */
       linkText: "la página Tracker de tu cuenta",
-      path: ["Inicia sesión", "Descarga", "Extrae", "Abre", "Vincula", "Escáner", "Juega"],
+      path: ["Inicia sesión", "Descarga", "Extrae", "Abre", "Vincula", "Archivos", "Juega"],
       signInCta: "Inicia sesión o crea tu cuenta",
       signedIn: "Ya iniciaste sesión: pasa al paso 2.",
       started: "Descarga iniciada. Ahora extrae el zip: paso 3 ↓",
@@ -348,7 +348,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "Extrae el zip", text: "Abre la carpeta Descargas, clic derecho en el zip, «Extraer todo…» y luego «Extraer». Se abre una carpeta nueva: la app está dentro.", hint: "No abras la app desde dentro del zip: no arranca o se queja de un archivo .dll que falta. Siempre desde la carpeta extraída." },
         { title: "Abre la app", text: "En la carpeta extraída abre «OriginsMeta Tracker-win32-x64» y haz doble clic en «OriginsMeta Tracker.exe», el que tiene el icono de OriginsMeta. La primera vez Windows puede mostrar el aviso azul de abajo.", hint: "«Editor desconocido» es normal: la app todavía no tiene firma digital. Haz clic en «Más información», comprueba que la app sea «OriginsMeta Tracker.exe» y luego en «Ejecutar de todas formas»." },
         { title: "Vincula tu cuenta", text: "La app se abre en «Vincula la app a tu cuenta de OriginsMeta». Abre {link}, pulsa «Crear un código», escribe el código en la app y pulsa «Vincular».", hint: "El código vale 10 minutos y se usa una sola vez: si caducó, crea otro. Usa la misma cuenta de OriginsMeta con la que iniciaste sesión." },
-        { title: "Deja el escáner activado", text: "Una vez vinculada, empieza un breve tutorial («Siguiente», o «Saltar»). Luego la app dice «El escáner de pantalla está activado»: pulsa «Entendido». El escáner lee las cartas jugadas de la ventana del juego.", hint: "¿Pulsaste «Desactivarlo»? Lo vuelves a activar en Setup → Escáner de pantalla: sin él, las partidas se guardan solo con resultado y mazo." },
+        { title: "Deja activados los archivos del juego", text: "Una vez vinculada, empieza un breve tutorial («Siguiente», o «Saltar») y la app dice «El escáner de pantalla está activado»: pulsa «Entendido». Con Origins TCG 0.9 la app activa sola los archivos del juego (Setup → Archivos del juego (v0.9)): jugadas, resultado y mazo llegan del juego, y el escáner queda de reserva.", hint: "En Setup → Archivos del juego (v0.9) tiene que aparecer «El juego los está escribiendo». Si dice que están desactivados, juega una partida: empiezan en la siguiente. Con el juego anterior a la 0.9 trabaja el escáner, como siempre." },
         { title: "Juega una partida", text: "Abre Origins TCG y juega: unos segundos después del final la partida aparece en la app y luego en tu cuenta. El Deck tracker y el overlay para OBS están en el Setup de la app.", hint: "¿No ves los paneles sobre el juego? Juega en modo ventana o ventana sin bordes: en pantalla completa exclusiva Windows los oculta." },
       ],
       smartscreen: {
@@ -369,7 +369,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "La X de la ventana de la app la cierra. Para que siga abierta, minimízala: su icono se queda junto al reloj.",
           "Las actualizaciones son automáticas: cuando se está descargando una versión nueva, espera a que la app se reinicie antes de abrir el juego.",
-          "El escáner de pantalla solo mira la ventana del juego y ninguna imagen sale de tu PC: al sitio solo llegan los id de las cartas.",
+          "Con la 0.9 las cartas llegan de los archivos del juego. El escáner de pantalla, de reserva, solo mira la ventana del juego y ninguna imagen sale de tu PC: al sitio solo llegan los id de las cartas.",
         ],
         discord: "¿Todavía no funciona? Pregúntanos en Discord",
       },
@@ -381,7 +381,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "Tus datos",
-      text: "La app lee solo los archivos y la ventana del juego, y ninguna imagen sale de tu PC. Solo funciona vinculada a tu cuenta de OriginsMeta: al sitio solo llegan los datos de las partidas y los identificadores de las cartas, nunca nombres de jugadores. Puedes desvincularla y borrarlo todo desde tu cuenta.",
+      text: "La app lee los archivos y la ventana del juego y solo escribe el pequeño archivo que activa el registro de la partida previsto por Origins TCG (CompanionFiles.ini); ninguna imagen sale de tu PC. Solo funciona vinculada a tu cuenta de OriginsMeta: al sitio solo llegan los datos de las partidas y los identificadores de las cartas, nunca nombres de jugadores. Puedes desvincularla y borrarlo todo desde tu cuenta.",
       link: "Política de privacidad",
     },
     koin: {
@@ -423,8 +423,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "Ce qu'elle fait",
       items: [
-        "Elle enregistre chaque partie toute seule, 15 secondes après la fin : résultat, deck, manches. Elle ne touche jamais au jeu : elle lit les fichiers qu'Origins TCG enregistre sur votre PC et ne regarde que la fenêtre du jeu.",
-        "Elle lit les cartes à l'écran : celles jouées par vous et par votre adversaire, manche par manche, et la Légendaire adverse sur l'écran d'ouverture.",
+        "Elle enregistre chaque partie toute seule, 15 secondes après la fin : résultat, deck, manches. Elle ne modifie jamais le jeu : elle lit les fichiers qu'Origins TCG enregistre sur votre PC (depuis la 0.9, aussi le journal de partie) et ne regarde que la fenêtre du jeu.",
+        "Elle lit les cartes jouées par vous et par votre adversaire, manche par manche, et la Légendaire adverse : avec la 0.9, dans le journal de partie écrit par le jeu ; avant, à l'écran.",
         "Deck tracker : un panneau à côté du jeu avec le deck sélectionné dans le jeu, mis à jour en direct avec les copies que vous avez jouées et les cartes révélées par l'adversaire.",
         "Un overlay au-dessus du jeu et une source pour OBS, pour les streamers : deck, session et dernière partie.",
         "Associée à votre compte OriginsMeta, elle envoie vos parties sur le site : vos statistiques dans votre compte et, pour tout le monde, les win rates anonymes des Légendaires, des decks et des cartes.",
@@ -452,7 +452,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       needs: "Il vous faut : un PC sous Windows 10 ou 11 (64 bits), Origins TCG installé depuis Steam et un compte OriginsMeta gratuit.",
       /** testo del link del passo 5, verso /account/tracker */
       linkText: "la page Tracker de votre compte",
-      path: ["Connexion", "Téléchargement", "Extraction", "Ouverture", "Association", "Scanner", "Partie"],
+      path: ["Connexion", "Téléchargement", "Extraction", "Ouverture", "Association", "Fichiers", "Partie"],
       signInCta: "Connectez-vous ou créez votre compte",
       signedIn: "Votre session est ouverte : passez à l'étape 2.",
       started: "Téléchargement lancé. Extrayez maintenant le zip : étape 3 ↓",
@@ -465,7 +465,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "Extrayez le zip", text: "Ouvrez le dossier Téléchargements, clic droit sur le zip, « Extraire tout… » puis « Extraire ». Un nouveau dossier s'ouvre : l'application est dedans.", hint: "N'ouvrez pas l'application depuis l'intérieur du zip : elle ne démarre pas ou signale un fichier .dll manquant. Toujours depuis le dossier extrait." },
         { title: "Ouvrez l'application", text: "Dans le dossier extrait, ouvrez « OriginsMeta Tracker-win32-x64 » et double-cliquez sur « OriginsMeta Tracker.exe », celui avec l'icône d'OriginsMeta. La première fois, Windows peut afficher l'avertissement bleu ci-dessous.", hint: "« Éditeur inconnu » est normal : l'application n'a pas encore de signature numérique. Cliquez sur « Informations complémentaires », vérifiez qu'il s'agit d'« OriginsMeta Tracker.exe », puis sur « Exécuter quand même »." },
         { title: "Associez votre compte", text: "L'application s'ouvre sur « Link the app to your OriginsMeta account » (elle est en anglais). Ouvrez {link}, appuyez sur « Créer un code », saisissez le code dans l'application et appuyez sur « Link ».", hint: "Le code est valable 10 minutes et une seule fois : s'il a expiré, créez-en un autre. Utilisez le même compte OriginsMeta que pour la connexion." },
-        { title: "Gardez le scanner activé", text: "Une fois l'application associée, un court tutoriel s'ouvre (« Next », ou « Skip »). Ensuite, elle affiche « The screen scanner is on » : appuyez sur « Got it ». Le scanner lit les cartes jouées dans la fenêtre du jeu.", hint: "Vous avez appuyé sur « Turn it off » ? Réactivez-le dans Setup → Screen scanner : sans lui, les parties s'enregistrent seulement avec le résultat et le deck." },
+        { title: "Gardez les fichiers du jeu activés", text: "Une fois associée, l'application ouvre un court tutoriel (« Next », ou « Skip ») et affiche « The screen scanner is on » : appuyez sur « Got it ». Avec Origins TCG 0.9, elle active seule les fichiers du jeu (Setup → Game files (v0.9)) : cartes jouées, résultat et deck viennent du jeu, et le scanner reste en secours.", hint: "Dans Setup → Game files (v0.9), vous devez lire « The game is writing them ». S'ils sont désactivés, jouez une partie : ils démarrent à la suivante. Avant la 0.9 du jeu, c'est le scanner qui travaille, comme toujours." },
         { title: "Jouez une partie", text: "Ouvrez Origins TCG et jouez : quelques secondes après la fin, la partie apparaît dans l'application, puis dans votre compte. Le Deck tracker et l'overlay pour OBS se trouvent dans le Setup de l'application.", hint: "Vous ne voyez pas les panneaux au-dessus du jeu ? Jouez en mode fenêtré ou fenêtré sans bordure : en plein écran exclusif, Windows les masque." },
       ],
       smartscreen: {
@@ -486,7 +486,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "La croix de la fenêtre de l'application la ferme. Pour la garder ouverte, réduisez-la : son icône reste près de l'horloge.",
           "Les mises à jour sont automatiques : quand une nouvelle version se télécharge, attendez que l'application redémarre avant d'ouvrir le jeu.",
-          "Le scanner d'écran regarde uniquement la fenêtre du jeu et aucune image ne quitte votre PC : seuls les identifiants des cartes arrivent sur le site.",
+          "Avec la 0.9, les cartes viennent des fichiers du jeu. Le scanner d'écran, en secours, regarde uniquement la fenêtre du jeu et aucune image ne quitte votre PC : seuls les identifiants des cartes arrivent sur le site.",
         ],
         discord: "Ça ne marche toujours pas ? Posez-nous la question sur Discord",
       },
@@ -498,7 +498,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "Vos données",
-      text: "L'application lit uniquement les fichiers et la fenêtre du jeu, et aucune image ne quitte votre PC. Elle fonctionne uniquement associée à votre compte OriginsMeta : seules les données des parties et les identifiants des cartes arrivent sur le site, jamais de noms de joueurs. Vous pouvez la dissocier et tout supprimer depuis votre compte.",
+      text: "L'application lit les fichiers et la fenêtre du jeu et n'écrit que le petit fichier qui active le journal de partie prévu par Origins TCG (CompanionFiles.ini) ; aucune image ne quitte votre PC. Elle fonctionne uniquement associée à votre compte OriginsMeta : seules les données des parties et les identifiants des cartes arrivent sur le site, jamais de noms de joueurs. Vous pouvez la dissocier et tout supprimer depuis votre compte.",
       link: "Politique de confidentialité",
     },
     koin: {
@@ -537,8 +537,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "O que ele faz",
       items: [
-        "Registra cada partida sozinho, 15 segundos depois do fim: resultado, deck, rodadas. Nunca mexe no jogo: lê os arquivos que o Origins TCG salva no seu PC e observa só a janela do jogo.",
-        "Lê as cartas na tela: as cartas jogadas por você e pelo oponente, rodada a rodada, e a Lendária do oponente na tela de abertura.",
+        "Registra cada partida sozinho, 15 segundos depois do fim: resultado, deck, rodadas. Nunca modifica o jogo: lê os arquivos que o Origins TCG salva no seu PC (desde a 0.9, também o registro da partida) e observa só a janela do jogo.",
+        "Lê as cartas jogadas por você e pelo oponente, rodada a rodada, e a Lendária do oponente: com a 0.9, do registro da partida que o jogo escreve; antes, da tela.",
         "Deck tracker: um painel ao lado do jogo com o deck selecionado no jogo, atualizado ao vivo com as cópias que você jogou e as cartas que o oponente revelou.",
         "Um overlay em cima do jogo e uma fonte para o OBS, para streamers: deck, sessão e última partida.",
         "Vinculado à sua conta do OriginsMeta, leva as suas partidas para o site: as suas estatísticas na sua conta e, para todo mundo, os win rates anônimos de Lendárias, decks e cartas.",
@@ -564,7 +564,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       intro: "Cerca de cinco minutos. Quem trava costuma parar nos passos 3 e 4: o quadro embaixo de cada passo diz o que fazer.",
       needs: "Você precisa de: um PC com Windows 10 ou 11 (64 bits), Origins TCG instalado pela Steam e uma conta gratuita do OriginsMeta.",
       linkText: "a página Tracker da sua conta",
-      path: ["Entrar", "Baixar", "Extrair", "Abrir", "Vincular", "Scanner", "Jogar"],
+      path: ["Entrar", "Baixar", "Extrair", "Abrir", "Vincular", "Arquivos", "Jogar"],
       signInCta: "Entre ou crie a sua conta",
       signedIn: "Você já entrou: siga para o passo 2.",
       started: "Download iniciado. Agora extraia o zip: passo 3 ↓",
@@ -577,7 +577,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "Extraia o zip", text: "Abra a pasta Downloads, clique com o botão direito no zip e escolha “Extrair Tudo…”, depois “Extrair”. Uma pasta nova se abre: o app está lá dentro.", hint: "Não abra o app de dentro do zip: ele não inicia ou reclama de um arquivo .dll que falta. Sempre da pasta extraída." },
         { title: "Abra o app", text: "Na pasta extraída, abra “OriginsMeta Tracker-win32-x64” e dê dois cliques em “OriginsMeta Tracker.exe”, o que tem o ícone do OriginsMeta. Na primeira vez, o Windows pode mostrar o aviso azul abaixo.", hint: "“Editor desconhecido” é normal: o app ainda não tem assinatura digital. Clique em “Mais informações”, confira que o app é “OriginsMeta Tracker.exe” e depois em “Executar assim mesmo”." },
         { title: "Vincule a sua conta", text: "O app abre em “Link the app to your OriginsMeta account” (ele está em inglês). Abra {link}, aperte “Criar um código”, digite o código no app e aperte “Link”.", hint: "O código vale 10 minutos e funciona uma vez só: se tiver expirado, crie outro. Use a mesma conta do OriginsMeta com que você entrou." },
-        { title: "Deixe o scanner ligado", text: "Depois de vincular, abre um tutorial curto (“Next”, ou “Skip”). Em seguida o app diz “The screen scanner is on”: aperte “Got it”. O scanner lê as cartas jogadas na janela do jogo.", hint: "Apertou “Turn it off”? Ligue de novo em Setup → Screen scanner: sem ele, as partidas são salvas só com resultado e deck." },
+        { title: "Deixe os arquivos do jogo ligados", text: "Depois de vincular, abre um tutorial curto (“Next”, ou “Skip”) e o app diz “The screen scanner is on”: aperte “Got it”. Com o Origins TCG 0.9, o app liga sozinho os arquivos do jogo (Setup → Game files (v0.9)): jogadas, resultado e deck vêm do próprio jogo, e o scanner fica de reserva.", hint: "Em Setup → Game files (v0.9) deve aparecer “The game is writing them”. Se disser que estão desligados, jogue uma partida: eles começam na seguinte. Com o jogo anterior à 0.9, quem trabalha é o scanner, como sempre." },
         { title: "Jogue uma partida", text: "Abra o Origins TCG e jogue: alguns segundos depois do fim, a partida aparece no app e depois na sua conta. O Deck tracker e o overlay para o OBS estão no Setup do app.", hint: "Não vê os painéis em cima do jogo? Jogue em modo janela ou janela sem bordas: em tela cheia exclusiva, o Windows os esconde." },
       ],
       smartscreen: {
@@ -598,7 +598,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "O X da janela do app fecha o app. Para deixá-lo rodando, minimize: o ícone dele fica perto do relógio.",
           "As atualizações são automáticas: quando uma versão nova estiver baixando, espere o app reiniciar antes de abrir o jogo.",
-          "O scanner de tela olha só a janela do jogo, e nenhuma imagem sai do seu PC: só os ids das cartas chegam ao site.",
+          "Com a 0.9, as cartas vêm dos arquivos do jogo. O scanner de tela, de reserva, olha só a janela do jogo, e nenhuma imagem sai do seu PC: só os ids das cartas chegam ao site.",
         ],
         discord: "Ainda travado? Pergunte para nós no Discord",
       },
@@ -610,7 +610,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "Os seus dados",
-      text: "O app lê só os arquivos e a janela do jogo, e nenhuma imagem sai do seu PC. Ele só funciona vinculado à sua conta do OriginsMeta: só os dados das partidas e os identificadores das cartas chegam ao site, nunca nomes de jogadores. Você pode desvincular o app e apagar tudo na sua conta.",
+      text: "O app lê os arquivos e a janela do jogo e só escreve o pequeno arquivo que liga o registro da partida previsto pelo Origins TCG (CompanionFiles.ini); nenhuma imagem sai do seu PC. Ele só funciona vinculado à sua conta do OriginsMeta: só os dados das partidas e os identificadores das cartas chegam ao site, nunca nomes de jogadores. Você pode desvincular o app e apagar tudo na sua conta.",
       link: "Política de privacidade",
     },
     koin: {
@@ -649,8 +649,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "Was sie macht",
       items: [
-        "Erfasst jedes Match von selbst, 15 Sekunden nach dem Ende: Ergebnis, Deck, Runden. Sie greift nie in das Spiel ein: Sie liest die Dateien, die Origins TCG auf deinem PC speichert, und schaut nur auf das Fenster des Spiels.",
-        "Liest die Karten vom Bildschirm: die von dir und deinem Gegner gespielten Karten, Runde für Runde, und die gegnerische Legendäre vom Startbildschirm.",
+        "Erfasst jedes Match von selbst, 15 Sekunden nach dem Ende: Ergebnis, Deck, Runden. Sie verändert das Spiel nie: Sie liest die Dateien, die Origins TCG auf deinem PC speichert (ab 0.9 auch das Match-Protokoll), und schaut nur auf das Fenster des Spiels.",
+        "Liest die von dir und deinem Gegner gespielten Karten, Runde für Runde, und die gegnerische Legendäre: mit 0.9 aus dem Match-Protokoll, das das Spiel schreibt, vorher vom Bildschirm.",
         "Deck tracker: ein Panel neben dem Spiel mit dem im Spiel gewählten Deck, live aktualisiert mit den Kopien, die du gespielt hast, und den Karten, die dein Gegner aufgedeckt hat.",
         "Ein Overlay über dem Spiel und eine Quelle für OBS, für Streamer: Deck, Session und letztes Match.",
         "Mit deinem OriginsMeta-Konto verknüpft, bringt sie deine Matches auf die Website: deine Statistiken in deinem Konto und, für alle, die anonymen Win-Rates von Legendären, Decks und Karten.",
@@ -676,7 +676,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       intro: "Etwa fünf Minuten. Wer hängen bleibt, bleibt meist bei den Schritten 3 und 4 stehen: Der Kasten unter jedem Schritt sagt dir, was zu tun ist.",
       needs: "Du brauchst: einen PC mit Windows 10 oder 11 (64 Bit), Origins TCG (über Steam installiert) und ein kostenloses OriginsMeta-Konto.",
       linkText: "die Tracker-Seite deines Kontos",
-      path: ["Anmelden", "Herunterladen", "Entpacken", "Öffnen", "Verknüpfen", "Scanner", "Spielen"],
+      path: ["Anmelden", "Herunterladen", "Entpacken", "Öffnen", "Verknüpfen", "Dateien", "Spielen"],
       signInCta: "Anmelden oder Konto erstellen",
       signedIn: "Du bist angemeldet: Weiter mit Schritt 2.",
       started: "Download gestartet. Jetzt das ZIP entpacken: Schritt 3 ↓",
@@ -689,7 +689,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "ZIP entpacken", text: "Öffne den Ordner Downloads, klick mit der rechten Maustaste auf das ZIP und wähle „Alle extrahieren…“, dann „Extrahieren“. Ein neuer Ordner öffnet sich: Darin ist die App.", hint: "Öffne die App nicht direkt in der .zip-Datei: Sie startet nicht oder meldet eine fehlende .dll-Datei. Immer aus dem entpackten Ordner." },
         { title: "App öffnen", text: "Öffne im entpackten Ordner „OriginsMeta Tracker-win32-x64“ und doppelklicke auf „OriginsMeta Tracker.exe“, die mit dem OriginsMeta-Symbol. Beim ersten Mal zeigt Windows eventuell den blauen Hinweis unten.", hint: "„Unbekannter Herausgeber“ ist normal: Die App ist noch nicht digital signiert. Klick auf „Weitere Informationen“, prüfe, dass die App „OriginsMeta Tracker.exe“ ist, dann „Trotzdem ausführen“." },
         { title: "Konto verknüpfen", text: "Die App öffnet sich mit „Link the app to your OriginsMeta account“ (sie ist auf Englisch). Öffne {link}, drück auf „Code erstellen“, gib den Code in der App ein und drück auf „Link“.", hint: "Der Code gilt 10 Minuten und funktioniert einmal: Wenn er abgelaufen ist, erstelle einen neuen. Verwende dasselbe OriginsMeta-Konto, mit dem du angemeldet bist." },
-        { title: "Scanner eingeschaltet lassen", text: "Nach dem Verknüpfen öffnet sich ein kurzes Tutorial („Next“ oder „Skip“). Dann meldet die App „The screen scanner is on“: Drück auf „Got it“. Der Scanner liest die gespielten Karten aus dem Fenster des Spiels.", hint: "Auf „Turn it off“ gedrückt? Schalte ihn unter Setup → Screen scanner wieder ein: Ohne ihn werden Matches nur mit Ergebnis und Deck gespeichert." },
+        { title: "Spieldateien eingeschaltet lassen", text: "Nach dem Verknüpfen kommt ein kurzes Tutorial („Next“ oder „Skip“), dann meldet die App „The screen scanner is on“: Drück auf „Got it“. Mit Origins TCG 0.9 schaltet die App die Spieldateien selbst ein (Setup → Game files (v0.9)): Gespielte Karten, Ergebnis und Deck kommen aus dem Spiel, der Scanner bleibt als Reserve.", hint: "Unter Setup → Game files (v0.9) sollte „The game is writing them“ stehen. Steht dort, dass sie aus sind, spiel ein Match: Sie starten ab dem nächsten. Mit dem Spiel vor 0.9 arbeitet wie immer der Scanner." },
         { title: "Ein Match spielen", text: "Öffne Origins TCG und spiel: Ein paar Sekunden nach dem Ende erscheint das Match in der App und dann in deinem Konto. Den Deck tracker und das Overlay für OBS findest du im Setup der App.", hint: "Du siehst die Panels über dem Spiel nicht? Spiel im Fenstermodus oder randlos: Im exklusiven Vollbild blendet Windows sie aus." },
       ],
       smartscreen: {
@@ -710,7 +710,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "Das X am Fenster der App schließt sie. Damit sie weiterläuft, minimiere sie: Ihr Symbol bleibt neben der Uhr.",
           "Updates kommen automatisch: Wenn eine neue Version heruntergeladen wird, warte, bis die App neu startet, bevor du das Spiel öffnest.",
-          "Der Bildschirm-Scanner schaut nur auf das Fenster des Spiels, und kein Bild verlässt deinen PC: Nur die IDs der Karten erreichen die Website.",
+          "Mit 0.9 kommen die Karten aus den Spieldateien. Der Bildschirm-Scanner schaut als Reserve nur auf das Fenster des Spiels, und kein Bild verlässt deinen PC: Nur die IDs der Karten erreichen die Website.",
         ],
         discord: "Hängst du immer noch? Frag uns auf Discord",
       },
@@ -722,7 +722,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "Deine Daten",
-      text: "Die App liest nur die Dateien und das Fenster des Spiels, und kein Bild verlässt deinen PC. Sie funktioniert nur mit deinem OriginsMeta-Konto verknüpft: Nur Matchdaten und Kennungen der Karten erreichen die Website, nie Namen von Spielern. Du kannst sie trennen und in deinem Konto alles löschen.",
+      text: "Die App liest die Dateien und das Fenster des Spiels und schreibt nur die kleine Datei, die das von Origins TCG vorgesehene Match-Protokoll einschaltet (CompanionFiles.ini); kein Bild verlässt deinen PC. Sie funktioniert nur mit deinem OriginsMeta-Konto verknüpft: Nur Matchdaten und Kennungen der Karten erreichen die Website, nie Namen von Spielern. Du kannst sie trennen und in deinem Konto alles löschen.",
       link: "Datenschutzerklärung",
     },
     koin: {
@@ -761,8 +761,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "Что оно делает",
       items: [
-        "Само записывает каждую партию через 15 секунд после её окончания: результат, колоду, раунды. Оно никогда не вмешивается в игру: читает файлы, которые Origins TCG сохраняет на вашем ПК, и смотрит только на окно игры.",
-        "Читает карты с экрана: карты, сыгранные вами и соперником, раунд за раундом, и Легендарную карту соперника на стартовом экране.",
+        "Само записывает каждую партию через 15 секунд после её окончания: результат, колоду, раунды. Оно никогда не изменяет игру: читает файлы, которые Origins TCG сохраняет на вашем ПК (с версии 0.9 — и журнал партии), и смотрит только на окно игры.",
+        "Читает карты, сыгранные вами и соперником, раунд за раундом, и Легендарную карту соперника: с версией 0.9 — из журнала партии, который пишет игра, раньше — с экрана.",
         "Deck tracker: панель рядом с игрой с колодой, выбранной в игре, которая обновляется вживую: копии, которые вы сыграли, и карты, раскрытые соперником.",
         "Оверлей поверх игры и источник для OBS, для стримеров: колода, сессия и последняя партия.",
         "В связке с вашим аккаунтом OriginsMeta оно отправляет ваши партии на сайт: ваша статистика — в вашем аккаунте, а для всех — анонимные винрейты Легендарных карт, колод и карт.",
@@ -788,7 +788,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       intro: "Около пяти минут. Чаще всего застревают на шагах 3 и 4: в блоке под каждым шагом написано, что делать.",
       needs: "Вам нужны: ПК с Windows 10 или 11 (64 бит), игра Origins TCG из Steam и бесплатный аккаунт OriginsMeta.",
       linkText: "страницу Tracker в вашем аккаунте",
-      path: ["Вход", "Скачивание", "Распаковка", "Запуск", "Привязка", "Сканер", "Игра"],
+      path: ["Вход", "Скачивание", "Распаковка", "Запуск", "Привязка", "Файлы", "Игра"],
       signInCta: "Войдите или создайте аккаунт",
       signedIn: "Вы вошли: переходите к шагу 2.",
       started: "Скачивание началось. Теперь распакуйте zip: шаг 3 ↓",
@@ -801,7 +801,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "Распакуйте zip", text: "Откройте папку «Загрузки», щёлкните zip правой кнопкой мыши и выберите «Извлечь все…», затем «Извлечь». Откроется новая папка: в ней приложение.", hint: "Не открывайте приложение прямо из zip: оно не запустится или пожалуется на отсутствующий файл .dll. Всегда из распакованной папки." },
         { title: "Запустите приложение", text: "В распакованной папке откройте «OriginsMeta Tracker-win32-x64» и дважды щёлкните «OriginsMeta Tracker.exe» — файл со значком OriginsMeta. В первый раз Windows может показать синее предупреждение ниже.", hint: "«Неизвестный издатель» — это нормально: у приложения пока нет цифровой подписи. Нажмите «Подробнее», проверьте, что это «OriginsMeta Tracker.exe», затем «Выполнить в любом случае»." },
         { title: "Привяжите аккаунт", text: "Приложение откроется на экране «Link the app to your OriginsMeta account» (оно на английском). Откройте {link}, нажмите «Создать код», введите код в приложении и нажмите «Link».", hint: "Код действует 10 минут и срабатывает один раз: если он истёк, создайте новый. Используйте тот же аккаунт OriginsMeta, под которым вы вошли." },
-        { title: "Не выключайте сканер", text: "После привязки откроется короткое обучение («Next» или «Skip»). Затем приложение сообщит «The screen scanner is on»: нажмите «Got it». Сканер читает сыгранные карты из окна игры.", hint: "Нажали «Turn it off»? Включите его снова в Setup → Screen scanner: без него партии сохраняются только с результатом и колодой." },
+        { title: "Не выключайте файлы игры", text: "После привязки откроется короткое обучение («Next» или «Skip»), и приложение сообщит «The screen scanner is on»: нажмите «Got it». С Origins TCG 0.9 приложение само включает файлы игры (Setup → Game files (v0.9)): сыгранные карты, результат и колода приходят прямо из игры, а сканер остаётся в резерве.", hint: "В Setup → Game files (v0.9) должно быть написано «The game is writing them». Если там сказано, что они выключены, сыграйте партию: они заработают со следующей. С версией игры до 0.9 работает сканер, как всегда." },
         { title: "Сыграйте партию", text: "Откройте Origins TCG и играйте: через несколько секунд после окончания партия появится в приложении, а затем в вашем аккаунте. Deck tracker и оверлей для OBS находятся в разделе Setup приложения.", hint: "Не видите панели поверх игры? Играйте в оконном режиме или без рамки: в эксклюзивном полноэкранном режиме Windows их скрывает." },
       ],
       smartscreen: {
@@ -822,7 +822,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "Крестик X в окне приложения закрывает его. Чтобы оно продолжало работать, сверните его: его значок останется рядом с часами.",
           "Обновления устанавливаются автоматически: когда скачивается новая версия, дождитесь перезапуска приложения, прежде чем открывать игру.",
-          "Сканер экрана смотрит только на окно игры, и ни одно изображение не покидает ваш ПК: на сайт попадают только id карт.",
+          "С версией 0.9 карты приходят из файлов игры. Резервный сканер экрана смотрит только на окно игры, и ни одно изображение не покидает ваш ПК: на сайт попадают только id карт.",
         ],
         discord: "Всё ещё не получается? Спросите нас в Discord",
       },
@@ -834,7 +834,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "Ваши данные",
-      text: "Приложение читает только файлы и окно игры, и ни одно изображение не покидает ваш ПК. Оно работает только в связке с вашим аккаунтом OriginsMeta: на сайт попадают только данные партий и идентификаторы карт, никогда имена игроков. Вы можете отвязать его и удалить всё в своём аккаунте.",
+      text: "Приложение читает файлы и окно игры и записывает только небольшой файл, который включает журнал партии, предусмотренный Origins TCG (CompanionFiles.ini); ни одно изображение не покидает ваш ПК. Оно работает только в связке с вашим аккаунтом OriginsMeta: на сайт попадают только данные партий и идентификаторы карт, никогда имена игроков. Вы можете отвязать его и удалить всё в своём аккаунте.",
       link: "Политика конфиденциальности",
     },
     koin: {
@@ -873,8 +873,8 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     what: {
       title: "它能做什么",
       items: [
-        "在每场对局结束 15 秒后自动记录：结果、卡组、回合。它从不触碰游戏：只读取 Origins TCG 保存在你电脑上的文件，并且只看游戏窗口。",
-        "从屏幕上读取卡牌：你和对手每回合打出的卡牌，以及开局画面上对手的传说卡。",
+        "在每场对局结束 15 秒后自动记录：结果、卡组、回合。它从不修改游戏：读取 Origins TCG 保存在你电脑上的文件（从 0.9 起也包括对局记录），并且只看游戏窗口。",
+        "读取你和对手每回合打出的卡牌，以及对手的传说卡：在 0.9 中来自游戏写入的对局记录，之前则来自屏幕。",
         "Deck tracker：游戏旁的一个面板，显示你在游戏中选择的卡组，并实时更新你已打出的张数和对手揭示的卡牌。",
         "为主播提供游戏上方的叠加层和 OBS 来源：卡组、本次游戏时段和上一场对局。",
         "关联你的 OriginsMeta 账号后，它会把你的对局带到网站上：你的数据显示在你的账号里，所有人都能看到传说卡、卡组和卡牌的匿名胜率。",
@@ -900,7 +900,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
       intro: "大约五分钟。大多数人卡在第 3 步和第 4 步：每一步下方的提示框会告诉你该怎么做。",
       needs: "你需要：一台 Windows 10 或 11（64 位）电脑、从 Steam 安装的 Origins TCG，以及一个免费的 OriginsMeta 账号。",
       linkText: "你账号中的 Tracker 页面",
-      path: ["登录", "下载", "解压", "打开", "关联", "扫描", "开玩"],
+      path: ["登录", "下载", "解压", "打开", "关联", "文件", "开玩"],
       signInCta: "登录或创建账号",
       signedIn: "你已登录：请继续第 2 步。",
       started: "已开始下载。现在解压 zip：第 3 步 ↓",
@@ -913,7 +913,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         { title: "解压 zip", text: "打开“下载”文件夹，右键点击 zip 文件，选择“全部解压缩……”，然后点“提取”。会打开一个新文件夹：应用就在里面。", hint: "不要直接在 zip 里打开应用：它会无法启动，或者提示缺少某个 .dll 文件。请始终从解压后的文件夹中打开它。" },
         { title: "打开应用", text: "在解压后的文件夹中打开“OriginsMeta Tracker-win32-x64”，双击带有 OriginsMeta 图标的“OriginsMeta Tracker.exe”。第一次打开时，Windows 可能会显示下面的蓝色警告。", hint: "出现“未知发布者”是正常的：应用暂时还没有数字签名。点击“更多信息”，确认应用是“OriginsMeta Tracker.exe”，然后点“仍要运行”。" },
         { title: "关联你的账号", text: "应用打开后显示“Link the app to your OriginsMeta account”（英文界面）。打开{link}，按“生成代码”，在应用中输入代码，然后按“Link”。", hint: "代码有效期 10 分钟，只能使用一次：如果过期了，请重新生成一个。请使用你登录网站时所用的同一个 OriginsMeta 账号。" },
-        { title: "保持扫描器开启", text: "关联后会打开一个简短的教程（“Next”或“Skip”）。然后应用会提示“The screen scanner is on”：按“Got it”。扫描器会从游戏窗口读取打出的卡牌。", hint: "按了“Turn it off”？请在 Setup → Screen scanner 中重新打开：没有它，对局只会保存结果和卡组，不会记录打出的卡牌。" },
+        { title: "保持游戏文件开启", text: "关联后会打开一个简短的教程（“Next”或“Skip”），然后应用会提示“The screen scanner is on”：按“Got it”。在 Origins TCG 0.9 中，应用会自动开启游戏文件（Setup → Game files (v0.9)）：打出的卡牌、结果和卡组直接来自游戏本身，扫描器则作为备用。", hint: "在 Setup → Game files (v0.9) 中应显示“The game is writing them”。如果显示文件已关闭，请打一场对局：从下一场开始生效。如果游戏版本早于 0.9，则照常由扫描器工作。" },
         { title: "打一场对局", text: "打开 Origins TCG 开始游戏：对局结束几秒后，它就会出现在应用里，随后出现在你的账号中。Deck tracker 和 OBS 叠加层在应用的 Setup 里。", hint: "看不到游戏上方的面板？请使用窗口模式或无边框窗口模式：在独占全屏模式下，Windows 会把这些面板隐藏起来。" },
       ],
       smartscreen: {
@@ -934,7 +934,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
         items: [
           "点击应用窗口上的 X 会关闭应用。要让它继续运行，请将其最小化：它的图标会留在时钟旁边。",
           "更新是自动的：新版本正在下载时，请等应用重启后再打开游戏。",
-          "屏幕扫描器只看游戏窗口，任何图像都不会离开你的电脑：只有卡牌 id 会发送到网站。",
+          "从 0.9 开始，卡牌来自游戏文件。作为备用的屏幕扫描器只看游戏窗口，任何图像都不会离开你的电脑：只有卡牌 id 会发送到网站。",
         ],
         discord: "还是卡住了？来 Discord 问我们",
       },
@@ -946,7 +946,7 @@ export const analyticsLabels: Record<Locale, AnalyticsLabels> = {
     },
     privacy: {
       title: "你的数据",
-      text: "应用只读取游戏的文件和窗口，任何图像都不会离开你的电脑。它只有关联你的 OriginsMeta 账号后才会工作：只有对局数据和卡牌标识符会发送到网站，从不包含玩家名称。你可以在账号中解除关联并删除所有数据。",
+      text: "应用读取游戏的文件和窗口，只写入开启 Origins TCG 所提供的对局记录的那个小文件（CompanionFiles.ini）；任何图像都不会离开你的电脑。它只有关联你的 OriginsMeta 账号后才会工作：只有对局数据和卡牌标识符会发送到网站，从不包含玩家名称。你可以在账号中解除关联并删除所有数据。",
       link: "隐私政策",
     },
     koin: {
