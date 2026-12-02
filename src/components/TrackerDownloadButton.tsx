@@ -48,8 +48,8 @@ export function TrackerDownloadButton({
   href: string;
   label: string;
   signInLabel: string;
-  /** twitch: il passo 1 della pagina /twitch (12/11/2026) */
-  placement: "top" | "install" | "twitch";
+  /** twitch: il passo 1 della pagina /twitch (12/11/2026); tracker2: la testata della pagina /tracker-2 (03/12/2026) */
+  placement: "top" | "install" | "twitch" | "tracker2";
   /** il passo dopo il download: id dell'elemento a cui scorrere e la riga da mostrare */
   next?: { id: string; label: string };
 }) {

@@ -14,6 +14,68 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "originsmeta-tracker-2-0": {
+    title: "OriginsMeta Tracker 2.0 随 Origins TCG 0.9 推出：对局中的每一张牌，实时呈现，也能上 Twitch",
+    metaTitle: "OriginsMeta Tracker 2.0：适配 Origins TCG 0.9",
+    description:
+      "OriginsMeta Tracker 2.0 随 Origins TCG 0.9 推出：记录双方打出的每一张牌，墓地精确无误，法力和屏障的生命实时显示，还为主播带来了新功能。下面介绍它能为玩家和主播做些什么、已安装的用户如何自动更新，以及新用户如何免费获取。",
+    summary:
+      "OriginsMeta Tracker 2.0 是我们为 Origins TCG 打造的免费 Windows 应用，与游戏的 0.9 版本同时推出。它会自动记录每一局对局，包括你和对手打出的每一张牌（法术也不例外），准确记录双方墓地，并实时显示回合、法力和屏障的生命：在游戏画面上方、在 OBS 里，也在 Twitch 扩展里。如果你已经装了它，它会自动更新。",
+    highlights: [
+      { label: "每一局，逐张记录", text: "你和对手打出的所有牌，法术也包括在内", anchor: "mei-yi-ju" },
+      { label: "实时 Deck tracker", text: "剩余、抽到和打出的牌，精确的墓地，法力和屏障", anchor: "shi-shi-ka-zu" },
+      { label: "为主播准备", text: "游戏风格的面板，可用于 OBS 和 Twitch 扩展", anchor: "zhu-bo" },
+      { label: "更轻快", text: "搭配 Origins TCG 0.9，对电脑的负担更小", anchor: "geng-qing" },
+      { label: "如何获取", text: "已安装的会自动更新；新用户可免费下载", anchor: "ru-he-huo-qu" },
+    ],
+    body: `## 简而言之 {#jian-er-yan-zhi}
+
+OriginsMeta Tracker 2.0 与 Origins TCG 的 0.9 版本同时推出。这是我们的 Windows 应用自向所有人开放以来最大的一次更新：对局记录更精确，Deck tracker 会跟踪每一张牌，面板换上了游戏的风格，还为直播的玩家带来了新功能。只要有 OriginsMeta 账号就能免费使用；如果你已经装了 Tracker，它会自动更新。它能做的一切都在 [OriginsMeta Tracker 2.0 页面](/zh-cn/tracker-2)上。
+
+## 每一局，逐张记录 {#mei-yi-ju}
+
+每局对局结束时，Tracker 会自动把它记录下来：胜负、卡组、是否为排位赛、对手的传奇卡牌，以及每个回合你和对手打出的牌。搭配 0.9，它比以前更精确：每一张牌，包括法术，以及是谁打出的。
+
+- **调度**：你换掉的牌会离开手牌，卡组里剩余牌的数量始终准确。
+- **胜率**：你的对局也会进入 [Analytics](/zh-cn/analytics) 的匿名胜率统计，包括传奇卡牌、卡组和卡牌，只有总数，绝不显示是谁打的。
+
+## 什么都不漏的实时 Deck tracker {#shi-shi-ka-zu}
+
+对局中，游戏画面上方的面板会实时跟踪：
+
+- 你卡组里剩下的牌、抽到的牌和打出的牌；
+- 对手已经展示的牌；
+- 双方墓地，准确无误，包括重新回到场上的牌；
+- 回合、法力和屏障的生命；
+- 地点，以及它们的名称和文字。
+
+## 为主播准备 {#zhu-bo}
+
+面板现在采用游戏的风格：详情卡牌的样子和你在 Origins TCG 里看到的一样，使用游戏的字体和配色。同样的面板也可以用在 OBS 和 Twitch 扩展里。
+
+装上扩展后，观众把鼠标移到场上的卡牌上就能阅读，还可以打开你的卡组，查看对手已经展示的牌，地点也包括在内。如果你不想让观众看到你的手牌，在应用里打开 **Hide my hand from viewers**（对观众隐藏我的手牌）。想一步一步设置 Tracker 和扩展，请看 [你的 Twitch 直播布局](/zh-cn/twitch)。
+
+## 对电脑更轻快 {#geng-qing}
+
+搭配 Origins TCG 0.9，Tracker 对电脑的负担更小。即使你的游戏还没有更新，Tracker 也照样能用。
+
+## 如何获取 {#ru-he-huo-qu}
+
+如果你已经装了 OriginsMeta Tracker，它会自动更新到 2.0：它提示时，请在更新期间关闭游戏。如果你还没有装，请用你的 OriginsMeta 账号在 [Tracker 页面](/zh-cn/tracker)下载：完全免费，支持 Windows 10 和 11（64 位）。[安装指南](/zh-cn/tracker#an-zhuang)会一步一步带你完成。
+
+## 它不会做的事 {#bu-hui-zuo-de-shi}
+
+- 不记录友谊赛，也不记录与机器人的对局：练习、首领战和教程都不算在内。
+- 绝不显示玩家名字或对手的段位，也绝不说明对手是不是机器人。
+- 绝不修改游戏。
+
+非官方粉丝网站，与 Koin Games 无关联。`,
+    faq: [
+      { q: "需要重新下载 OriginsMeta Tracker 2.0 吗？", a: "不需要：如果你已经装了 OriginsMeta Tracker，它会自动更新到 2.0；应用提示时请关闭游戏。新用户可以用免费的 OriginsMeta 账号在 Tracker 页面下载。" },
+      { q: "游戏更新到 0.9 之前，OriginsMeta Tracker 2.0 能用吗？", a: "能：即使 Origins TCG 还没有更新，它也能用。搭配游戏的 0.9 版本，它会记录对局中的每一张牌，包括法术，以及是谁打出的。" },
+      { q: "用 OriginsMeta 的 Twitch 扩展，观众能看到我的手牌吗？", a: "只有你愿意时才能：在应用里打开 Hide my hand from viewers，观众就看不到你手里的牌。" },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
     metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",

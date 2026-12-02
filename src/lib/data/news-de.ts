@@ -9,6 +9,68 @@ import type { NewsCopy } from "./news-fr";
  * docs/tedesco.md; controlli in newsMeta.test.ts (lunghezze, link con /de/, ancore, paragrafo "Update vom …").
  */
 export const deText: Record<string, NewsCopy> = {
+  "originsmeta-tracker-2-0": {
+    title: "OriginsMeta Tracker 2.0 kommt mit Origins TCG 0.9: jede Karte des Matches, live und auf Twitch",
+    metaTitle: "OriginsMeta Tracker 2.0 für Origins TCG 0.9",
+    description:
+      "OriginsMeta Tracker 2.0 kommt mit Origins TCG 0.9: jede Karte beider Spieler, exakte Friedhöfe, Mana und Barrieren live und Neues für alle, die streamen.",
+    summary:
+      "OriginsMeta Tracker 2.0, unsere kostenlose Windows-App für Origins TCG, erscheint zusammen mit Version 0.9 des Spiels. Sie erfasst jedes Match von selbst mit allen Karten, die du und dein Gegner gespielt habt, Zauber eingeschlossen, hält beide Friedhöfe exakt und zeigt Runde, Mana und das Leben der Barrieren live: über dem Spiel, in OBS und in der Twitch-Erweiterung. Wenn du sie schon hast, aktualisiert sie sich von selbst.",
+    highlights: [
+      { label: "Jedes Match, Karte für Karte", text: "alle Karten, die du und dein Gegner gespielt habt, Zauber eingeschlossen", anchor: "jedes-match" },
+      { label: "Der Deck tracker live", text: "übrige, gezogene und gespielte Karten, exakte Friedhöfe, Mana und Barrieren", anchor: "deck-tracker" },
+      { label: "Für Streamer", text: "Panels im Stil des Spiels, in OBS und in der Twitch-Erweiterung", anchor: "streamer" },
+      { label: "Leichter", text: "weniger Last für deinen PC mit Origins TCG 0.9", anchor: "leichter" },
+      { label: "So bekommst du ihn", text: "er aktualisiert sich selbst; Neue laden ihn kostenlos herunter", anchor: "so-bekommst-du-ihn" },
+    ],
+    body: `## Kurz gesagt {#kurz-gesagt}
+
+OriginsMeta Tracker 2.0 erscheint zusammen mit Version 0.9 von Origins TCG. Es ist das größte Update unserer Windows-App, seit sie für alle offen ist: genauer erfasste Matches, ein Deck tracker, der jede Karte verfolgt, Panels im Stil des Spiels und Neues für alle, die streamen. Er ist mit einem OriginsMeta-Konto kostenlos, und wenn du den Tracker schon hast, aktualisiert er sich von selbst. Alles, was er kann, steht auf der [Seite von OriginsMeta Tracker 2.0](/de/tracker-2).
+
+## Jedes Match, Karte für Karte {#jedes-match}
+
+Am Ende jedes Matches erfasst der Tracker es von selbst: Ergebnis, Deck, ob es ein Ranglisten-Match war, die Legendäre deines Gegners und, Runde für Runde, die Karten, die du und dein Gegner gespielt habt. Mit 0.9 ist er genauer als vorher: jede Karte, Zauber eingeschlossen, mit dem Spieler, der sie gespielt hat.
+
+- **Mulligan**: Die Karten, die du zurücklegst, verlassen deine Hand, und die Zahl der Karten, die noch in deinem Deck sind, bleibt richtig.
+- **Win-Rates**: Deine Matches fließen auch in die anonymen Win-Rates von [Analytics](/de/analytics) ein, Legendäre, Decks und Karten, nur Summen und nie, wer gespielt hat.
+
+## Ein Live-Deck-Tracker, dem nichts entgeht {#deck-tracker}
+
+Während des Matches verfolgen die Panels über dem Spiel:
+
+- die Karten, die noch in deinem Deck sind, die du gezogen und die du gespielt hast;
+- die Karten, die dein Gegner aufgedeckt hat;
+- beide Friedhöfe, exakt, auch mit den Karten, die zurück ins Spiel kommen;
+- die Runde, das Mana und das Leben der Barrieren;
+- die Orte, mit Namen und Text.
+
+## Für Streamer {#streamer}
+
+Die Panels haben jetzt den Stil des Spiels: die Detailkarte so gezeichnet, wie du sie in Origins TCG siehst, mit den Schriften und Farben des Spiels. Dieselben Panels kommen in OBS und in die Twitch-Erweiterung.
+
+Mit der Erweiterung fahren deine Zuschauer mit der Maus über die Karten auf dem Spielfeld und lesen sie, öffnen dein Deck und sehen, was dein Gegner aufgedeckt hat, Orte eingeschlossen. Wenn sie deine Hand lieber nicht sehen sollen, schalte in der App **Hide my hand from viewers** („meine Hand vor Zuschauern verbergen“) ein. Tracker und Erweiterung richtest du Schritt für Schritt mit [deinem Twitch-Layout](/de/twitch) ein.
+
+## Leichter für deinen PC {#leichter}
+
+Mit Origins TCG 0.9 belastet der Tracker deinen PC weniger. Und wenn dein Spiel noch nicht aktualisiert ist, funktioniert der Tracker trotzdem.
+
+## So bekommst du ihn {#so-bekommst-du-ihn}
+
+Wenn du OriginsMeta Tracker schon hast, aktualisiert er sich von selbst auf 2.0: Wenn er dich darum bittet, schließ das Spiel, solange er sich aktualisiert. Wenn du ihn noch nicht hast, lade ihn mit deinem OriginsMeta-Konto auf der [Tracker-Seite](/de/tracker) herunter: Er ist kostenlos und läuft unter Windows 10 und 11 (64 Bit). Die [Installationsanleitung](/de/tracker#installation) führt dich Schritt für Schritt.
+
+## Was er nicht tut {#was-er-nicht-tut}
+
+- Er erfasst keine Freundschaftsspiele und keine Matches gegen Bots: Training, Bosse und Tutorial bleiben draußen.
+- Er zeigt nie Namen von Spielern oder den Rang deines Gegners und sagt nie, ob dein Gegner ein Bot ist.
+- Er verändert das Spiel nie.
+
+OriginsMeta ist eine inoffizielle Fanseite und nicht mit Koin Games verbunden.`,
+    faq: [
+      { q: "Muss ich OriginsMeta Tracker 2.0 neu herunterladen?", a: "Nein: Wenn du OriginsMeta Tracker schon hast, aktualisiert er sich von selbst auf 2.0; schließ das Spiel, wenn die App dich darum bittet. Neue laden ihn mit einem kostenlosen OriginsMeta-Konto auf der Tracker-Seite herunter." },
+      { q: "Funktioniert OriginsMeta Tracker 2.0, bevor mein Spiel auf 0.9 ist?", a: "Ja: Er funktioniert auch, wenn Origins TCG noch nicht aktualisiert ist. Mit Version 0.9 des Spiels erfasst er jede Karte des Matches, Zauber eingeschlossen, mit dem Spieler, der sie gespielt hat." },
+      { q: "Sehen Zuschauer mit der Twitch-Erweiterung von OriginsMeta meine Hand?", a: "Nur wenn du willst: Schalte in der App Hide my hand from viewers ein, dann sehen deine Zuschauer die Karten auf deiner Hand nicht." },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1 gewinnt den Harvest Bowl von Origins TCG mit Legion of the Dead, von Setzplatz 8 aus",
     metaTitle: "Baine1 gewinnt den Harvest Bowl von Origins TCG",

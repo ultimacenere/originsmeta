@@ -36,6 +36,7 @@ import { videoLabels } from "@/lib/videoLabels";
 import { CreatorVideoRail, type RailVideo } from "@/components/CreatorVideoRail";
 import { kickstarterPromoActive, kickstarterSliderPinned } from "@/lib/kickstarter";
 import { SHOP_URL, shopSlideLabels } from "@/lib/shopSlide";
+import { TRACKER2_PATH, TRACKER2_SLIDE_IMAGE, tracker2SlideLabels } from "@/lib/tracker2Slide";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 import { KickstarterBar } from "@/components/KickstarterBar";
@@ -288,6 +289,9 @@ export default async function Home({ params }: { params: LocaleParams }) {
   // OmniMeta Shop (28/11/2026): sito a parte, acquisti non ancora aperti (testi e immagine in src/lib/shopSlide.ts)
   const shop = shopSlideLabels[locale];
   const shopSlide: Slide = { src: "/media/omnimeta-shop-slide.webp", ...shop, href: SHOP_URL, outbound: true, ownImage: true, event: "shop_click" };
+  // OriginsMeta Tracker 2.0 (03/12/2026, esce con la versione 0.9 del gioco): prima slide, anche con lo slider ridotto qui
+  // sotto; verso la pagina dedicata. Immagine e testi in src/lib/tracker2Slide.ts, composizione nostra con le illustrazioni delle carte di Koin: resta il credito "Immagini ufficiali © Koin Games".
+  const tracker2Slide: Slide = { src: TRACKER2_SLIDE_IMAGE, ...tracker2SlideLabels[locale], href: href(locale, TRACKER2_PATH) };
   const hs = harvestStatsLabels[locale].slide;
   const harvestSlide: Slide = { src: "/media/news-harvest-bowl-final-day.webp", alt: hs.alt, kicker: hs.kicker, title: hs.title, text: hs.text, cta: hs.cta, href: href(locale, "/analytics/harvest-bowl") };
   const allSlides: Slide[] = [
@@ -300,6 +304,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
     // pagina delle statistiche"): le statistiche dell'Harvest Bowl, /analytics/harvest-bowl. Immagine: la copertina della news
     // sulla giornata finale. Dal 26/10 al 30/11/2026 qui c'era la slide del Kickstarter della Alpha Edition (keyart-goldi,
     // verso /kickstarter); la barra del Kickstarter sotto lo slider resta finché dura la promozione.
+    tracker2Slide,
     harvestSlide,
     shopSlide,
     // Prima slide dal 12/10/2026 al 26/10/2026: OriginsMeta Tracker 0.4.0 per tutti, verso la pagina dell'app. Immagine: uno screenshot
@@ -315,9 +320,9 @@ export default async function Home({ params }: { params: LocaleParams }) {
     { src: "/media/ls-real-collecting.webp", ...sl.realCollecting, href: href(locale, "/guides/collector-economy") },
     { src: "/media/ls-collect-them-all.webp", ...sl.collectAll, href: href(locale, "/cards") },
   ];
-  // Finché dura la promozione della Alpha lo slider gira su due slide: dal 30/11/2026 le statistiche dell'Harvest Bowl (al posto
-  // della Alpha) e lo shop; dopo, tutte
-  const slides = sliderPinned ? allSlides.filter((s) => s === harvestSlide || s === shopSlide) : allSlides;
+  // Finché dura la promozione della Alpha lo slider gira su poche slide: dal 03/12/2026 OriginsMeta Tracker 2.0 per prima, dal
+  // 30/11/2026 le statistiche dell'Harvest Bowl (al posto della Alpha) e lo shop; dopo, tutte
+  const slides = sliderPinned ? allSlides.filter((s) => s === tracker2Slide || s === harvestSlide || s === shopSlide) : allSlides;
   /* Le tre mosse che fanno crescere il sito: un verbo, una riga, un link (UX-1 del 21/09/2026) */
   const moves = [
     { id: "build", ...mv.build, cta: d.home.decksCta, to: "/deck-builder" },

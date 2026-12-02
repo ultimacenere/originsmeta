@@ -6,6 +6,7 @@ import { href, type Locale } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
 import { TRACKER_DOWNLOAD_FILE, analyticsLabels, trackerDownloadHref, trackerInstallHref } from "@/lib/analyticsLabels";
 import { TrackerDownloadButton, TrackerSignInStep } from "@/components/TrackerDownloadButton";
+import { TRACKER2_PATH, tracker2Labels } from "@/lib/tracker2Labels";
 import { ORIGINSMETA_DISCORD } from "@/lib/discord";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { ANALYTICS_PUBLIC } from "@/lib/community/badges";
@@ -123,6 +124,7 @@ export default async function TrackerPage({ params }: { params: LocaleParams }) 
   const { locale } = await resolveLocale(params);
   await requireAnalyticsAccess();
   const x = analyticsLabels[locale];
+  const t2 = tracker2Labels[locale].fromTracker;
   const shot = SHOT_LOCALE[locale];
   const path = href(locale, "/tracker");
   const install = x.install;
@@ -147,6 +149,12 @@ export default async function TrackerPage({ params }: { params: LocaleParams }) 
           ]),
         ]}
       />
+      {/* 03/12/2026: in cima, la pagina di OriginsMeta Tracker 2.0 (testi in tracker2Labels.ts, `fromTracker`) */}
+      <Link href={href(locale, TRACKER2_PATH)} className="card-night mb-10 flex max-w-3xl flex-wrap items-baseline gap-x-4 gap-y-1 p-4 hover:border-mint sm:p-5">
+        <span className="t-item text-sky">{t2.title}</span>
+        <span className="text-pale">{t2.text}</span>
+        <span className="link-mint font-bold">{t2.link}</span>
+      </Link>
       <header className="max-w-3xl">
         <p className="kicker text-mint">{x.kicker}</p>
         <h1 className="t-page mt-2">{x.h1}</h1>

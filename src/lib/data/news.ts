@@ -200,6 +200,208 @@ function withTranslations(item: RawNews): NewsItem {
 
 const raw: RawNews[] = [
   {
+    // OriginsMeta Tracker 2.0 (03/12/2026): l'app esce insieme alla versione 0.9 di Origins TCG. Novità del sito ("site"),
+    // come le Upgrade Meta del Tracker (upgrade-meta-1012, -1013). Regola di Pierluigi del 03/12: dire che cosa fa per chi
+    // gioca e per chi trasmette, MAI come funziona (niente file del gioco, registri, API, schermo o nomi di file: "non
+    // spieghiamo un cazzo che ci copiano subito"). Fatti dalla scheda della sessione del 03/12 (verità del codice di
+    // tracker/): registrazione a fine partita con le carte dei due giocatori round per round, magie comprese, mulligan,
+    // Deck tracker con cimiteri esatti, round, mana e vita delle torri, luoghi, pannelli nello stile del gioco, estensione
+    // Twitch con "Hide my hand from viewers", più leggero con la 0.9, aggiornamento da solo dalla 0.5.x, niente amichevoli né
+    // bot, mai nomi né rank. Niente data della 0.9 (Koin non l'ha annunciata con precisione) e niente permesso di Koin sulla
+    // grafica (non dichiarato in pubblico). Copertina nostra con tre carte del gioco disegnate dal modello del sito (`news-tracker-2-0.webp`; illustrazioni di Koin come
+    // contenuto). Pagina dedicata /tracker-2, download e guida su /tracker.
+    slug: "originsmeta-tracker-2-0",
+    image: "/media/news-tracker-2-0.webp",
+    guides: ["streaming-tools", "play-the-demo"],
+    date: "2026-12-03", // DATA: si aggiorna il giorno dell'uscita della 0.9
+    title: n(
+      "OriginsMeta Tracker 2.0 arrives with Origins TCG 0.9: every card of the match, live and on Twitch",
+      "OriginsMeta Tracker 2.0 esce con Origins TCG 0.9: ogni carta della partita, dal vivo e su Twitch",
+      "OriginsMeta Tracker 2.0 llega con Origins TCG 0.9: cada carta de la partida, en vivo y en Twitch",
+    ),
+    metaTitle: n("OriginsMeta Tracker 2.0 for Origins TCG 0.9", "OriginsMeta Tracker 2.0 per Origins TCG 0.9", "OriginsMeta Tracker 2.0 para Origins TCG 0.9"),
+    description: n(
+      "OriginsMeta Tracker 2.0 arrives with Origins TCG 0.9: every card played by both players, exact graveyards, live mana and barriers, and more for streamers.",
+      "OriginsMeta Tracker 2.0 esce con Origins TCG 0.9: ogni carta giocata dai due giocatori, cimiteri esatti, mana e barriere dal vivo e novità per chi trasmette.",
+      "OriginsMeta Tracker 2.0 llega con Origins TCG 0.9: cada carta jugada por los dos jugadores, cementerios exactos, maná y barreras en vivo y más para streamers.",
+    ),
+    summary: n(
+      "OriginsMeta Tracker 2.0, our free Windows app for Origins TCG, comes out together with version 0.9 of the game. It records every match on its own with each card played by you and your opponent, spells included, keeps both graveyards exact and shows round, mana and tower health live: over the game, in OBS and in the Twitch extension. If you already have it, it updates itself.",
+      "OriginsMeta Tracker 2.0, la nostra app gratuita per Windows dedicata a Origins TCG, esce insieme alla versione 0.9 del gioco. Registra da sola ogni partita con tutte le carte giocate da te e dall'avversario, magie comprese, tiene esatti i due cimiteri e mostra round, mana e vita delle barriere dal vivo: sopra il gioco, su OBS e nell'estensione Twitch. Se ce l'hai già, si aggiorna da sola.",
+      "OriginsMeta Tracker 2.0, nuestra app gratuita para Windows dedicada a Origins TCG, sale junto con la versión 0.9 del juego. Registra sola cada partida con todas las cartas que jugaron tú y tu rival, hechizos incluidos, lleva exactos los dos cementerios y muestra ronda, maná y vida de las barreras en vivo: sobre el juego, en OBS y en la extensión de Twitch. Si ya la tienes, se actualiza sola.",
+    ),
+    highlights: {
+      en: [
+        { label: "Every match, card by card", text: "each card played by you and your opponent, spells included", anchor: "every-match" },
+        { label: "A live deck tracker", text: "cards left, drawn and played, exact graveyards, mana and barriers", anchor: "deck-tracker" },
+        { label: "For streamers", text: "panels in the style of the game, in OBS and in the Twitch extension", anchor: "streamers" },
+        { label: "Lighter", text: "less weight on your PC with Origins TCG 0.9", anchor: "lighter" },
+        { label: "How to get it", text: "it updates itself; new players download it for free", anchor: "get-it" },
+      ],
+      it: [
+        { label: "Ogni partita, carta per carta", text: "tutte le carte giocate da te e dall'avversario, magie comprese", anchor: "ogni-partita" },
+        { label: "Il Deck tracker dal vivo", text: "carte rimaste, pescate e giocate, cimiteri esatti, mana e barriere", anchor: "deck-tracker" },
+        { label: "Per chi trasmette", text: "pannelli nello stile del gioco, su OBS e nell'estensione Twitch", anchor: "chi-trasmette" },
+        { label: "Più leggero", text: "pesa meno sul tuo PC con Origins TCG 0.9", anchor: "piu-leggero" },
+        { label: "Come averlo", text: "si aggiorna da solo; chi è nuovo lo scarica gratis", anchor: "come-averlo" },
+      ],
+      es: [
+        { label: "Cada partida, carta a carta", text: "todas las cartas que jugaron tú y tu rival, hechizos incluidos", anchor: "cada-partida" },
+        { label: "El Deck tracker en vivo", text: "cartas restantes, robadas y jugadas, cementerios exactos, maná y barreras", anchor: "deck-tracker" },
+        { label: "Para streamers", text: "paneles con el estilo del juego, en OBS y en la extensión de Twitch", anchor: "streamers" },
+        { label: "Más ligero", text: "pesa menos en tu PC con Origins TCG 0.9", anchor: "mas-ligero" },
+        { label: "Cómo conseguirlo", text: "se actualiza solo; si eres nuevo, lo descargas gratis", anchor: "como-conseguirlo" },
+      ],
+    },
+    body: n(
+      `## In short {#in-short}
+
+OriginsMeta Tracker 2.0 is out together with version 0.9 of Origins TCG. It's the biggest update of our Windows app since it opened to everyone: more precise match records, a deck tracker that follows every card, panels in the style of the game and more for anyone who streams. It's free with an OriginsMeta account, and if you already have the Tracker it updates itself. Everything it does is on the [OriginsMeta Tracker 2.0 page](/en/tracker-2).
+
+## Every match, card by card {#every-match}
+
+At the end of each match the Tracker records it on its own: result, deck, whether it was ranked, your opponent's Legendary and, round by round, the cards played by you and by your opponent. With 0.9 it's more precise than before: every card, spells included, with who played it.
+
+- **Mulligan**: the cards you send back leave your hand, and the count of the cards left in your deck stays right.
+- **Win rates**: your matches also go into the anonymous win rates in [Analytics](/en/analytics), Legendaries, decks and cards, only totals and never who played.
+
+## A live deck tracker that misses nothing {#deck-tracker}
+
+During the match the panels above the game follow:
+
+- the cards left in your deck, the ones you drew and the ones you played;
+- the cards your opponent revealed;
+- both graveyards, exact, including the cards that come back into play;
+- the round, the mana and the health of the barriers;
+- the locations, with their name and text.
+
+## For streamers {#streamers}
+
+The panels now look like the game: card details drawn as you see them in Origins TCG, with the game's fonts and colors. The same panels go in OBS and in the Twitch extension.
+
+With the extension your viewers hover the cards on the board to read them, open your deck and see what your opponent has revealed, locations included. If you'd rather they didn't see your hand, turn on **Hide my hand from viewers** in the app. To set up the Tracker and the extension step by step, follow [your Twitch layout](/en/twitch).
+
+## Lighter on your PC {#lighter}
+
+With Origins TCG 0.9 the Tracker weighs less on your PC. And if your game isn't updated yet, the Tracker works anyway.
+
+## How to get it {#get-it}
+
+If you already have OriginsMeta Tracker, it updates itself to 2.0: when it asks, close the game while it updates. If you don't have it yet, download it from the [Tracker page](/en/tracker) with your OriginsMeta account: it's free and runs on Windows 10 and 11 (64-bit). The [installation guide](/en/tracker#install) takes you through every step.
+
+## What it doesn't do {#limits}
+
+- It doesn't record friendly matches or matches against bots: practice, bosses and tutorial stay out.
+- It never shows players' names or your opponent's rank, and never says whether your opponent is a bot.
+- It never modifies the game.
+
+OriginsMeta is an unofficial fan site, not affiliated with Koin Games.`,
+      `## In breve {#in-breve}
+
+OriginsMeta Tracker 2.0 esce insieme alla versione 0.9 di Origins TCG. È l'aggiornamento più grande della nostra app per Windows da quando è aperta a tutti: partite registrate con più precisione, un Deck tracker che segue ogni carta, pannelli nello stile del gioco e novità per chi trasmette. È gratis con un account OriginsMeta e, se il Tracker ce l'hai già, si aggiorna da solo. Tutto quello che fa è nella [pagina di OriginsMeta Tracker 2.0](/it/tracker-2).
+
+## Ogni partita, carta per carta {#ogni-partita}
+
+Alla fine di ogni partita il Tracker la registra da solo: esito, mazzo, se era una classificata, la Leggendaria dell'avversario e, round per round, le carte giocate da te e dall'avversario. Con la 0.9 è più preciso di prima: ogni carta, magie comprese, con chi l'ha giocata.
+
+- **Mulligan**: le carte che rimandi escono dalla mano, e il conto delle carte rimaste nel mazzo resta giusto.
+- **Win rate**: le tue partite entrano anche nei win rate anonimi di [Analytics](/it/analytics), Leggendarie, mazzi e carte, solo totali e mai chi ha giocato.
+
+## Un Deck tracker dal vivo che non perde niente {#deck-tracker}
+
+Durante la partita i pannelli sopra il gioco seguono:
+
+- le carte rimaste nel tuo mazzo, quelle pescate e quelle giocate;
+- le carte che l'avversario ha rivelato;
+- i due cimiteri, esatti, con le carte che tornano in campo;
+- il round, il mana e la vita delle barriere;
+- i luoghi, con nome e testo.
+
+## Per chi trasmette {#chi-trasmette}
+
+I pannelli ora hanno lo stile del gioco: la carta di dettaglio disegnata come la vedi in Origins TCG, con i font e i colori del gioco. Gli stessi pannelli vanno su OBS e nell'estensione Twitch.
+
+Con l'estensione chi ti guarda passa il mouse sulle carte del tabellone e le legge, apre il tuo mazzo e vede quello che l'avversario ha rivelato, luoghi compresi. Se preferisci che non veda la tua mano, accendi **Nascondi la mia mano agli spettatori** nell'app. Per preparare Tracker ed estensione passo per passo segui [il tuo layout di Twitch](/it/twitch).
+
+## Più leggero sul tuo PC {#piu-leggero}
+
+Con Origins TCG 0.9 il Tracker pesa meno sul tuo PC. E se il gioco non è ancora aggiornato, il Tracker funziona lo stesso.
+
+## Come averlo {#come-averlo}
+
+Se OriginsMeta Tracker ce l'hai già, si aggiorna da solo alla 2.0: quando te lo chiede, chiudi il gioco mentre si aggiorna. Se non ce l'hai ancora, scaricalo dalla [pagina Tracker](/it/tracker) con il tuo account OriginsMeta: è gratis e funziona su Windows 10 e 11 (64 bit). La [guida all'installazione](/it/tracker#installazione) ti accompagna passo per passo.
+
+## Che cosa non fa {#cosa-non-fa}
+
+- Non registra le amichevoli né le partite contro i bot: allenamento, boss e tutorial restano fuori.
+- Non mostra mai i nomi dei giocatori né il rank dell'avversario, e non dice mai se l'avversario è un bot.
+- Non modifica mai il gioco.
+
+OriginsMeta è un sito fan non ufficiale, non affiliato a Koin Games.`,
+      `## En breve {#en-breve}
+
+OriginsMeta Tracker 2.0 sale junto con la versión 0.9 de Origins TCG. Es la mayor actualización de nuestra app para Windows desde que está abierta a todos: partidas registradas con más precisión, un Deck tracker que sigue cada carta, paneles con el estilo del juego y novedades para quien hace streaming. Es gratis con una cuenta de OriginsMeta y, si ya tienes el Tracker, se actualiza solo. Todo lo que hace está en la [página de OriginsMeta Tracker 2.0](/es/tracker-2).
+
+## Cada partida, carta a carta {#cada-partida}
+
+Al final de cada partida, el Tracker la registra solo: resultado, mazo, si era clasificatoria, la Legendaria de tu rival y, ronda a ronda, las cartas que jugaron tú y tu rival. Con la 0.9 es más preciso que antes: cada carta, hechizos incluidos, con quién la jugó.
+
+- **Mulligan**: las cartas que devuelves salen de tu mano, y la cuenta de las cartas que quedan en tu mazo sigue siendo correcta.
+- **Win rate**: tus partidas también entran en el win rate anónimo de [Analytics](/es/analytics), Legendarias, mazos y cartas, solo totales y nunca quién jugó.
+
+## Un Deck tracker en vivo que no se pierde nada {#deck-tracker}
+
+Durante la partida, los paneles sobre el juego siguen:
+
+- las cartas que quedan en tu mazo, las que robaste y las que jugaste;
+- las cartas que reveló tu rival;
+- los dos cementerios, exactos, con las cartas que vuelven al juego;
+- la ronda, el maná y la vida de las barreras;
+- las ubicaciones, con su nombre y su texto.
+
+## Para streamers {#streamers}
+
+Los paneles ahora tienen el estilo del juego: la carta de detalle dibujada como la ves en Origins TCG, con las fuentes y los colores del juego. Los mismos paneles van en OBS y en la extensión de Twitch.
+
+Con la extensión, quien te ve pasa el ratón por las cartas del tablero y las lee, abre tu mazo y ve lo que reveló tu rival, ubicaciones incluidas. Si prefieres que no vea tu mano, activa **Ocultar mi mano a los espectadores** en la app. Para preparar el Tracker y la extensión paso a paso, sigue [tu layout de Twitch](/es/twitch).
+
+## Más ligero en tu PC {#mas-ligero}
+
+Con Origins TCG 0.9 el Tracker pesa menos en tu PC. Y si tu juego todavía no está actualizado, el Tracker funciona igual.
+
+## Cómo conseguirlo {#como-conseguirlo}
+
+Si ya tienes OriginsMeta Tracker, se actualiza solo a la 2.0: cuando te lo pida, cierra el juego mientras se actualiza. Si todavía no lo tienes, descárgalo desde la [página Tracker](/es/tracker) con tu cuenta de OriginsMeta: es gratis y funciona en Windows 10 y 11 (64 bits). La [guía de instalación](/es/tracker#instalacion) te lleva paso a paso.
+
+## Lo que no hace {#lo-que-no-hace}
+
+- No registra partidas amistosas ni partidas contra bots: entrenamiento, jefes y tutorial quedan fuera.
+- Nunca muestra nombres de jugadores ni el rango de tu rival, y nunca dice si tu rival es un bot.
+- Nunca modifica el juego.
+
+OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
+    ),
+    faq: {
+      en: [
+        { q: "Do I have to download OriginsMeta Tracker 2.0 again?", a: "No: if you already have OriginsMeta Tracker, it updates itself to 2.0; close the game when the app asks. New players download it from the Tracker page with a free OriginsMeta account." },
+        { q: "Does OriginsMeta Tracker 2.0 work before my game is updated to 0.9?", a: "Yes: it works even if Origins TCG isn't updated yet. With version 0.9 of the game it records every card of the match, spells included, with who played it." },
+        { q: "Can viewers see my hand with the OriginsMeta Twitch extension?", a: "Only if you want: turn on Hide my hand from viewers in the app and your viewers won't see the cards in your hand." },
+      ],
+      it: [
+        { q: "Devo riscaricare OriginsMeta Tracker 2.0?", a: "No: se OriginsMeta Tracker ce l'hai già, si aggiorna da solo alla 2.0; chiudi il gioco quando l'app te lo chiede. Chi è nuovo lo scarica dalla pagina Tracker con un account OriginsMeta gratuito." },
+        { q: "OriginsMeta Tracker 2.0 funziona prima che il gioco passi alla 0.9?", a: "Sì: funziona anche se Origins TCG non è ancora aggiornato. Con la versione 0.9 del gioco registra ogni carta della partita, magie comprese, con chi l'ha giocata." },
+        { q: "Con l'estensione Twitch di OriginsMeta chi guarda vede la mia mano?", a: "Solo se vuoi: accendi Nascondi la mia mano agli spettatori nell'app e chi ti guarda non vedrà le carte che hai in mano." },
+      ],
+      es: [
+        { q: "¿Tengo que volver a descargar OriginsMeta Tracker 2.0?", a: "No: si ya tienes OriginsMeta Tracker, se actualiza solo a la 2.0; cierra el juego cuando la app te lo pida. Quien es nuevo lo descarga desde la página Tracker con una cuenta gratuita de OriginsMeta." },
+        { q: "¿OriginsMeta Tracker 2.0 funciona antes de que mi juego pase a la 0.9?", a: "Sí: funciona aunque Origins TCG todavía no esté actualizado. Con la versión 0.9 del juego registra cada carta de la partida, hechizos incluidos, con quién la jugó." },
+        { q: "¿Con la extensión de Twitch de OriginsMeta los espectadores ven mi mano?", a: "Solo si quieres: activa Ocultar mi mano a los espectadores en la app y quien te ve no verá las cartas de tu mano." },
+      ],
+    },
+    url: "/tracker-2",
+    source: "site",
+  },
+  {
     // Risultati dell'Harvest Bowl (30/11/2026; Pierluigi il 29/11: "Sì, stasera" alla news dei risultati a finale chiusa).
     // Fonti: post X di @origins_tcg del 30/11 alle 00:46:10 UTC (`url`: "And we have our winner", 4 promo e un dorso a @baine1_)
     // con la grafica del vincitore (Baine, "PLAYING" Legion of the Dead, guardata e non usata come copertina); annuncio di apix

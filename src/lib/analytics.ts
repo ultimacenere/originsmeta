@@ -133,7 +133,8 @@
  *                         PayPal (06/10/2026, PayPalButton; attributi sul link)   del telefono)
  *   ★ analytics_download  clic su "Scarica OriginsMeta Analytics" della pagina    placement (top | install: il tasto del
  *                         /analytics (10/10/2026; attributi sul link, verso lo     passo 2 della guida | twitch: il passo 1
- *                         zip di GitHub Releases)                                 della pagina /twitch, 12/11/2026)
+ *                         zip di GitHub Releases)                                 della pagina /twitch, 12/11/2026 |
+ *                                                                                  tracker2: la testata di /tracker-2, 03/12/2026)
  *   ★ kickstarter_click   clic su un tasto verso la campagna Kickstarter con il    placement (landing_hero | landing_tiers | landing_how |
  *                         nostro link referral (26/10/2026, KickstarterButton;     landing_final | landing_sticky | guide; la
  *                         attributi sul link)                                      slide e la barra portano alla landing)
@@ -315,7 +316,7 @@ export type EventParams = {
   draft_start: { format: string; opponent: "bot" | "friend" };
   draft_complete: { format: string; grade: string };
   donate_click: { placement: string };
-  analytics_download: { placement: "top" | "install" | "twitch" };
+  analytics_download: { placement: "top" | "install" | "twitch" | "tracker2" };
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
   shop_click: { placement: "slider" };

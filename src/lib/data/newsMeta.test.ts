@@ -91,10 +91,11 @@ function realPageTitle(): (title: string) => string {
 }
 const pageTitle = realPageTitle();
 
-// Sezioni del sito: le cartelle delle rotte sotto [locale]/(site) e [locale]/(home), senza gruppi né parametri.
+// Sezioni del sito: le cartelle delle rotte sotto [locale]/(site), [locale]/(home) e [locale]/(landing) (le pagine senza
+// la striscia del calendario, come /twitch dal 12/11/2026), senza gruppi né parametri.
 const appDir = (group: string) => new URL(`../../app/[locale]/${group}/`, import.meta.url);
 const sections = new Set(
-  ["(site)", "(home)"].flatMap((g) => readdirSync(appDir(g), { withFileTypes: true }).filter((e) => e.isDirectory() && !/^[[(_]/.test(e.name)).map((e) => e.name)),
+  ["(site)", "(home)", "(landing)"].flatMap((g) => readdirSync(appDir(g), { withFileTypes: true }).filter((e) => e.isDirectory() && !/^[[(_]/.test(e.name)).map((e) => e.name)),
 );
 
 const checks: NewsChecks = { pageTitle, guides, news, sections };

@@ -261,6 +261,8 @@ export function sitemapPages(data: CommunityData): SitemapPage[] {
     // OriginsMeta Tracker, la pagina dell'app con il download e la guida all'installazione (in /analytics dal 02 all'11/10/2026,
     // in /tracker dal 12/10/2026). Date del modello. Fuori dalla sitemap finché ANALYTICS_PUBLIC è spento.
     ...(ANALYTICS_PUBLIC ? [{ path: "/tracker", section: "pages", route: "/tracker", dates: [] } satisfies SitemapPage] : []),
+    // OriginsMeta Tracker 2.0 (03/12/2026): che cosa fa la nuova versione, con le stesse regole di /tracker. Date del modello.
+    ...(ANALYTICS_PUBLIC ? [{ path: "/tracker-2", section: "pages", route: "/tracker-2", dates: [] } satisfies SitemapPage] : []),
     { path: "/authors", section: "pages", route: "/authors", dates: [] },
     // La pagina per i creator (30/10/2026): strumenti, guide passo passo e media kit. Date del modello.
     { path: "/for-creators", section: "pages", route: "/for-creators", dates: [] },

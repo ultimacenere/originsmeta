@@ -20,6 +20,68 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "originsmeta-tracker-2-0": {
+    title: "OriginsMeta Tracker 2.0 arrive avec Origins TCG 0.9 : chaque carte de la partie, en direct et sur Twitch",
+    metaTitle: "OriginsMeta Tracker 2.0 pour Origins TCG 0.9",
+    description:
+      "OriginsMeta Tracker 2.0 arrive avec Origins TCG 0.9 : chaque carte jouée des deux côtés, cimetières exacts, mana et barrières en direct, du neuf en stream.",
+    summary:
+      "OriginsMeta Tracker 2.0, notre application gratuite pour Windows consacrée à Origins TCG, sort en même temps que la version 0.9 du jeu. Elle enregistre toute seule chaque partie avec toutes les cartes jouées par vous et par votre adversaire, sorts compris, tient les deux cimetières à jour sans erreur et affiche en direct la manche, le mana et la vie des barrières : au-dessus du jeu, dans OBS et dans l'extension Twitch. Si vous l'avez déjà, elle se met à jour toute seule.",
+    highlights: [
+      { label: "Chaque partie, carte par carte", text: "toutes les cartes jouées par vous et par votre adversaire, sorts compris", anchor: "chaque-partie" },
+      { label: "Le Deck tracker en direct", text: "cartes restantes, piochées et jouées, cimetières exacts, mana et barrières", anchor: "deck-tracker" },
+      { label: "Pour les streamers", text: "des panneaux dans le style du jeu, dans OBS et dans l'extension Twitch", anchor: "streamers" },
+      { label: "Plus léger", text: "moins lourd pour votre PC avec Origins TCG 0.9", anchor: "plus-leger" },
+      { label: "Comment l'obtenir", text: "il se met à jour tout seul ; les nouveaux le téléchargent gratuitement", anchor: "comment-lobtenir" },
+    ],
+    body: `## En bref {#en-bref}
+
+OriginsMeta Tracker 2.0 sort en même temps que la version 0.9 d'Origins TCG. C'est la plus grosse mise à jour de notre application pour Windows depuis son ouverture à tous : des parties enregistrées avec plus de précision, un Deck tracker qui suit chaque carte, des panneaux dans le style du jeu et du neuf pour celles et ceux qui streament. Il est gratuit avec un compte OriginsMeta et, si vous avez déjà le Tracker, il se met à jour tout seul. Tout ce qu'il fait est sur la [page d'OriginsMeta Tracker 2.0](/fr/tracker-2).
+
+## Chaque partie, carte par carte {#chaque-partie}
+
+À la fin de chaque partie, le Tracker l'enregistre tout seul : résultat, deck, partie classée ou non, Légendaire de votre adversaire et, manche par manche, les cartes jouées par vous et par votre adversaire. Avec la 0.9, il est plus précis qu'avant : chaque carte, sorts compris, avec la personne qui l'a jouée.
+
+- **Mulligan** : les cartes que vous renvoyez quittent votre main, et le compte des cartes restantes dans votre deck reste juste.
+- **Win rates** : vos parties alimentent aussi les win rates anonymes d'[Analytics](/fr/analytics), Légendaires, decks et cartes, uniquement des totaux et jamais qui a joué.
+
+## Un Deck tracker en direct qui ne rate rien {#deck-tracker}
+
+Pendant la partie, les panneaux au-dessus du jeu suivent :
+
+- les cartes restantes dans votre deck, celles que vous avez piochées et celles que vous avez jouées ;
+- les cartes révélées par votre adversaire ;
+- les deux cimetières, exacts, y compris les cartes qui reviennent en jeu ;
+- la manche, le mana et la vie des barrières ;
+- les lieux, avec leur nom et leur texte.
+
+## Pour les streamers {#streamers}
+
+Les panneaux ont désormais le style du jeu : la carte de détail dessinée comme vous la voyez dans Origins TCG, avec les polices et les couleurs du jeu. Les mêmes panneaux vont dans OBS et dans l'extension Twitch.
+
+Avec l'extension, vos spectateurs survolent les cartes du plateau pour les lire, ouvrent votre deck et voient ce que votre adversaire a révélé, lieux compris. Si vous préférez qu'ils ne voient pas votre main, activez **Hide my hand from viewers** (« masquer ma main aux spectateurs ») dans l'application. Pour installer le Tracker et l'extension pas à pas, suivez [votre layout Twitch](/fr/twitch).
+
+## Plus léger pour votre PC {#plus-leger}
+
+Avec Origins TCG 0.9, le Tracker pèse moins sur votre PC. Et si votre jeu n'est pas encore à jour, le Tracker fonctionne quand même.
+
+## Comment l'obtenir {#comment-lobtenir}
+
+Si vous avez déjà OriginsMeta Tracker, il passe tout seul à la 2.0 : quand il vous le demande, fermez le jeu pendant la mise à jour. Si vous ne l'avez pas encore, téléchargez-le depuis la [page Tracker](/fr/tracker) avec votre compte OriginsMeta : il est gratuit et fonctionne sous Windows 10 et 11 (64 bits). Le [guide d'installation](/fr/tracker#installation) vous accompagne étape par étape.
+
+## Ce qu'il ne fait pas {#ce-quil-ne-fait-pas}
+
+- Il n'enregistre ni les parties amicales ni les parties contre des bots : entraînement, boss et tutoriel restent en dehors.
+- Il n'affiche jamais le nom des joueurs ni le rang de votre adversaire, et ne dit jamais si votre adversaire est un bot.
+- Il ne modifie jamais le jeu.
+
+OriginsMeta est un site de fans non officiel, non affilié à Koin Games.`,
+    faq: [
+      { q: "Faut-il retélécharger OriginsMeta Tracker 2.0 ?", a: "Non : si vous avez déjà OriginsMeta Tracker, il passe tout seul à la 2.0 ; fermez le jeu quand l'application vous le demande. Les nouveaux le téléchargent depuis la page Tracker avec un compte OriginsMeta gratuit." },
+      { q: "OriginsMeta Tracker 2.0 fonctionne-t-il avant que le jeu passe à la 0.9 ?", a: "Oui : il fonctionne même si Origins TCG n'est pas encore à jour. Avec la version 0.9 du jeu, il enregistre chaque carte de la partie, sorts compris, avec la personne qui l'a jouée." },
+      { q: "Avec l'extension Twitch d'OriginsMeta, les spectateurs voient-ils ma main ?", a: "Seulement si vous le voulez : activez Hide my hand from viewers dans l'application et vos spectateurs ne verront pas les cartes de votre main." },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1, huitième tête de série, remporte la Harvest Bowl d'Origins TCG avec Legion of the Dead",
     metaTitle: "Baine1 remporte la Harvest Bowl d'Origins TCG",
