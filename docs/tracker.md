@@ -1137,3 +1137,46 @@ di una partita da 8 round scritti dal vivo); l'app con `ORIGINSMETA_TRACKER_DATA
    `trackerDownload.test.ts` resta rosso finché non punta allo zip della 2.0.0).
 4. Estensione Twitch: zip come nel README di `twitch-extension/`, versione nuova nella console (account di Pierluigi),
    poi la revisione di Twitch.
+
+## Rilascio del Tracker 2.0 in autonomia (procedura del 03/12/2026)
+
+Pierluigi, 03/12/2026, prima di partire: "io sarò lontano alla release della nuova versione, se tutto va bene, il gioco in
+autonomia si aggiornerà da steam, e tu dovrai in autonomia testare e poi mettere online il nuovo tracker, preparare una news
+sul sito da mettere anche nello slider da sola con tutti i link al nuovo tracker. creiamo una pagina dedicata per il
+tracker 2.0 [...] che andrà online anch'essa nel momento esatto in cui esce la 0.9"; poi "parti a controllare dall 8
+dicembre". Il PC resta acceso con Steam e l'app Claude aperti; la prova comprende una partita di allenamento giocata con
+il controllo dello schermo (accesso concesso il 03/12 al gioco e a Steam).
+
+Tutto sta sul branch `claude/tracker-v2-release`: pagina `/tracker-2`, news `originsmeta-tracker-2-0`, slide in home,
+app 2.0.0, workflow della release. Niente va su main prima dell'uscita.
+
+1. **Accorgersi dell'uscita**: `node scripts/watch-origins-09.mjs --log <cartella>` (in background dall'8/12 ogni 5
+   minuti; esce con 0 quando il gioco è alla 0.9 e Steam ha finito). A mano: `--once` (uscita 0 = c'è, 2 = non ancora).
+   Chi parte scrive subito il file `tracker-2-0-rilascio.lock` (data e ora, chi) nella cartella delle note della sessione
+   (`side-session-notes/local_54e1e184-…`): l'attività pianificata di riserva `originsmeta-tracker-2-0-release` (ogni ora dall'8/12)
+   non parte se il file ha meno di 3 ore o se la release `analytics-v2.0.0` c'è già.
+2. **Aggiornare il branch**: `git fetch`, `git merge origin/main` in `claude/tracker-v2-release` (conflitti come nel
+   merge del 02/12: per i file generati dell'estensione si rigenera con `npm run twitch-panels` in `tracker/`).
+3. **Provare con il gioco vero**:
+   - in `tracker/`: `node --import ./scripts/ts-hooks.mjs scripts/v09-smoke.ts --write` (accende i file del gioco come
+     fa l'app; prima dell'avvio del gioco);
+   - avviare il gioco (app "Origins Trading Card Game"), aspettare il menu, giocare una partita di allenamento contro
+     il bot fino alla fine (o resa dopo almeno tre round);
+   - rilanciare `v09-smoke.ts` (senza `--write`): deve dire `"ok": true`. `trackedForSite: null` è giusto per
+     l'allenamento (le partite contro i bot non si registrano);
+   - `npm test` e `npm run typecheck` in `tracker/`; con gli esempi veri anche `OM_V09_SAMPLES=<cartella>`.
+   - Se qualcosa non torna (eventi o chiavi diversi da quelli della build 400): correggere il lettore con un test, se la
+     correzione è piccola e sicura; altrimenti **non pubblicare** e scriverlo a Pierluigi (KB §1 e messaggio).
+4. **Pubblicare**:
+   - data della news `originsmeta-tracker-2-0` al giorno dell'uscita (news.ts e file delle lingue), `PAGE_UPDATED` della
+     pagina `/tracker-2`, questa sezione e la sezione Tracker V2.0 con la data;
+   - `npm test` (rossi già noti: riserva del Mercato, lastmod di /u, riserva dello zip) e `npm run build` dalla radice;
+   - `git push origin HEAD:main` dal branch aggiornato (il branch contiene main: è un avanzamento semplice), poi
+     `git tag analytics-v2.0.0` sullo stesso commit e `git push origin analytics-v2.0.0`: il workflow
+     `.github/workflows/tracker-release.yml` prova, impacchetta e pubblica la release (provato in bozza con
+     `analytics-v2.0.0-rc.1` il 03/12);
+   - controllare: run del workflow verde (API pubblica `actions/runs`), `releases/latest/download/OriginsMeta-Tracker-win-x64.zip`
+     che risponde, `/it/tracker-2`, la news e la slide in home su originsmeta.com, l'Action "Annunci su Discord" verde.
+5. **Dopo**: KB §1 e §10, messaggio a Pierluigi con l'esito. Restano a lui: la versione nuova dell'estensione Twitch nella
+   console di Twitch (zip come nel README di `twitch-extension/`) e la copia di riserva dello zip su Vercel Blob
+   (`TRACKER_MIRROR_URL`).
