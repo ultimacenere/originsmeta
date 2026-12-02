@@ -8,6 +8,7 @@ import { loadTournamentView } from "@/lib/tournament/pageData";
 import { currentMatchOf, isStagedFormat } from "@/lib/tournament/formats";
 import { formatMatchName, formatView } from "@/lib/tournament/formatView";
 import { formatLabels } from "@/lib/tournament/formatLabels";
+import { drawFeeLabels } from "@/lib/tournament/drawFeeLabels";
 import { FormatStandings } from "@/components/FormatStandings";
 import { FormatRounds } from "@/components/FormatRounds";
 import { roundLabel } from "@/lib/tournament/bracket";
@@ -106,7 +107,9 @@ export default async function TournamentPage({ params, searchParams }: { params:
   if (!view) notFound();
   // iscritti, partite, liste visibili, arbitri, opzioni, ban e annunci: in cache per i tornei pubblici (pageData.ts),
   // con le righe di chi guarda e il codice d'invito letti con la sua sessione
-  const { t, players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements, client, user } = view;
+  const { t, players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements, fee, client, user } = view;
+  // 02/12/2026: quota d'iscrizione con il PayPal dell'organizzatore (solo il link: il pagamento non passa dal sito)
+  const ffl = drawFeeLabels[locale].fee;
 
   const staged = isStagedFormat(t.format);
   const sl = stageLabels[locale];
@@ -235,8 +238,8 @@ export default async function TournamentPage({ params, searchParams }: { params:
           url: pageUrl,
           inLanguage: t.lang,
           image: t.cover_url ? (t.cover_url.startsWith("/") ? `${siteUrl}${t.cover_url}` : t.cover_url) : `${siteUrl}/media/og.jpg`,
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: FREE_OFFER_CURRENCY, url: pageUrl },
+          // con la quota (testo libero dell'organizzatore) niente Offer: il prezzo non è un numero che conosciamo
+          ...(fee ? { isAccessibleForFree: false } : { isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: FREE_OFFER_CURRENCY, url: pageUrl } }),
           maximumAttendeeCapacity: t.size,
           about: { "@id": videoGameId },
         }
@@ -297,7 +300,7 @@ export default async function TournamentPage({ params, searchParams }: { params:
               <>
               <h3 className="t-item">{fl.standingsTitle}</h3>
               <FormatStandings
-                matches={matches.map((m) => ({ round: m.round, position: m.position, player_a: m.player_a, player_b: m.player_b, winner: m.winner, score_a: m.score_a, score_b: m.score_b, status: m.status, stage: m.stage ?? null, grp: m.grp ?? null }))}
+                matches={matches.map((m) => ({ round: m.round, position: m.position, player_a: m.player_a, player_b: m.player_b, winner: m.winner, score_a: m.score_a, score_b: m.score_b, status: m.status, stage: m.stage ?? null, grp: m.grp ?? null, note: m.note ?? null }))}
                 names={Object.fromEntries(nameOf)}
                 players={players
                   .filter((p) => p.status === "registered" || p.status === "dropped")
@@ -486,6 +489,21 @@ export default async function TournamentPage({ params, searchParams }: { params:
                   <CopyButton text={inviteLink} label={x.manage.copyInvite} copied={x.copied} className="btn btn-gold text-xs" />
                 </div>
               ) : null}
+            </div>
+          ) : null}
+
+          {/* Quota d'iscrizione (02/12/2026): il pagamento va all'organizzatore, OriginsMeta non incassa e non ne risponde */}
+          {fee ? (
+            <div id="entry-fee" className="mt-3 scroll-mt-24 rounded-lg border-2 border-gold bg-gold/10 p-3 text-sm text-pale">
+              <p className="font-semibold text-gold">
+                {ffl.pageTitle}: <span className="text-chalk">{fee.entry_fee}</span>
+              </p>
+              {fee.paypal_url ? (
+                <a href={fee.paypal_url} target="_blank" rel="noopener noreferrer nofollow ugc" className="btn btn-gold mt-2 text-xs">
+                  {ffl.pay}
+                </a>
+              ) : null}
+              <p className="mt-2 text-xs text-pale-muted">{fill(ffl.disclaimer, { name: organizer })}</p>
             </div>
           ) : null}
 

@@ -21,6 +21,7 @@ import {
   listPlayers,
   listVisibleDecks,
   matchSelectFor,
+  readEntryFee,
   shapeTournament,
   stageOptionsOf,
   withMatchStages,
@@ -32,6 +33,7 @@ import { listAnnouncements, type AnnouncementsResult } from "./announcementQueri
 import { overlayMatches, overlayPlayers } from "./pageOverlay";
 import { LISTED_TOURNAMENTS_TAG, LISTED_TOURNAMENTS_TTL, TOURNAMENT_PAGE_TTL, tournamentTag } from "./pageCache";
 import type { BanTally } from "./stages";
+import type { EntryFee } from "./entryFee";
 import type { Tournament, TournamentJudge, TournamentMatch, TournamentPlayer } from "./types";
 
 /**
@@ -61,7 +63,7 @@ import type { Tournament, TournamentJudge, TournamentMatch, TournamentPlayer } f
  * passata a `unstable_cache` (qui sempre una freccia che chiama per nome): DA AGGIORNARE (v2, v3…) quando cambia la
  * forma di `TournamentCore` o le colonne di iscritti e partite, altrimenti un deploy leggerebbe la forma vecchia.
  */
-const KEY = "tournament-page-v1";
+const KEY = "tournament-page-v2";
 
 type DeckRow = { user_id: string; codes: string[] };
 
@@ -76,6 +78,8 @@ export type TournamentCore = {
   announcements: AnnouncementsResult | null;
   decks: DeckRow[];
   banStats: BanTally[];
+  /** 02/12/2026: quota e link PayPal dell'organizzatore (null = gratis, o database non migrato) */
+  fee: EntryFee | null;
 };
 
 export type TournamentView = Omit<TournamentCore, "formatOptions" | "announcements"> & {
@@ -110,15 +114,16 @@ async function readCore(slug: string): Promise<TournamentCore | null> {
   const t = shapeTournament(base);
   const stages = stageOptionsOf({ top_cut, top_cut_hold, top_cut_released_at, deck_ban });
   const formatOptions = formatOptionsOf({ swiss_rounds, group_size, group_advance, group_seeding, sideboard, de_pools, de_qualify, de_pool_size, de_qualifier });
-  const [judges, announcements, decks, banStats] = await Promise.all([
+  const [judges, announcements, decks, banStats, fee] = await Promise.all([
     listJudges(t.id, c, true),
     listAnnouncements(c, [t.id]),
     readsDecks(t) ? listVisibleDecks(t.id, c, true) : Promise.resolve([]),
     t.status === "finished" ? listBanStats(c, t.id, true) : Promise.resolve([]),
+    readEntryFee(c, t.id, true),
   ]);
   // "unavailable" (tabella non ancora migrata) è una risposta vera e resta; un errore qualsiasi non va in cache: la voce
   // si salva senza annunci (null) e la scheda li rilegge a ogni visita finché la voce non si rinnova
-  return { t, stages, formatOptions, judges, announcements: !announcements.ok && announcements.error === "generic" ? null : announcements, decks, banStats };
+  return { t, stages, formatOptions, judges, announcements: !announcements.ok && announcements.error === "generic" ? null : announcements, decks, banStats, fee };
 }
 
 /**
@@ -180,7 +185,7 @@ async function sessionView(slug: string, client: Db, user: SessionUser | null): 
   const t = await getTournament(slug, client);
   if (!t) return null;
   const staged = isStagedFormat(t.format);
-  const [players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements] = await Promise.all([
+  const [players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements, fee] = await Promise.all([
     listPlayers(t.id, client),
     // 09/11/2026: per svizzera e gironi anche fase e girone di ogni partita
     listMatches(t.id, client).then((ms) => withMatchStages(client, t.id, t.format, ms)),
@@ -195,8 +200,10 @@ async function sessionView(slug: string, client: Db, user: SessionUser | null): 
     t.status === "finished" ? listBanStats(client, t.id) : Promise.resolve([]),
     staged ? getFormatOptions(client, t.id) : Promise.resolve(null),
     listAnnouncements(client, [t.id]),
+    // 02/12/2026: quota e link PayPal (lettura a parte: regge il database non ancora migrato)
+    readEntryFee(client, t.id),
   ]);
-  return { t, players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements, client, user, source: "session" };
+  return { t, players, matches, others, decks, inviteCode, judges, stages, banStats, fo, announcements, fee, client, user, source: "session" };
 }
 
 /**

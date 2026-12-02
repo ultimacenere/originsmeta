@@ -20,6 +20,20 @@ import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/J
 */
 export const revalidate = 300;
 
+/** Mazzi per archetipo mostrati prima della tendina "e altri N". */
+const ARCH_SHOWN = 3;
+
+function deckLinks(decks: { slug: string; href: string; name: string }[]) {
+  return decks.map((dk, i) => (
+    <span key={dk.slug}>
+      {i > 0 ? " · " : ""}
+      <Link href={dk.href} className="hover:text-sky hover:underline">
+        {dk.name}
+      </Link>
+    </span>
+  ));
+}
+
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale, dict } = await resolveLocale(params);
   return pageMeta(locale, "/tier-list/most-played", dict.tier.played.title, dict.tier.played.description);
@@ -102,16 +116,17 @@ export default async function MostPlayedPage({ params }: { params: LocaleParams 
                 <li key={a.label} className="tier-arch">
                   <span className="min-w-0">
                     <span className="block font-bold text-chalk">{a.label}</span>
+                    {/* i primi mazzi (dal più votato) e gli altri in una tendina: con tutti i nomi di fila la riga
+                        diventava un paragrafo (feedback di ivanitch del 14/11/2026, "full of lines … like a paragraph") */}
                     <span className="block text-xs text-chalk-muted">
-                      {a.decks.map((dk, i) => (
-                        <span key={dk.slug}>
-                          {i > 0 ? " · " : ""}
-                          <Link href={dk.href} className="hover:text-sky hover:underline">
-                            {dk.name}
-                          </Link>
-                        </span>
-                      ))}
+                      {deckLinks(a.decks.slice(0, ARCH_SHOWN))}
                     </span>
+                    {a.decks.length > ARCH_SHOWN ? (
+                      <details className="tier-arch-more text-xs text-chalk-muted">
+                        <summary>{labels.moreDecks.replace("{n}", String(a.decks.length - ARCH_SHOWN))}</summary>
+                        <span className="block">{deckLinks(a.decks.slice(ARCH_SHOWN))}</span>
+                      </details>
+                    ) : null}
                   </span>
                   <span className="tier-usage-bar" aria-hidden="true">
                     <span style={{ width: `${Math.round((a.decks.length / n) * 100)}%` }} />

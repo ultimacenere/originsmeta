@@ -43,6 +43,8 @@ type Props = {
   reportLock?: string | null;
   /** testi degli errori del blocco BRACKET E TOP CUT, accanto a quelli del dizionario */
   extraErrors?: Record<string, string>;
+  /** 02/12/2026: testi della partita chiusa senza vincitore (pareggio, doppia sconfitta) */
+  resultText?: { draw: string; doubleLoss: string };
 };
 
 const POLL_MS = 5000;
@@ -57,7 +59,7 @@ type Live = Pick<TournamentMatch, "status" | "seen_a" | "seen_b" | "ready_at" | 
  * screenshot caricati dal browser nel bucket privato (percorso <partita>/<utente>/<n>.webp; le policy
  * fanno da guardia), col selettore file o incollati con Ctrl+V. Dopo referto o upload la pagina (dinamica) si ricarica.
  */
-export function MatchRoom({ slug, matchId, me, side, match, names, need, noShowMinutes, running, initialMessages, screens, tournamentHref, labels, held = false, heldText = null, reportLock = null, extraErrors }: Props) {
+export function MatchRoom({ slug, matchId, me, side, match, names, need, noShowMinutes, running, initialMessages, screens, tournamentHref, labels, held = false, heldText = null, reportLock = null, extraErrors, resultText }: Props) {
   const x = labels;
   const l = x.match;
   const router = useRouter();
@@ -297,7 +299,9 @@ export function MatchRoom({ slug, matchId, me, side, match, names, need, noShowM
         <h2 className="t-section">{l.reportTitle}</h2>
         {scoreLine ? <p className="mt-2 font-mono text-sm text-pale">{scoreLine}</p> : null}
         <p className={`mt-2 text-sm ${match.status === "confirmed" ? "text-good" : match.status === "disputed" ? "text-bad" : "text-pale-muted"}`}>
-          {match.status === "confirmed"
+          {match.status === "confirmed" && !match.winner && (match.note === "draw" || match.note === "double_loss")
+            ? `${fill(l.statusConfirmed, { a: match.score_a ?? 0, b: match.score_b ?? 0 })} ${match.note === "draw" ? (resultText?.draw ?? "") : (resultText?.doubleLoss ?? "")}`
+            : match.status === "confirmed"
             ? `${fill(l.statusConfirmed, { a: match.score_a ?? 0, b: match.score_b ?? 0 })}${match.forfeit ? ` ${l.statusForfeit}` : ""} ${l.winner}: ${match.winner === match.player_a ? names.a : names.b}.`
             : match.status === "disputed"
               ? fill(l.statusDisputed, { note: match.note ?? "" })

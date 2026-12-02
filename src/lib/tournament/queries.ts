@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { canListTournaments, type Tournament, type TournamentInvite, type TournamentJudge, type TournamentMatch, type TournamentMessage, type TournamentPlayer } from "./types";
 import type { BanTally, MatchBan } from "./stages";
 import type { JudgeCall, OpenJudgeCall } from "./judgeCall";
+import { entryFeeOf, type EntryFee } from "./entryFee";
 
 /**
  * Letture dei tornei. Con il client anonimo (`supabasePublic`, pagine ISR) si vede quello che le policy
@@ -307,4 +308,28 @@ export async function listOpenJudgeCalls(client: Db | null, tid: string): Promis
   const { data, error } = await client.rpc("tournament_judge_calls_open", { tid });
   if (error || !Array.isArray(data)) return [];
   return data.map((r) => ({ matchId: r.match_id, calledAt: r.called_at, note: r.note ?? null, caller: r.caller ?? null }));
+}
+
+/* ---------- 02/12/2026: quota d'iscrizione e pagamenti (blocco PAREGGIO, DOPPIA SCONFITTA E QUOTA D'ISCRIZIONE) ---------- */
+
+/**
+ * Quota e link PayPal dell'organizzatore, letti a parte come getStageOptions: colonne mancanti (database non migrato) o
+ * un errore = nessuna quota. Con `strict` (cache della scheda) un errore che non sia una colonna mancante lancia.
+ */
+export async function readEntryFee(client: Db | null, tid: string, strict = false): Promise<EntryFee | null> {
+  if (!client) return null;
+  const { data, error } = await client.from("tournaments").select("entry_fee, paypal_url").eq("id", tid).maybeSingle();
+  if (error) {
+    if (strict && !/entry_fee|paypal_url|column/i.test(error.message ?? "")) failed("readEntryFee", error.message, true);
+    return null;
+  }
+  return entryFeeOf(data as Partial<EntryFee> | null);
+}
+
+/** Chi lo staff ha segnato come pagato (policy: staff del torneo e ognuno per sé). Tabella mancante = nessuno. */
+export async function listPaidIds(client: Db | null, tid: string): Promise<string[]> {
+  if (!client) return [];
+  const { data, error } = await client.from("tournament_payments").select("user_id").eq("tournament_id", tid);
+  if (error) return [];
+  return ((data ?? []) as { user_id: string }[]).map((r) => r.user_id);
 }

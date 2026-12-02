@@ -9,6 +9,7 @@ import { loadPublicTournament } from "@/lib/tournament/pageData";
 import { isStagedFormat } from "@/lib/tournament/formats";
 import { formatMatchName, formatView } from "@/lib/tournament/formatView";
 import { formatLabels } from "@/lib/tournament/formatLabels";
+import { drawFeeLabels } from "@/lib/tournament/drawFeeLabels";
 import { SidePanel } from "@/components/SidePanel";
 import { SCREENSHOT_BUCKET, bestOfLabel, fill, totalRounds } from "@/lib/tournament/types";
 import { matchBestOf, matchNeed } from "@/lib/tournament/rules";
@@ -277,6 +278,7 @@ export default async function MatchPage({ params, searchParams }: { params: Para
           heldText={held ? fill(sl.holdRoom, { n: fv ? (fv.cut ?? 0) : (plan.topCut ?? 0) }) : null}
           reportLock={reportLock}
           extraErrors={extraErrors}
+          resultText={{ draw: drawFeeLabels[locale].results.roomDraw, doubleLoss: drawFeeLabels[locale].results.roomDoubleLoss }}
         />
       </div>
     </div>

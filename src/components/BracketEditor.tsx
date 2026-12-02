@@ -122,9 +122,9 @@ export function BracketEditor({ id, slug, matches, names, labels, linkBase, grou
                   };
                   return (
                     <li key={mt.id} className={`overflow-hidden rounded-lg border-2 bg-night-2/70 ${border}`}>
-                      {slot(mt.player_a, mt.score_a, false)}
+                      {slot(mt.player_a, mt.score_a, mt.status === "bye" && !mt.player_a)}
                       <div className="mx-3 border-t border-sky/40" />
-                      {slot(mt.player_b, mt.score_b, mt.status === "bye")}
+                      {slot(mt.player_b, mt.score_b, mt.status === "bye" && !mt.player_b)}
                       <div className="flex items-center justify-between px-3 pb-1.5">
                         <span className={`font-mono text-[10px] uppercase ${mt.status === "disputed" ? "text-bad" : mt.status === "reported" ? "text-gold" : "text-pale-muted"}`}>
                           {m.statuses[mt.status]}

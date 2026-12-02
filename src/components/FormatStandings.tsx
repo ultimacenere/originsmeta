@@ -101,7 +101,7 @@ export function FormatStandings({ matches, names, players, dropped, rounds, qual
                         </td>
                         <td className="px-2 py-1.5 text-right font-mono font-semibold text-chalk">{r.points}</td>
                         <td className="px-2 py-1.5 text-right font-mono text-pale">
-                          {r.wins}–{r.losses}
+                          {r.wins}–{r.losses}–{r.draws}
                         </td>
                         <td className="px-2 py-1.5 text-right font-mono text-pale">{r.played ? pct.format(r.omw) : "–"}</td>
                         <td className="px-2 py-1.5 text-right font-mono text-pale">{r.played ? pct.format(r.gw) : "–"}</td>
