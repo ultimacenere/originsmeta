@@ -75,14 +75,13 @@ const readme = `${name} ${version} (versione di prova, non firmata)
    "Mostra il deck tracker" e "Mostra le carte dell'avversario" (si vedono sopra il gioco in modalità finestra o
    finestra senza bordi, oppure su un secondo schermo). Per OBS copia gli
    indirizzi della sorgente Browser che trovi nello stesso pannello.
-6. Scanner dello schermo (acceso): dalla patch 0.7 il gioco non salva più i replay, quindi l'app legge le carte giocate
-   dalla finestra di Origins TCG. Guarda solo quella finestra, le immagini restano sul PC e al sito arrivano solo gli id
-   delle carte, mai i nomi dei giocatori. Si spegne dal riquadro "Scanner dello schermo" o dal menu dell'icona.
-7. Funziona con Origins TCG da Steam (dalla 0.5.0 il gioco completo, non più la demo): il gioco non salva l'esito
-   delle partite sul PC, l'app lo legge dallo schermo di fine partita, quindi lascia lo scanner acceso.
+6. Con Origins TCG 0.9 o successivo il Tracker 2.0 registra le partite e le carte giocate da solo, senza lo scanner
+   dello schermo. Con le versioni del gioco prima della 0.9 lo scanner resta acceso: guarda solo la finestra del gioco,
+   le immagini restano sul PC e al sito arrivano solo gli id delle carte, mai i nomi dei giocatori.
+7. Le partite contro i bot (allenamento, boss, tutorial) e le amichevoli non si registrano.
 
 Guida passo per passo: https://originsmeta.com/it/tracker#installazione
-L'app legge i file che il gioco salva sul PC e, con lo scanner acceso, la finestra del gioco: non tocca mai il gioco.
+L'app non modifica mai il gioco.
 OriginsMeta è un sito fan non ufficiale, non affiliato a Koin Games.
 `;
 fs.writeFileSync(path.join(folder, "LEGGIMI.txt"), readme.split("\n").join("\r\n"));
