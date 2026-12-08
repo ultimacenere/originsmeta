@@ -395,7 +395,7 @@ Entrano nel gioco **dodici carte** e **venti luoghi**. Le note non ne elencano n
 | Carta | Mana | ⚔️/❤️ | Testo |
 | --- | --- | --- | --- |
 | [Beowulf](/it/cards/beowulf) | 4 | 2/5 | Quando sopravvivo a un danno, ottengo +2⚔️ e infliggo 2 danni alla barriera avversaria qui. |
-| [Dragon's Breath](/it/cards/dragons-breath) | 1 | magia | Infliggi 1 danni a un alleato. Infligge danni pari al suo ⚔️ al nemico di fronte a lui. |
+| [Dragon's Breath](/it/cards/dragons-breath) | 1 | magia | Infliggi 1 danno a un alleato. Infligge danni pari al suo ⚔️ al nemico di fronte a lui. |
 | [Eeyore's Tail](/it/cards/eeyores-tail) | 1 | magia | Infliggi 1 danno a un personaggio. Se questo non lo uccide, questa carta torna nella tua mano. |
 | [Burning Oil](/it/cards/burning-oil) | 2 | magia | Infliggi 1 danno a TUTTI i personaggi. |
 | [Magic Lamp](/it/cards/magic-lamp) | 2 | 0/3 | Quando subisco danni, aggiungi una magia casuale alla tua mano. |
