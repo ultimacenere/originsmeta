@@ -349,7 +349,7 @@
         "d": "An effect that happens when this is destroyed."
       },
       "it": {
-        "n": "Alla morte",
+        "n": "Alla Morte",
         "d": "Un effetto che si attiva quando questa carta viene distrutta."
       },
       "es": {
@@ -383,7 +383,7 @@
         "d": "An effect that happens when this destroys another character in combat and survives."
       },
       "it": {
-        "n": "All'uccisione",
+        "n": "All'Uccisione",
         "d": "Un effetto che si attiva quando questa carta distrugge un altro personaggio in combattimento e sopravvive."
       },
       "es": {
@@ -417,7 +417,7 @@
         "d": "An effect that happens when this is revealed to the opponent."
       },
       "it": {
-        "n": "Alla rivelazione",
+        "n": "Alla Rivelazione",
         "d": "Un effetto che si attiva quando questa carta viene rivelata all'avversario."
       },
       "es": {
