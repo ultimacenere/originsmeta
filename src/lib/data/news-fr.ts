@@ -20,6 +20,114 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "patch-notes-0-9": {
+    title: "Notes de patch 0.9 d'Origins TCG : 12 cartes et 20 lieux en plus, Lancelot et Reflection changent",
+    metaTitle: "Patch 0.9 d'Origins TCG : 12 cartes et 20 lieux",
+    description:
+      "Notes du patch 0.9 d'Origins TCG : 12 cartes et 20 lieux en plus, Lancelot, Reflection et sept lieux modifiés, le Battle Log et le Collector Pass.",
+    summary:
+      "Le 8 décembre 2026, Koin Games a publié les notes de la mise à jour 0.9 d'Origins TCG, la plus grande à ce jour selon le studio. Elle ajoute 12 cartes et 20 lieux, modifie Lancelot, Reflection et sept lieux déjà présents, et apporte le Battle Log, le Collector Pass et un Marketplace dans le jeu. Le prochain équilibrage arrive le 15 décembre, avant le Christmas Clash.",
+    body: `## Quand elle arrive {#quand}
+
+Koin Games a publié les notes de la mise à jour 0.9 d'Origins TCG sur Steam le **8 décembre 2026 à 18:07 UTC** (19:07 en Europe centrale). Les serveurs sont coupés pendant le déploiement : dans le post, Koin prévoyait de les rouvrir au bout de 4 à 5 heures environ, soit à peu près entre 22:00 et 23:00 UTC (entre 23:00 et minuit en Europe centrale).
+
+C'est la mise à jour que Tim Jooste avait fixée au 8 décembre dans le [State of Origins](/fr/news/state-of-origins-november-2026#mise-a-jour-0-9).
+
+## 12 nouvelles cartes et 20 nouveaux lieux {#nouveautes}
+
+**Douze cartes** et **vingt lieux** rejoignent le jeu. Les notes ne donnent ni leurs noms ni leurs textes.
+
+## Lancelot et Reflection changent {#cartes}
+
+- **Lancelot** renforce désormais chaque allié Bon qui entre en jeu dans son lieu, y compris les personnages invoqués. Le bonus reste de +2/+2. Avant, seuls comptaient les personnages Bons que vous y jouiez.
+- **Reflection** répète désormais chaque capacité À la révélation de vos alliés qui se produit pendant le reste de la manche. Avant, elle répétait celles des alliés déjà révélés, et vous la jouiez donc après eux. Maintenant, vous la jouez **avant**, comme Merlin's Prophecy.
+
+## Les lieux qui changent {#lieux}
+
+| Lieu | Avant | Avec la 0.9 |
+| --- | --- | --- |
+| Giant's Beacon | la carte piochée coûte 1 | la carte piochée coûte 5 |
+| Gold Spinning Wheel | toutes les cartes coûtent 1 de moins | seuls les sorts coûtent 1 de moins |
+| The Gallows | votre personnage qui entre en jeu détruit l'ennemi en face de lui | il détruit un ennemi aléatoire dans ce lieu |
+| The Hill | après le combat, détruit les personnages à la Puissance la plus basse | après le combat, détruit tous les personnages sauf ceux à égalité pour la Puissance la plus haute |
+| Wonderland | inverse l'ordre de combat | donne Movable aux personnages présents |
+| Tectonic Decay | | s'appelle désormais London Bridge |
+| Training Dojo | | retiré des lieux du mode classé et des tournois |
+
+**Movable** est le nouveau mot-clé pour Move ; Koin l'appliquera plus largement dans la prochaine mise à jour. Les notes mentionnent aussi des corrections sur les interactions avec Defender, Move, Rebirth, Silence et plusieurs cartes et lieux : certains cas limites peuvent fonctionner autrement, alors vérifiez vos combos.
+
+## Prochain équilibrage : le 15 décembre {#equilibrage}
+
+En général, Koin ne mélange pas l'équilibrage et les grandes mises à jour : les prochains changements arrivent donc le **15 décembre**, juste avant le Christmas Clash, le tournoi du 17 au 20 décembre. Koin dit qu'il les publiera à l'avance. Sur l'état du méta, le studio écrit qu'à la [Harvest Bowl](/fr/news/harvest-bowl-baine1-wins), toutes les cartes disponibles sont apparues dans au moins un deck.
+
+## Battle Log {#battle-log}
+
+Le Battle Log montre ce qui s'est passé pendant la partie. Vous l'ouvrez avec le bouton à gauche de l'écran ou avec la touche **L**, et il compte quatre onglets : Log, Played (cartes jouées), Destroyed (détruites) et Graveyard (cimetière).
+
+## Saisons classées et VP {#classe}
+
+- Chaque saison a son propre classement et des récompenses en édition limitée. Quand elle se termine, l'écran Home montre où vous avez fini et d'où vous repartez.
+- Les ligues en dessous d'Arcane ont de nouveaux noms et de nouvelles couleurs, et le Ranked Track donne des cadres d'avatar (Avatar Frames).
+- **VP et matchmaking.** Koin donne raison aux joueurs que la montée en Grandmaster frustre. La 0.9 apporte de petits ajustements qui devraient aider dans les premières ligues ; pour Grandmaster, une correction plus importante est prévue dans la prochaine mise à jour.
+
+## Collector Pass, Prestige et Marketplace {#collection}
+
+Koin répète que tout cela est cosmétique : chaque carte compétitive s'obtient toujours gratuitement en jouant.
+
+- **Lifetime Collector Pass.** Un achat unique, sans renouvellement, déjà compris pour les contributeurs du Kickstarter.
+- **Curio Chests.** Avec le pass, vous en gagnez un par semaine en jouant et en montant de niveau. Ils contiennent des objets de collection limités, qui peuvent être des cartes et des cosmétiques, et l'XP vers le niveau suivant est conservée d'une semaine à l'autre.
+- **Prestige et Honor Crests.** Les parties classées et les Boss Battles donnent de la Prestige XP, avec un bonus hebdomadaire qui double celle du mode classé jusqu'à épuisement. Terminer le parcours donne un Honor Crest, qui a six niveaux et s'affiche à côté de votre nom en partie. Le parcours repart de zéro à chaque extension ; le pass et les emblèmes restent.
+- **Prestige Point Cards.** Vendues à part, jusqu'à cinq actives à la fois, elles se remplissent toutes en même temps. Les points se dépensent dans le Prestige Shop, qui propose aussi 48 cartes Prestige pour une durée limitée.
+- **Marketplace.** Vous achetez, vendez et échangez des objets de collection dans le jeu, via le Marché de la communauté Steam.
+- **Capsules et gradation.** Les capsules à thème donnent un objet au hasard d'une série limitée. Les cartes des Curio Chests et du Prestige Shop reçoivent leur grade quand elles sont révélées, et un nouveau grade dépasse le 10 : **Enhanced 10**. Un système de trade-up des cartes Prestige est prévu pour une future mise à jour : Koin conseille de garder vos doubles.
+
+Pour le contexte, lisez le [guide de Koin sur la collection](/fr/news/origins-tcg-collecting-guide-season-2).
+
+## Combat, deck builder et Practice Mode {#ameliorations}
+
+- **Combat plus rapide.** Les personnages attaquent lieu par lieu en une seule vague continue, et les phases sont plus courtes. Koin travaille encore sur la phase de révélation. Undo All est à côté de Ready, Ctrl+Z fonctionne aussi et l'alerte du minuteur commence à 15 secondes.
+- **Deck builder.** Glisser-déposer, filtre pour les Légendaires, jusqu'à six cartes par ligne, decks à réordonner et cartes favorites. Les **codes de deck** font désormais environ 30 caractères, et les anciens fonctionnent toujours.
+- **Practice Mode.** Vous choisissez le deck que joue Big Bob, même l'un des vôtres, et la difficulté, Easy ou Hard.
+
+## Sur OriginsMeta {#originsmeta}
+
+Les pages des [cartes](/fr/cards) et des [lieux](/fr/locations) sont mises à jour après notre lecture des nouveaux textes dans le jeu : d'ici là, elles affichent la version précédente.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Les noms et les textes des 12 cartes et des 20 lieux. L'image du post Steam parle de 22 nouveaux lieux, les notes de vingt.
+- Quelles cartes changent le 15 décembre.
+- En quoi consistera la correction pour Grandmaster, et quand sort la prochaine mise à jour.
+
+Sources : le post « Our biggest update ever is here! » sur Steam (8 décembre 2026, 18:07 UTC) et, pour les dates du tournoi, le post Steam de Koin sur le Christmas Clash.`,
+    highlights: [
+      { label: "Nouveau contenu", text: "12 cartes et 20 lieux", anchor: "nouveautes" },
+      { label: "Lancelot et Reflection", text: "les alliés invoqués comptent aussi, et Reflection se joue désormais avant", anchor: "cartes" },
+      { label: "Sept lieux", text: "The Hill, The Gallows, Wonderland et d'autres ; Training Dojo quitte le mode classé", anchor: "lieux" },
+      { label: "Prochain équilibrage", text: "le 15 décembre, avant le Christmas Clash", anchor: "equilibrage" },
+      { label: "Battle Log", text: "touche L pendant la partie", anchor: "battle-log" },
+      { label: "Collection", text: "Collector Pass, Curio Chests, Prestige et Marketplace", anchor: "collection" },
+      { label: "Combat et deck builder plus rapides", text: "codes de deck plus courts, et les anciens fonctionnent toujours", anchor: "ameliorations" },
+    ],
+    faq: [
+      {
+        q: "Quoi de neuf dans la mise à jour 0.9 d'Origins TCG ?",
+        a: "12 nouvelles cartes, 20 nouveaux lieux, le Battle Log, des saisons classées avec leur propre classement, le Lifetime Collector Pass avec des Curio Chests hebdomadaires, le système Prestige et un Marketplace dans le jeu. Lancelot, Reflection et sept lieux existants changent.",
+      },
+      {
+        q: "Comment fonctionne Reflection après la mise à jour 0.9 ?",
+        a: "Elle répète chaque capacité À la révélation de vos alliés qui se produit pendant le reste de la manche. Vous la jouez donc avant les cartes à répéter, comme Merlin's Prophecy, et non plus après.",
+      },
+      {
+        q: "Quand arrive le prochain équilibrage d'Origins TCG ?",
+        a: "Le 15 décembre 2026, juste avant le Christmas Clash, le tournoi du 17 au 20 décembre. Koin dit qu'il publiera les changements à l'avance.",
+      },
+      {
+        q: "Les anciens codes de deck d'Origins TCG fonctionnent-ils encore avec la 0.9 ?",
+        a: "Oui. Les nouveaux codes font environ 30 caractères, et Koin écrit que les anciens fonctionnent toujours.",
+      },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1, huitième tête de série, remporte la Harvest Bowl d'Origins TCG avec Legion of the Dead",
     metaTitle: "Baine1 remporte la Harvest Bowl d'Origins TCG",

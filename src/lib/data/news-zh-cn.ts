@@ -14,6 +14,114 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "patch-notes-0-9": {
+    title: "Origins TCG 0.9 补丁说明：12 张新卡牌、20 个新地点，Lancelot 和 Reflection 改动",
+    metaTitle: "Origins TCG 0.9 补丁说明：12 张新卡牌和 20 个新地点",
+    description:
+      "Origins TCG 0.9 补丁说明，2026年12月8日公布：新增 12 张卡牌和 20 个地点，Lancelot、Reflection 和七个地点改动，加入对战记录 Battle Log、Collector Pass、Prestige 和游戏内 Marketplace，下一次平衡更新定于 12月15日。",
+    summary:
+      "2026年12月8日，Koin Games 公布了 Origins TCG 0.9 更新的补丁说明，并称这是迄今最大的一次更新。更新新增 12 张卡牌和 20 个地点，改动了 Lancelot、Reflection 和七个现有地点，并带来 Battle Log、Collector Pass 和游戏内的 Marketplace。下一次平衡更新在 12月15日，赶在 Christmas Clash 之前。",
+    body: `## 何时上线 {#he-shi-shang-xian}
+
+Koin Games 于 **2026年12月8日 UTC 时间 18:07**（北京时间 12月9日 02:07）在 Steam 上公布了 Origins TCG 0.9 更新的补丁说明。更新部署期间服务器停机：Koin 在帖子中预计约 4–5 小时后恢复，也就是大约 UTC 时间 22:00 到 23:00 之间（北京时间 12月9日 06:00 到 07:00）。
+
+这就是 Tim Jooste 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin) 中定在 12月8日的那次更新。
+
+## 12 张新卡牌和 20 个新地点 {#xin-nei-rong}
+
+游戏新增**十二张卡牌**和**二十个地点**。补丁说明没有列出它们的名称和文本。
+
+## Lancelot 和 Reflection 的改动 {#ka-pai}
+
+- **Lancelot** 现在会强化每个在他所在地点进场的善良友方角色，包括被召唤的角色。加成仍是 +2/+2。之前只计算你在此处打出的善良角色。
+- **Reflection** 现在会重复本回合剩余时间内触发的每个友方展示时能力。之前它重复的是已展示友方角色的能力，所以要在它们之后打出。现在要**先**打出它，就像 Merlin's Prophecy 一样。
+
+## 有改动的地点 {#di-dian}
+
+| 地点 | 改动前 | 0.9 |
+| --- | --- | --- |
+| Giant's Beacon | 抽到的牌费用变为 1 | 抽到的牌费用变为 5 |
+| Gold Spinning Wheel | 所有牌费用减少 1 | 只有法术费用减少 1 |
+| The Gallows | 你的角色进场时，消灭其对面的敌人 | 改为消灭此处一个随机敌人 |
+| The Hill | 战斗后，消灭力量最低的角色 | 战斗后，消灭除力量最高者（含并列）以外的所有角色 |
+| Wonderland | 反转战斗顺序 | 使此处的角色获得 Movable |
+| Tectonic Decay | | 更名为 London Bridge |
+| Training Dojo | | 移出排位和锦标赛的地点池 |
+
+**Movable** 是 Move 的新关键词，Koin 将在下次更新中更全面地使用它。补丁说明还提到修复了与 Defender、Move、Rebirth、Silence 以及若干卡牌和地点有关的互动：某些特殊情况的表现可能有变化，请重新检查你的连招。
+
+## 下一次平衡更新：12月15日 {#ping-heng}
+
+Koin 通常不会把平衡改动和大型功能更新放在一起，所以下一批改动将在 **12月15日**上线，就在 12月17日至 20日的锦标赛 Christmas Clash 之前。Koin 表示会提前公布改动内容。关于当前环境，Koin 写道，在 [Harvest Bowl](/zh-cn/news/harvest-bowl-baine1-wins) 上，每一张可用卡牌都至少出现在一套卡组中。
+
+## Battle Log {#battle-log}
+
+Battle Log 会显示对局中发生了什么。点击屏幕左侧的按钮或按 **L** 键即可打开，共有四个标签页：Log（事件记录）、Played（已打出的牌）、Destroyed（被消灭的牌）和 Graveyard（墓地）。
+
+## 排位赛季和 VP {#pai-wei}
+
+- 每个赛季都有自己的排行榜和限定奖励。赛季结束后，Home 界面会显示你的最终名次和下赛季的起点。
+- Arcane 以下的段位有了新的名称和颜色，Ranked Track 还会奖励头像框（Avatar Frames）。
+- **VP 和匹配。** 有玩家觉得 Grandmaster 冲分令人沮丧，Koin 表示认同。0.9 做了一些小调整，应该能改善较低段位的体验；针对 Grandmaster 的更大修正计划在下次更新推出。
+
+## Collector Pass、Prestige 和 Marketplace {#shou-cang}
+
+Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游玩免费获得。
+
+- **Lifetime Collector Pass。** 一次性购买，无需续费；Kickstarter 支持者的档位已经包含它。
+- **Curio Chest。** 拥有通行证后，只要游玩并升级，每周就能获得一个。里面是限定收藏品，可能包括卡牌和外观；升到下一级所需的 XP 进度会逐周保留。
+- **Prestige 和 Honor Crest。** 排位对局和 Boss Battle 会给予 Prestige XP，每周还有一份奖励，在用完之前使排位获得的 XP 翻倍。完成整条进度可获得 Honor Crest，它共有六个等级，对战时显示在你的名字旁边。每个资料片开始时进度重置；通行证和徽章会保留。
+- **Prestige Point Card。** 单独出售，最多可同时激活五张，并且会一起累积。点数在 Prestige Shop 中使用，那里还有 48 张限时提供的 Prestige 卡牌。
+- **Marketplace。** 你可以在游戏内通过 Steam 社区市场购买、出售和交易收藏品。
+- **胶囊和评级。** 主题胶囊会随机给出限定系列中的一件物品。来自 Curio Chest 和 Prestige Shop 的卡牌会在揭示时评级，而且 10 分之上新增了 **Enhanced 10**。Prestige 卡牌的 trade-up（合成升级）系统计划在未来的更新中推出：Koin 建议留着重复的卡。
+
+背景介绍见 [Koin 的收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2)。
+
+## 战斗、卡组构筑器和 Practice Mode {#gai-jin}
+
+- **战斗更快。** 角色按地点依次进攻，形成一波连续的攻势，各阶段也更短。展示阶段 Koin 仍在改进。Undo All 现在位于 Ready 旁边，Ctrl+Z 也可以使用，计时器从剩余 15 秒开始提醒。
+- **卡组构筑器。** 支持拖放卡牌、传奇卡牌筛选、每行最多显示六张卡、调整卡组顺序和标记喜爱的卡牌。**卡组代码**现在约 30 个字符，旧代码仍然有效。
+- **Practice Mode。** 你可以选择 Big Bob 使用的卡组，包括你自己的卡组，也可以选择难度：Easy 或 Hard。
+
+## OriginsMeta 上的变化 {#originsmeta}
+
+[卡牌](/zh-cn/cards)和[地点](/zh-cn/locations)页面会在我们于游戏中读取新文本之后更新：在那之前显示的是上一个版本。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 12 张卡牌和 20 个地点的名称与文本。Steam 帖子的配图写的是 22 个新地点，补丁说明写的是二十个。
+- 12月15日会改动哪些卡牌。
+- Grandmaster 的修正具体是什么，以及下次更新何时推出。
+
+来源：Steam 上的帖子“Our biggest update ever is here!”（2026年12月8日，UTC 时间 18:07）；锦标赛日期来自 Koin 在 Steam 上关于 Christmas Clash 的帖子。`,
+    highlights: [
+      { label: "新内容", text: "12 张卡牌和 20 个地点", anchor: "xin-nei-rong" },
+      { label: "Lancelot 和 Reflection", text: "被召唤的友方角色也算，Reflection 现在要先打出", anchor: "ka-pai" },
+      { label: "七个地点", text: "The Hill、The Gallows、Wonderland 等；Training Dojo 移出排位", anchor: "di-dian" },
+      { label: "下一次平衡更新", text: "12月15日，赶在 Christmas Clash 之前", anchor: "ping-heng" },
+      { label: "Battle Log", text: "对局中按 L 键打开", anchor: "battle-log" },
+      { label: "收藏", text: "Collector Pass、Curio Chest、Prestige 和 Marketplace", anchor: "shou-cang" },
+      { label: "战斗和构筑更快", text: "卡组代码更短，旧代码仍然有效", anchor: "gai-jin" },
+    ],
+    faq: [
+      {
+        q: "Origins TCG 0.9 更新有什么新内容？",
+        a: "12 张新卡牌、20 个新地点、Battle Log、拥有独立排行榜的排位赛季、附带每周 Curio Chest 的 Lifetime Collector Pass、Prestige 系统和游戏内的 Marketplace。Lancelot、Reflection 和七个现有地点也有改动。",
+      },
+      {
+        q: "0.9 更新后 Reflection 怎么用？",
+        a: "它会重复本回合剩余时间内触发的每个友方展示时能力。所以要在想重复的卡牌之前打出它，就像 Merlin's Prophecy 一样，而不再是之后。",
+      },
+      {
+        q: "Origins TCG 下一次平衡更新是什么时候？",
+        a: "2026年12月15日，就在 12月17日至 20日的锦标赛 Christmas Clash 之前。Koin 表示会提前公布改动内容。",
+      },
+      {
+        q: "Origins TCG 的旧卡组代码在 0.9 中还能用吗？",
+        a: "能。新的卡组代码约 30 个字符，Koin 写道旧代码仍然有效。",
+      },
+    ],
+  },
   "harvest-bowl-baine1-wins": {
     title: "Baine1 凭 Legion of the Dead 从 8 号种子一路夺得 Origins TCG Harvest Bowl 冠军",
     metaTitle: "Baine1 夺得 Origins TCG Harvest Bowl 冠军",
