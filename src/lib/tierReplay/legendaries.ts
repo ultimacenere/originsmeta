@@ -102,6 +102,7 @@ export async function loadLegendaryReplay(locale: Locale, tierData?: TierData): 
           from: ch.from,
           to: ch.to,
         })),
+        notYet: card.since ? REPLAY_PATCHES.filter((p) => patchOrder.indexOf(p) < patchOrder.indexOf(card.since as PatchId)) : [],
       },
     ];
   });

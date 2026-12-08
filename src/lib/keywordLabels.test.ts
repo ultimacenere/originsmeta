@@ -32,7 +32,7 @@ describe("keywordLabel", () => {
     assert.equal(keywordLabel("Summon", "en"), "Summon");
   });
   test("in italiano e spagnolo le parole chiave del gioco hanno il nome ufficiale", () => {
-    assert.equal(keywordLabel("On Reveal", "it"), "Alla rivelazione");
+    assert.equal(keywordLabel("On Reveal", "it"), "Alla Rivelazione");
     assert.equal(keywordLabel("On Reveal", "es"), "Al revelar");
     assert.equal(keywordLabel("Trample", "it"), "Travolgere");
     assert.equal(keywordLabel("Trample", "es"), "Arrollar");

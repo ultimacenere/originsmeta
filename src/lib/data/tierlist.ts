@@ -51,6 +51,8 @@ export const legendaryEvidence: { read: string; patch: string; games: number; ro
     // +2/+2 con la patch del 4/11: il torneo non conta
     { slug: "dorothy", games: 150, wins: 57, crimson: { banned: 19, seen: 81, finalists: 0 }, changedAfterCrimson: true },
     { slug: "wicked-stepmother", games: 23, wins: 5, crimson: { banned: 5, seen: 44, finalists: 0 } },
+    // nel gioco dalla 0.9 (08/12/2026): alla lettura del 9/11 non c'era, quindi zero partite e nessuna fascia
+    { slug: "beowulf", games: 0, wins: 0, crimson: null },
   ],
 };
 

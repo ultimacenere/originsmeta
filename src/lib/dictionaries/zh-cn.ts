@@ -141,7 +141,7 @@ export const zhCn: Dictionary = {
     stats: "数据",
     unknownStats: "数据尚未公布",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "数据截至 2026年11月23日的补丁：游戏收藏中的 130 张卡牌已于 2026年11月25日在游戏中核对（抢先体验 0.8.2 版本），平衡说明来自官方补丁说明。",
+    asOf: "数据截至 2026年12月8日的 0.9 更新：游戏收藏中的 142 张卡牌已于当天在游戏中核对（抢先体验 0.9 版本），平衡说明来自官方补丁说明。",
     alignment: "阵营",
     good: "Good",
     evil: "Evil",
@@ -297,7 +297,7 @@ export const zhCn: Dictionary = {
     legendNote: "传说卡是卡组的核心：每套卡组一张，以星标标记。系列是 OriginsMeta 按传说来源做的分组，游戏中并不显示。",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "可用卡牌的费用、数据、稀有度、阵营和文本已于 2026年11月25日在游戏中核对（英语、意大利语、西班牙语、法语、葡萄牙语、德语、俄语和简体中文）；平衡改动来自官方补丁说明。衍生卡和已移除的卡牌不在游戏收藏中，因此未在游戏中核对；衍生卡的文本来自游戏文件。卡牌文本 © Koin Games。系列、来源说明，以及已移除卡牌除英语外各语言的文本均由 OriginsMeta 编写。",
+      "可用卡牌的费用、数据、稀有度、阵营和文本已于 2026年12月8日在游戏中核对（英语、意大利语、西班牙语、法语、葡萄牙语、德语、俄语和简体中文）；平衡改动来自官方补丁说明。衍生卡和已移除的卡牌不在游戏收藏中，因此未在游戏中核对；衍生卡的文本来自游戏文件。卡牌文本 © Koin Games。系列、来源说明，以及已移除卡牌除英语外各语言的文本均由 OriginsMeta 编写。",
     detailKicker: "卡牌",
     collectible: "可收藏卡牌",
     changesTitle: "平衡调整历史",
@@ -861,6 +861,7 @@ export const zhCn: Dictionary = {
     clear: "清除筛选",
     source: "地点名称和效果以 {patch} 为准。",
     notVerified: "我们还没有在游戏中逐一核对：我们会像核对卡牌那样核对它们，届时这一行会注明。",
+    update09: "2026年12月8日的 0.9 更新改动了其中五个地点：Giant's Beacon、Gold Spinning Wheel、The Gallows、The Hill 和 Wonderland 已换成从游戏文件中读取的新文本。Training Dojo 已不在排位和锦标赛的地点池中。20 个新地点和 London Bridge（原名 Tectonic Decay）尚未收录在此列表中。",
     rarity: "自 2026年9月29日的 0.7 补丁起，每个地点都有稀有度（普通、稀有、非常稀有或极稀有），决定它出现的频率。补丁说明没有写明哪个地点是哪种稀有度。",
     verified: "已在游戏中逐一核对：{n} 个地点。",
     guideCta: "阅读地点攻略",

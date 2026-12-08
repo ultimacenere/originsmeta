@@ -45,7 +45,7 @@ export type ChangeKind = "buff" | "nerf" | "rework" | "deck";
  * seconda, del 17/11/2026, neanche: "ea-1117". La terza, del 23/11/2026 (il "Balance Update... Update" prima dell'Harvest
  * Bowl), neppure: "ea-1123".
  */
-export const patchOrder = ["0.6.1", "0.6.2", "0.6.3", "demo-0921", "0.7", "ea-1104", "ea-1117", "ea-1123"] as const;
+export const patchOrder = ["0.6.1", "0.6.2", "0.6.3", "demo-0921", "0.7", "ea-1104", "ea-1117", "ea-1123", "0.9"] as const;
 export type PatchId = (typeof patchOrder)[number];
 export type Alignment = "good" | "evil" | "neutral";
 export type Rarity = "common" | "rare" | "epic" | "legendary";
@@ -178,6 +178,17 @@ export const patches: Record<PatchId, { date: string; at?: string; url: string; 
     label: { en: "EA · 23 Nov", it: "EA · 23 nov", es: "EA · 23 nov", fr: "EA · 23 nov.", pt: "EA · 23 nov.", de: "EA · 23. Nov.", ru: "EA · 23 нояб.", "zh-cn": "EA · 11月23日" },
     news: "balance-patch-1123-harvest-bowl",
   },
+  // La 0.9, primo aggiornamento dell'Accesso anticipato con un numero di versione (quindi senza `label`): post Steam "Our
+  // biggest update ever is here!", gioco uscito su Steam l'08/12/2026 alle 22:50 UTC (build 27229551), ora in `at`. Nessuna
+  // statistica cambiata: Lancelot e Reflection funzionano in modo diverso (card-history.ts), dodici carte nuove
+  // (`enteredGame` qui sotto) e sette luoghi cambiati (locations.ts).
+  "0.9": {
+    date: "2026-12-08",
+    at: "2026-12-08T22:50:00Z",
+    url: "https://store.steampowered.com/news/app/4429430/view/708916237065784574",
+    title: "Our biggest update ever is here!",
+    news: "patch-notes-0-9",
+  },
 };
 
 /** Nome della patch da mostrare: l'etichetta quando c'è (patch senza numero), altrimenti il numero di versione. */
@@ -218,9 +229,11 @@ export function patchAt(date: string): PatchId | undefined {
  * dopo la patch del 23/11 (dati del gioco scaricati quel giorno, cartella v0-8-2): `scripts/game-texts.mjs --json` confrontato
  * con questo database, 152 carte attive (le 130 della collezione e le carte create) uguali per costo, statistiche, rarità,
  * allineamento e testo inglese, poteri delle 12 Leggendarie e testi delle sette lingue tradotte uguali (unica differenza il
- * refuso del gioco su Boogeyman, che il sito non copia).
+ * refuso del gioco su Boogeyman, che il sito non copia). L'08/12/2026, con la 0.9 (build 27229551): stesso confronto con i
+ * file del gioco, 142 carte della collezione (le 130 di prima e le dodici nuove) uguali per costo, statistiche, rarità e
+ * allineamento; testi delle otto lingue riallineati al gioco, carte create comprese (resta solo il refuso di Boogeyman).
  */
-export const cardsVerified = { date: "2026-11-25", count: 130 };
+export const cardsVerified = { date: "2026-12-08", count: 142 };
 
 /**
  * Carte entrate nel gioco con una patch, quando i dati importati le danno ancora fra le rimosse (05/11/2026, Pierluigi:
@@ -234,6 +247,9 @@ export const cardsVerified = { date: "2026-11-25", count: 130 };
  * Cyber Queen: post Steam "Origins just got a new boss!" ("a handful of new cards") e le otto carte che Koin ha dato ai
  * creator il 02/11 per rivelarle (Bounty Blitz). Costo, statistiche, allineamento e chiavi coincidono con i file del
  * gioco 0.8.1 (`CardBaseData`, letti in sola lettura il 05/11/2026), dove prima della patch erano "Hidden".
+ *
+ * Le dodici della 0.9 (08/12/2026, "12 new cards" nelle patch notes, che non ne danno i nomi) sono quelle passate da "Hidden"
+ * ad "Active" nei file del gioco della build 27229551. Beowulf è la tredicesima Leggendaria. Le altre "Hidden" restano fuori.
  *
  * Diversamente dalle statistiche delle patch (`isAfterImport` qui sotto), lo stato non torna ai dati importati dopo un
  * import nuovo: che una carta sia nel gioco lo dice la patch, non l'import. Se un giorno una di queste carte esce di
@@ -249,6 +265,18 @@ export const enteredGame: Readonly<Partial<Record<string, PatchId>>> = {
   doppelganger: "ea-1104",
   necromancer: "ea-1104",
   "red-knight": "ea-1104",
+  "baba-yaga": "0.9",
+  "bell-witch": "0.9",
+  beowulf: "0.9",
+  "burning-oil": "0.9",
+  "count-orlok": "0.9",
+  "dragons-breath": "0.9",
+  eeyore: "0.9",
+  "eeyores-tail": "0.9",
+  grendel: "0.9",
+  "magic-lamp": "0.9",
+  sinbad: "0.9",
+  slime: "0.9",
 };
 
 export type Stats = { mana?: number; power?: number; health?: number };
@@ -502,6 +530,15 @@ export function movers(patch?: PatchId): Moved[] {
     }
   }
   return out.sort(byImpact);
+}
+
+/**
+ * Le prime `n` carte cambiate dall'ultima patch, per la home e /tier-list: quelle che cambiano statistiche o, se la patch
+ * non ne tocca nessuna (la 0.9), le altre modifiche. Così il riquadro dell'ultima patch non resta vuoto.
+ */
+export function latestMoves(n: number): Moved[] {
+  const stats = movers(latestPatch);
+  return (stats.length ? stats : (patchChanges().find((g) => g.patch === latestPatch)?.items ?? [])).slice(0, n);
 }
 
 /**

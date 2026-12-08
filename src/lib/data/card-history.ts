@@ -12,7 +12,7 @@ export const cardHistory: Record<string, Change[]> = {
       kind: "buff",
       from: { mana: 4, power: 2, health: 4 },
       to: { mana: 4, power: 2, health: 4 },
-      note: { en: "Stats unchanged; gains Double Attack on top of repeating allies' On Reveal abilities.", it: "Statistiche invariate; ottiene Doppio attacco oltre a ripetere le abilità Alla rivelazione degli alleati.", es: "Estadísticas sin cambios; obtiene Ataque doble además de repetir las habilidades Al revelar de los aliados.", fr: "Statistiques inchangées ; gagne Double attaque en plus de répéter les capacités À la révélation des alliés.", pt: "Estatísticas inalteradas; ganha Ataque duplo, além de repetir as habilidades Ao revelar dos aliados.", de: "Werte unverändert; erhält Doppelangriff und wiederholt weiterhin die Fähigkeiten Beim Aufdecken der Verbündeten.", ru: "Характеристики без изменений; получает Двойную атаку в дополнение к повтору способностей При раскрытии союзников.", "zh-cn": "属性不变；在重复友方角色揭示时能力的基础上获得连击。" },
+      note: { en: "Stats unchanged; gains Double Attack on top of repeating allies' On Reveal abilities.", it: "Statistiche invariate; ottiene Doppio attacco oltre a ripetere le abilità Alla Rivelazione degli alleati.", es: "Estadísticas sin cambios; obtiene Ataque doble además de repetir las habilidades Al revelar de los aliados.", fr: "Statistiques inchangées ; gagne Double attaque en plus de répéter les capacités À la révélation des alliés.", pt: "Estatísticas inalteradas; ganha Ataque duplo, além de repetir as habilidades Ao revelar dos aliados.", de: "Werte unverändert; erhält Doppelangriff und wiederholt weiterhin die Fähigkeiten Beim Aufdecken der Verbündeten.", ru: "Характеристики без изменений; получает Двойную атаку в дополнение к повтору способностей При раскрытии союзников.", "zh-cn": "属性不变；在重复友方角色揭示时能力的基础上获得连击。" },
     },
   ],
   "queen-of-hearts": [
@@ -21,7 +21,7 @@ export const cardHistory: Record<string, Change[]> = {
       kind: "rework",
       from: { mana: 5, power: 3, health: 5 },
       to: { mana: 4, power: 3, health: 3 },
-      note: { en: "Cheaper and smaller; gains First Strike on top of repeating allies' On Death abilities.", it: "Più economica e più piccola; ottiene Primo colpo oltre a ripetere le abilità Alla morte degli alleati.", es: "Más barata y más pequeña; obtiene Primer golpe además de repetir las habilidades Al morir de los aliados.", fr: "Moins chère et plus petite ; gagne Première frappe en plus de répéter les capacités À la mort des alliés.", pt: "Mais barata e menor; ganha Primeiro golpe, além de repetir as habilidades Ao morrer dos aliados.", de: "Billiger und kleiner; erhält Erstschlag und wiederholt weiterhin die Fähigkeiten Bei Tod der Verbündeten.", ru: "Дешевле и слабее; получает Первый удар в дополнение к повтору способностей При смерти союзников.", "zh-cn": "更便宜也更小；在重复友方角色死亡时能力的基础上获得先攻。" },
+      note: { en: "Cheaper and smaller; gains First Strike on top of repeating allies' On Death abilities.", it: "Più economica e più piccola; ottiene Primo colpo oltre a ripetere le abilità Alla Morte degli alleati.", es: "Más barata y más pequeña; obtiene Primer golpe además de repetir las habilidades Al morir de los aliados.", fr: "Moins chère et plus petite ; gagne Première frappe en plus de répéter les capacités À la mort des alliés.", pt: "Mais barata e menor; ganha Primeiro golpe, além de repetir as habilidades Ao morrer dos aliados.", de: "Billiger und kleiner; erhält Erstschlag und wiederholt weiterhin die Fähigkeiten Bei Tod der Verbündeten.", ru: "Дешевле и слабее; получает Первый удар в дополнение к повтору способностей При смерти союзников.", "zh-cn": "更便宜也更小；在重复友方角色死亡时能力的基础上获得先攻。" },
     },
   ],
   "king-arthur": [
@@ -40,6 +40,18 @@ export const cardHistory: Record<string, Change[]> = {
       from: { mana: 4, power: 3, health: 3 },
       to: { mana: 4, power: 4, health: 4 },
       note: { en: "+1/+1.", it: "+1/+1.", es: "+1/+1.", fr: "+1/+1.", pt: "+1/+1.", de: "+1/+1.", ru: "+1/+1.", "zh-cn": "+1/+1。" },
+    },
+    {
+      patch: "0.9",
+      kind: "rework",
+      note: { en: "The +2⚔️/+2❤️ now goes to every Good ally that enters play at his location, summoned ones included. Before, only to the Good characters you played there.", it: "Il +2⚔️/+2❤️ ora va a ogni alleato Buono che entra in gioco nel suo luogo, anche se evocato. Prima andava solo ai personaggi Buoni giocati lì.", es: "El +2⚔️/+2❤️ ahora es para cada aliado Bueno que entra en juego en su lugar, también si es invocado. Antes, solo para los personajes Buenos que jugabas ahí.", fr: "Le +2⚔️/+2❤️ va maintenant à chaque allié Bon qui entre en jeu dans son lieu, même s'il est invoqué. Avant, seulement aux personnages Bons que vous y jouiez.", pt: "O +2⚔️/+2❤️ agora vai para cada aliado Bom que entra em jogo no local dele, mesmo se for invocado. Antes, só para os personagens Bons que você jogava ali.", de: "Die +2⚔️/+2❤️ bekommt jetzt jeder gute Verbündete, der an seinem Ort ins Spiel kommt, auch wenn er beschworen wird. Vorher nur die guten Charaktere, die du dort gespielt hast.", ru: "Теперь +2⚔️/+2❤️ получает каждый Добрый союзник, который входит в игру в его локации, в том числе призванный. Раньше — только Добрые персонажи, которых вы там разыгрывали.", "zh-cn": "现在，每个在他所在地点进入战场的善良友方角色都会获得 +2⚔️/+2❤️，包括被召唤的角色。之前只有你在那里打出的善良角色才会获得。" },
+    },
+  ],
+  reflection: [
+    {
+      patch: "0.9",
+      kind: "rework",
+      note: { en: "Now repeats allies' On Reveal abilities for the rest of the round, so it is played before them. Before, it repeated those of the allies already revealed.", it: "Ora ripete le abilità Alla Rivelazione degli alleati per il resto del round, quindi si gioca prima di loro. Prima ripeteva quelle degli alleati già rivelati.", es: "Ahora repite las habilidades Al revelar de los aliados durante el resto de la ronda, así que se juega antes que ellos. Antes repetía las de los aliados ya revelados.", fr: "Répète maintenant les capacités À la révélation des alliés pour le reste de la manche : elle se joue donc avant eux. Avant, elle répétait celles des alliés déjà révélés.", pt: "Agora repete as habilidades Ao revelar dos aliados pelo resto da rodada, então é jogada antes deles. Antes, repetia as dos aliados já revelados.", de: "Wiederholt jetzt für den Rest der Runde die Fähigkeiten Beim Aufdecken der Verbündeten und wird deshalb vor ihnen gespielt. Vorher wiederholte sie die der bereits aufgedeckten Verbündeten.", ru: "Теперь повторяет способности При раскрытии союзников до конца раунда, поэтому её разыгрывают до них. Раньше повторяла способности уже раскрытых союзников.", "zh-cn": "现在会在本回合剩余时间内重复友方角色的展示时能力，因此要在它们之前打出。之前重复的是已展示的友方角色的能力。" },
     },
   ],
   merlin: [
@@ -66,7 +78,7 @@ export const cardHistory: Record<string, Change[]> = {
       kind: "rework",
       from: { mana: 1, power: 1, health: 2 },
       to: { mana: 1, power: 1, health: 1 },
-      note: { en: "Loses 1 Health; On Reveal bonus on a middle space rises from +1/+1 to +2/+2.", it: "Perde 1 Salute; il bonus dell'abilità Alla rivelazione su spazio centrale sale da +1/+1 a +2/+2.", es: "Pierde 1 de Salud; la bonificación de su habilidad Al revelar en un espacio central sube de +1/+1 a +2/+2.", fr: "Perd 1 Santé ; le bonus de sa capacité À la révélation sur une case centrale passe de +1/+1 à +2/+2.", pt: "Perde 1 de Vida; o bônus de Ao revelar em um espaço central sobe de +1/+1 para +2/+2.", de: "Verliert 1 Leben; der Bonus Beim Aufdecken auf einem mittleren Feld steigt von +1/+1 auf +2/+2.", ru: "-1 к Здоровью; бонус При раскрытии в средней ячейке растёт с +1/+1 до +2/+2.", "zh-cn": "生命值 -1；在中间格位时的揭示时加成从 +1/+1 提高到 +2/+2。" },
+      note: { en: "Loses 1 Health; On Reveal bonus on a middle space rises from +1/+1 to +2/+2.", it: "Perde 1 Salute; il bonus dell'abilità Alla Rivelazione su spazio centrale sale da +1/+1 a +2/+2.", es: "Pierde 1 de Salud; la bonificación de su habilidad Al revelar en un espacio central sube de +1/+1 a +2/+2.", fr: "Perd 1 Santé ; le bonus de sa capacité À la révélation sur une case centrale passe de +1/+1 à +2/+2.", pt: "Perde 1 de Vida; o bônus de Ao revelar em um espaço central sobe de +1/+1 para +2/+2.", de: "Verliert 1 Leben; der Bonus Beim Aufdecken auf einem mittleren Feld steigt von +1/+1 auf +2/+2.", ru: "-1 к Здоровью; бонус При раскрытии в средней ячейке растёт с +1/+1 до +2/+2.", "zh-cn": "生命值 -1；在中间格位时的揭示时加成从 +1/+1 提高到 +2/+2。" },
     },
     {
       patch: "0.7",
@@ -150,7 +162,7 @@ export const cardHistory: Record<string, Change[]> = {
     {
       patch: "0.6.2",
       kind: "nerf",
-      note: { en: "On Reveal now grants +1 Power only; it no longer grants Health.", it: "L'abilità Alla rivelazione dà solo +1 Potenza; non dà più Salute.", es: "Su habilidad Al revelar ahora solo otorga +1 de Poder; ya no otorga Salud.", fr: "Sa capacité À la révélation ne donne plus que +1 Puissance ; elle ne donne plus de Santé.", pt: "Ao revelar agora dá só +1 de Poder; não dá mais Vida.", de: "Beim Aufdecken gibt jetzt nur noch +1 Kraft, kein Leben mehr.", ru: "При раскрытии теперь даёт только +1 к Силе; Здоровье больше не даёт.", "zh-cn": "揭示时现在只给予 +1 力量，不再给予生命值。" },
+      note: { en: "On Reveal now grants +1 Power only; it no longer grants Health.", it: "L'abilità Alla Rivelazione dà solo +1 Potenza; non dà più Salute.", es: "Su habilidad Al revelar ahora solo otorga +1 de Poder; ya no otorga Salud.", fr: "Sa capacité À la révélation ne donne plus que +1 Puissance ; elle ne donne plus de Santé.", pt: "Ao revelar agora dá só +1 de Poder; não dá mais Vida.", de: "Beim Aufdecken gibt jetzt nur noch +1 Kraft, kein Leben mehr.", ru: "При раскрытии теперь даёт только +1 к Силе; Здоровье больше не даёт.", "zh-cn": "揭示时现在只给予 +1 力量，不再给予生命值。" },
     },
   ],
   kanga: [
@@ -424,7 +436,7 @@ export const cardHistory: Record<string, Change[]> = {
     {
       patch: "0.6.2",
       kind: "nerf",
-      note: { en: "On Death now grants +1 Power only; it no longer grants Health.", it: "L'abilità Alla morte dà solo +1 Potenza; non dà più Salute.", es: "Su habilidad Al morir ahora solo otorga +1 de Poder; ya no otorga Salud.", fr: "Sa capacité À la mort ne donne plus que +1 Puissance ; elle ne donne plus de Santé.", pt: "Ao morrer agora dá só +1 de Poder; não dá mais Vida.", de: "Bei Tod gibt jetzt nur noch +1 Kraft, kein Leben mehr.", ru: "При смерти теперь даёт только +1 к Силе; Здоровье больше не даёт.", "zh-cn": "死亡时现在只给予 +1 力量，不再给予生命值。" },
+      note: { en: "On Death now grants +1 Power only; it no longer grants Health.", it: "L'abilità Alla Morte dà solo +1 Potenza; non dà più Salute.", es: "Su habilidad Al morir ahora solo otorga +1 de Poder; ya no otorga Salud.", fr: "Sa capacité À la mort ne donne plus que +1 Puissance ; elle ne donne plus de Santé.", pt: "Ao morrer agora dá só +1 de Poder; não dá mais Vida.", de: "Bei Tod gibt jetzt nur noch +1 Kraft, kein Leben mehr.", ru: "При смерти теперь даёт только +1 к Силе; Здоровье больше не даёт.", "zh-cn": "死亡时现在只给予 +1 力量，不再给予生命值。" },
     },
     {
       patch: "ea-1104",

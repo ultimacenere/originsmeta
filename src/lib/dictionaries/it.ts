@@ -133,7 +133,7 @@ export const it: Dictionary = {
     updated: "Aggiornato",
     stats: "Statistiche",
     unknownStats: "statistiche non ancora pubblicate",
-    asOf: "Statistiche alla patch del 23 novembre 2026: le 130 carte della collezione del gioco sono state verificate nel gioco il 25 novembre 2026, sulla versione 0.8.2 dell'Accesso anticipato, e i bilanciamenti vengono dalle patch notes ufficiali.",
+    asOf: "Statistiche all'aggiornamento 0.9 dell'8 dicembre 2026: le 142 carte della collezione del gioco sono state verificate nel gioco quel giorno, sulla versione 0.9 dell'Accesso anticipato, e i bilanciamenti vengono dalle patch notes ufficiali.",
     alignment: "Allineamento",
     good: "Good",
     evil: "Evil",
@@ -279,7 +279,7 @@ export const it: Dictionary = {
     intro: "Tutte le carte del gioco, più quelle che generano e quelle rimosse nelle build precedenti: statistiche attuali, testo ufficiale in inglese, italiano, spagnolo, francese, portoghese, tedesco e russo come si legge nel gioco, storico dei bilanciamenti e la leggenda da cui viene ogni carta.",
     description: "Tutte le carte di Origins TCG, il gioco di carte di Koin Games: testo ufficiale, statistiche e bilanciamenti, filtri per tipo, saga e rarità.",
     /* segnaposto della ricerca: si cerca anche nel testo della carta (24/09/2026) */
-    searchHint: "Nome o testo: Merlin, Alla rivelazione…",
+    searchHint: "Nome o testo: Merlin, Alla Rivelazione…",
     /* l'unico tasto sotto il titolo di /cards (Pierluigi, 29/09/2026): i testi della pagina stanno in fondo */
     exploreLocations: "Esplora i luoghi",
     countLabel: "carte nel gioco",
@@ -287,7 +287,7 @@ export const it: Dictionary = {
     countRemoved: "rimosse nelle build precedenti",
     legendNote: "Le carte Leggendarie guidano il mazzo: una per mazzo, segnate con la stella. Le saghe sono una classificazione di OriginsMeta per leggenda d'origine; il gioco non le espone.",
     sourceNote:
-      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco il 25 novembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
+      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco l'8 dicembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
     detailKicker: "Carta",
     collectible: "Carta da collezione",
     changesTitle: "Storico bilanciamenti",
@@ -841,6 +841,7 @@ export const it: Dictionary = {
     clear: "Azzera i filtri",
     source: "Nomi ed effetti dei luoghi si riferiscono alla {patch}; gli effetti in italiano sono una traduzione di OriginsMeta, con il glossario ufficiale del gioco.",
     notVerified: "Non li abbiamo ancora confrontati uno per uno con il gioco: lo faremo come per le carte, e da quel momento questa riga lo dirà.",
+    update09: "L'aggiornamento 0.9 dell'8 dicembre 2026 ha cambiato cinque di questi luoghi: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill e Wonderland hanno il testo nuovo, letto nei file del gioco. Training Dojo è fuori dai pool di classificata e tornei. I 20 luoghi nuovi e London Bridge (prima Tectonic Decay) non sono ancora nell'elenco.",
     rarity: "Dalla patch 0.7 del 29 settembre 2026 ogni luogo ha una rarità, comune, rara, molto rara o ultra rara, che decide quanto spesso compare. Le patch notes non dicono quale luogo ha quale rarità.",
     verified: "Confrontati uno per uno nel gioco: {n} luoghi.",
     guideCta: "Leggi la guida ai Luoghi",

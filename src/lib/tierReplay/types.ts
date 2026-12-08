@@ -71,6 +71,8 @@ export type ReplayLegendary = {
   patches: Record<string, ReplayPatchStat>;
   /** modifiche ufficiali alla carta, dalla più vecchia (card-history.ts) */
   changes: ReplayChange[];
+  /** le patch del replay in cui la carta non era ancora nel gioco (`since` di cards.ts): Beowulf prima della 0.9 */
+  notYet?: string[];
 };
 
 export type ReplayPatch = {

@@ -7,7 +7,7 @@ import type { Pkg } from "./draft/ratings";
  * Testi della pagina /draft (02/10/2026, richiesta di Pierluigi: "facciamo un draft da zero MIGLIORE del loro" e
  * "abbiamo un cervello di gioco, usiamolo per fare un bot incazzato nero fortissimo"). Un modulo solo nelle tre lingue,
  * l'inglese è il tipo di riferimento; spagnolo neutro col tú (docs/spagnolo.md), parole del gioco col glossario
- * ufficiale (docs/testi-di-gioco.md): Leggendaria / Legendaria, Alla rivelazione / Al revelar, Alla morte / Al morir.
+ * ufficiale (docs/testi-di-gioco.md): Leggendaria / Legendaria, Alla Rivelazione / Al revelar, Alla Morte / Al morir.
  *
  * Il voto del bot è un'opinione del bot e le pagine lo dicono: niente "il mazzo migliore", niente win rate.
  * Segnaposto tra graffe ({n}, {total}, {card}…), riempiti con `fill` di tournament/types.ts.
@@ -382,8 +382,8 @@ const it: DraftLabels = {
     spell: "magie",
     heal: "cure",
     move: "Muovere",
-    reveal: "Alla rivelazione",
-    death: "Alla morte",
+    reveal: "Alla Rivelazione",
+    death: "Alla Morte",
     evil: "personaggi Malvagi",
     good: "personaggi Buoni",
     wide: "tanti personaggi",
@@ -447,7 +447,7 @@ const it: DraftLabels = {
     formatsTitle: "I tre formati",
     botTitle: "Come gioca il Cervello",
     bot: [
-      "Valuta ogni carta con i nostri appunti di gioco: che cosa fa, quanto costa, a quali pacchetti appartiene (scarti, magie, cure, Muovere, Alla rivelazione, Alla morte, personaggi Buoni e Malvagi).",
+      "Valuta ogni carta con i nostri appunti di gioco: che cosa fa, quanto costa, a quali pacchetti appartiene (scarti, magie, cure, Muovere, Alla Rivelazione, Alla Morte, personaggi Buoni e Malvagi).",
       "Più il draft va avanti, più guarda i bisogni del mazzo: carte da 2 per il primo round, rimozioni, danno alla barriera, pescate.",
       "Quando scegli subito dopo di lui, ti toglie la carta che vorresti di più se il prezzo è giusto; nello Scambio ti regala la carta che ti serve meno.",
       "Costruisce il suo mazzo cercando le 12 migliori insieme, non una alla volta.",

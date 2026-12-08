@@ -3,7 +3,7 @@ import Link from "@/components/IntentLink";
 import { Fragment } from "react";
 import { formatDate, href } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
-import { latestPatch, movers, patchChanges, patchLabel } from "@/lib/data/cards";
+import { latestMoves, latestPatch, patchChanges, patchLabel } from "@/lib/data/cards";
 import { tierIds, tierList } from "@/lib/data/tierlist";
 import { tierTone } from "@/lib/tiercode";
 import { deckBrief, pickPreview, type Tier } from "@/lib/tierstats";
@@ -135,7 +135,7 @@ export default async function TierListPage({ params }: { params: LocaleParams })
     : [];
 
   // Riquadro dell'ultima patch (l'ancora #tracker resta per i link già pubblicati in news e guide)
-  const latest = legendaryFirst(movers(latestPatch).slice(0, 3), (m) => Boolean(m.card.legendary));
+  const latest = legendaryFirst(latestMoves(3), (m) => Boolean(m.card.legendary));
   const latestCount = patchChanges().find((g) => g.patch === latestPatch)?.items.length ?? 0;
 
   const sectionIds = ["decks", "legendaries", "cards"] as const;

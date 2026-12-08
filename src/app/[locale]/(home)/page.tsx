@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { href, formatDate, formatDateShort, type Locale } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
-import { latestPatch, movers, patchLabel, patches, type ChangeKind } from "@/lib/data/cards";
+import { latestMoves, latestPatch, patchLabel, patches, type ChangeKind } from "@/lib/data/cards";
 import { tierList, tierIds } from "@/lib/data/tierlist";
 import { tierTone } from "@/lib/tiercode";
 import { getGuide, type Guide } from "@/lib/content/guides";
@@ -248,7 +248,7 @@ function PenMark({ kind, label, n }: { kind: ChangeKind; label: string; n: numbe
 export default async function Home({ params }: { params: LocaleParams }) {
   const { locale, dict: d } = await resolveLocale(params);
   // MetaShifting in home: le tre modifiche più importanti dell'ultima patch (non di sempre, che erano sempre quelle della 0.6.3)
-  const top = movers(latestPatch).slice(0, 3);
+  const top = latestMoves(3);
   const startGuides = START_GUIDES.map((s) => getGuide(locale, s)).filter((g): g is Guide => g !== undefined);
   const economyGuide = getGuide(locale, "collector-economy");
   // News del sito e fumetti in un solo elenco, dal più recente (mergeFeed in comics.ts): tre in evidenza, con al massimo

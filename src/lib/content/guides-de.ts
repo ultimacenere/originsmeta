@@ -10,13 +10,13 @@ import type { GuideCopy, GuideSlug } from "./guides";
  */
 export const deText: Record<GuideSlug, GuideCopy> = {
   "origins-tcg-legendaries": {
-    title: "Die 12 Legendären von Origins TCG: Karten, Werte, Patches und Decks",
-    metaTitle: "Origins TCG: alle 12 Legendären und ihre Decks",
-    excerpt: "Alle 12 spielbaren Legendären Karten von Origins TCG: Kosten, Werte, Kartentext, erschaffene Karten, Patch-Änderungen und die Decks, die sie spielen.",
+    title: "Die 13 Legendären von Origins TCG: Karten, Werte, Patches und Decks",
+    metaTitle: "Origins TCG: alle 13 Legendären und ihre Decks",
+    excerpt: "Alle 13 spielbaren Legendären Karten von Origins TCG: Kosten, Werte, Kartentext, erschaffene Karten, Patch-Änderungen und die Decks, die sie spielen.",
     faq: [
       {
         q: "Wie viele Legendäre gibt es in Origins TCG?",
-        a: "Zwölf spielbare: Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs und Robin Hood, alle am 25. November 2026 im Spiel geprüft. Dr. Frank ist mit dem Patch vom 4. November 2026 ins Spiel gekommen. Die Datenbank von OriginsMeta führt acht weitere, die nicht mehr im Spiel sind.",
+        a: "Dreizehn spielbare: Beowulf, Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs und Robin Hood, alle am 8. Dezember 2026 im Spiel geprüft. Dr. Frank ist mit dem Patch vom 4. November 2026 ins Spiel gekommen, Beowulf mit Update 0.9 vom 8. Dezember 2026. Die Datenbank von OriginsMeta führt sieben weitere, die nicht mehr im Spiel sind.",
       },
       {
         q: "Wie viele Legendäre darf ein Deck haben?",
@@ -34,18 +34,19 @@ export const deText: Record<GuideSlug, GuideCopy> = {
     body: `
 ## Kurz gesagt {#kurz-gesagt}
 
-- **Zwölf Legendäre** sind in Origins TCG spielbar, seit dem 27. Oktober 2026 im Early Access auf Steam: Sechs kosten 4 Mana, zwei 5, drei 7 und eine 8. Die zwölfte, Dr. Frank, ist mit dem [Patch vom 4. November 2026](/de/news/balance-patch-1104-cyber-queen) ins Spiel gekommen und kostet seit dem [Patch vom 17. November 2026](/de/news/balance-patch-1117-sherwood-forest) 5.
-- Elf sind Einheiten, eine ist ein Zauber: Legion of the Dead. Fünf sind Good, vier Evil und drei Neutral.
+- **Dreizehn Legendäre** sind in Origins TCG spielbar, seit dem 27. Oktober 2026 im Early Access auf Steam: Sieben kosten 4 Mana, zwei 5, drei 7 und eine 8. Die zwölfte, Dr. Frank, ist mit dem [Patch vom 4. November 2026](/de/news/balance-patch-1104-cyber-queen) ins Spiel gekommen und kostet seit dem [Patch vom 17. November 2026](/de/news/balance-patch-1117-sherwood-forest) 5. Die dreizehnte, Beowulf, kam mit [Update 0.9](/de/news/patch-notes-0-9) vom 8. Dezember 2026.
+- Zwölf sind Einheiten, eine ist ein Zauber: Legion of the Dead. Sechs sind Good, vier Evil und drei Neutral.
 - Vier von ihnen erschaffen mit ihrem Text andere Karten: Dracula, Van Helsing, Legion of the Dead und Three Not So Little Pigs.
 - Von den elf, die vor November im Spiel waren, haben sich sieben in den Balance-Patches zwischen August und dem 21. September 2026 verändert, Dracula, Van Helsing, Legion of the Dead und Robin Hood nicht. [Patch 0.7](/de/news/patch-0-7) vom 29. September 2026 hat keine von ihnen neu ausbalanciert, die Patchnotes zu 0.8 vom 27. Oktober 2026 nennen keine Kartenänderungen, und der Patch vom 4. November 2026 hat Dorothy zu einer 3/3 gemacht.
 - Die 20 Decks, die bis 20:00 Uhr CEST am 25. September 2026 auf OriginsMeta veröffentlicht wurden, nutzen zehn der elf Legendären, die damals im Spiel waren: Three Not So Little Pigs führt vier an, Van Helsing drei, Wicked Stepmother keines. Zu sechs Legendären gibt es einen OriginsMeta-Guide für eines ihrer Decks.
 
 Die Legendären unten sind nach Kosten sortiert und bei gleichen Kosten alphabetisch. Der Guide beschreibt, was jede Karte tut, nicht wie stark sie ist: Dafür gibt es unsere [Tier-List von Origins TCG](/de/tier-list), die die Legendären am 9. November 2026 nach den [Win-Rates in Analytics](/de/analytics) und dem Crimson Cup eingestuft hat, wie [der Artikel zur Tier-List](/de/news/origins-tcg-tier-list-legendaries-november-2026) erklärt. Die Win-Rates ändern sich mit der [Ranglisten-Ladder](/de/guides/origins-tcg-ranked) und mit jedem Patch.
 
-## Die 12 Legendären im Überblick {#ueberblick}
+## Die 13 Legendären im Überblick {#ueberblick}
 
 | Legendäre | Kosten | Kraft/Leben | Gesinnung | Decks |
 | --- | --- | --- | --- | --- |
+| [Beowulf](/de/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/de/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/de/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/de/cards/mulan) | 4 | 2/4 | Good | 1 |
@@ -59,7 +60,7 @@ Die Legendären unten sind nach Kosten sortiert und bei gleichen Kosten alphabet
 | [Three Not So Little Pigs](/de/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/de/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-Die letzte Spalte zählt die Decks, die jede Legendäre unter den 20 anführt, die vom 15. September bis 20:00 Uhr CEST am 25. September 2026 auf OriginsMeta veröffentlicht wurden, als Dr. Frank noch nicht im Spiel war. Sie misst die Beliebtheit auf der Website, nicht Stärke oder Win-Rate; die aktuelle Zählung steht unter [Meistgespielt](/de/tier-list/most-played).
+Die letzte Spalte zählt die Decks, die jede Legendäre unter den 20 anführt, die vom 15. September bis 20:00 Uhr CEST am 25. September 2026 auf OriginsMeta veröffentlicht wurden, als Dr. Frank und Beowulf noch nicht im Spiel waren. Sie misst die Beliebtheit auf der Website, nicht Stärke oder Win-Rate; die aktuelle Zählung steht unter [Meistgespielt](/de/tier-list/most-played).
 
 ## Was die Legendäre im Deck tut {#im-deck}
 
@@ -67,7 +68,21 @@ Die letzte Spalte zählt die Decks, die jede Legendäre unter den 20 anführt, d
 - **Dein Gegner sieht sie.** Patch 0.6.1 des geschlossenen Playtests (14. August 2026) hat während des Mulligans eine Vorschau auf die Legendäre des Gegners eingeführt, laut den [offiziellen Patchnotes](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **Im Conquest gibt sie dem Deck seinen Namen.** Bei der Crimson Cup bringt jeder Spieler drei Decks mit, und wenn du eines der Decks deines Gegners bannst, siehst du nur seine Legendäre ([Regeln der Crimson Cup](/de/news/crimson-cup-format-check-in)). Ob sich die drei Legendären unterscheiden müssen, sagen die Ankündigungen nicht; bei Big Bob's Playtest Battle mussten sie es. Wie du drei Decks zusammenstellst, erklärt unser [Conquest-Guide](/de/guides/origins-tcg-conquest).
 
-Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch gelesen. Kosten und Werte wurden am 25. November 2026 Karte für Karte geprüft; spätere Änderungen stammen aus den Patchnotes. Die Sagas und die Notizen zu jeder Legende stammen von OriginsMeta. Die Patches sind die in [MetaShifting](/de/metashifting) erfassten: die Playtest-Updates 0.6.1, 0.6.2 und 0.6.3 (August 2026), der Demo-Patch vom 21. September 2026, Patch 0.7 vom 29. September 2026, der keine Legendäre neu ausbalanciert hat, der Patch vom 4. November 2026, der Dorothy zu einer 3/3 gemacht und Dr. Frank ins Spiel gebracht hat, und der Patch vom 17. November 2026, der Dr. Frank um 1 billiger gemacht hat; die Patchnotes zu 0.8 (27. Oktober 2026, Early Access) nennen keine Kartenänderungen. Die legendäre Kraft jeder Karte steht, wie das Spiel sie zeigt, auf ihrer Kartenseite.
+Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch gelesen. Kosten und Werte wurden am 8. Dezember 2026 Karte für Karte geprüft; spätere Änderungen stammen aus den Patchnotes. Die Sagas und die Notizen zu jeder Legende stammen von OriginsMeta. Die Patches sind die in [MetaShifting](/de/metashifting) erfassten: die Playtest-Updates 0.6.1, 0.6.2 und 0.6.3 (August 2026), der Demo-Patch vom 21. September 2026, Patch 0.7 vom 29. September 2026, der keine Legendäre neu ausbalanciert hat, der Patch vom 4. November 2026, der Dorothy zu einer 3/3 gemacht und Dr. Frank ins Spiel gebracht hat, der Patch vom 17. November 2026, der Dr. Frank um 1 billiger gemacht hat, und Update 0.9 vom 8. Dezember 2026, das Beowulf ins Spiel gebracht hat; die Patchnotes zu 0.8 (27. Oktober 2026, Early Access) nennen keine Kartenänderungen. Die legendäre Kraft jeder Karte steht, wie das Spiel sie zeigt, auf ihrer Kartenseite.
+
+## Beowulf {#beowulf}
+
+**4 Mana · 2/5 · Einheit · Good** · Saga: Mythen und Folklore
+
+> Wenn ich Schaden überlebe, erhalte ich +2⚔️ und füge der gegnerischen Barriere hier 2 Schaden zu.
+
+- **Die neueste Legendäre.** Er ist mit [Update 0.9](/de/news/patch-notes-0-9) vom 8. Dezember 2026 ins Spiel gekommen, zusammen mit elf weiteren Karten.
+- **Die Legende.** Der gautische Held des altenglischen Epos, der Grendel mit bloßen Händen tötet.
+- **Seine legendäre Kraft.** Sie gibt dir zu Beginn der Partie [Dragon's Breath](/de/cards/dragons-breath) auf die Hand: ein Zauber für 1 Mana, der einem Verbündeten 1 Schaden zufügt, und dieser Verbündete fügt dem Gegner ihm gegenüber Schaden in Höhe seiner ⚔️ zu.
+- **Patches.** Keine Änderungen, seit er im Spiel ist.
+- **Decks auf OriginsMeta, 25. September 2026.** Keines: Er war noch nicht im Spiel. Die Decks, die ihn jetzt spielen, werden unter [Meistgespielt](/de/tier-list/most-played) gezählt.
+- **Guide.** Noch keiner: [Schick uns deinen](/de/guides/submit).
+- **Kartenseite.** [Beowulf, Legendäre Karte: Werte und Text](/de/cards/beowulf).
 
 ## Dorothy {#dorothy}
 
@@ -107,7 +122,7 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 > Wenn eine Beim Aufdecken-Fähigkeit eines Verbündeten eintritt, wiederhole sie.
 
 - **Die Legende.** Die Kriegerin, die den Platz ihres Vaters in der Armee einnimmt, aus einer chinesischen Ballade des 6. Jahrhunderts.
-- **Patches.** Patch 0.6.2: Werte unverändert, sie erhält Doppelangriff zusätzlich dazu, dass sie die Beim Aufdecken-Fähigkeiten ihrer Verbündeten wiederholt ([Patchnotes](/de/news/patch-0-6-2)).
+- **Patches.** Patch 0.6.2: Werte unverändert, sie erhält Doppelangriff zusätzlich dazu, dass sie die Beim Aufdecken-Fähigkeiten ihrer Verbündeten wiederholt ([Patchnotes](/de/news/patch-0-6-2)). Update 0.9 hat [Reflection](/de/cards/reflection) geändert, die Karte, die dir ihre legendäre Kraft auf die Hand gibt ([Patchnotes](/de/news/patch-notes-0-9)).
 - **Decks auf OriginsMeta, 25. September 2026.** Eines: [On Reveal Mid Range](/de/decks/community/on-reveal-mid-range-772e).
 - **Guide.** [Guide zum Mulan-Deck: On Reveal Mid Range](/de/guides/on-reveal-midrange-guide).
 - **Kartenseite.** [Mulan, Legendäre Karte: Werte und Text](/de/cards/mulan).
@@ -159,7 +174,7 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 
 > Vor dem Kampf beschwöre einen zufälligen Charakter aus deinem Friedhof auf einem zufälligen Feld.
 
-- **Die neueste Legendäre.** Er ist mit dem [Patch vom 4. November 2026](/de/news/balance-patch-1104-cyber-queen) ins Spiel gekommen, als Legendäre des Relentless-Decks von Cyber Queen, Boss Nr. 11, zusammen mit sieben weiteren Karten ([Dr. Franks acht Karten](/de/news/dr-frank-boss-new-cards)). Der Text oben ist der, den wir am 25. November 2026 im Spiel gelesen haben.
+- **Seit November im Spiel.** Er ist mit dem [Patch vom 4. November 2026](/de/news/balance-patch-1104-cyber-queen) ins Spiel gekommen, als Legendäre des Relentless-Decks von Cyber Queen, Boss Nr. 11, zusammen mit sieben weiteren Karten ([Dr. Franks acht Karten](/de/news/dr-frank-boss-new-cards)). Der Text oben ist der, den wir am 8. Dezember 2026 im Spiel gelesen haben.
 - **Die Legende.** Victor Frankenstein, der Student, der in Mary Shelleys Roman von 1818 ein lebendes Geschöpf zusammensetzt.
 - **Die Karten um ihn herum.** [It's Alive](/de/cards/its-alive), ein Zauber für 3 Mana, der dasselbe einmal tut, und die beiden Karten mit Wiedergeburt, [Frank's Monster](/de/cards/franks-monster) und [Franken Bride](/de/cards/franken-bride). Seine legendäre Kraft gibt dir zu Beginn der Partie It's Alive! auf die Hand.
 - **Patches.** Patch vom 17. November 2026: Mana 6 → 5 ([Patchnotes](/de/news/balance-patch-1117-sherwood-forest)).
@@ -239,11 +254,11 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 
 ## Die Legendären, die nicht mehr im Spiel sind {#nicht-in-der-demo}
 
-Unsere Datenbank führt außerdem acht Legendäre, die nicht mehr im Spiel sind: [Alice](/de/cards/alice), [Beowulf](/de/cards/beowulf), [Cinderella](/de/cards/cinderella), [Death](/de/cards/death), [Mirror Mirror](/de/cards/mirror-mirror), [Red](/de/cards/red), [Winnie-the-Pooh](/de/cards/winnie-the-pooh) und [Wizard of Oz](/de/cards/wizard-of-oz). Ihre Seiten zeigen die letzten bekannten Daten, die im Spiel nicht verifiziert sind. Dr. Frank gehörte zu ihnen, bis der Patch vom 4. November 2026 ihn ins Spiel gebracht hat. In seinen AMAs hat das Team einen vollständigen Launch mit dem kompletten Aufgebot an Legendären Karten beschrieben: Die Termine, die wir kennen, stehen in der [Roadmap](/de/guides/roadmap-and-dates).
+Unsere Datenbank führt außerdem sieben Legendäre, die nicht mehr im Spiel sind: [Alice](/de/cards/alice), [Cinderella](/de/cards/cinderella), [Death](/de/cards/death), [Mirror Mirror](/de/cards/mirror-mirror), [Red](/de/cards/red), [Winnie-the-Pooh](/de/cards/winnie-the-pooh) und [Wizard of Oz](/de/cards/wizard-of-oz). Ihre Seiten zeigen die letzten bekannten Daten, die im Spiel nicht verifiziert sind. Dr. Frank gehörte bis zum Patch vom 4. November 2026 zu ihnen, Beowulf bis zu Update 0.9 vom 8. Dezember 2026. In seinen AMAs hat das Team einen vollständigen Launch mit dem kompletten Aufgebot an Legendären Karten beschrieben: Die Termine, die wir kennen, stehen in der [Roadmap](/de/guides/roadmap-and-dates).
 
 ## Woher die Zahlen kommen {#quellen}
 
-- **Karten:** die [Kartendatenbank](/de/cards) von OriginsMeta: Kosten, Werte und Texte der spielbaren Karten am 25. November 2026 einzeln im Spiel geprüft, in allen Sprachen der Website. Die Werte sind die des Patches vom 17. November 2026.
+- **Karten:** die [Kartendatenbank](/de/cards) von OriginsMeta: Kosten, Werte und Texte der spielbaren Karten am 8. Dezember 2026 einzeln im Spiel geprüft, in allen Sprachen der Website. Die Werte sind die des Patches vom 17. November 2026.
 - **Patches:** die offiziellen Patchnotes auf Steam, Karte für Karte in [MetaShifting](/de/metashifting).
 - **Decks:** die 20 Decks, die vom 15. September bis 20:00 Uhr CEST am 25. September 2026 auf OriginsMeta veröffentlicht wurden ([alle Decks von Origins TCG](/de/decks)); die Zählung danach steht unter [Meistgespielt](/de/tier-list/most-played).
 
@@ -309,7 +324,7 @@ Im geschlossenen Playtest wurde ein Deck laut Spielern im Steam-Forum am 14. Sep
 
 - **Origins TCG** ist kostenlos auf [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) (Free To Play), seit dem 27. Oktober 2026 im Early Access, mit Ranked und der Grandmaster-Division. Die Demo gibt es nicht mehr: Laut Koin kannst du sie deinstallieren, dein Fortschritt ist übernommen.
 - **Der geschlossene Playtest** hatte Ranked schon im August; für die Zugangsanleitung verwies der Steam-Post von Koin vom 25. August 2026 auf den [offiziellen Discord](https://discord.gg/originstcg).
-- Zum Vorbereiten von Decks: der [Deckbuilder](/de/deck-builder) und [alle Decks von Origins TCG](/de/decks), die die Community veröffentlicht hat, jedes mit dem Spielcode (KGBLDC…) zum Einfügen in Origins. Die [12 Legendären](/de/guides/origins-tcg-legendaries), die sie anführen, beschreibt unser Guide eine nach der anderen.
+- Zum Vorbereiten von Decks: der [Deckbuilder](/de/deck-builder) und [alle Decks von Origins TCG](/de/decks), die die Community veröffentlicht hat, jedes mit dem Spielcode (KGBLDC…) zum Einfügen in Origins. Die [13 Legendären](/de/guides/origins-tcg-legendaries), die sie anführen, beschreibt unser Guide eine nach der anderen.
 - Für das Conquest-Format, in dem die Crimson Cup mit drei Decks gespielt wurde: [So baust du die drei Decks](/de/guides/origins-tcg-conquest).
 
 ## Was OriginsMeta mit Ranked vorhat {#originsmeta}
@@ -397,7 +412,7 @@ Wenn Koin anders zählt, zum Beispiel Kopie für Kopie, ändern sich die Zahlen:
 4. Das Feld **„Conquest-Prüfung“** zeigt für jedes Paar, wie viele einzigartige Karten sich unterscheiden: grün mit ✓ ab dem Minimum, rot mit ✗ darunter. Fährst du mit der Maus über eine Zahl, siehst du die gemeinsamen Karten. Das Minimum ist 8, der Wert der Crimson Cup, und du kannst es ändern (Big Bob's Playtest Battle verlangte 9). Die Prüfung markiert auch zwei Decks mit derselben Legendären.
 5. Wenn die drei Decks legal sind und sich genug unterscheiden, zeigt das Feld **OK ✓**. Kopiere jedes Deck mit „Spielcode kopieren“ und füge es in Origins ein.
 
-Der Deckbuilder speichert die drei Decks unterwegs in deinem Browser. [Turniere](/de/tournaments), die auf OriginsMeta erstellt werden, können ebenfalls Conquest nutzen, mit 2 bis 4 Decks pro Spieler und einem Minimum, das der Veranstalter festlegt, und der Deckbuilder jedes Turniers wendet diese Regeln an. Die Legendären, aus denen du wählen kannst, stehen alle in [unserem Guide zu den 12 Legendären](/de/guides/origins-tcg-legendaries).
+Der Deckbuilder speichert die drei Decks unterwegs in deinem Browser. [Turniere](/de/tournaments), die auf OriginsMeta erstellt werden, können ebenfalls Conquest nutzen, mit 2 bis 4 Decks pro Spieler und einem Minimum, das der Veranstalter festlegt, und der Deckbuilder jedes Turniers wendet diese Regeln an. Die Legendären, aus denen du wählen kannst, stehen alle in [unserem Guide zu den 13 Legendären](/de/guides/origins-tcg-legendaries).
 
 Die Crimson Cup war das Turnier des Steam Next Fest: Alles zum Festival steht in unserem [Guide zum Steam Next Fest](/de/guides/steam-next-fest-2026), und [was zu Ranked bekannt ist](/de/guides/origins-tcg-ranked), bis zur ersten Season des Early Access, in einem eigenen Guide.
 
@@ -492,13 +507,13 @@ Seit [Patch 0.7](/de/news/patch-0-7) vom 29. September 2026 hat jeder Ort eine S
 In unserer Liste sind die Orte danach gruppiert, was sie mit dem Spiel machen, und es lohnt sich, die Gruppen zu kennen, weil sie verschiedene Antworten verlangen.
 
 - **Schaden.** Amplifying Amphitheatre verdoppelt dort jeden Schaden, Burnturn Arena fügt nach dem Kampf jedem Charakter ein wenig Schaden zu, Soul Artillery trifft beide Barrieren, wann immer etwas stirbt. Kleine Körper sind nicht mehr sicher.
-- **Mana und Kosten.** Gold Spinning Wheel senkt die Kosten von allem um eins, Castle in the Clouds nur die von Karten, die sieben oder mehr kosten, Treasurer's Office erhöht sie um eins, Mana Battery lässt dich behalten, was du nicht ausgegeben hast. Diese Orte entscheiden, wer beim Tempo vorne liegt.
+- **Mana und Kosten.** Gold Spinning Wheel senkt die Kosten von Zaubern um eins, Castle in the Clouds nur die von Karten, die sieben oder mehr kosten, Treasurer's Office erhöht sie um eins, Mana Battery lässt dich behalten, was du nicht ausgegeben hast. Diese Orte entscheiden, wer beim Tempo vorne liegt.
 - **Ziehen und Abwerfen.** The Sultan's Court gibt dir jede Runde eine Karte, die du ausgeben musst, Knowledge Vault belohnt den, der die Lane zuerst füllt, Junkyard nimmt beiden Spielern eine Karte weg, Nostradamus' Call zerstört zu Beginn von Runde sechs beide Decks.
-- **Bewegung.** Conveyor Belt schiebt nach dem Kampf alle nach rechts, Ballroom schickt einen zufälligen Charakter auf die Hand zurück, Open Meadow verleiht Bewegen (Move).
+- **Bewegung.** Conveyor Belt schiebt nach dem Kampf alle nach rechts, Ballroom schickt einen zufälligen Charakter auf die Hand zurück, Open Meadow verleiht Bewegen (Move), Wonderland macht die Charaktere dort Beweglich (Movable).
 - **Beschwörungen und Kopien.** Cloning Lab füllt deine Felder mit Kopien dessen, was du gerade gespielt hast, Reflecting Pool kopiert es an einen anderen Ort, Sherwood Forest bringt immer neue [Merry Men](/de/cards/merry-man) hervor, Hundred Acre Woods setzt einen [Christopher Robin](/de/cards/christopher-robin) auf beide Seiten.
 - **Verliehene Schlüsselwörter.** Stomping Grounds verleiht Überrennen (Trample), The Colosseum Doppelangriff (Double Attack), Windmill Ridge Verteidiger (Defender), Poison Grounds gibt bösen Charakteren Todesberührung (Deathtouch), Blessed Grounds guten Charakteren Schild (Shield).
-- **Fähigkeiten.** Mirror Dimension wiederholt Beim Aufdecken (On Reveal), Burial Grounds wiederholt Bei Tod (On Death), Anti-Magic Vault nimmt alle Fähigkeiten weg, Wonderland kehrt die Angriffsreihenfolge um.
-- **Zerstörung und Barrieren.** The Gallows zerstört den Gegner gegenüber von allem, was dort landet, The Hill tötet nach dem Kampf alles, was mit der niedrigsten Kraft gleichauf liegt, Wall of Dumpty frisst den ersten Charakter, den du spielst, Broken Gate lässt Barrieren mit 10 Leben statt 40 zurückkehren.
+- **Fähigkeiten.** Mirror Dimension wiederholt Beim Aufdecken (On Reveal), Burial Grounds wiederholt Bei Tod (On Death), Anti-Magic Vault nimmt alle Fähigkeiten weg.
+- **Zerstörung und Barrieren.** The Gallows zerstört dort einen zufälligen Gegner, wenn ein Verbündeter ankommt, The Hill tötet nach dem Kampf alle Charaktere außer denen mit der höchsten Kraft, Wall of Dumpty frisst den ersten Charakter, den du spielst, Broken Gate lässt Barrieren mit 10 Leben statt 40 zurückkehren.
 
 ## Die Orte, die Partien entscheiden
 
@@ -506,7 +521,7 @@ Einige davon solltest du erkennen, sobald sie auftauchen, weil sie ändern, was 
 
 - **Cloning Lab.** Was du dort spielst, wird in deine freien Felder dieser Lane kopiert. Ein günstiger Körper mit einer guten Beim Aufdecken-Fähigkeit wird zu dreien, und die Lane ist in einem Zug entschieden.
 - **Mirror Dimension.** Jedes Beim Aufdecken wird zweimal ausgelöst. Für eine ganze Lane tut sie, was [Mulan](/de/cards/mulan) für ein Deck tut, und sie stapelt sich mit ihr.
-- **The Gallows.** Alles, was dort ins Spiel kommt, zerstört den Gegner gegenüber. Der Ort macht deinen billigsten Charakter zu Removal und bestraft den, der sich zuerst festlegt.
+- **The Gallows.** Alles, was dort ins Spiel kommt, zerstört einen zufälligen Gegner an diesem Ort. Der Ort macht deinen billigsten Charakter zu Removal und bestraft den, der sich zuerst festlegt.
 - **Anti-Magic Vault.** Charaktere verlieren alle Fähigkeiten. Ein Deck, das auf Auslöser gebaut ist, hat dort nichts zu tun; ein Deck aus schlichten Körpern ist plötzlich in seinem Element.
 - **Amplifying Amphitheatre.** Jeder Schaden wird verdoppelt, in beide Richtungen. Ein Finisher mit Überrennen wie [Ellen Trechend](/de/cards/ellen-trechend) beendet die Partie durch die Barriere hindurch; der des Gegners genauso.
 - **Nostradamus' Call.** Beide Decks werden zu Beginn von Runde sechs zerstört. Was auch immer dein Plan ist, er muss bis Runde fünf aufgehen.
@@ -518,9 +533,11 @@ Das Spielfeld kannst du nicht wählen, aber du kannst ein Deck bauen, das darauf
 1. **Setz nicht alles auf einen Auslöser.** Ein Deck, das nur über Beim Aufdecken funktioniert, verliert eine Lane an Anti-Magic Vault. Behalte ein paar Karten, die auch als schlichte Körper gut sind.
 2. **Behalte eine Karte mit Reichweite.** Orte, die Barrieren treffen (Overloaded Circuit, "Human" Cannon, Soul Artillery), belohnen Decks, die eine Lane aus der Distanz beenden können, statt sie zu zermürben.
 3. **Günstige Charaktere profitieren am meisten.** Jeder Ort, der ein Schlüsselwort verleiht oder einen Körper kopiert, bringt bei einer Karte für zwei Mana mehr als bei einer für sieben: Der Ort übernimmt den teuren Teil.
-4. **Achte auf die Lanes, die das Festlegen bestrafen.** The Hill, Wall of Dumpty und The Gallows bestrafen alle den Spieler, der eine Lane zuerst füllt. Auf einem unbekannten Spielfeld ist die zweite Karte in einer Lane oft sicherer als die erste.
+4. **Achte auf die Lanes, die das Festlegen bestrafen.** Wall of Dumpty und The Gallows bestrafen beide den Spieler, der eine Lane zuerst füllt. Auf einem unbekannten Spielfeld ist die zweite Karte in einer Lane oft sicherer als die erste.
 
 ## Was wir noch prüfen wollen
+
+Die Effekte, die [Update 0.9](/de/news/patch-notes-0-9) vom 8. Dezember 2026 geändert hat, sind in diesem Guide aktuell; seine 20 neuen Orte stehen noch nicht in unserer Liste. Seit 0.9 gehört Training Dojo nicht mehr zu den Orten in Ranglistenspielen und Turnieren.
 
 Diese Liste enthält die 44 Orte, die wir bisher erfasst haben. Wir sind die Orte noch nicht einzeln im Spiel durchgegangen, wie wir es am 22. September 2026 mit den 122 Karten getan haben: Wenn wir es tun, sagt es die [Seite der Orte](/de/locations), mit Datum und Anzahl.
 `,
@@ -559,7 +576,7 @@ Das Versprechen heißt **Free-to-Compete**: Jede Karte, die du für kompetitives
 - **Gleichzeitige Züge.** Beide Spieler handeln zur selben Zeit, also gibt es kein Warten. Eine Partie dauert etwa sieben Minuten.
 - **Karten greifen an.** Anders als in Spielen, in denen man nur Lanes auszählt, kämpfen die Einheiten gegeneinander: Kraft ist, wie viel Schaden du austeilst, Leben, wie viel du einstecken kannst.
 - **Schlüsselwörter.** Das Spiel nutzt unter anderem Beim Aufdecken (On Reveal: wird ausgelöst, wenn die Karte gespielt wird), Bei Tod (On Death), Erstschlag (First Strike), Doppelangriff (Double Attack) und Todesberührung (Deathtouch).
-- **Eine Legendäre führt das Deck an.** Decks haben 25 Karten, und jedes Deck ist um eine Legendäre Karte mit einer eigenen Signaturfähigkeit gebaut: Mulan wiederholt die Beim Aufdecken-Fähigkeiten deiner Verbündeten, die Queen of Hearts ihre Bei Tod-Fähigkeiten. Spielbar sind zwölf davon: [alle 12 Legendären, Karte für Karte](/de/guides/origins-tcg-legendaries).
+- **Eine Legendäre führt das Deck an.** Decks haben 25 Karten, und jedes Deck ist um eine Legendäre Karte mit einer eigenen Signaturfähigkeit gebaut: Mulan wiederholt die Beim Aufdecken-Fähigkeiten deiner Verbündeten, die Queen of Hearts ihre Bei Tod-Fähigkeiten. Spielbar sind dreizehn davon: [alle 13 Legendären, Karte für Karte](/de/guides/origins-tcg-legendaries).
 
 ## Modi
 
@@ -715,7 +732,7 @@ Fünfundzwanzig Karten: die Legendäre und zwölf Karten, die je zweimal gespiel
 | [Cowardly Lion](/de/cards/cowardly-lion) | 3 | 2/5 mit Verteidiger |
 | [Ali Baba](/de/cards/ali-baba) | 3 | 2/3; zieht eine Karte, wann immer er der gegnerischen Barriere Schaden zufügt |
 | [Spellbook](/de/cards/spellbook) | 4 | Zauber: Ab jetzt jede Runde ein zufälliger Zauber auf der Hand, der vor dem Kampf abgeworfen wird |
-| [Lancelot](/de/cards/lancelot) | 4 | 4/4; jeder gute Charakter, den du an seinem Ort spielst, erhält +2⚔️/+2❤️ |
+| [Lancelot](/de/cards/lancelot) | 4 | 4/4; jeder gute Verbündete, der an seinem Ort ins Spiel kommt, erhält +2⚔️/+2❤️ |
 | [Fairy Godmother](/de/cards/fairy-godmother) | 5 | 3/3; Beim Aufdecken gibt sie einem anderen Verbündeten +3⚔️/+3❤️ |
 | [Boitata](/de/cards/boitata) | 5 | 5/5; Schaden von Zaubern und Fähigkeiten gegen deine Barrieren trifft stattdessen die gegnerische Barriere dort |
 
@@ -727,7 +744,7 @@ Drei Schlüsselwörter erledigen die Arbeit.
 
 - **Schild** fängt den ersten Schaden ab. King Arthur gibt es allen deinen guten Charakteren auf einmal, und [Shield Maiden](/de/cards/shield-maiden) bringt ihr eigenes mit: Eine 3/1 mit Schild tauscht mit einer 3/3 und bleibt auf dem Spielfeld.
 - **Erstschlag** auf [Musketeer](/de/cards/musketeer) heißt, dass der Gegner den Schaden nimmt, bevor er antworten kann: zwei Mana, die einen größeren Körper entfernen.
-- **Die Buffs** von [Lancelot](/de/cards/lancelot) und [Fairy Godmother](/de/cards/fairy-godmother) machen aus einem ausgeglichenen Kampf einen einseitigen. Lancelot bufft jeden guten Charakter, der an seinem Ort gespielt wird, also belohnt er dich dafür, die Lane weiter auszubauen, statt dich zu verzetteln.
+- **Die Buffs** von [Lancelot](/de/cards/lancelot) und [Fairy Godmother](/de/cards/fairy-godmother) machen aus einem ausgeglichenen Kampf einen einseitigen. Lancelot bufft jeden guten Verbündeten, der an seinem Ort ins Spiel kommt, seit [Update 0.9](/de/news/patch-notes-0-9) auch beschworene, also belohnt er dich dafür, die Lane weiter auszubauen, statt dich zu verzetteln.
 
 [Ali Baba](/de/cards/ali-baba) ist der Motor: Jedes Mal, wenn er einer Barriere Schaden zufügt, ziehst du. [Shahrazad](/de/cards/shahrazad) ist die andere Hälfte derselben Idee — sie heilt an ihrem Ort jedes Mal 1 Schaden an deiner Barriere, wenn eine Karte auf deine Hand kommt, also hält dich das Ziehen am Leben und zugleich vorne.
 
@@ -1307,7 +1324,7 @@ Das Deck ist nur für die Ladder getaggt, passt aber in ein Conquest-Line-up: ei
 
 - **28.–29. November 2026.** Der Harvest Bowl, das November-Turnier von Koin Games für den Early Access: am Samstag zwei Double-Elimination-Qualifier mit je 512 Spielern, am Sonntag der Finaltag mit den besten 128, mit einem Deck plus 3-Karten-Sideboard, gespielt auf OriginsMeta. Zeitplan, Regeln und Anmeldung auf [unserer Harvest-Bowl-Seite](/de/events/harvest-bowl).
 - **2. Dezember 2026.** Season 2 beginnt: Demo- und Missionsbelohnungen werden entfernt, Ranglisten-Belohnungen können nicht mehr verdient werden und Van Helsing verlässt die Rotation, laut [Koins Guide zum Sammeln](/de/news/origins-tcg-collecting-guide-season-2). Am selben Tag endet der Kickstarter.
-- **8. Dezember 2026.** Update 0.9, das erste große Update: Collector Pass, Prestige, Kapseln, neue Orte und Titel. Koin hat es vom 3. Dezember verschoben, damit jeder Kickstarter-Unterstützer am ersten Tag startet ([State of Origins](/de/news/state-of-origins-november-2026)). Ab Dezember laufen die Turniere von Koin auf der eigenen Website, ohne Spielerlimit. Danach folgt eine Saison bis Mitte Januar und eine von Mitte Januar bis Februar.
+- **8. Dezember 2026.** [Update 0.9](/de/news/patch-notes-0-9), das erste große Update: 12 neue Karten mit der Legendären Beowulf, 20 neue Orte, Collector Pass, Prestige und Marketplace. Koin hat es vom 3. Dezember verschoben, damit jeder Kickstarter-Unterstützer am ersten Tag startet ([State of Origins](/de/news/state-of-origins-november-2026)). Ab Dezember laufen die Turniere von Koin auf der eigenen Website, ohne Spielerlimit. Danach folgt eine Saison bis Mitte Januar und eine von Mitte Januar bis Februar.
 - **Februar 2027.** Das komplette Set Myths and Legends, etwa 218 Karten, mit allen Kickstarter-Belohnungen; die Standard-Edition kommt in die Läden.
 - **Ende des Early Access.** Das Myths and Legends Open, für alle, die sich über die monatlichen Turniere qualifizieren.
 - **Während des Early Access.** Die 218 Karten des Alpha Sets „Myths & Legends“, exklusiv auf Kickstarter, kommen laut Koin nach und nach ins Spiel; Sammel-Kosmetik, die keine Karte ist, soll mit einem späteren Update handelbar werden. Alles zur Kampagne in unserem [Kickstarter-Guide](/de/guides/origins-tcg-kickstarter).

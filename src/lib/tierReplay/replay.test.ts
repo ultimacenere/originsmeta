@@ -168,12 +168,28 @@ describe("fotogrammi delle Leggendarie", () => {
         patches: { p1: { ...rate(2000, 1200), share: 0.2, ruleTier: "S", matchups: [] } },
         changes: [],
       },
+      {
+        slug: "n",
+        name: "Nuova",
+        href: "/it/cards/n",
+        game,
+        official: { tier: "unranked", ladderTier: "unranked", boosted: false, rate: { games: 0, wins: 0, r: 0, lo: 0, hi: 0 }, rank: 2, crimson: null, changedAfterCrimson: false },
+        used: 0,
+        usedRank: 2,
+        patches: {},
+        changes: [],
+        notYet: ["p1"],
+      },
     ],
   } as unknown as LegData;
   const r = buildReplay(data, tierReplayLabels.it);
   test("il primo fotogramma è la tier list pubblicata, poi solo le patch con partite", () => {
     assert.deepEqual(r.frames.map((f) => [f.key, f.published]), [["published", true], ["p1", false]]);
     assert.deepEqual(r.cards[0].cells.map((c) => c.tier), ["A", "S"]);
+  });
+  test("una Leggendaria entrata dopo lo dice in ogni fotogramma di prima, anche nella tier list pubblicata", () => {
+    const n = r.cards.find((c) => c.slug === "n")!;
+    for (const k of [0, 1]) assert.deepEqual(whyAt(r, n, k), [tierReplayLabels.it.why.notYet]);
   });
   test("le frasi sono in italiano e senza segnaposto rimasti", () => {
     for (const f of r.frames) for (const s of [f.label, f.title, f.lead, f.when]) assert.ok(!/\{\w+\}/.test(s), s);

@@ -8,6 +8,8 @@
  * Patch del 17/11/2026 (ea-1117): rivisti i voti delle sette carte giocabili cambiate (Dr. Frank e Imhotep costano 1 in
  * meno, Sorcerer's Apprentice 3/4, Kanga 2/4; Genie 3/2, Morgan le Fay 1/1, Asanbosam 5/4).
  * Patch del 23/11/2026 (ea-1123): Glinda 2/3 e Sandman 1/2 un po' più in basso, Sorcerer's Apprentice a 6 mana 4/4 appena sotto.
+ * 0.9 (08/12/2026): le dodici carte nuove (voti nostri dati dal testo, prima di averle giocate: i danni ai propri alleati
+ * non hanno un pacchetto loro) e Lancelot un po' più su, perché ora conta anche i Buoni evocati.
  *
  * Le idee che guidano i voti, dal cervello:
  * - due mana al primo round, +1 per round: un mazzo senza carte da 2 comincia guardando;
@@ -43,6 +45,7 @@ export const RATINGS: Record<string, CardRating> = {
   // di averle giocate, dalle prime impressioni dei creator (news dr-frank-boss-new-cards) e dal testo. Il cimitero si
   // riempie con i personaggi che muoiono e con gli scarti: per questo vogliono "death" e "discard".
   "dr-frank": { r: 6.9, gives: ["evil"], wants: ["death", "discard"] },
+  beowulf: { r: 6.8, gives: ["good"], roles: ["barrier"] },
 
   // --- 0-1 mana
   "itsy-bitsy-spider": { r: 2.2, gives: ["evil"] },
@@ -57,6 +60,8 @@ export const RATINGS: Record<string, CardRating> = {
   toto: { r: 3.4, gives: ["good", "move"] },
   "trash-for-treasure": { r: 3.6, roles: ["draw"], wants: ["death"] },
   "twister-toss": { r: 3.8, gives: ["move"] },
+  "dragons-breath": { r: 5.6, wants: ["power"], roles: ["removal"] },
+  "eeyores-tail": { r: 4.6, gives: ["spell"], wants: ["spell"] },
 
   // --- 2 mana
   "animate-object": { r: 4, gives: ["wide"] },
@@ -87,6 +92,8 @@ export const RATINGS: Record<string, CardRating> = {
   "ugly-duckling": { r: 4, wants: ["discard"] },
   "morgan-le-fay": { r: 4.9, gives: ["evil", "discard", "reveal", "spell"] },
   "red-knight": { r: 5.4, gives: ["power"] },
+  "burning-oil": { r: 4.9, roles: ["sweeper"] },
+  "magic-lamp": { r: 4.4, gives: ["spell"] },
 
   // --- 3 mana
   aladdin: { r: 5.6, gives: ["good"], wants: ["discard"] },
@@ -117,6 +124,7 @@ export const RATINGS: Record<string, CardRating> = {
   "wicked-stepsisters": { r: 6, gives: ["evil"] },
   "wicked-witch-of-the-west": { r: 5.6, gives: ["evil"] },
   "its-alive": { r: 4.8, wants: ["death", "discard"] },
+  slime: { r: 5, gives: ["evil", "wide"] },
 
   // --- 4 mana
   beauty: { r: 5.1, gives: ["good"], wants: ["ally", "wide"], roles: ["draw"] },
@@ -127,7 +135,7 @@ export const RATINGS: Record<string, CardRating> = {
   huntsman: { r: 6, gives: ["good"] },
   imhotep: { r: 6.3, gives: ["death", "evil"], roles: ["sweeper"] },
   jekyll: { r: 6.1, gives: ["good", "heal", "reveal"] },
-  lancelot: { r: 5.6, gives: ["good"], wants: ["good"] },
+  lancelot: { r: 5.9, gives: ["good"], wants: ["good", "wide"] },
   "little-john": { r: 6, gives: ["good", "reveal"] },
   "magic-carpet": { r: 5.2, gives: ["good", "move", "reveal"] },
   marian: { r: 7.6, gives: ["good"], roles: ["barrier"] },
@@ -141,6 +149,8 @@ export const RATINGS: Record<string, CardRating> = {
   "underworld-flare": { r: 6.5, wants: ["discard"], roles: ["removal"] },
   "white-queen": { r: 5.9, gives: ["reveal"], roles: ["removal"] },
   doppelganger: { r: 4.8, gives: ["evil"], wants: ["discard"] },
+  "baba-yaga": { r: 5.8, gives: ["evil", "reveal", "power"], roles: ["removal"] },
+  "count-orlok": { r: 6.4, gives: ["evil"], roles: ["removal"] },
   necromancer: { r: 4.7, gives: ["evil", "discard", "reveal", "wide"], wants: ["evil"] },
 
   // --- 5 mana
@@ -158,6 +168,10 @@ export const RATINGS: Record<string, CardRating> = {
   "the-green-knight": { r: 6, gives: ["power"] },
   "three-musketeers": { r: 6.4, gives: ["good", "wide", "reveal"] },
   "franken-bride": { r: 5.6, gives: ["evil", "death", "heal"], roles: ["defender"] },
+  "bell-witch": { r: 5.2, gives: ["evil"], wants: ["wide", "power"], roles: ["finisher"] },
+  eeyore: { r: 5.8, gives: ["good", "power"], roles: ["barrier"] },
+  grendel: { r: 6.3, gives: ["evil", "power"], roles: ["sweeper", "barrier"] },
+  sinbad: { r: 5.3, gives: ["good"], roles: ["ramp"] },
 
   // --- 6+ mana
   cockatrice: { r: 7, gives: ["evil", "death"], roles: ["removal", "finisher"] },

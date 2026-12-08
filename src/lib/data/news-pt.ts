@@ -79,15 +79,34 @@ O OriginsMeta é um site de fãs não oficial, sem afiliação com a Koin Games.
       "Notas do patch 0.9 de Origins TCG: 12 cartas e 20 locais novos, mudanças em Lancelot, Reflection e sete locais, o Battle Log e o Collector Pass.",
     summary:
       "Em 8 de dezembro de 2026, a Koin Games publicou as notas da atualização 0.9 de Origins TCG, a maior até agora segundo o estúdio. Ela adiciona 12 cartas e 20 locais, muda Lancelot, Reflection e sete locais que já estavam no jogo, e traz o Battle Log, o Collector Pass e um Marketplace dentro do jogo. O próximo balanceamento é em 15 de dezembro, antes do Christmas Clash.",
-    body: `## Quando chega {#quando}
+    body: `**Atualização de 9 de dezembro:** a 0.9 está no jogo. O artigo agora traz os nomes e os textos das 12 cartas novas, lidos no jogo.
 
-A Koin Games publicou no Steam as notas da atualização 0.9 de Origins TCG em **8 de dezembro de 2026, às 18:07 UTC** (15:07 em Brasília). Os servidores ficam fora do ar enquanto a atualização sai: no post, a Koin previa religá-los em cerca de 4 a 5 horas, ou seja, mais ou menos entre 22:00 e 23:00 UTC (19:00 e 20:00 em Brasília).
+## Quando chega {#quando}
+
+A Koin Games publicou no Steam as notas da atualização 0.9 de Origins TCG em **8 de dezembro de 2026, às 18:07 UTC** (15:07 em Brasília). Os servidores ficam fora do ar enquanto a atualização sai: no post, a Koin previa religá-los em cerca de 4 a 5 horas, ou seja, mais ou menos entre 22:00 e 23:00 UTC (19:00 e 20:00 em Brasília). A atualização saiu no Steam às 22:50 UTC (19:50 em Brasília).
 
 É a atualização que Tim Jooste tinha marcado para 8 de dezembro no [State of Origins](/pt/news/state-of-origins-november-2026#atualizacao-0-9).
 
 ## 12 cartas e 20 locais novos {#novidades}
 
-Entram no jogo **doze cartas** e **vinte locais**. As notas não trazem nem os nomes nem os textos.
+Entram no jogo **doze cartas** e **vinte locais**. As notas não trazem nem os nomes nem os textos: os das cartas nós lemos no jogo, e os locais novos ainda não estão no site.
+
+| Carta | Mana | ⚔️/❤️ | Texto |
+| --- | --- | --- | --- |
+| [Beowulf](/pt/cards/beowulf) | 4 | 2/5 | Quando sobrevivo a dano, ganho +2⚔️ e causo 2 de dano à barreira do oponente aqui. |
+| [Dragon's Breath](/pt/cards/dragons-breath) | 1 | feitiço | Causa 1 de dano a um aliado. Ele causa dano igual ao seu ⚔️ ao inimigo à frente dele. |
+| [Eeyore's Tail](/pt/cards/eeyores-tail) | 1 | feitiço | Causa 1 de dano a um personagem. Se isto não a matar, esta carta volta à sua mão. |
+| [Burning Oil](/pt/cards/burning-oil) | 2 | feitiço | Causa 1 de dano a TODOS os personagens. |
+| [Magic Lamp](/pt/cards/magic-lamp) | 2 | 0/3 | Quando recebo dano, adiciona um feitiço aleatório à sua mão. |
+| [Slime](/pt/cards/slime) | 3 | 2/2 | Quando sobrevivo a dano, invoca um Slime [2⚔️/2❤️] em um espaço aleatório. |
+| [Baba Yaga](/pt/cards/baba-yaga) | 4 | 3/3 | Ao revelar: Causa 1 de dano a QUALQUER outro personagem e dá-lhe +3⚔️. |
+| [Count Orlok](/pt/cards/count-orlok) | 4 | 3/7 | Toque mortífero. As habilidades Ao morrer e Renascimento não acontecem. |
+| [Bell Witch](/pt/cards/bell-witch) | 5 | 1/4 | Duplica todo o seu dano aqui. |
+| [Eeyore](/pt/cards/eeyore) | 5 | 3/5 | Atropelar. Quando recebo dano, ganho +3⚔️. |
+| [Grendel](/pt/cards/grendel) | 5 | 5/5 | Quando ataco, causa 1 de dano a TODAS as outros personagens e barreiras aqui. |
+| [Sinbad](/pt/cards/sinbad) | 5 | 3/5 | Quando recebo dano, você recebe +1 de mana na próxima rodada. |
+
+[Beowulf](/pt/cards/beowulf) é a décima terceira [Lendária](/pt/guides/origins-tcg-legendaries) do jogo. Quando lidera um deck, tem este poder: "Início de partida: Adiciona Dragon's Breath à sua mão."
 
 ## Lancelot e Reflection mudam {#cartas}
 
@@ -146,15 +165,15 @@ Para o contexto, leia o [guia da Koin sobre colecionar](/pt/news/origins-tcg-col
 
 ## No OriginsMeta {#originsmeta}
 
-As páginas de [cartas](/pt/cards) e [locais](/pt/locations) são atualizadas depois que lemos os textos novos no jogo: até lá, mostram a versão anterior.
+As 12 cartas estão no [banco de dados de cartas](/pt/cards) e no [deck builder](/pt/deck-builder), e não mais no [Theory craft](/pt/theory-craft): os decks theory craft que as usam, sem outras cartas fora do jogo, agora estão entre os [decks individuais](/pt/decks). Os [locais](/pt/locations) que já estavam no site têm os efeitos novos.
 
 ## O que ainda não sabemos {#o-que-nao-sabemos}
 
-- Os nomes e os textos das 12 cartas e dos 20 locais. A imagem do post no Steam fala em 22 locais novos; as notas, em vinte.
+- Os nomes e os textos dos 20 locais novos. A imagem do post no Steam fala em 22 locais novos; as notas, em vinte.
 - Quais cartas mudam em 15 de dezembro.
 - Como será a correção para o Grandmaster e quando sai a próxima atualização.
 
-Fontes: o post "Our biggest update ever is here!" no Steam (8 de dezembro de 2026, 18:07 UTC) e, para as datas do torneio, o post da Koin no Steam sobre o Christmas Clash.`,
+Fontes: o post "Our biggest update ever is here!" no Steam (8 de dezembro de 2026, 18:07 UTC) e, para as datas do torneio, o post da Koin no Steam sobre o Christmas Clash. Nomes, atributos e textos das 12 cartas: o jogo, versão 0.9, lido em 8 de dezembro de 2026.`,
     highlights: [
       { label: "Conteúdo novo", text: "12 cartas e 20 locais", anchor: "novidades" },
       { label: "Lancelot e Reflection", text: "os aliados invocados também contam, e Reflection agora é jogada antes", anchor: "cartas" },

@@ -197,10 +197,11 @@ export function buildReplay(data: ReplayData, l: ReplayLabels): Replay {
         hi: g ? leg.official.rate.hi : null,
         games: g,
         share: g / officialTotal,
+        notYet: leg.notYet?.includes(data.officialPatch) || undefined,
       },
       ...patches.map((p): ReplayCell => {
         const s = leg.patches[p.id];
-        if (!s) return { tier: "unranked", r: null, lo: null, hi: null, games: 0, share: null };
+        if (!s) return { tier: "unranked", r: null, lo: null, hi: null, games: 0, share: null, notYet: leg.notYet?.includes(p.id) || undefined };
         return { tier: s.ruleTier, r: s.r, lo: s.lo, hi: s.hi, games: s.games, share: s.share };
       }),
     ];
@@ -274,8 +275,8 @@ export function whyAt(r: Replay, card: ReplayCard, k: number): string[] {
   const notes = (m: ReplayChange[]) => m.map((x) => x.note).join(" ");
   const mod = changesAt(card, f);
 
+  if (cell.notYet) return [l.why.notYet];
   if (r.kind === "card") {
-    if (cell.notYet) return [l.why.notYet];
     if (mod.length) out.push(fill(l.why.changed, { notes: notes(mod) }));
     else if (k > 0) out.push(l.why.meta);
     if (cell.r === null) out.push(l.why.notPlayed);

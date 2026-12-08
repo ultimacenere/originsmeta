@@ -78,15 +78,34 @@ OriginsMeta ist eine inoffizielle Fanseite und nicht mit Koin Games verbunden.`,
       "Die Patchnotes 0.9 von Origins TCG: 12 neue Karten, 20 neue Orte, Änderungen an Lancelot, Reflection und sieben Orten, Battle Log und Collector Pass.",
     summary:
       "Am 8. Dezember 2026 hat Koin Games die Patchnotes zum Update 0.9 von Origins TCG veröffentlicht, laut Studio das bisher größte. Es bringt 12 Karten und 20 Orte, ändert Lancelot, Reflection und sieben vorhandene Orte und führt das Battle Log, den Collector Pass und einen Marketplace im Spiel ein. Das nächste Balance-Update kommt am 15. Dezember, vor dem Christmas Clash.",
-    body: `## Wann es kommt {#wann}
+    body: `**Update vom 9. Dezember:** 0.9 ist im Spiel. Der Artikel enthält jetzt die Namen und Texte der 12 neuen Karten, gelesen im Spiel.
 
-Koin Games hat die Patchnotes zum Update 0.9 von Origins TCG am **8. Dezember 2026 um 18:07 UTC** (19:07 Uhr MEZ) auf Steam veröffentlicht. Die Server sind offline, während das Update ausgespielt wird: Im Beitrag plante Koin, sie nach etwa 4 bis 5 Stunden wieder hochzufahren, also ungefähr zwischen 23 Uhr und Mitternacht MEZ.
+## Wann es kommt {#wann}
+
+Koin Games hat die Patchnotes zum Update 0.9 von Origins TCG am **8. Dezember 2026 um 18:07 UTC** (19:07 Uhr MEZ) auf Steam veröffentlicht. Die Server sind offline, während das Update ausgespielt wird: Im Beitrag plante Koin, sie nach etwa 4 bis 5 Stunden wieder hochzufahren, also ungefähr zwischen 23 Uhr und Mitternacht MEZ. Auf Steam erschien das Update um 23:50 Uhr MEZ (22:50 UTC).
 
 Es ist das Update, das Tim Jooste im [State of Origins](/de/news/state-of-origins-november-2026#update-0-9) für den 8. Dezember angekündigt hatte.
 
 ## 12 neue Karten und 20 neue Orte {#neu}
 
-**Zwölf Karten** und **zwanzig Orte** kommen ins Spiel. Die Patchnotes nennen weder ihre Namen noch ihre Texte.
+**Zwölf Karten** und **zwanzig Orte** kommen ins Spiel. Die Patchnotes nennen weder ihre Namen noch ihre Texte: Die der Karten haben wir im Spiel gelesen, die neuen Orte sind noch nicht auf der Seite.
+
+| Karte | Mana | ⚔️/❤️ | Text |
+| --- | --- | --- | --- |
+| [Beowulf](/de/cards/beowulf) | 4 | 2/5 | Wenn ich Schaden überlebe, erhalte ich +2⚔️ und füge der gegnerischen Barriere hier 2 Schaden zu. |
+| [Dragon's Breath](/de/cards/dragons-breath) | 1 | Zauber | Füge einem Verbündeten 1 Schaden zu. Er fügt dem Gegner ihm gegenüber Schaden in Höhe seiner ⚔️ zu. |
+| [Eeyore's Tail](/de/cards/eeyores-tail) | 1 | Zauber | Füge einem Charakter 1 Schaden zu. Wenn ihn das nicht tötet, kehrt diese Karte auf deine Hand zurück. |
+| [Burning Oil](/de/cards/burning-oil) | 2 | Zauber | Füge ALLEN Charakteren 1 Schaden zu. |
+| [Magic Lamp](/de/cards/magic-lamp) | 2 | 0/3 | Wenn ich Schaden erleide, füge deiner Hand einen zufälligen Zauber hinzu. |
+| [Slime](/de/cards/slime) | 3 | 2/2 | Wenn ich Schaden überlebe, beschwöre einen Slime [2⚔️/2❤️] auf einem zufälligen Feld. |
+| [Baba Yaga](/de/cards/baba-yaga) | 4 | 3/3 | Beim Aufdecken: Füge EINEM BELIEBIGEN anderen Charakter 1 Schaden zu und gib ihm +3⚔️. |
+| [Count Orlok](/de/cards/count-orlok) | 4 | 3/7 | Todesberührung. Bei Tod- und Wiedergeburt-Fähigkeiten treten nicht ein. |
+| [Bell Witch](/de/cards/bell-witch) | 5 | 1/4 | Verdopple all deinen Schaden hier. |
+| [Eeyore](/de/cards/eeyore) | 5 | 3/5 | Überrennen. Wenn ich Schaden erleide, erhalte ich +3⚔️. |
+| [Grendel](/de/cards/grendel) | 5 | 5/5 | Wenn ich angreife, füge ALLEN anderen Charakteren und Barrieren hier 1 Schaden zu. |
+| [Sinbad](/de/cards/sinbad) | 5 | 3/5 | Wenn ich Schaden erleide, erhältst du nächste Runde +1 Mana. |
+
+[Beowulf](/de/cards/beowulf) ist die dreizehnte [Legendäre](/de/guides/origins-tcg-legendaries) im Spiel. Führt die Karte ein Deck an, hat sie diese Kraft: „Spielbeginn: Füge deiner Hand Dragon's Breath hinzu.“
 
 ## Lancelot und Reflection ändern sich {#karten}
 
@@ -145,15 +164,15 @@ Den Hintergrund findest du in [Koins Guide zum Sammeln](/de/news/origins-tcg-col
 
 ## Auf OriginsMeta {#originsmeta}
 
-Die Seiten der [Karten](/de/cards) und [Orte](/de/locations) werden aktualisiert, nachdem wir die neuen Texte im Spiel gelesen haben: Bis dahin zeigen sie die vorige Version.
+Die 12 Karten sind in der [Kartendatenbank](/de/cards) und im [Deckbuilder](/de/deck-builder), nicht mehr im [Theory craft](/de/theory-craft): Die Theory-craft-Decks, die sie nutzen und keine andere Karte außerhalb des Spiels haben, stehen jetzt bei den [Einzeldecks](/de/decks). Die [Orte](/de/locations), die schon auf der Seite waren, haben die neuen Effekte.
 
 ## Was wir noch nicht wissen {#offen}
 
-- Namen und Texte der 12 Karten und 20 Orte. Die Grafik des Steam-Beitrags spricht von 22 neuen Orten, die Patchnotes von zwanzig.
+- Namen und Texte der 20 neuen Orte. Die Grafik des Steam-Beitrags spricht von 22 neuen Orten, die Patchnotes von zwanzig.
 - Welche Karten sich am 15. Dezember ändern.
 - Wie die Korrektur für Grandmaster aussieht und wann das nächste Update kommt.
 
-Quellen: der Beitrag „Our biggest update ever is here!“ auf Steam (8. Dezember 2026, 18:07 UTC) und, für die Turniertermine, Koins Steam-Beitrag zum Christmas Clash.`,
+Quellen: der Beitrag „Our biggest update ever is here!“ auf Steam (8. Dezember 2026, 18:07 UTC) und, für die Turniertermine, Koins Steam-Beitrag zum Christmas Clash. Namen, Werte und Texte der 12 Karten: das Spiel, Version 0.9, gelesen am 8. Dezember 2026.`,
     highlights: [
       { label: "Neue Inhalte", text: "12 Karten und 20 Orte", anchor: "neu" },
       { label: "Lancelot und Reflection", text: "beschworene Verbündete zählen mit, und Reflection spielst du jetzt zuerst", anchor: "karten" },

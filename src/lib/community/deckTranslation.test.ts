@@ -164,7 +164,7 @@ describe("parti generali (pacchetto GUIDE, 27/09/2026): i mazzi non cambiano", (
     assert.equal(textHash(["es", "Plan", "", "", "", "", "", ""]), "cefco0o2ne");
   });
 
-  test("le istruzioni dei mazzi sono quelle del 22/10/2026 (impronta SHA-256: i segni della formattazione restano)", () => {
+  test("le istruzioni dei mazzi sono quelle del 09/12/2026 (impronta SHA-256: i segni della formattazione restano)", () => {
     // fino al 06/10/2026: cfaf38c952aaddcb4e33503e4fdac9abb85d5e44d6841420bc4843a376a24413 (tre lingue)
     // 07/10/2026: 20942417f73164d41f52aca4f4aefc4eaaba5ccea79d59f41b49423b60413882 (francese con il glossario provvisorio)
     // 08/10/2026: 4bc9eff49034ca648f06a32c32f63a986f35abb34e2805d2806e440e25ebcee4 (glossario francese letto nel gioco)
@@ -175,8 +175,9 @@ describe("parti generali (pacchetto GUIDE, 27/09/2026): i mazzi non cambiano", (
     // 20/10/2026 notte: d3e8f57851818084af9bff60c87d2e691943f45859ced93f28b5dd1bf7c490f0 (russo con il glossario del gioco)
     // 22/10/2026: fb0f7396336cd418f14428fa82cdd3449c22bcdf6cf899f4be264d2180937786 (regola 6, i testi degli utenti hanno grassetto, corsivo, elenchi… e i segni restano attorno alle parole tradotte)
     // 04/11/2026: 00f7939c826cf1811e907bfd51944a03765e77de3bba2417442a876eeef0266b (cinese semplificato con il glossario provvisorio)
-    // 11/11/2026: cinese semplificato con il glossario del gioco (展示时, 守护者, 双重攻击, 传奇卡牌, 格子, 力量/生命)
-    assert.equal(createHash("sha256").update(TRANSLATION_SYSTEM).digest("hex"), "05ef2372ed4cf6cb8a56d7d0085f5ab5d4943f737bed1e4abad9e9c273a169f7");
+    // 11/11/2026: 05ef2372ed4cf6cb8a56d7d0085f5ab5d4943f737bed1e4abad9e9c273a169f7 (cinese semplificato con il glossario del gioco: 展示时, 守护者, 双重攻击, 传奇卡牌, 格子, 力量/生命)
+    // 09/12/2026: italiano della 0.9 (Alla Rivelazione, Alla Morte, All'Uccisione)
+    assert.equal(createHash("sha256").update(TRANSLATION_SYSTEM).digest("hex"), "f50386d9f0bf5c119e81e6b0a81dd379163596cdf62f9c3cd4e6fc329a296f07");
     assert.ok(TRANSLATION_SYSTEM.endsWith(TRANSLATION_RULES));
   });
 
@@ -185,7 +186,7 @@ describe("parti generali (pacchetto GUIDE, 27/09/2026): i mazzi non cambiano", (
     assert.match(STRATEGY_GUIDE_TRANSLATION_SYSTEM, /heading_N/);
     assert.match(STRATEGY_GUIDE_TRANSLATION_SYSTEM, /"title" is the title of the guide/);
     assert.doesNotMatch(STRATEGY_GUIDE_TRANSLATION_SYSTEM, /never translated/);
-    assert.match(TRANSLATION_RULES, /On Reveal = Alla rivelazione = Al revelar = À la révélation = Ao revelar = Beim Aufdecken = При раскрытии = 展示时/);
+    assert.match(TRANSLATION_RULES, /On Reveal = Alla Rivelazione = Al revelar = À la révélation = Ao revelar = Beim Aufdecken = При раскрытии = 展示时/);
     assert.match(TRANSLATION_RULES, /Snipe = Tiro di precisione = Disparo certero = Tir de précision = Tiro certeiro = Präzisionsschuss = Меткий выстрел = 狙击/);
     assert.match(TRANSLATION_RULES, /GLOSSARY \(English = Italian = Spanish = French = Portuguese = German = Russian = Simplified Chinese\)/);
   });

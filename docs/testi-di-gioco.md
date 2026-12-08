@@ -50,9 +50,9 @@ luoghi, storico, guide, news ed etichette, che restano traduzioni nostre.
   "Invoca a Tweedledee", "tre Pumpkins").
 - **Testi editoriali** (guide, news, storico dei bilanciamenti, interfaccia): anche loro usano i termini del gioco,
   per decisione di Pierluigi del 25/09/2026 ("ok allinea anche guide e news"). Quando la parola chiave sta per
-  "l'abilità" si scrive "abilità Alla rivelazione" / "habilidad Al revelar" ("la sua abilità Alla rivelazione
+  "l'abilità" si scrive "abilità Alla Rivelazione" / "habilidad Al revelar" ("la sua abilità Alla Rivelazione
   evoca…"); nelle tre guide introduttive (`origins-tcg-explained`, `play-the-demo`, `origins-tcg-locations`) la
-  prima citazione di ogni parola chiave porta il nome inglese tra parentesi, "Alla rivelazione (On Reveal)", perché
+  prima citazione di ogni parola chiave porta il nome inglese tra parentesi, "Alla Rivelazione (On Reveal)", perché
   chi ha giocato il playtest le conosce in inglese. Restano in inglese i nomi di carte, luoghi e mazzi (anche "On
   Reveal Mid Range"), le citazioni in inglese e le etichette Good / Evil / Neutral. "Casella" resta solo quando è
   quella dell'interfaccia (la casella di ricerca).
@@ -69,9 +69,9 @@ Letto nei testi delle carte del gioco. Le parole chiave hanno la maiuscola anche
 
 | inglese | italiano | spagnolo |
 |---|---|---|
-| On Reveal: | Alla rivelazione: | Al revelar: |
-| On Death: | Alla morte: | Al morir: |
-| On Kill: | All'uccisione: | Al matar: |
+| On Reveal: | Alla Rivelazione: | Al revelar: |
+| On Death: | Alla Morte: | Al morir: |
+| On Kill: | All'Uccisione: | Al matar: |
 | Shield | Scudo | Escudo |
 | Trample | Travolgere | Arrollar |
 | Deathtouch | Tocco letale | Toque mortal |
@@ -87,7 +87,7 @@ Letto nei testi delle carte del gioco. Le parole chiave hanno la maiuscola anche
 | space | spazio (maschile: "uno spazio casuale") | espacio ("un espacio aleatorio") |
 | location | luogo | ubicación |
 | barrier / opponent's barrier | barriera / barriera avversaria | barrera / barrera del oponente |
-| graveyard, board | cimitero, tabellone | cementerio, tablero |
+| graveyard, board | cimitero, campo ("tabellone" prima della 0.9) | cementerio, tablero |
 | a Good / Evil character (nel testo) | un personaggio Buono / i personaggi Malvagi | un personaje Bueno / los personajes Malvados |
 | ANY, ALL | QUALSIASI, TUTTI / TUTTE | CUALQUIER, TODOS / TODAS |
 | Choose one: … OR … | Scegline uno: … OPPURE … (anche "Scegli uno: … O …") | Elige una: … O … |
@@ -103,9 +103,9 @@ Etichette sulla carta: **Good / Evil** restano in inglese anche nel gioco tradot
 nel testo delle regole il gioco scrive "Buono / Malvagi" e "Bueno / Malvados".
 
 Stile del gioco da imitare nei testi nostri:
-- **Italiano**: ⚔️ è femminile ("la mia ⚔️", "pari alla sua ⚔️", "la ⚔️ più bassa"); il personaggio parla al maschile
+- **Italiano**: dalla 0.9 ⚔️ è maschile ("il mio ⚔️"), prima era femminile; il personaggio parla al maschile
   anche quando è una donna ("Quando vengo scartato", Esmeralda); le abilità "avvengono" ("Quando avviene un'abilità
-  Alla rivelazione", "Impedisci che TUTTE le abilità Alla rivelazione avvengano qui").
+  Alla Rivelazione", "Impedisci che TUTTE le abilità Alla Rivelazione avvengano qui").
 - **Spagnolo**: indicativo dopo "cuando" ("Cuando juegas", "Cuando recibo daño", "Cuando un enemigo daña") e dopo
   "después de que" ("Después de que un enemigo es jugado aquí"); congiuntivo solo dove la grammatica lo vuole ("el
   primer hechizo que juegues", "hasta que sea objetivo"); le abilità "ocurren"; "frente a mí" / "frente a él";
@@ -130,6 +130,8 @@ Stile del gioco da imitare nei testi nostri:
    campi `mana` e `rarity`. Refusi del gioco che il sito non copia: Boogeyman in inglese ("its me").
 
 **Verifica del 25/11/2026** (dopo la patch del 23/11, gioco aperto da Pierluigi alle 10:39, dati ancora nella cartella `v0-8-2`): `game-texts.mjs --json` confrontato con `cards.ts`, 152 carte attive uguali per costo, statistiche, rarità, allineamento e testo inglese; poteri delle 12 Leggendarie e testi delle sette lingue (115 per lingua) uguali; unica differenza il refuso di Boogeyman. `cardsVerified` al 25/11 e le frasi "verificate nel gioco il…" di dizionari, FAQ, guida alle Leggendarie e llms.txt aggiornate; le news restano con le loro date. Il Tracker installato (0.5.4) ha ancora la sua copia delle carte dell'11/11: si allinea con la prossima release.
+
+**Verifica dell'08/12/2026** (0.9, build 27229551, dati letti alle 23:55): 142 carte della collezione, le 130 di prima e le dodici nuove, uguali per costo, statistiche, rarità e allineamento. I testi delle otto lingue sono riallineati al gioco, carte create comprese; unica differenza rimasta il refuso di Boogeyman. L'italiano del gioco ora scrive "Alla Rivelazione", "Alla Morte" e "All'Uccisione", usa ⚔️ al maschile e "campo" per board: le parole chiave sono cambiate in glossario, etichette, guide, storico e luoghi, mentre "tabellone" resta nei testi nostri; le news vecchie restano com'erano. Il Tracker installato e l'estensione Twitch hanno ancora la loro copia delle carte.
 
 **Prima dell'11/11/2026 la verifica era solo a vista**, così:
 

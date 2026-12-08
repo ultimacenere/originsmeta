@@ -1,9 +1,11 @@
-# Testi ufficiali delle carte in TEDESCO, dati del gioco v0-8-2, letti in data 25/11/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 130 carte della collezione.
+# Testi ufficiali delle carte in TEDESCO, dati del gioco v0-9-0, letti in data 08/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 142 carte della collezione.
 # Formato: Nome carta<TAB>testo, \n = a capo nella carta; statistiche nella notazione del sito (⚔️ ❤️); le carte senza testo hanno solo il nome.
 # Il testo è trascritto com'è, anche dove il gioco non è coerente. Si rigenera dai file del gioco (procedura in docs/testi-di-gioco.md).
 Itsy Bitsy Spider
 Bullseye	Füge EINEM BELIEBIGEN Charakter 3 Schaden zu.
 Defense Matrix	Gib EINEM BELIEBIGEN Charakter Schild.
+Dragon's Breath	Füge einem Verbündeten 1 Schaden zu. Er fügt dem Gegner ihm gegenüber Schaden in Höhe seiner ⚔️ zu.
+Eeyore's Tail	Füge einem Charakter 1 Schaden zu. Wenn ihn das nicht tötet, kehrt diese Karte auf deine Hand zurück.
 Freeze!	Betäube EINEN BELIEBIGEN Charakter.
 Mummy	Wiedergeburt
 Poison Apple	Gib EINEM BELIEBIGEN Charakter Todesberührung.
@@ -18,6 +20,7 @@ Bagheera	Beim Aufdecken: Wenn ich auf einem mittleren Feld bin, erhalte ich +2�
 Banshee	Bei Tod: Verbündete erhalten +1⚔️.
 Basilisk	Todesberührung
 Billy	Bei Tod: Füge einem zufälligen Gegner hier 2 Schaden zu.
+Burning Oil	Füge ALLEN Charakteren 1 Schaden zu.
 Card Soldier	Nachdem ich mich bewege, beschwöre eine Kopie von mir auf meinem vorherigen Feld.
 Don Quixote	Verteidiger\nGegner hier haben Verteidiger.
 Esmeralda	Wenn ich abgeworfen werde, gib einem zufälligen Verbündeten Schild.
@@ -26,12 +29,13 @@ Huck Finn
 Jack-in-the-Box	Bei Tod: Füge der gegnerischen Barriere hier 2 Schaden zu.
 Lady of the Lake	Wenn du einen guten Charakter spielst, gib ihm Verteidiger.
 Lightning Strike	Füge EINEM BELIEBIGEN Charakter oder einer Barriere 3 Schaden zu.
+Magic Lamp	Wenn ich Schaden erleide, füge deiner Hand einen zufälligen Zauber hinzu.
 Merlin's Prophecy	Wiederhole den nächsten Zauber, den du diese Runde spielst.
 Morgan le Fay	Beim Aufdecken: Wirf deine Karte ganz rechts ab. Füge deiner Hand einen zufälligen Zauber hinzu und senke seine Kosten um 2.
 Morgiana	Verhindere, dass ALLE Beim Aufdecken-Fähigkeiten hier eintreten.
 Musketeer	Erstschlag
 Piglet	Beim Aufdecken: Gib den anderen Verbündeten hier +1⚔️.
-Red Knight	Überrennen\nFortlaufend: Der Charakter mir gegenüber hat Überrennen.
+Red Knight	Überrennen\nDer Charakter mir gegenüber hat Überrennen.
 Roo	Bewegen
 Rumple	Beim Aufdecken: Du erhältst nächste Runde +1 Mana.
 Sandman	Deine Zauber kosten 1 weniger.
@@ -69,19 +73,23 @@ Quasimodo	Beim Aufdecken: Wirf deine Karte mit den niedrigsten Kosten ab. Ziehe 
 Queen of the Night	Wenn du einen Zauber spielst, füge der gegnerischen Barriere hier 2 Schaden zu.
 Searing Light	Füge einem Gegner 4 Schaden zu. Heile 4 Schaden bei deiner Barriere dort.
 Shield Maiden	Schild
+Slime	Wenn ich Schaden überlebe, beschwöre einen Slime [2⚔️/2❤️] auf einem zufälligen Feld.
 Wicked Stepsisters
 Wicked Witch of the West	Wenn ich Schaden überlebe, füge deiner Hand einen Flying Monkey [4⚔️/1❤️] hinzu und ich bewege mich ein Feld nach links.
+Baba Yaga	Beim Aufdecken: Füge EINEM BELIEBIGEN anderen Charakter 1 Schaden zu und gib ihm +3⚔️.
 Beauty	Wenn du einen Verbündeten spielst, ziehe eine Karte.
+Beowulf	Wenn ich Schaden überlebe, erhalte ich +2⚔️ und füge der gegnerischen Barriere hier 2 Schaden zu.
 Blow the House Down	Wähle einen Verbündeten. Er fügt ALLEN Gegnern dort Schaden in Höhe seiner ⚔️ zu.
 Boogeyman	Beim Aufdecken: Zerstöre den Verbündeten hier mit der niedrigsten ⚔️, selbst wenn ich es bin.
 Christopher Robin
+Count Orlok	Todesberührung\nBei Tod- und Wiedergeburt-Fähigkeiten treten nicht ein.
 Doppelganger	Wenn du einen Charakter abwirfst, verwandle ich mich in eine Kopie dieses Charakters.
 Dorothy	Ich kann mich jede Runde Bewegen.\nIch habe +1⚔️/+1❤️ für jede Bewegung eines Verbündeten in diesem Spiel.
 Dracula	Wenn du abwirfst, kehre ich aus deinem Friedhof auf die Hand zurück.\nBeim Aufdecken: Beschwöre Brides of Dracula [2⚔️/2❤️] auf einem zufälligen Feld hier.
 Glinda	Wenn du einen Zauber spielst, gib Verbündeten +1⚔️.
 Huntsman	Bei Vernichtung: Ich erhalte +1⚔️/+1❤️.
 Jekyll	Beim Aufdecken: Heile 3 Schaden bei EINEM BELIEBIGEN anderen Charakter oder einer Barriere hier.\nWenn ich nach dem Kampf auf der Hand bin, verwandle ich mich in Hyde [5⚔️/3❤️].
-Lancelot	Wenn du hier einen guten Charakter spielst, gib ihm +2⚔️/+2❤️.
+Lancelot	Nachdem hier ein guter Verbündeter ins Spiel kommt, erhält er +2⚔️/+2❤️.
 Little John	Beim Aufdecken: Wenn in dieser Runde hier ein Gegner gespielt wurde, erhalte ich +2⚔️/+2❤️.
 Magic Carpet	Wähle eins: Beim Aufdecken: Bewege andere Verbündete ein Feld nach links ODER Beim Aufdecken: Bewege andere Verbündete ein Feld nach rechts.
 Marian	Präzisionsschuss 2
@@ -99,19 +107,23 @@ Van Helsing	Vor dem Kampf füge deiner Hand Van Helsing's Tools hinzu, wenn es n
 White Queen	Beim Aufdecken: Bringe EINEN BELIEBIGEN Charakter auf die Hand seines Besitzers zurück.
 Wicked Stepmother	Todesberührung\nBeim Aufdecken: Gib deinen bösen Charakteren Todesberührung.
 Baloo
+Bell Witch	Verdopple all deinen Schaden hier.
 Bigfoot	Überrennen
 Boitata	Wenn ein Zauber oder eine Fähigkeit eine deiner Barrieren beschädigen würde, füge diesen Schaden stattdessen der gegnerischen Barriere dort zu.
 Bridge Troll	Verteidiger
 Captain Ahab	Beim Aufdecken: Wirf deine Karte mit den höchsten Kosten ab, um ihre Kosten als Schaden einem Gegner zuzufügen.
 Dr. Frank	Vor dem Kampf beschwöre einen zufälligen Charakter aus deinem Friedhof auf einem zufälligen Feld.
+Eeyore	Überrennen\nWenn ich Schaden erleide, erhalte ich +3⚔️.
 Fairy Godmother	Beim Aufdecken: Gib einem anderen Verbündeten +3⚔️/+3❤️.
 Franken Bride	Wiedergeburt\nWenn ich aus dem Friedhof ins Spiel komme, heile 4 Schaden bei deiner Barriere hier.
 Galahad	Beim Aufdecken: Gib anderen Verbündeten +1⚔️/+1❤️.
 Genie	Beim Aufdecken: Wirf deine Hand ab. Füge deiner Hand 3 zufällige Zauber hinzu.
+Grendel	Wenn ich angreife, füge ALLEN anderen Charakteren und Barrieren hier 1 Schaden zu.
 Hare	Erstschlag, Bewegen
 Impundulu	Wenn ich angreife, füge deiner Hand einen Lightning Strike hinzu. Wirf ihn vor dem Kampf nächste Runde ab.
 Merlin	Wiederhole den ersten Zauber, den du jede Runde spielst.
 Rain of Arrows	Füge allen Gegnern 2 Schaden zu.
+Sinbad	Wenn ich Schaden erleide, erhältst du nächste Runde +1 Mana.
 The Green Knight	Nach dem Kampf heile ich allen Schaden bei mir selbst.
 Three Musketeers	Erstschlag\nBeim Aufdecken: Beschwöre einen Musketeer [2⚔️/1❤️] mit Erstschlag auf jedem Feld hier.
 Cockatrice	Todesberührung\nBei Tod: Zerstöre einen zufälligen Gegner.

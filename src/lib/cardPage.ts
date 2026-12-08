@@ -1555,6 +1555,17 @@ export function asOfLine(card: Pick<Card, "type" | "status" | "since">, locale: 
  * dati inventati"); una Leggendaria nuova si aggiunge solo leggendola nel gioco.
  */
 export const legendaryPowers: Readonly<Partial<Record<string, Record<Locale, string>>>> = {
+  // letto l'08/12/2026 nelle tabelle delle traduzioni della 0.9
+  beowulf: {
+    en: "Game Start: Add a Dragon's Breath to your hand.",
+    it: "Inizio partita: Aggiungi Dragon's Breath alla tua mano.",
+    es: "Inicio de partida: Añade Dragon's Breath a tu mano.",
+    fr: "Début de partie : Ajoute Dragon's Breath à ta main.",
+    pt: "Início de partida: Adiciona Dragon's Breath à sua mão.",
+    de: "Spielbeginn: Füge deiner Hand Dragon's Breath hinzu.",
+    ru: "Начало партии: Добавляет Dragon's Breath в вашу руку.",
+    "zh-cn": "对战开始：将一张Dragon's Breath加入你的手牌。",
+  },
   dorothy: {
     en: "Game Start: Add a Twister Toss to your hand.",
     it: "Inizio partita: Aggiungi Twister Toss alla tua mano.",
