@@ -1,9 +1,11 @@
-# Testi ufficiali delle carte in PORTOGHESE DEL BRASILE, dati del gioco v0-8-2, letti in data 25/11/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 130 carte della collezione.
+# Testi ufficiali delle carte in PORTOGHESE DEL BRASILE, dati del gioco v0-9-0, letti in data 08/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 142 carte della collezione.
 # Formato: Nome carta<TAB>testo, \n = a capo nella carta; statistiche nella notazione del sito (⚔️ ❤️); le carte senza testo hanno solo il nome.
 # Il testo è trascritto com'è, anche dove il gioco non è coerente. Si rigenera dai file del gioco (procedura in docs/testi-di-gioco.md).
 Itsy Bitsy Spider
 Bullseye	Causa 3 de dano a QUALQUER personagem.
 Defense Matrix	Dá Escudo a QUALQUER personagem.
+Dragon's Breath	Causa 1 de dano a um aliado. Ele causa dano igual ao seu ⚔️ ao inimigo à frente dele.
+Eeyore's Tail	Causa 1 de dano a um personagem. Se isto não a matar, esta carta volta à sua mão.
 Freeze!	Atordoa QUALQUER personagem.
 Mummy	Renascimento
 Poison Apple	Dá Toque mortífero a QUALQUER personagem.
@@ -18,6 +20,7 @@ Bagheera	Ao revelar: Se estiver em um espaço central, recebo +2⚔️/+2❤️.
 Banshee	Ao morrer: Os aliados recebem +1⚔️.
 Basilisk	Toque mortífero
 Billy	Ao morrer: Causa 2 de dano a um inimigo aleatório aqui.
+Burning Oil	Causa 1 de dano a TODOS os personagens.
 Card Soldier	Depois de me mover, invoca uma cópia de mim no meu espaço anterior.
 Don Quixote	Defensor\nOs inimigos aqui têm Defensor.
 Esmeralda	Quando sou descartado, dá Escudo a um aliado aleatório.
@@ -26,12 +29,13 @@ Huck Finn
 Jack-in-the-Box	Ao morrer: Causa 2 de dano à barreira do oponente aqui.
 Lady of the Lake	Quando você joga um personagem Bom, dá-lhe Defensor.
 Lightning Strike	Causa 3 de dano a QUALQUER personagem ou barreira.
+Magic Lamp	Quando recebo dano, adiciona um feitiço aleatório à sua mão.
 Merlin's Prophecy	Repete o próximo feitiço que você jogar nesta rodada.
 Morgan le Fay	Ao revelar: Descarta a sua carta mais à direita. Adiciona um feitiço aleatório à sua mão e reduz o seu custo em 2.
 Morgiana	Impede que TODAS as habilidades Ao revelar aconteçam aqui.
 Musketeer	Primeiro golpe
 Piglet	Ao revelar: Dá +1⚔️ aos outros aliados aqui.
-Red Knight	Atropelar\nContínuo: O personagem à minha frente tem Atropelar.
+Red Knight	Atropelar\nO personagem à minha frente tem Atropelar.
 Roo	Mover
 Rumple	Ao revelar: Você recebe +1 de mana na próxima rodada.
 Sandman	Os seus feitiços custam 1 menos ao serem jogados.
@@ -69,19 +73,23 @@ Quasimodo	Ao revelar: Descarta a sua carta de menor custo. Compra uma carta.
 Queen of the Night	Quando você joga um feitiço, causa 2 de dano à barreira do oponente aqui.
 Searing Light	Causa 4 de dano a um inimigo. Cura 4 de dano da sua barreira nesse local.
 Shield Maiden	Escudo
+Slime	Quando sobrevivo a dano, invoca um Slime [2⚔️/2❤️] em um espaço aleatório.
 Wicked Stepsisters
 Wicked Witch of the West	Quando sobrevivo a dano, adiciona um Flying Monkey [4⚔️/1❤️] à sua mão e me movo um espaço para a esquerda.
+Baba Yaga	Ao revelar: Causa 1 de dano a QUALQUER outro personagem e dá-lhe +3⚔️.
 Beauty	Quando você joga um aliado, compra uma carta.
+Beowulf	Quando sobrevivo a dano, ganho +2⚔️ e causo 2 de dano à barreira do oponente aqui.
 Blow the House Down	Escolhe um aliado. Ele causa dano igual ao seu ⚔️ a TODOS os inimigos nesse local.
 Boogeyman	Ao revelar: Destrói o aliado aqui com o menor ⚔️, mesmo que seja eu.
 Christopher Robin
+Count Orlok	Toque mortífero\nAs habilidades Ao morrer e Renascimento não acontecem.
 Doppelganger	Quando você descarta um personagem, me transformo em uma cópia desse personagem.
 Dorothy	Posso me Mover a cada rodada.\nTenho +1⚔️/+1❤️ por cada vez que um aliado se moveu nesta partida.
 Dracula	Quando você descarta, volto do seu cemitério para a mão.\nAo revelar: Invoca Brides of Dracula [2⚔️/2❤️] em um espaço aleatório aqui.
 Glinda	Quando você joga um feitiço, dá +1⚔️ aos aliados.
 Huntsman	Ao matar: Recebo +1⚔️/+1❤️.
 Jekyll	Ao revelar: Cura 3 de dano de QUALQUER outro personagem ou barreira aqui.\nSe estiver na mão depois do combate, me transformo em Hyde [5⚔️/3❤️].
-Lancelot	Quando você joga um personagem Bom aqui, dá-lhe +2⚔️/+2❤️.
+Lancelot	Depois de um aliado Bom entrar em jogo aqui, ele recebe +2⚔️/+2❤️.
 Little John	Ao revelar: Se um inimigo foi jogado aqui nesta rodada, recebo +2⚔️/+2❤️.
 Magic Carpet	Escolhe uma: Ao revelar: Move os outros aliados um espaço para a esquerda OU Ao revelar: Move os outros aliados um espaço para a direita.
 Marian	Tiro certeiro 2
@@ -99,19 +107,23 @@ Van Helsing	Antes do combate, adiciona Van Helsing's Tools à sua mão se ainda 
 White Queen	Ao revelar: Devolve QUALQUER personagem à mão do seu dono.
 Wicked Stepmother	Toque mortífero\nAo revelar: Dá Toque mortífero aos seus personagens Malignos.
 Baloo
+Bell Witch	Duplica todo o seu dano aqui.
 Bigfoot	Atropelar
 Boitata	Se um feitiço ou habilidade fosse causar dano a alguma das suas barreiras, causa esse dano à barreira do oponente nesse local em vez disso.
 Bridge Troll	Defensor
 Captain Ahab	Ao revelar: Descarta a sua carta de maior custo para causar o custo dela como dano a um inimigo.
 Dr. Frank	Antes do combate, invoca um personagem aleatório do seu cemitério em um espaço aleatório.
+Eeyore	Atropelar\nQuando recebo dano, ganho +3⚔️.
 Fairy Godmother	Ao revelar: Dá a outro aliado +3⚔️/+3❤️.
 Franken Bride	Renascimento\nQuando entro em jogo vindo do cemitério, cura 4 de dano da sua barreira aqui.
 Galahad	Ao revelar: Dá aos outros aliados +1⚔️/+1❤️.
 Genie	Ao revelar: Descarta a sua mão. Adiciona 3 feitiços aleatórios à sua mão.
+Grendel	Quando ataco, causa 1 de dano a TODAS as outros personagens e barreiras aqui.
 Hare	Primeiro golpe, Mover
 Impundulu	Quando ataco, adiciona um Lightning Strike à sua mão. Descarta-o antes do combate da próxima rodada.
 Merlin	Repete o primeiro feitiço que você jogar a cada rodada.
 Rain of Arrows	Causa 2 de dano a todos os inimigos.
+Sinbad	Quando recebo dano, você recebe +1 de mana na próxima rodada.
 The Green Knight	Depois do combate, curo todo o dano de mim mesmo.
 Three Musketeers	Primeiro golpe\nAo revelar: Invoca um Musketeer [2⚔️/1❤️] com Primeiro golpe em cada espaço aqui.
 Cockatrice	Toque mortífero\nAo morrer: Destrói um inimigo aleatório.

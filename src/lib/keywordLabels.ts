@@ -31,9 +31,9 @@ type Label = { it: string; es: string; fr: string; pt: string; de: string; ru: s
 
 export const keywordLabels: Record<string, Label> = {
   // parole chiave del gioco: nomi ufficiali
-  "On Reveal": { it: "Alla rivelazione", es: "Al revelar", fr: "À la révélation", pt: "Ao revelar", de: "Beim Aufdecken", ru: "При раскрытии", "zh-cn": "展示时", game: true },
-  "On Death": { it: "Alla morte", es: "Al morir", fr: "À la mort", pt: "Ao morrer", de: "Bei Tod", ru: "При смерти", "zh-cn": "死亡时", game: true },
-  "On Kill": { it: "All'uccisione", es: "Al matar", fr: "À l'élimination", pt: "Ao matar", de: "Bei Vernichtung", ru: "При убийстве", "zh-cn": "击杀时", game: true },
+  "On Reveal": { it: "Alla Rivelazione", es: "Al revelar", fr: "À la révélation", pt: "Ao revelar", de: "Beim Aufdecken", ru: "При раскрытии", "zh-cn": "展示时", game: true },
+  "On Death": { it: "Alla Morte", es: "Al morir", fr: "À la mort", pt: "Ao morrer", de: "Bei Tod", ru: "При смерти", "zh-cn": "死亡时", game: true },
+  "On Kill": { it: "All'Uccisione", es: "Al matar", fr: "À l'élimination", pt: "Ao matar", de: "Bei Vernichtung", ru: "При убийстве", "zh-cn": "击杀时", game: true },
   Shield: { it: "Scudo", es: "Escudo", fr: "Bouclier", pt: "Escudo", de: "Schild", ru: "Щит", "zh-cn": "护盾", game: true },
   Trample: { it: "Travolgere", es: "Arrollar", fr: "Piétinement", pt: "Atropelar", de: "Überrennen", ru: "Пробивной удар", "zh-cn": "践踏", game: true },
   Deathtouch: { it: "Tocco letale", es: "Toque mortal", fr: "Contact mortel", pt: "Toque mortífero", de: "Todesberührung", ru: "Смертельное касание", "zh-cn": "死触", game: true },

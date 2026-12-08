@@ -8,13 +8,13 @@ import type { GuideCopy, GuideSlug } from "./guides";
  */
 export const esText: Record<GuideSlug, GuideCopy> = {
   "origins-tcg-legendaries": {
-    title: "Las 12 Legendarias de Origins TCG: cartas, estadísticas, parches y mazos",
-    metaTitle: "Legendarias de Origins TCG: las 12 y sus mazos",
-    excerpt: "Las 12 Legendarias de Origins TCG, el juego de cartas de Koin Games: coste, estadísticas, texto oficial, cartas que crean, cambios de los parches y mazos.",
+    title: "Las 13 Legendarias de Origins TCG: cartas, estadísticas, parches y mazos",
+    metaTitle: "Legendarias de Origins TCG: las 13 y sus mazos",
+    excerpt: "Las 13 Legendarias de Origins TCG, el juego de cartas de Koin Games: coste, estadísticas, texto oficial, cartas que crean, cambios de los parches y mazos.",
     faq: [
       {
         q: "¿Cuántas Legendarias hay en Origins TCG?",
-        a: "Doce jugables: Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs y Robin Hood, todas verificadas en el juego el 25 de noviembre de 2026. Dr. Frank llegó al juego con el parche del 4 de noviembre de 2026. La base de datos de OriginsMeta conserva otras ocho que ya no están en el juego.",
+        a: "Trece jugables: Beowulf, Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs y Robin Hood, todas verificadas en el juego el 8 de diciembre de 2026. Dr. Frank llegó al juego con el parche del 4 de noviembre de 2026 y Beowulf con la actualización 0.9 del 8 de diciembre de 2026. La base de datos de OriginsMeta conserva otras siete que ya no están en el juego.",
       },
       {
         q: "¿Cuántas Legendarias puede tener un mazo?",
@@ -32,18 +32,19 @@ export const esText: Record<GuideSlug, GuideCopy> = {
     body: `
 ## En resumen {#en-resumen}
 
-- Origins TCG tiene **doce Legendarias** jugables: seis cuestan 4 de maná, dos 5, tres 7 y una 8. La duodécima, Dr. Frank, llegó al juego con el [parche del 4 de noviembre de 2026](/es/news/balance-patch-1104-cyber-queen) y cuesta 5 desde el [parche del 17 de noviembre de 2026](/es/news/balance-patch-1117-sherwood-forest).
-- Once son unidades y una es un hechizo, Legion of the Dead. Cinco son Good, cuatro Evil y tres Neutral.
+- Origins TCG tiene **trece Legendarias** jugables: siete cuestan 4 de maná, dos 5, tres 7 y una 8. La duodécima, Dr. Frank, llegó al juego con el [parche del 4 de noviembre de 2026](/es/news/balance-patch-1104-cyber-queen) y cuesta 5 desde el [parche del 17 de noviembre de 2026](/es/news/balance-patch-1117-sherwood-forest). La decimotercera, Beowulf, llegó con la [actualización 0.9](/es/news/patch-notes-0-9) del 8 de diciembre de 2026.
+- Doce son unidades y una es un hechizo, Legion of the Dead. Seis son Good, cuatro Evil y tres Neutral.
 - Cuatro crean otras cartas con su texto: Dracula, Van Helsing, Legion of the Dead y Three Not So Little Pigs.
 - De las once que estaban en el juego antes de noviembre, siete cambiaron en los parches de equilibrio entre agosto y el 21 de septiembre de 2026; Dracula, Van Helsing, Legion of the Dead y Robin Hood no. El [parche 0.7](/es/news/patch-0-7) del 29 de septiembre de 2026 no reequilibró ninguna y las notas de la versión 0.8 del 27 de octubre de 2026, la primera del Acceso anticipado, no citan cambios en las cartas; el parche del 4 de noviembre de 2026 convirtió a Dorothy en una 3/3.
 - Los 20 mazos publicados en OriginsMeta hasta las 20:00 (CEST) del 25 de septiembre de 2026 usan diez de las once Legendarias que entonces estaban en el juego: Three Not So Little Pigs lidera cuatro, Van Helsing tres, Wicked Stepmother ninguno. Seis Legendarias tienen una guía de OriginsMeta sobre uno de sus mazos.
 
 Aquí abajo las Legendarias van por orden de coste y, con el mismo coste, por orden alfabético. La guía describe lo que hace cada carta, no lo fuerte que es: para eso está nuestra [tier list de Origins TCG](/es/tier-list), que el 9 de noviembre de 2026 clasificó las Legendarias según el [win rate de Analytics](/es/analytics) y la Crimson Cup, como explica [el artículo sobre la tier list](/es/news/origins-tcg-tier-list-legendaries-november-2026). El win rate cambia con la [clasificatoria](/es/guides/origins-tcg-ranked) y con cada parche.
 
-## Las 12 Legendarias en una tabla {#tabla}
+## Las 13 Legendarias en una tabla {#tabla}
 
 | Legendaria | Coste | Poder/Salud | Alineamiento | Mazos |
 | --- | --- | --- | --- | --- |
+| [Beowulf](/es/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/es/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/es/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/es/cards/mulan) | 4 | 2/4 | Good | 1 |
@@ -57,7 +58,7 @@ Aquí abajo las Legendarias van por orden de coste y, con el mismo coste, por or
 | [Three Not So Little Pigs](/es/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/es/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-La última columna cuenta los mazos que lidera cada Legendaria entre los 20 publicados en OriginsMeta desde el 15 de septiembre hasta las 20:00 (CEST) del 25 de septiembre de 2026, cuando Dr. Frank todavía no estaba en el juego. Mide la popularidad en el sitio, no la fuerza ni el win rate; el recuento actualizado está en [Las más jugadas](/es/tier-list/most-played).
+La última columna cuenta los mazos que lidera cada Legendaria entre los 20 publicados en OriginsMeta desde el 15 de septiembre hasta las 20:00 (CEST) del 25 de septiembre de 2026, cuando Dr. Frank y Beowulf todavía no estaban en el juego. Mide la popularidad en el sitio, no la fuerza ni el win rate; el recuento actualizado está en [Las más jugadas](/es/tier-list/most-played).
 
 ## Qué hace la Legendaria en un mazo {#en-el-mazo}
 
@@ -65,7 +66,21 @@ La última columna cuenta los mazos que lidera cada Legendaria entre los 20 publ
 - **Tu rival la ve.** El parche 0.6.1 del playtest cerrado (14 de agosto de 2026) añadió la vista previa de la Legendaria del rival durante el mulligan, según las [notas oficiales del parche](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **En Conquest da nombre al mazo.** En la Crimson Cup cada jugador lleva tres mazos, y cuando baneas uno de los mazos de tu rival solo ves su Legendaria ([reglas de la Crimson Cup](/es/news/crimson-cup-format-check-in)). Los anuncios no dicen si las tres Legendarias tienen que ser distintas; en Big Bob's Playtest Battle tenían que serlo. Cómo armar los tres mazos: nuestra [guía de Conquest](/es/guides/origins-tcg-conquest).
 
-Los textos de las cartas citados aquí abajo son los oficiales del juego, leídos en el juego en español. Los costes y las estadísticas se comprobaron carta por carta el 25 de noviembre de 2026; los cambios posteriores vienen de las notas del parche. Las sagas y las notas sobre cada leyenda son de OriginsMeta. Los parches son los que seguimos en [MetaShifting](/es/metashifting): las actualizaciones 0.6.1, 0.6.2 y 0.6.3 del playtest (agosto de 2026), el parche del 21 de septiembre de 2026, el parche 0.7 del 29 de septiembre de 2026, que no reequilibró ninguna Legendaria, el parche del 4 de noviembre de 2026, que convirtió a Dorothy en una 3/3 y trajo a Dr. Frank, y el parche del 17 de noviembre de 2026, que bajó en 1 el coste de Dr. Frank. El poder legendario de cada una, tal como lo muestra el juego, está en su ficha.
+Los textos de las cartas citados aquí abajo son los oficiales del juego, leídos en el juego en español. Los costes y las estadísticas se comprobaron carta por carta el 8 de diciembre de 2026; los cambios posteriores vienen de las notas del parche. Las sagas y las notas sobre cada leyenda son de OriginsMeta. Los parches son los que seguimos en [MetaShifting](/es/metashifting): las actualizaciones 0.6.1, 0.6.2 y 0.6.3 del playtest (agosto de 2026), el parche del 21 de septiembre de 2026, el parche 0.7 del 29 de septiembre de 2026, que no reequilibró ninguna Legendaria, el parche del 4 de noviembre de 2026, que convirtió a Dorothy en una 3/3 y trajo a Dr. Frank, el parche del 17 de noviembre de 2026, que bajó en 1 el coste de Dr. Frank, y la actualización 0.9 del 8 de diciembre de 2026, que trajo a Beowulf. El poder legendario de cada una, tal como lo muestra el juego, está en su ficha.
+
+## Beowulf {#beowulf}
+
+**4 de maná · 2/5 · unidad · Good** · Saga: Mitos y folclore
+
+> Cuando sobrevivo a un daño, obtengo +2⚔️ e inflijo 2 de daño a la barrera del oponente aquí.
+
+- **La Legendaria más reciente.** Llegó al juego con la [actualización 0.9](/es/news/patch-notes-0-9) del 8 de diciembre de 2026, junto con otras once cartas.
+- **La leyenda.** El héroe gauta del poema épico en inglés antiguo que mata a Grendel con las manos desnudas.
+- **Su poder legendario.** Añade [Dragon's Breath](/es/cards/dragons-breath) a tu mano al empezar la partida: un hechizo de 1 de maná que inflige 1 de daño a un aliado, y ese aliado inflige daño igual a su ⚔️ al enemigo que tiene enfrente.
+- **Parches.** Sin cambios desde que está en el juego.
+- **Mazos en OriginsMeta a 25 de septiembre de 2026.** Ninguno: todavía no estaba en el juego. Los mazos que lo usan ahora se cuentan en [Las más jugadas](/es/tier-list/most-played).
+- **Guía.** Todavía no: [mándanos la tuya](/es/guides/submit).
+- **Ficha.** [Beowulf, carta Legendaria: estadísticas y texto](/es/cards/beowulf).
 
 ## Dorothy {#dorothy}
 
@@ -105,7 +120,7 @@ Los textos de las cartas citados aquí abajo son los oficiales del juego, leído
 > Cuando ocurre una habilidad Al revelar de un aliado, repítela.
 
 - **La leyenda.** La guerrera que ocupa el lugar de su padre en el ejército, de una balada china del siglo VI.
-- **Parches.** Parche 0.6.2: estadísticas sin cambios, obtiene Ataque doble además de repetir las habilidades Al revelar de los aliados ([notas del parche](/es/news/patch-0-6-2)).
+- **Parches.** Parche 0.6.2: estadísticas sin cambios, obtiene Ataque doble además de repetir las habilidades Al revelar de los aliados ([notas del parche](/es/news/patch-0-6-2)). La actualización 0.9 cambió [Reflection](/es/cards/reflection), la carta que su poder legendario añade a tu mano ([notas del parche](/es/news/patch-notes-0-9)).
 - **Mazos en OriginsMeta a 25 de septiembre de 2026.** Uno: [On Reveal Mid Range](/es/decks/community/on-reveal-mid-range-772e).
 - **Guía.** [Guía del mazo de Mulan: On Reveal Mid Range](/es/guides/on-reveal-midrange-guide).
 - **Ficha.** [Mulan, carta Legendaria: estadísticas y texto](/es/cards/mulan).
@@ -157,7 +172,7 @@ Los textos de las cartas citados aquí abajo son los oficiales del juego, leído
 
 > Antes del combate, invoca un personaje aleatorio de tu cementerio en un espacio aleatorio.
 
-- **La Legendaria más reciente.** Llegó al juego con el [parche del 4 de noviembre de 2026](/es/news/balance-patch-1104-cyber-queen) como Legendaria del mazo Relentless que pilota Cyber Queen, el jefe n.º 11, junto con otras siete cartas ([las ocho cartas de Dr. Frank](/es/news/dr-frank-boss-new-cards)). El texto es el leído en el juego el 25 de noviembre de 2026.
+- **En el juego desde noviembre.** Llegó al juego con el [parche del 4 de noviembre de 2026](/es/news/balance-patch-1104-cyber-queen) como Legendaria del mazo Relentless que pilota Cyber Queen, el jefe n.º 11, junto con otras siete cartas ([las ocho cartas de Dr. Frank](/es/news/dr-frank-boss-new-cards)). El texto es el leído en el juego el 8 de diciembre de 2026.
 - **La leyenda.** Victor Frankenstein, el estudiante que ensambló una criatura viva en la novela de Mary Shelley de 1818.
 - **Las cartas de su mazo.** [It's Alive](/es/cards/its-alive), un hechizo de 3 de maná que hace lo mismo una vez, y las dos cartas con Renacer, [Frank's Monster](/es/cards/franks-monster) y [Franken Bride](/es/cards/franken-bride). Su poder legendario añade It's Alive! a tu mano al empezar la partida.
 - **Parches.** Parche del 17 de noviembre de 2026: maná de 6 a 5 ([notas del parche](/es/news/balance-patch-1117-sherwood-forest)).
@@ -237,11 +252,11 @@ Los textos de las cartas citados aquí abajo son los oficiales del juego, leído
 
 ## Las Legendarias que ya no están en el juego {#fuera-de-la-demo}
 
-Nuestra base de datos conserva también ocho Legendarias que ya no están en el juego: [Alice](/es/cards/alice), [Beowulf](/es/cards/beowulf), [Cinderella](/es/cards/cinderella), [Death](/es/cards/death), [Mirror Mirror](/es/cards/mirror-mirror), [Red](/es/cards/red), [Winnie-the-Pooh](/es/cards/winnie-the-pooh) y [Wizard of Oz](/es/cards/wizard-of-oz). Sus fichas mantienen los últimos datos conocidos, no verificados en el juego. Dr. Frank era una de ellas hasta que el parche del 4 de noviembre de 2026 lo trajo al juego. En los AMA, el equipo ha descrito un lanzamiento completo con todo el elenco de cartas Legendarias: las fechas que conocemos están en el [roadmap](/es/guides/roadmap-and-dates).
+Nuestra base de datos conserva también siete Legendarias que ya no están en el juego: [Alice](/es/cards/alice), [Cinderella](/es/cards/cinderella), [Death](/es/cards/death), [Mirror Mirror](/es/cards/mirror-mirror), [Red](/es/cards/red), [Winnie-the-Pooh](/es/cards/winnie-the-pooh) y [Wizard of Oz](/es/cards/wizard-of-oz). Sus fichas mantienen los últimos datos conocidos, no verificados en el juego. Dr. Frank era una de ellas hasta el parche del 4 de noviembre de 2026, y Beowulf hasta la actualización 0.9 del 8 de diciembre de 2026. En los AMA, el equipo ha descrito un lanzamiento completo con todo el elenco de cartas Legendarias: las fechas que conocemos están en el [roadmap](/es/guides/roadmap-and-dates).
 
 ## De dónde salen los números {#fuentes}
 
-- **Cartas:** la [base de datos de cartas](/es/cards) de OriginsMeta: costes, estadísticas y textos de las cartas jugables comprobados uno por uno en el juego el 25 de noviembre de 2026, en todos los idiomas del sitio. Las estadísticas son las del parche del 17 de noviembre de 2026.
+- **Cartas:** la [base de datos de cartas](/es/cards) de OriginsMeta: costes, estadísticas y textos de las cartas jugables comprobados uno por uno en el juego el 8 de diciembre de 2026, en todos los idiomas del sitio. Las estadísticas son las del parche del 17 de noviembre de 2026.
 - **Parches:** las notas oficiales de los parches en Steam, carta por carta en [MetaShifting](/es/metashifting); las de la versión 0.8 (27 de octubre de 2026, Acceso anticipado) no citan cambios en las cartas.
 - **Mazos:** los 20 mazos publicados en OriginsMeta desde el 15 de septiembre hasta las 20:00 (CEST) del 25 de septiembre de 2026 ([todos los mazos de Origins TCG](/es/decks)); el recuento posterior está en [Las más jugadas](/es/tier-list/most-played).
 
@@ -306,7 +321,7 @@ En el playtest cerrado, según los jugadores del foro de Steam el 14 de septiemb
 ## Dónde jugar a la clasificatoria {#antes-del-festival}
 
 - **Origins TCG** es gratuito en [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/), en Acceso anticipado desde el 27 de octubre de 2026, y la clasificatoria está dentro. La demo ya no existe: se puede desinstalar, porque el progreso pasó a la nueva versión.
-- Para preparar mazos: el [deck builder](/es/deck-builder) y [todos los mazos de Origins TCG](/es/decks) publicados por la comunidad, cada uno con el código del juego (KGBLDC…) para pegarlo en Origins. Las [12 Legendarias](/es/guides/origins-tcg-legendaries) que los lideran se describen una por una en nuestra guía.
+- Para preparar mazos: el [deck builder](/es/deck-builder) y [todos los mazos de Origins TCG](/es/decks) publicados por la comunidad, cada uno con el código del juego (KGBLDC…) para pegarlo en Origins. Las [13 Legendarias](/es/guides/origins-tcg-legendaries) que los lideran se describen una por una en nuestra guía.
 - Para los torneos en Conquest, como la Crimson Cup, que se jugó con tres mazos: [cómo construir los tres mazos](/es/guides/origins-tcg-conquest).
 
 ## Qué hará OriginsMeta con la clasificatoria {#originsmeta}
@@ -394,7 +409,7 @@ Si Koin cuenta de otra forma, por ejemplo copia por copia, los números cambian:
 4. El recuadro **"Comprobación de Conquest"** muestra, para cada par, cuántas cartas únicas son distintas: en verde con ✓ a partir del mínimo y en rojo con ✗ por debajo. Al pasar el cursor por un número aparecen las cartas en común. El mínimo es 8, el valor de la Crimson Cup, y puedes cambiarlo (Big Bob's Playtest Battle pedía 9). La comprobación también avisa si dos mazos tienen la misma Legendaria.
 5. Cuando los tres mazos son válidos y lo bastante distintos, el recuadro dice **OK ✓**. Copia cada mazo con "Copiar código del juego" y pégalo en Origins.
 
-El deck builder guarda los tres mazos en tu navegador mientras trabajas. Los [torneos](/es/tournaments) creados en OriginsMeta también pueden usar Conquest, con 2 a 4 mazos por jugador y un mínimo que elige quien organiza, y el deck builder de cada torneo aplica esas reglas. Las Legendarias entre las que puedes elegir están todas en [nuestra guía de las 12 Legendarias](/es/guides/origins-tcg-legendaries).
+El deck builder guarda los tres mazos en tu navegador mientras trabajas. Los [torneos](/es/tournaments) creados en OriginsMeta también pueden usar Conquest, con 2 a 4 mazos por jugador y un mínimo que elige quien organiza, y el deck builder de cada torneo aplica esas reglas. Las Legendarias entre las que puedes elegir están todas en [nuestra guía de las 13 Legendarias](/es/guides/origins-tcg-legendaries).
 
 La Crimson Cup fue el torneo del Steam Next Fest, y la clasificatoria llegó al juego el 15 de octubre, poco antes del festival: todo sobre el festival está en nuestra [guía del Steam Next Fest](/es/guides/steam-next-fest-2026), y [lo confirmado sobre la clasificatoria](/es/guides/origins-tcg-ranked), en su propia guía.
 
@@ -489,13 +504,13 @@ Desde el [parche 0.7](/es/news/patch-0-7) del 29 de septiembre de 2026, cada ubi
 En nuestra lista, las ubicaciones están agrupadas según lo que le hacen a la partida, y vale la pena conocer los grupos porque piden respuestas distintas.
 
 - **Daño.** Amplifying Amphitheatre duplica todo el daño allí, Burnturn Arena desgasta a cada personaje después del combate y Soul Artillery golpea las dos barreras cada vez que algo muere. Los cuerpos pequeños dejan de estar a salvo.
-- **Maná y costes.** Gold Spinning Wheel le resta uno a todo, Castle in the Clouds solo a las cartas que cuestan siete o más, Treasurer's Office suma uno y Mana Battery te deja conservar lo que no gastaste. Son las que deciden quién se adelanta en tempo.
+- **Maná y costes.** Gold Spinning Wheel les resta uno a los hechizos, Castle in the Clouds solo a las cartas que cuestan siete o más, Treasurer's Office suma uno y Mana Battery te deja conservar lo que no gastaste. Son las que deciden quién se adelanta en tempo.
 - **Robo y descarte.** The Sultan's Court te da cada ronda una carta que tienes que gastar, Knowledge Vault premia a quien llena primero el carril, Junkyard le quita una a cada jugador y Nostradamus' Call destruye los dos mazos al inicio de la sexta ronda.
-- **Movimiento.** Conveyor Belt mueve a todos a la derecha después del combate, Ballroom devuelve a la mano un personaje al azar y Open Meadow otorga Mover (Move).
+- **Movimiento.** Conveyor Belt mueve a todos a la derecha después del combate, Ballroom devuelve a la mano un personaje al azar, Open Meadow otorga Mover (Move) y Wonderland hace Movibles (Movable) a los personajes que están allí.
 - **Invocaciones y copias.** Cloning Lab llena tus espacios con copias de lo que acabas de jugar, Reflecting Pool lo copia en otra ubicación, Sherwood Forest no deja de producir [Merry Man](/es/cards/merry-man) y Hundred Acre Woods pone un [Christopher Robin](/es/cards/christopher-robin) en cada lado.
 - **Palabras clave otorgadas.** Stomping Grounds da Arrollar (Trample), The Colosseum Ataque doble (Double Attack), Windmill Ridge Defensor (Defender), Poison Grounds da Toque mortal (Deathtouch) a los personajes Evil y Blessed Grounds da Escudo (Shield) a los Good.
-- **Habilidades.** Mirror Dimension repite las habilidades Al revelar (On Reveal), Burial Grounds repite las Al morir (On Death), Anti-Magic Vault elimina por completo las habilidades y Wonderland invierte el orden de ataque.
-- **Destrucción y barreras.** The Gallows destruye al enemigo que queda enfrente de cualquier cosa que llegue allí, The Hill mata después del combate a todos los que empatan con el poder más bajo, Wall of Dumpty se come el primer personaje que juegas y Broken Gate hace que las barreras vuelvan con 10 de salud en lugar de 40.
+- **Habilidades.** Mirror Dimension repite las habilidades Al revelar (On Reveal), Burial Grounds repite las Al morir (On Death) y Anti-Magic Vault elimina por completo las habilidades.
+- **Destrucción y barreras.** The Gallows destruye a un enemigo al azar allí cuando llega un aliado, The Hill mata después del combate a todos menos a los que tienen el poder más alto, Wall of Dumpty se come el primer personaje que juegas y Broken Gate hace que las barreras vuelvan con 10 de salud en lugar de 40.
 
 ## Las ubicaciones que deciden partidas
 
@@ -503,7 +518,7 @@ Algunas conviene reconocerlas en cuanto aparecen, porque cambian lo que debería
 
 - **Cloning Lab.** Lo que juegues allí se copia en tus espacios libres de ese carril. Un cuerpo barato con una buena habilidad Al revelar se convierte en tres, y el carril se decide en un turno.
 - **Mirror Dimension.** Cada habilidad Al revelar se activa dos veces. Hace por un carril entero lo que [Mulan](/es/cards/mulan) hace por un mazo, y se acumula con ella.
-- **The Gallows.** Todo lo que entra en juego allí destruye al enemigo que tiene enfrente. Convierte tu personaje más barato en una eliminación y castiga a quien se compromete primero.
+- **The Gallows.** Todo lo que entra en juego allí destruye a un enemigo al azar en esa ubicación. Convierte tu personaje más barato en una eliminación y castiga a quien se compromete primero.
 - **Anti-Magic Vault.** Los personajes pierden todas sus habilidades. Un mazo construido sobre activaciones no tiene nada que hacer allí; un mazo de cuerpos simples, de repente, está como en casa.
 - **Amplifying Amphitheatre.** Todo el daño se duplica, en ambos sentidos. Una carta de cierre con Arrollar como [Ellen Trechend](/es/cards/ellen-trechend) termina la partida atravesando la barrera; la del rival, también.
 - **Nostradamus' Call.** Los dos mazos se destruyen al inicio de la sexta ronda. Sea cual sea tu plan, tiene que estar cumplido en la quinta.
@@ -515,9 +530,11 @@ No puedes elegir el tablero, pero sí construir un mazo que rara vez se quede in
 1. **No lo apuestes todo a una sola activación.** Un mazo que solo funciona con habilidades Al revelar es un mazo que pierde un carril ante Anti-Magic Vault. Ten algunas cartas que funcionen bien como simples cuerpos.
 2. **Lleva una carta de alcance.** Las ubicaciones que golpean barreras (Overloaded Circuit, "Human" Cannon, Soul Artillery) premian a los mazos capaces de cerrar un carril a distancia en lugar de desgastarlo.
 3. **Los personajes baratos son los que más ganan.** Cada ubicación que otorga una palabra clave o copia un cuerpo rinde más en una carta de coste dos que en una de coste siete: la ubicación hace la parte cara.
-4. **Cuidado con los carriles que castigan a quien se compromete.** The Hill, Wall of Dumpty y The Gallows castigan al jugador que llena primero un carril. Ante un tablero desconocido, la segunda carta en un carril suele ser más segura que la primera.
+4. **Cuidado con los carriles que castigan a quien se compromete.** Wall of Dumpty y The Gallows castigan al jugador que llena primero un carril. Ante un tablero desconocido, la segunda carta en un carril suele ser más segura que la primera.
 
 ## Lo que todavía queremos comprobar
+
+Los efectos que cambió la [actualización 0.9](/es/news/patch-notes-0-9) del 8 de diciembre de 2026 están al día en esta guía; sus 20 ubicaciones nuevas todavía no están en nuestra lista. Desde la 0.9, Training Dojo está fuera de las ubicaciones de clasificatoria y torneos.
 
 Esta lista recoge las 44 ubicaciones que hemos registrado hasta ahora. Todavía no hemos revisado las ubicaciones una por una dentro del juego, como hicimos con las 122 cartas el 22 de septiembre de 2026: cuando lo hagamos, la [página de ubicaciones](/es/locations) lo indicará, con la fecha y el recuento.
 `,
@@ -661,7 +678,7 @@ Veinticinco cartas: la Legendaria más doce cartas con dos copias cada una.
 | [Cowardly Lion](/es/cards/cowardly-lion) | 3 | 2/5 con Defensor |
 | [Ali Baba](/es/cards/ali-baba) | 3 | 2/3; roba una carta cada vez que daña una barrera del rival |
 | [Spellbook](/es/cards/spellbook) | 4 | Hechizo: a partir de ahora, un hechizo al azar en la mano cada ronda, que se descarta antes del combate |
-| [Lancelot](/es/cards/lancelot) | 4 | 4/4; cada personaje Good que juegas en su ubicación obtiene +2⚔️/+2❤️ |
+| [Lancelot](/es/cards/lancelot) | 4 | 4/4; cada aliado Good que entra en juego en su ubicación obtiene +2⚔️/+2❤️ |
 | [Fairy Godmother](/es/cards/fairy-godmother) | 5 | 3/3; Al revelar da +3⚔️/+3❤️ a otro aliado |
 | [Boitata](/es/cards/boitata) | 5 | 5/5; el daño de hechizos y habilidades dirigido a tus barreras golpea en su lugar la barrera del rival de esa ubicación |
 
@@ -673,7 +690,7 @@ Tres palabras clave hacen el trabajo.
 
 - **Escudo** absorbe el primer daño. King Arthur se lo da a todos tus personajes Good a la vez, y [Shield Maiden](/es/cards/shield-maiden) trae el suyo propio: un 3/1 con Escudo intercambia con un 3/3 y se queda en el tablero.
 - **Primer golpe** en [Musketeer](/es/cards/musketeer) significa que el enemigo recibe el daño antes de poder responder: dos de maná que eliminan un cuerpo más grande.
-- **Los buffs** de [Lancelot](/es/cards/lancelot) y [Fairy Godmother](/es/cards/fairy-godmother) convierten un combate igualado en uno desigual. Lancelot potencia a cada personaje Good jugado en su ubicación, así que te premia por seguir reforzando el carril en lugar de dispersarte.
+- **Los buffs** de [Lancelot](/es/cards/lancelot) y [Fairy Godmother](/es/cards/fairy-godmother) convierten un combate igualado en uno desigual. Lancelot potencia a cada aliado Good que entra en juego en su ubicación, desde la [actualización 0.9](/es/news/patch-notes-0-9) también si es invocado, así que te premia por seguir reforzando el carril en lugar de dispersarte.
 
 [Ali Baba](/es/cards/ali-baba) es el motor: cada vez que daña una barrera, robas. [Shahrazad](/es/cards/shahrazad) es la otra mitad de la misma idea: cura un punto de daño a tu barrera en su ubicación cada vez que una carta entra en tu mano, así que robar te mantiene con vida además de por delante.
 
@@ -1568,7 +1585,7 @@ La propuesta es el **free-to-compete**: todas las cartas que necesitas para juga
 - **Turnos simultáneos.** Los dos jugadores actúan a la vez, así que no hay esperas. Una partida dura unos siete minutos.
 - **Las cartas atacan.** A diferencia de los juegos que solo "cuentan carriles", aquí las unidades luchan entre sí: el Poder es el daño que haces y la Salud, el que aguantas.
 - **Palabras clave.** El juego usa, entre otras, Al revelar (On Reveal) —se activa cuando se juega la carta—, Al morir (On Death), Primer golpe (First Strike), Ataque doble (Double Attack) y Toque mortal (Deathtouch).
-- **Una Legendaria lidera el mazo.** Los mazos tienen 25 cartas y cada uno se construye en torno a una carta Legendaria con una habilidad característica: Mulan repite las habilidades Al revelar de tus aliados; Queen of Hearts, las Al morir. Hay doce: [las 12 Legendarias, carta por carta](/es/guides/origins-tcg-legendaries).
+- **Una Legendaria lidera el mazo.** Los mazos tienen 25 cartas y cada uno se construye en torno a una carta Legendaria con una habilidad característica: Mulan repite las habilidades Al revelar de tus aliados; Queen of Hearts, las Al morir. Hay trece: [las 13 Legendarias, carta por carta](/es/guides/origins-tcg-legendaries).
 
 ## Modos
 
@@ -1653,7 +1670,7 @@ Origins TCG está en Acceso anticipado desde el 27 de octubre de 2026, con la ve
 - **Kickstarter de la Alpha Edition.** Abierto desde el 27 de octubre de 2026: el Alpha Set "Myths & Legends", exclusivo del Kickstarter, tiene 218 cartas que Koin irá publicando a lo largo del Acceso anticipado. Todo lo que hay que saber, en nuestra [guía del Kickstarter](/es/guides/origins-tcg-kickstarter).
 - **28–29 de noviembre de 2026.** La Harvest Bowl, el torneo de noviembre de Koin Games para el Acceso anticipado: el sábado, dos clasificatorias de doble eliminación de 512 jugadores; el domingo, la jornada final con los 128 mejores, con un mazo más un banquillo de 3 cartas, jugada en OriginsMeta. Horarios, reglas e inscripción en [nuestra página de la Harvest Bowl](/es/events/harvest-bowl).
 - **2 de diciembre de 2026.** Empieza la Season 2: se eliminan las recompensas de la demo y de las misiones, las de la clasificatoria ya no se pueden obtener y Van Helsing sale de la rotación, según la [guía de Koin sobre el coleccionismo](/es/news/origins-tcg-collecting-guide-season-2). Ese mismo día cierra el Kickstarter.
-- **8 de diciembre de 2026.** Actualización 0.9, la primera gran actualización: Collector Pass, Prestige, cápsulas, ubicaciones nuevas y títulos. Koin la retrasó desde el 3 de diciembre para que todos los patrocinadores del Kickstarter empiecen desde el primer día ([State of Origins](/es/news/state-of-origins-november-2026)). Desde diciembre, los torneos de Koin se juegan en su propio sitio, sin límite de jugadores. Sigue una temporada hasta mediados de enero y otra de mediados de enero a febrero.
+- **8 de diciembre de 2026.** [Actualización 0.9](/es/news/patch-notes-0-9), la primera gran actualización: 12 cartas nuevas con la Legendaria Beowulf, 20 ubicaciones nuevas, Collector Pass, Prestige y Marketplace. Koin la retrasó desde el 3 de diciembre para que todos los patrocinadores del Kickstarter empiecen desde el primer día ([State of Origins](/es/news/state-of-origins-november-2026)). Desde diciembre, los torneos de Koin se juegan en su propio sitio, sin límite de jugadores. Sigue una temporada hasta mediados de enero y otra de mediados de enero a febrero.
 - **Febrero de 2027.** El set completo Myths and Legends, unas 218 cartas, con todas las recompensas del Kickstarter; la edición estándar llega a las tiendas.
 - **Final del Acceso anticipado.** El Myths and Legends Open, para quienes se clasifiquen con los torneos mensuales.
 - **Hacia el 17 de marzo de 2027.** Versión 1.0 y fin del Acceso anticipado, según la página de Steam ("roughly March 17th, 2027"): una fecha indicativa, que puede cambiar.

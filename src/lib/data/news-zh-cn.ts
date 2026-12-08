@@ -21,15 +21,34 @@ export const zhCnText: Record<string, NewsCopy> = {
       "Origins TCG 0.9 补丁说明，2026年12月8日公布：新增 12 张卡牌和 20 个地点，Lancelot、Reflection 和七个地点改动，加入对战记录 Battle Log、Collector Pass、Prestige 和游戏内 Marketplace，下一次平衡更新定于 12月15日。",
     summary:
       "2026年12月8日，Koin Games 公布了 Origins TCG 0.9 更新的补丁说明，并称这是迄今最大的一次更新。更新新增 12 张卡牌和 20 个地点，改动了 Lancelot、Reflection 和七个现有地点，并带来 Battle Log、Collector Pass 和游戏内的 Marketplace。下一次平衡更新在 12月15日，赶在 Christmas Clash 之前。",
-    body: `## 何时上线 {#he-shi-shang-xian}
+    body: `**12月9日更新：**0.9 已经上线。本文现在列出了 12 张新卡牌的名称和文本，均读取自游戏。
 
-Koin Games 于 **2026年12月8日 UTC 时间 18:07**（北京时间 12月9日 02:07）在 Steam 上公布了 Origins TCG 0.9 更新的补丁说明。更新部署期间服务器停机：Koin 在帖子中预计约 4–5 小时后恢复，也就是大约 UTC 时间 22:00 到 23:00 之间（北京时间 12月9日 06:00 到 07:00）。
+## 何时上线 {#he-shi-shang-xian}
+
+Koin Games 于 **2026年12月8日 UTC 时间 18:07**（北京时间 12月9日 02:07）在 Steam 上公布了 Origins TCG 0.9 更新的补丁说明。更新部署期间服务器停机：Koin 在帖子中预计约 4–5 小时后恢复，也就是大约 UTC 时间 22:00 到 23:00 之间（北京时间 12月9日 06:00 到 07:00）。更新于 UTC 时间 22:50（北京时间 12月9日 06:50）在 Steam 上推出。
 
 这就是 Tim Jooste 在 [State of Origins](/zh-cn/news/state-of-origins-november-2026#0-9-geng-xin) 中定在 12月8日的那次更新。
 
 ## 12 张新卡牌和 20 个新地点 {#xin-nei-rong}
 
-游戏新增**十二张卡牌**和**二十个地点**。补丁说明没有列出它们的名称和文本。
+游戏新增**十二张卡牌**和**二十个地点**。补丁说明没有列出它们的名称和文本：卡牌的内容是我们在游戏中读取的，新地点暂时还没有收录到本站。
+
+| 卡牌 | 法力 | ⚔️/❤️ | 文本 |
+| --- | --- | --- | --- |
+| [Beowulf](/zh-cn/cards/beowulf) | 4 | 2/5 | 我在承受伤害后存活时，我获得 +2⚔️，并对此处对手的屏障造成 2 点伤害。 |
+| [Dragon's Breath](/zh-cn/cards/dragons-breath) | 1 | 法术 | 对一个友方角色造成 1 点伤害。它对正对面的敌方角色造成等同于其 ⚔️ 的伤害。 |
+| [Eeyore's Tail](/zh-cn/cards/eeyores-tail) | 1 | 法术 | 对一个角色造成 1 点伤害。如果这没有击杀它，将这张牌返回你的手牌。 |
+| [Burning Oil](/zh-cn/cards/burning-oil) | 2 | 法术 | 对所有角色造成 1 点伤害。 |
+| [Magic Lamp](/zh-cn/cards/magic-lamp) | 2 | 0/3 | 当我受到伤害时，将一个随机法术加入你的手牌。 |
+| [Slime](/zh-cn/cards/slime) | 3 | 2/2 | 我在承受伤害后存活时，在一个随机格子上召唤一个 Slime [2⚔️/2❤️]。 |
+| [Baba Yaga](/zh-cn/cards/baba-yaga) | 4 | 3/3 | 展示时：对任意其他角色造成 1 点伤害，并使它获得 +3⚔️。 |
+| [Count Orlok](/zh-cn/cards/count-orlok) | 4 | 3/7 | 死触。死亡时与重生能力不会触发。 |
+| [Bell Witch](/zh-cn/cards/bell-witch) | 5 | 1/4 | 使你在此处的所有伤害翻倍。 |
+| [Eeyore](/zh-cn/cards/eeyore) | 5 | 3/5 | 践踏。当我受到伤害时，我获得 +3⚔️。 |
+| [Grendel](/zh-cn/cards/grendel) | 5 | 5/5 | 我攻击时，对此处所有其他角色和屏障造成 1 点伤害。 |
+| [Sinbad](/zh-cn/cards/sinbad) | 5 | 3/5 | 当我受到伤害时，你在下个回合获得 +1 法力。 |
+
+[Beowulf](/zh-cn/cards/beowulf) 是游戏中的第十三张[传说卡牌](/zh-cn/guides/origins-tcg-legendaries)。作为卡组的传说卡牌时，它拥有这项能力：“对战开始：将一张Dragon's Breath加入你的手牌。”
 
 ## Lancelot 和 Reflection 的改动 {#ka-pai}
 
@@ -88,15 +107,15 @@ Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游
 
 ## OriginsMeta 上的变化 {#originsmeta}
 
-[卡牌](/zh-cn/cards)和[地点](/zh-cn/locations)页面会在我们于游戏中读取新文本之后更新：在那之前显示的是上一个版本。
+这 12 张卡牌已收录在[卡牌数据库](/zh-cn/cards)和[卡组构筑器](/zh-cn/deck-builder)中，不再属于 [Theory craft](/zh-cn/theory-craft)：使用它们且不含其他游戏外卡牌的 theory craft 卡组，现在归入[单个卡组](/zh-cn/decks)。本站已有的[地点](/zh-cn/locations)已换成新效果。
 
 ## 我们还不知道的 {#hai-bu-zhi-dao}
 
-- 12 张卡牌和 20 个地点的名称与文本。Steam 帖子的配图写的是 22 个新地点，补丁说明写的是二十个。
+- 20 个新地点的名称与文本。Steam 帖子的配图写的是 22 个新地点，补丁说明写的是二十个。
 - 12月15日会改动哪些卡牌。
 - Grandmaster 的修正具体是什么，以及下次更新何时推出。
 
-来源：Steam 上的帖子“Our biggest update ever is here!”（2026年12月8日，UTC 时间 18:07）；锦标赛日期来自 Koin 在 Steam 上关于 Christmas Clash 的帖子。`,
+来源：Steam 上的帖子“Our biggest update ever is here!”（2026年12月8日，UTC 时间 18:07）；锦标赛日期来自 Koin 在 Steam 上关于 Christmas Clash 的帖子。12 张卡牌的名称、数值和文本：游戏 0.9 版本，读取于 2026年12月8日。`,
     highlights: [
       { label: "新内容", text: "12 张卡牌和 20 个地点", anchor: "xin-nei-rong" },
       { label: "Lancelot 和 Reflection", text: "被召唤的友方角色也算，Reflection 现在要先打出", anchor: "ka-pai" },

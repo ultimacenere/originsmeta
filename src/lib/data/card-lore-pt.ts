@@ -35,7 +35,7 @@ Ao morrer: Adiciona Papa Bear [4⚔️/4❤️] à sua mão.` },
   beauty: { origin: "Bela, a filha do mercador que aprende a amar a Fera, do conto de Villeneuve de 1740.", text: "Quando você joga um aliado, compra uma carta." },
   "behind-the-curtain": { origin: "\"Não prestem atenção no homem atrás da cortina\": o truque do Mágico desmascarado.", text: "Vira um personagem com a face para baixo." },
   "bell-witch": { origin: "O espírito que atormentou a família Bell, no Tennessee, no início do século XIX.", text: "Duplica todo o seu dano aqui." },
-  beowulf: { origin: "O herói gauta do poema épico em inglês antigo que mata Grendel com as próprias mãos.", text: "Quando sobrevivo a dano, recebo +2⚔️ e causo 2 de dano à barreira do oponente aqui." },
+  beowulf: { origin: "O herói gauta do poema épico em inglês antigo que mata Grendel com as próprias mãos.", text: "Quando sobrevivo a dano, ganho +2⚔️ e causo 2 de dano à barreira do oponente aqui." },
   "big-bad-wolf": { origin: "O lobo que derruba casas com um sopro e se disfarça de avó, vilão de metade dos contos de fadas.", text: "Depois do combate, recebo +1⚔️/+1❤️." },
   bigfoot: { origin: "O homem-macaco do noroeste do Pacífico, conhecido por pegadas gigantes e filmagens tremidas.", text: "Atropelar" },
   billy: { origin: "Billy the Kid, o jovem pistoleiro do Novo México, morto aos vinte e um anos.", text: "Ao morrer: Causa 2 de dano a um inimigo aleatório aqui." },
@@ -63,8 +63,7 @@ Quando você joga um aliado, causo 1 de dano à barreira inimiga nesse local.` }
 Tenho +1⚔️/+1❤️ por cada personagem devolvido do jogo a uma mão nesta partida.` },
   cockatrice: { origin: "A serpente com cabeça de galo, nascida de um ovo de galo, prima do basilisco.", text: `Toque mortífero
 Ao morrer: Destrói um inimigo aleatório.` },
-  "count-orlok": { origin: "O vampiro com cara de rato de Nosferatu, de Murnau (1922), um Dracula sem licença.", text: `Toque mortífero
-As habilidades não acontecem quando os personagens morrem ou são descartados.` },
+  "count-orlok": { origin: "O vampiro com cara de rato de Nosferatu, de Murnau (1922), um Dracula sem licença.", text: "Toque mortífero\nAs habilidades Ao morrer e Renascimento não acontecem." },
   "cowardly-lion": { origin: "O leão que pede ao Mágico a coragem que já tem.", text: "Defensor" },
   "dark-omen": { origin: "Um sinal de desgraça para um personagem.", text: "Destrói QUALQUER personagem." },
   "davy-crockett": { origin: "O desbravador e deputado que morreu no Álamo, rei da fronteira selvagem.", text: `Defensor
@@ -80,11 +79,10 @@ Tenho +1⚔️/+1❤️ por cada vez que um aliado se moveu nesta partida.` },
   "dr-frank": { origin: "Victor Frankenstein, o estudante que montou uma criatura viva no romance de Mary Shelley de 1818.", text: "Antes do combate, invoca um personagem aleatório do seu cemitério em um espaço aleatório." },
   dracula: { origin: "O conde da Transilvânia do romance de Bram Stoker de 1897, o vampiro que todos os outros copiam.", text: `Quando você descarta, volto do seu cemitério para a mão.
 Ao revelar: Invoca Brides of Dracula [2⚔️/2❤️] em um espaço aleatório aqui.` },
-  "dragons-breath": { origin: "Uma rajada de fogo de dragão disparada através de um aliado.", text: "Causa 1 de dano a um aliado; depois, esse aliado causa dano igual ao seu ⚔️ ao inimigo à frente dele." },
+  "dragons-breath": { origin: "Uma rajada de fogo de dragão disparada através de um aliado.", text: "Causa 1 de dano a um aliado. Ele causa dano igual ao seu ⚔️ ao inimigo à frente dele." },
   dumpling: { origin: "Comida para cada local, ao preço de uma carta.", text: "Coloca uma Comida em um espaço aleatório de cada local. Descarta uma carta aleatória." },
-  eeyore: { origin: "O burrinho cinzento e melancólico que vive perdendo o rabo.", text: `Atropelar
-Quando recebo dano, recebo +3⚔️.` },
-  "eeyores-tail": { origin: "O rabo de Eeyore, preso com um alfinete, que Pooh encontrou certa vez servindo de cordão de campainha.", text: "Causa 1 de dano a um personagem. Se isso não o matar, devolve esta carta à sua mão." },
+  eeyore: { origin: "O burrinho cinzento e melancólico que vive perdendo o rabo.", text: "Atropelar\nQuando recebo dano, ganho +3⚔️." },
+  "eeyores-tail": { origin: "O rabo de Eeyore, preso com um alfinete, que Pooh encontrou certa vez servindo de cordão de campainha.", text: "Causa 1 de dano a um personagem. Se isto não a matar, esta carta volta à sua mão." },
   "el-charro-negro": { origin: "O cavaleiro vestido de preto da lenda mexicana, que oferece ouro e leva almas.", text: `Ao revelar: Você recebe +2 de mana permanentemente.
 Ao morrer: Você recebe -2 de mana permanentemente.` },
   "ellen-trechend": { origin: "O monstro de três cabeças da mitologia irlandesa que devastou a Irlanda até Amergin matá-lo.", text: `Atropelar
@@ -115,7 +113,7 @@ Quando me movo, coloca uma Comida no meu espaço anterior.` },
   "golden-goose": { origin: "A gansa dos ovos de ouro, morta por um dono ganancioso na fábula de Esopo." },
   goldi: { origin: "Cachinhos Dourados, a menina que experimenta o mingau, as cadeiras e as camas dos ursos.", text: `Ataque duplo
 Quando causo dano à barreira de um oponente, compra uma carta do deck dele.` },
-  grendel: { origin: "O monstro que ataca Heorot à noite até Beowulf lhe arrancar o braço.", text: "Quando ataco, causa 1 de dano a TODOS os outros personagens e barreiras aqui." },
+  grendel: { origin: "O monstro que ataca Heorot à noite até Beowulf lhe arrancar o braço.", text: "Quando ataco, causa 1 de dano a TODAS as outros personagens e barreiras aqui." },
   "guy-of-gisborne": { origin: "O caçador de recompensas vestido com pele de cavalo que duela com Robin numa das baladas mais antigas.", text: "Ataque duplo, Tiro certeiro 1" },
   "hansel-and-gretel": { origin: "Os irmãos perdidos na floresta que encontram uma casa feita de pão de mel.", text: "Ataque duplo" },
   hare: { origin: "A lebre convencida da fábula de Esopo, que tira um cochilo e perde a corrida.", text: "Primeiro golpe, Mover" },
@@ -147,7 +145,7 @@ Ao revelar: Dá Escudo aos seus personagens Bons.` },
   "king-shahryar": { origin: "O rei que se casa com uma noiva nova a cada noite e a mata ao amanhecer, até chegar Sherazade.", text: "No início da rodada, compra uma carta. Descarta-a antes do combate." },
   koschei: { origin: "Koschei, o Imortal, do folclore eslavo, que esconde a alma numa agulha dentro de um ovo.", text: "Ao morrer ou ao ser descartado: volto à sua mão e recebo +2⚔️/+2❤️ permanentemente." },
   "lady-of-the-lake": { origin: "A feiticeira do lago que deu Excalibur a Arthur e a tomou de volta no fim.", text: "Quando você joga um personagem Bom, dá-lhe Defensor." },
-  lancelot: { origin: "O maior cavaleiro de Arthur e amante de Guinevere, o campeão da Távola Redonda.", text: "Quando você joga um personagem Bom aqui, dá-lhe +2⚔️/+2❤️." },
+  lancelot: { origin: "O maior cavaleiro de Arthur e amante de Guinevere, o campeão da Távola Redonda.", text: "Depois de um aliado Bom entrar em jogo aqui, ele recebe +2⚔️/+2❤️." },
   "legion-of-the-dead": { origin: "Um exército de mortos que se levantaram, o último argumento do necromante.", text: "Enche o seu tabuleiro de Zombies [2⚔️/2❤️]." },
   "lil-billy-goat-gruff": { origin: "O menor dos três cabritos, que diz ao troll para esperar o irmão mais velho.", text: `Não posso receber dano de inimigos com Defensor.
 Ao revelar: Adiciona Billy Goat Gruff [6⚔️/2❤️] à sua mão.` },
@@ -210,9 +208,8 @@ Quando uma habilidade Ao morrer de um aliado acontece, repete-a.` },
   "rain-of-arrows": { origin: "Uma saraivada vinda de uma fileira de arqueiros invisíveis.", text: "Causa 2 de dano a todos os inimigos." },
   rapunzel: { origin: "A moça da torre que joga as tranças como escada, dos irmãos Grimm.", text: "Antes do combate, recebo +1⚔️/+1❤️ por cada mana que você não gastou." },
   red: { origin: "Chapeuzinho Vermelho, a menina de capa vermelha que encontra o lobo a caminho da casa da avó.", text: "Ao revelar: Causa 5 de dano a um personagem inimigo. Ao matar: Adiciona uma cópia base do personagem à sua mão." },
-  "red-knight": { origin: "O cavaleiro de xadrez que luta contra o Cavaleiro Branco por Alice em Através do Espelho.", text: `Atropelar
-Contínuo: O personagem à minha frente tem Atropelar.` },
-  reflection: { origin: "O reflexo de Mulan na água, o momento em que ela decide quem realmente é.", text: "Repete as habilidades Ao revelar dos aliados já revelados jogados da sua mão nesta rodada." },
+  "red-knight": { origin: "O cavaleiro de xadrez que luta contra o Cavaleiro Branco por Alice em Através do Espelho.", text: "Atropelar\nO personagem à minha frente tem Atropelar." },
+  reflection: { origin: "O reflexo de Mulan na água, o momento em que ela decide quem realmente é.", text: "Pelo resto da rodada, quando uma habilidade Ao revelar de um aliado acontece, repete-a." },
   reinforcements: { origin: "O toque de corneta que faz os Merry Men saírem do meio das árvores.", text: "Invoca um Merry Man [1⚔️/1❤️] em dois espaços aleatórios." },
   reynard: { origin: "Reynard, a Raposa, o trapaceiro das fábulas medievais de animais que escapa de todas as forcas na base da lábia.", text: "Ao revelar: Troco as estatísticas com o personagem à minha frente." },
   "robin-hood": { origin: "O arqueiro fora da lei da Floresta de Sherwood que rouba dos ricos para alimentar os pobres, cantado em baladas desde o século XIV.", text: `Tiro certeiro 3

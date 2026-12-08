@@ -139,7 +139,7 @@ export const fr: Dictionary = {
     stats: "Stats",
     unknownStats: "stats pas encore publiées",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "Stats du patch du 23 novembre 2026 : les 130 cartes de la collection du jeu ont été vérifiées dans le jeu le 25 novembre 2026, sur la version 0.8.2 de l'Accès anticipé, et les équilibrages viennent des patch notes officielles.",
+    asOf: "Stats de la mise à jour 0.9 du 8 décembre 2026 : les 142 cartes de la collection du jeu ont été vérifiées dans le jeu ce jour-là, sur la version 0.9 de l'Accès anticipé, et les équilibrages viennent des patch notes officielles.",
     alignment: "Alignement",
     good: "Good",
     evil: "Evil",
@@ -295,7 +295,7 @@ export const fr: Dictionary = {
     legendNote: "Les cartes Légendaires mènent le deck : une par deck, marquée de l'étoile. Les sagas sont un classement propre à OriginsMeta, par légende d'origine ; le jeu ne les affiche pas.",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "Les coûts, les stats, les raretés, les alignements et les textes des cartes jouables ont été vérifiés dans le jeu le 25 novembre 2026, en français, anglais, italien, espagnol, portugais, allemand, russe et chinois simplifié ; les changements d'équilibrage viennent des patch notes officielles. Les cartes créées et retirées ne sont pas dans la collection du jeu : elles n'y ont donc pas été vérifiées, et le texte des cartes créées est celui des fichiers du jeu. Texte des cartes © Koin Games. Les sagas, les notes d'origine et le texte des cartes retirées dans les langues autres que l'anglais sont d'OriginsMeta.",
+      "Les coûts, les stats, les raretés, les alignements et les textes des cartes jouables ont été vérifiés dans le jeu le 8 décembre 2026, en français, anglais, italien, espagnol, portugais, allemand, russe et chinois simplifié ; les changements d'équilibrage viennent des patch notes officielles. Les cartes créées et retirées ne sont pas dans la collection du jeu : elles n'y ont donc pas été vérifiées, et le texte des cartes créées est celui des fichiers du jeu. Texte des cartes © Koin Games. Les sagas, les notes d'origine et le texte des cartes retirées dans les langues autres que l'anglais sont d'OriginsMeta.",
     detailKicker: "Carte",
     collectible: "Carte à collectionner",
     changesTitle: "Historique des équilibrages",
@@ -852,6 +852,7 @@ export const fr: Dictionary = {
     clear: "Effacer les filtres",
     source: "Les noms et les effets des lieux se réfèrent à la version {patch} ; les effets en français sont une traduction d'OriginsMeta, avec le glossaire officiel du jeu.",
     notVerified: "Nous ne les avons pas encore vérifiés un par un dans le jeu : nous le ferons, comme pour les cartes, et cette ligne le dira.",
+    update09: "La mise à jour 0.9 du 8 décembre 2026 a changé cinq de ces lieux : Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill et Wonderland ont le nouveau texte, lu dans les fichiers du jeu. Training Dojo ne fait plus partie des lieux du mode classé et des tournois. Les 20 nouveaux lieux et London Bridge (anciennement Tectonic Decay) ne sont pas encore dans cette liste.",
     rarity: "Depuis le patch 0.7 du 29 septembre 2026, chaque lieu a une rareté, commun, rare, très rare ou ultra rare, qui décide de sa fréquence d'apparition. Les patch notes ne disent pas quel lieu a quelle rareté.",
     verified: "Vérifiés un par un dans le jeu : {n} lieux.",
     guideCta: "Lire le guide des lieux",

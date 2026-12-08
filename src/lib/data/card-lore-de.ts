@@ -36,7 +36,7 @@ Bei Tod: Füge deiner Hand Papa Bear [4⚔️/4❤️] hinzu.` },
   "beautiful-swan": { origin: "Was das hässliche Entlein schon immer war.", text: "Bewegen" },
   beauty: { origin: "Belle, die Kaufmannstochter, die das Biest lieben lernt, aus dem Märchen von Villeneuve von 1740.", text: "Wenn du einen Verbündeten spielst, ziehe eine Karte." },
   "behind-the-curtain": { origin: "„Achtet nicht auf den Mann hinter dem Vorhang“: der entlarvte Trick des Zauberers.", text: "Drehe einen Charakter verdeckt um." },
-  "bell-witch": { origin: "Der Geist, der Anfang des 19. Jahrhunderts die Familie Bell in Tennessee heimsuchte.", text: "Verdopple deinen gesamten Schaden hier." },
+  "bell-witch": { origin: "Der Geist, der Anfang des 19. Jahrhunderts die Familie Bell in Tennessee heimsuchte.", text: "Verdopple all deinen Schaden hier." },
   beowulf: { origin: "Der gautische Held des altenglischen Epos, der Grendel mit bloßen Händen tötet.", text: "Wenn ich Schaden überlebe, erhalte ich +2⚔️ und füge der gegnerischen Barriere hier 2 Schaden zu." },
   "big-bad-wolf": { origin: "Der Wolf, der Häuser umpustet und sich als Großmutter verkleidet, Bösewicht in der Hälfte aller Märchen.", text: "Nach dem Kampf erhalte ich +1⚔️/+1❤️." },
   bigfoot: { origin: "Der Affenmensch des pazifischen Nordwestens, bekannt durch riesige Fußabdrücke und verwackelte Filmaufnahmen.", text: "Überrennen" },
@@ -65,8 +65,7 @@ Wenn du einen Verbündeten ausspielst, füge ich der gegnerischen Barriere dort 
 Ich habe +1⚔️/+1❤️ für jeden Charakter, der in dieser Partie aus dem Spiel auf eine Hand zurückgekehrt ist.` },
   cockatrice: { origin: "Die Schlange mit dem Kopf eines Hahns, aus einem Hahnenei geschlüpft, eine Verwandte des Basilisken.", text: `Todesberührung
 Bei Tod: Zerstöre einen zufälligen Gegner.` },
-  "count-orlok": { origin: "Der rattenhafte Vampir aus Murnaus Nosferatu (1922), ein Dracula ohne Lizenz.", text: `Todesberührung
-Fähigkeiten werden nicht ausgelöst, wenn Charaktere sterben oder abgeworfen werden.` },
+  "count-orlok": { origin: "Der rattenhafte Vampir aus Murnaus Nosferatu (1922), ein Dracula ohne Lizenz.", text: "Todesberührung\nBei Tod- und Wiedergeburt-Fähigkeiten treten nicht ein." },
   "cowardly-lion": { origin: "Der Löwe, der den Zauberer um Mut bittet, den er längst hat.", text: "Verteidiger" },
   "dark-omen": { origin: "Ein Unheilszeichen für einen einzigen Charakter.", text: "Zerstöre EINEN BELIEBIGEN Charakter." },
   "davy-crockett": { origin: "Der Grenzer und Kongressabgeordnete, der am Alamo fiel, König der wilden Grenze.", text: `Verteidiger
@@ -82,11 +81,11 @@ Ich habe +1⚔️/+1❤️ für jede Bewegung eines Verbündeten in diesem Spiel
   "dr-frank": { origin: "Victor Frankenstein, der Student, der in Mary Shelleys Roman von 1818 ein lebendes Geschöpf zusammensetzt.", text: "Vor dem Kampf beschwöre einen zufälligen Charakter aus deinem Friedhof auf einem zufälligen Feld." },
   dracula: { origin: "Der transsilvanische Graf aus Bram Stokers Roman von 1897, der Vampir, den alle anderen Vampire kopieren.", text: `Wenn du abwirfst, kehre ich aus deinem Friedhof auf die Hand zurück.
 Beim Aufdecken: Beschwöre Brides of Dracula [2⚔️/2❤️] auf einem zufälligen Feld hier.` },
-  "dragons-breath": { origin: "Ein Schwall Drachenfeuer, durch einen Verbündeten gelenkt.", text: "Füge einem Verbündeten 1 Schaden zu, dann fügt dieser Verbündete dem Feind ihm gegenüber Schaden in Höhe seiner ⚔️ zu." },
+  "dragons-breath": { origin: "Ein Schwall Drachenfeuer, durch einen Verbündeten gelenkt.", text: "Füge einem Verbündeten 1 Schaden zu. Er fügt dem Gegner ihm gegenüber Schaden in Höhe seiner ⚔️ zu." },
   dumpling: { origin: "Essen für jeden Ort, zum Preis einer Karte.", text: "Lege an jedem Ort ein Essen auf ein zufälliges Feld. Wirf eine zufällige Karte ab." },
   eeyore: { origin: "Der trübsinnige graue Esel, der ständig seinen Schwanz verliert.", text: `Überrennen
 Wenn ich Schaden erleide, erhalte ich +3⚔️.` },
-  "eeyores-tail": { origin: "Eeyores angesteckter Schwanz, den Pooh einmal als Klingelzug wiederfand.", text: "Füge einem Charakter 1 Schaden zu. Wenn ihn das nicht tötet, bringe diese Karte auf deine Hand zurück." },
+  "eeyores-tail": { origin: "Eeyores angesteckter Schwanz, den Pooh einmal als Klingelzug wiederfand.", text: "Füge einem Charakter 1 Schaden zu. Wenn ihn das nicht tötet, kehrt diese Karte auf deine Hand zurück." },
   "el-charro-negro": { origin: "Der schwarz gekleidete Reiter der mexikanischen Legende, der Gold anbietet und Seelen nimmt.", text: `Beim Aufdecken: Du erhältst dauerhaft +2 Mana.
 Bei Tod: Du erhältst dauerhaft -2 Mana.` },
   "ellen-trechend": { origin: "Das dreiköpfige Ungeheuer der irischen Mythologie, das Irland verwüstete, bis Amergin es erschlug.", text: `Überrennen
@@ -149,7 +148,7 @@ Beim Aufdecken: Gib deinen guten Charakteren Schild.` },
   "king-shahryar": { origin: "Der König, der jede Nacht eine neue Braut heiratet und sie im Morgengrauen tötet, bis Scheherazade kommt.", text: "Zu Rundenbeginn ziehe eine Karte. Wirf sie vor dem Kampf ab." },
   koschei: { origin: "Koschei der Unsterbliche aus der slawischen Folklore, der seine Seele in einer Nadel in einem Ei versteckt.", text: "Bei Tod oder wenn ich abgeworfen werde: Ich kehre auf deine Hand zurück und erhalte +2⚔️/+2❤️ dauerhaft." },
   "lady-of-the-lake": { origin: "Die Zauberin des Sees, die Arthur Excalibur gab und es am Ende zurücknahm.", text: "Wenn du einen guten Charakter spielst, gib ihm Verteidiger." },
-  lancelot: { origin: "Arthurs größter Ritter und Guineveres Geliebter, der Champion der Tafelrunde.", text: "Wenn du hier einen guten Charakter spielst, gib ihm +2⚔️/+2❤️." },
+  lancelot: { origin: "Arthurs größter Ritter und Guineveres Geliebter, der Champion der Tafelrunde.", text: "Nachdem hier ein guter Verbündeter ins Spiel kommt, erhält er +2⚔️/+2❤️." },
   "legion-of-the-dead": { origin: "Ein Heer auferstandener Toter, das letzte Argument des Nekromanten.", text: "Fülle dein Spielfeld mit Zombies [2⚔️/2❤️]." },
   "lil-billy-goat-gruff": { origin: "Der kleinste der drei Ziegenböcke, der dem Troll sagt, er solle auf seinen größeren Bruder warten.", text: `Feinde mit Verteidiger können mir keinen Schaden zufügen.
 Beim Aufdecken: Füge deiner Hand Billy Goat Gruff [6⚔️/2❤️] hinzu.` },
@@ -212,9 +211,8 @@ Wenn eine Bei Tod-Fähigkeit eines Verbündeten eintritt, wiederhole sie.` },
   "rain-of-arrows": { origin: "Eine Salve aus einer unsichtbaren Reihe von Bogenschützen.", text: "Füge allen Gegnern 2 Schaden zu." },
   rapunzel: { origin: "Das Mädchen im Turm, das sein Haar als Leiter herablässt, nach den Brüdern Grimm.", text: "Vor dem Kampf erhalte ich +1⚔️/+1❤️ für jedes Mana, das du nicht ausgegeben hast." },
   red: { origin: "Rotkäppchen, das Mädchen im roten Umhang, das auf dem Weg zur Großmutter dem Wolf begegnet.", text: "Beim Aufdecken: Füge einem feindlichen Charakter 5 Schaden zu. Bei Vernichtung: Füge deiner Hand eine Basiskopie des Charakters hinzu." },
-  "red-knight": { origin: "Der rote Ritter des Schachspiels, der in Alice hinter den Spiegeln mit dem weißen Ritter um Alice kämpft.", text: `Überrennen
-Fortlaufend: Der Charakter mir gegenüber hat Überrennen.` },
-  reflection: { origin: "Mulans Spiegelbild im Wasser, der Moment, in dem sie entscheidet, wer sie wirklich ist.", text: "Wiederhole die Beim Aufdecken-Fähigkeiten der bereits aufgedeckten Verbündeten, die du in dieser Runde aus deiner Hand gespielt hast." },
+  "red-knight": { origin: "Der rote Ritter des Schachspiels, der in Alice hinter den Spiegeln mit dem weißen Ritter um Alice kämpft.", text: "Überrennen\nDer Charakter mir gegenüber hat Überrennen." },
+  reflection: { origin: "Mulans Spiegelbild im Wasser, der Moment, in dem sie entscheidet, wer sie wirklich ist.", text: "Wenn für den Rest der Runde eine Beim Aufdecken-Fähigkeit eines Verbündeten eintritt, wiederhole sie." },
   reinforcements: { origin: "Der Hornruf, der die Merry Men aus den Bäumen holt.", text: "Beschwöre einen Merry Man [1⚔️/1❤️] auf zwei zufälligen Feldern." },
   reynard: { origin: "Reineke Fuchs, der Schelm der mittelalterlichen Tierfabeln, der sich aus jeder Schlinge herausredet.", text: "Beim Aufdecken: Tausche meine Werte mit denen des Charakters mir gegenüber." },
   "robin-hood": { origin: "Der geächtete Bogenschütze aus dem Sherwood Forest, der die Reichen bestiehlt, um die Armen zu ernähren, seit dem 14. Jahrhundert in Balladen besungen.", text: `Präzisionsschuss 3
@@ -234,7 +232,7 @@ Beim Aufdecken: Füge allen Gegnern 2 Schaden zu.` },
 Wenn eine Karte auf deine Hand kommt, erhalte ich +1⚔️/+1❤️.` },
   "shield-maiden": { origin: "Die Schildmaiden der nordischen Sagas, Frauen, die an der Seite der Männer kämpften.", text: "Schild" },
   "silver-bullet": { origin: "Die Silberkugel aus der Werwolf-Folklore, seitdem von jedem Monsterjäger übernommen.", text: "Füge EINEM BELIEBIGEN Charakter oder einer Barriere 1 Schaden zu." },
-  sinbad: { origin: "Der Seefahrer aus Bagdad und seine sieben Reisen voller Rocs, Riesen und Wale.", text: "Wenn ich Schaden erleide, erhältst du in der nächsten Runde +1 Mana." },
+  sinbad: { origin: "Der Seefahrer aus Bagdad und seine sieben Reisen voller Rocs, Riesen und Wale.", text: "Wenn ich Schaden erleide, erhältst du nächste Runde +1 Mana." },
   "six-gun-gorilla": { origin: "Der Gorilla mit Revolver aus einer Groschenheft-Serie von 1939, der seinen ermordeten Besitzer rächen will.", text: "Beim Aufdecken: Ich erhalte +2/+2 für jede andere Karte, die du in dieser Runde ausgespielt hast." },
   "sleeping-beauty": { origin: "Die Prinzessin, die sich an einer Spindel sticht und hundert Jahre hinter einer Dornenhecke schläft.", text: "Ich bin betäubt, bis ich das Ziel IRGENDEINES Zaubers werde." },
   slime: { origin: "Der Schleim aus dem Verlies, der sich teilt, wenn man auf ihn einschlägt.", text: "Wenn ich Schaden überlebe, beschwöre einen Slime [2⚔️/2❤️] auf einem zufälligen Feld." },

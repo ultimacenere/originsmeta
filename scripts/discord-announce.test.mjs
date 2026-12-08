@@ -59,7 +59,9 @@ describe("lettura dei file", () => {
     assert.deepEqual(patches.get("balance-patch-1117-sherwood-forest"), { patch: "ea-1117", date: "2026-11-17" });
     // patch del 23/11/2026, la terza dell'Accesso anticipato: id nostro ea-1123
     assert.deepEqual(patches.get("balance-patch-1123-harvest-bowl"), { patch: "ea-1123", date: "2026-11-23" });
-    assert.equal(patches.size, 8);
+    // la 0.9 dell'08/12/2026, la prima dell'Accesso anticipato con un numero
+    assert.deepEqual(patches.get("patch-notes-0-9"), { patch: "0.9", date: "2026-12-08" });
+    assert.equal(patches.size, 9);
     for (const slug of patches.keys()) assert.ok(bySlug.has(slug), `la patch cita una news che esiste: ${slug}`);
   });
 });

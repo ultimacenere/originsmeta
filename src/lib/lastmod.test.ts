@@ -98,7 +98,7 @@ describe("modelli delle pagine", () => {
     assert.match(NEWS_PAGES_SINCE, ISO_DAY);
   });
   test("pageLastmod: il modello conta come una data del contenuto", () => {
-    const today = "2026-12-01";
+    const today = "2026-12-31";
     assert.equal(pageLastmod("/faq", "en", [], today), latestDay([PAGE_UPDATED["/faq"], SITE_WIDE_CHANGE]));
     assert.equal(pageLastmod("/cards/[slug]", "es", ["2026-11-05"], today), "2026-11-05");
   });

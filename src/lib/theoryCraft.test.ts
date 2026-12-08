@@ -199,19 +199,22 @@ describe("etichette", () => {
 
 describe("carte entrate nel gioco con una patch (05/11/2026)", () => {
   // Le otto di Dr. Frank: fra le rimosse nei dati importati, nel gioco dalla patch del 04/11/2026 (cards.ts, `enteredGame`)
-  const entered = Object.keys(C.enteredGame);
   const frank = ["its-alive", "franks-monster", "franken-bride", "morgan-le-fay", "doppelganger", "necromancer", "red-knight"];
+  // Le dodici della 0.9 (08/12/2026), con Beowulf
+  const v09 = ["baba-yaga", "bell-witch", "beowulf", "burning-oil", "count-orlok", "dragons-breath", "eeyore", "eeyores-tail", "grendel", "magic-lamp", "sinbad", "slime"];
+  const since = new Map([...["dr-frank", ...frank].map((s) => [s, "ea-1104"] as const), ...v09.map((s) => [s, "0.9"] as const)]);
   test("sono carte del gioco, con la chiave del gioco, e non più del Theory craft", () => {
-    assert.deepEqual([...entered].sort(), ["dr-frank", ...frank].sort());
-    for (const slug of entered) {
+    assert.deepEqual(Object.keys(C.enteredGame).sort(), [...since.keys()].sort());
+    for (const [slug, patch] of since) {
       const c = C.getCard(slug)!;
       assert.equal(c.status, "active", slug);
-      assert.equal(c.since, "ea-1104", slug);
+      assert.equal(c.since, patch, slug);
       assert.equal(T.isTheoryCard(slug), false, slug);
       assert.ok(activeCards.includes(c), slug);
       assert.ok(c.key, slug);
     }
-    assert.ok(activeCards.some((c) => c.slug === "dr-frank" && c.legendary));
+    for (const slug of ["dr-frank", "beowulf"]) assert.ok(activeCards.some((c) => c.slug === slug && c.legendary), slug);
+    assert.equal(T.theoryCards.length, 66);
   });
   test("un mazzo theory craft con le carte di Dr. Frank e carte del gioco diventa un mazzo del gioco, con il suo codice", async () => {
     const rest = active.filter((c) => c.key && !frank.includes(c.slug)).slice(0, 5).map((c) => c.slug);
@@ -223,6 +226,11 @@ describe("carte entrate nel gioco con una patch (05/11/2026)", () => {
     assert.deepEqual(T.officialDecks([d]), [d]);
     const code = await G.deckGameCode({ legendary: d.legendary, cards: d.cards });
     assert.ok(code.code?.startsWith("KGBLDC"), JSON.stringify(code));
+  });
+  test("lo stesso per un mazzo con Beowulf e le altre undici della 0.9", () => {
+    const d = deck("beowulf", [...v09.filter((s) => s !== "beowulf"), "merlins-prophecy"]);
+    assert.equal(T.isTheoryDeck(d), false);
+    assert.equal(U.checkDeck(d).ok, true);
   });
   test("con anche una carta ancora fuori dal gioco resta theory craft, e nomina solo quella", () => {
     const stillOut = T.theoryCards.find((c) => !c.legendary)!;

@@ -35,7 +35,7 @@ export const frLore: Record<string, FrLore> = {
   beauty: { origin: "Belle, la fille du marchand qui apprend à aimer la Bête, dans le conte de Villeneuve de 1740.", text: "Quand vous jouez un allié, piochez une carte." },
   "behind-the-curtain": { origin: "« Ne faites pas attention à l'homme derrière le rideau » : le tour éventé du Magicien.", text: "Retournez un personnage face cachée." },
   "bell-witch": { origin: "L'esprit qui tourmenta la famille Bell, dans le Tennessee, au début du XIXe siècle.", text: "Doublez tous vos dégâts ici." },
-  beowulf: { origin: "Le héros geat de l'épopée en vieil anglais qui tue Grendel à mains nues.", text: "Quand je survis à des dégâts, je gagne +2⚔️ et j'inflige 2 dégâts à la barrière de l'adversaire ici." },
+  beowulf: { origin: "Le héros geat de l'épopée en vieil anglais qui tue Grendel à mains nues.", text: "Quand je survis à des dégâts, je gagne +2⚔️ et j'inflige 2 dégâts à la barrière adverse ici." },
   "big-bad-wolf": { origin: "Le loup qui souffle sur les maisons et se déguise en grand-mère, méchant de la moitié des contes.", text: "Après le combat, je gagne +1⚔️/+1❤️." },
   bigfoot: { origin: "L'homme-singe du Nord-Ouest Pacifique, connu par des empreintes géantes et des films flous.", text: "Piétinement" },
   billy: { origin: "Billy the Kid, le jeune pistolero du Nouveau-Mexique, mort à vingt et un ans.", text: "À la mort : Infligez 2 dégâts à un ennemi aléatoire ici." },
@@ -63,8 +63,7 @@ Quand vous jouez un allié, j'inflige 1 dégât à la barrière ennemie à cet e
 J'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu dans une main au cours de cette partie.` },
   cockatrice: { origin: "Le serpent à tête de coq éclos d'un œuf de coq, cousin du basilic.", text: `Contact mortel
 À la mort : Détruisez un ennemi au hasard.` },
-  "count-orlok": { origin: "Le vampire au visage de rat du Nosferatu de Murnau (1922), un Dracula sans licence.", text: `Contact mortel
-Les capacités ne se produisent pas quand des personnages meurent ou sont défaussés.` },
+  "count-orlok": { origin: "Le vampire au visage de rat du Nosferatu de Murnau (1922), un Dracula sans licence.", text: "Contact mortel\nLes capacités À la mort et Renaissance ne se produisent pas." },
   "cowardly-lion": { origin: "Le lion qui demande au Magicien un courage qu'il possède déjà.", text: "Défenseur" },
   "dark-omen": { origin: "Un signe de malheur pour un personnage.", text: "Détruisez N'IMPORTE QUEL personnage." },
   "davy-crockett": { origin: "L'homme de la frontière et membre du Congrès mort à Alamo, roi de la frontière sauvage.", text: `Défenseur
@@ -80,11 +79,11 @@ J'ai +1⚔️/+1❤️ pour chaque déplacement d'un allié cette partie.` },
   "dr-frank": { origin: "Victor Frankenstein, l'étudiant qui assembla une créature vivante dans le roman de Mary Shelley de 1818.", text: "Avant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire." },
   dracula: { origin: "Le comte transylvain du roman de Bram Stoker de 1897, le vampire que tous les autres copient.", text: `Quand vous défaussez, je reviens de votre cimetière dans votre main.
 À la révélation : Invoquez Brides of Dracula [2⚔️/2❤️] sur une case aléatoire ici.` },
-  "dragons-breath": { origin: "Un jet de feu de dragon dirigé à travers un allié.", text: "Infligez 1 dégât à un allié, puis cet allié inflige des dégâts égaux à sa ⚔️ à l'ennemi en face de lui." },
+  "dragons-breath": { origin: "Un jet de feu de dragon dirigé à travers un allié.", text: "Infligez 1 dégâts à un allié. Il inflige des dégâts égaux à sa ⚔️ à l'ennemi en face de lui." },
   dumpling: { origin: "De la nourriture pour chaque lieu, au prix d'une carte.", text: "Placez une Nourriture sur une case aléatoire de chaque lieu. Défaussez une carte aléatoire." },
   eeyore: { origin: "L'âne gris mélancolique qui perd sans cesse sa queue.", text: `Piétinement
 Quand je subis des dégâts, je gagne +3⚔️.` },
-  "eeyores-tail": { origin: "La queue épinglée de Bourriquet, que Winnie trouva un jour utilisée comme cordon de sonnette.", text: "Infligez 1 dégât à un personnage. Si cela ne le tue pas, renvoyez cette carte dans votre main." },
+  "eeyores-tail": { origin: "La queue épinglée de Bourriquet, que Winnie trouva un jour utilisée comme cordon de sonnette.", text: "Infligez 1 dégât à un personnage. Si cela ne le tue pas, cette carte revient dans votre main." },
   "el-charro-negro": { origin: "Le cavalier vêtu de noir de la légende mexicaine qui offre de l'or et prend les âmes.", text: `À la révélation : Vous obtenez +2 mana de façon permanente.
 À la mort : Vous obtenez -2 mana de façon permanente.` },
   "ellen-trechend": { origin: "Le monstre à trois têtes du mythe irlandais qui ravagea l'Irlande jusqu'à ce qu'Amergin le tue.", text: `Piétinement
@@ -147,7 +146,7 @@ Si je suis en main après le combat, je me transforme en Hyde [5⚔️/3❤️].
   "king-shahryar": { origin: "Le roi qui épouse une nouvelle femme chaque nuit et la tue à l'aube, jusqu'à Shéhérazade.", text: "Au début de la manche, piochez une carte. Défaussez-la avant le combat." },
   koschei: { origin: "Koschei l'Immortel du folklore slave, qui cache son âme dans une aiguille à l'intérieur d'un œuf.", text: "À la mort ou quand je suis défaussé : je reviens dans votre main et je gagne +2⚔️/+2❤️ de façon permanente." },
   "lady-of-the-lake": { origin: "L'enchanteresse du lac qui donna Excalibur à Arthur et la reprit à la fin.", text: "Quand vous jouez un personnage Bon, donnez-lui Défenseur." },
-  lancelot: { origin: "Le plus grand chevalier d'Arthur et l'amant de Guenièvre, le champion de la Table ronde.", text: "Quand vous jouez un personnage Bon ici, donnez-lui +2⚔️/+2❤️." },
+  lancelot: { origin: "Le plus grand chevalier d'Arthur et l'amant de Guenièvre, le champion de la Table ronde.", text: "Après l'entrée en jeu d'un allié Bon ici, il gagne +2⚔️/+2❤️." },
   "legion-of-the-dead": { origin: "Une armée de morts relevés, le dernier argument du nécromancien.", text: "Remplissez votre plateau de Zombies [2⚔️/2❤️]." },
   "lil-billy-goat-gruff": { origin: "Le plus petit des trois boucs, qui dit au troll d'attendre son frère plus gros.", text: `Les ennemis avec Défenseur ne peuvent pas m'infliger de dégâts.
 À la révélation : Ajoutez Billy Goat Gruff [6⚔️/2❤️] à votre main.` },
@@ -210,9 +209,8 @@ Quand une capacité À la mort d'un allié se produit, répétez-la.` },
   "rain-of-arrows": { origin: "Une volée de flèches tirée par une ligne d'archers invisible.", text: "Infligez 2 dégâts à tous les ennemis." },
   rapunzel: { origin: "La jeune fille de la tour qui laisse pendre ses cheveux en guise d'échelle, chez les Grimm.", text: "Avant le combat, je gagne +1⚔️/+1❤️ pour chaque mana que vous n'avez pas dépensé." },
   red: { origin: "Le Petit Chaperon rouge, la fillette à la cape rouge qui rencontre le loup en allant chez sa grand-mère.", text: "À la révélation : Infligez 5 dégâts à un personnage ennemi. À l'élimination : Ajoutez une copie de base du personnage à votre main." },
-  "red-knight": { origin: "Le cavalier d'échecs qui se bat contre le Cavalier blanc pour Alice dans De l'autre côté du miroir.", text: `Piétinement
-Permanent : Le personnage en face de moi a Piétinement.` },
-  reflection: { origin: "Le reflet de Mulan dans l'eau, le moment où elle décide qui elle est vraiment.", text: "Répétez les capacités À la révélation des alliés déjà révélés que vous avez joués de votre main cette manche." },
+  "red-knight": { origin: "Le cavalier d'échecs qui se bat contre le Cavalier blanc pour Alice dans De l'autre côté du miroir.", text: "Piétinement\nLe personnage en face de moi a Piétinement." },
+  reflection: { origin: "Le reflet de Mulan dans l'eau, le moment où elle décide qui elle est vraiment.", text: "Pour le reste de la manche, quand une capacité À la révélation d'un allié se produit, répétez-la." },
   reinforcements: { origin: "L'appel du cor qui fait sortir les Joyeux Compagnons des arbres.", text: "Invoquez un Merry Man [1⚔️/1❤️] sur deux cases aléatoires." },
   reynard: { origin: "Renart le goupil, le filou des fables animalières médiévales qui échappe à toutes les cordes grâce à sa langue.", text: "À la révélation : J'échange mes statistiques avec le personnage en face de moi." },
   "robin-hood": { origin: "L'archer hors-la-loi de la forêt de Sherwood qui vole aux riches pour nourrir les pauvres, chanté dans les ballades depuis le XIVe siècle.", text: `Tir de précision 3
@@ -232,7 +230,7 @@ Permanent : Le personnage en face de moi a Piétinement.` },
 Quand une carte entre dans votre main, je gagne +1⚔️/+1❤️.` },
   "shield-maiden": { origin: "Les guerrières au bouclier des sagas nordiques, des femmes qui combattaient aux côtés des hommes.", text: "Bouclier" },
   "silver-bullet": { origin: "La balle d'argent du folklore des loups-garous, adoptée depuis par tous les chasseurs de monstres.", text: "Infligez 1 dégât à N'IMPORTE QUEL personnage ou barrière." },
-  sinbad: { origin: "Le marin de Bagdad et ses sept voyages parmi les rocs, les géants et les baleines.", text: "Quand je subis des dégâts, vous gagnez +1 mana la manche suivante." },
+  sinbad: { origin: "Le marin de Bagdad et ses sept voyages parmi les rocs, les géants et les baleines.", text: "Quand je subis des dégâts, vous gagnez +1 mana à la manche suivante." },
   "six-gun-gorilla": { origin: "Le gorille au revolver d'un feuilleton pulp de 1939, parti venger son maître assassiné.", text: "À la révélation : Je gagne +2/+2 pour chaque autre carte que vous avez jouée cette manche." },
   "sleeping-beauty": { origin: "La princesse piquée par un fuseau qui dort cent ans derrière un mur d'épines.", text: "Je suis étourdi jusqu'à ce que je sois ciblé par N'IMPORTE QUEL sort." },
   slime: { origin: "La gelée de donjon qui se divise quand on la frappe.", text: "Quand je survis à des dégâts, invoquez un Slime [2⚔️/2❤️] sur une case aléatoire." },

@@ -119,17 +119,17 @@ const en: Record<GuideSlug, Guide> = {
   "origins-tcg-legendaries": {
     slug: "origins-tcg-legendaries",
     category: "game",
-    // Le 12 Leggendarie attive del gioco (Dr. Frank dalla patch del 04/11/2026, aggiunto il 05/11; dal 17/11/2026 costa 5 e sta prima di Merlin), nell'ordine della guida
+    // Le 13 Leggendarie attive del gioco (Beowulf dalla 0.9 dell'08/12/2026; Dr. Frank dalla patch del 04/11/2026, aggiunto il 05/11; dal 17/11/2026 costa 5 e sta prima di Merlin), nell'ordine della guida
     // (costo, poi nome): la guida compare sulla scheda di ognuna.
-    tags: { cards: ["dorothy", "dracula", "mulan", "queen-of-hearts", "van-helsing", "wicked-stepmother", "dr-frank", "merlin", "king-arthur", "legion-of-the-dead", "three-not-so-little-pigs", "robin-hood"] },
-    title: "The 12 Legendaries of Origins TCG: cards, stats, patches and decks",
-    metaTitle: "Origins TCG Legendaries: all 12 and their decks",
-    excerpt: "All 12 playable Legendary cards of Origins TCG: cost, stats, official text, the cards they create, patch changes and the decks that use them.",
+    tags: { cards: ["beowulf", "dorothy", "dracula", "mulan", "queen-of-hearts", "van-helsing", "wicked-stepmother", "dr-frank", "merlin", "king-arthur", "legion-of-the-dead", "three-not-so-little-pigs", "robin-hood"] },
+    title: "The 13 Legendaries of Origins TCG: cards, stats, patches and decks",
+    metaTitle: "Origins TCG Legendaries: all 13 and their decks",
+    excerpt: "All 13 playable Legendary cards of Origins TCG: cost, stats, official text, the cards they create, patch changes and the decks that use them.",
     readTime: 9,
-    updated: "2026-11-25",
+    updated: "2026-12-09",
     image: "/media/keyart-king-arthur.webp",
     faq: [
-      { q: "How many Legendaries are there in Origins TCG?", a: "Twelve playable ones: Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs and Robin Hood, all checked in the game on 25 November 2026. Dr. Frank came into the game with the patch of 4 November 2026. The OriginsMeta database keeps eight more that are no longer in the game." },
+      { q: "How many Legendaries are there in Origins TCG?", a: "Thirteen playable ones: Beowulf, Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs and Robin Hood, all checked in the game on 8 December 2026. Dr. Frank came into the game with the patch of 4 November 2026, Beowulf with update 0.9 of 8 December 2026. The OriginsMeta database keeps seven more that are no longer in the game." },
       { q: "How many Legendaries can a deck have?", a: "One. A deck is one Legendary plus twelve base cards played as two copies each, 25 cards in all. In Conquest you bring more than one deck: at Big Bob's Playtest Battle each needed a different Legendary; the Crimson Cup announcements don't say, and our deck builder flags two decks with the same one." },
       { q: "Which Legendary is in the most decks?", a: "On 25 September 2026, Three Not So Little Pigs, leading 4 of the 20 decks published on OriginsMeta; Van Helsing leads 3 and Wicked Stepmother none. It measures popularity on the site, not strength, and the live count is on the Most played page of the tier list." },
       { q: "Is there a Legendary spell?", a: "Yes, only one among the playable Legendaries: Legion of the Dead, a 7-mana spell that fills your board with 2/2 Zombies." },
@@ -137,18 +137,19 @@ const en: Record<GuideSlug, Guide> = {
     body: `
 ## In brief {#in-brief}
 
-- **Twelve Legendaries** are playable in Origins TCG, free on Steam in Early Access since 27 October 2026: six cost 4 mana, two 5, three 7 and one 8. The twelfth, Dr. Frank, came into the game with the [patch of 4 November 2026](/en/news/balance-patch-1104-cyber-queen) and has cost 5 since the [patch of 17 November 2026](/en/news/balance-patch-1117-sherwood-forest).
-- Eleven are units and one is a spell, Legion of the Dead. Five are Good, four Evil and three Neutral.
+- **Thirteen Legendaries** are playable in Origins TCG, free on Steam in Early Access since 27 October 2026: seven cost 4 mana, two 5, three 7 and one 8. The twelfth, Dr. Frank, came into the game with the [patch of 4 November 2026](/en/news/balance-patch-1104-cyber-queen) and has cost 5 since the [patch of 17 November 2026](/en/news/balance-patch-1117-sherwood-forest). The thirteenth, Beowulf, came with [update 0.9](/en/news/patch-notes-0-9) of 8 December 2026.
+- Twelve are units and one is a spell, Legion of the Dead. Six are Good, four Evil and three Neutral.
 - Four of them create other cards through their text: Dracula, Van Helsing, Legion of the Dead and Three Not So Little Pigs.
 - Of the eleven in the game before November, seven changed in the balance patches between August and 21 September 2026; Dracula, Van Helsing, Legion of the Dead and Robin Hood did not. [Patch 0.7](/en/news/patch-0-7) of 29 September 2026 did not rebalance any of them, and the patch of 4 November 2026 made Dorothy a 3/3.
 - The 20 decks published on OriginsMeta by 20:00 CEST on 25 September 2026 use ten of the eleven Legendaries in the game at the time: Three Not So Little Pigs leads four, Van Helsing three, Wicked Stepmother none. Six Legendaries have an OriginsMeta guide to one of their decks.
 
 The Legendaries below are in order of cost and, at the same cost, in alphabetical order. The guide describes what each card does, not how strong it is: for that there is our [Origins TCG tier list](/en/tier-list), which ranked the Legendaries on 9 November 2026 from the [win rates in Analytics](/en/analytics) and the Crimson Cup, as [the article on the tier list](/en/news/origins-tcg-tier-list-legendaries-november-2026) explains. The win rates move with the [ranked ladder](/en/guides/origins-tcg-ranked) and with every patch.
 
-## The 12 Legendaries at a glance {#at-a-glance}
+## The 13 Legendaries at a glance {#at-a-glance}
 
 | Legendary | Cost | Power/Health | Alignment | Decks |
 | --- | --- | --- | --- | --- |
+| [Beowulf](/en/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/en/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/en/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/en/cards/mulan) | 4 | 2/4 | Good | 1 |
@@ -162,7 +163,7 @@ The Legendaries below are in order of cost and, at the same cost, in alphabetica
 | [Three Not So Little Pigs](/en/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/en/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-The last column counts the decks each Legendary leads among the 20 published on OriginsMeta from 15 September to 20:00 CEST on 25 September 2026, when Dr. Frank was not in the game yet. It measures popularity on the site, not strength or win rate; the live count is on [Most played](/en/tier-list/most-played).
+The last column counts the decks each Legendary leads among the 20 published on OriginsMeta from 15 September to 20:00 CEST on 25 September 2026, when Dr. Frank and Beowulf were not in the game yet. It measures popularity on the site, not strength or win rate; the live count is on [Most played](/en/tier-list/most-played).
 
 ## What the Legendary does in a deck {#in-a-deck}
 
@@ -170,7 +171,21 @@ The last column counts the decks each Legendary leads among the 20 published on 
 - **Your opponent sees it.** Patch 0.6.1 of the closed playtest (14 August 2026) added a preview of the opponent's Legendary during the mulligan, according to the [official patch notes](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **In Conquest it names the deck.** At the Crimson Cup each player brings three decks, and when you ban one of your opponent's decks you only see its Legendary ([Crimson Cup rules](/en/news/crimson-cup-format-check-in)). The announcements don't say whether the three Legendaries must differ; at Big Bob's Playtest Battle they had to. How to put three decks together: our [Conquest guide](/en/guides/origins-tcg-conquest).
 
-The card texts quoted below are the official ones, read in the game. Costs and stats were checked card by card on 25 November 2026; later changes come from the patch notes. Sagas and the notes on each legend are OriginsMeta's own. The patches are those tracked in [MetaShifting](/en/metashifting): playtest updates 0.6.1, 0.6.2 and 0.6.3 (August 2026), the demo patch of 21 September 2026, patch 0.7 of 29 September 2026, which did not rebalance any Legendary, the patch of 4 November 2026, which made Dorothy a 3/3 and brought in Dr. Frank, and the patch of 17 November 2026, which made Dr. Frank cost 1 less; the 0.8 patch notes of 27 October 2026, the first of Early Access, mention no card changes. The legendary power of each one, as the game shows it, is on its card page.
+The card texts quoted below are the official ones, read in the game. Costs and stats were checked card by card on 8 December 2026; later changes come from the patch notes. Sagas and the notes on each legend are OriginsMeta's own. The patches are those tracked in [MetaShifting](/en/metashifting): playtest updates 0.6.1, 0.6.2 and 0.6.3 (August 2026), the demo patch of 21 September 2026, patch 0.7 of 29 September 2026, which did not rebalance any Legendary, the patch of 4 November 2026, which made Dorothy a 3/3 and brought in Dr. Frank, the patch of 17 November 2026, which made Dr. Frank cost 1 less, and update 0.9 of 8 December 2026, which brought in Beowulf; the 0.8 patch notes of 27 October 2026, the first of Early Access, mention no card changes. The legendary power of each one, as the game shows it, is on its card page.
+
+## Beowulf {#beowulf}
+
+**4 mana · 2/5 · unit · Good** · Saga: Myth & folklore
+
+> When I survive damage, I get +2⚔️ and deal 2 damage to the opponent's barrier here.
+
+- **The newest Legendary.** He came into the game with [update 0.9](/en/news/patch-notes-0-9) of 8 December 2026, together with eleven other cards.
+- **The legend.** The Geatish hero of the Old English epic who kills Grendel bare-handed.
+- **His legendary power.** It adds [Dragon's Breath](/en/cards/dragons-breath) to your hand at the start of the game: a 1-mana spell that deals 1 damage to an ally, and that ally deals damage equal to its ⚔️ to the enemy across from it.
+- **Patches.** No changes since he came into the game.
+- **Decks on OriginsMeta, 25 September 2026.** None: he was not in the game yet. The decks that use him now are counted on [Most played](/en/tier-list/most-played).
+- **Guide.** None yet: [send us yours](/en/guides/submit).
+- **Card page.** [Beowulf, Legendary card: stats and text](/en/cards/beowulf).
 
 ## Dorothy {#dorothy}
 
@@ -210,7 +225,7 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 > When an ally On Reveal ability happens, repeat it.
 
 - **The legend.** The warrior who takes her father's place in the army, from a 6th-century Chinese ballad.
-- **Patches.** Patch 0.6.2: stats unchanged, she gains Double Attack on top of repeating allies' On Reveal abilities ([patch notes](/en/news/patch-0-6-2)).
+- **Patches.** Patch 0.6.2: stats unchanged, she gains Double Attack on top of repeating allies' On Reveal abilities ([patch notes](/en/news/patch-0-6-2)). Update 0.9 changed [Reflection](/en/cards/reflection), the card her legendary power adds to your hand ([patch notes](/en/news/patch-notes-0-9)).
 - **Decks on OriginsMeta, 25 September 2026.** One: [On Reveal Mid Range](/en/decks/community/on-reveal-mid-range-772e).
 - **Guide.** [Mulan deck guide: On Reveal Mid Range](/en/guides/on-reveal-midrange-guide).
 - **Card page.** [Mulan, Legendary card: stats and text](/en/cards/mulan).
@@ -262,7 +277,7 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 
 > Before combat, summon a random character from your graveyard on a random space.
 
-- **The newest Legendary.** He came into the game with the [patch of 4 November 2026](/en/news/balance-patch-1104-cyber-queen) as the Legendary of the Relentless deck played by Cyber Queen, boss #11, together with seven other cards ([Dr. Frank's eight cards](/en/news/dr-frank-boss-new-cards)). The text above is the one read in the game on 25 November 2026.
+- **In the game since November.** He came into the game with the [patch of 4 November 2026](/en/news/balance-patch-1104-cyber-queen) as the Legendary of the Relentless deck played by Cyber Queen, boss #11, together with seven other cards ([Dr. Frank's eight cards](/en/news/dr-frank-boss-new-cards)). The text above is the one read in the game on 8 December 2026.
 - **The legend.** Victor Frankenstein, the student who assembled a living creature in Mary Shelley's 1818 novel.
 - **The cards around him.** [It's Alive](/en/cards/its-alive), a 3-mana spell that does the same thing once, and the two cards with Rebirth, [Frank's Monster](/en/cards/franks-monster) and [Franken Bride](/en/cards/franken-bride). His legendary power adds It's Alive! to your hand at the start of the game.
 - **Patches.** Patch of 17 November 2026: mana 6 → 5 ([patch notes](/en/news/balance-patch-1117-sherwood-forest)).
@@ -342,11 +357,11 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 
 ## The Legendaries that are no longer in the game {#not-in-the-demo}
 
-Our database also keeps eight Legendaries that are no longer in the game: [Alice](/en/cards/alice), [Beowulf](/en/cards/beowulf), [Cinderella](/en/cards/cinderella), [Death](/en/cards/death), [Mirror Mirror](/en/cards/mirror-mirror), [Red](/en/cards/red), [Winnie-the-Pooh](/en/cards/winnie-the-pooh) and [Wizard of Oz](/en/cards/wizard-of-oz). Their pages keep the last known data, which is not verified in the game. Dr. Frank was one of them until the patch of 4 November 2026 brought him into the game. In its AMAs the team has described a full launch with the complete roster of Legendary cards: the dates we know are in the [roadmap](/en/guides/roadmap-and-dates).
+Our database also keeps seven Legendaries that are no longer in the game: [Alice](/en/cards/alice), [Cinderella](/en/cards/cinderella), [Death](/en/cards/death), [Mirror Mirror](/en/cards/mirror-mirror), [Red](/en/cards/red), [Winnie-the-Pooh](/en/cards/winnie-the-pooh) and [Wizard of Oz](/en/cards/wizard-of-oz). Their pages keep the last known data, which is not verified in the game. Dr. Frank was one of them until the patch of 4 November 2026, Beowulf until update 0.9 of 8 December 2026. In its AMAs the team has described a full launch with the complete roster of Legendary cards: the dates we know are in the [roadmap](/en/guides/roadmap-and-dates).
 
 ## Where the numbers come from {#sources}
 
-- **Cards:** the OriginsMeta [card database](/en/cards): costs, stats and texts of the playable cards checked one by one in the game on 25 November 2026, in all the languages of the site. The stats are those of the patch of 17 November 2026.
+- **Cards:** the OriginsMeta [card database](/en/cards): costs, stats and texts of the playable cards checked one by one in the game on 8 December 2026, in all the languages of the site. The stats are those of the patch of 17 November 2026.
 - **Patches:** the official patch notes on Steam, card by card in [MetaShifting](/en/metashifting).
 - **Decks:** the 20 decks published on OriginsMeta from 15 September to 20:00 CEST on 25 September 2026 ([all the Origins TCG decks](/en/decks)); the count after that is on [Most played](/en/tier-list/most-played).
 
@@ -360,7 +375,7 @@ We will update this guide whenever a patch changes a Legendary or a new one arri
     metaTitle: "Origins TCG ranked: Grandmaster, season 1 and VP",
     excerpt: "Ranked in Origins TCG, in Early Access since 27 October 2026: the Grandmaster Division and its world leaderboard, season 1, rewards and Victory Points.",
     readTime: 5,
-    updated: "2026-11-27",
+    updated: "2026-12-09",
     image: "/media/keyart-puss-in-boots.webp",
     faq: [
       { q: "When did ranked open in Origins TCG?", a: "On 15 October 2026, with the update Koin Games called \"Ranked is here!\" on Steam, four days before Steam Next Fest; on 21 September the team had said it would arrive with the start of the festival. Since 27 October 2026 ranked has been played in the Early Access version of the game, update 0.8." },
@@ -404,7 +419,7 @@ In the closed playtest, according to players on the Steam forum on 14 September 
 
 - **Origins TCG** is free on [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) in Early Access since 27 October 2026, and ranked is in it. The demo is over and its progress has moved to Early Access: Koin's studio head wrote on the official Discord that it can be uninstalled.
 - **The closed playtest**, which had ranked from August, closed on 15 October 2026.
-- To prepare decks: the [deck builder](/en/deck-builder) and [all the Origins TCG decks](/en/decks) published by the community, each with the game code (KGBLDC…) to paste into Origins. The [12 Legendaries](/en/guides/origins-tcg-legendaries) that lead them are described one by one in our guide.
+- To prepare decks: the [deck builder](/en/deck-builder) and [all the Origins TCG decks](/en/decks) published by the community, each with the game code (KGBLDC…) to paste into Origins. The [13 Legendaries](/en/guides/origins-tcg-legendaries) that lead them are described one by one in our guide.
 - For tournaments played with three decks in Conquest, like the Crimson Cup that CoachCrono won on 25 October 2026: [how to build the three decks](/en/guides/origins-tcg-conquest).
 
 ## What OriginsMeta will do with ranked {#originsmeta}
@@ -431,7 +446,7 @@ Koin Games' official posts on Steam: [patch 0.6.1](https://store.steampowered.co
     metaTitle: "Conquest in Origins TCG: building your three decks",
     excerpt: "How to build a Conquest line-up for Origins TCG: how unique cards are counted, the deck builder check and real community decks that pass the rule.",
     readTime: 7,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/keyart-goldi.webp",
     faq: [
       { q: "How do I count the cards two Conquest decks share?", a: "Take the 13 different cards of each deck, the Legendary and the twelve base cards, each counted once whatever its copies: the unique cards between the two decks are 13 minus the cards they share. With a minimum of 8 unique cards, two decks can share at most 5. It is OriginsMeta's reading, since Koin Games has not spelled out how the count works; the rule itself is in our article on the Crimson Cup rules." },
@@ -485,7 +500,7 @@ If Koin counts differently, for example copy by copy, the numbers change: we wil
 4. The **"Conquest check"** box shows, for each pair, how many unique cards differ: green with ✓ from the minimum up, red with ✗ below it. Hovering a number lists the shared cards. The minimum is 8, the Crimson Cup value, and you can change it (Big Bob's Playtest Battle asked for 9). The check also flags two decks with the same Legendary.
 5. When the three decks are legal and far enough apart, the box says **OK ✓**. Copy each deck with "Copy game code" and paste it into Origins.
 
-The builder saves the three decks in your browser as you go. [Tournaments](/en/tournaments) created on OriginsMeta can use Conquest too, with 2 to 4 decks per player and a minimum chosen by the organiser, and each tournament's builder applies those rules. The Legendaries to choose from are all in [our guide to the 12 Legendaries](/en/guides/origins-tcg-legendaries).
+The builder saves the three decks in your browser as you go. [Tournaments](/en/tournaments) created on OriginsMeta can use Conquest too, with 2 to 4 decks per player and a minimum chosen by the organiser, and each tournament's builder applies those rules. The Legendaries to choose from are all in [our guide to the 13 Legendaries](/en/guides/origins-tcg-legendaries).
 
 The Crimson Cup was the tournament of Steam Next Fest, and ranked had opened a few days before, on 15 October: everything about the festival is in our [Steam Next Fest guide](/en/guides/steam-next-fest-2026), and [how ranked works today](/en/guides/origins-tcg-ranked), in Early Access since 27 October 2026, in its own guide.
 
@@ -544,7 +559,7 @@ Koin Games' posts on Steam of [25 August](https://store.steampowered.com/news/ap
     metaTitle: "Origins TCG locations explained",
     excerpt: "Locations are the third player at the table: they double damage, change costs and move your characters. How they work, which ones decide games, and how to build with them in mind.",
     readTime: 7,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
       { q: "How many locations are there in Origins TCG?", a: "OriginsMeta has recorded 44 so far, not yet checked one by one in the game. The official Steam page speaks of a pool of more than one hundred rotating locations." },
@@ -574,13 +589,13 @@ Since [patch 0.7](/en/news/patch-0-7) of 29 September 2026 every location has a 
 On our list the locations are grouped by what they do to the game, and the groups are worth knowing because they ask for different answers.
 
 - **Damage.** Amplifying Amphitheatre doubles all damage there, Burnturn Arena chips every character after combat, Soul Artillery hits both barriers whenever something dies. Small bodies stop being safe.
-- **Mana and costs.** Gold Spinning Wheel takes one off everything, Castle in the Clouds only off cards that cost seven or more, Treasurer's Office adds one, Mana Battery lets you keep what you did not spend. These decide who gets ahead on tempo.
+- **Mana and costs.** Gold Spinning Wheel takes one off spells, Castle in the Clouds only off cards that cost seven or more, Treasurer's Office adds one, Mana Battery lets you keep what you did not spend. These decide who gets ahead on tempo.
 - **Draw and discard.** The Sultan's Court gives a card each round that you must spend, Knowledge Vault rewards whoever fills the lane first, Junkyard takes one from both players, Nostradamus' Call destroys both decks at the start of round six.
-- **Movement.** Conveyor Belt slides everyone right after combat, Ballroom sends a random character back to hand, Open Meadow grants Move.
+- **Movement.** Conveyor Belt slides everyone right after combat, Ballroom sends a random character back to hand, Open Meadow grants Move, Wonderland makes the characters there Movable.
 - **Summons and copies.** Cloning Lab fills your spaces with copies of what you just played, Reflecting Pool copies it in another location, Sherwood Forest keeps producing [Merry Men](/en/cards/merry-man), Hundred Acre Woods puts a [Christopher Robin](/en/cards/christopher-robin) on both sides.
 - **Granted keywords.** Stomping Grounds gives Trample, The Colosseum Double Attack, Windmill Ridge Defender, Poison Grounds gives Deathtouch to Evil characters, Blessed Grounds gives Shield to Good ones.
-- **Abilities.** Mirror Dimension repeats On Reveal, Burial Grounds repeats On Death, Anti-Magic Vault strips abilities entirely, Wonderland reverses the attack order.
-- **Destruction and barriers.** The Gallows destroys the enemy across from anything that lands there, The Hill kills everything tied for the lowest power after combat, Wall of Dumpty eats the first character you play, Broken Gate makes barriers come back with 10 health instead of 40.
+- **Abilities.** Mirror Dimension repeats On Reveal, Burial Grounds repeats On Death, Anti-Magic Vault strips abilities entirely.
+- **Destruction and barriers.** The Gallows destroys a random enemy there whenever an ally lands, The Hill kills everything after combat except the characters with the highest power, Wall of Dumpty eats the first character you play, Broken Gate makes barriers come back with 10 health instead of 40.
 
 ## The locations that decide games
 
@@ -588,7 +603,7 @@ A few of them are worth recognising the moment they turn up, because they change
 
 - **Cloning Lab.** Whatever you play there gets copied into your free spaces in that lane. A cheap body with a good On Reveal becomes three, and the lane is decided in one turn.
 - **Mirror Dimension.** Every On Reveal happens twice. It does for a whole lane what [Mulan](/en/cards/mulan) does for a deck, and it stacks with her.
-- **The Gallows.** Anything that enters play there destroys the enemy across from it. It turns your cheapest character into removal, and it punishes whoever commits first.
+- **The Gallows.** Anything that enters play there destroys a random enemy in that location. It turns your cheapest character into removal, and it punishes whoever commits first.
 - **Anti-Magic Vault.** Characters lose all abilities. A deck built on triggers has nothing to do there; a deck of plain bodies is suddenly at home.
 - **Amplifying Amphitheatre.** All damage doubled, both ways. A Trample finisher like [Ellen Trechend](/en/cards/ellen-trechend) ends the game through the barrier; so does theirs.
 - **Nostradamus' Call.** Both decks are destroyed at the start of round six. Whatever your plan is, it has to be done by round five.
@@ -600,9 +615,11 @@ You cannot choose the board, but you can build a deck that is rarely helpless on
 1. **Do not put everything on one trigger.** A deck that only works through On Reveal is a deck that loses a lane to Anti-Magic Vault. Keep a few cards that are good as plain bodies.
 2. **Keep a reach card.** Locations that hit barriers (Overloaded Circuit, "Human" Cannon, Soul Artillery) reward decks that can finish a lane from a distance instead of grinding it.
 3. **Cheap characters gain the most.** Every location that grants a keyword or copies a body pays more on a two-drop than on a seven-drop: the location is doing the expensive part.
-4. **Watch the lanes that punish committing.** The Hill, Wall of Dumpty and The Gallows all punish the player who fills a lane first. Against an unknown board, the second card into a lane is often safer than the first.
+4. **Watch the lanes that punish committing.** Wall of Dumpty and The Gallows both punish the player who fills a lane first. Against an unknown board, the second card into a lane is often safer than the first.
 
 ## What we still want to check
+
+The effects changed by [update 0.9](/en/news/patch-notes-0-9) of 8 December 2026 are up to date in this guide; its 20 new locations are not in our list yet. Since 0.9, Training Dojo is out of the ranked and tournament pools.
 
 This list holds the 44 locations recorded so far. We have not yet gone through the locations one by one inside the game, as we did with the 122 cards on 22 September 2026: when we do, the [locations page](/en/locations) will say so, with the date and the count.
 `,
@@ -711,7 +728,7 @@ The deck page lists two: **a good curve is often essential**, and **you can run 
     metaTitle: "King Arthur deck guide: King of Value Trade",
     excerpt: "Game plan, mulligan and round-by-round play for King of Value Trade, the King Arthur midrange deck built to win every trade two cards for one.",
     readTime: 6,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/cards/cover/king-arthur.webp",
     faq: [
       { q: "What is a value trade in Origins TCG?", a: "Making one of your cards answer two of the opponent's, or trading a cheap card for an expensive one. This deck is built around that idea: Shield, First Strike and buffs make your characters survive the fight they win." },
@@ -742,7 +759,7 @@ Twenty-five cards: the Legendary plus twelve cards played as two copies each.
 | [Cowardly Lion](/en/cards/cowardly-lion) | 3 | 2/5 with Defender |
 | [Ali Baba](/en/cards/ali-baba) | 3 | 2/3; draws a card whenever it damages an opponent's barrier |
 | [Spellbook](/en/cards/spellbook) | 4 | Spell: from now on, a random spell in hand each round, discarded before combat |
-| [Lancelot](/en/cards/lancelot) | 4 | 4/4; every Good character you play in its location gets +2⚔️/+2❤️ |
+| [Lancelot](/en/cards/lancelot) | 4 | 4/4; every Good ally that enters play in its location gets +2⚔️/+2❤️ |
 | [Fairy Godmother](/en/cards/fairy-godmother) | 5 | 3/3; On Reveal gives another ally +3⚔️/+3❤️ |
 | [Boitata](/en/cards/boitata) | 5 | 5/5; spell and ability damage aimed at your barriers hits the opponent's barrier there instead |
 
@@ -754,7 +771,7 @@ Three keywords do the work.
 
 - **Shield** absorbs the first damage. King Arthur gives it to all your Good characters at once, and [Shield Maiden](/en/cards/shield-maiden) brings her own: a 3/1 with Shield trades with a 3/3 and stays on the board.
 - **First Strike** on [Musketeer](/en/cards/musketeer) means the enemy takes the damage before it can answer: two mana that remove a bigger body.
-- **The buffs** of [Lancelot](/en/cards/lancelot) and [Fairy Godmother](/en/cards/fairy-godmother) turn an even fight into a one-sided one. Lancelot buffs every Good character played in his location, so he rewards you for keeping the lane going instead of spreading thin.
+- **The buffs** of [Lancelot](/en/cards/lancelot) and [Fairy Godmother](/en/cards/fairy-godmother) turn an even fight into a one-sided one. Lancelot buffs every Good ally that enters play in his location, summoned ones included since [update 0.9](/en/news/patch-notes-0-9), so he rewards you for keeping the lane going instead of spreading thin.
 
 [Ali Baba](/en/cards/ali-baba) is the engine: every time it damages a barrier you draw. [Shahrazad](/en/cards/shahrazad) is the other half of the same idea — she heals one damage from your barrier in her location each time a card enters your hand, so drawing keeps you alive as well as ahead.
 
@@ -1274,7 +1291,7 @@ The deck is tagged for the ladder only, but it fits a Conquest line-up: a differ
     title: "Origins TCG explained in five minutes",
     excerpt: "What Origins TCG is, how a match works across three lanes with simultaneous turns, what free-to-compete means and how to play it free on Steam today.",
     readTime: 6,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
       { q: "What is Origins TCG?", a: "A digital trading card game by Koin Games, a studio based in Tampa, Florida and founded in 2021. Its cast is made of public-domain legends — Robin Hood, Mulan, the Queen of Hearts, Dracula and many more — reimagined in one original world." },
@@ -1295,7 +1312,7 @@ The pitch is **free-to-compete**: every card you need to play competitively is e
 - **Simultaneous turns.** Both players act at the same time, so there is no waiting. A match lasts about seven minutes.
 - **Cards attack.** Unlike pure "lane counting" games, units fight each other: Power is what you hit for, Health is what you can take.
 - **Keywords.** The game uses On Reveal (triggers when the card is played), On Death, First Strike, Double Attack and Deathtouch, among others.
-- **One Legendary leads the deck.** Decks are 25 cards and every deck is built around a Legendary card with a signature ability: Mulan repeats your allies' On Reveal abilities, the Queen of Hearts repeats their On Death abilities. Twelve Legendaries are playable: [all 12 Legendaries, card by card](/en/guides/origins-tcg-legendaries).
+- **One Legendary leads the deck.** Decks are 25 cards and every deck is built around a Legendary card with a signature ability: Mulan repeats your allies' On Reveal abilities, the Queen of Hearts repeats their On Death abilities. Thirteen Legendaries are playable: [all 13 Legendaries, card by card](/en/guides/origins-tcg-legendaries).
 
 ## Modes
 
@@ -1319,7 +1336,7 @@ Origins TCG has been in Early Access on Steam since 27 October 2026, with update
     metaTitle: "Origins TCG roadmap and release dates",
     excerpt: "Every confirmed Origins TCG date, from the first Steam post to the demo, the Crimson Cup and Early Access on 27 October 2026, plus what comes next.",
     readTime: 4,
-    updated: "2026-11-25",
+    updated: "2026-12-09",
     image: "/media/art-the-club.webp",
     faq: [
       { q: "When did Origins TCG launch on Steam?", a: "In Early Access on 27 October 2026, with update 0.8, as a free-to-play game. Koin Games aims to leave Early Access with version 1.0 \"roughly\" on 17 March 2027, according to the Steam page: a date that may change." },
@@ -1373,7 +1390,7 @@ Origins TCG has been in Early Access on Steam since 27 October 2026, with update
 - **Now.** Origins TCG is free on Steam in Early Access, and the Kickstarter for the Alpha Edition, whose date Koin Games' CEO gave on 17 September, is running: everything about it in our [Kickstarter guide](/en/guides/origins-tcg-kickstarter).
 - **28–29 November 2026.** The Harvest Bowl, Koin Games' November tournament for Early Access: two double-elimination qualifiers of 512 players on Saturday and the final day for the best 128 on Sunday, with one deck plus a 3-card sideboard, played on OriginsMeta. Schedule, rules and sign-up are on [our Harvest Bowl page](/en/events/harvest-bowl).
 - **2 December 2026.** Season 2 starts: demo and mission rewards are removed, ranked rewards can no longer be earned and Van Helsing rotates out, according to [Koin's guide to collecting](/en/news/origins-tcg-collecting-guide-season-2). The Kickstarter closes the same day.
-- **8 December 2026.** Update 0.9, the first big update: Collector Pass, Prestige, capsules, new locations and titles. Koin moved it from 3 December so that every Kickstarter backer starts on day one ([State of Origins](/en/news/state-of-origins-november-2026)). From December, Koin's tournaments run on its own website with no player cap. One season follows to mid-January and one from mid-January to February.
+- **8 December 2026.** [Update 0.9](/en/news/patch-notes-0-9), the first big update: 12 new cards with the Legendary Beowulf, 20 new locations, Collector Pass, Prestige and Marketplace. Koin moved it from 3 December so that every Kickstarter backer starts on day one ([State of Origins](/en/news/state-of-origins-november-2026)). From December, Koin's tournaments run on its own website with no player cap. One season follows to mid-January and one from mid-January to February.
 - **February 2027.** The full Myths and Legends set, about 218 cards, with all the Kickstarter rewards; the standard edition reaches shops.
 - **End of Early Access.** The Myths and Legends Open, for those who qualify through the monthly tournaments.
 - **Around 17 March 2027.** Version 1.0: the Steam page says Koin aims to leave Early Access "roughly March 17th, 2027", a date that may change.
@@ -1792,34 +1809,35 @@ const it: Record<GuideSlug, Guide> = {
   "origins-tcg-legendaries": {
     slug: "origins-tcg-legendaries",
     category: "game",
-    tags: { cards: ["dorothy", "dracula", "mulan", "queen-of-hearts", "van-helsing", "wicked-stepmother", "dr-frank", "merlin", "king-arthur", "legion-of-the-dead", "three-not-so-little-pigs", "robin-hood"] },
-    title: "Le 12 Leggendarie di Origins TCG: carte, statistiche, patch e mazzi",
-    metaTitle: "Le Leggendarie di Origins TCG: tutte e 12 e i mazzi",
-    excerpt: "Le 12 Leggendarie giocabili di Origins TCG: costo, statistiche, testo ufficiale, carte generate, modifiche delle patch e mazzi che le usano.",
+    tags: { cards: ["beowulf", "dorothy", "dracula", "mulan", "queen-of-hearts", "van-helsing", "wicked-stepmother", "dr-frank", "merlin", "king-arthur", "legion-of-the-dead", "three-not-so-little-pigs", "robin-hood"] },
+    title: "Le 13 Leggendarie di Origins TCG: carte, statistiche, patch e mazzi",
+    metaTitle: "Le Leggendarie di Origins TCG: tutte e 13 e i mazzi",
+    excerpt: "Le 13 Leggendarie giocabili di Origins TCG: costo, statistiche, testo ufficiale, carte generate, modifiche delle patch e mazzi che le usano.",
     readTime: 9,
-    updated: "2026-11-25",
+    updated: "2026-12-09",
     image: "/media/keyart-king-arthur.webp",
     faq: [
-      { q: "Quante Leggendarie ci sono in Origins TCG?", a: "Dodici giocabili: Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs e Robin Hood, tutte verificate nel gioco il 25 novembre 2026. Dr. Frank è entrato nel gioco con la patch del 4 novembre 2026. Il database di OriginsMeta ne conserva altre otto che non sono più nel gioco." },
+      { q: "Quante Leggendarie ci sono in Origins TCG?", a: "Tredici giocabili: Beowulf, Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs e Robin Hood, tutte verificate nel gioco l'8 dicembre 2026. Dr. Frank è entrato nel gioco con la patch del 4 novembre 2026, Beowulf con l'aggiornamento 0.9 dell'8 dicembre 2026. Il database di OriginsMeta ne conserva altre sette che non sono più nel gioco." },
       { q: "Quante Leggendarie può avere un mazzo?", a: "Una. Un mazzo è una Leggendaria più dodici carte base giocate in due copie ciascuna, 25 carte in tutto. Nel Conquest si porta più di un mazzo: a Big Bob's Playtest Battle ognuno doveva avere una Leggendaria diversa; gli annunci della Crimson Cup non lo dicono, e il nostro deck builder segnala due mazzi con la stessa." },
       { q: "Qual è la Leggendaria nel maggior numero di mazzi?", a: "Al 25 settembre 2026 Three Not So Little Pigs, che guida 4 dei 20 mazzi pubblicati su OriginsMeta; Van Helsing ne guida 3 e Wicked Stepmother nessuno. È una misura di popolarità sul sito, non di forza, e il conteggio aggiornato è nella pagina Le più giocate della tier list." },
-      { q: "Esiste una Leggendaria magia?", a: "Sì, una sola fra le Leggendarie giocabili: Legion of the Dead, una magia da 7 mana che riempie il tuo tabellone di Zombie 2/2." },
+      { q: "Esiste una Leggendaria magia?", a: "Sì, una sola fra le Leggendarie giocabili: Legion of the Dead, una magia da 7 mana che riempie il tuo campo di Zombie 2/2." },
     ],
     body: `
 ## In breve {#in-breve}
 
-- In Origins TCG, gratuito su Steam in Accesso anticipato dal 27 ottobre 2026, si giocano **dodici Leggendarie**: sei costano 4 mana, due 5, tre 7 e una 8. La dodicesima, Dr. Frank, è entrata nel gioco con la [patch del 4 novembre 2026](/it/news/balance-patch-1104-cyber-queen) e costa 5 dalla [patch del 17 novembre 2026](/it/news/balance-patch-1117-sherwood-forest).
-- Undici sono unità e una è una magia, Legion of the Dead. Cinque sono Good, quattro Evil e tre Neutral.
+- In Origins TCG, gratuito su Steam in Accesso anticipato dal 27 ottobre 2026, si giocano **tredici Leggendarie**: sette costano 4 mana, due 5, tre 7 e una 8. La dodicesima, Dr. Frank, è entrata nel gioco con la [patch del 4 novembre 2026](/it/news/balance-patch-1104-cyber-queen) e costa 5 dalla [patch del 17 novembre 2026](/it/news/balance-patch-1117-sherwood-forest). La tredicesima, Beowulf, è arrivata con l'[aggiornamento 0.9](/it/news/patch-notes-0-9) dell'8 dicembre 2026.
+- Dodici sono unità e una è una magia, Legion of the Dead. Sei sono Good, quattro Evil e tre Neutral.
 - Quattro generano altre carte con il loro testo: Dracula, Van Helsing, Legion of the Dead e Three Not So Little Pigs.
 - Delle undici nel gioco prima di novembre, sette sono cambiate nelle patch di bilanciamento fra agosto e il 21 settembre 2026; Dracula, Van Helsing, Legion of the Dead e Robin Hood no. La [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026 non ne ha ribilanciata nessuna, e la patch del 4 novembre 2026 ha fatto di Dorothy una 3/3.
 - I 20 mazzi pubblicati su OriginsMeta entro le 20:00 del 25 settembre 2026 usano dieci delle undici Leggendarie allora nel gioco: Three Not So Little Pigs ne guida quattro, Van Helsing tre, Wicked Stepmother nessuno. Sei Leggendarie hanno una guida di OriginsMeta a uno dei loro mazzi.
 
 Qui sotto le Leggendarie sono in ordine di costo e, a parità di costo, in ordine alfabetico. La guida descrive che cosa fa ogni carta, non quanto è forte: per quello c'è la nostra [tier list di Origins TCG](/it/tier-list), che il 9 novembre 2026 ha classificato le Leggendarie dai [win rate di Analytics](/it/analytics) e dalla Crimson Cup, come spiega [l'articolo sulla tier list](/it/news/origins-tcg-tier-list-legendaries-november-2026). I win rate si muovono con la [classificata](/it/guides/origins-tcg-ranked) e a ogni patch.
 
-## Le 12 Leggendarie in una tabella {#tabella}
+## Le 13 Leggendarie in una tabella {#tabella}
 
 | Leggendaria | Costo | Potenza/Salute | Allineamento | Mazzi |
 | --- | --- | --- | --- | --- |
+| [Beowulf](/it/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/it/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/it/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/it/cards/mulan) | 4 | 2/4 | Good | 1 |
@@ -1833,7 +1851,7 @@ Qui sotto le Leggendarie sono in ordine di costo e, a parità di costo, in ordin
 | [Three Not So Little Pigs](/it/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/it/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-L'ultima colonna conta i mazzi che ogni Leggendaria guida fra i 20 pubblicati su OriginsMeta dal 15 settembre alle 20:00 del 25 settembre 2026, quando Dr. Frank non era ancora nel gioco. Misura la popolarità sul sito, non la forza né il win rate; il conteggio aggiornato è in [Le più giocate](/it/tier-list/most-played).
+L'ultima colonna conta i mazzi che ogni Leggendaria guida fra i 20 pubblicati su OriginsMeta dal 15 settembre alle 20:00 del 25 settembre 2026, quando Dr. Frank e Beowulf non erano ancora nel gioco. Misura la popolarità sul sito, non la forza né il win rate; il conteggio aggiornato è in [Le più giocate](/it/tier-list/most-played).
 
 ## Che cosa fa la Leggendaria in un mazzo {#nel-mazzo}
 
@@ -1841,7 +1859,21 @@ L'ultima colonna conta i mazzi che ogni Leggendaria guida fra i 20 pubblicati su
 - **L'avversario la vede.** La patch 0.6.1 del playtest chiuso (14 agosto 2026) ha aggiunto l'anteprima della Leggendaria avversaria durante il mulligan, secondo le [patch notes ufficiali](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **Nel Conquest dà il nome al mazzo.** Alla Crimson Cup ogni giocatore porta tre mazzi, e quando si banna un mazzo dell'avversario se ne vede solo la Leggendaria ([regole della Crimson Cup](/it/news/crimson-cup-format-check-in)). Gli annunci non dicono se le tre Leggendarie devono essere diverse; a Big Bob's Playtest Battle dovevano esserlo. Come mettere insieme i tre mazzi: la nostra [guida al Conquest](/it/guides/origins-tcg-conquest).
 
-I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel gioco in italiano. Costi e statistiche sono stati verificati carta per carta il 25 novembre 2026; le modifiche successive vengono dalle patch notes. Le saghe e le note sulle leggende sono di OriginsMeta. Le patch sono quelle seguite nel [MetaShifting](/it/metashifting): gli aggiornamenti 0.6.1, 0.6.2 e 0.6.3 del playtest (agosto 2026), la patch della demo del 21 settembre 2026, la patch 0.7 del 29 settembre 2026, che non ha ribilanciato nessuna Leggendaria, la patch del 4 novembre 2026, che ha fatto di Dorothy una 3/3 e ha portato Dr. Frank, e la patch del 17 novembre 2026, che ha fatto costare Dr. Frank 1 in meno; le patch notes della 0.8 del 27 ottobre 2026, la prima dell'Accesso anticipato, non citano modifiche alle carte. Il potere leggendario di ognuna, come lo mostra il gioco, è nella sua scheda.
+I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel gioco in italiano. Costi e statistiche sono stati verificati carta per carta l'8 dicembre 2026; le modifiche successive vengono dalle patch notes. Le saghe e le note sulle leggende sono di OriginsMeta. Le patch sono quelle seguite nel [MetaShifting](/it/metashifting): gli aggiornamenti 0.6.1, 0.6.2 e 0.6.3 del playtest (agosto 2026), la patch della demo del 21 settembre 2026, la patch 0.7 del 29 settembre 2026, che non ha ribilanciato nessuna Leggendaria, la patch del 4 novembre 2026, che ha fatto di Dorothy una 3/3 e ha portato Dr. Frank, la patch del 17 novembre 2026, che ha fatto costare Dr. Frank 1 in meno, e l'aggiornamento 0.9 dell'8 dicembre 2026, che ha portato Beowulf; le patch notes della 0.8 del 27 ottobre 2026, la prima dell'Accesso anticipato, non citano modifiche alle carte. Il potere leggendario di ognuna, come lo mostra il gioco, è nella sua scheda.
+
+## Beowulf {#beowulf}
+
+**4 mana · 2/5 · unità · Good** · Saga: Miti e folclore
+
+> Quando sopravvivo a un danno, ottengo +2⚔️ e infliggo 2 danni alla barriera avversaria qui.
+
+- **La Leggendaria più nuova.** È entrato nel gioco con l'[aggiornamento 0.9](/it/news/patch-notes-0-9) dell'8 dicembre 2026, insieme ad altre undici carte.
+- **La leggenda.** L'eroe geata del poema epico anglosassone che uccide Grendel a mani nude.
+- **Il suo potere leggendario.** Ti aggiunge [Dragon's Breath](/it/cards/dragons-breath) alla mano a inizio partita: una magia da 1 mana che infligge 1 danno a un alleato, e quell'alleato infligge danni pari al suo ⚔️ al nemico di fronte.
+- **Patch.** Nessuna modifica da quando è nel gioco.
+- **Mazzi su OriginsMeta al 25 settembre 2026.** Nessuno: non era ancora nel gioco. I mazzi che lo usano adesso sono contati in [Le più giocate](/it/tier-list/most-played).
+- **Guida.** Non ancora: [mandaci la tua](/it/guides/submit).
+- **Scheda.** [Beowulf, carta Leggendaria: statistiche e testo](/it/cards/beowulf).
 
 ## Dorothy {#dorothy}
 
@@ -1863,7 +1895,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Quando scarti, torno dal tuo cimitero in mano.
 >
-> Alla rivelazione: Evoca Brides of Dracula [2⚔️/2❤️] su uno spazio casuale qui.
+> Alla Rivelazione: Evoca Brides of Dracula [2⚔️/2❤️] su uno spazio casuale qui.
 
 - **La leggenda.** Il conte transilvano del romanzo di Bram Stoker del 1897.
 - **Carte che genera.** [Brides of Dracula](/it/cards/brides-of-dracula), una 2/2 che, secondo il suo testo, ogni volta che scarti una carta infligge 1 danno alla barriera avversaria nel suo luogo e ottiene +1❤️ (carta generata: testo non verificato nel gioco).
@@ -1878,10 +1910,10 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Doppio attacco
 >
-> Quando avviene un'abilità Alla rivelazione di un alleato, ripetila.
+> Quando avviene un'abilità Alla Rivelazione di un alleato, ripetila.
 
 - **La leggenda.** La guerriera che prende il posto del padre nell'esercito, da una ballata cinese del VI secolo.
-- **Patch.** Patch 0.6.2: statistiche invariate, ottiene Doppio attacco oltre a ripetere le abilità Alla rivelazione degli alleati ([patch notes](/it/news/patch-0-6-2)).
+- **Patch.** Patch 0.6.2: statistiche invariate, ottiene Doppio attacco oltre a ripetere le abilità Alla Rivelazione degli alleati ([patch notes](/it/news/patch-0-6-2)). L'aggiornamento 0.9 ha cambiato [Reflection](/it/cards/reflection), la carta che il suo potere leggendario ti aggiunge alla mano ([patch notes](/it/news/patch-notes-0-9)).
 - **Mazzi su OriginsMeta al 25 settembre 2026.** Uno: [On Reveal Mid Range](/it/decks/community/on-reveal-mid-range-772e).
 - **Guida.** [Guida al mazzo di Mulan: On Reveal Mid Range](/it/guides/on-reveal-midrange-guide).
 - **Scheda.** [Mulan, carta Leggendaria: statistiche e testo](/it/cards/mulan).
@@ -1892,10 +1924,10 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Primo colpo
 >
-> Quando avviene un'abilità Alla morte di un alleato, ripetila.
+> Quando avviene un'abilità Alla Morte di un alleato, ripetila.
 
 - **La leggenda.** La furiosa sovrana del Paese delle Meraviglie, la cui risposta a tutto è "Tagliategli la testa!".
-- **Patch.** Patch 0.6.2: da 5 mana 3/5 a 4 mana 3/3, e ottiene Primo colpo oltre a ripetere le abilità Alla morte degli alleati ([patch notes](/it/news/patch-0-6-2)).
+- **Patch.** Patch 0.6.2: da 5 mana 3/5 a 4 mana 3/3, e ottiene Primo colpo oltre a ripetere le abilità Alla Morte degli alleati ([patch notes](/it/news/patch-0-6-2)).
 - **Mazzi su OriginsMeta al 25 settembre 2026.** Due: [Qoh](/it/decks/community/qoh-f876) e [Just f\\*\\*\\*in em](/it/decks/community/just-f-in-em-bdf2).
 - **Guida.** Non ancora: [mandaci la tua](/it/guides/submit).
 - **Scheda.** [Queen of Hearts, carta Leggendaria: statistiche e testo](/it/cards/queen-of-hearts).
@@ -1919,7 +1951,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Tocco letale
 >
-> Alla rivelazione: Dai Tocco letale ai tuoi personaggi Malvagi.
+> Alla Rivelazione: Dai Tocco letale ai tuoi personaggi Malvagi.
 
 - **La leggenda.** La matrigna crudele delle fiabe, dalla casa di Cenerentola alla corte di Biancaneve.
 - **Patch.** Patch della demo del 21 settembre 2026: Potenza da 3 a 4 ([patch notes](/it/news/demo-patch-notes-0921)).
@@ -1933,7 +1965,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Prima del combattimento, evoca un personaggio casuale dal tuo cimitero su uno spazio casuale.
 
-- **La Leggendaria più nuova.** È entrato nel gioco con la [patch del 4 novembre 2026](/it/news/balance-patch-1104-cyber-queen) come Leggendaria del mazzo Relentless di Cyber Queen, il boss n. 11, insieme ad altre sette carte ([le otto carte di Dr. Frank](/it/news/dr-frank-boss-new-cards)). Il testo è quello letto nel gioco il 25 novembre 2026.
+- **Nel gioco da novembre.** È entrato nel gioco con la [patch del 4 novembre 2026](/it/news/balance-patch-1104-cyber-queen) come Leggendaria del mazzo Relentless di Cyber Queen, il boss n. 11, insieme ad altre sette carte ([le otto carte di Dr. Frank](/it/news/dr-frank-boss-new-cards)). Il testo è quello letto nel gioco l'8 dicembre 2026.
 - **La leggenda.** Victor Frankenstein, lo studente che assemblò una creatura vivente nel romanzo di Mary Shelley del 1818.
 - **Le carte del suo mazzo.** [It's Alive](/it/cards/its-alive), una magia da 3 mana che fa la stessa cosa una volta, e le due carte con Rinascita, [Frank's Monster](/it/cards/franks-monster) e [Franken Bride](/it/cards/franken-bride). Il suo potere leggendario ti aggiunge It's Alive! alla mano a inizio partita.
 - **Patch.** Patch del 17 novembre 2026: mana da 6 a 5 ([patch notes](/it/news/balance-patch-1117-sherwood-forest)).
@@ -1959,7 +1991,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Scudo
 >
-> Alla rivelazione: Dai Scudo ai tuoi personaggi Buoni.
+> Alla Rivelazione: Dai Scudo ai tuoi personaggi Buoni.
 
 - **La leggenda.** Il re di Britannia che estrasse la spada dalla roccia e riunì la Tavola Rotonda.
 - **Patch.** Patch 0.6.3: da 5/5 a 7/7 ([patch notes](/it/news/patch-0-6-3)).
@@ -1971,7 +2003,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 **7 mana · magia · Neutral** · Saga: Horror gotico
 
-> Riempi il tuo tabellone di Zombie [2⚔️/2❤️].
+> Riempi il tuo campo di Zombie [2⚔️/2❤️].
 
 - **L'unica Leggendaria magia** del gioco.
 - **La leggenda.** Un esercito di morti risorti, l'ultimo argomento del negromante.
@@ -1987,7 +2019,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Travolgere
 >
-> Alla rivelazione: Evoca un Not So Little Pig [3⚔️/3❤️] con Travolgere su uno spazio casuale di ogni altro luogo.
+> Alla Rivelazione: Evoca un Not So Little Pig [3⚔️/3❤️] con Travolgere su uno spazio casuale di ogni altro luogo.
 
 - **La leggenda.** I tre porcellini di paglia, legno e mattoni, cresciuti e non più così facili da soffiare via.
 - **Carte che genera.** [Not So Little Pig](/it/cards/not-so-little-pig), un 3/3 con Travolgere, uno in ciascuno degli altri due luoghi.
@@ -2002,7 +2034,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 > Tiro di precisione 3
 >
-> Alla rivelazione: Infliggi 2 danni a tutti i nemici.
+> Alla Rivelazione: Infliggi 2 danni a tutti i nemici.
 
 - **L'unica Leggendaria da 8 mana** del gioco.
 - **La leggenda.** L'arciere fuorilegge della foresta di Sherwood che ruba ai ricchi per dare ai poveri, cantato nelle ballate dal XIV secolo.
@@ -2013,11 +2045,11 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 
 ## Le Leggendarie che non sono più nel gioco {#fuori-dalla-demo}
 
-Il nostro database conserva anche otto Leggendarie che non sono più nel gioco: [Alice](/it/cards/alice), [Beowulf](/it/cards/beowulf), [Cinderella](/it/cards/cinderella), [Death](/it/cards/death), [Mirror Mirror](/it/cards/mirror-mirror), [Red](/it/cards/red), [Winnie-the-Pooh](/it/cards/winnie-the-pooh) e [Wizard of Oz](/it/cards/wizard-of-oz). Le loro schede tengono gli ultimi dati noti, non verificati nel gioco. Dr. Frank era una di loro finché la patch del 4 novembre 2026 non l'ha portato nel gioco. Negli AMA il team ha descritto un lancio completo con tutto l'elenco delle Leggendarie: le date che conosciamo sono nella [roadmap](/it/guides/roadmap-and-dates).
+Il nostro database conserva anche sette Leggendarie che non sono più nel gioco: [Alice](/it/cards/alice), [Cinderella](/it/cards/cinderella), [Death](/it/cards/death), [Mirror Mirror](/it/cards/mirror-mirror), [Red](/it/cards/red), [Winnie-the-Pooh](/it/cards/winnie-the-pooh) e [Wizard of Oz](/it/cards/wizard-of-oz). Le loro schede tengono gli ultimi dati noti, non verificati nel gioco. Dr. Frank era una di loro fino alla patch del 4 novembre 2026, Beowulf fino all'aggiornamento 0.9 dell'8 dicembre 2026. Negli AMA il team ha descritto un lancio completo con tutto l'elenco delle Leggendarie: le date che conosciamo sono nella [roadmap](/it/guides/roadmap-and-dates).
 
 ## Da dove vengono i numeri {#fonti}
 
-- **Carte:** il [database carte](/it/cards) di OriginsMeta: costi, statistiche e testi delle carte giocabili verificati uno per uno nel gioco il 25 novembre 2026, in tutte le lingue del sito. Le statistiche sono quelle della patch del 17 novembre 2026.
+- **Carte:** il [database carte](/it/cards) di OriginsMeta: costi, statistiche e testi delle carte giocabili verificati uno per uno nel gioco l'8 dicembre 2026, in tutte le lingue del sito. Le statistiche sono quelle della patch del 17 novembre 2026.
 - **Patch:** le patch notes ufficiali su Steam, carta per carta nel [MetaShifting](/it/metashifting).
 - **Mazzi:** i 20 mazzi pubblicati su OriginsMeta dal 15 settembre alle 20:00 del 25 settembre 2026 ([tutti i mazzi di Origins TCG](/it/decks)); il conteggio successivo è in [Le più giocate](/it/tier-list/most-played).
 
@@ -2031,7 +2063,7 @@ Aggiorneremo questa guida ogni volta che una patch cambia una Leggendaria o ne a
     metaTitle: "Classificata di Origins TCG: Grandmaster e stagione 1",
     excerpt: "La classificata di Origins TCG, in Accesso anticipato dal 27 ottobre 2026: divisione e classifica Grandmaster, stagione 1, ricompense e Punti Vittoria.",
     readTime: 5,
-    updated: "2026-11-07",
+    updated: "2026-12-09",
     image: "/media/keyart-puss-in-boots.webp",
     faq: [
       { q: "Quando è partita la classificata di Origins TCG?", a: "Il 15 ottobre 2026, con l'aggiornamento che Koin Games ha intitolato \"Ranked is here!\" su Steam, quattro giorni prima dello Steam Next Fest; il 21 settembre il team aveva detto che sarebbe arrivata con l'inizio del festival. Dal 27 ottobre 2026 la classificata si gioca nella versione in Accesso anticipato del gioco, l'aggiornamento 0.8." },
@@ -2075,7 +2107,7 @@ Nel playtest chiuso, secondo i giocatori sul forum di Steam il 14 settembre 2026
 
 - **Origins TCG** è gratuito su [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) in Accesso anticipato dal 27 ottobre 2026, e la classificata è lì. La demo è finita e i suoi progressi sono passati all'Accesso anticipato: sul Discord ufficiale il capo dello studio di Koin ha scritto che si può disinstallare.
 - **Il playtest chiuso**, che aveva la classificata da agosto, ha chiuso il 15 ottobre 2026.
-- Per preparare i mazzi: il [deck builder](/it/deck-builder) e [tutti i mazzi di Origins TCG](/it/decks) pubblicati dalla community, ognuno con il codice del gioco (KGBLDC…) da incollare in Origins. Le [12 Leggendarie](/it/guides/origins-tcg-legendaries) che li guidano sono descritte una per una nella nostra guida.
+- Per preparare i mazzi: il [deck builder](/it/deck-builder) e [tutti i mazzi di Origins TCG](/it/decks) pubblicati dalla community, ognuno con il codice del gioco (KGBLDC…) da incollare in Origins. Le [13 Leggendarie](/it/guides/origins-tcg-legendaries) che li guidano sono descritte una per una nella nostra guida.
 - Per i tornei con tre mazzi in Conquest, come la Crimson Cup vinta da CoachCrono il 25 ottobre 2026: [come costruire i tre mazzi](/it/guides/origins-tcg-conquest).
 
 ## Cosa farà OriginsMeta con la classificata {#originsmeta}
@@ -2102,7 +2134,7 @@ I post ufficiali di Koin Games su Steam: [patch 0.6.1](https://store.steampowere
     metaTitle: "Conquest in Origins TCG: come costruire i tre mazzi",
     excerpt: "Come costruire una formazione Conquest per Origins TCG: come si contano le carte uniche, il controllo del deck builder e mazzi veri che rispettano la regola.",
     readTime: 7,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/keyart-goldi.webp",
     faq: [
       { q: "Come si contano le carte in comune fra due mazzi Conquest?", a: "Si prendono le 13 carte diverse di ogni mazzo, la Leggendaria e le dodici carte base, ognuna contata una volta a prescindere dalle copie: le carte uniche fra i due mazzi sono 13 meno le carte in comune. Con un minimo di 8 carte uniche, due mazzi possono averne in comune al massimo 5. È la lettura di OriginsMeta, perché Koin Games non ha spiegato come si fa il conteggio; la regola è nel nostro articolo sulle regole della Crimson Cup." },
@@ -2156,7 +2188,7 @@ Se Koin conta in un altro modo, per esempio copia per copia, i numeri cambiano: 
 4. Il riquadro **"Controllo Conquest"** mostra, per ogni coppia, quante carte uniche sono diverse: in verde con ✓ dal minimo in su, in rosso con ✗ sotto. Passando il mouse su un numero compaiono le carte in comune. Il minimo è 8, il valore della Crimson Cup, e si può cambiare (Big Bob's Playtest Battle ne chiedeva 9). Il controllo segnala anche due mazzi con la stessa Leggendaria.
 5. Quando i tre mazzi sono legali e abbastanza diversi, il riquadro dice **OK ✓**. Copia ogni mazzo con "Copia codice del gioco" e incollalo in Origins.
 
-Il builder salva i tre mazzi nel browser mentre lavori. Anche i [tornei](/it/tournaments) creati su OriginsMeta possono usare il Conquest, con 2–4 mazzi per giocatore e un minimo scelto da chi organizza, e il builder di ogni torneo applica quelle regole. Le Leggendarie fra cui scegliere sono tutte nella [nostra guida alle 12 Leggendarie](/it/guides/origins-tcg-legendaries).
+Il builder salva i tre mazzi nel browser mentre lavori. Anche i [tornei](/it/tournaments) creati su OriginsMeta possono usare il Conquest, con 2–4 mazzi per giocatore e un minimo scelto da chi organizza, e il builder di ogni torneo applica quelle regole. Le Leggendarie fra cui scegliere sono tutte nella [nostra guida alle 13 Leggendarie](/it/guides/origins-tcg-legendaries).
 
 La Crimson Cup è stata il torneo dello Steam Next Fest, e la classificata era partita pochi giorni prima, il 15 ottobre: tutto sul festival è nella nostra [guida allo Steam Next Fest](/it/guides/steam-next-fest-2026), e [come funziona oggi la classificata](/it/guides/origins-tcg-ranked), in Accesso anticipato dal 27 ottobre 2026, nella sua guida.
 
@@ -2215,7 +2247,7 @@ I post di Koin Games su Steam del [25 agosto](https://store.steampowered.com/new
     metaTitle: "I Luoghi di Origins TCG spiegati",
     excerpt: "I Luoghi sono il terzo giocatore al tavolo: raddoppiano i danni, cambiano i costi, muovono i personaggi. Come funzionano, quali decidono le partite e come tenerne conto quando costruisci.",
     readTime: 7,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
       { q: "Quanti Luoghi ci sono in Origins TCG?", a: "OriginsMeta ne ha registrati 44 finora, non ancora verificati uno per uno nel gioco. La pagina Steam ufficiale parla di un insieme di oltre cento luoghi che ruotano." },
@@ -2245,21 +2277,21 @@ Dalla [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026 ogni luogo ha una ra
 Nel nostro elenco i luoghi sono raggruppati per quello che fanno alla partita, e vale la pena conoscere i gruppi perché chiedono risposte diverse.
 
 - **Danni.** Amplifying Amphitheatre raddoppia tutti i danni lì, Burnturn Arena rosicchia ogni personaggio dopo il combattimento, Soul Artillery colpisce entrambe le barriere ogni volta che qualcosa muore. I corpi piccoli smettono di essere al sicuro.
-- **Mana e costi.** Gold Spinning Wheel toglie uno a tutto, Castle in the Clouds solo alle carte da sette o più, Treasurer's Office aggiunge uno, Mana Battery ti fa conservare quello che non hai speso. Sono i luoghi che decidono chi va avanti di tempo.
+- **Mana e costi.** Gold Spinning Wheel toglie uno alle magie, Castle in the Clouds solo alle carte da sette o più, Treasurer's Office aggiunge uno, Mana Battery ti fa conservare quello che non hai speso. Sono i luoghi che decidono chi va avanti di tempo.
 - **Pesca e scarto.** The Sultan's Court regala una carta ogni round che però va spesa, Knowledge Vault premia chi riempie per primo la corsia, Junkyard ne toglie una a entrambi, Nostradamus' Call distrugge i due mazzi all'inizio del sesto round.
-- **Movimento.** Conveyor Belt muove tutti a destra dopo il combattimento, Ballroom rimanda in mano un personaggio a caso, Open Meadow regala Muovere (Move).
+- **Movimento.** Conveyor Belt muove tutti a destra dopo il combattimento, Ballroom rimanda in mano un personaggio a caso, Open Meadow regala Muovere (Move), Wonderland rende Spostabili (Movable) i personaggi che sono lì.
 - **Evocazioni e copie.** Cloning Lab riempie i tuoi spazi di copie di quello che hai appena giocato, Reflecting Pool lo copia in un altro luogo, Sherwood Forest continua a produrre [Merry Man](/it/cards/merry-man), Hundred Acre Woods mette un [Christopher Robin](/it/cards/christopher-robin) da entrambe le parti.
 - **Parole chiave.** Stomping Grounds dà Travolgere (Trample), The Colosseum Doppio attacco (Double Attack), Windmill Ridge Difensore (Defender), Poison Grounds dà Tocco letale (Deathtouch) ai personaggi Evil, Blessed Grounds dà Scudo (Shield) a quelli Good.
-- **Abilità.** Mirror Dimension ripete le abilità Alla rivelazione (On Reveal), Burial Grounds quelle Alla morte (On Death), Anti-Magic Vault toglie le abilità a tutti, Wonderland inverte l'ordine di attacco.
-- **Distruzione e barriere.** The Gallows distrugge il nemico di fronte a chi entra, The Hill uccide tutti quelli che hanno la potenza più bassa dopo il combattimento, Wall of Dumpty si mangia il primo personaggio che giochi, Broken Gate fa tornare le barriere con 10 salute invece di 40.
+- **Abilità.** Mirror Dimension ripete le abilità Alla Rivelazione (On Reveal), Burial Grounds quelle Alla Morte (On Death), Anti-Magic Vault toglie le abilità a tutti.
+- **Distruzione e barriere.** The Gallows distrugge un nemico a caso lì quando entra un alleato, The Hill dopo il combattimento uccide tutti tranne chi ha la potenza più alta, Wall of Dumpty si mangia il primo personaggio che giochi, Broken Gate fa tornare le barriere con 10 salute invece di 40.
 
 ## I Luoghi che decidono le partite
 
 Alcuni vanno riconosciuti appena compaiono, perché cambiano quello che devi fare con la mano che hai.
 
-- **Cloning Lab.** Quello che giochi lì viene copiato nei tuoi spazi liberi di quella corsia. Un corpo economico con una buona abilità Alla rivelazione diventa tre, e la corsia è decisa in un turno.
-- **Mirror Dimension.** Ogni abilità Alla rivelazione si attiva due volte. Fa per una corsia quello che [Mulan](/it/cards/mulan) fa per un mazzo intero, e con lei si somma.
-- **The Gallows.** Tutto quello che entra in gioco lì distrugge il nemico di fronte. Trasforma il tuo personaggio più economico in una rimozione, e punisce chi si espone per primo.
+- **Cloning Lab.** Quello che giochi lì viene copiato nei tuoi spazi liberi di quella corsia. Un corpo economico con una buona abilità Alla Rivelazione diventa tre, e la corsia è decisa in un turno.
+- **Mirror Dimension.** Ogni abilità Alla Rivelazione si attiva due volte. Fa per una corsia quello che [Mulan](/it/cards/mulan) fa per un mazzo intero, e con lei si somma.
+- **The Gallows.** Tutto quello che entra in gioco lì distrugge un nemico a caso in quel luogo. Trasforma il tuo personaggio più economico in una rimozione, e punisce chi si espone per primo.
 - **Anti-Magic Vault.** I personaggi perdono tutte le abilità. Un mazzo costruito sulle attivazioni lì non ha niente da fare; un mazzo di corpi solidi è a casa sua.
 - **Amplifying Amphitheatre.** Tutti i danni raddoppiati, da entrambe le parti. Una chiusura con Travolgere come [Ellen Trechend](/it/cards/ellen-trechend) finisce la partita passando dalla barriera; ma vale anche per la sua.
 - **Nostradamus' Call.** I due mazzi vengono distrutti all'inizio del sesto round. Qualunque sia il tuo piano, deve essere finito al quinto.
@@ -2268,12 +2300,14 @@ Alcuni vanno riconosciuti appena compaiono, perché cambiano quello che devi far
 
 Il tabellone non lo scegli, ma puoi costruire un mazzo che quasi mai si trova senza risposte.
 
-1. **Non mettere tutto su una sola attivazione.** Un mazzo che funziona solo con le abilità Alla rivelazione è un mazzo che perde una corsia contro Anti-Magic Vault. Tieni qualche carta che va bene anche come corpo e basta.
+1. **Non mettere tutto su una sola attivazione.** Un mazzo che funziona solo con le abilità Alla Rivelazione è un mazzo che perde una corsia contro Anti-Magic Vault. Tieni qualche carta che va bene anche come corpo e basta.
 2. **Tieni una carta che arriva lontano.** I luoghi che colpiscono le barriere (Overloaded Circuit, "Human" Cannon, Soul Artillery) premiano i mazzi capaci di chiudere una corsia da lontano invece di consumarla.
 3. **I personaggi economici guadagnano di più.** Ogni luogo che regala una parola chiave o copia un corpo rende molto di più su una carta da due che su una da sette: la parte costosa la fa il luogo.
-4. **Attenzione alle corsie che puniscono chi si espone.** The Hill, Wall of Dumpty e The Gallows puniscono tutti chi riempie per primo. Su un tabellone che non conosci, la seconda carta in una corsia è spesso più sicura della prima.
+4. **Attenzione alle corsie che puniscono chi si espone.** Wall of Dumpty e The Gallows puniscono chi riempie per primo. Su un tabellone che non conosci, la seconda carta in una corsia è spesso più sicura della prima.
 
 ## Che cosa ci resta da verificare
+
+Gli effetti cambiati dall'[aggiornamento 0.9](/it/news/patch-notes-0-9) dell'8 dicembre 2026 in questa guida sono aggiornati; i suoi 20 luoghi nuovi non sono ancora nel nostro elenco. Dalla 0.9 Training Dojo è fuori dai pool di classificata e tornei.
 
 Questo elenco raccoglie i 44 luoghi registrati finora. Non abbiamo ancora controllato i luoghi uno per uno dentro il gioco, come abbiamo fatto con le 122 carte il 22 settembre 2026: quando lo faremo, la [pagina dei Luoghi](/it/locations) lo dirà, con la data e il conteggio.
 `,
@@ -2288,14 +2322,14 @@ Questo elenco raccoglie i 44 luoghi registrati finora. Non abbiamo ancora contro
     },
     title: "On Reveal Mid Range: come si gioca il mazzo midrange di Mulan",
     metaTitle: "Guida al mazzo di Mulan: On Reveal Mid Range",
-    excerpt: "Piano di gioco, mulligan e round per round di On Reveal Mid Range, mazzo di Mulan che ripete le abilità Alla rivelazione: classificata, competitivo e tornei.",
+    excerpt: "Piano di gioco, mulligan e round per round di On Reveal Mid Range, mazzo di Mulan che ripete le abilità Alla Rivelazione: classificata, competitivo e tornei.",
     readTime: 6,
     updated: "2026-10-28",
     image: "/cards/cover/mulan.webp",
     faq: [
-      { q: "Che cosa fa Mulan in questo mazzo?", a: "Mulan è una 2/4 da 4 mana con Doppio attacco e, quando si attiva l'abilità Alla rivelazione di un alleato, la ripete. Nella lista ci sono nove carte con un'abilità Alla rivelazione: lei le raddoppia." },
+      { q: "Che cosa fa Mulan in questo mazzo?", a: "Mulan è una 2/4 da 4 mana con Doppio attacco e, quando si attiva l'abilità Alla Rivelazione di un alleato, la ripete. Nella lista ci sono nove carte con un'abilità Alla Rivelazione: lei le raddoppia." },
       { q: "Che cosa si tiene al mulligan?", a: "Una curva che arrivi a Mulan al quarto round: Bagheera su uno spazio centrale, Baby Bear, poi Black Knight o Frog Prince. Mary vale la pena tenerla quando ci si aspetta una partita lunga." },
-      { q: "Quale abilità Alla rivelazione guadagna di più da Mulan?", a: "Mowgli, che a 6 mana evoca un Baloo 6/6 in un altro luogo casuale: ripetuto, mette due Baloo sul campo. Raddoppiano bene anche Ellen Trechend e Fairy Godmother." },
+      { q: "Quale abilità Alla Rivelazione guadagna di più da Mulan?", a: "Mowgli, che a 6 mana evoca un Baloo 6/6 in un altro luogo casuale: ripetuto, mette due Baloo sul campo. Raddoppiano bene anche Ellen Trechend e Fairy Godmother." },
       { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice (KGBLDC…) in Origins." },
     ],
     body: `
@@ -2303,7 +2337,7 @@ Questo elenco raccoglie i 44 luoghi registrati finora. Non abbiamo ancora contro
 
 ## Il mazzo in un paragrafo
 
-**On Reveal Mid Range** è una lista **midrange** guidata da [Mulan](/it/cards/mulan), pubblicata su OriginsMeta il 22 settembre 2026 da [Davdas](/it/authors/davdas), dello staff del sito, e dichiarata per **classificata**, **competitivo** e **tornei**. L'idea è quella che l'autore scrive nella [scheda del mazzo](/it/decks/community/on-reveal-mid-range-772e): Mulan permette "di sfruttare a pieno" le abilità Alla rivelazione, e la lista è costruita per averne una che valga la pena ripetere in ogni round. Regge contro un mazzo aggressivo e diventa opprimente contro un controllo, perché le stesse carte comprano tempo e costruiscono il campo.
+**On Reveal Mid Range** è una lista **midrange** guidata da [Mulan](/it/cards/mulan), pubblicata su OriginsMeta il 22 settembre 2026 da [Davdas](/it/authors/davdas), dello staff del sito, e dichiarata per **classificata**, **competitivo** e **tornei**. L'idea è quella che l'autore scrive nella [scheda del mazzo](/it/decks/community/on-reveal-mid-range-772e): Mulan permette "di sfruttare a pieno" le abilità Alla Rivelazione, e la lista è costruita per averne una che valga la pena ripetere in ogni round. Regge contro un mazzo aggressivo e diventa opprimente contro un controllo, perché le stesse carte comprano tempo e costruiscono il campo.
 
 ## La lista
 
@@ -2311,25 +2345,25 @@ Venticinque carte: la Leggendaria più dodici carte in due copie ciascuna. Le st
 
 | Carta | Costo | Che cosa fa |
 | --- | --- | --- |
-| [Mulan](/it/cards/mulan) ★ | 4 | 2/4, Doppio attacco; quando si attiva un'abilità Alla rivelazione di un alleato, la ripete |
-| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
-| [Baby Bear](/it/cards/baby-bear) | 3 | 1/1; infligge 1 danno a chi colpisce la tua barriera qui e Alla morte aggiunge un Papa Bear 4/4 alla mano |
-| [Mary](/it/cards/mary) | 3 | 1/1; Alla rivelazione aggiunge un Little Lamb alla mano, Alla morte i tuoi Lamb ottengono +3⚔️/+3❤️ per sempre |
-| [Black Knight](/it/cards/black-knight) | 3 | 2/2; Alla rivelazione infligge 2 danni al nemico di fronte |
-| [Frog Prince](/it/cards/frog-prince) | 3 | 2/2; Alla rivelazione +3⚔️ oppure +3❤️, a scelta |
+| [Mulan](/it/cards/mulan) ★ | 4 | 2/4, Doppio attacco; quando si attiva un'abilità Alla Rivelazione di un alleato, la ripete |
+| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla Rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
+| [Baby Bear](/it/cards/baby-bear) | 3 | 1/1; infligge 1 danno a chi colpisce la tua barriera qui e Alla Morte aggiunge un Papa Bear 4/4 alla mano |
+| [Mary](/it/cards/mary) | 3 | 1/1; Alla Rivelazione aggiunge un Little Lamb alla mano, Alla Morte i tuoi Lamb ottengono +3⚔️/+3❤️ per sempre |
+| [Black Knight](/it/cards/black-knight) | 3 | 2/2; Alla Rivelazione infligge 2 danni al nemico di fronte |
+| [Frog Prince](/it/cards/frog-prince) | 3 | 2/2; Alla Rivelazione +3⚔️ oppure +3❤️, a scelta |
 | [Ali Baba](/it/cards/ali-baba) | 3 | 2/3; pesca una carta ogni volta che danneggia una barriera avversaria |
-| [White Queen](/it/cards/white-queen) | 4 | 3/3; Alla rivelazione riporta QUALSIASI personaggio nella mano del proprietario |
-| [Fairy Godmother](/it/cards/fairy-godmother) | 5 | 3/3; Alla rivelazione dà +3⚔️/+3❤️ a un altro alleato |
-| [Mowgli](/it/cards/mowgli) | 6 | 2/2; Alla rivelazione evoca Baloo (6/6) in un altro luogo casuale |
-| [Ellen Trechend](/it/cards/ellen-trechend) | 8 | Travolgere; Alla rivelazione ottiene +3⚔️/+3❤️ per ogni carta nemica nel suo luogo |
+| [White Queen](/it/cards/white-queen) | 4 | 3/3; Alla Rivelazione riporta QUALSIASI personaggio nella mano del proprietario |
+| [Fairy Godmother](/it/cards/fairy-godmother) | 5 | 3/3; Alla Rivelazione dà +3⚔️/+3❤️ a un altro alleato |
+| [Mowgli](/it/cards/mowgli) | 6 | 2/2; Alla Rivelazione evoca Baloo (6/6) in un altro luogo casuale |
+| [Ellen Trechend](/it/cards/ellen-trechend) | 8 | Travolgere; Alla Rivelazione ottiene +3⚔️/+3❤️ per ogni carta nemica nel suo luogo |
 | [Bullseye](/it/cards/bullseye) | 1 | Magia: 3 danni a QUALSIASI personaggio |
-| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi la sua ⚔️ al personaggio di fronte |
+| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi il suo ⚔️ al personaggio di fronte |
 
-Dieci unità e due magie, nove delle quali con un'abilità Alla rivelazione. È tutto il senso del mazzo: Mulan non è una carta da chiusura, è un moltiplicatore.
+Dieci unità e due magie, nove delle quali con un'abilità Alla Rivelazione. È tutto il senso del mazzo: Mulan non è una carta da chiusura, è un moltiplicatore.
 
 ## Come vince il mazzo
 
-Mulan ripete l'abilità Alla rivelazione di un alleato, quindi ogni carta giocata dopo di lei vale il doppio. Le tre copie migliori:
+Mulan ripete l'abilità Alla Rivelazione di un alleato, quindi ogni carta giocata dopo di lei vale il doppio. Le tre copie migliori:
 
 - **Mowgli** costa sei ed evoca un Baloo 6/6 in un altro luogo casuale. Ripetuto sono due Baloo: una carta sola che riempie due corsie che non stavi contendendo.
 - **Ellen Trechend** cresce di +3⚔️/+3❤️ per ogni carta nemica nel suo luogo e ha Travolgere. In una corsia affollata è già una minaccia da sola; ripetuta, il bonus si applica due volte prima del combattimento.
@@ -2344,7 +2378,7 @@ Serve una curva che arrivi a Mulan al quarto round senza restare indietro: **Bag
 ## Round per round
 
 1. **Round 1–3: prendere spazio senza esporsi.** Bagheera al centro, Baby Bear dove ti aspetti i primi attacchi, Black Knight di fronte a qualcosa che vuoi morto. Una carta per corsia basta: il mazzo vuole un campo pari, non affollato, quando arriva Mulan.
-2. **Round 4: Mulan.** Da qui in poi conta più l'ordine delle giocate delle carte in mano. Ogni round chiediti quale abilità Alla rivelazione valga la pena raddoppiare, e gioca quella carta nel luogo di Mulan.
+2. **Round 4: Mulan.** Da qui in poi conta più l'ordine delle giocate delle carte in mano. Ogni round chiediti quale abilità Alla Rivelazione valga la pena raddoppiare, e gioca quella carta nel luogo di Mulan.
 3. **Round 5–6: le carte di valore.** Fairy Godmother, poi Mowgli al sesto. White Queen è la carta risposta della lista: riporta QUALSIASI personaggio nella mano del proprietario, quindi toglie di mezzo una chiusura avversaria per un round, o raccoglie la tua Mary per rigiocarla.
 4. **Round 7–8: chiusura.** Ellen Trechend nella corsia che l'avversario ha riempito; En Passant per muovere un alleato, colpire chi ha di fronte e aprire la strada al danno di Travolgere.
 
@@ -2358,7 +2392,7 @@ I dati della classificata non sono pubblici: quella che segue è una lettura di 
 
 - **Contro i mazzi aggressivi.** Baby Bear e Frog Prince giocato come 2/5 tengono le corsie; Bullseye toglie di mezzo i corpi da tre salute per un mana. Non spendere White Queen presto: serve per la prima minaccia grossa.
 - **Contro i mazzi controllo.** Ali Baba è la carta che tiene piena la mano mentre spingi su una barriera. Non impegnare tutto in un luogo: una pulizia del campo a cui rispondi con un solo Mowgli è uno scambio accettabile, una mano vuota no.
-- **Contro gli altri midrange.** Il mazzo fa lo stesso gioco di [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311) e [King of Value Trade](/it/decks/community/king-of-value-trade-fd14): vince chi tira fuori più valore da ogni carta. Raddoppiare un'abilità Alla rivelazione è esattamente questo, quindi proteggi Mulan e gioca le carte economiche con un'abilità Alla rivelazione prima di lei solo se sei costretto.
+- **Contro gli altri midrange.** Il mazzo fa lo stesso gioco di [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311) e [King of Value Trade](/it/decks/community/king-of-value-trade-fd14): vince chi tira fuori più valore da ogni carta. Raddoppiare un'abilità Alla Rivelazione è esattamente questo, quindi proteggi Mulan e gioca le carte economiche con un'abilità Alla Rivelazione prima di lei solo se sei costretto.
 
 ## I punti deboli, nelle parole dell'autore
 
@@ -2382,7 +2416,7 @@ La scheda ne elenca due: **una buona curva è spesso essenziale** e **si rischia
     metaTitle: "Guida al King of Value Trade di King Arthur",
     excerpt: "Piano di gioco, mulligan e round per round di King of Value Trade, il midrange di King Arthur costruito per vincere ogni scambio due carte contro una.",
     readTime: 6,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/cards/cover/king-arthur.webp",
     faq: [
       { q: "Che cos'è uno scambio di valore in Origins TCG?", a: "Far rispondere una tua carta a due dell'avversario, o scambiare una carta economica con una costosa. Questo mazzo è costruito su quell'idea: Scudo, Primo colpo e potenziamenti fanno sopravvivere i tuoi personaggi allo scontro che vincono." },
@@ -2403,8 +2437,8 @@ Venticinque carte: la Leggendaria più dodici carte in due copie ciascuna.
 
 | Carta | Costo | Che cosa fa |
 | --- | --- | --- |
-| [King Arthur](/it/cards/king-arthur) ★ | 7 | 7/7 con Scudo; Alla rivelazione dà Scudo ai tuoi personaggi Good |
-| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
+| [King Arthur](/it/cards/king-arthur) ★ | 7 | 7/7 con Scudo; Alla Rivelazione dà Scudo ai tuoi personaggi Good |
+| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla Rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
 | [Musketeer](/it/cards/musketeer) | 2 | 2/1 con Primo colpo |
 | [Roo](/it/cards/roo) | 2 | 2/4 con Muovere |
 | [Shahrazad](/it/cards/shahrazad) | 2 | 1/4; cura 1 danno alla tua barriera qui ogni volta che una carta entra nella tua mano |
@@ -2413,8 +2447,8 @@ Venticinque carte: la Leggendaria più dodici carte in due copie ciascuna.
 | [Cowardly Lion](/it/cards/cowardly-lion) | 3 | 2/5 con Difensore |
 | [Ali Baba](/it/cards/ali-baba) | 3 | 2/3; pesca una carta ogni volta che danneggia una barriera avversaria |
 | [Spellbook](/it/cards/spellbook) | 4 | Magia: da ora in poi una magia casuale in mano a ogni round, scartata prima del combattimento |
-| [Lancelot](/it/cards/lancelot) | 4 | 4/4; ogni personaggio Good giocato nel suo luogo ottiene +2⚔️/+2❤️ |
-| [Fairy Godmother](/it/cards/fairy-godmother) | 5 | 3/3; Alla rivelazione dà +3⚔️/+3❤️ a un altro alleato |
+| [Lancelot](/it/cards/lancelot) | 4 | 4/4; ogni alleato Good che entra in gioco nel suo luogo ottiene +2⚔️/+2❤️ |
+| [Fairy Godmother](/it/cards/fairy-godmother) | 5 | 3/3; Alla Rivelazione dà +3⚔️/+3❤️ a un altro alleato |
 | [Boitata](/it/cards/boitata) | 5 | 5/5; i danni di magie e abilità diretti alle tue barriere vanno invece su quelle avversarie |
 
 Dieci unità e due magie, e dieci carte su tredici sono personaggi Good: non è un caso, è ciò che rende la Leggendaria degna dei suoi sette mana.
@@ -2425,7 +2459,7 @@ Il lavoro lo fanno tre parole chiave.
 
 - **Scudo** assorbe il primo danno. King Arthur lo dà a tutti i tuoi personaggi Good in una volta, e [Shield Maiden](/it/cards/shield-maiden) se lo porta da sola: un 3/1 con Scudo scambia con un 3/3 e resta sul campo.
 - **Primo colpo** su [Musketeer](/it/cards/musketeer) fa incassare il danno al nemico prima che possa rispondere: due mana che tolgono di mezzo un corpo più grosso.
-- **I potenziamenti** di [Lancelot](/it/cards/lancelot) e [Fairy Godmother](/it/cards/fairy-godmother) trasformano uno scontro pari in uno a senso unico. Lancelot potenzia ogni personaggio Good giocato nel suo luogo, quindi premia chi insiste su una corsia invece di spargersi.
+- **I potenziamenti** di [Lancelot](/it/cards/lancelot) e [Fairy Godmother](/it/cards/fairy-godmother) trasformano uno scontro pari in uno a senso unico. Lancelot potenzia ogni alleato Good che entra in gioco nel suo luogo, dall'[aggiornamento 0.9](/it/news/patch-notes-0-9) anche se evocato, quindi premia chi insiste su una corsia invece di spargersi.
 
 [Ali Baba](/it/cards/ali-baba) è il motore: ogni volta che danneggia una barriera peschi. [Shahrazad](/it/cards/shahrazad) è l'altra metà della stessa idea — cura un danno alla tua barriera nel suo luogo ogni volta che una carta entra in mano, quindi pescare ti tiene in piedi oltre che in vantaggio.
 
@@ -2437,7 +2471,7 @@ Il lavoro lo fanno tre parole chiave.
 
 1. **Round 1–3: scambiare in vantaggio.** Bagheera al centro, Musketeer di fronte a un corpo da una o due salute, Roo dove potresti voler muovere più tardi. Ogni scontro vinto senza perdere il corpo è una carta guadagnata.
 2. **Round 4–5: tenere una corsia.** Lancelot, poi i personaggi Good nel suo luogo: ognuno arriva +2⚔️/+2❤️ più grosso di quanto dovrebbe. Boitata al quinto è un 5/5 che gira sull'avversario i danni da magia diretti alle tue barriere.
-3. **Round 6–7: la Leggendaria.** King Arthur è un 7/7 con Scudo e la sua abilità Alla rivelazione dà Scudo a tutto il Good che hai già sul campo. Non giocarlo su un campo vuoto: il valore sta negli Scudi, non nel corpo.
+3. **Round 6–7: la Leggendaria.** King Arthur è un 7/7 con Scudo e la sua abilità Alla Rivelazione dà Scudo a tutto il Good che hai già sul campo. Non giocarlo su un campo vuoto: il valore sta negli Scudi, non nel corpo.
 4. **Dark Omen, quando conta.** Tre mana per distruggere QUALSIASI personaggio sono la risposta all'unica carta che non puoi battere in uno scontro: un corpo potenziato, un Difensore nella corsia sbagliata, una Leggendaria avversaria.
 
 ## Due note dell'autore
@@ -2479,7 +2513,7 @@ La scheda ne elenca tre: **nessuna rimozione ad area**, **l'utilizzo di Dark Ome
     image: "/cards/cover/dorothy.webp",
     faq: [
       { q: "Come cresce Dorothy?", a: "Dorothy può muoversi ogni round e ha +1⚔️/+1❤️ per ogni volta che un alleato si è mosso nella partita. Il contatore vale per tutta la partita, non per il round: ogni movimento, ovunque, la fa crescere." },
-      { q: "Quali combo cerca il mazzo?", a: "Card Soldier, che dopo essersi mosso evoca una copia di sé sullo spazio precedente; Pegasus, che dopo il movimento raddoppia la sua ⚔️; e Magic Carpet, che all'ingresso muove gli altri alleati di uno spazio a destra o a sinistra." },
+      { q: "Quali combo cerca il mazzo?", a: "Card Soldier, che dopo essersi mosso evoca una copia di sé sullo spazio precedente; Pegasus, che dopo il movimento raddoppia il suo ⚔️; e Magic Carpet, che all'ingresso muove gli altri alleati di uno spazio a destra o a sinistra." },
       { q: "È un mazzo competitivo?", a: "L'autore lo dichiara per classificata e fun e dice apertamente che probabilmente non è ancora ai livelli dei top tier, ma che dopo i potenziamenti del 21 settembre qualcosa si sta muovendo." },
       { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure copiando il codice del gioco (KGBLDC…) in Origins." },
     ],
@@ -2501,13 +2535,13 @@ Venticinque carte: la Leggendaria più dodici carte in due copie ciascuna.
 | [Card Soldier](/it/cards/card-soldier) | 2 | 3/1; dopo che si muove evoca una copia di sé sullo spazio precedente |
 | [Roo](/it/cards/roo) | 2 | 2/4 con Muovere |
 | [Basilisk](/it/cards/basilisk) | 2 | 1/2 con Tocco letale |
-| [Pegasus](/it/cards/pegasus) | 3 | 2/4; dopo che si muove raddoppia la sua ⚔️ |
-| [Flying Monkey](/it/cards/flying-monkey) | 3 | 4/1; Alla rivelazione muove QUALSIASI altro personaggio su uno spazio casuale qui |
+| [Pegasus](/it/cards/pegasus) | 3 | 2/4; dopo che si muove raddoppia il suo ⚔️ |
+| [Flying Monkey](/it/cards/flying-monkey) | 3 | 4/1; Alla Rivelazione muove QUALSIASI altro personaggio su uno spazio casuale qui |
 | [Wicked Witch of the West](/it/cards/wicked-witch-of-the-west) | 3 | 1/5; quando sopravvive a un danno aggiunge una Flying Monkey alla mano e si muove di uno spazio a sinistra |
 | [Kanga](/it/cards/kanga) | 3 | 2/4; prima del combattimento dà +1⚔️/+1❤️ agli alleati che si sono mossi |
-| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi la sua ⚔️ al personaggio di fronte |
+| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi il suo ⚔️ al personaggio di fronte |
 | [Spellbook](/it/cards/spellbook) | 4 | Magia: da ora in poi una magia casuale in mano a ogni round, scartata prima del combattimento |
-| [Magic Carpet](/it/cards/magic-carpet) | 4 | 4/4; Alla rivelazione muove gli altri alleati di uno spazio a sinistra oppure a destra |
+| [Magic Carpet](/it/cards/magic-carpet) | 4 | 4/4; Alla Rivelazione muove gli altri alleati di uno spazio a sinistra oppure a destra |
 | [Hare](/it/cards/hare) | 5 | 4/1 con Primo colpo e Muovere |
 
 Nove unità e tre magie, e quasi tutto o si muove o premia un movimento.
@@ -2519,7 +2553,7 @@ Dorothy è un 3/3 che conta: **+1⚔️/+1❤️ per ogni volta che un alleato s
 Le combo che danno senso alla lista sono tre:
 
 1. **Card Soldier più un movimento qualsiasi.** Un 3/1 da due mana che lascia una copia di sé ogni volta che si muove: con Twister Toss o Magic Carpet riempie una corsia da solo.
-2. **Pegasus più un movimento qualsiasi.** Dopo essersi mosso raddoppia la sua ⚔️: da 2/4 diventa 4/4, e con il +1⚔️ di Kanga prima del combattimento è un corpo da 5 di potenza che l'avversario aveva valutato tre mana.
+2. **Pegasus più un movimento qualsiasi.** Dopo essersi mosso raddoppia il suo ⚔️: da 2/4 diventa 4/4, e con il +1⚔️ di Kanga prima del combattimento è un corpo da 5 di potenza che l'avversario aveva valutato tre mana.
 3. **Magic Carpet come motore.** Muove *tutti* gli altri alleati di uno spazio, nella direzione che scegli: una carta, più attivazioni — una copia di Card Soldier, un Pegasus raddoppiato, punti su Dorothy e il bonus di Kanga su tutto ciò che si è mosso.
 
 ## Mulligan
@@ -2568,7 +2602,7 @@ I dati della classificata non sono pubblici: questa è una lettura delle liste, 
     image: "/cards/cover/legion-of-the-dead.webp",
     faq: [
       { q: "Che cosa fa Legion of the Dead?", a: "È una Leggendaria magia da 7 mana: riempie il tuo campo di Zombie (2⚔️/2❤️). Una carta, tutti gli spazi liberi occupati." },
-      { q: "Qual è la combo tra Golden Egg e Boogeyman?", a: "Boogeyman è un 7/7 da 4 mana la cui abilità Alla rivelazione distrugge l'alleato con la ⚔️ più bassa nel suo luogo, anche sé stesso. Golden Egg è uno 0/1 che alla morte evoca una Golden Goose 5/5 sul suo spazio: giocando prima l'Uovo, l'abilità di Boogeyman lo trasforma in una Goose invece di uccidere un tuo corpo vero." },
+      { q: "Qual è la combo tra Golden Egg e Boogeyman?", a: "Boogeyman è un 7/7 da 4 mana la cui abilità Alla Rivelazione distrugge l'alleato con il ⚔️ più basso nel suo luogo, anche sé stesso. Golden Egg è uno 0/1 che alla morte evoca una Golden Goose 5/5 sul suo spazio: giocando prima l'Uovo, l'abilità di Boogeyman lo trasforma in una Goose invece di uccidere un tuo corpo vero." },
       { q: "Che cosa si tiene al mulligan?", a: "Bagheera e Thumbelina, meglio se affiancate da Bullseye. Anche la coppia Golden Egg più Boogeyman vale la pena tenerla di prima mano." },
       { q: "Perché Mind Palace è importante?", a: "Il mazzo svuota la mano in fretta: senza le due carte che pesca Mind Palace si rimane senza giocate prima che arrivi la Leggendaria." },
     ],
@@ -2588,15 +2622,15 @@ Venticinque carte: la Leggendaria più dodici carte in due copie ciascuna.
 | [Legion of the Dead](/it/cards/legion-of-the-dead) ★ | 7 | Leggendaria magia: riempi il tuo campo di Zombie (2⚔️/2❤️) |
 | [Bullseye](/it/cards/bullseye) | 1 | Magia: 3 danni a QUALSIASI personaggio |
 | [Thumbelina](/it/cards/thumbelina) | 1 | 2/2, senza abilità |
-| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
-| [Morgiana](/it/cards/morgiana) | 2 | 2/3; impedisce a TUTTE le abilità Alla rivelazione di attivarsi nel suo luogo |
+| [Bagheera](/it/cards/bagheera) | 2 | 1/1; Alla Rivelazione su uno spazio centrale ottiene +2⚔️/+2❤️ |
+| [Morgiana](/it/cards/morgiana) | 2 | 2/3; impedisce a TUTTE le abilità Alla Rivelazione di attivarsi nel suo luogo |
 | [Mind Palace](/it/cards/mind-palace) | 3 | Magia: pesca 2 carte |
-| [Asanbosam](/it/cards/asanbosam) | 3 | 5/4; Alla rivelazione fa scartare una carta casuale di costo pari |
-| [Golden Egg](/it/cards/golden-egg) | 3 | 0/1; Alla morte evoca una Golden Goose (5/5) sul suo spazio |
-| [Flying Monkey](/it/cards/flying-monkey) | 3 | 4/1; Alla rivelazione muove QUALSIASI altro personaggio su uno spazio casuale qui |
-| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi la sua ⚔️ al personaggio di fronte |
-| [Boogeyman](/it/cards/boogeyman) | 4 | 7/7; Alla rivelazione distrugge l'alleato con la ⚔️ più bassa qui, anche sé stesso |
-| [White Queen](/it/cards/white-queen) | 4 | 3/3; Alla rivelazione riporta QUALSIASI personaggio nella mano del proprietario |
+| [Asanbosam](/it/cards/asanbosam) | 3 | 5/4; Alla Rivelazione fa scartare una carta casuale di costo pari |
+| [Golden Egg](/it/cards/golden-egg) | 3 | 0/1; Alla Morte evoca una Golden Goose (5/5) sul suo spazio |
+| [Flying Monkey](/it/cards/flying-monkey) | 3 | 4/1; Alla Rivelazione muove QUALSIASI altro personaggio su uno spazio casuale qui |
+| [En Passant](/it/cards/en-passant) | 3 | Magia: muovi un alleato e infliggi il suo ⚔️ al personaggio di fronte |
+| [Boogeyman](/it/cards/boogeyman) | 4 | 7/7; Alla Rivelazione distrugge l'alleato con il ⚔️ più basso qui, anche sé stesso |
+| [White Queen](/it/cards/white-queen) | 4 | 3/3; Alla Rivelazione riporta QUALSIASI personaggio nella mano del proprietario |
 | [Impundulu](/it/cards/impundulu) | 5 | 3/6; quando attacca aggiunge un Lightning Strike alla mano, da scartare prima del combattimento successivo |
 
 Dieci unità e tre magie. Le tre carte da un mana non sono riempitivo: questo mazzo ha bisogno che il campo sia suo prima che arrivi la Leggendaria, perché gli Zombie occupano solo gli spazi *liberi*.
@@ -2605,7 +2639,7 @@ Dieci unità e tre magie. Le tre carte da un mana non sono riempitivo: questo ma
 
 Il danno lo fanno tre carte — **Boogeyman, Asanbosam e Impundulu** — e tutto il resto serve a proteggerle o ad aprire loro la strada.
 
-- **Boogeyman** è un 7/7 da quattro mana, il rapporto migliore della lista, con una controindicazione: all'ingresso distrugge l'alleato con la ⚔️ più bassa nel suo luogo, compreso sé stesso. In una corsia vuota si uccide da solo; accanto a un [Golden Egg](/it/cards/golden-egg) uccide l'Uovo, che lascia sul suo spazio una Golden Goose 5/5. È la combo che indica l'autore: due carte, un 7/7 e un 5/5.
+- **Boogeyman** è un 7/7 da quattro mana, il rapporto migliore della lista, con una controindicazione: all'ingresso distrugge l'alleato con il ⚔️ più basso nel suo luogo, compreso sé stesso. In una corsia vuota si uccide da solo; accanto a un [Golden Egg](/it/cards/golden-egg) uccide l'Uovo, che lascia sul suo spazio una Golden Goose 5/5. È la combo che indica l'autore: due carte, un 7/7 e un 5/5.
 - **Asanbosam** è un 5/4 da tre mana e all'ingresso fa scartare all'avversario una carta casuale di costo pari.
 - **Impundulu** trasforma ogni attacco in un [Lightning Strike](/it/cards/lightning-strike) in mano: danno ripetibile, a patto di spenderlo prima del combattimento successivo.
 
@@ -2615,11 +2649,11 @@ La **Leggendaria** chiude la partita più di quanto la apra: a sette mana *riemp
 
 [En Passant](/it/cards/en-passant), [Flying Monkey](/it/cards/flying-monkey) e [White Queen](/it/cards/white-queen) sono ciò che l'autore intende quando parla di fare uno scherzetto ogni turno.
 
-- **En Passant** muove un alleato e infligge la sua ⚔️ al personaggio di fronte: su Boogeyman o su una Golden Goose sono cinque-sette danni più un riposizionamento.
+- **En Passant** muove un alleato e infligge il suo ⚔️ al personaggio di fronte: su Boogeyman o su una Golden Goose sono cinque-sette danni più un riposizionamento.
 - **Flying Monkey** muove QUALSIASI altro personaggio su uno spazio casuale del suo luogo: trascina fuori un bloccante avversario, o porta un tuo corpo dove si combatte. Lo spazio è casuale, quindi è uno scherzetto, non un piano.
 - **White Queen** riporta QUALSIASI personaggio nella mano del proprietario: una chiusura avversaria sparisce per un round, oppure il tuo Golden Egg torna in mano per essere rigiocato accanto a un secondo Boogeyman.
 
-[Morgiana](/it/cards/morgiana) è la carta silenziosa: nel suo luogo non si attiva nessuna abilità Alla rivelazione, per nessuno dei due. Va messa dove le abilità Alla rivelazione avversarie fanno più male, ricordando che blocca anche le tue, Boogeyman compreso.
+[Morgiana](/it/cards/morgiana) è la carta silenziosa: nel suo luogo non si attiva nessuna abilità Alla Rivelazione, per nessuno dei due. Va messa dove le abilità Alla Rivelazione avversarie fanno più male, ricordando che blocca anche le tue, Boogeyman compreso.
 
 ## Mulligan
 
@@ -2639,7 +2673,7 @@ I dati della classificata non sono pubblici: questa è una lettura di OriginsMet
 
 - **Contro i mazzi che riempiono il campo.** Gli Zombie arrivano sugli spazi liberi, quindi più l'avversario è largo, meno rende la Leggendaria. Apri prima il campo con Bullseye e Boogeyman, e tieni Flying Monkey per il corpo potenziato.
 - **Contro i mazzi controllo.** Lo scarto di Asanbosam e i Lightning Strike di Impundulu sono pressione che non dipende dalla sopravvivenza del campo. Tieni un Boogeyman dopo una pulizia: un 7/7 da quattro mana è il modo più rapido per ricostruire.
-- **Contro i mazzi basati sulle abilità Alla rivelazione** (per esempio [On Reveal Mid Range](/it/decks/community/on-reveal-mid-range-772e), che con Mulan ripete ogni abilità Alla rivelazione). È qui che Morgiana si guadagna il posto: mettila nel luogo dove stanno accumulando abilità, accetta che lì si fermino anche le tue e gioca normalmente le altre due corsie.
+- **Contro i mazzi basati sulle abilità Alla Rivelazione** (per esempio [On Reveal Mid Range](/it/decks/community/on-reveal-mid-range-772e), che con Mulan ripete ogni abilità Alla Rivelazione). È qui che Morgiana si guadagna il posto: mettila nel luogo dove stanno accumulando abilità, accetta che lì si fermino anche le tue e gioca normalmente le altre due corsie.
 
 ## I punti deboli, nelle parole dell'autore
 
@@ -2666,7 +2700,7 @@ Sono due, dalla scheda del mazzo: **Mind Palace è molto importante per non rima
     updated: "2026-10-28",
     image: "/cards/cover/three-not-so-little-pigs.webp",
     faq: [
-      { q: "Quale Leggendaria guida 3 Pigs Mid Range?", a: "Three Not So Little Pigs, un 3/3 da 7 mana con Travolgere: la sua abilità Alla rivelazione evoca un Not So Little Pig con Travolgere in ogni altro luogo, quindi una sola carta mette un corpo in ogni corsia." },
+      { q: "Quale Leggendaria guida 3 Pigs Mid Range?", a: "Three Not So Little Pigs, un 3/3 da 7 mana con Travolgere: la sua abilità Alla Rivelazione evoca un Not So Little Pig con Travolgere in ogni altro luogo, quindi una sola carta mette un corpo in ogni corsia." },
       { q: "Cosa si tiene nel mulligan?", a: "Cerca sempre Bagheera, Ali Baba, Big Bad Wolf e Rumple. Contro i mazzi con carte pericolose da 4 Salute, come Van Helsing o Glinda, tieni anche Axe Throw." },
       { q: "Come chiude la partita il mazzo?", a: "Con En Passant, che muove un alleato e colpisce il personaggio di fronte; con Ellen Trechend, che grazie a Travolgere spinge i danni fino alla barriera; e con i Lightning Strike che Impundulu aggiunge alla mano ogni volta che attacca." },
       { q: "Come provo il mazzo?", a: "Apri la scheda del mazzo su OriginsMeta e premi “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice del gioco (KGBLDC…) in Origins. Il builder controlla la regola 1 Leggendaria + 12 carte × 2." },
@@ -2684,11 +2718,11 @@ Venticinque carte: la Leggendaria più dodici carte giocate in due copie ciascun
 
 | Carta | Costo | Ruolo |
 | --- | --- | --- |
-| [Three Not So Little Pigs](/it/cards/three-not-so-little-pigs) ★ | 7 | Leggendaria: Travolgere, e con l'abilità Alla rivelazione evoca un Not So Little Pig con Travolgere in ogni altro luogo |
+| [Three Not So Little Pigs](/it/cards/three-not-so-little-pigs) ★ | 7 | Leggendaria: Travolgere, e con l'abilità Alla Rivelazione evoca un Not So Little Pig con Travolgere in ogni altro luogo |
 | [Bagheera](/it/cards/bagheera) | 2 | Carta da due mana che cresce se giocata su uno spazio centrale |
 | [Rumple](/it/cards/rumple) | 2 | 2/2 che ti dà +1 mana nel round successivo |
 | [Axe Throw](/it/cards/axe-throw) | 2 | 4 danni a qualsiasi personaggio |
-| [Piglet](/it/cards/piglet) | 2 | Alla rivelazione: potenzia gli altri alleati nel suo luogo |
+| [Piglet](/it/cards/piglet) | 2 | Alla Rivelazione: potenzia gli altri alleati nel suo luogo |
 | [Mind Palace](/it/cards/mind-palace) | 3 | Pesca 2 carte |
 | [Big Bad Wolf](/it/cards/big-bad-wolf) | 3 | 3/3 che ottiene +1/+1 dopo ogni combattimento |
 | [Wicked Witch of the West](/it/cards/wicked-witch-of-the-west) | 3 | 1/5: quando sopravvive a un danno aggiunge una Flying Monkey alla tua mano e si muove di uno spazio a sinistra |
@@ -2696,7 +2730,7 @@ Venticinque carte: la Leggendaria più dodici carte giocate in due copie ciascun
 | [Ali Baba](/it/cards/ali-baba) | 3 | 2/3 che pesca una carta quando danneggia la barriera avversaria |
 | [Frog Prince](/it/cards/frog-prince) | 3 | Scegli +3 Potenza o +3 Salute quando viene rivelato |
 | [Impundulu](/it/cards/impundulu) | 5 | 3/6: ogni volta che attacca aggiunge un Lightning Strike alla tua mano |
-| [Ellen Trechend](/it/cards/ellen-trechend) | 8 | Travolgere; con l'abilità Alla rivelazione cresce per ogni carta nemica nel suo luogo |
+| [Ellen Trechend](/it/cards/ellen-trechend) | 8 | Travolgere; con l'abilità Alla Rivelazione cresce per ogni carta nemica nel suo luogo |
 
 Nove unità e tre magie. Tutto tranne Impundulu, i Pigs ed Ellen Trechend costa tre mana o meno: per questo l'autore definisce la curva "molto solida", c'è sempre qualcosa da giocare dal round uno al quattro.
 
@@ -2763,10 +2797,10 @@ Questa è la seconda parte della guida a **3 Pigs Mid Range**, il mazzo midrange
 ## Cinque interazioni da conoscere
 
 1. **Rumple verso le chiusure.** Rumple ti dà +1 mana nel round successivo. Giocato al round cinque ti permette di rivelare i Three Not So Little Pigs al round sei, un round intero prima di quando l'avversario si aspetta una carta da sette; giocato al round sei mette Ellen Trechend sul tabellone al round sette.
-2. **La Wicked Witch e la sua Flying Monkey.** La Witch è un 1/5: raramente muore per un solo colpo, e ogni volta che sopravvive a un danno ricevi una [Flying Monkey](/it/cards/flying-monkey) in mano e lei si muove di uno spazio a sinistra. L'abilità Alla rivelazione della Monkey muove qualsiasi altro personaggio, tuo o avversario, su uno spazio casuale nel suo luogo: usala per trascinare un bloccante nemico fuori dalla corsia in cui stai travolgendo, o per portare un Wolf dove si combatte.
+2. **La Wicked Witch e la sua Flying Monkey.** La Witch è un 1/5: raramente muore per un solo colpo, e ogni volta che sopravvive a un danno ricevi una [Flying Monkey](/it/cards/flying-monkey) in mano e lei si muove di uno spazio a sinistra. L'abilità Alla Rivelazione della Monkey muove qualsiasi altro personaggio, tuo o avversario, su uno spazio casuale nel suo luogo: usala per trascinare un bloccante nemico fuori dalla corsia in cui stai travolgendo, o per portare un Wolf dove si combatte.
 3. **En Passant su un corpo cresciuto.** La magia muove un alleato e infligge danni pari alla sua Potenza al personaggio di fronte. Su un Big Bad Wolf che ha combattuto due volte sono cinque danni più uno spostamento; su Ellen Trechend è una rimozione che sposta anche il suo Travolgere dove la barriera è più debole. È anche la risposta a un bloccante parcheggiato davanti a uno dei tuoi maialini.
 4. **I Lightning Strike di Impundulu.** Ogni attacco aggiunge un [Lightning Strike](/it/cards/lightning-strike), due mana per tre danni a qualsiasi personaggio o barriera, da usare prima del combattimento successivo. Sono tre danni mirati e ripetibili: bastano per la maggior parte delle carte iniziali del pool attuale, oppure vanno dritti in barriera quando il tabellone è già tuo.
-5. **Piglet sui maialini.** L'abilità Alla rivelazione di Piglet potenzia gli altri alleati nel suo luogo. Il round dopo i Pigs, un Piglet accanto a un Not So Little Pig crea un corpo con Travolgere che colpisce più forte: la scheda del mazzo nota che le carte del mulligan "supportano i porcellini già in board".
+5. **Piglet sui maialini.** L'abilità Alla Rivelazione di Piglet potenzia gli altri alleati nel suo luogo. Il round dopo i Pigs, un Piglet accanto a un Not So Little Pig crea un corpo con Travolgere che colpisce più forte: la scheda del mazzo nota che le carte del mulligan "supportano i porcellini già in board".
 
 ## Matchup
 
@@ -2774,9 +2808,9 @@ I dati della classificata non sono ancora pubblici, quindi quella che segue è u
 
 **Contro il controllo di Van Helsing, per esempio [Healing Healsing](/it/decks/community/healing-healsing-9411), dello stesso autore.** È il matchup che la nota sul mulligan ha in mente quando dice di tenere Axe Throw: Van Helsing è un 3/4 e quattro danni lo tolgono di mezzo prima che i suoi Tools inizino ad arrivare a ogni combattimento. Spingi i danni presto, perché il mazzo controllo vuole arrivare a otto mana per Forbidden Knowledge, che distrugge ogni personaggio sul tabellone, tuoi e suoi. Non calare i Pigs ed Ellen Trechend nella stessa finestra: tieni una chiusura per il round dopo la pulizia. Finché Boitata è in gioco, i danni delle magie alle sue barriere vengono inflitti alle tue, quindi indirizza i Lightning Strike sui personaggi finché non sparisce.
 
-**Contro i tabelloni larghi (liste in stile Swarm, Mulan).** Più vanno larghi, più Ellen Trechend diventa grande: cresce per ogni carta nemica nel suo luogo. Tieni la Witch come muro nella corsia che stanno inondando, gioca Frog Prince come 2/5 invece che come 5/2 e conserva Axe Throw per la carta che potenzia le altre. [Mulan](/it/cards/mulan) ripete le abilità Alla rivelazione dei suoi alleati: è lei il bersaglio prioritario.
+**Contro i tabelloni larghi (liste in stile Swarm, Mulan).** Più vanno larghi, più Ellen Trechend diventa grande: cresce per ogni carta nemica nel suo luogo. Tieni la Witch come muro nella corsia che stanno inondando, gioca Frog Prince come 2/5 invece che come 5/2 e conserva Axe Throw per la carta che potenzia le altre. [Mulan](/it/cards/mulan) ripete le abilità Alla Rivelazione dei suoi alleati: è lei il bersaglio prioritario.
 
-**Contro gli altri mazzi midrange (King Arthur, Robin Hood).** Decide il tempo: chi esce di curva perde. Qui Rumple dà il meglio, e gli Strike di Impundulu fanno la differenza a tabellone pari. L'abilità Alla rivelazione di [Robin Hood](/it/cards/robin-hood) infligge 2 danni a tutti i nemici: uccide Bagheera, Piglet e un Rumple appena giocato, ma non la Witch né un Frog Prince giocato come 2/5. A otto mana, non sovraccaricare una corsia di unità piccole. [King Arthur](/it/cards/king-arthur) dà Scudo ai personaggi Good: tieni Axe Throw per dopo che lo Scudo è stato consumato.
+**Contro gli altri mazzi midrange (King Arthur, Robin Hood).** Decide il tempo: chi esce di curva perde. Qui Rumple dà il meglio, e gli Strike di Impundulu fanno la differenza a tabellone pari. L'abilità Alla Rivelazione di [Robin Hood](/it/cards/robin-hood) infligge 2 danni a tutti i nemici: uccide Bagheera, Piglet e un Rumple appena giocato, ma non la Witch né un Frog Prince giocato come 2/5. A otto mana, non sovraccaricare una corsia di unità piccole. [King Arthur](/it/cards/king-arthur) dà Scudo ai personaggi Good: tieni Axe Throw per dopo che lo Scudo è stato consumato.
 
 ## Errori da evitare
 
@@ -2824,17 +2858,17 @@ Venticinque carte: la Leggendaria più dodici carte giocate in due copie ciascun
 | Carta | Costo | Ruolo |
 | --- | --- | --- |
 | [Van Helsing](/it/cards/van-helsing) ★ | 4 | Leggendaria: prima del combattimento aggiunge Van Helsing's Tools alla tua mano se non ce l'hai |
-| [Baby Bear](/it/cards/baby-bear) | 3 | Colpisce i nemici che danneggiano la tua barriera; Alla morte aggiunge Papa Bear alla tua mano |
-| [Scarecrow](/it/cards/scarecrow) | 2 | Alla rivelazione: pesca una carta |
+| [Baby Bear](/it/cards/baby-bear) | 3 | Colpisce i nemici che danneggiano la tua barriera; Alla Morte aggiunge Papa Bear alla tua mano |
+| [Scarecrow](/it/cards/scarecrow) | 2 | Alla Rivelazione: pesca una carta |
 | [Shahrazad](/it/cards/shahrazad) | 2 | 1/4: cura 1 danno alla tua barriera ogni volta che una carta entra nella tua mano |
 | [Ali Baba](/it/cards/ali-baba) | 3 | 2/3 che pesca una carta quando danneggia la barriera avversaria |
 | [Jill](/it/cards/jill) | 3 | 2/4: cura 2 danni alla tua barriera ogni volta che subisce danni |
 | [Spellbook](/it/cards/spellbook) | 4 | Per il resto della partita, una magia casuale in mano all'inizio di ogni round |
 | [Phuong Hoang](/it/cards/phuong-hoang) | 4 | Rinascita, Muovere; ottiene +1/+1 ogni volta che un alleato o una barriera viene curato |
-| [Jekyll](/it/cards/jekyll) | 4 | Alla rivelazione cura 3; se resta in mano dopo il combattimento diventa Hyde, un 5/3 con Travolgere |
+| [Jekyll](/it/cards/jekyll) | 4 | Alla Rivelazione cura 3; se resta in mano dopo il combattimento diventa Hyde, un 5/3 con Travolgere |
 | [Searing Light](/it/cards/searing-light) | 3 | 4 danni a un nemico e 4 cure alla tua barriera in quel luogo |
 | [Boitata](/it/cards/boitata) | 5 | 5/5: i danni di magie e abilità alle tue barriere vengono inflitti invece alla barriera avversaria |
-| [Tin Woodman](/it/cards/tin-woodman) | 6 | Alla rivelazione cura 8 a qualsiasi altro personaggio o barriera nel suo luogo |
+| [Tin Woodman](/it/cards/tin-woodman) | 6 | Alla Rivelazione cura 8 a qualsiasi altro personaggio o barriera nel suo luogo |
 | [Forbidden Knowledge](/it/cards/forbidden-knowledge) | 8 | Distruggi tutti i personaggi |
 
 Nove unità e tre magie; quasi tutto costa tra due e quattro mana, con Boitata, Tin Woodman e Forbidden Knowledge in cima. Tre carte pescano, cinque curano, una pulisce il tabellone.
@@ -2911,8 +2945,8 @@ Questa è la seconda parte della guida a **Healing Healsing**, il mazzo controll
 ## Cinque interazioni da conoscere
 
 1. **Shahrazad e tutto ciò che mette una carta in mano.** [Shahrazad](/it/cards/shahrazad) cura 1 danno alla tua barriera nel suo luogo ogni volta che una carta entra nella tua mano. Van Helsing aggiunge i suoi Tools prima di ogni combattimento, Spellbook aggiunge una magia all'inizio di ogni round, Scarecrow e Ali Baba pescano, la morte di Baby Bear aggiunge Papa Bear. Con Shahrazad e Van Helsing sul tabellone curi ogni singolo round senza spendere una carta.
-2. **Ogni cura nutre Phuong Hoang.** [Phuong Hoang](/it/cards/phuong-hoang) ottiene +1/+1 ogni volta che un alleato o una barriera viene curato. L'abilità Alla rivelazione di Tin Woodman è una sola cura da otto punti, quindi un solo +1/+1; le tante piccole cure di Shahrazad valgono più per Phuong di una grande.
-3. **Jekyll e Hyde.** L'abilità Alla rivelazione di [Jekyll](/it/cards/jekyll) cura 3 a qualsiasi altro personaggio o barriera nel suo luogo. Tenuto in mano dopo il combattimento diventa [Hyde](/it/cards/hyde), un 5/3 con Travolgere, e un Hyde tenuto in mano ridiventa Jekyll: la stessa carta è un curatore o una chiusura a seconda di quando la giochi.
+2. **Ogni cura nutre Phuong Hoang.** [Phuong Hoang](/it/cards/phuong-hoang) ottiene +1/+1 ogni volta che un alleato o una barriera viene curato. L'abilità Alla Rivelazione di Tin Woodman è una sola cura da otto punti, quindi un solo +1/+1; le tante piccole cure di Shahrazad valgono più per Phuong di una grande.
+3. **Jekyll e Hyde.** L'abilità Alla Rivelazione di [Jekyll](/it/cards/jekyll) cura 3 a qualsiasi altro personaggio o barriera nel suo luogo. Tenuto in mano dopo il combattimento diventa [Hyde](/it/cards/hyde), un 5/3 con Travolgere, e un Hyde tenuto in mano ridiventa Jekyll: la stessa carta è un curatore o una chiusura a seconda di quando la giochi.
 4. **Boitata contro il burn.** Se una magia o un'abilità danneggerebbe una delle tue barriere, [Boitata](/it/cards/boitata) infligge invece quel danno alla barriera avversaria in quel luogo. Contro i mazzi che chiudono con Lightning Strike o Searing Light, Boitata trasforma la loro portata nella tua.
 5. **La famiglia di Baby Bear.** [Baby Bear](/it/cards/baby-bear) colpisce ogni nemico che danneggia la tua barriera nel suo luogo e, quando muore, aggiunge [Papa Bear](/it/cards/papa-bear) alla tua mano; Papa Bear colpisce più forte e quando muore aggiunge [Mama Bear](/it/cards/mama-bear), che distrugge i nemici che danneggiano la tua barriera. Tre corpi per una sola carta da due mana, e la cosa migliore da avere sul tabellone quando Forbidden Knowledge si risolve.
 
@@ -2924,7 +2958,7 @@ I dati della classificata non sono ancora pubblici, quindi quella che segue è u
 
 **Contro i mazzi aggro e i tabelloni larghi.** È il matchup che la nota sul mulligan ha in mente quando dice di tenere Jill: ogni volta che subisce danni cura 2 alla tua barriera. Baby Bear punisce ogni attaccante che passa, Jekyll cura ciò che conta, gli otto punti di Tin Woodman rimettono in piedi una barriera. Non inseguire le loro unità con i Tools una per una: stabilizza la barriera, arriva a otto mana e lascia che Forbidden Knowledge si prenda tutto il tabellone.
 
-**Contro gli altri mazzi controllo.** Decide il vantaggio carte, e questo mazzo pesca più di quasi tutti: Spellbook è la carta da proteggere e da giocare per prima. Tieni Hyde per una corsia rimasta vuota, e conserva Holy Water per una Leggendaria la cui abilità regge il mazzo avversario, come [Mulan](/it/cards/mulan), che ripete le abilità Alla rivelazione dei suoi alleati, o la [Queen of Hearts](/it/cards/queen-of-hearts), che ne ripete le abilità Alla morte.
+**Contro gli altri mazzi controllo.** Decide il vantaggio carte, e questo mazzo pesca più di quasi tutti: Spellbook è la carta da proteggere e da giocare per prima. Tieni Hyde per una corsia rimasta vuota, e conserva Holy Water per una Leggendaria la cui abilità regge il mazzo avversario, come [Mulan](/it/cards/mulan), che ripete le abilità Alla Rivelazione dei suoi alleati, o la [Queen of Hearts](/it/cards/queen-of-hearts), che ne ripete le abilità Alla Morte.
 
 ## Errori da evitare
 
@@ -2945,12 +2979,12 @@ Il mazzo è segnato solo per la ladder, ma si inserisce bene in una formazione C
     title: "Origins TCG spiegato in cinque minuti",
     excerpt: "Cos'è Origins TCG, come funziona una partita sulle tre corsie a turni simultanei, cosa vuol dire free-to-compete e come giocarci gratis su Steam oggi.",
     readTime: 6,
-    updated: "2026-10-28",
+    updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
       { q: "Cos'è Origins TCG?", a: "Un gioco di carte collezionabili digitale di Koin Games, studio di Tampa (Florida) fondato nel 2021. I personaggi sono leggende di pubblico dominio — Robin Hood, Mulan, Queen of Hearts, Dracula e molti altri — reinterpretate in un unico mondo originale." },
       { q: "Quanto dura una partita?", a: "Circa sette minuti. I due giocatori agiscono insieme su tre corsie, quindi non si aspetta mai il turno dell'avversario." },
-      { q: "Da quante carte è fatto un mazzo?", a: "Venticinque, costruite intorno a una Leggendaria con un'abilità caratteristica. Mulan ripete le abilità Alla rivelazione dei tuoi alleati, la Queen of Hearts ripete le loro abilità Alla morte." },
+      { q: "Da quante carte è fatto un mazzo?", a: "Venticinque, costruite intorno a una Leggendaria con un'abilità caratteristica. Mulan ripete le abilità Alla Rivelazione dei tuoi alleati, la Queen of Hearts ripete le loro abilità Alla Morte." },
       { q: "Si può giocare gratis a Origins TCG?", a: "Sì. Origins TCG è Free To Play su Steam, in Accesso anticipato dal 27 ottobre 2026, e Koin Games dice che resterà free-to-play e free-to-compete per sempre, anche se l'Accesso anticipato avrà \"alcune funzioni premium a pagamento\". Ogni carta che serve per giocare a livello competitivo si guadagna giocando; i soldi comprano solo versioni da collezione delle carte." },
     ],
     body: `
@@ -2965,8 +2999,8 @@ La promessa è il **free-to-compete**: ogni carta che serve per giocare a livell
 - **Tre corsie.** Tu e l'avversario combattete su tre tavoli contemporaneamente. Ogni corsia ha un luogo, pescato da un gruppo di più di cento che ruotano e cambiano le regole di quel tavolo.
 - **Turni simultanei.** I due giocatori agiscono insieme, quindi non si aspetta mai. Una partita dura circa sette minuti.
 - **Le carte combattono.** A differenza dei giochi che contano solo i punti sulle corsie, le unità si attaccano: la Potenza è quanto colpisci, la Salute quanto incassi.
-- **Parole chiave.** Il gioco usa, fra le altre, Alla rivelazione, che si attiva quando giochi la carta, Alla morte, Primo colpo, Doppio attacco e Tocco letale.
-- **Una Leggendaria guida il mazzo.** I mazzi sono da 25 carte e ognuno è costruito intorno a una Leggendaria con un'abilità caratteristica: Mulan ripete le abilità Alla rivelazione dei tuoi alleati, la Queen of Hearts ripete le loro abilità Alla morte. Le Leggendarie giocabili sono dodici: [tutte e 12 le Leggendarie, carta per carta](/it/guides/origins-tcg-legendaries).
+- **Parole chiave.** Il gioco usa, fra le altre, Alla Rivelazione, che si attiva quando giochi la carta, Alla Morte, Primo colpo, Doppio attacco e Tocco letale.
+- **Una Leggendaria guida il mazzo.** I mazzi sono da 25 carte e ognuno è costruito intorno a una Leggendaria con un'abilità caratteristica: Mulan ripete le abilità Alla Rivelazione dei tuoi alleati, la Queen of Hearts ripete le loro abilità Alla Morte. Le Leggendarie giocabili sono tredici: [tutte e 13 le Leggendarie, carta per carta](/it/guides/origins-tcg-legendaries).
 
 ## Modalità
 
@@ -2990,7 +3024,7 @@ Origins TCG è in Accesso anticipato su Steam dal 27 ottobre 2026, con l'aggiorn
     metaTitle: "Origins TCG: roadmap e date di uscita",
     excerpt: "Tutte le date confermate di Origins TCG, dal primo post su Steam alla demo, alla Crimson Cup e all'Accesso anticipato del 27 ottobre 2026, e cosa viene dopo.",
     readTime: 4,
-    updated: "2026-11-25",
+    updated: "2026-12-09",
     image: "/media/art-the-club.webp",
     faq: [
       { q: "Quando è uscito Origins TCG su Steam?", a: "In Accesso anticipato il 27 ottobre 2026, con l'aggiornamento 0.8, come gioco free-to-play. Koin Games punta a uscire dall'Accesso anticipato con la versione 1.0 intorno al 17 marzo 2027 (\"roughly\", dice la pagina Steam): una data che può cambiare." },
@@ -3044,7 +3078,7 @@ Origins TCG è in Accesso anticipato su Steam dal 27 ottobre 2026, con l'aggiorn
 - **Adesso.** Origins TCG è gratuito su Steam in Accesso anticipato, ed è in corso il Kickstarter dell'Alpha Edition, la cui data era stata annunciata dal CEO di Koin Games il 17 settembre: tutto quello che c'è da sapere nella nostra [guida al Kickstarter](/it/guides/origins-tcg-kickstarter).
 - **28–29 novembre 2026.** La Harvest Bowl, il torneo di novembre di Koin Games per l'Accesso anticipato: sabato due qualificazioni a doppia eliminazione da 512 giocatori, domenica la giornata finale con i migliori 128, con un mazzo più una riserva di 3 carte, giocata su OriginsMeta. Orari, regole e iscrizione sono nella [nostra pagina della Harvest Bowl](/it/events/harvest-bowl).
 - **2 dicembre 2026.** Parte la Season 2: le ricompense della demo e delle missioni vengono rimosse, quelle del ranked non si possono più ottenere e Van Helsing esce dalla rotazione, secondo la [guida di Koin al collezionismo](/it/news/origins-tcg-collecting-guide-season-2). Lo stesso giorno chiude il Kickstarter.
-- **8 dicembre 2026.** Aggiornamento 0.9, il primo grande aggiornamento: Collector Pass, Prestige, capsule, luoghi nuovi e titoli. Koin l'ha spostato dal 3 dicembre perché tutti i sostenitori del Kickstarter partano dal primo giorno ([State of Origins](/it/news/state-of-origins-november-2026)). Da dicembre i tornei di Koin si giocano sul suo sito, senza limite di giocatori. Segue una stagione fino a metà gennaio e una da metà gennaio a febbraio.
+- **8 dicembre 2026.** [Aggiornamento 0.9](/it/news/patch-notes-0-9), il primo grande aggiornamento: 12 carte nuove con la Leggendaria Beowulf, 20 luoghi nuovi, Collector Pass, Prestige e Marketplace. Koin l'ha spostato dal 3 dicembre perché tutti i sostenitori del Kickstarter partano dal primo giorno ([State of Origins](/it/news/state-of-origins-november-2026)). Da dicembre i tornei di Koin si giocano sul suo sito, senza limite di giocatori. Segue una stagione fino a metà gennaio e una da metà gennaio a febbraio.
 - **Febbraio 2027.** Il set completo Myths and Legends, circa 218 carte, con tutte le ricompense del Kickstarter; l'edizione standard arriva nei negozi.
 - **Fine dell'Accesso anticipato.** Il Myths and Legends Open, per chi si qualifica con i tornei mensili.
 - **Intorno al 17 marzo 2027.** Versione 1.0: la pagina Steam dice che Koin punta a uscire dall'Accesso anticipato "roughly March 17th, 2027", una data che può cambiare.
@@ -3243,7 +3277,7 @@ Lingue: dalla [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026 il gioco sup
 1. **Installa Steam** ed entra con un account (quello gratuito basta).
 2. **Apri la [pagina di Origins TCG](https://store.steampowered.com/app/4429430/Origins_TCG/)** e premi il tasto per giocare gratis: il gioco è Free To Play. Oppure cerca "Origins TCG" dentro Steam. L'installazione dura un paio di minuti. Se hai giocato la demo, account e collezione sono già nella versione in Accesso anticipato, e la demo si può disinstallare.
 3. **Scegli la lingua** se Steam non l'ha fatto: tasto destro sul gioco nella libreria, Proprietà, Lingua. L'italiano traduce interfaccia e testi; il doppiaggio è in inglese.
-4. **Gioca il tutorial** e poi le missioni: insegnano le tre corsie, i turni simultanei e le parole chiave Alla rivelazione, Alla morte, Primo colpo, Doppio attacco e Tocco letale. La nostra [guida in cinque minuti](/it/guides/origins-tcg-explained) copre le stesse cose per iscritto.
+4. **Gioca il tutorial** e poi le missioni: insegnano le tre corsie, i turni simultanei e le parole chiave Alla Rivelazione, Alla Morte, Primo colpo, Doppio attacco e Tocco letale. La nostra [guida in cinque minuti](/it/guides/origins-tcg-explained) copre le stesse cose per iscritto.
 5. **Vai online** e prova i mazzi preimpostati. Quando vuoi qualcosa di più, leggi i [mazzi pubblicati dalla community](/it/decks), ricostruiscili nel [deck builder](/it/deck-builder) e controlla le statistiche attuali delle carte nel [database carte](/it/cards) (patch 0.7 del 29 settembre 2026; le patch notes della 0.8 non citano modifiche alle carte).
 
 ## Cosa porta l'Accesso anticipato

@@ -72,6 +72,8 @@ describe("la prima tier list delle Leggendarie (09/11/2026)", () => {
       "queen-of-hearts": "C", "robin-hood": "C", merlin: "C",
       "dr-frank": "D", dorothy: "D",
       "wicked-stepmother": "unranked",
+      // entrata con la 0.9, dopo la lettura
+      beowulf: "unranked",
     });
     assert.equal(tierList.updated, legendaryEvidence.read);
   });

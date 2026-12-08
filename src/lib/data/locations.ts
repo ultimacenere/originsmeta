@@ -18,11 +18,17 @@ import type { PatchId } from "./cards";
  * `verified: false` finché non si confrontano uno per uno con il gioco, come è stato fatto per le carte il
  * 22/09/2026: quando succede, si aggiorna `locationsVerified` qui sotto e si mette `verified: true`.
  *
+ * LA 0.9 (08/12/2026). Cinque luoghi dell'elenco hanno l'effetto nuovo (Giant's Beacon, Gold Spinning Wheel, The Gallows,
+ * The Hill, Wonderland), con i testi ufficiali letti nei file del gioco nelle otto lingue (⚔️ scritto a parole, come nelle altre
+ * voci). Training Dojo non cambia effetto ma è fuori dai pool di classificata e tornei. Tectonic Decay, ora London Bridge, qui
+ * non c'è mai stato. I 20 luoghi nuovi non si aggiungono: i file del gioco ne hanno 138 e non dicono quali sono attivi. Lo dice
+ * la riga `locations.update09` dei dizionari, in fondo a /locations.
+ *
  * COME È FATTA UNA VOCE
  * - `slug`: chiave stabile, usata nell'indirizzo della pagina e nelle ancore.
  * - `name`: il nome ufficiale, in inglese come nel gioco (i nomi delle carte non si traducono).
  * - `effect`: il testo dell'effetto in inglese, italiano, spagnolo, francese (dal 07/10/2026), portoghese, tedesco e russo (dal 20/10/2026). Italiano e spagnolo sono
- *   nostri ma usano il glossario ufficiale del gioco, come i testi delle carte in `card-lore.ts` (Alla rivelazione / Al
+ *   nostri ma usano il glossario ufficiale del gioco, come i testi delle carte in `card-lore.ts` (Alla Rivelazione / Al
  *   revelar, Travolgere / Arrollar, Muovere / Mover, spazio / espacio…): vedi `docs/testi-di-gioco.md`. Il francese usa il
  *   glossario del gioco letto l'08/10/2026 (`docs/francese.md`: À la révélation, Piétinement, Déplacer, case, lieu…).
  *   Il portoghese del Brasile (dal 20/10/2026) è nostro con il glossario del gioco letto quel giorno (`docs/portoghese.md`:
@@ -158,7 +164,7 @@ export const locations: GameLocation[] = [
   {
     slug: "burial-grounds",
     name: "Burial Grounds",
-    effect: { en: "On Death abilities happen twice here.", it: "Le abilità Alla morte avvengono due volte qui.", es: "Las habilidades Al morir ocurren dos veces aquí.", fr: "Les capacités À la mort se produisent deux fois ici.", pt: "As habilidades Ao morrer acontecem duas vezes aqui.", de: "Fähigkeiten Bei Tod werden hier zweimal ausgelöst.", ru: "Способности При смерти здесь срабатывают дважды.", "zh-cn": "死亡时能力在此处触发两次。" },
+    effect: { en: "On Death abilities happen twice here.", it: "Le abilità Alla Morte avvengono due volte qui.", es: "Las habilidades Al morir ocurren dos veces aquí.", fr: "Les capacités À la mort se produisent deux fois ici.", pt: "As habilidades Ao morrer acontecem duas vezes aqui.", de: "Fähigkeiten Bei Tod werden hier zweimal ausgelöst.", ru: "Способности При смерти здесь срабатывают дважды.", "zh-cn": "死亡时能力在此处触发两次。" },
     tags: ["ability"],
   },
   {
@@ -202,13 +208,13 @@ export const locations: GameLocation[] = [
   {
     slug: "giants-beacon",
     name: "Giant's Beacon",
-    effect: { en: "Draw your highest-cost card. Set its cost to 1.", it: "Pesca la tua carta dal costo più alto. Porta il suo costo a 1.", es: "Roba tu carta de mayor coste. Fija su coste en 1.", fr: "Piochez votre carte au coût le plus élevé. Fixez son coût à 1.", pt: "Compra a sua carta de custo mais alto. O custo dela passa a ser 1.", de: "Ziehe deine Karte mit den höchsten Kosten. Setze ihre Kosten auf 1.", ru: "Возьмите свою карту с наибольшей стоимостью. Её стоимость становится равной 1.", "zh-cn": "抽出你费用最高的牌，将其费用设为 1。" },
+    effect: { en: "Draw your highest-cost card. Set its cost to 5.", it: "Pesca la tua carta con il costo più alto. Imposta il suo costo a 5.", es: "Roba tu carta de mayor coste. Fija su coste a 5.", fr: "Piochez votre carte au coût le plus élevé. Fixez son coût à 5.", pt: "Compra a sua carta de maior custo. Define o seu custo como 5.", de: "Ziehe deine Karte mit den höchsten Kosten. Setze ihre Kosten auf 5.", ru: "Возьмите свою карту с наибольшей стоимостью. Её стоимость становится 5.", "zh-cn": "抽出你费用最高的卡牌。将其费用设为 5。" },
     tags: ["cards", "mana"],
   },
   {
     slug: "gold-spinning-wheel",
     name: "Gold Spinning Wheel",
-    effect: { en: "Cards cost 1 less to play.", it: "Le carte costano 1 in meno da giocare.", es: "Las cartas cuestan 1 menos.", fr: "Les cartes coûtent 1 de moins.", pt: "As cartas custam 1 menos ao serem jogadas.", de: "Karten kosten beim Ausspielen 1 weniger.", ru: "Карты стоят на 1 меньше.", "zh-cn": "所有牌打出时费用减少 1。" },
+    effect: { en: "Spells cost 1 less to play.", it: "Le magie costano 1 in meno da giocare.", es: "Los hechizos cuestan 1 menos al jugarlos.", fr: "Les sorts coûtent 1 de moins à jouer.", pt: "Os feitiços custam 1 menos ao serem jogados.", de: "Zauber kosten 1 weniger.", ru: "Заклинания стоят на 1 меньше.", "zh-cn": "法术费用减少 1 点。" },
     tags: ["mana"],
   },
   {
@@ -259,7 +265,7 @@ export const locations: GameLocation[] = [
   {
     slug: "mirror-dimension",
     name: "Mirror Dimension",
-    effect: { en: "On Reveal abilities happen twice here.", it: "Le abilità Alla rivelazione avvengono due volte qui.", es: "Las habilidades Al revelar ocurren dos veces aquí.", fr: "Les capacités À la révélation se produisent deux fois ici.", pt: "As habilidades Ao revelar acontecem duas vezes aqui.", de: "Fähigkeiten Beim Aufdecken werden hier zweimal ausgelöst.", ru: "Способности При раскрытии здесь срабатывают дважды.", "zh-cn": "揭示时能力在此处触发两次。" },
+    effect: { en: "On Reveal abilities happen twice here.", it: "Le abilità Alla Rivelazione avvengono due volte qui.", es: "Las habilidades Al revelar ocurren dos veces aquí.", fr: "Les capacités À la révélation se produisent deux fois ici.", pt: "As habilidades Ao revelar acontecem duas vezes aqui.", de: "Fähigkeiten Beim Aufdecken werden hier zweimal ausgelöst.", ru: "Способности При раскрытии здесь срабатывают дважды.", "zh-cn": "揭示时能力在此处触发两次。" },
     tags: ["ability"],
   },
   {
@@ -328,21 +334,13 @@ export const locations: GameLocation[] = [
   {
     slug: "the-gallows",
     name: "The Gallows",
-    effect: { en: "When a character enters play here, destroy the enemy across from it.", it: "Quando un personaggio entra in gioco qui, distruggi il nemico di fronte a lui.", es: "Cuando un personaje entra en juego aquí, destruye al enemigo frente a él.", fr: "Quand un personnage entre en jeu ici, détruisez l'ennemi en face de lui.", pt: "Quando um personagem entra em jogo aqui, destrói o inimigo à frente dele.", de: "Wenn ein Charakter hier ins Spiel kommt, zerstöre den gegnerischen Charakter ihm gegenüber.", ru: "Когда персонаж входит в игру здесь, уничтожает врага напротив него.", "zh-cn": "当一个角色在此处进场时，消灭其对面的敌人。" },
+    effect: { en: "When an ally enters play here, destroy a random enemy here.", it: "Quando un alleato entra in gioco qui, distruggi un nemico casuale qui.", es: "Cuando un aliado entra en juego aquí, destruye un enemigo aleatorio aquí.", fr: "Quand un allié entre en jeu ici, détruisez un ennemi aléatoire ici.", pt: "Quando um aliado entra em jogo aqui, destrói um inimigo aleatório aqui.", de: "Wenn hier ein Verbündeter ins Spiel kommt, zerstöre einen zufälligen Gegner hier.", ru: "Когда союзник входит в игру здесь, уничтожает случайного врага здесь.", "zh-cn": "当友方角色在此处进入战场时，摧毁此处一个随机敌方角色。" },
     tags: ["destroy"],
   },
   {
     slug: "the-hill",
     name: "The Hill",
-    effect: {
-      en: "After combat, if there is more than one character here, destroy ALL characters who share the lowest power.",
-      it: "Dopo il combattimento, se qui c'è più di un personaggio, distruggi TUTTI i personaggi con la potenza più bassa.",
-      es: "Después del combate, si hay más de un personaje aquí, destruye a TODOS los personajes que compartan el poder más bajo.",
-      fr: "Après le combat, s'il y a plus d'un personnage ici, détruisez TOUS les personnages qui ont la puissance la plus basse.",
-      pt: "Depois do combate, se houver mais de um personagem aqui, destrói TODOS os personagens empatados com o menor Poder.",
-      de: "Nach dem Kampf: Wenn hier mehr als ein Charakter ist, zerstöre ALLE Charaktere mit der niedrigsten Kraft.",
-      ru: "После боя, если здесь больше одного персонажа, уничтожает ВСЕХ персонажей с наименьшей Силой.", "zh-cn": "战斗后，如果此处有一个以上的角色，消灭所有力量并列最低的角色。",
-    },
+    effect: { en: "After combat, destroy ALL characters here except for those that share the highest power.", it: "Dopo il combattimento, distruggi TUTTI i personaggi qui, tranne quelli che condividono la potenza più alta.", es: "Después del combate, destruye a TODOS los personajes aquí, excepto a los que compartan el poder más alto.", fr: "Après le combat, détruisez TOUS les personnages ici, sauf ceux qui partagent la puissance la plus élevée.", pt: "Depois do combate, destrói TODOS os personagens aqui, exceto os que partilhem o Poder mais alto.", de: "Zerstöre nach dem Kampf ALLE Charaktere hier, außer denen, die sich die höchste Kraft teilen.", ru: "После боя уничтожает здесь ВСЕХ персонажей, кроме тех, у кого наибольшая Сила.", "zh-cn": "战斗后，摧毁此处所有角色，力量并列最高的除外。" },
     tags: ["destroy"],
   },
   {
@@ -404,8 +402,8 @@ export const locations: GameLocation[] = [
   {
     slug: "wonderland",
     name: "Wonderland",
-    effect: { en: "Reverse the attack order.", it: "Inverti l'ordine di attacco.", es: "Invierte el orden de ataque.", fr: "Inversez l'ordre d'attaque.", pt: "Inverte a ordem de ataque.", de: "Kehre die Angriffsreihenfolge um.", ru: "Меняет порядок атаки на обратный.", "zh-cn": "反转攻击顺序。" },
-    tags: ["ability"],
+    effect: { en: "Characters here have Movable.", it: "I personaggi qui sono Spostabili.", es: "Los personajes aquí son Movibles.", fr: "Les personnages ici sont Mobiles.", pt: "Os personagens aqui são Móveis.", de: "Charaktere hier sind Beweglich.", ru: "Персонажи здесь Подвижные.", "zh-cn": "此处的角色可移动。" },
+    tags: ["keyword", "move"],
   },
 ];
 
