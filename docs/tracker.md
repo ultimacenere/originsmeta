@@ -1067,3 +1067,25 @@ dipende.
   calo in 8 partite (una carta per mezzo minuto). Le carte del mazzo Relentless non c'erano ancora: Dr. Frank, It's
   Alive, Rinascita, Koschei, trasformazioni e scarti sono provati con partite finte nei test. Da guardare alla prima
   partita vera contro Cyber Queen o con Dr. Frank.
+
+## Partite finte col gioco in secondo piano (29/11/2026, da pubblicare)
+
+Segnalazione di Ballfire nel forum dei feedback (20/11/2026): 12 partite registrate, tutte sconfitte, mai giocate, con il
+gioco in alt-tab. Dalla 0.8 del gioco l'esito arriva solo dallo stendardo di fine partita letto sullo schermo
+(`finishFromScreen` in `main.ts`), e bastavano due fotogrammi letti come stendardo, senza nessun segno di gioco: una
+schermata che ci somiglia, rimasta lì, diventava una sconfitta ogni 3 minuti (`NEAR_MS`), e ogni ripartenza della
+ripresa (finestra ridotta a icona o sparita e ritrovata, `poll` ogni 5 s) la rileggeva da capo.
+
+Correzione, sul branch e non ancora in una release:
+
+- `bannerAfterPlay` (`src/shared/reconstruct.ts`, test in `reconstruct.test.ts`): lo stendardo vale solo se nei 3 minuti
+  prima, e prima del primo stendardo confermato, si è giocato: mana confermato o il tabellone con carte in almeno due
+  fotogrammi. Uno stendardo rimasto a schermo dopo una partita vera non ne crea un'altra; la partita in una finestra
+  piccola (mana letto a tratti, 11/10/2026) resta buona perché le carte sul tabellone si leggono.
+- `finishFromScreen` lo chiede (`frames.playedBefore`) e scrive l'evento `match-skipped` invece della partita.
+- La finestra nascosta (`src/frames/frames.ts`) non legge i fotogrammi sotto i 200 px di lato (una finestra ridotta a
+  icona può arrivare come 1×1).
+
+Conseguenza voluta: se l'app parte con la partita già all'ultimo round e vede solo lo stendardo, l'esito non si registra.
+Le partite finte già sul sito si tolgono a mano (`scripts/tracker-fix-match.mjs`). Per vedere quale schermata veniva letta
+come stendardo servirebbe una sessione con `npm run frames` e il gioco in alt-tab.

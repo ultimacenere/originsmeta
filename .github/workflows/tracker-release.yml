@@ -1,0 +1,75 @@
+# Release di OriginsMeta Tracker: al push di un tag `analytics-vX.Y.Z` prova, impacchetta su Windows e pubblica gli zip.
+# Un tag con un suffisso (`-rc.1`) fa una bozza segnata come prerelease, che le app non vedono.
+name: Release di OriginsMeta Tracker
+
+on:
+  push:
+    tags: ["analytics-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tracker-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Versione del tag
+        id: ver
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          ver="${tag#analytics-v}"
+          base="${ver%%-*}"
+          pkg=$(node -p "require('./tracker/package.json').version")
+          if [ "$base" != "$pkg" ]; then echo "Il tag $tag non è la versione di tracker/package.json ($pkg)"; exit 1; fi
+          if [ "$ver" != "$base" ]; then echo "draft=true" >> "$GITHUB_OUTPUT"; else echo "draft=false" >> "$GITHUB_OUTPUT"; fi
+          echo "version=$pkg" >> "$GITHUB_OUTPUT"
+
+      - name: Dipendenze del sito (il Tracker usa src/lib)
+        run: npm ci --no-audit --no-fund
+
+      - name: Dipendenze dell'app
+        working-directory: tracker
+        run: npm ci --no-audit --no-fund
+
+      - name: Prove dell'app
+        working-directory: tracker
+        run: |
+          node scripts/cards.mjs
+          npm test
+          npm run typecheck
+
+      - name: Impacchetta
+        working-directory: tracker
+        run: npm run package
+
+      - name: Pubblica la release
+        working-directory: tracker
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          for f in "out/OriginsMeta-Tracker-win-x64.zip" "out/OriginsMeta-Analytics-win-x64.zip" "out/OriginsMeta-Tracker-$v-win-x64.zip"; do
+            test -s "$f" || { echo "manca $f"; exit 1; }
+          done
+          notes="OriginsMeta Tracker $v. Download e guida: https://originsmeta.com/tracker. Le app già installate si aggiornano da sole. OriginsMeta è un sito fan non ufficiale, non affiliato a Koin Games."
+          extra=""
+          if [ "${{ steps.ver.outputs.draft }}" = "true" ]; then extra="--draft --prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" \
+            "out/OriginsMeta-Tracker-win-x64.zip" \
+            "out/OriginsMeta-Analytics-win-x64.zip" \
+            "out/OriginsMeta-Tracker-$v-win-x64.zip" \
+            --title "OriginsMeta Tracker $v" --notes "$notes" $extra
