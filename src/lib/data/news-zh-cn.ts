@@ -72,16 +72,19 @@ Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游
 - **Curio Chest。** 拥有通行证后，只要游玩并升级，每周就能获得一个。里面是限定收藏品，可能包括卡牌和外观；升到下一级所需的 XP 进度会逐周保留。
 - **Prestige 和 Honor Crest。** 排位对局和 Boss Battle 会给予 Prestige XP，每周还有一份奖励，在用完之前使排位获得的 XP 翻倍。完成整条进度可获得 Honor Crest，它共有六个等级，对战时显示在你的名字旁边。每个资料片开始时进度重置；通行证和徽章会保留。
 - **Prestige Point Card。** 单独出售，最多可同时激活五张，并且会一起累积。点数在 Prestige Shop 中使用，那里还有 48 张限时提供的 Prestige 卡牌。
+- **Collection。** 集中展示你所有卡牌、外观和物品的新页面：可以查看拥有的数量、装备喜爱的物品，还有搜索栏和专门的卡背分区。
 - **Marketplace。** 你可以在游戏内通过 Steam 社区市场购买、出售和交易收藏品。
 - **胶囊和评级。** 主题胶囊会随机给出限定系列中的一件物品。来自 Curio Chest 和 Prestige Shop 的卡牌会在揭示时评级，而且 10 分之上新增了 **Enhanced 10**。Prestige 卡牌的 trade-up（合成升级）系统计划在未来的更新中推出：Koin 建议留着重复的卡。
+- **新外观。** 可在 Prestige Shop 预览的 3D Commander、新的 Commander 皮肤和戴圣诞帽的 Robin Hood、Santa Hood 和 Cyber Queen 头像、动态和传奇贴纸表情、更多玩家称号，以及新卡背，其中包括 2026 年冬季的 Grandmaster 奖励。
 
 背景介绍见 [Koin 的收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2)。
 
 ## 战斗、卡组构筑器和 Practice Mode {#gai-jin}
 
 - **战斗更快。** 角色按地点依次进攻，形成一波连续的攻势，各阶段也更短。展示阶段 Koin 仍在改进。Undo All 现在位于 Ready 旁边，Ctrl+Z 也可以使用，计时器从剩余 15 秒开始提醒。
-- **卡组构筑器。** 支持拖放卡牌、传奇卡牌筛选、每行最多显示六张卡、调整卡组顺序和标记喜爱的卡牌。**卡组代码**现在约 30 个字符，旧代码仍然有效。
-- **Practice Mode。** 你可以选择 Big Bob 使用的卡组，包括你自己的卡组，也可以选择难度：Easy 或 Hard。
+- **卡组构筑器。** 支持拖放卡牌、传奇卡牌筛选、每行最多显示六张卡、调整卡组顺序和标记喜爱的卡牌，快速选择卡组时还新增了 Edit Deck 按钮。**卡组代码**现在约 30 个字符，旧代码仍然有效。
+- **Practice Mode。** 你可以选择 Big Bob 使用的卡组，包括你自己的卡组，也可以选择难度：Easy 或 Hard。AI 的决策也更好、思考更快，离线对局中尤其明显。
+- **音效和修复。** 自适应音乐（曲目仍是临时版本）、更好的战斗音效，以及 Commander、卡牌和地点的新特效。Koin 还修复了匹配和重新连接的问题、库存物品缺失以及 Steam 同步问题。
 
 ## OriginsMeta 上的变化 {#originsmeta}
 

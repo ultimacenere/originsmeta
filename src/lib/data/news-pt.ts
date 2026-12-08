@@ -68,16 +68,19 @@ A Koin repete que tudo isso é cosmético: todas as cartas competitivas continua
 - **Curio Chests.** Com o passe, você ganha um por semana jogando e subindo de nível. Eles trazem colecionáveis limitados, que podem ser cartas e cosméticos, e o XP para o próximo nível é mantido de uma semana para a outra.
 - **Prestige e Honor Crests.** As partidas ranqueadas e as Boss Battles dão Prestige XP, com um bônus semanal que dobra o das ranqueadas até acabar. Ao completar a trilha, você ganha um Honor Crest, que tem seis níveis e aparece ao lado do seu nome na partida. A trilha recomeça a cada expansão; o passe e os brasões ficam.
 - **Prestige Point Cards.** Vendidos à parte, até cinco ativos ao mesmo tempo, e todos se enchem juntos. Os pontos são gastos na Prestige Shop, que também tem 48 cartas Prestige disponíveis por tempo limitado.
+- **Collection.** Uma página nova para todas as suas cartas, cosméticos e itens: mostra quantas cópias você tem, permite equipar os favoritos e tem uma barra de busca e uma seção para os versos de cartas.
 - **Marketplace.** Você compra, vende e troca colecionáveis dentro do jogo, pelo Mercado da Comunidade Steam.
 - **Cápsulas e gradação.** As cápsulas temáticas dão um item aleatório de uma série limitada. As cartas dos Curio Chests e da Prestige Shop recebem a nota ao serem reveladas, e há uma nota nova acima do 10, **Enhanced 10**. Um sistema de trade-up de cartas Prestige está previsto para uma atualização futura: a Koin sugere guardar as repetidas.
+- **Cosméticos novos.** Commanders 3D com prévia na Prestige Shop, novas skins de Commander e um Robin Hood com gorro de Papai Noel, os avatares Santa Hood e Cyber Queen, emotes animados e lendários, mais títulos de jogador e novos versos de cartas, incluindo as recompensas de Grandmaster do inverno de 2026.
 
 Para o contexto, leia o [guia da Koin sobre colecionar](/pt/news/origins-tcg-collecting-guide-season-2).
 
 ## Combate, deck builder e Practice Mode {#melhorias}
 
 - **Combate mais rápido.** Os personagens atacam local por local em uma única onda contínua, e as fases são mais curtas. A Koin ainda está trabalhando na fase de revelação. Undo All fica ao lado de Ready, Ctrl+Z também funciona e o aviso do cronômetro começa aos 15 segundos.
-- **Deck builder.** Arrastar e soltar, filtro de Lendárias, até seis cartas por linha, decks que você pode reordenar e cartas favoritas. Os **códigos de deck** agora têm cerca de 30 caracteres, e os antigos continuam funcionando.
-- **Practice Mode.** Você escolhe o deck que Big Bob joga, até um dos seus, e a dificuldade, Easy ou Hard.
+- **Deck builder.** Arrastar e soltar, filtro de Lendárias, até seis cartas por linha, decks que você pode reordenar, cartas favoritas e um botão Edit Deck na seleção rápida de deck. Os **códigos de deck** agora têm cerca de 30 caracteres, e os antigos continuam funcionando.
+- **Practice Mode.** Você escolhe o deck que Big Bob joga, até um dos seus, e a dificuldade, Easy ou Hard. A IA também toma decisões melhores e pensa mais rápido, principalmente nas partidas offline.
+- **Áudio e correções.** Música adaptativa (as faixas ainda são provisórias), sons de combate melhores e efeitos novos para Commanders, cartas e locais. A Koin também corrigiu problemas de matchmaking e reconexão, itens que faltavam no inventário e problemas de sincronização com a Steam.
 
 ## No OriginsMeta {#originsmeta}
 

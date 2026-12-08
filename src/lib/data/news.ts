@@ -334,16 +334,19 @@ Koin repeats that all of this is cosmetic: every competitive card can still be e
 - **Curio Chests.** With the pass you earn one a week by playing and levelling up. They hold limited collectibles, which may include cards and cosmetics, and XP towards the next level carries over from week to week.
 - **Prestige and Honor Crests.** Ranked matches and Boss Battles give Prestige XP, with a weekly bonus that doubles the XP from ranked until it runs out. Completing the track earns an Honor Crest with six tiers, shown beside your name in battle. The track restarts with each expansion; the pass and your crests stay.
 - **Prestige Point Cards.** Sold separately, up to five active at once, and they all fill up together. The points are spent in the Prestige Shop, which also has 48 Prestige cards available for a limited time.
+- **Collection.** A new page for all your cards, cosmetics and items: it shows how many copies you own, lets you equip your favourites, and has a search bar and a section for card backs.
 - **Marketplace.** You buy, sell and trade collectibles inside the game, through the Steam Community Market.
 - **Capsules and grading.** Themed capsules give a random item from a limited set. Cards from Curio Chests and the Prestige Shop are graded when revealed, and there is a new grade above 10, **Enhanced 10**. A trade-up system for Prestige cards is planned for a future update: Koin suggests keeping your duplicates.
+- **New cosmetics.** 3D Commanders you can preview in the Prestige Shop, new Commander skins and a Robin Hood with a Santa hat, the Santa Hood and Cyber Queen avatars, animated and Legendary sticker emotes, more player titles and new card backs, including the Winter 2026 Grandmaster rewards.
 
 For the background, see [Koin's guide to collecting](/en/news/origins-tcg-collecting-guide-season-2).
 
 ## Combat, deck builder and Practice Mode {#improvements}
 
 - **Faster combat.** Characters attack location by location in one continuous wave, and phases are shorter. Koin is still working on the Reveal Phase. Undo All is next to Ready, Ctrl+Z works too, and the timer warning starts at 15 seconds.
-- **Deck builder.** Drag and drop, a filter for Legendaries, up to six cards per row, decks you can reorder and favourite cards. **Deck codes** are now around 30 characters long, and the old ones still work.
-- **Practice Mode.** You choose the deck Big Bob plays, even one of yours, and the difficulty, Easy or Hard.
+- **Deck builder.** Drag and drop, a filter for Legendaries, up to six cards per row, decks you can reorder, favourite cards and an Edit Deck button in the quick deck selection. **Deck codes** are now around 30 characters long, and the old ones still work.
+- **Practice Mode.** You choose the deck Big Bob plays, even one of yours, and the difficulty, Easy or Hard. The AI also makes better decisions and thinks faster, above all in offline matches.
+- **Audio and fixes.** Adaptive music (the tracks are still placeholders), better combat sounds and new effects for Commanders, cards and locations. Koin has also fixed matchmaking and reconnect issues, missing inventory items and Steam synchronization problems.
 
 ## On OriginsMeta {#originsmeta}
 
@@ -407,16 +410,19 @@ Koin ripete che è tutto cosmetico: ogni carta competitiva si ottiene ancora gra
 - **Curio Chest.** Con il pass se ne guadagna una a settimana giocando e salendo di livello. Contengono collezionabili limitati, che possono essere carte e oggetti cosmetici, e gli XP verso il livello successivo restano da una settimana all'altra.
 - **Prestige e Honor Crest.** Ranked e Boss Battle danno Prestige XP, con un bonus settimanale che raddoppia quelli delle ranked finché non si esaurisce. Chi completa il percorso riceve un Honor Crest, che ha sei livelli e compare accanto al nome in partita. Il percorso riparte a ogni espansione; pass e stemmi restano.
 - **Prestige Point Card.** Si comprano a parte, fino a cinque attive insieme, e si riempiono tutte in contemporanea. I punti si spendono nel Prestige Shop, dove ci sono anche 48 carte Prestige disponibili per un periodo limitato.
+- **Collection.** Una pagina nuova per tutte le tue carte, i cosmetici e gli oggetti: mostra quante copie hai, fa equipaggiare i preferiti e ha una barra di ricerca e una sezione per i dorsi delle carte.
 - **Marketplace.** Si comprano, vendono e scambiano collezionabili dentro il gioco, attraverso il Mercato della Comunità di Steam.
 - **Capsule e grading.** Le capsule a tema danno un oggetto a caso da una serie limitata. Le carte delle Curio Chest e del Prestige Shop ricevono il voto quando vengono rivelate, e sopra il 10 c'è un voto nuovo, **Enhanced 10**. Per un aggiornamento futuro è previsto un sistema di trade-up delle carte Prestige: Koin consiglia di tenere i doppioni.
+- **Cosmetici nuovi.** Commander 3D da vedere in anteprima nel Prestige Shop, nuove skin dei Commander e un Robin Hood col cappello da Babbo Natale, gli avatar Santa Hood e Cyber Queen, emote animate e leggendarie, altri titoli giocatore e nuovi dorsi delle carte, compresi i premi Grandmaster dell'inverno 2026.
 
 Per il quadro completo c'è la [guida di Koin al collezionismo](/it/news/origins-tcg-collecting-guide-season-2).
 
 ## Combattimento, deck builder e Practice Mode {#miglioramenti}
 
 - **Combattimento più veloce.** I personaggi attaccano luogo per luogo in un'unica ondata continua e le fasi sono più corte. Sulla fase di rivelazione Koin sta ancora lavorando. Undo All è accanto a Ready, funziona anche Ctrl+Z e l'avviso del timer parte a 15 secondi.
-- **Deck builder.** Carte da trascinare, filtro per le Leggendarie, fino a sei carte per riga, mazzi da riordinare e carte preferite. I **codici mazzo** ora sono lunghi circa 30 caratteri, e quelli vecchi valgono ancora.
-- **Practice Mode.** Scegli il mazzo di Big Bob, anche uno dei tuoi, e la difficoltà, Easy o Hard.
+- **Deck builder.** Carte da trascinare, filtro per le Leggendarie, fino a sei carte per riga, mazzi da riordinare, carte preferite e un tasto Edit Deck nella scelta rapida del mazzo. I **codici mazzo** ora sono lunghi circa 30 caratteri, e quelli vecchi valgono ancora.
+- **Practice Mode.** Scegli il mazzo di Big Bob, anche uno dei tuoi, e la difficoltà, Easy o Hard. L'IA prende anche decisioni migliori e pensa più in fretta, soprattutto nelle partite offline.
+- **Audio e correzioni.** Musica adattiva (i brani sono ancora provvisori), suoni di combattimento migliori ed effetti nuovi per Commander, carte e luoghi. Koin ha anche corretto problemi di matchmaking e riconnessione, oggetti mancanti dall'inventario e problemi di sincronizzazione con Steam.
 
 ## Su OriginsMeta {#originsmeta}
 
@@ -480,16 +486,19 @@ Koin repite que todo esto es cosmético: todas las cartas competitivas se siguen
 - **Curio Chests.** Con el pase consigues uno a la semana jugando y subiendo de nivel. Contienen coleccionables limitados, que pueden ser cartas y cosméticos, y la XP hacia el siguiente nivel se conserva de una semana a otra.
 - **Prestige y Honor Crests.** Las partidas clasificatorias y las Boss Battles dan Prestige XP, con una bonificación semanal que duplica la de las clasificatorias hasta que se agota. Al completar el recorrido consigues un Honor Crest, que tiene seis niveles y aparece junto a tu nombre en la partida. El recorrido empieza de cero con cada expansión; el pase y los emblemas se quedan.
 - **Prestige Point Cards.** Se compran aparte, hasta cinco activas a la vez, y todas se llenan al mismo tiempo. Los puntos se gastan en la Prestige Shop, donde también hay 48 cartas Prestige disponibles por tiempo limitado.
+- **Collection.** Una página nueva para todas tus cartas, cosméticos y objetos: muestra cuántas copias tienes, te deja equipar tus favoritos y tiene una barra de búsqueda y una sección de dorsos de cartas.
 - **Marketplace.** Compras, vendes e intercambias coleccionables dentro del juego, a través del Mercado de la Comunidad de Steam.
 - **Cápsulas y gradación.** Las cápsulas temáticas dan un objeto al azar de una serie limitada. Las cartas de los Curio Chests y de la Prestige Shop reciben su nota al revelarse, y por encima del 10 hay una nota nueva, **Enhanced 10**. Para una actualización futura está previsto un sistema de trade-up de cartas Prestige: Koin aconseja guardar las repetidas.
+- **Cosméticos nuevos.** Commanders 3D que puedes previsualizar en la Prestige Shop, nuevas skins de Commander y un Robin Hood con gorro de Papá Noel, los avatares Santa Hood y Cyber Queen, emotes animados y legendarios, más títulos de jugador y nuevos dorsos de cartas, incluidas las recompensas de Grandmaster del invierno de 2026.
 
 Para el contexto, lee la [guía de Koin sobre el coleccionismo](/es/news/origins-tcg-collecting-guide-season-2).
 
 ## Combate, deck builder y Practice Mode {#mejoras}
 
 - **Combate más rápido.** Los personajes atacan lugar por lugar en una sola oleada continua y las fases son más cortas. Koin sigue trabajando en la fase de revelación. Undo All está junto a Ready, también funciona Ctrl+Z y el aviso del temporizador empieza a los 15 segundos.
-- **Deck builder.** Arrastrar y soltar, un filtro de Legendarias, hasta seis cartas por fila, mazos que puedes reordenar y cartas favoritas. Los **códigos de mazo** ahora tienen unos 30 caracteres, y los antiguos siguen funcionando.
-- **Practice Mode.** Eliges el mazo que juega Big Bob, incluso uno tuyo, y la dificultad, Easy o Hard.
+- **Deck builder.** Arrastrar y soltar, un filtro de Legendarias, hasta seis cartas por fila, mazos que puedes reordenar, cartas favoritas y un botón Edit Deck en la selección rápida de mazo. Los **códigos de mazo** ahora tienen unos 30 caracteres, y los antiguos siguen funcionando.
+- **Practice Mode.** Eliges el mazo que juega Big Bob, incluso uno tuyo, y la dificultad, Easy o Hard. La IA también toma mejores decisiones y piensa más rápido, sobre todo en las partidas sin conexión.
+- **Audio y correcciones.** Música adaptativa (las pistas todavía son provisionales), mejores sonidos de combate y efectos nuevos para Commanders, cartas y lugares. Koin también ha corregido problemas de emparejamiento y reconexión, objetos que faltaban en el inventario y problemas de sincronización con Steam.
 
 ## En OriginsMeta {#originsmeta}
 

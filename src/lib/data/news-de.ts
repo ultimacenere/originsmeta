@@ -67,16 +67,19 @@ Koin betont noch einmal, dass das alles kosmetisch ist: Jede wettbewerbsfähige 
 - **Curio Chests.** Mit dem Pass verdienst du dir eine pro Woche, indem du spielst und im Level aufsteigst. Sie enthalten limitierte Sammelobjekte, darunter möglicherweise Karten und Kosmetik, und deine XP zum nächsten Level bleiben von Woche zu Woche erhalten.
 - **Prestige und Honor Crests.** Ranglisten-Matches und Boss Battles geben Prestige XP, mit einem wöchentlichen Bonus, der die XP aus der Rangliste verdoppelt, bis er aufgebraucht ist. Wer den Track abschließt, bekommt ein Honor Crest mit sechs Stufen, das im Match neben dem Namen steht. Der Track beginnt mit jeder Erweiterung neu; Pass und Wappen bleiben.
 - **Prestige Point Cards.** Separat erhältlich, bis zu fünf gleichzeitig aktiv, und alle füllen sich zusammen. Die Punkte gibst du im Prestige Shop aus, wo es auch 48 Prestige-Karten für begrenzte Zeit gibt.
+- **Collection.** Eine neue Seite für alle deine Karten, kosmetischen Objekte und Gegenstände: Sie zeigt, wie viele Exemplare du besitzt, lässt dich deine Favoriten ausrüsten und hat eine Suchleiste und einen Bereich für Kartenrücken.
 - **Marketplace.** Du kaufst, verkaufst und tauschst Sammelobjekte im Spiel, über den Steam-Communitymarkt.
 - **Kapseln und Grading.** Themenkapseln geben ein zufälliges Objekt aus einer limitierten Serie. Karten aus Curio Chests und dem Prestige Shop werden beim Aufdecken bewertet, und über der 10 gibt es eine neue Note, **Enhanced 10**. Ein Trade-up-System für Prestige-Karten ist für ein späteres Update geplant: Koin rät, doppelte Karten zu behalten.
+- **Neue kosmetische Objekte.** 3D-Commander mit Vorschau im Prestige Shop, neue Commander-Skins und ein Robin Hood mit Weihnachtsmütze, die Avatare Santa Hood und Cyber Queen, animierte und legendäre Sticker-Emotes, weitere Spielertitel und neue Kartenrücken, darunter die Grandmaster-Belohnungen für den Winter 2026.
 
 Den Hintergrund findest du in [Koins Guide zum Sammeln](/de/news/origins-tcg-collecting-guide-season-2).
 
 ## Kampf, Deckbuilder und Practice Mode {#verbesserungen}
 
 - **Schnellerer Kampf.** Die Charaktere greifen Ort für Ort in einer durchgehenden Welle an, und die Phasen sind kürzer. An der Aufdeckphase arbeitet Koin noch. Undo All steht neben Ready, Strg+Z funktioniert auch, und die Timer-Warnung beginnt bei 15 Sekunden.
-- **Deckbuilder.** Drag-and-drop, ein Filter für Legendäre, bis zu sechs Karten pro Reihe, Decks zum Umsortieren und Lieblingskarten. **Deckcodes** sind jetzt rund 30 Zeichen lang, und die alten funktionieren weiterhin.
-- **Practice Mode.** Du wählst das Deck, das Big Bob spielt, auch eines von deinen, und die Schwierigkeit, Easy oder Hard.
+- **Deckbuilder.** Drag-and-drop, ein Filter für Legendäre, bis zu sechs Karten pro Reihe, Decks zum Umsortieren, Lieblingskarten und ein Edit-Deck-Button in der Deck-Schnellauswahl. **Deckcodes** sind jetzt rund 30 Zeichen lang, und die alten funktionieren weiterhin.
+- **Practice Mode.** Du wählst das Deck, das Big Bob spielt, auch eines von deinen, und die Schwierigkeit, Easy oder Hard. Die KI trifft außerdem bessere Entscheidungen und denkt schneller, vor allem in Offline-Partien.
+- **Audio und Fehlerbehebungen.** Adaptive Musik (die Stücke sind noch Platzhalter), bessere Kampfsounds und neue Effekte für Commander, Karten und Orte. Koin hat außerdem Probleme bei Matchmaking und Wiederverbindung, fehlende Gegenstände im Inventar und Probleme bei der Steam-Synchronisierung behoben.
 
 ## Auf OriginsMeta {#originsmeta}
 
