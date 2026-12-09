@@ -55,7 +55,7 @@ export const DECK_CODE_RE = /^(?:KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}|OTCG2[0-9A-Z]
  * è passata: fino ad allora la rotta di sincronizzazione toglie il codice OTCG2 dalla partita invece di farla scartare
  * dal database (il codice non lo legge nessuna pagina; le carte restano). Dopo `db-migrate` si mette a true.
  */
-export const OTCG2_IN_DB = false;
+export const OTCG2_IN_DB = true;
 
 /** La partita come la scrive il database oggi: senza il codice OTCG2 se il database non lo accetta ancora. */
 export function forDatabase<T extends { deckCode: string | null }>(row: T, otcg2InDb = OTCG2_IN_DB): T {

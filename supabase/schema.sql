@@ -6855,7 +6855,7 @@ grant execute on function public.market_board(text) to anon, authenticated;
 -- portoghese (DB_PENDING_LOCALE in src/lib/community/translate.ts), e la pagina portoghese mostra l'originale con la sua
 -- nota; scripts/translate-*.mjs recuperano gli arretrati dopo.
 alter table public.tracker_downloads drop constraint if exists tracker_downloads_lang_check;
-alter table public.tracker_downloads add constraint tracker_downloads_lang_check check (lang in ('en', 'it', 'es', 'fr', 'pt', 'de', 'ru', 'zh-cn'));
+alter table public.tracker_downloads add constraint tracker_downloads_lang_check check (lang in ('en', 'it', 'es', 'fr', 'pt', 'de', 'ru', 'zh-cn')) not valid;
 
 -- =====================================================================================================
 -- ===== 20/10/2026: TEDESCO =====
@@ -6866,7 +6866,7 @@ alter table public.tracker_downloads add constraint tracker_downloads_lang_check
 -- tracker_downloads si rifà qui con la lista intera. Il sito regge senza questa migrazione (DB_PENDING_LOCALES in
 -- src/lib/community/translate.ts).
 alter table public.tracker_downloads drop constraint if exists tracker_downloads_lang_check;
-alter table public.tracker_downloads add constraint tracker_downloads_lang_check check (lang in ('en', 'it', 'es', 'fr', 'pt', 'de', 'ru', 'zh-cn'));
+alter table public.tracker_downloads add constraint tracker_downloads_lang_check check (lang in ('en', 'it', 'es', 'fr', 'pt', 'de', 'ru', 'zh-cn')) not valid;
 
 -- =====================================================================================================
 -- ===== 20/10/2026: RUSSO =====
@@ -8270,7 +8270,7 @@ comment on table public.card_votes_guest is 'Voti alle carte di chi non ha l''ac
 -- blocco); componenti StagedBracket e BanPanel. Prova a secco: node scripts/tournament-dry-run.mjs (sezione Top cut).
 
 alter table public.tournaments drop constraint if exists tournaments_size_check;
-alter table public.tournaments add constraint tournaments_size_check check (size in (4, 8, 16, 32, 64, 128, 256));
+alter table public.tournaments add constraint tournaments_size_check check (size in (4, 8, 16, 32, 64, 128, 256, 512, 1024)) not valid; -- 09/12: il vincolo vero e definitivo è più sotto (doppia eliminazione fino a 1024); qui not valid perché i tornei esistenti oltre 256 posti non lo violino rilanciando lo schema
 alter table public.tournaments add column if not exists top_cut int;
 alter table public.tournaments add column if not exists top_cut_hold boolean not null default false;
 alter table public.tournaments add column if not exists top_cut_released_at timestamptz;
@@ -8867,7 +8867,7 @@ grant execute on function public.steam_link_remove() to authenticated;
 -- =====================================================================================================
 
 alter table public.tournaments drop constraint if exists tournaments_format_check;
-alter table public.tournaments add constraint tournaments_format_check check (format in ('single_elim', 'swiss', 'groups'));
+alter table public.tournaments add constraint tournaments_format_check check (format in ('single_elim', 'swiss', 'groups')) not valid;
 alter table public.tournaments add column if not exists swiss_rounds int;
 alter table public.tournaments add column if not exists group_size int;
 alter table public.tournaments add column if not exists group_advance int;
@@ -8894,9 +8894,9 @@ alter table public.tournaments add constraint tournaments_format_options_check c
 alter table public.tournament_matches add column if not exists stage text;
 alter table public.tournament_matches add column if not exists grp int;
 alter table public.tournament_matches drop constraint if exists tournament_matches_stage_check;
-alter table public.tournament_matches add constraint tournament_matches_stage_check check (stage is null or stage in ('swiss', 'group', 'champion'));
+alter table public.tournament_matches add constraint tournament_matches_stage_check check (stage is null or stage in ('swiss', 'group', 'champion')) not valid;
 alter table public.tournament_matches drop constraint if exists tournament_matches_grp_check;
-alter table public.tournament_matches add constraint tournament_matches_grp_check check (grp is null or (stage = 'group' and grp between 0 and 255));
+alter table public.tournament_matches add constraint tournament_matches_grp_check check (grp is null or (stage = 'group' and grp between 0 and 255)) not valid;
 
 alter table public.tournament_decks add column if not exists sideboard jsonb not null default '[]'::jsonb;
 alter table public.tournament_decks drop constraint if exists tournament_decks_sideboard_check;
