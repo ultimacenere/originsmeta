@@ -36,7 +36,7 @@
  *                         /account né lo stesso mazzo salvato di nuovo: `created` di saveDeckPrivate; dal 25/09/2026)
  *     deck_complete       il mazzo del builder arriva a 25 carte, una volta per    placement
  *                         casella e per scheda (di nuovo solo dopo "Svuota mazzo")
- *   ★ game_code_copy      copia RIUSCITA del codice del gioco (KGBLDC…)           placement (builder | tournament_builder |
+ *   ★ game_code_copy      copia RIUSCITA del codice del gioco (OTCG2…)           placement (builder | tournament_builder |
  *                                                                                 deck_page | deck_header | decks_list | profile |
  *                                                                                 analytics)
  *     copy_nudge_view     dopo una copia del codice del gioco, il riquadro "entra   placement (dove si è copiato: quello di

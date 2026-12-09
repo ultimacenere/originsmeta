@@ -40,7 +40,7 @@ export type TrackedMatch = {
     legendary: string | null;
     /** Le 13 carte senza variante cosmetica. */
     cards: string[];
-    /** Codice del gioco (KGBLDC…), da incollare nel gioco o nel deck builder del sito. */
+    /** Codice del gioco (OTCG2…), da incollare nel gioco o nel deck builder del sito. */
     code: string | null;
   };
   /** Rank del giocatore all'inizio della partita, come lo scrive il replay. */

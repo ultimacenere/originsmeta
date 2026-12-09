@@ -151,7 +151,7 @@ describe("pool e codice del gioco", () => {
     const withKeys = active.filter((c) => c.key).slice(0, 12).map((c) => c.slug);
     const leg = activeCards.find((c) => c.legendary && c.key)!;
     const official = await G.deckGameCode({ legendary: leg.slug, cards: withKeys });
-    assert.ok(official.code?.startsWith("KGBLDC"));
+    assert.ok(official.code?.startsWith("OTCG2"));
     const theoryCard = theoryUnits.find((c) => c.key)!;
     const theory = await G.deckGameCode({ legendary: leg.slug, cards: [...withKeys.slice(0, 11), theoryCard.slug] });
     assert.deepEqual(theory, { code: null, missing: 1 });
@@ -225,7 +225,7 @@ describe("carte entrate nel gioco con una patch (05/11/2026)", () => {
     assert.deepEqual(T.splitTheory([d]), { official: [d], theory: [] });
     assert.deepEqual(T.officialDecks([d]), [d]);
     const code = await G.deckGameCode({ legendary: d.legendary, cards: d.cards });
-    assert.ok(code.code?.startsWith("KGBLDC"), JSON.stringify(code));
+    assert.ok(code.code?.startsWith("OTCG2"), JSON.stringify(code));
   });
   test("lo stesso per un mazzo con Beowulf e le altre undici della 0.9", () => {
     const d = deck("beowulf", [...v09.filter((s) => s !== "beowulf"), "merlins-prophecy"]);

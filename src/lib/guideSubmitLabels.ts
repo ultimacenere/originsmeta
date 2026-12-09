@@ -31,7 +31,7 @@ export const GUIDE_EMAIL_RE = FEEDBACK_EMAIL_RE;
 export const GUIDE_DISCORD_RE = /^@?[^\s@#:`]{2,32}(?:#\d{4})?$/u;
 /** Nome utente Discord: 32 caratteri più la @ e il vecchio "#1234". */
 export const GUIDE_DISCORD_MAX = 38;
-/** Codice del gioco (KGBLDC…) o link del deck builder: caratteri da URL, niente spazi né apici inversi. */
+/** Codice del gioco (OTCG2…) o link del deck builder: caratteri da URL, niente spazi né apici inversi. */
 export const GUIDE_CODE_MAX = 300;
 export const GUIDE_CODE_RE = /^[\w+/=.:#?&%~-]{4,300}$/; // 300 = GUIDE_CODE_MAX
 /** L'alternativa quando il modulo è spento o il CAPTCHA non si carica. */

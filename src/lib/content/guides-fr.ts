@@ -322,7 +322,7 @@ Dans le playtest fermé, d'après des joueurs sur le forum Steam le 14 septembre
 
 - **Origins TCG** est gratuit (free-to-play) sur [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/), en Accès anticipé depuis le 27 octobre 2026 : le mode classé y est, avec la division Grandmaster. La démo n'existe plus et peut être désinstallée.
 - Les annonces de Koin, les tournois et les questions à l'équipe passent par le [Discord officiel](https://discord.gg/originstcg).
-- Pour préparer des decks : le [deck builder](/fr/deck-builder) et [tous les decks d'Origins TCG](/fr/decks) publiés par la communauté, chacun avec le code du jeu (KGBLDC…) à coller dans Origins. Les [13 Légendaires](/fr/guides/origins-tcg-legendaries) qui les mènent sont décrites une par une dans notre guide.
+- Pour préparer des decks : le [deck builder](/fr/deck-builder) et [tous les decks d'Origins TCG](/fr/decks) publiés par la communauté, chacun avec le code du jeu (OTCG2…) à coller dans Origins. Les [13 Légendaires](/fr/guides/origins-tcg-legendaries) qui les mènent sont décrites une par une dans notre guide.
 - Pour les tournois en Conquest, à trois decks comme la Crimson Cup : [comment construire les trois decks](/fr/guides/origins-tcg-conquest).
 
 ## Ce qu'OriginsMeta fera du mode classé {#originsmeta}
@@ -405,7 +405,7 @@ Si Koin compte autrement, par exemple exemplaire par exemplaire, les chiffres ch
 ## Construire les trois decks dans le deck builder {#deck-builder}
 
 1. Ouvrez le [deck builder](/fr/deck-builder) et passez de « Deck unique » à **« Tournoi (3 decks) »**.
-2. Les decks A, B et C ont chacun leur onglet. Construisez-les à partir du pool de cartes, ou collez un code du jeu (KGBLDC…) dans **Importer** : l'import ne change que le deck sur lequel vous êtes.
+2. Les decks A, B et C ont chacun leur onglet. Construisez-les à partir du pool de cartes, ou collez un code du jeu (OTCG2…) dans **Importer** : l'import ne change que le deck sur lequel vous êtes.
 3. Sur la page de n'importe quel deck de la communauté, **« Ouvrir dans le deck builder »** charge cette liste dans le deck actif et laisse les deux autres tels quels : un moyen rapide d'essayer des paires de decks publiés.
 4. L'encadré **« Contrôle Conquest »** montre, pour chaque paire, combien de cartes uniques diffèrent : en vert avec ✓ à partir du minimum, en rouge avec ✗ en dessous. Survoler un chiffre liste les cartes en commun. Le minimum est 8, la valeur de la Crimson Cup, et vous pouvez le changer (Big Bob's Playtest Battle en demandait 9). Le contrôle signale aussi deux decks avec la même Légendaire.
 5. Quand les trois decks sont légaux et assez éloignés, l'encadré dit **OK ✓**. Copiez chaque deck avec « Copier le code du jeu » et collez-le dans Origins.
@@ -610,7 +610,7 @@ Origins TCG est en Accès anticipé sur Steam depuis le 27 octobre 2026, avec la
       },
       {
         q: "Comment essayer le deck ?",
-        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou « Copier le code du jeu » pour coller le code (KGBLDC…) dans Origins.",
+        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou « Copier le code du jeu » pour coller le code (OTCG2…) dans Origins.",
       },
     ],
     body: `
@@ -776,7 +776,7 @@ La page du deck en liste trois : **aucune élimination de zone**, **Dark Omen d
 
 ## Pour aller plus loin
 
-- La [page du deck](/fr/decks/community/king-of-value-trade-fd14) a la liste complète avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (KGBLDC…).
+- La [page du deck](/fr/decks/community/king-of-value-trade-fd14) a la liste complète avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (OTCG2…).
 - Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera à deux mana et Spellbook à quatre ; les sorts que Spellbook ajoute ne peuvent plus être Spellbook.
 `,
   },
@@ -799,7 +799,7 @@ La page du deck en liste trois : **aucune élimination de zone**, **Dark Omen d
       },
       {
         q: "Comment essayer le deck ?",
-        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou copiez le code du jeu (KGBLDC…) dans Origins.",
+        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou copiez le code du jeu (OTCG2…) dans Origins.",
       },
     ],
     body: `
@@ -968,7 +968,7 @@ Deux, d'après la page du deck : **Mind Palace est très important, pour ne pas
 
 ## Pour aller plus loin
 
-- La [page du deck](/fr/decks/community/the-trick-or-treat-legion-72c4) a la liste avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (KGBLDC…).
+- La [page du deck](/fr/decks/community/the-trick-or-treat-legion-72c4) a la liste avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (OTCG2…).
 - Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera d'un à deux mana et Mind Palace de deux à trois.
 `,
   },
@@ -991,7 +991,7 @@ Deux, d'après la page du deck : **Mind Palace est très important, pour ne pas
       },
       {
         q: "Comment essayer le deck ?",
-        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou « Copier le code du jeu » pour coller le code du jeu (KGBLDC…) dans Origins. Le Deck builder vérifie la règle 1 Légendaire + 12 cartes × 2.",
+        a: "Ouvrez la page du deck sur OriginsMeta et appuyez sur « Ouvrir dans le Deck builder », ou « Copier le code du jeu » pour coller le code du jeu (OTCG2…) dans Origins. Le Deck builder vérifie la règle 1 Légendaire + 12 cartes × 2.",
       },
     ],
     body: `
@@ -1049,7 +1049,7 @@ La page du deck est claire sur la principale faiblesse : « sortir de la courb
 
 ## Pour aller plus loin
 
-- La [page du deck](/fr/decks/community/3-pigs-mid-range-6311) a la liste avec les graphiques de courbe de mana, de sagas et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (KGBLDC…) à coller dans Origins.
+- La [page du deck](/fr/decks/community/3-pigs-mid-range-6311) a la liste avec les graphiques de courbe de mana, de sagas et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (OTCG2…) à coller dans Origins.
 - [Matchups, interactions clés et Conquest](/fr/guides/three-pigs-midrange-matchups) est la seconde partie de ce guide.
 - Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Bagheera coûte désormais deux mana et Mind Palace trois. Plusieurs cartes de cette liste ont été retouchées dans les patchs 0.6.2 et 0.6.3, et le 21 septembre Frog Prince a cessé d'effacer les buffs déjà présents : consultez l'historique d'équilibrage sur la page de chaque carte.
 `,
@@ -1195,7 +1195,7 @@ Gardez **Ali Baba, Baby Bear, Scarecrow, Van Helsing et Spellbook**. Contre les 
 
 ## Pour aller plus loin
 
-- La [page du deck](/fr/decks/community/healing-healsing-9411) a la liste avec les graphiques de courbe de mana et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (KGBLDC…) à coller dans Origins.
+- La [page du deck](/fr/decks/community/healing-healsing-9411) a la liste avec les graphiques de courbe de mana et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (OTCG2…) à coller dans Origins.
 - [Matchups, interactions clés et erreurs à éviter](/fr/guides/healing-healsing-matchups) est la seconde partie de ce guide.
 - Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Spellbook coûte désormais quatre mana, et les sorts qu'il ajoute ne peuvent plus être Spellbook. Scarecrow, Van Helsing's Tools et d'autres cartes de cette liste ont changé dans les patchs 0.6.2 et 0.6.3, et depuis le 21 septembre Wooden Stake peut aussi cibler des personnages à pleine Santé : voir l'historique d'équilibrage sur la page de chaque carte.
 `,

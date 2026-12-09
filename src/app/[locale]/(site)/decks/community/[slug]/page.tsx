@@ -199,7 +199,7 @@ export default async function CommunityDeckPage({ params }: { params: Params }) 
   // Il builder si apre già caricato dal link (`#OM1.…`, formato interno che l'utente non vede più): se il codice
   // salvato manca lo si ricava dal mazzo, così il tasto c'è sempre.
   const builderHref = `${href(locale, builderPathFor(deck))}#${deck.code_om ?? encodeOmCode({ name: deck.name, legendary: deck.legendary, cards: deck.cards, customCards: deck.custom_cards })}`;
-  // Codice del gioco (KGBLDC…), l'unico da copiare (note del 22/09/2026): null se una carta non ha l'ID ufficiale.
+  // Codice del gioco (OTCG2…), l'unico da copiare (note del 22/09/2026): null se una carta non ha l'ID ufficiale.
   const gameCode = await deckGameCode(deck);
   // Versioni delle carte (pacchetto VERSIONI, 30/09/2026): quella in vigore più le precedenti, dalla più recente.
   const VL = deckVersionLabels[locale].deck;

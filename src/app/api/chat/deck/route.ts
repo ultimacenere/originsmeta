@@ -19,7 +19,7 @@ import { streamLabels } from "@/lib/streamLabels";
  *                                              senza codici del gioco (tre non stanno nella riga: `chatSetLine`)
  *
  * Risposta: "Mazzo di coachcrono: Spellcast (Leggendaria: Merlin) → originsmeta.com/d/<slug> · Codice del gioco:
- * KGBLDC…", sotto i 400 caratteri (limite di Nightbot); il codice del gioco solo se ci sta (`chatLine`, che ripulisce
+ * OTCG2…", sotto i 400 caratteri (limite di Nightbot); il codice del gioco solo se ci sta (`chatLine`, che ripulisce
  * anche i testi degli utenti da link, menzioni e comandi: il bot è moderatore). Lingua da `lang` (en, it, es),
  * altrimenti inglese: i bot non mandano l'Accept-Language del pubblico. I nomi dei parametri valgono anche con le
  * maiuscole (?U=, ?Deck=).

@@ -3,7 +3,7 @@ import { encodeGameCode } from "./deckcode";
 import type { BuilderCard } from "./deckrules";
 
 /**
- * Codice del gioco (KGBLDC…) di un mazzo salvato, calcolato sul server: è quello che si incolla nel gioco,
+ * Codice del gioco (OTCG2…) di un mazzo salvato, calcolato sul server: è quello che si incolla nel gioco,
  * "quello giusto" secondo Pierluigi (note del 22/09/2026); il codice OriginsMeta (OM1.) dall'interfaccia sparisce.
  *
  * Stessa regola del deck builder: servono le chiavi ufficiali di TUTTE le carte (Leggendaria compresa), dal database

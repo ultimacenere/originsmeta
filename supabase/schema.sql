@@ -4640,7 +4640,7 @@ returns boolean language sql stable set search_path = public, pg_temp as $$
     when jsonb_typeof(m -> 'deckCards') is distinct from 'array' or jsonb_array_length(m -> 'deckCards') > 13 then false
     when exists (select 1 from jsonb_array_elements(m -> 'deckCards') as c(x) where not public.tracker_key_ok(x)) then false
     when jsonb_typeof(m -> 'deckCode') not in ('null', 'string') then false
-    when jsonb_typeof(m -> 'deckCode') = 'string' and (char_length(m ->> 'deckCode') > 420 or (m ->> 'deckCode') !~ '^KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}$') then false
+    when jsonb_typeof(m -> 'deckCode') = 'string' and (char_length(m ->> 'deckCode') > 420 or (m ->> 'deckCode') !~ '^(?:KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}|OTCG2[0-9A-Z]+)$') then false
     when jsonb_typeof(m -> 'rank') not in ('null', 'string') or char_length(coalesce(m ->> 'rank', '')) > 30 or coalesce(m ->> 'rank', '') !~ '^[A-Za-z0-9 ]*$' then false
     when jsonb_typeof(m -> 'oppLegendary') <> 'null' and not public.tracker_key_ok(m -> 'oppLegendary') then false
     when jsonb_typeof(m -> 'oppPlayed') is distinct from 'array' or jsonb_array_length(m -> 'oppPlayed') > 40 then false

@@ -45,7 +45,22 @@ export const LINK = {
 export const KEY_RE = /^C[0-9]{5}_[A-Z]{2}$/;
 export const ID_RE = /^[0-9a-f]{32}$/;
 export const TOKEN_RE = /^omt_[0-9a-f]{64}$/;
-export const DECK_CODE_RE = /^KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}$/;
+/**
+ * Codice del gioco del mazzo: versione 1 (OTCG2…) o 2 (OTCG2…, dalla 0.9 del 09/12/2026, quella che l'app scrive da
+ * allora). Uguale al controllo di `tracker_match_ok` in schema.sql (lo dice upload.test.ts).
+ */
+export const DECK_CODE_RE = /^(?:KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}|OTCG2[0-9A-Z]+)$/;
+/**
+ * Il database accetta già i codici OTCG2? Falso finché la migrazione del 09/12/2026 (`tracker_match_ok` con OTCG2) non
+ * è passata: fino ad allora la rotta di sincronizzazione toglie il codice OTCG2 dalla partita invece di farla scartare
+ * dal database (il codice non lo legge nessuna pagina; le carte restano). Dopo `db-migrate` si mette a true.
+ */
+export const OTCG2_IN_DB = false;
+
+/** La partita come la scrive il database oggi: senza il codice OTCG2 se il database non lo accetta ancora. */
+export function forDatabase<T extends { deckCode: string | null }>(row: T, otcg2InDb = OTCG2_IN_DB): T {
+  return !otcg2InDb && row.deckCode?.startsWith("OTCG2") ? { ...row, deckCode: null } : row;
+}
 export const RANK_RE = /^[A-Za-z0-9 ]*$/;
 export const TIMESTAMP_RE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$/;
 export const PATCH_RE = /^[a-z0-9][a-z0-9.-]{0,19}$/;

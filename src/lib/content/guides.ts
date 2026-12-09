@@ -419,7 +419,7 @@ In the closed playtest, according to players on the Steam forum on 14 September 
 
 - **Origins TCG** is free on [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) in Early Access since 27 October 2026, and ranked is in it. The demo is over and its progress has moved to Early Access: Koin's studio head wrote on the official Discord that it can be uninstalled.
 - **The closed playtest**, which had ranked from August, closed on 15 October 2026.
-- To prepare decks: the [deck builder](/en/deck-builder) and [all the Origins TCG decks](/en/decks) published by the community, each with the game code (KGBLDC…) to paste into Origins. The [13 Legendaries](/en/guides/origins-tcg-legendaries) that lead them are described one by one in our guide.
+- To prepare decks: the [deck builder](/en/deck-builder) and [all the Origins TCG decks](/en/decks) published by the community, each with the game code (OTCG2…) to paste into Origins. The [13 Legendaries](/en/guides/origins-tcg-legendaries) that lead them are described one by one in our guide.
 - For tournaments played with three decks in Conquest, like the Crimson Cup that CoachCrono won on 25 October 2026: [how to build the three decks](/en/guides/origins-tcg-conquest).
 
 ## What OriginsMeta will do with ranked {#originsmeta}
@@ -495,7 +495,7 @@ If Koin counts differently, for example copy by copy, the numbers change: we wil
 ## Build the three decks in the deck builder {#deck-builder}
 
 1. Open the [deck builder](/en/deck-builder) and switch from "Single deck" to **"Tournament (3 decks)"**.
-2. Decks A, B and C each have their own tab. Build them from the card pool, or paste a game code (KGBLDC…) in **Import**: the import only changes the deck you are on.
+2. Decks A, B and C each have their own tab. Build them from the card pool, or paste a game code (OTCG2…) in **Import**: the import only changes the deck you are on.
 3. On any community deck page, **"Open in the deck builder"** loads that list into the active deck and leaves the other two as they are: a quick way to try pairs of published decks.
 4. The **"Conquest check"** box shows, for each pair, how many unique cards differ: green with ✓ from the minimum up, red with ✗ below it. Hovering a number lists the shared cards. The minimum is 8, the Crimson Cup value, and you can change it (Big Bob's Playtest Battle asked for 9). The check also flags two decks with the same Legendary.
 5. When the three decks are legal and far enough apart, the box says **OK ✓**. Copy each deck with "Copy game code" and paste it into Origins.
@@ -642,7 +642,7 @@ This list holds the 44 locations recorded so far. We have not yet gone through t
       { q: "What does Mulan do in this deck?", a: "Mulan is a 4-mana 2/4 with Double Attack, and when an ally On Reveal ability happens she repeats it. Nine cards in the list have an On Reveal, so she turns each of them into two." },
       { q: "What do you keep in the mulligan?", a: "A curve that reaches Mulan on round four: Bagheera on a middle space, Baby Bear, then Black Knight or Frog Prince. Mary is worth keeping when you expect a long game." },
       { q: "Which On Reveal gains the most from Mulan?", a: "Mowgli, whose 6-mana On Reveal summons a 6/6 Baloo at another random location: repeated, it puts two Baloos on the board. Ellen Trechend and Fairy Godmother also double up." },
-      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or “Copy game code” to paste the code (KGBLDC…) into Origins." },
+      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or “Copy game code” to paste the code (OTCG2…) into Origins." },
     ],
     body: `
 **Written before patch 0.7.** This deck and this guide were published before [patch 0.7](/en/news/patch-0-7) of 29 September 2026: the list and the game plan are not canonical for 0.7. The card tables show today's costs and stats.
@@ -805,7 +805,7 @@ The deck page lists three: **no area removal**, **Dark Omen must be used precise
 
 ## Where to go next
 
-- The [deck page](/en/decks/community/king-of-value-trade-fd14) has the full list with the charts, the author's notes, “Open in the deck builder” and the game code (KGBLDC…).
+- The [deck page](/en/decks/community/king-of-value-trade-fd14) has the full list with the charts, the author's notes, “Open in the deck builder” and the game code (OTCG2…).
 - Card stats are those of [patch 0.7 of 29 September 2026](/en/news/patch-0-7), which raised Bagheera to two mana and Spellbook to four (the spells Spellbook adds can no longer be Spellbook); the 0.8 patch notes of 27 October 2026 (Early Access) mention no card changes.
 `,
   },
@@ -827,7 +827,7 @@ The deck page lists three: **no area removal**, **Dark Omen must be used precise
       { q: "How does Dorothy grow?", a: "Dorothy can Move each round and has +1⚔️/+1❤️ for each time an ally moved this game. The counter is the whole game, not the round, so every Move you make anywhere makes her bigger." },
       { q: "Which move combos does the deck look for?", a: "Card Soldier, which summons a copy of itself on its previous space after it moves; Pegasus, which doubles its Power after it moves; and Magic Carpet, which moves your other allies one space left or right on reveal." },
       { q: "Is the deck competitive?", a: "The author calls it a fun and ladder deck and says plainly that it is probably not at top-tier level yet, but that after the 21 September buffs something is moving." },
-      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or copy the game code (KGBLDC…) into Origins." },
+      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or copy the game code (OTCG2…) into Origins." },
     ],
     body: `
 **Written before patch 0.7.** This deck and this guide were published before [patch 0.7](/en/news/patch-0-7) of 29 September 2026: the list and the game plan are not canonical for 0.7. The card tables show today's costs and stats.
@@ -993,7 +993,7 @@ Two, from the deck page: **Mind Palace is very important, so you do not run out 
 
 ## Where to go next
 
-- The [deck page](/en/decks/community/the-trick-or-treat-legion-72c4) has the list with the charts, the author's notes, “Open in the deck builder” and the game code (KGBLDC…).
+- The [deck page](/en/decks/community/the-trick-or-treat-legion-72c4) has the list with the charts, the author's notes, “Open in the deck builder” and the game code (OTCG2…).
 - Card stats are those of [patch 0.7 of 29 September 2026](/en/news/patch-0-7), which raised Bagheera from one mana to two and Mind Palace from two to three; the 0.8 patch notes of 27 October 2026 (Early Access) mention no card changes.
 `,
   },
@@ -1015,7 +1015,7 @@ Two, from the deck page: **Mind Palace is very important, so you do not run out 
       { q: "Which Legendary leads 3 Pigs Mid Range?", a: "Three Not So Little Pigs, a 7-mana 3/3 with Trample: its On Reveal summons a Not So Little Pig with Trample at each other location, so one card puts a body in every lane." },
       { q: "What do you keep in the mulligan?", a: "Always look for Bagheera, Ali Baba, Big Bad Wolf and Rumple. Against decks with dangerous 4-Health cards such as Van Helsing or Glinda, keep Axe Throw too." },
       { q: "How does the deck close a game?", a: "With En Passant, which moves an ally and hits the character across from it; with Ellen Trechend, whose Trample pushes damage through into the barrier; and with the Lightning Strikes that Impundulu adds to your hand every time it attacks." },
-      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or “Copy game code” to paste the game code (KGBLDC…) into Origins. The builder checks the 1 Legendary + 12 cards × 2 rule." },
+      { q: "How do I try the deck?", a: "Open the deck page on OriginsMeta and press “Open in the deck builder”, or “Copy game code” to paste the game code (OTCG2…) into Origins. The builder checks the 1 Legendary + 12 cards × 2 rule." },
     ],
     body: `
 **Written before patch 0.7.** This deck and this guide were published before [patch 0.7](/en/news/patch-0-7) of 29 September 2026: the list and the game plan are not canonical for 0.7. The card tables show today's costs and stats.
@@ -1072,7 +1072,7 @@ The deck page is clear about the main weakness: "falling off curve lowers its po
 
 ## Where to go next
 
-- The [deck page](/en/decks/community/3-pigs-mid-range-6311) has the list with mana curve, saga and keyword charts, the author's notes, the “Open in the deck builder” button for the [deck builder](/en/deck-builder) and the game code (KGBLDC…) to paste into Origins.
+- The [deck page](/en/decks/community/3-pigs-mid-range-6311) has the list with mana curve, saga and keyword charts, the author's notes, the “Open in the deck builder” button for the [deck builder](/en/deck-builder) and the game code (OTCG2…) to paste into Origins.
 - [Matchups, key interactions and Conquest](/en/guides/three-pigs-midrange-matchups) is the second part of this guide.
 - Card stats are those of the demo patch of 21 September 2026, checked in the game on 22 September, with the changes of [patch 0.7](/en/news/patch-0-7) of 29 September 2026: Bagheera now costs two mana and Mind Palace three, and the 0.8 patch notes of 27 October 2026 (Early Access) mention no card changes. Several cards in this list were touched in 0.6.2 and 0.6.3, and on 21 September Frog Prince stopped clearing pre-existing buffs: check the balance history on each card page.
 `,
@@ -1220,7 +1220,7 @@ Keep **Ali Baba, Baby Bear, Scarecrow, Van Helsing and Spellbook**. Against aggr
 
 ## Where to go next
 
-- The [deck page](/en/decks/community/healing-healsing-9411) has the list with mana curve and keyword charts, the author's notes, the “Open in the deck builder” button for the [deck builder](/en/deck-builder) and the game code (KGBLDC…) to paste into Origins.
+- The [deck page](/en/decks/community/healing-healsing-9411) has the list with mana curve and keyword charts, the author's notes, the “Open in the deck builder” button for the [deck builder](/en/deck-builder) and the game code (OTCG2…) to paste into Origins.
 - [Matchups, key interactions and mistakes to avoid](/en/guides/healing-healsing-matchups) is the second part of this guide.
 - Card stats are those of the demo patch of 21 September 2026, checked in the game on 22 September, with the changes of [patch 0.7](/en/news/patch-0-7) of 29 September 2026: Spellbook now costs four mana, and the spells it adds can no longer be Spellbook; the 0.8 patch notes of 27 October 2026 (Early Access) mention no card changes. Scarecrow, Van Helsing's Tools and other cards in this list were changed in 0.6.2 and 0.6.3, and since 21 September Wooden Stake can also target full-health characters: see the balance history on each card page.
 `,
@@ -2107,7 +2107,7 @@ Nel playtest chiuso, secondo i giocatori sul forum di Steam il 14 settembre 2026
 
 - **Origins TCG** è gratuito su [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) in Accesso anticipato dal 27 ottobre 2026, e la classificata è lì. La demo è finita e i suoi progressi sono passati all'Accesso anticipato: sul Discord ufficiale il capo dello studio di Koin ha scritto che si può disinstallare.
 - **Il playtest chiuso**, che aveva la classificata da agosto, ha chiuso il 15 ottobre 2026.
-- Per preparare i mazzi: il [deck builder](/it/deck-builder) e [tutti i mazzi di Origins TCG](/it/decks) pubblicati dalla community, ognuno con il codice del gioco (KGBLDC…) da incollare in Origins. Le [13 Leggendarie](/it/guides/origins-tcg-legendaries) che li guidano sono descritte una per una nella nostra guida.
+- Per preparare i mazzi: il [deck builder](/it/deck-builder) e [tutti i mazzi di Origins TCG](/it/decks) pubblicati dalla community, ognuno con il codice del gioco (OTCG2…) da incollare in Origins. Le [13 Leggendarie](/it/guides/origins-tcg-legendaries) che li guidano sono descritte una per una nella nostra guida.
 - Per i tornei con tre mazzi in Conquest, come la Crimson Cup vinta da CoachCrono il 25 ottobre 2026: [come costruire i tre mazzi](/it/guides/origins-tcg-conquest).
 
 ## Cosa farà OriginsMeta con la classificata {#originsmeta}
@@ -2183,7 +2183,7 @@ Se Koin conta in un altro modo, per esempio copia per copia, i numeri cambiano: 
 ## Costruire i tre mazzi nel deck builder {#deck-builder}
 
 1. Apri il [deck builder](/it/deck-builder) e passa da "Mazzo singolo" a **"Torneo (3 mazzi)"**.
-2. I mazzi A, B e C hanno ciascuno la sua scheda. Costruiscili dalle carte disponibili, oppure incolla un codice del gioco (KGBLDC…) in **Importa**: l'importazione cambia solo il mazzo su cui ti trovi.
+2. I mazzi A, B e C hanno ciascuno la sua scheda. Costruiscili dalle carte disponibili, oppure incolla un codice del gioco (OTCG2…) in **Importa**: l'importazione cambia solo il mazzo su cui ti trovi.
 3. Dalla pagina di qualsiasi mazzo della community, **"Apri nel deck builder"** carica quella lista nel mazzo attivo e lascia com'erano gli altri due: un modo rapido per provare coppie di mazzi pubblicati.
 4. Il riquadro **"Controllo Conquest"** mostra, per ogni coppia, quante carte uniche sono diverse: in verde con ✓ dal minimo in su, in rosso con ✗ sotto. Passando il mouse su un numero compaiono le carte in comune. Il minimo è 8, il valore della Crimson Cup, e si può cambiare (Big Bob's Playtest Battle ne chiedeva 9). Il controllo segnala anche due mazzi con la stessa Leggendaria.
 5. Quando i tre mazzi sono legali e abbastanza diversi, il riquadro dice **OK ✓**. Copia ogni mazzo con "Copia codice del gioco" e incollalo in Origins.
@@ -2330,7 +2330,7 @@ Questo elenco raccoglie i 44 luoghi registrati finora. Non abbiamo ancora contro
       { q: "Che cosa fa Mulan in questo mazzo?", a: "Mulan è una 2/4 da 4 mana con Doppio attacco e, quando si attiva l'abilità Alla Rivelazione di un alleato, la ripete. Nella lista ci sono nove carte con un'abilità Alla Rivelazione: lei le raddoppia." },
       { q: "Che cosa si tiene al mulligan?", a: "Una curva che arrivi a Mulan al quarto round: Bagheera su uno spazio centrale, Baby Bear, poi Black Knight o Frog Prince. Mary vale la pena tenerla quando ci si aspetta una partita lunga." },
       { q: "Quale abilità Alla Rivelazione guadagna di più da Mulan?", a: "Mowgli, che a 6 mana evoca un Baloo 6/6 in un altro luogo casuale: ripetuto, mette due Baloo sul campo. Raddoppiano bene anche Ellen Trechend e Fairy Godmother." },
-      { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice (KGBLDC…) in Origins." },
+      { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice (OTCG2…) in Origins." },
     ],
     body: `
 **Scritta prima della patch 0.7.** Questo mazzo e questa guida sono usciti prima della [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026: la lista e il piano di gioco non sono canonici per la 0.7. Le tabelle delle carte mostrano costi e statistiche di oggi.
@@ -2493,7 +2493,7 @@ La scheda ne elenca tre: **nessuna rimozione ad area**, **l'utilizzo di Dark Ome
 
 ## Dove andare adesso
 
-- La [scheda del mazzo](/it/decks/community/king-of-value-trade-fd14) ha la lista completa con i grafici, le note dell'autore, "Apri nel deck builder" e il codice del gioco (KGBLDC…).
+- La [scheda del mazzo](/it/decks/community/king-of-value-trade-fd14) ha la lista completa con i grafici, le note dell'autore, "Apri nel deck builder" e il codice del gioco (OTCG2…).
 - Le statistiche sono quelle della [patch 0.7 del 29 settembre 2026](/it/news/patch-0-7), che ha portato Bagheera a due mana e Spellbook a quattro (le magie che aggiunge Spellbook non possono più essere Spellbook); le patch notes della 0.8 del 27 ottobre 2026 (Accesso anticipato) non citano modifiche alle carte.
 `,
   },
@@ -2515,7 +2515,7 @@ La scheda ne elenca tre: **nessuna rimozione ad area**, **l'utilizzo di Dark Ome
       { q: "Come cresce Dorothy?", a: "Dorothy può muoversi ogni round e ha +1⚔️/+1❤️ per ogni volta che un alleato si è mosso nella partita. Il contatore vale per tutta la partita, non per il round: ogni movimento, ovunque, la fa crescere." },
       { q: "Quali combo cerca il mazzo?", a: "Card Soldier, che dopo essersi mosso evoca una copia di sé sullo spazio precedente; Pegasus, che dopo il movimento raddoppia il suo ⚔️; e Magic Carpet, che all'ingresso muove gli altri alleati di uno spazio a destra o a sinistra." },
       { q: "È un mazzo competitivo?", a: "L'autore lo dichiara per classificata e fun e dice apertamente che probabilmente non è ancora ai livelli dei top tier, ma che dopo i potenziamenti del 21 settembre qualcosa si sta muovendo." },
-      { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure copiando il codice del gioco (KGBLDC…) in Origins." },
+      { q: "Come si prova il mazzo?", a: "Dalla scheda del mazzo su OriginsMeta con “Apri nel deck builder”, oppure copiando il codice del gioco (OTCG2…) in Origins." },
     ],
     body: `
 **Scritta prima della patch 0.7.** Questo mazzo e questa guida sono usciti prima della [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026: la lista e il piano di gioco non sono canonici per la 0.7. Le tabelle delle carte mostrano costi e statistiche di oggi.
@@ -2681,7 +2681,7 @@ Sono due, dalla scheda del mazzo: **Mind Palace è molto importante per non rima
 
 ## Dove andare adesso
 
-- La [scheda del mazzo](/it/decks/community/the-trick-or-treat-legion-72c4) ha la lista con i grafici, le note dell'autore, "Apri nel deck builder" e il codice del gioco (KGBLDC…).
+- La [scheda del mazzo](/it/decks/community/the-trick-or-treat-legion-72c4) ha la lista con i grafici, le note dell'autore, "Apri nel deck builder" e il codice del gioco (OTCG2…).
 - Le statistiche sono quelle della [patch 0.7 del 29 settembre 2026](/it/news/patch-0-7), che ha portato Bagheera da uno a due mana e Mind Palace da due a tre; le patch notes della 0.8 del 27 ottobre 2026 (Accesso anticipato) non citano modifiche alle carte.
 `,
   },
@@ -2703,7 +2703,7 @@ Sono due, dalla scheda del mazzo: **Mind Palace è molto importante per non rima
       { q: "Quale Leggendaria guida 3 Pigs Mid Range?", a: "Three Not So Little Pigs, un 3/3 da 7 mana con Travolgere: la sua abilità Alla Rivelazione evoca un Not So Little Pig con Travolgere in ogni altro luogo, quindi una sola carta mette un corpo in ogni corsia." },
       { q: "Cosa si tiene nel mulligan?", a: "Cerca sempre Bagheera, Ali Baba, Big Bad Wolf e Rumple. Contro i mazzi con carte pericolose da 4 Salute, come Van Helsing o Glinda, tieni anche Axe Throw." },
       { q: "Come chiude la partita il mazzo?", a: "Con En Passant, che muove un alleato e colpisce il personaggio di fronte; con Ellen Trechend, che grazie a Travolgere spinge i danni fino alla barriera; e con i Lightning Strike che Impundulu aggiunge alla mano ogni volta che attacca." },
-      { q: "Come provo il mazzo?", a: "Apri la scheda del mazzo su OriginsMeta e premi “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice del gioco (KGBLDC…) in Origins. Il builder controlla la regola 1 Leggendaria + 12 carte × 2." },
+      { q: "Come provo il mazzo?", a: "Apri la scheda del mazzo su OriginsMeta e premi “Apri nel deck builder”, oppure “Copia codice del gioco” per incollare il codice del gioco (OTCG2…) in Origins. Il builder controlla la regola 1 Leggendaria + 12 carte × 2." },
     ],
     body: `
 **Scritta prima della patch 0.7.** Questo mazzo e questa guida sono usciti prima della [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026: la lista e il piano di gioco non sono canonici per la 0.7. Le tabelle delle carte mostrano costi e statistiche di oggi.
@@ -2760,7 +2760,7 @@ La scheda del mazzo è chiara sul principale punto debole: "uscire fuori curva a
 
 ## Dove andare adesso
 
-- La [scheda del mazzo](/it/decks/community/3-pigs-mid-range-6311) ha la lista con i grafici di curva di mana, saghe e parole chiave, le note dell'autore, il tasto “Apri nel deck builder” per il [deck builder](/it/deck-builder) e il codice del gioco (KGBLDC…) da incollare in Origins.
+- La [scheda del mazzo](/it/decks/community/3-pigs-mid-range-6311) ha la lista con i grafici di curva di mana, saghe e parole chiave, le note dell'autore, il tasto “Apri nel deck builder” per il [deck builder](/it/deck-builder) e il codice del gioco (OTCG2…) da incollare in Origins.
 - [Matchup, interazioni chiave e Conquest](/it/guides/three-pigs-midrange-matchups) è la seconda parte di questa guida.
 - Le statistiche delle carte sono quelle della patch della demo del 21 settembre 2026, verificate nel gioco il 22 settembre, con le modifiche della [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026: Bagheera ora costa due mana e Mind Palace tre, e le patch notes della 0.8 del 27 ottobre 2026 (Accesso anticipato) non citano modifiche alle carte. Diverse carte di questa lista sono state ritoccate nelle patch 0.6.2 e 0.6.3, e il 21 settembre Frog Prince ha smesso di cancellare i potenziamenti già presenti: controlla lo storico dei bilanciamenti nella scheda di ogni carta.
 `,
@@ -2908,7 +2908,7 @@ Tieni **Ali Baba, Baby Bear, Scarecrow, Van Helsing e Spellbook**. Contro i mazz
 
 ## Dove andare adesso
 
-- La [scheda del mazzo](/it/decks/community/healing-healsing-9411) ha la lista con i grafici di curva di mana e parole chiave, le note dell'autore, il tasto “Apri nel deck builder” per il [deck builder](/it/deck-builder) e il codice del gioco (KGBLDC…) da incollare in Origins.
+- La [scheda del mazzo](/it/decks/community/healing-healsing-9411) ha la lista con i grafici di curva di mana e parole chiave, le note dell'autore, il tasto “Apri nel deck builder” per il [deck builder](/it/deck-builder) e il codice del gioco (OTCG2…) da incollare in Origins.
 - [Matchup, interazioni chiave ed errori da evitare](/it/guides/healing-healsing-matchups) è la seconda parte di questa guida.
 - Le statistiche delle carte sono quelle della patch della demo del 21 settembre 2026, verificate nel gioco il 22 settembre, con le modifiche della [patch 0.7](/it/news/patch-0-7) del 29 settembre 2026: Spellbook ora costa quattro mana e le magie che aggiunge non possono più essere Spellbook; le patch notes della 0.8 del 27 ottobre 2026 (Accesso anticipato) non citano modifiche alle carte. Scarecrow, Van Helsing's Tools e altre carte di questa lista sono cambiate nelle patch 0.6.2 e 0.6.3, e dal 21 settembre Wooden Stake può scegliere anche i personaggi con la Salute piena: vedi lo storico dei bilanciamenti nella scheda di ogni carta.
 `,

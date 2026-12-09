@@ -172,15 +172,15 @@ export type ChatLabels = { line: string; legendary: string; code: string };
 
 /**
  * La riga del comando !deck: "Mazzo di coachcrono: Spellcast (Leggendaria: Merlin) → originsmeta.com/d/spellcast-ab12
- * · Codice del gioco: KGBLDC…". Comincia sempre con il testo fisso dell'etichetta ("Deck by", "Mazzo di", "Mazo de"),
+ * · Codice del gioco: OTCG2…". Comincia sempre con il testo fisso dell'etichetta ("Deck by", "Mazzo di", "Mazo de"),
  * mai con un testo scritto da un utente. Il codice del gioco c'è solo se tutto sta in `max` caratteri (un codice di
- * 13 carte è lungo circa 190); altrimenti resta il link, che porta al tasto "Copia codice del gioco" della scheda.
+ * 13 carte è lungo una trentina di caratteri dalla 0.9, circa 190 nella versione KGBLDC); altrimenti resta il link, che porta al tasto "Copia codice del gioco" della scheda.
  */
 export function chatLine(deck: ChatDeck, labels: ChatLabels, host: string, max = CHAT_MAX): string {
   const head = fill(labels.line, { author: chatSafe(deck.author, 40) || "player", deck: chatSafe(deck.name, 60) || deck.slug });
   const legendary = deck.legendary ? chatSafe(deck.legendary, 40) : "";
   const base = `${head}${legendary ? ` (${labels.legendary}: ${legendary})` : ""} → ${host}/d/${deck.slug}`;
-  const code = deck.gameCode && /^KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}$/.test(deck.gameCode) ? deck.gameCode : null;
+  const code = deck.gameCode && /^(?:KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}|OTCG2[0-9A-Z]+)$/.test(deck.gameCode) ? deck.gameCode : null;
   const full = code ? `${base} · ${labels.code}: ${code}` : base;
   if (full.length <= max) return full;
   return clip(base, max);

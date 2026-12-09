@@ -45,7 +45,7 @@ export function isHidden(t: PublicTalent): t is HiddenTalent {
 export type EventDeck = {
   id: string;
   name: string;
-  /** codice del gioco (KGBLDC…) */
+  /** codice del gioco (OTCG2…) */
   code: string;
   /** colore della ruota (#rrggbb) */
   color: string;

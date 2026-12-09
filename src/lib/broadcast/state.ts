@@ -371,7 +371,7 @@ export function stateFromHash(hash: string): string | null {
 /* ---------------- mazzi da codici e tornei ---------------- */
 
 /**
- * Mazzo dalle chiavi ufficiali di un codice del gioco (KGBLDC…): la Leggendaria a parte, le altre carte nell'ordine del
+ * Mazzo dalle chiavi ufficiali di un codice del gioco (OTCG2…): la Leggendaria a parte, le altre carte nell'ordine del
  * codice; `unknown` conta le chiavi che il nostro database non conosce (carte che non si possono mostrare).
  */
 export function deckFromKeys(keys: readonly string[], bySlugKey: (baseKey: string) => { slug: string; legendary: boolean } | undefined): { deck: BroadcastDeck; unknown: number } {

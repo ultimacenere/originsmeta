@@ -193,6 +193,9 @@ describe("comando di chat", () => {
     assert.equal(short, "Deck by coachcrono: Spellcast (Legendary: Merlin) → originsmeta.com/d/spellcast-ab12");
     const bad = chatLine({ ...deck, gameCode: "KGBLDC not a code" }, streamLabels.en.chat, "originsmeta.com");
     assert.ok(!bad.includes("KGBLDC"));
+    // il codice della 0.9 (OTCG2…, 09/12/2026) entra nella riga come il vecchio
+    const v2 = chatLine({ ...deck, gameCode: "OTCG2PCD5Q3PE7HE2B3H50J152X2592HQ0" }, streamLabels.en.chat, "originsmeta.com");
+    assert.ok(v2.endsWith(": OTCG2PCD5Q3PE7HE2B3H50J152X2592HQ0"), v2);
     const none = chatLine({ ...deck, legendary: null, gameCode: null }, streamLabels.es.chat, "originsmeta.com");
     assert.equal(none, "Mazo de coachcrono: Spellcast → originsmeta.com/d/spellcast-ab12");
   });

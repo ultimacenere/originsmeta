@@ -110,7 +110,7 @@ export function builderLabels(d: Dictionary): BuilderLabels {
 /**
  * Carte giocabili nel deck builder (attive, non create da altre carte) con l'etichetta della saga nella lingua.
  * `theory` (Theory craft, 29/10/2026): anche le carte che oggi non sono nel gioco, con `theory: true` e senza la chiave del
- * gioco, così il codice del gioco non si genera (il gioco non le ha) e un codice KGBLDC incollato non le riconosce.
+ * gioco, così il codice del gioco non si genera (il gioco non le ha) e un codice del gioco incollato non le riconosce.
  */
 export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: { theory?: boolean } = {}): BuilderCard[] {
   const typeLabel = d ? ({ unit: d.common.unit, spell: d.common.spell, token: d.common.token } as const) : undefined;
@@ -143,7 +143,7 @@ export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: 
 /**
  * Le carte del modulo di pubblicazione e di modifica di un mazzo: quelle del gioco più quelle del Theory craft (29/10/2026),
  * che si pubblicano come mazzi singoli e vanno fra i mazzi theory craft. `key` = ID ufficiale, solo per le carte del gioco:
- * serve a riconoscere un codice del gioco (KGBLDC…) incollato; `image` solo per le Leggendarie, per il confronto con
+ * serve a riconoscere un codice del gioco (OTCG2…) incollato; `image` solo per le Leggendarie, per il confronto con
  * l'artwork del creator (29/09/2026).
  */
 export function publishPool(): PoolCard[] {

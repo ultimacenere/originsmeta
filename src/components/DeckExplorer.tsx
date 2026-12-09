@@ -69,7 +69,7 @@ export type ExplorerDeck = {
   cardNames: string[];
   /** carte del mazzo con miniatura e costo, già ordinate per costo */
   cardArt: DeckCard[];
-  /** codice del gioco (KGBLDC…) del mazzo, da copiare senza aprire la scheda; assente se una carta non ha l'ID ufficiale */
+  /** codice del gioco (OTCG2…) del mazzo, da copiare senza aprire la scheda; assente se una carta non ha l'ID ufficiale */
   code?: string;
   updated: string;
   /**

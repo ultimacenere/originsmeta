@@ -206,7 +206,7 @@ export const de: ForCreatorsLabels = {
           { text: "In OBS: Docks → Benutzerdefinierte Browser-Docks (Custom Browser Docks). Name: Regie, URL: die Adresse unten. Drück auf Übernehmen: Die Regie öffnet sich in OBS (sie ist auf Englisch: „Control room“).", code: "https://originsmeta.com/broadcast?lang=en" },
           { text: "Füge das Overlay hinzu: Quellen → + → Browser, diese Adresse, Breite 1920 und Höhe 1080. Leg es über deine Spielaufnahme.", code: "https://originsmeta.com/broadcast/live" },
           { text: "Trag in der Regie das Turnier (Name, Nummer, Phase, Bo1, Bo3 oder Bo5) und die beiden Spieler ein." },
-          { text: "Lade die Decks: den Tag des Turniers (OM-XXXX), wenn du es auf OriginsMeta organisiert hast, den Link eines Turnierdecks oder „Paste the game code (KGBLDC…)“." },
+          { text: "Lade die Decks: den Tag des Turniers (OM-XXXX), wenn du es auf OriginsMeta organisiert hast, den Link eines Turnierdecks oder „Paste the game code (OTCG2…)“." },
           { text: "Während des Matches: + und − für den Spielstand, „Deck in play“ für das Deck auf dem Tisch, und ein Klick auf eine Karte der Liste in der Vorschau markiert eine gespielte Kopie. Wenn ein Spiel vorbei ist, drück auf „Next game (reset all copies)“." },
           { text: "Sponsor, wenn du willst: Schalte unter „Sponsors“ „Show the sponsor space“ ein und lade das Logo (612 × 204 px) oder das Banner (652 × 244 px) hoch." },
         ],

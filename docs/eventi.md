@@ -69,7 +69,7 @@ Date in ISO con il fuso (`+01:00` a novembre). I nomi da svelare stanno solo nel
     { "id": "giocatore-1", "name": "…", "role": "player", "twitch": "…", "bio": "…", "links": [{ "label": "YouTube", "url": "https://…" }], "user": "nome-utente-sul-sito", "revealAt": "2026-11-12T18:00:00+01:00" }
   ],
   "decks": [
-    { "id": "mazzo-1", "name": "Nome del mazzo", "code": "KGBLDC…", "color": "#e53935" }
+    { "id": "mazzo-1", "name": "Nome del mazzo", "code": "OTCG2…", "color": "#e53935" }
   ],
   "pairs": [],
   "slots": [

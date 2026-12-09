@@ -319,7 +319,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 
 - **Origins TCG** 自 2026年10月27日起在 [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) 抢先体验中免费游玩，排位就在其中。试玩版已经结束，其进度已转移到抢先体验：Koin 的工作室负责人在官方 Discord 上写道，试玩版可以卸载了。
 - **封闭测试**从 8月起就有排位，已于 2026年10月15日关闭。
-- 准备卡组：[卡组构筑器](/zh-cn/deck-builder)和社区发布的[所有 Origins TCG 卡组](/zh-cn/decks)，每副都附有可粘贴到 Origins 中的游戏代码（KGBLDC…）。带领这些卡组的 [13 张传说卡](/zh-cn/guides/origins-tcg-legendaries)在我们的攻略中逐一介绍。
+- 准备卡组：[卡组构筑器](/zh-cn/deck-builder)和社区发布的[所有 Origins TCG 卡组](/zh-cn/decks)，每副都附有可粘贴到 Origins 中的游戏代码（OTCG2…）。带领这些卡组的 [13 张传说卡](/zh-cn/guides/origins-tcg-legendaries)在我们的攻略中逐一介绍。
 - 对于用三副卡组以 Conquest 赛制进行的锦标赛，比如 CoachCrono 于 2026年10月25日夺冠的 Crimson Cup：见[如何构筑三副卡组](/zh-cn/guides/origins-tcg-conquest)。
 
 ## OriginsMeta 将如何利用排位 {#originsmeta}
@@ -402,7 +402,7 @@ Koin Games 在 2026年8月28日的 [Big Bob's Playtest Battle](/zh-cn/news/big-b
 ## 在卡组构筑器中构筑三副卡组 {#ka-zu-gou-zhu-qi}
 
 1. 打开[卡组构筑器](/zh-cn/deck-builder)，从“单个卡组”切换到 **“锦标赛（3 副卡组）”**。
-2. 卡组 A、B 和 C 各有自己的标签页。从卡池中构筑，或在 **导入** 中粘贴游戏代码（KGBLDC…）：导入只会更改你当前所在的卡组。
+2. 卡组 A、B 和 C 各有自己的标签页。从卡池中构筑，或在 **导入** 中粘贴游戏代码（OTCG2…）：导入只会更改你当前所在的卡组。
 3. 在任意社区卡组页面上，**“在卡组构筑器中打开”**会把该卡表载入当前卡组，另外两副保持不变：这是快速尝试已发布卡组组合的方法。
 4. **“Conquest 检查”**框会显示每一对卡组相差多少张独特卡牌：达到下限及以上为绿色并带 ✓，低于下限为红色并带 ✗。鼠标悬停在数字上会列出共用的卡牌。下限为 8，即 Crimson Cup 的数值，你可以修改它（Big Bob's Playtest Battle 要求 9）。该检查还会提示两副卡组用了同一张传说卡。
 5. 当三副卡组都合法且差异足够大时，框中会显示 **OK ✓**。用“复制游戏代码”复制每副卡组，然后粘贴到 Origins 中。
@@ -556,7 +556,7 @@ OriginsMeta 目前记录了 **44 个地点**。2026年10月28日阅读的 [Steam
       },
       {
         q: "怎样试用这副卡组？",
-        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或点击“复制游戏代码”，把代码（KGBLDC…）粘贴到 Origins 中。",
+        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或点击“复制游戏代码”，把代码（OTCG2…）粘贴到 Origins 中。",
       },
     ],
     body: `
@@ -722,7 +722,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 
 ## 接下来去哪里
 
-- [卡组页面](/zh-cn/decks/community/king-of-value-trade-fd14)上有完整卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（KGBLDC…）。
+- [卡组页面](/zh-cn/decks/community/king-of-value-trade-fd14)上有完整卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（OTCG2…）。
 - 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 提高到两费、Spellbook 提高到四费（Spellbook 加入的法术不能再是 Spellbook）；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。
 `,
   },
@@ -745,7 +745,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
       },
       {
         q: "怎样试用这副卡组？",
-        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或把游戏代码（KGBLDC…）复制到 Origins 中。",
+        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或把游戏代码（OTCG2…）复制到 Origins 中。",
       },
     ],
     body: `
@@ -914,7 +914,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 
 ## 接下来去哪里
 
-- [卡组页面](/zh-cn/decks/community/the-trick-or-treat-legion-72c4)上有卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（KGBLDC…）。
+- [卡组页面](/zh-cn/decks/community/the-trick-or-treat-legion-72c4)上有卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（OTCG2…）。
 - 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 从一费提高到两费、Mind Palace 从两费提高到三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。
 `,
   },
@@ -937,7 +937,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
       },
       {
         q: "怎样试用这副卡组？",
-        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或点击“复制游戏代码”，把游戏代码（KGBLDC…）粘贴到 Origins 中。构筑器会检查 1 张传说卡 + 12 张卡 × 2 的规则。",
+        a: "在 OriginsMeta 上打开卡组页面，点击“在卡组构筑器中打开”，或点击“复制游戏代码”，把游戏代码（OTCG2…）粘贴到 Origins 中。构筑器会检查 1 张传说卡 + 12 张卡 × 2 的规则。",
       },
     ],
     body: `
@@ -995,7 +995,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 
 ## 接下来去哪里
 
-- [卡组页面](/zh-cn/decks/community/3-pigs-mid-range-6311)上有卡表及法力曲线、出处和关键词图表、作者的笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可粘贴到 Origins 中的游戏代码（KGBLDC…）。
+- [卡组页面](/zh-cn/decks/community/3-pigs-mid-range-6311)上有卡表及法力曲线、出处和关键词图表、作者的笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可粘贴到 Origins 中的游戏代码（OTCG2…）。
 - [对局分析、关键互动与 Conquest](/zh-cn/guides/three-pigs-midrange-matchups) 是本攻略的第二部分。
 - 卡牌数据为 2026年9月21日试玩版补丁的版本，于 9月22日在游戏中核对，并加入了 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Bagheera 现在为两费，Mind Palace 为三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。这份卡表中有几张卡在 0.6.2 和 0.6.3 中被改动过，而且自 9月21日起 Frog Prince 不再清除已有的增益：请查看每张卡页面上的平衡历史。
 `,

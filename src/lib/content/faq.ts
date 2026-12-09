@@ -171,12 +171,12 @@ const en: Faq[] = [
   {
     id: "deck-code",
     q: "How do I import a deck code?",
-    a: "To bring a deck from the game to this site, paste its code (it starts with KGBLDC) into the box at the top of our deck builder and press “Import”: the box also reads a share link or a text list, and names any card it cannot match. The other way round, a deck page on OriginsMeta has a “Copy game code” button when the site has the ID of every card in the deck; in the deck builder, on the same condition, the code is under “Share”. That is the code to paste into Origins.",
+    a: "To bring a deck from the game to this site, paste its code (it starts with OTCG2) into the box at the top of our deck builder and press “Import”: the box also reads a share link or a text list, and names any card it cannot match. The other way round, a deck page on OriginsMeta has a “Copy game code” button when the site has the ID of every card in the deck; in the deck builder, on the same condition, the code is under “Share”. That is the code to paste into Origins.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Community decks" },
     ],
-    keywords: ["code", "codes", "import", "export", "kgbldc", "game code", "deck code"],
+    keywords: ["code", "codes", "import", "export", "kgbldc", "otcg2", "game code", "deck code"],
   },
   {
     id: "card-list",
@@ -303,12 +303,12 @@ const it: Faq[] = [
   {
     id: "deck-code",
     q: "Come si importa il codice di un mazzo?",
-    a: "Per portare un mazzo dal gioco a questo sito, incolla il suo codice (comincia con KGBLDC) nella casella in cima al nostro deck builder e premi “Importa”: la casella legge anche un link di condivisione o una lista in testo, e indica le carte che non riesce ad abbinare. Per la strada opposta, una scheda mazzo di OriginsMeta ha il tasto “Copia codice del gioco” quando il sito ha l'ID di tutte le carte del mazzo; nel deck builder, alla stessa condizione, il codice sta in “Condividi”. È quello da incollare in Origins.",
+    a: "Per portare un mazzo dal gioco a questo sito, incolla il suo codice (comincia con OTCG2) nella casella in cima al nostro deck builder e premi “Importa”: la casella legge anche un link di condivisione o una lista in testo, e indica le carte che non riesce ad abbinare. Per la strada opposta, una scheda mazzo di OriginsMeta ha il tasto “Copia codice del gioco” quando il sito ha l'ID di tutte le carte del mazzo; nel deck builder, alla stessa condizione, il codice sta in “Condividi”. È quello da incollare in Origins.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Mazzi della community" },
     ],
-    keywords: ["codice", "codici", "importare", "esportare", "kgbldc", "codice del gioco"],
+    keywords: ["codice", "codici", "importare", "esportare", "kgbldc", "otcg2", "codice del gioco"],
   },
   {
     id: "card-list",
@@ -435,12 +435,12 @@ const es: Faq[] = [
   {
     id: "deck-code",
     q: "¿Cómo se importa el código de un mazo?",
-    a: "Para llevar un mazo del juego a este sitio, pega su código (empieza por KGBLDC) en el cuadro de la parte superior de nuestro deck builder y pulsa “Importar”: el cuadro también lee un enlace para compartir o una lista en texto, e indica las cartas que no consigue identificar. Para el camino inverso, una página de mazo de OriginsMeta tiene el botón “Copiar código del juego” cuando el sitio tiene el ID de todas las cartas del mazo; en el deck builder, con la misma condición, el código está en “Compartir”. Es el que se pega en Origins.",
+    a: "Para llevar un mazo del juego a este sitio, pega su código (empieza por OTCG2) en el cuadro de la parte superior de nuestro deck builder y pulsa “Importar”: el cuadro también lee un enlace para compartir o una lista en texto, e indica las cartas que no consigue identificar. Para el camino inverso, una página de mazo de OriginsMeta tiene el botón “Copiar código del juego” cuando el sitio tiene el ID de todas las cartas del mazo; en el deck builder, con la misma condición, el código está en “Compartir”. Es el que se pega en Origins.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Mazos de la comunidad" },
     ],
-    keywords: ["codigo", "codigos", "importar", "exportar", "kgbldc", "codigo del juego"],
+    keywords: ["codigo", "codigos", "importar", "exportar", "kgbldc", "otcg2", "codigo del juego"],
   },
   {
     id: "card-list",
@@ -567,12 +567,12 @@ const fr: Faq[] = [
   {
     id: "deck-code",
     q: "Comment importer le code d'un deck ?",
-    a: "Pour amener un deck du jeu sur ce site, collez son code (il commence par KGBLDC) dans la case en haut de notre Deck builder et appuyez sur « Importer » : la case lit aussi un lien de partage ou une liste en texte, et signale les cartes qu'elle ne reconnaît pas. Dans l'autre sens, la page d'un deck sur OriginsMeta a un bouton « Copier le code du jeu » quand le site a l'ID de toutes les cartes du deck ; dans le Deck builder, à la même condition, le code se trouve sous « Partager ». C'est ce code qu'il faut coller dans Origins.",
+    a: "Pour amener un deck du jeu sur ce site, collez son code (il commence par OTCG2) dans la case en haut de notre Deck builder et appuyez sur « Importer » : la case lit aussi un lien de partage ou une liste en texte, et signale les cartes qu'elle ne reconnaît pas. Dans l'autre sens, la page d'un deck sur OriginsMeta a un bouton « Copier le code du jeu » quand le site a l'ID de toutes les cartes du deck ; dans le Deck builder, à la même condition, le code se trouve sous « Partager ». C'est ce code qu'il faut coller dans Origins.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Decks de la communauté" },
     ],
-    keywords: ["code", "codes", "importer", "exporter", "kgbldc", "code du jeu", "code du deck"],
+    keywords: ["code", "codes", "importer", "exporter", "kgbldc", "otcg2", "code du jeu", "code du deck"],
   },
   {
     id: "card-list",
@@ -701,12 +701,12 @@ const pt: Faq[] = [
   {
     id: "deck-code",
     q: "Como importo um código de deck?",
-    a: "Para trazer um deck do jogo para este site, cole o código dele (começa com KGBLDC) no campo no topo do nosso Deck builder e aperte “Importar”: o campo também lê um link de compartilhamento ou uma lista em texto, e diz o nome de qualquer carta que não conseguir reconhecer. No caminho inverso, a página de um deck no OriginsMeta tem o botão “Copiar código do jogo” quando o site tem o ID de todas as cartas do deck; no Deck builder, na mesma condição, o código fica em “Compartilhar”. É esse o código para colar no Origins.",
+    a: "Para trazer um deck do jogo para este site, cole o código dele (começa com OTCG2) no campo no topo do nosso Deck builder e aperte “Importar”: o campo também lê um link de compartilhamento ou uma lista em texto, e diz o nome de qualquer carta que não conseguir reconhecer. No caminho inverso, a página de um deck no OriginsMeta tem o botão “Copiar código do jogo” quando o site tem o ID de todas as cartas do deck; no Deck builder, na mesma condição, o código fica em “Compartilhar”. É esse o código para colar no Origins.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Decks da comunidade" },
     ],
-    keywords: ["codigo", "codigos", "importar", "importo", "exportar", "kgbldc", "codigo do jogo", "codigo do deck"],
+    keywords: ["codigo", "codigos", "importar", "importo", "exportar", "kgbldc", "otcg2", "codigo do jogo", "codigo do deck"],
   },
   {
     id: "card-list",
@@ -835,12 +835,12 @@ const de: Faq[] = [
   {
     id: "deck-code",
     q: "Wie importiere ich einen Deckcode?",
-    a: "Um ein Deck aus dem Spiel auf diese Website zu holen, füge seinen Code (er beginnt mit KGBLDC) in das Feld oben in unserem Deckbuilder ein und drück auf „Importieren“: Das Feld liest auch einen Teilen-Link oder eine Textliste und nennt jede Karte, die es nicht zuordnen kann. Umgekehrt hat eine Deckseite auf OriginsMeta den Knopf „Spielcode kopieren“, wenn die Website die ID jeder Karte im Deck kennt; im Deckbuilder steht der Code unter derselben Bedingung unter „Teilen“. Das ist der Code, den du in Origins einfügst.",
+    a: "Um ein Deck aus dem Spiel auf diese Website zu holen, füge seinen Code (er beginnt mit OTCG2) in das Feld oben in unserem Deckbuilder ein und drück auf „Importieren“: Das Feld liest auch einen Teilen-Link oder eine Textliste und nennt jede Karte, die es nicht zuordnen kann. Umgekehrt hat eine Deckseite auf OriginsMeta den Knopf „Spielcode kopieren“, wenn die Website die ID jeder Karte im Deck kennt; im Deckbuilder steht der Code unter derselben Bedingung unter „Teilen“. Das ist der Code, den du in Origins einfügst.",
     links: [
       { path: "/deck-builder", label: "Deck builder" },
       { path: "/decks", label: "Community-Decks" },
     ],
-    keywords: ["code", "codes", "deckcode", "spielcode", "importieren", "importiere", "exportieren", "kgbldc"],
+    keywords: ["code", "codes", "deckcode", "spielcode", "importieren", "importiere", "exportieren", "kgbldc", "otcg2"],
   },
   {
     id: "card-list",
@@ -969,12 +969,12 @@ const ru: Faq[] = [
   {
     id: "deck-code",
     q: "Как импортировать код колоды?",
-    a: "Чтобы перенести колоду из игры на этот сайт, вставьте её код (он начинается с KGBLDC) в поле вверху нашего конструктора колод и нажмите «Импортировать»: поле понимает также ссылку для обмена или текстовый список и называет каждую карту, которую не удалось распознать. В обратную сторону: на странице колоды на OriginsMeta есть кнопка «Копировать код игры», если сайт знает ID каждой карты в колоде; в конструкторе колод при том же условии код находится под кнопкой «Поделиться». Именно этот код нужно вставить в Origins.",
+    a: "Чтобы перенести колоду из игры на этот сайт, вставьте её код (он начинается с OTCG2) в поле вверху нашего конструктора колод и нажмите «Импортировать»: поле понимает также ссылку для обмена или текстовый список и называет каждую карту, которую не удалось распознать. В обратную сторону: на странице колоды на OriginsMeta есть кнопка «Копировать код игры», если сайт знает ID каждой карты в колоде; в конструкторе колод при том же условии код находится под кнопкой «Поделиться». Именно этот код нужно вставить в Origins.",
     links: [
       { path: "/deck-builder", label: "Конструктор колод" },
       { path: "/decks", label: "Колоды сообщества" },
     ],
-    keywords: ["код", "коды", "код колоды", "код игры", "импорт", "импортировать", "экспорт", "экспортировать", "kgbldc"],
+    keywords: ["код", "коды", "код колоды", "код игры", "импорт", "импортировать", "экспорт", "экспортировать", "kgbldc", "otcg2"],
   },
   {
     id: "card-list",
@@ -1105,12 +1105,12 @@ const zhCn: Faq[] = [
   {
     id: "deck-code",
     q: "如何导入卡组代码？",
-    a: "要把游戏里的卡组带到本站，把它的代码（以 KGBLDC 开头）粘贴到卡组构筑器顶部的输入框中，然后点击“导入”：输入框也能读取分享链接或文字卡表，并会列出无法匹配的卡牌。反过来，当本站掌握卡组中每张卡牌的 ID 时，OriginsMeta 的卡组页面会有“复制游戏代码”按钮；在卡组构筑器中，满足同样条件时，代码在“分享”下面。这就是要粘贴到 Origins 里的代码。",
+    a: "要把游戏里的卡组带到本站，把它的代码（以 OTCG2 开头）粘贴到卡组构筑器顶部的输入框中，然后点击“导入”：输入框也能读取分享链接或文字卡表，并会列出无法匹配的卡牌。反过来，当本站掌握卡组中每张卡牌的 ID 时，OriginsMeta 的卡组页面会有“复制游戏代码”按钮；在卡组构筑器中，满足同样条件时，代码在“分享”下面。这就是要粘贴到 Origins 里的代码。",
     links: [
       { path: "/deck-builder", label: "卡组构筑器" },
       { path: "/decks", label: "社区卡组" },
     ],
-    keywords: ["代码", "导入", "导出", "kgbldc", "游戏代码", "卡组代码"],
+    keywords: ["代码", "导入", "导出", "kgbldc", "otcg2", "游戏代码", "卡组代码"],
   },
   {
     id: "card-list",
