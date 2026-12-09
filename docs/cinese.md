@@ -117,4 +117,4 @@ chi ha pubblicato: «发布者»; filtro «角色». Account: «我的资料», 
 Interfaccia `src/lib/dictionaries/zh-cn.ts`; news `src/lib/data/news-zh-cn.ts` (solo quelle tradotte); guide
 `src/lib/content/guides-zh-cn.ts`; carte `src/lib/data/card-lore-zh-cn.ts`; chiave `"zh-cn"` accanto a `ru` in tutto il
 resto (storico, luoghi, FAQ, etichette). Database: blocco `-- ===== 04/11/2026: CINESE SEMPLIFICATO =====` di
-`schema.sql`; finché non è applicato, `"zh-cn"` sta in `DB_PENDING_LOCALES` (`src/lib/community/translate.ts`).
+`schema.sql`; finché non è applicato, `"zh-cn"` sta in `DB_PENDING_LOCALES` (`src/lib/community/translate.ts`): blocco applicato (vincoli e funzioni con `zh-cn` letti sul database vero il 09/12/2026), quindi dal 09/12/2026 `DB_PENDING_LOCALES` è vuoto e `scripts/translate-decks.mjs` / `translate-guides.mjs` recuperano anche gli arretrati in cinese.

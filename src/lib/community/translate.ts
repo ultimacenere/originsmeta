@@ -41,8 +41,11 @@ export function translationEnabled(): boolean {
  * tedesco (blocchi "20/10/2026: PORTOGHESE" e "20/10/2026: TEDESCO") fino alla loro migrazione: poi torna vuoto.
  */
 // vuoto dal 20/10/2026 notte (migrazione di portoghese, tedesco e russo applicata); dal 04/11/2026 il cinese semplificato,
-// finché non si lancia il blocco "04/11/2026: CINESE SEMPLIFICATO" di schema.sql: poi torna vuoto
-export const DB_PENDING_LOCALES: readonly Locale[] = ["zh-cn"];
+// finché non si lancia il blocco "04/11/2026: CINESE SEMPLIFICATO" di schema.sql: poi torna vuoto.
+// Di nuovo vuoto dal 09/12/2026: il blocco del cinese era già applicato (vincoli e funzioni con 'zh-cn' letti in sola
+// lettura sul database vero, prime traduzioni cinesi salvate il 05/11), ma la voce era rimasta e faceva saltare il cinese
+// a scripts/translate-decks.mjs e translate-guides.mjs, che quindi non recuperavano gli arretrati in cinese.
+export const DB_PENDING_LOCALES: readonly Locale[] = [];
 
 type SaveResult = PromiseLike<{ error: { code?: string; message: string } | null }>;
 
@@ -125,7 +128,7 @@ export async function translateDeck(supabase: Db, deckId: string): Promise<strin
       revalidatePath(`/${l}/decks/community/${fresh.slug}`);
       revalidatePath(`/${l}/decks`);
     } catch {
-      // fuori dalla richiesta la pagina si aggiorna comunque da sola (ISR, al massimo un minuto)
+      // fuori dalla richiesta la pagina si aggiorna comunque da sola (ISR, entro DECK_PAGE_REVALIDATE: 12 ore dal 14/11/2026)
     }
   }
   // Le schede carta linkano un mazzo solo nelle lingue in cui la sua pagina è indicizzabile (Ondata 2): una traduzione

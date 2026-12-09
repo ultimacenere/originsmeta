@@ -379,3 +379,35 @@ describe("guida al Kickstarter: le promo Alpha (30/10/2026)", () => {
     });
   }
 });
+
+describe("ogni guida è scritta in tutte e otto le lingue del sito (09/12/2026)", () => {
+  // Feedback del 09/12 sulle lingue di guide e mazzi: le guide editoriali si compongono come `{ ...en, ...testo }`
+  // (guides.ts), quindi un campo dimenticato in una lingua cadrebbe sull'inglese senza errori di tipo (metaTitle e faq
+  // sono facoltativi in GuideCopy). Qui ogni campo che l'inglese ha deve esserci, diverso, in ogni altra lingua, e nessun
+  // paragrafo lungo del corpo può essere rimasto quello inglese.
+  const all = ["it", "es", "fr", "pt", "de", "ru", "zh-cn"] as const;
+  const longParagraphs = (body: string) =>
+    body
+      .split(/\n+/)
+      .map((x) => x.trim())
+      .filter((x) => x.length > 80 && !x.startsWith("|") && !x.startsWith("<"));
+  for (const l of all) {
+    test(`${l}: titolo, sommario, corpo, metaTitle e FAQ propri in ogni guida`, () => {
+      for (const s of guideSlugs) {
+        const en = getGuide("en", s);
+        const g = getGuide(l as unknown as Locale, s);
+        assert.ok(en && g, `${l} ${s}: la guida non esiste`);
+        for (const k of ["title", "excerpt", "body", "metaTitle"] as const) {
+          if (en[k]) assert.notEqual(g[k], en[k], `${l} ${s}: ${k} uguale all'inglese`);
+        }
+        if (en.faq?.length) {
+          assert.ok(g.faq && g.faq !== en.faq, `${l} ${s}: FAQ in inglese`);
+          assert.equal(g.faq.length, en.faq.length, `${l} ${s}: numero di FAQ diverso dall'inglese`);
+        }
+        const english = new Set(longParagraphs(en.body));
+        const same = longParagraphs(g.body).filter((p) => english.has(p));
+        assert.deepEqual(same, [], `${l} ${s}: paragrafi rimasti in inglese`);
+      }
+    });
+  }
+});
