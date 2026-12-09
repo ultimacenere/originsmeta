@@ -100,8 +100,10 @@ export const DECK_WINRATE_PUBLIC = true;
  * chiusa con un lucchetto, solo io e Davdas possiamo vederla"): finché `MARKET_PUBLIC` è false la voce del menu ha il
  * lucchetto e le pagine /market le aprono solo gli admin (Pierluigi e Davdas, `canSeeMarket`); gli altri trovano la pagina
  * "in prova riservata" e le schede degli oggetti rispondono 404 (src/lib/market/access.ts). Per aprire a tutti: true.
+ * Acceso il 09/12/2026 (Pierluigi, fase 1 del Mercato come app a sé: accesso libero per tutti), insieme a
+ * `MARKET_MEMBERS_ONLY` spento in src/lib/membersOnly.ts. Con il tabellone pieno la pagina /market si indicizza.
  */
-export const MARKET_PUBLIC: boolean = false;
+export const MARKET_PUBLIC: boolean = true;
 
 /** Vede il Mercato durante la prova riservata: solo gli admin. Non guarda `MARKET_PUBLIC` (lo fa chi la chiama). */
 export function canSeeMarket(role?: string | null): boolean {

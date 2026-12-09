@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
-import { formatDate, href, type Locale } from "@/lib/i18n";
+import { formatDate, getDictionary, href, type Locale } from "@/lib/i18n";
 import { pageMeta, pageTitleWith } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
-import { activeCards, getCard, patchLabel, patchOrder, patches } from "@/lib/data/cards";
-import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, familyOf, iconUrl, listingUrl, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "@/lib/market/market";
+import { activeCards, getCard, patchLabel, patchOrder, patches, sagas, type SagaId } from "@/lib/data/cards";
+import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, type BoardItem, type MarketSourceId } from "@/lib/market/market";
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
+import { loadMarketSources } from "@/lib/market/sources";
+import { marketEntries } from "@/lib/market/entries";
+import { boardFacets } from "@/lib/market/filters";
+import { marketAppLabels } from "@/lib/marketAppLabels";
 import { marketAccess } from "@/lib/market/access";
 import { MARKET_PUBLIC } from "@/lib/community/badges";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
@@ -15,7 +19,7 @@ import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { LocalTime } from "@/components/LocalTime";
 import { PageNotes } from "@/components/PageNotes";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
-import { Showcase, type ShowcaseItem } from "./Showcase";
+import { Showcase, type ShowcaseNames } from "./Showcase";
 
 /**
  * Pagine del tracker dei prezzi del mercato di Steam (17/10/2026): la vetrina e la scheda di ogni pezzo, per Origins TCG
@@ -46,53 +50,6 @@ export async function marketBoardMeta(locale: Locale, source: MarketSourceId): P
   const indexable = Boolean(board?.items.length);
   const meta = pageMeta(locale, basePath(source), x.title, x.description, undefined, { noindex: !indexable });
   return indexable ? meta : dropHreflang(meta);
-}
-
-/**
- * I pezzi come li mostra la vetrina (e i gemelli della scheda): per Origins nome della carta, collezione e livello dal
- * nome di Steam, rarità; per la controfigura la skin, con usura e StatTrak/Souvenir come etichetta.
- */
-function showcaseItems(items: readonly BoardItem[], source: MarketSourceId, locale: Locale): ShowcaseItem[] {
-  const l = marketLabels[locale];
-  const kinds = source === "standin" ? l.board.demoKinds : l.board.kinds;
-  return items.map((it) => {
-    const card = source === "origins" && it.card ? getCard(it.card) : undefined;
-    const family = familyOf(source, it);
-    const variant = it.variant ? (l.board.variants[it.variant] ?? it.variant) : null;
-    let title: string;
-    let tags: string[];
-    let rarity: string | null = null;
-    let group: string;
-    if (source === "origins") {
-      const parts = piecePartsOf(it.hash_name, card?.name ?? null);
-      title = card?.name ?? it.name;
-      const tag = parts.set && parts.tier ? `${parts.set} · ${parts.tier}` : (parts.set ?? parts.tier ?? variant);
-      tags = tag ? [tag] : [];
-      rarity = parts.rarity;
-      group = parts.set ?? kinds[it.kind];
-    } else {
-      title = family.replace(/^[a-z]+:/, "");
-      tags = it.kind === "card" && variant ? [variant] : [];
-      group = kinds[it.kind];
-    }
-    return {
-      slug: it.slug,
-      hash: it.hash_name,
-      title,
-      tags,
-      rarity,
-      group,
-      family,
-      icon: MARKET_SOURCES[source].icons ? it.icon : null,
-      fallback: card ? `/cards/${card.slug}.webp` : null,
-      price: it.price,
-      listings: it.listings,
-      lastPrice: it.last_price,
-      lastPriceAt: it.last_price_at,
-      lastSeen: it.last_seen,
-      haystack: searchText([title, it.name, ...tags, it.variant ?? "", it.item_type, rarity ?? ""].join(" ")),
-    };
-  });
 }
 
 /** I segni sul grafico della scheda: l'apertura degli scambi e le patch di bilanciamento (solo Origins). */
@@ -214,10 +171,21 @@ function MarketLocked({ locale }: { locale: Locale }) {
 export async function MarketBoardPage({ locale, source }: { locale: Locale; source: MarketSourceId }) {
   const l = marketLabels[locale];
   if (!(await marketAccess())) return <MarketLocked locale={locale} />;
-  const board = await loadMarketBoard(source);
+  const sources = await loadMarketSources(source);
+  const board = sources.steam;
   const demo = source === "standin";
   const path = href(locale, basePath(source));
   const items = board?.items ?? [];
+  const entries = marketEntries(items, source, locale);
+  const facets = boardFacets(entries, locale);
+  // le saghe con il loro nome nella lingua della pagina
+  facets.sagas = facets.sagas.map((o) => ({ ...o, label: sagas[o.value as SagaId]?.[locale] ?? o.label })).sort((a, b) => a.label.localeCompare(b.label, locale));
+  const common = getDictionary(locale).common;
+  const names: ShowcaseNames = {
+    rarities: { common: common.common, rare: common.rare, epic: common.epic, legendary: common.legendary },
+    types: { unit: common.unit, spell: common.spell },
+    kinds: demo ? l.board.demoKinds : l.board.kinds,
+  };
   const h1 = demo ? l.demoH1 : l.h1;
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -243,11 +211,14 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
       {items.length ? (
         <div className="mt-6">
           <Showcase
-            items={showcaseItems(items, source, locale)}
+            items={entries}
+            facets={facets}
+            names={names}
             cards={source === "origins" ? activeCards.map((c) => ({ slug: c.slug, name: c.name })) : []}
+            shopCount={sources.shop.quotes.length}
             usdPerEur={latestFx(board!.fx)}
             locale={locale}
-            labels={{ showcase: l.showcase, board: l.board, currency: l.currency }}
+            labels={{ showcase: l.showcase, board: l.board, currency: l.currency, app: marketAppLabels[locale] }}
             base={path}
             cardBase={href(locale, "/cards")}
             wide={demo}
@@ -305,7 +276,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const board = href(locale, basePath(source));
   const path = `${board}/${item.slug}`;
   const card = source === "origins" && item.card ? getCard(item.card) : undefined;
-  const [self, ...others] = showcaseItems([item, ...data.siblings.map((s) => s.item)], source, locale);
+  const [self, ...others] = marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale);
   // per Origins l'icona originale di Steam (200×200): le misure più grandi aggiungono solo un margine trasparente
   const image = self.icon ? iconUrl(self.icon, demo ? 512 : 200) : self.fallback;
   const twins: StoryTwin[] = [

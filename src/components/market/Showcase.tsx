@@ -3,62 +3,57 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { useMemo, useState } from "react";
-import { iconUrl, searchText } from "@/lib/market/market";
+import { iconUrl, searchText, type MarketKind } from "@/lib/market/market";
+import {
+  BOARD_SORTS,
+  CHANGE_PERIODS,
+  activeFilterCount,
+  applyFilters,
+  defaultOrder,
+  effectiveSort,
+  type BoardFacets,
+  type BoardFilters,
+  type CardRarity,
+  type CardTypeFilter,
+  type FacetOption,
+  type MarketEntry,
+} from "@/lib/market/filters";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
+import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { useMounted } from "@/lib/useMounted";
-import { CurrencySwitch, MarketMoney } from "./currency";
+import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
+import { Change } from "./Change";
+import { setBoardFilters, useBoardFilters } from "./boardQuery";
 import "./market.css";
 
 /**
  * La vetrina del Mercato (28/11/2026, Pierluigi: "vetrina principale, con anche una ricerca carta magari, poi cliccando
  * sulla carta si finisce in la scheda che racconta dedicata alla carta"). Ogni pezzo è la sua immagine di Steam intera
  * (per Origins la carta nella custodia gradata), accesa se oggi è in vendita e spenta se no, con il cartellino del
- * prezzo più basso richiesto. I pezzi della stessa carta stanno in una pila che si apre al tocco; con una ricerca i pezzi
- * si vedono uno per uno. Ogni pezzo porta alla sua scheda. Dati già nell'HTML (pagina ISR): ricerca, filtri, ordine e
- * valuta si cambiano nel browser; le immagini passano da /_next/image, il browser non chiama Steam.
+ * prezzo più basso richiesto. Senza filtri i pezzi della stessa carta stanno in una pila che si apre al tocco; con un
+ * filtro si vedono uno per uno. Ogni pezzo porta alla sua scheda.
+ *
+ * Dal 09/12/2026 (fase 1 del Mercato come app a sé) i filtri sono combinabili e stanno nell'indirizzo (boardQuery.ts,
+ * regole in src/lib/market/filters.ts, le stesse dell'API): ricerca, carta, Leggendarie, rarità, tipo, saga, collezione,
+ * versione, oggetto, in vendita, prezzo, salgono/scendono in 24 ore, 7 o 30 giorni, ordinamento e verso. Dati già
+ * nell'HTML (pagina ISR): tutto si fa nel browser, il browser non chiama né Steam né il database.
  */
 
-export type ShowcaseItem = {
-  slug: string;
-  hash: string;
-  title: string;
-  tags: string[];
-  rarity: string | null;
-  group: string;
-  family: string;
-  icon: string | null;
-  fallback: string | null;
-  price: number | null;
-  listings: number;
-  lastPrice: number | null;
-  lastPriceAt: string | null;
-  lastSeen: string;
-  haystack: string;
-};
-export type ShowcaseCard = { slug: string; name: string };
-type SortKey = "sale" | "price" | "recent" | "name";
+export type ShowcaseItem = MarketEntry;
 
-const onSale = (it: ShowcaseItem) => it.price !== null;
-const shownPrice = (it: ShowcaseItem) => it.price ?? it.lastPrice ?? 0;
+export type ShowcaseNames = { rarities: Record<CardRarity, string>; types: Record<CardTypeFilter, string>; kinds: Record<MarketKind, string> };
 
-function compare(key: SortKey, locale: string) {
-  return (a: ShowcaseItem, b: ShowcaseItem) => {
-    if (key === "name") return a.title.localeCompare(b.title, locale) || a.hash.localeCompare(b.hash);
-    if (key === "price") return shownPrice(b) - shownPrice(a) || a.title.localeCompare(b.title, locale);
-    if (key === "recent") return b.lastSeen.localeCompare(a.lastSeen) || a.title.localeCompare(b.title, locale);
-    return Number(onSale(b)) - Number(onSale(a)) || b.lastSeen.localeCompare(a.lastSeen) || a.title.localeCompare(b.title, locale);
-  };
-}
+const onSale = (it: MarketEntry) => it.price !== null;
 
 /**
  * L'immagine del pezzo (o della pila: il primo davanti, il secondo dietro, storto), intera dentro lo scaffale. Per
  * Origins l'icona originale di Steam (200×200, senza il margine trasparente che Steam aggiunge alle misure più grandi):
  * la custodia sta fra il 21% e il 79% della larghezza, quindi lo scaffale in 3:5 toglie solo il fondo grigio ai lati.
  */
-function Shelf({ items, open, wide }: { items: ShowcaseItem[]; open: boolean; wide: boolean }) {
+function Shelf({ items, open, wide }: { items: MarketEntry[]; open: boolean; wide: boolean }) {
   const front = items[0];
   const back = !open && items.length > 1 ? items[1] : null;
-  const img = (it: ShowcaseItem) => (it.icon ? iconUrl(it.icon, wide ? 360 : 200) : it.fallback);
+  const img = (it: MarketEntry) => (it.icon ? iconUrl(it.icon, wide ? 360 : 200) : it.fallback);
   const sizes = "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw";
   return (
     <div className="mkt-shelf">
@@ -68,9 +63,31 @@ function Shelf({ items, open, wide }: { items: ShowcaseItem[]; open: boolean; wi
   );
 }
 
+/** Un menu dei filtri: si vede solo con almeno due scelte (o con un valore già scelto, per poterlo togliere). */
+function FacetSelect({ label, any, value, options, onChange }: { label: string; any: string; value: string | null; options: FacetOption[]; onChange: (v: string | null) => void }) {
+  if (options.length < 2 && value === null) return null;
+  return (
+    <label className="mkt-field">
+      <span className="kicker text-chalk-muted">{label}</span>
+      <select className="mkt-select" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
+        <option value="">{any}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label} ({o.n})
+          </option>
+        ))}
+        {value !== null && !options.some((o) => o.value === value) ? <option value={value}>{value}</option> : null}
+      </select>
+    </label>
+  );
+}
+
 export function Showcase({
   items,
+  facets,
+  names,
   cards,
+  shopCount,
   usdPerEur,
   locale,
   labels,
@@ -78,12 +95,17 @@ export function Showcase({
   cardBase,
   wide = false,
 }: {
-  items: ShowcaseItem[];
+  items: MarketEntry[];
+  /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
+  facets: BoardFacets;
+  names: ShowcaseNames;
   /** carte del database, per dire "questa carta non ha ancora pezzi" quando la ricerca non trova niente (solo Origins) */
-  cards: ShowcaseCard[];
+  cards: { slug: string; name: string }[];
+  /** quanti prezzi dà lo Shop di OmniMeta (0 in fase 1: con "OmniMeta Shop" o "Entrambi" si vede Steam, con una nota) */
+  shopCount: number;
   usdPerEur: number | null;
   locale: string;
-  labels: Pick<MarketLabels, "showcase" | "board" | "currency">;
+  labels: Pick<MarketLabels, "showcase" | "board" | "currency"> & { app: MarketAppLabels };
   /** indirizzo della vetrina: i pezzi stanno in `${base}/<slug>` */
   base: string;
   /** indirizzo delle schede carta (`${cardBase}/<slug>`) */
@@ -92,33 +114,31 @@ export function Showcase({
   wide?: boolean;
 }) {
   const l = labels.showcase;
+  const fl = labels.app.filters;
   const mounted = useMounted();
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<string>("all");
-  const [sort, setSort] = useState<SortKey>("sale");
+  const f = useBoardFilters();
+  const currency = useMarketCurrency(locale);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [panel, setPanel] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [draft, setDraft] = useState<{ min?: string; max?: string }>({});
 
-  const groups = useMemo(() => {
-    const count = new Map<string, number>();
-    for (const it of items) count.set(it.group, (count.get(it.group) ?? 0) + 1);
-    return [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], locale));
-  }, [items, locale]);
+  const set = (patch: Partial<BoardFilters>) => setBoardFilters({ ...f, ...patch });
+  const active = activeFilterCount(f);
+  // nel pannello non contano la ricerca e i tasti rapidi, che si vedono già
+  const inPanel = active - [searchText(f.q) !== "", f.sale, f.legendary, f.move !== null].filter(Boolean).length;
 
-  const q = searchText(query);
-  const shown = useMemo(() => {
-    const list = items.filter((it) => (filter === "all" || (filter === "sale" ? onSale(it) : it.group === filter)) && (!q || it.haystack.includes(q)));
-    return list.sort(compare(sort, locale));
-  }, [items, filter, q, sort, locale]);
+  const shown = useMemo(() => applyFilters(items, f, { usdPerEur, currency, locale }), [items, f, usdPerEur, currency, locale]);
 
-  // con una ricerca i pezzi si vedono uno per uno; senza, i pezzi della stessa famiglia stanno in una pila
-  const units = useMemo((): { key: string; items: ShowcaseItem[]; stack?: boolean }[] => {
-    if (q) return shown.map((it) => ({ key: it.slug, items: [it] }));
-    const fam = new Map<string, ShowcaseItem[]>();
+  // con un filtro i pezzi si vedono uno per uno; senza, i pezzi della stessa famiglia stanno in una pila
+  const units = useMemo((): { key: string; items: MarketEntry[]; stack?: boolean }[] => {
+    if (active > 0) return shown.map((it) => ({ key: it.slug, items: [it] }));
+    const fam = new Map<string, MarketEntry[]>();
     for (const it of shown) {
       if (!fam.has(it.family)) fam.set(it.family, []);
       fam.get(it.family)!.push(it);
     }
-    const out: { key: string; items: ShowcaseItem[]; stack?: boolean }[] = [];
+    const out: { key: string; items: MarketEntry[]; stack?: boolean }[] = [];
     const seen = new Set<string>();
     for (const it of shown) {
       if (seen.has(it.family)) continue;
@@ -128,19 +148,40 @@ export function Showcase({
       else for (const m of members) out.push({ key: m.slug, items: [m] });
     }
     return out;
-  }, [shown, q, open]);
+  }, [shown, active, open]);
 
   const day = (iso: string) =>
     new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", ...(mounted ? {} : { timeZone: "UTC" }) }).format(new Date(iso));
   const fmt = (n: number) => new Intl.NumberFormat(locale).format(n);
+  const q = searchText(f.q);
   const cardHint = q && !shown.length ? cards.find((c) => searchText(c.name).includes(q)) : undefined;
+  const sort = effectiveSort(f);
+  const order = f.order ?? defaultOrder({ sort, move: f.move });
+  const shopNote = f.source !== "steam" && shopCount === 0;
 
-  const ticket = (it: ShowcaseItem, stack?: ShowcaseItem[]) => {
+  const commitPrice = (key: "min" | "max", raw: string) => {
+    const v = raw.trim() === "" ? null : Number(raw.replace(",", "."));
+    setDraft((d) => ({ ...d, [key]: undefined }));
+    if (v !== null && !(Number.isFinite(v) && v >= 0)) return;
+    set({ [key]: v === null ? null : Math.round(v * 100) / 100, cur: currency });
+  };
+  const copyLink = () => {
+    navigator.clipboard?.writeText(window.location.href).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      },
+      () => {},
+    );
+  };
+
+  const ticket = (it: MarketEntry, stack?: MarketEntry[]) => {
     const on = stack ? stack.filter(onSale) : onSale(it) ? [it] : [];
     const cheapest = on.length ? on.reduce((a, b) => ((a.price ?? Infinity) <= (b.price ?? Infinity) ? a : b)) : null;
     // in una pila le etichette dei pezzi solo se sono poche (i due Dracula sì, le 11 versioni di una skin no: c'è il numero)
     const stackTags = stack ? [...new Set(stack.flatMap((s) => s.tags))] : [];
     const tags = stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags;
+    const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
     return (
       <div className="mkt-ticket">
         <div className="mkt-name">{it.title}</div>
@@ -169,6 +210,11 @@ export function Showcase({
                     : fillMarket(l.offers, { n: fmt(cheapest.listings) })}
               </span>
             </div>
+            {!stack && before !== null ? (
+              <div className="mkt-sub">
+                <Change now={it.price} before={before} locale={locale} /> <span className="text-pale-muted">{fl.periods[f.period]}</span>
+              </div>
+            ) : null}
           </>
         ) : (
           <>
@@ -190,33 +236,121 @@ export function Showcase({
     );
   };
 
+  const chip = (on: boolean, label: string, onClick: () => void) => (
+    <button type="button" onClick={onClick} aria-pressed={on} className={`btn btn-choice px-3 py-1 text-xs ${on ? "is-on" : ""}`}>
+      {label}
+    </button>
+  );
+  const opt = (rec: Record<string, string>, list: FacetOption[]) => list.map((o) => ({ ...o, label: rec[o.value] ?? o.label }));
+  const symbol = currency === "EUR" ? "€" : "$";
+
   return (
     <div>
+      {shopNote ? <p className="mkt-note mb-4">{labels.app.source.shopEmpty}</p> : null}
+
       <div className="mkt-tools">
         <label className="mkt-search">
           <span className="sr-only">{l.search}</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={l.searchPlaceholder} aria-label={l.search} />
+          <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={l.searchPlaceholder} aria-label={l.search} />
         </label>
-        <select className="mkt-select" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label={l.sortLabel}>
-          {(["sale", "price", "recent", "name"] as const).map((k) => (
+        <button type="button" className={`btn btn-choice px-3 py-1 text-xs ${panel ? "is-on" : ""}`} aria-expanded={panel} aria-controls="mkt-filters" onClick={() => setPanel((p) => !p)}>
+          {fl.toggle}
+          {inPanel > 0 ? <span className="mkt-pill ml-1.5">{fillMarket(fl.active, { n: fmt(inPanel) })}</span> : null}
+        </button>
+        <select className="mkt-select" value={f.sort} onChange={(e) => set({ sort: e.target.value as BoardFilters["sort"], order: null })} aria-label={fl.sort}>
+          {BOARD_SORTS.map((k) => (
             <option key={k} value={k}>
-              {l.sorts[k]}
+              {fl.sorts[k]}
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          className="btn btn-choice px-3 py-1 text-xs"
+          onClick={() => set({ order: order === "asc" ? "desc" : "asc" })}
+          aria-label={`${fl.order}: ${order === "asc" ? fl.asc : fl.desc}`}
+          title={`${fl.order}: ${order === "asc" ? fl.asc : fl.desc}`}
+        >
+          <span aria-hidden="true">{order === "asc" ? "↑" : "↓"}</span>
+        </button>
         <CurrencySwitch locale={locale} label={labels.currency.label} />
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={l.chipsLabel}>
-        {[
-          ["all", l.all, items.length] as const,
-          ["sale", l.onSaleChip, items.filter(onSale).length] as const,
-          ...groups.filter(() => groups.length > 1).map(([g, n]) => [g, g, n] as const),
-        ].map(([id, label, n]) => (
-          <button key={id} type="button" onClick={() => setFilter(id)} aria-pressed={filter === id} className={`btn btn-choice px-3 py-1 text-xs ${filter === id ? "is-on" : ""}`}>
-            {label} <span className="font-mono font-normal">{fmt(n)}</span>
+        {chip(f.sale, fl.sale, () => set({ sale: !f.sale }))}
+        {facets.legendary > 0 && facets.legendary < items.length ? chip(f.legendary, fl.legendary, () => set({ legendary: !f.legendary })) : null}
+        {chip(f.move === "up", `▲ ${fl.up}`, () => set({ move: f.move === "up" ? null : "up" }))}
+        {chip(f.move === "down", `▼ ${fl.down}`, () => set({ move: f.move === "down" ? null : "down" }))}
+      </div>
+
+      {panel ? (
+        <div id="mkt-filters" className="mkt-panel mt-3">
+          <FacetSelect label={fl.card} any={fl.anyCard} value={f.card} options={facets.cards} onChange={(v) => set({ card: v })} />
+          <FacetSelect label={fl.rarity} any={fl.anyRarity} value={f.rarity} options={opt(names.rarities, facets.rarities)} onChange={(v) => set({ rarity: v as CardRarity | null })} />
+          <FacetSelect label={fl.type} any={fl.anyType} value={f.type} options={opt(names.types, facets.types)} onChange={(v) => set({ type: v as CardTypeFilter | null })} />
+          <FacetSelect label={fl.saga} any={fl.anySaga} value={f.saga} options={facets.sagas} onChange={(v) => set({ saga: v })} />
+          <FacetSelect label={fl.set} any={fl.anySet} value={f.set} options={facets.sets} onChange={(v) => set({ set: v })} />
+          <FacetSelect label={fl.tier} any={fl.anyTier} value={f.tier} options={facets.tiers} onChange={(v) => set({ tier: v })} />
+          <FacetSelect label={fl.kind} any={fl.anyKind} value={f.kind} options={opt(names.kinds, facets.kinds)} onChange={(v) => set({ kind: v as MarketKind | null })} />
+          <fieldset className="mkt-field">
+            <legend className="kicker text-chalk-muted">
+              {fl.price} ({symbol})
+            </legend>
+            <div className="flex items-center gap-1.5">
+              {(["min", "max"] as const).map((k) => (
+                <input
+                  key={k}
+                  className="mkt-input"
+                  inputMode="decimal"
+                  aria-label={`${fl.price} ${fl[k]}`}
+                  placeholder={fl[k]}
+                  value={draft[k] ?? (f[k] === null ? "" : String(f[k]))}
+                  onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))}
+                  onBlur={(e) => commitPrice(k, e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") commitPrice(k, (e.target as HTMLInputElement).value);
+                  }}
+                />
+              ))}
+            </div>
+          </fieldset>
+          <label className="mkt-field">
+            <span className="kicker text-chalk-muted">{fl.period}</span>
+            <select className="mkt-select" value={f.period} onChange={(e) => set({ period: e.target.value as BoardFilters["period"] })}>
+              {CHANGE_PERIODS.map((p) => (
+                <option key={p} value={p}>
+                  {fl.periods[p]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="mkt-field">
+            <span className="kicker text-chalk-muted">{fl.move}</span>
+            <select className="mkt-select" value={f.move ?? ""} onChange={(e) => set({ move: (e.target.value || null) as BoardFilters["move"] })}>
+              <option value="">{fl.anyMove}</option>
+              <option value="up">{fl.up}</option>
+              <option value="down">{fl.down}</option>
+            </select>
+          </label>
+        </div>
+      ) : null}
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-pale">
+        <span className="font-display font-extrabold">{shown.length === 1 ? fl.resultsOne : fillMarket(fl.results, { n: fmt(shown.length) })}</span>
+        {active > 0 ? (
+          <button
+            type="button"
+            className="link-mint"
+            onClick={() => setBoardFilters({ ...f, q: "", card: null, legendary: false, rarity: null, type: null, saga: null, set: null, tier: null, kind: null, sale: false, min: null, max: null, cur: null, move: null })}
+          >
+            {fl.reset}
           </button>
-        ))}
+        ) : null}
+        {mounted ? (
+          <button type="button" className="link-mint" onClick={copyLink} aria-live="polite">
+            {copied ? fl.copied : fl.share}
+          </button>
+        ) : null}
       </div>
 
       {units.length === 0 ? (
@@ -229,11 +363,11 @@ export function Showcase({
               </Link>
             </p>
           ) : (
-            <p>{q ? fillMarket(l.noMatch, { q: query.trim() }) : labels.board.noResults}</p>
+            <p>{q && active === 1 ? fillMarket(l.noMatch, { q: f.q.trim() }) : fl.none}</p>
           )}
         </div>
       ) : (
-        <div className={`mkt-grid mt-7 ${wide ? "is-wide" : ""}`}>
+        <div className={`mkt-grid mt-6 ${wide ? "is-wide" : ""}`}>
           {units.map((u) => {
             const lead = u.items[0];
             const lit = u.items.some(onSale);
@@ -265,12 +399,23 @@ export function Showcase({
         </div>
       )}
 
-      {open.size > 0 && !q ? (
+      {open.size > 0 && active === 0 ? (
         <div className="mt-5 flex flex-wrap gap-2">
-          {[...open].map((f) => {
-            const name = items.find((it) => it.family === f)?.title ?? f;
+          {[...open].map((fam) => {
+            const name = items.find((it) => it.family === fam)?.title ?? fam;
             return (
-              <button key={f} type="button" className="btn btn-ghost px-3 py-1 text-xs" onClick={() => setOpen((s) => { const n = new Set(s); n.delete(f); return n; })}>
+              <button
+                key={fam}
+                type="button"
+                className="btn btn-ghost px-3 py-1 text-xs"
+                onClick={() =>
+                  setOpen((s) => {
+                    const n = new Set(s);
+                    n.delete(fam);
+                    return n;
+                  })
+                }
+              >
                 {fillMarket(l.closeStack, { name })}
               </button>
             );

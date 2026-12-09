@@ -397,8 +397,8 @@ describe("blocco MERCATO di schema.sql", () => {
 });
 
 describe("prova riservata del Mercato (18/10/2026)", () => {
-  test("finché è chiuso lo aprono solo gli admin (Pierluigi e Davdas)", () => {
-    assert.equal(MARKET_PUBLIC, false);
+  test("dal 09/12/2026 è aperto a tutti; con l'interruttore spento lo aprirebbero solo gli admin (Pierluigi e Davdas)", () => {
+    assert.equal(MARKET_PUBLIC, true);
     assert.equal(canSeeMarket("admin"), true);
     for (const role of ["user", null, undefined, "staff", "creator"]) assert.equal(canSeeMarket(role), false, String(role));
   });
@@ -410,14 +410,15 @@ describe("prova riservata del Mercato (18/10/2026)", () => {
 });
 
 describe("Mercato e Analytics riservati agli iscritti (03/11/2026)", () => {
-  test("il Mercato è riservato tutto, di Analytics solo /analytics", () => {
-    assert.equal(MARKET_MEMBERS_ONLY, true);
+  test("dal 09/12/2026 il Mercato è aperto a tutti; di Analytics è riservata solo /analytics", () => {
+    // Mercato ad accesso libero (Pierluigi, 09/12/2026): nessuna pagina /market passa più dalla pagina sfocata
+    assert.equal(MARKET_MEMBERS_ONLY, false);
     assert.equal(ANALYTICS_MEMBERS_ONLY, true);
-    for (const p of ["/it/market", "/en/market/", "/ru/market/demo", "/de/market/some-item", "/pt/market/demo/x"]) assert.deepEqual(membersOnlySection(p)?.section, "market", p);
+    for (const p of ["/it/market", "/en/market/", "/ru/market/demo", "/de/market/some-item", "/pt/market/demo/x"]) assert.equal(membersOnlySection(p), null, p);
     assert.deepEqual(membersOnlySection("/fr/analytics"), { locale: "fr", section: "analytics" });
     // tutte e otto le lingue, cinese compreso (04/11/2026): una lingua dimenticata qui lascerebbe le pagine aperte
     for (const l of ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"]) {
-      assert.deepEqual(membersOnlySection(`/${l}/market`), { locale: l, section: "market" }, l);
+      assert.equal(membersOnlySection(`/${l}/market`), null, l);
       assert.deepEqual(membersOnlySection(`/${l}/analytics`), { locale: l, section: "analytics" }, l);
     }
     for (const p of ["/it/analytics/crimson-cup", "/it/analytics/crimson-cup/playoffs", "/it/tracker", "/it/marketing", "/xx/market", "/market", "/it/tournaments"]) assert.equal(membersOnlySection(p), null, p);

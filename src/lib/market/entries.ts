@@ -1,0 +1,75 @@
+import type { Locale } from "@/lib/i18n";
+import { getCard, sagas } from "@/lib/data/cards";
+import { marketLabels } from "@/lib/marketLabels";
+import { MARKET_SOURCES, familyOf, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "./market";
+import type { CardRarity, MarketEntry } from "./filters";
+
+/**
+ * I pezzi del tabellone come li usano vetrina, filtri e API (09/12/2026; prima `showcaseItems` di MarketPages.tsx): la
+ * riga di market_board unita in codice alla carta del nostro database (tipo, Leggendaria, saga, rarità) e alle parti del
+ * nome di Steam. Per Origins titolo = nome della carta, etichetta = collezione · livello, rarità di Steam a parte; per la
+ * controfigura titolo = skin, etichetta = usura e StatTrak/Souvenir. Nessuna lettura dal database qui.
+ */
+export function marketEntries(items: readonly BoardItem[], source: MarketSourceId, locale: Locale): MarketEntry[] {
+  const l = marketLabels[locale];
+  const kinds = source === "standin" ? l.board.demoKinds : l.board.kinds;
+  return items.map((it) => {
+    const card = source === "origins" && it.card ? getCard(it.card) : undefined;
+    const family = familyOf(source, it);
+    const variant = it.variant ? (l.board.variants[it.variant] ?? it.variant) : null;
+    let title: string;
+    let tags: string[];
+    let rarity: string | null = null;
+    let group: string;
+    let set: string | null = null;
+    let tier: string | null = null;
+    if (source === "origins") {
+      const parts = piecePartsOf(it.hash_name, card?.name ?? null);
+      title = card?.name ?? it.name;
+      const tag = parts.set && parts.tier ? `${parts.set} · ${parts.tier}` : (parts.set ?? parts.tier ?? variant);
+      tags = tag ? [tag] : [];
+      rarity = parts.rarity;
+      group = parts.set ?? kinds[it.kind];
+      set = parts.set;
+      tier = parts.tier ?? (parts.set ? null : variant);
+    } else {
+      title = family.replace(/^[a-z]+:/, "");
+      tags = it.kind === "card" && variant ? [variant] : [];
+      group = kinds[it.kind];
+      tier = it.kind === "card" ? variant : null;
+    }
+    const sagaName = card ? (sagas[card.saga]?.[locale] ?? null) : null;
+    return {
+      slug: it.slug,
+      hash: it.hash_name,
+      name: it.name,
+      title,
+      tags,
+      variant: it.variant,
+      kind: it.kind,
+      family,
+      group,
+      card: card?.slug ?? null,
+      cardName: card?.name ?? null,
+      cardType: card?.type ?? null,
+      legendary: Boolean(card?.legendary),
+      saga: card?.saga ?? null,
+      cardRarity: (card?.rarity as CardRarity | undefined) ?? null,
+      set,
+      tier,
+      rarity,
+      icon: MARKET_SOURCES[source].icons ? it.icon : null,
+      fallback: card ? `/cards/${card.slug}.webp` : null,
+      price: it.price,
+      listings: it.listings,
+      lastPrice: it.last_price,
+      lastPriceAt: it.last_price_at,
+      price24h: it.price_24h,
+      price7d: it.price_7d,
+      price30d: it.price_30d,
+      firstSeen: it.first_seen,
+      lastSeen: it.last_seen,
+      haystack: searchText([title, it.name, ...tags, it.variant ?? "", it.item_type, rarity ?? "", sagaName ?? ""].join(" ")),
+    };
+  });
+}

@@ -383,3 +383,100 @@ a.mkt-twin:focus-visible {
   .mkt-live .mkt-dot { animation: none; }
   .mkt-shelf img, .mkt-ticket { transition: none; }
 }
+
+/* ---------- barra del Mercato e filtri (09/12/2026, fase 1: il Mercato come app a sé) ---------- */
+.mkt-appbar {
+  border-bottom: 1px solid var(--color-felt-line);
+  background: var(--color-felt-deep);
+}
+.mkt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.01em;
+}
+.mkt-brand-mark {
+  color: var(--color-mint);
+  font-size: 0.85rem;
+}
+.mkt-pill {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--color-night-3);
+  color: var(--color-chalk-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.5rem;
+  vertical-align: middle;
+}
+.mkt-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  color: var(--color-pale);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.mkt-tab:hover,
+.mkt-tab:focus-visible {
+  color: var(--color-chalk);
+  background: var(--color-felt-soft);
+}
+.mkt-tab.is-on {
+  color: var(--color-ink);
+  background: var(--color-mint);
+}
+.mkt-note {
+  border-left: 3px solid var(--color-sky);
+  background: var(--color-night-2);
+  border-radius: 0 0.6rem 0.6rem 0;
+  padding: 0.55rem 0.85rem;
+  color: var(--color-pale);
+  font-size: 0.9rem;
+}
+.mkt-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  border: 1px solid var(--color-felt-line);
+  border-radius: 0.9rem;
+  background: var(--color-night-2);
+  padding: 0.9rem;
+}
+@media (min-width: 768px) {
+  .mkt-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.mkt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.mkt-field .mkt-select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.mkt-input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  border: 2px solid var(--color-felt-line);
+  background: var(--color-night);
+  color: var(--color-chalk);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+}
+.mkt-input::placeholder {
+  color: var(--color-chalk-muted);
+}

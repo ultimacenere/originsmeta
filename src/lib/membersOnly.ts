@@ -11,8 +11,13 @@
  * Per riaprire una sezione a tutti: il suo interruttore a false (e per il Mercato anche MARKET_PUBLIC in badges.ts).
  *
  * Il file non importa nulla: lo legge il proxy (che vede anche VERCEL_ENV).
+ *
+ * Dal 09/12/2026 il Mercato è aperto a tutti, anche senza accesso (Pierluigi, fase 1 del Mercato come app a sé:
+ * "accesso libero per tutti, niente sfocatura"): interruttore a false, con `MARKET_PUBLIC` acceso in badges.ts. Il
+ * codice della pagina sfocata resta, per riaccenderla basta rimetterlo a true. L'accesso servirà solo per gli avvisi di
+ * prezzo (fase 3).
  */
-export const MARKET_MEMBERS_ONLY: boolean = true;
+export const MARKET_MEMBERS_ONLY: boolean = false;
 /**
  * Sulle anteprime dei branch il Mercato si vede senza accesso, come Analytics (28/11/2026, vetrina e scheda che
  * racconta): l'anteprima è già dietro il login di Vercel e lì l'accesso al sito non funziona, quindi si vedrebbe solo la
