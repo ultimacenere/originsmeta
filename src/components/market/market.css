@@ -81,6 +81,13 @@
 @media (min-width: 1024px) {
   .mkt-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.25rem; }
 }
+/* una cella della griglia: la scheda del pezzo e, sotto, il link allo Shop (fuori dalla scheda: niente link nel link) */
+.mkt-cell {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+}
 .mkt-case {
   position: relative;
   display: grid;
@@ -168,7 +175,7 @@
   rotate: -1.2deg;
   transition: rotate 220ms ease;
 }
-.mkt-case:nth-child(even) .mkt-ticket {
+.mkt-cell:nth-child(even) .mkt-ticket {
   rotate: 1deg;
 }
 .mkt-case:hover .mkt-ticket {
@@ -234,6 +241,59 @@
 }
 .mkt-sub .mkt-live {
   font-size: 0.78rem;
+}
+
+/* ---------- due fonti dei prezzi (09/12/2026, fase 2): Steam e OmniMeta Shop ---------- */
+.mkt-quotes {
+  margin-top: 0.35rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.mkt-quote {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--color-chalk-muted);
+}
+.mkt-src {
+  font: 800 0.68rem/1.3 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mkt-quote-price {
+  font: 800 0.98rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mkt-quote.is-best {
+  color: var(--color-mint);
+}
+.mkt-quote.is-best .mkt-quote-price {
+  font-size: 1.2rem;
+}
+.mkt-shop-link {
+  justify-self: start;
+  font: 800 0.75rem/1.3 var(--font-display);
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mkt-shop-link:hover,
+.mkt-shop-link:focus-visible {
+  color: var(--color-chalk);
+}
+.mkt-prices {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 26rem;
+}
+.mkt-prices .mkt-quote {
+  padding: 0.45rem 0.7rem;
+  border: 2px solid rgba(150, 163, 185, 0.25);
+  border-radius: 10px;
+}
+.mkt-prices .mkt-quote.is-best {
+  border-color: var(--color-mint);
 }
 
 /* ---------- scheda che racconta ---------- */

@@ -65,3 +65,14 @@ export function MarketMoney({ cents, usdPerEur, locale, empty = "—" }: { cents
   if (cents === null) return <>{empty}</>;
   return <>{formatMoney(convertCents(cents, currency, usdPerEur), currency, locale)}</>;
 }
+
+/**
+ * Un prezzo dello Shop di OmniMeta (09/12/2026, fase 2) nella valuta scelta: lo Shop vende in euro, quindi in euro si
+ * mostra il suo prezzo esatto e in dollari lo si converte con l'ultimo cambio BCE, come i prezzi di Steam al contrario.
+ */
+export function ShopMoney({ cents, currency: from, usdPerEur, locale, empty = "—" }: { cents: number; currency: MarketCurrency; usdPerEur: number | null; locale: string; empty?: string }) {
+  const currency = useMarketCurrency(locale);
+  if (from === currency) return <>{formatMoney(cents, currency, locale)}</>;
+  if (!usdPerEur || usdPerEur <= 0) return <>{empty}</>;
+  return <>{formatMoney(from === "EUR" ? cents * usdPerEur : cents / usdPerEur, currency, locale)}</>;
+}

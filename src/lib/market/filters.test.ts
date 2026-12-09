@@ -9,17 +9,22 @@ import {
   DEFAULT_FILTERS,
   activeFilterCount,
   applyFilters,
+  bestSource,
   boardFacets,
   defaultOrder,
   effectiveSort,
   entryChange,
+  entryListings,
+  entryPrice,
   filtersToQuery,
   matchesFilters,
   parseFilters,
   sortEntries,
   usdCentsTo,
   type BoardFilters,
+  type EntryShop,
   type MarketEntry,
+  type PriceSourceId,
   // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 } from "./filters.ts";
 
@@ -232,6 +237,44 @@ describe("ordinamenti", () => {
     const copy = [...all];
     sortEntries(all, f("sort=name"), "en");
     assert.deepEqual(all, copy);
+  });
+});
+
+describe("due fonti dei prezzi: Steam e OmniMeta Shop (fase 2)", () => {
+  const shop = (usd: number, listings = 1): EntryShop => ({ price: Math.round(usd / 1.25), currency: "EUR", usd, listings, url: "https://omnimeta.shop/card/x", at: "2026-12-09T10:00:00Z" });
+  // Dracula costa meno sullo Shop (80 $ contro 100 $), Lightning Strike è in vendita solo sullo Shop
+  const both: PriceSourceId[] = ["steam", "shop"];
+  const shopOnly: PriceSourceId[] = ["shop"];
+  const list = [{ ...dracula, shop: shop(8_000) }, mulan, { ...strike, shop: shop(1_500) }, pack];
+  test("prezzo = il più basso delle fonti scelte, fonte più conveniente, offerte sommate", () => {
+    assert.equal(entryPrice(list[0], ["steam"]), 10_000);
+    assert.equal(entryPrice(list[0], both), 8_000);
+    assert.equal(entryPrice(list[0], shopOnly), 8_000);
+    assert.equal(entryPrice(list[2], ["steam"]), null);
+    assert.equal(entryPrice(list[2], both), 1_500);
+    assert.equal(entryPrice(dracula), 10_000);
+    assert.equal(bestSource(list[0], both), "shop");
+    assert.equal(bestSource(list[0], ["steam"]), "steam");
+    assert.equal(bestSource({ ...dracula, shop: shop(12_000) }, both), "steam");
+    // a pari prezzo Steam; senza cambio il prezzo dello Shop non si confronta
+    assert.equal(bestSource({ ...dracula, shop: shop(10_000) }, both), "steam");
+    assert.equal(bestSource({ ...dracula, shop: { ...shop(8_000), usd: null } }, both), "steam");
+    assert.equal(bestSource(strike, both), null);
+    assert.equal(entryListings(list[0], both), 3);
+    assert.equal(entryListings(list[0], shopOnly), 1);
+  });
+  test("selettore: solo Steam, solo Shop (solo i pezzi in vendita sullo Shop), entrambi", () => {
+    assert.equal(applyFilters(list, f("sale=1"), ctx).length, 3);
+    assert.equal(applyFilters(list, f("sale=1"), { ...ctx, sources: both }).length, 4);
+    assert.deepEqual(slugs(applyFilters(list, f("source=shop"), { ...ctx, sources: shopOnly })), ["Dracula", "Lightning Strike"]);
+    assert.deepEqual(slugs(applyFilters(list, f(""), { ...ctx, sources: both })), ["Dracula", "Alpha Booster Pack", "Mulan", "Lightning Strike"]);
+  });
+  test("ordinamento e limiti di prezzo sul più basso delle fonti", () => {
+    assert.deepEqual(slugs(applyFilters(list, f("sort=price&order=asc"), { ...ctx, sources: both })), ["Alpha Booster Pack", "Lightning Strike", "Mulan", "Dracula"]);
+    assert.deepEqual(slugs(applyFilters(list, f("sort=price&order=asc"), { ...ctx, sources: shopOnly })), ["Lightning Strike", "Dracula"]);
+    assert.deepEqual(slugs(applyFilters(list, f("min=10&max=90"), { ...ctx, sources: both })), ["Dracula", "Mulan", "Lightning Strike"]);
+    assert.deepEqual(slugs(applyFilters(list, f("min=10&max=90"), ctx)), ["Mulan"]);
+    assert.deepEqual(slugs(applyFilters(list, f("sort=listings"), { ...ctx, sources: both })), ["Alpha Booster Pack", "Mulan", "Dracula", "Lightning Strike"]);
   });
 });
 

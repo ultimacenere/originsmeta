@@ -8,7 +8,7 @@ import { dropHreflang } from "@/lib/community/deckQuality";
 import { activeCards, getCard, patchLabel, patchOrder, patches, sagas, type SagaId } from "@/lib/data/cards";
 import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, type BoardItem, type MarketSourceId } from "@/lib/market/market";
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
-import { loadMarketSources } from "@/lib/market/sources";
+import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
 import { boardFacets } from "@/lib/market/filters";
 import { marketAppLabels } from "@/lib/marketAppLabels";
@@ -18,6 +18,7 @@ import { fillMarket, marketLabels } from "@/lib/marketLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { LocalTime } from "@/components/LocalTime";
 import { PageNotes } from "@/components/PageNotes";
+import { ItemPrices } from "./ItemPrices";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
@@ -176,7 +177,8 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
   const demo = source === "standin";
   const path = href(locale, basePath(source));
   const items = board?.items ?? [];
-  const entries = marketEntries(items, source, locale);
+  // i pezzi con il prezzo dell'OmniMeta Shop, dove c'è (fase 2, 09/12/2026): il confronto in dollari con l'ultimo cambio
+  const entries = attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null);
   const facets = boardFacets(entries, locale);
   // le saghe con il loro nome nella lingua della pagina
   facets.sagas = facets.sagas.map((o) => ({ ...o, label: sagas[o.value as SagaId]?.[locale] ?? o.label })).sort((a, b) => a.label.localeCompare(b.label, locale));
@@ -215,7 +217,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             facets={facets}
             names={names}
             cards={source === "origins" ? activeCards.map((c) => ({ slug: c.slug, name: c.name })) : []}
-            shopCount={sources.shop.quotes.length}
+            shopCount={shopPriceCount(entries)}
             usdPerEur={latestFx(board!.fx)}
             locale={locale}
             labels={{ showcase: l.showcase, board: l.board, currency: l.currency, app: marketAppLabels[locale] }}
@@ -269,14 +271,15 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const l = marketLabels[locale];
   // in prova riservata le schede degli oggetti, per chi non è admin, non esistono
   if (!(await marketAccess())) notFound();
-  const data = await loadMarketItem(source, slug);
+  const [data, shopPrices] = await Promise.all([loadMarketItem(source, slug), loadShopPrices(source)]);
   if (!data) notFound();
   const { item } = data;
   const demo = source === "standin";
+  const app = marketAppLabels[locale];
   const board = href(locale, basePath(source));
   const path = `${board}/${item.slug}`;
   const card = source === "origins" && item.card ? getCard(item.card) : undefined;
-  const [self, ...others] = marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale);
+  const [self, ...others] = attachShopQuotes(marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale), shopPrices.quotes, latestFx(data.fx));
   // per Origins l'icona originale di Steam (200×200): le misure più grandi aggiungono solo un margine trasparente
   const image = self.icon ? iconUrl(self.icon, demo ? 512 : 200) : self.fallback;
   const twins: StoryTwin[] = [
@@ -325,6 +328,25 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
               </Link>
             ) : null}
           </div>
+          {shopPrices.quotes.length ? (
+            <ItemPrices
+              steam={{ price: item.price, listings: item.listings }}
+              shop={self.shop ?? null}
+              usdPerEur={latestFx(data.fx)}
+              locale={locale}
+              labels={{
+                pricesNow: app.source.pricesNow,
+                steam: app.source.steam,
+                shop: app.source.shop,
+                lowest: app.source.lowest,
+                shopLink: app.source.shopLink,
+                shopNone: app.source.shopNone,
+                noOffers: l.board.noOffers,
+                offers: l.showcase.offers,
+                offersOne: l.showcase.offersOne,
+              }}
+            />
+          ) : null}
         </div>
       </div>
 

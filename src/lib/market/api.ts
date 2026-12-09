@@ -1,9 +1,9 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
 import { MARKET_SOURCES, fxFor, iconUrl, listingUrl, type MarketCurrency, type MarketKind, type MarketRange, type MarketSourceId, type PricePoint } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
-import { CHANGE_PERIODS, applyFilters, entryChange, filtersToQuery, type BoardFilters, type CardRarity, type ChangePeriod, type MarketEntry, type PriceSourceChoice } from "./filters.ts";
+import { CHANGE_PERIODS, applyFilters, bestSource, entryChange, filtersToQuery, type BoardFilters, type CardRarity, type ChangePeriod, type EntryShop, type MarketEntry, type PriceSourceChoice, type PriceSourceId } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
-import { resolveSources, shopQuoteFor, type PriceSourceId, type ShopQuote } from "./sources/types.ts";
+import { resolveSources } from "./sources/types.ts";
 
 /**
  * Le risposte JSON dell'API pubblica del Mercato (09/12/2026, fase 1, per la futura app Android in Kotlin): forme
@@ -46,8 +46,14 @@ export type MarketApiEntry = {
     change: Record<ChangePeriod, number | null>;
     listingUrl: string;
   };
-  /** null finché lo Shop di OmniMeta non dà prezzi (fase 2) */
-  shop: { price: number | null; inStock: boolean; url: string; at: string } | null;
+  /**
+   * Prezzo dello Shop di OmniMeta (fase 2): il più basso tra gli annunci attivi dello Shop, nella valuta della risposta,
+   * con il numero di annunci e la pagina della carta sullo Shop. null se il pezzo non è in vendita sullo Shop o se la
+   * fonte "shop" non è in uso (`source=steam`, o Shop che non risponde).
+   */
+  shop: { price: number | null; listings: number; inStock: boolean; url: string; at: string } | null;
+  /** la fonte più conveniente tra quelle in uso (a pari prezzo Steam); null senza offerte */
+  best: PriceSourceId | null;
 };
 
 export type MarketApiSource = { requested: PriceSourceChoice; used: PriceSourceId[]; fallback: boolean; shopEnabled: boolean };
@@ -93,8 +99,10 @@ export type ApiContext = {
   updatedAt: string | null;
   /** base delle pagine del pezzo, es. https://originsmeta.com/en/market */
   pageBase: string;
+  /** lo Shop ha risposto */
   shopEnabled: boolean;
-  shopQuotes: readonly ShopQuote[];
+  /** quanti pezzi hanno un prezzo dello Shop (tabellone) o quanti prezzi dà lo Shop (scheda): 0 = si usa Steam */
+  shopPrices: number;
   choice: PriceSourceChoice;
 };
 
@@ -107,23 +115,24 @@ export function apiMoney(usdCents: number | null, currency: MarketCurrency, usdP
 
 const pct = (v: number | null) => (v === null ? null : Math.round(v * 10) / 10);
 
-function shopMoney(q: ShopQuote, currency: MarketCurrency, usdPerEur: number | null): number | null {
-  if (q.currency === currency) return Math.round(q.priceCents);
+/** Il prezzo dello Shop (nella sua valuta) nella valuta della risposta. */
+export function shopMoney(q: Pick<EntryShop, "price" | "currency">, currency: MarketCurrency, usdPerEur: number | null): number | null {
+  if (q.currency === currency) return Math.round(q.price);
   if (!usdPerEur || usdPerEur <= 0) return null;
   // EUR → USD moltiplica, USD → EUR divide
-  return Math.round(q.currency === "EUR" ? q.priceCents * usdPerEur : q.priceCents / usdPerEur);
+  return Math.round(q.currency === "EUR" ? q.price * usdPerEur : q.price / usdPerEur);
 }
 
-export function apiSource(ctx: Pick<ApiContext, "choice" | "shopQuotes" | "shopEnabled">): MarketApiSource {
-  const { used, fallback } = resolveSources(ctx.choice, ctx.shopQuotes.length);
+export function apiSource(ctx: Pick<ApiContext, "choice" | "shopPrices" | "shopEnabled">): MarketApiSource {
+  const { used, fallback } = resolveSources(ctx.choice, ctx.shopPrices);
   return { requested: ctx.choice, used, fallback, shopEnabled: ctx.shopEnabled };
 }
 
 export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
   const money = (c: number | null) => apiMoney(c, ctx.currency, ctx.usdPerEur);
   const source = MARKET_SOURCES[ctx.game];
-  const useShop = apiSource(ctx).used.includes("shop");
-  const q = useShop ? shopQuoteFor(ctx.shopQuotes, e) : null;
+  const used = apiSource(ctx).used;
+  const q = used.includes("shop") ? (e.shop ?? null) : null;
   const change = Object.fromEntries(CHANGE_PERIODS.map((p: ChangePeriod) => [p, pct(entryChange(e, p))])) as Record<ChangePeriod, number | null>;
   return {
     slug: e.slug,
@@ -149,13 +158,14 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
       change,
       listingUrl: listingUrl(source, e.hash),
     },
-    shop: q ? { price: shopMoney(q, ctx.currency, ctx.usdPerEur), inStock: q.inStock, url: q.url, at: q.at } : null,
+    shop: q ? { price: shopMoney(q, ctx.currency, ctx.usdPerEur), listings: q.listings, inStock: true, url: q.url, at: q.at } : null,
+    best: bestSource(e, used),
   };
 }
 
 /** Il tabellone filtrato, ordinato e a pagine. */
 export function boardResponse(entries: readonly MarketEntry[], filters: BoardFilters, ctx: ApiContext, page: { offset: number; limit: number }, locale: string): MarketApiBoard {
-  const shown = applyFilters(entries, filters, { usdPerEur: ctx.usdPerEur, currency: ctx.currency, locale });
+  const shown = applyFilters(entries, filters, { usdPerEur: ctx.usdPerEur, currency: ctx.currency, locale, sources: apiSource(ctx).used });
   const offset = Math.max(0, Math.floor(page.offset));
   const limit = Math.min(API_LIMIT_MAX, Math.max(1, Math.floor(page.limit)));
   const items = shown.slice(offset, offset + limit).map((e) => apiEntry(e, ctx));

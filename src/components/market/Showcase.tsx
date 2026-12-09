@@ -9,19 +9,24 @@ import {
   CHANGE_PERIODS,
   activeFilterCount,
   applyFilters,
+  bestSource,
   defaultOrder,
   effectiveSort,
+  entryListings,
+  entryPrice,
   type BoardFacets,
   type BoardFilters,
   type CardRarity,
   type CardTypeFilter,
   type FacetOption,
   type MarketEntry,
+  type PriceSourceId,
 } from "@/lib/market/filters";
+import { resolveSources } from "@/lib/market/sources/types";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { useMounted } from "@/lib/useMounted";
-import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
+import { CurrencySwitch, MarketMoney, ShopMoney, useMarketCurrency } from "./currency";
 import { Change } from "./Change";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
 import "./market.css";
@@ -37,13 +42,16 @@ import "./market.css";
  * regole in src/lib/market/filters.ts, le stesse dell'API): ricerca, carta, Leggendarie, rarità, tipo, saga, collezione,
  * versione, oggetto, in vendita, prezzo, salgono/scendono in 24 ore, 7 o 30 giorni, ordinamento e verso. Dati già
  * nell'HTML (pagina ISR): tutto si fa nel browser, il browser non chiama né Steam né il database.
+ *
+ * Dal 09/12/2026 (fase 2) i pezzi in vendita sull'OmniMeta Shop portano anche il prezzo dello Shop (`shop`, letto dal
+ * server con la pagina): con "Entrambi" il cartellino mostra Steam e Shop, il più basso evidenziato, e sotto il pezzo
+ * c'è il link alla pagina della carta sullo Shop; "OmniMeta Shop" lascia solo i pezzi in vendita sullo Shop. In vendita,
+ * limiti di prezzo e ordinamento per prezzo usano il più basso delle fonti scelte (`entryPrice` in filters.ts).
  */
 
 export type ShowcaseItem = MarketEntry;
 
 export type ShowcaseNames = { rarities: Record<CardRarity, string>; types: Record<CardTypeFilter, string>; kinds: Record<MarketKind, string> };
-
-const onSale = (it: MarketEntry) => it.price !== null;
 
 /**
  * L'immagine del pezzo (o della pila: il primo davanti, il secondo dietro, storto), intera dentro lo scaffale. Per
@@ -101,7 +109,7 @@ export function Showcase({
   names: ShowcaseNames;
   /** carte del database, per dire "questa carta non ha ancora pezzi" quando la ricerca non trova niente (solo Origins) */
   cards: { slug: string; name: string }[];
-  /** quanti prezzi dà lo Shop di OmniMeta (0 in fase 1: con "OmniMeta Shop" o "Entrambi" si vede Steam, con una nota) */
+  /** quanti pezzi hanno un prezzo dello Shop di OmniMeta (0: con "OmniMeta Shop" o "Entrambi" si vede Steam, con una nota) */
   shopCount: number;
   usdPerEur: number | null;
   locale: string;
@@ -128,7 +136,10 @@ export function Showcase({
   // nel pannello non contano la ricerca e i tasti rapidi, che si vedono già
   const inPanel = active - [searchText(f.q) !== "", f.sale, f.legendary, f.move !== null].filter(Boolean).length;
 
-  const shown = useMemo(() => applyFilters(items, f, { usdPerEur, currency, locale }), [items, f, usdPerEur, currency, locale]);
+  const used: PriceSourceId[] = useMemo(() => resolveSources(f.source, shopCount).used, [f.source, shopCount]);
+  const withShop = used.includes("shop");
+  const onSale = (it: MarketEntry) => entryPrice(it, used) !== null;
+  const shown = useMemo(() => applyFilters(items, f, { usdPerEur, currency, locale, sources: used }), [items, f, usdPerEur, currency, locale, used]);
 
   // con un filtro i pezzi si vedono uno per uno; senza, i pezzi della stessa famiglia stanno in una pila
   const units = useMemo((): { key: string; items: MarketEntry[]; stack?: boolean }[] => {
@@ -177,7 +188,11 @@ export function Showcase({
 
   const ticket = (it: MarketEntry, stack?: MarketEntry[]) => {
     const on = stack ? stack.filter(onSale) : onSale(it) ? [it] : [];
-    const cheapest = on.length ? on.reduce((a, b) => ((a.price ?? Infinity) <= (b.price ?? Infinity) ? a : b)) : null;
+    const cheapest = on.length ? on.reduce((a, b) => ((entryPrice(a, used) ?? Infinity) <= (entryPrice(b, used) ?? Infinity) ? a : b)) : null;
+    const best = cheapest ? bestSource(cheapest, used) : null;
+    // con "Entrambi" e un pezzo in vendita su tutti e due: due righe, la più bassa evidenziata
+    const both = !stack && cheapest && withShop && used.includes("steam") && cheapest.price !== null && cheapest.shop ? cheapest : null;
+    const listings = cheapest ? entryListings(cheapest, used) : 0;
     // in una pila le etichette dei pezzi solo se sono poche (i due Dracula sì, le 11 versioni di una skin no: c'è il numero)
     const stackTags = stack ? [...new Set(stack.flatMap((s) => s.tags))] : [];
     const tags = stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags;
@@ -197,20 +212,39 @@ export function Showcase({
         ) : null}
         {cheapest ? (
           <>
-            <div className="mkt-price">
-              <MarketMoney cents={cheapest.price} usdPerEur={usdPerEur} locale={locale} />
-            </div>
+            {both && both.shop ? (
+              <div className="mkt-quotes">
+                {(["steam", "shop"] as const).map((src) => (
+                  <div key={src} className={`mkt-quote ${best === src ? "is-best" : ""}`}>
+                    <span className="mkt-src">{src === "steam" ? labels.app.source.steam : labels.app.source.shopShort}</span>
+                    <span className="mkt-quote-price">
+                      {src === "steam" ? <MarketMoney cents={both.price} usdPerEur={usdPerEur} locale={locale} /> : <ShopMoney cents={both.shop!.price} currency={both.shop!.currency} usdPerEur={usdPerEur} locale={locale} />}
+                    </span>
+                    {best === src ? <span className="sr-only"> ({labels.app.source.lowest})</span> : null}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mkt-price">
+                {best === "shop" && cheapest.shop ? (
+                  <ShopMoney cents={cheapest.shop.price} currency={cheapest.shop.currency} usdPerEur={usdPerEur} locale={locale} />
+                ) : (
+                  <MarketMoney cents={cheapest.price} usdPerEur={usdPerEur} locale={locale} />
+                )}
+              </div>
+            )}
             <div className="mkt-sub">
               <span className="mkt-live">
                 <span className="mkt-dot" aria-hidden="true" />
+                {withShop && !both && best ? `${best === "shop" ? labels.app.source.shopShort : labels.app.source.steam} · ` : null}
                 {stack
                   ? fillMarket(l.stackOnSale, { on: fmt(on.length), n: fmt(stack.length) })
-                  : cheapest.listings === 1
+                  : listings === 1
                     ? l.offersOne
-                    : fillMarket(l.offers, { n: fmt(cheapest.listings) })}
+                    : fillMarket(l.offers, { n: fmt(listings) })}
               </span>
             </div>
-            {!stack && before !== null ? (
+            {!stack && before !== null && used.includes("steam") ? (
               <div className="mkt-sub">
                 <Change now={it.price} before={before} locale={locale} /> <span className="text-pale-muted">{fl.periods[f.period]}</span>
               </div>
@@ -374,26 +408,34 @@ export function Showcase({
             if (u.stack) {
               const family = lead.family;
               return (
-                <button
-                  key={u.key}
-                  type="button"
-                  className={`mkt-case ${lit ? "is-on" : "is-off"}`}
-                  aria-label={fillMarket(l.openStack, { name: lead.title, n: fmt(u.items.length) })}
-                  onClick={() => setOpen((s) => new Set(s).add(family))}
-                >
-                  <div className="relative">
-                    <span className="mkt-count">{fillMarket(l.pieces, { n: fmt(u.items.length) })}</span>
-                    <Shelf items={u.items} open={false} wide={wide} />
-                  </div>
-                  {ticket(lead, u.items)}
-                </button>
+                <div key={u.key} className="mkt-cell">
+                  <button
+                    type="button"
+                    className={`mkt-case ${lit ? "is-on" : "is-off"}`}
+                    aria-label={fillMarket(l.openStack, { name: lead.title, n: fmt(u.items.length) })}
+                    onClick={() => setOpen((s) => new Set(s).add(family))}
+                  >
+                    <div className="relative">
+                      <span className="mkt-count">{fillMarket(l.pieces, { n: fmt(u.items.length) })}</span>
+                      <Shelf items={u.items} open={false} wide={wide} />
+                    </div>
+                    {ticket(lead, u.items)}
+                  </button>
+                </div>
               );
             }
             return (
-              <Link key={u.key} href={`${base}/${lead.slug}`} className={`mkt-case ${onSale(lead) ? "is-on" : "is-off"}`} aria-label={fillMarket(l.openItem, { name: [lead.title, ...lead.tags].join(" · ") })}>
-                <Shelf items={[lead]} open wide={wide} />
-                {ticket(lead)}
-              </Link>
+              <div key={u.key} className="mkt-cell">
+                <Link href={`${base}/${lead.slug}`} className={`mkt-case ${onSale(lead) ? "is-on" : "is-off"}`} aria-label={fillMarket(l.openItem, { name: [lead.title, ...lead.tags].join(" · ") })}>
+                  <Shelf items={[lead]} open wide={wide} />
+                  {ticket(lead)}
+                </Link>
+                {withShop && lead.shop ? (
+                  <a href={lead.shop.url} target="_blank" rel="noopener" className="mkt-shop-link">
+                    {labels.app.source.shopLink} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
             );
           })}
         </div>

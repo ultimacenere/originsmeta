@@ -29,10 +29,13 @@ export type BoardSort = "sale" | "price" | "change" | "name" | "listings" | "rec
 export const BOARD_SORTS: readonly BoardSort[] = ["sale", "price", "change", "name", "listings", "recent"];
 export type SortOrder = "asc" | "desc";
 /**
- * Da dove vengono i prezzi (selettore "Steam / OmniMeta Shop / Entrambi"). In fase 1 lo Shop non dà ancora prezzi
- * (src/lib/market/sources/shop.ts): con "shop" o "all" si vedono i prezzi di Steam, con una nota.
+ * Da dove vengono i prezzi (selettore "Steam / OmniMeta Shop / Entrambi"). Dal 09/12/2026 (fase 2) lo Shop dà i suoi
+ * prezzi (src/lib/market/sources/shop.ts): "steam" = solo Steam, "shop" = solo i pezzi in vendita sullo Shop, "all" =
+ * tutti, con il più basso dei due. Se lo Shop non risponde o non ha prezzi si vede Steam, con una nota.
  */
 export type PriceSourceChoice = "all" | "steam" | "shop";
+/** Le fonti usate davvero per una scelta (`resolveSources` in sources/types.ts): senza prezzi dello Shop, solo Steam. */
+export type PriceSourceId = "steam" | "shop";
 export const PRICE_SOURCE_CHOICES: readonly PriceSourceChoice[] = ["all", "steam", "shop"];
 
 export type BoardFilters = {
@@ -80,6 +83,13 @@ export const DEFAULT_FILTERS: Readonly<BoardFilters> = Object.freeze({
   source: "all",
 });
 
+/**
+ * Il prezzo dello Shop di OmniMeta di un pezzo (09/12/2026, fase 2): il più basso tra gli annunci attivi dello Shop con
+ * lo stesso nome di Steam. `price` è nella valuta dello Shop (euro), `usd` lo stesso in centesimi di dollaro con
+ * l'ultimo cambio BCE, per confrontarlo con Steam (null senza cambio).
+ */
+export type EntryShop = { price: number; currency: MarketCurrency; usd: number | null; listings: number; url: string; at: string };
+
 /** Un pezzo del tabellone con tutto quello che serve a vetrina, filtri e API. Prezzi in centesimi di dollaro. */
 export type MarketEntry = {
   slug: string;
@@ -118,6 +128,8 @@ export type MarketEntry = {
   firstSeen: string;
   lastSeen: string;
   haystack: string;
+  /** prezzo dello Shop di OmniMeta, se il pezzo ce l'ha (`attachShopQuotes` in sources/types.ts) */
+  shop?: EntryShop | null;
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -229,12 +241,42 @@ export function usdCentsTo(cents: number, currency: MarketCurrency, usdPerEur: n
   return usdPerEur && usdPerEur > 0 ? cents / usdPerEur / 100 : null;
 }
 
+const STEAM_ONLY: readonly PriceSourceId[] = ["steam"];
+
+/**
+ * Il prezzo del pezzo per le fonti scelte, in centesimi di dollaro: il più basso tra Steam e Shop (09/12/2026, fase 2).
+ * È quello di "in vendita", dei limiti di prezzo e dell'ordinamento per prezzo; null = nessuna offerta nelle fonti.
+ */
+export function entryPrice(e: Pick<MarketEntry, "price" | "shop">, sources: readonly PriceSourceId[] = STEAM_ONLY): number | null {
+  const steam = sources.includes("steam") ? e.price : null;
+  const shop = sources.includes("shop") ? (e.shop?.usd ?? null) : null;
+  if (steam === null) return shop;
+  return shop === null ? steam : Math.min(steam, shop);
+}
+
+/** La fonte più conveniente del pezzo (a pari prezzo Steam), null senza offerte nelle fonti scelte. */
+export function bestSource(e: Pick<MarketEntry, "price" | "shop">, sources: readonly PriceSourceId[] = STEAM_ONLY): PriceSourceId | null {
+  const steam = sources.includes("steam") ? e.price : null;
+  const shop = sources.includes("shop") ? (e.shop?.usd ?? null) : null;
+  if (steam === null && shop === null) return null;
+  if (steam === null) return "shop";
+  if (shop === null) return "steam";
+  return shop < steam ? "shop" : "steam";
+}
+
+/** Le offerte del pezzo nelle fonti scelte (Steam più Shop con "Entrambi"). */
+export function entryListings(e: Pick<MarketEntry, "listings" | "shop">, sources: readonly PriceSourceId[] = STEAM_ONLY): number {
+  return (sources.includes("steam") ? e.listings : 0) + (sources.includes("shop") ? (e.shop?.listings ?? 0) : 0);
+}
+
 export type FilterContext = {
   /** dollari per un euro (cambio BCE più recente), per i limiti di prezzo in euro */
   usdPerEur: number | null;
   /** valuta di chi guarda: vale per min e max quando l'indirizzo non dice `cur` */
   currency: MarketCurrency;
   locale: string;
+  /** fonti dei prezzi usate (partenza: solo Steam); con solo lo Shop restano i pezzi che lo Shop ha in vendita */
+  sources?: readonly PriceSourceId[];
 };
 
 /** Il pezzo passa i filtri? (ordinamento a parte) */
@@ -249,11 +291,15 @@ export function matchesFilters(e: MarketEntry, f: BoardFilters, ctx: FilterConte
   if (f.set && e.set !== f.set) return false;
   if (f.tier && e.tier !== f.tier) return false;
   if (f.kind && e.kind !== f.kind) return false;
-  if (f.sale && e.price === null) return false;
+  const sources = ctx.sources ?? STEAM_ONLY;
+  // "OmniMeta Shop": solo i pezzi che lo Shop ha in vendita
+  if (!sources.includes("steam") && !e.shop) return false;
+  const price = entryPrice(e, sources);
+  if (f.sale && price === null) return false;
   if (f.min !== null || f.max !== null) {
-    // il limite di prezzo vale sul prezzo in vendita adesso: senza offerte il pezzo non c'è
-    if (e.price === null) return false;
-    const v = usdCentsTo(e.price, f.cur ?? ctx.currency, ctx.usdPerEur);
+    // il limite di prezzo vale sul prezzo in vendita adesso (il più basso delle fonti): senza offerte il pezzo non c'è
+    if (price === null) return false;
+    const v = usdCentsTo(price, f.cur ?? ctx.currency, ctx.usdPerEur);
     if (v === null) return false;
     // confronto sui centesimi arrotondati, come il prezzo che si vede
     const shown = Math.round(v * 100) / 100;
@@ -269,19 +315,34 @@ export function matchesFilters(e: MarketEntry, f: BoardFilters, ctx: FilterConte
 
 /**
  * Ordina i pezzi. Senza valore (prezzo, variazione) sempre in fondo; a pari valore il titolo e poi il nome di Steam.
- * "sale": prima quelli in vendita, poi i visti più di recente. Non cambia `entries`.
+ * "sale": prima quelli in vendita, poi i visti più di recente. Non cambia `entries`. Con due fonti (09/12/2026, fase 2)
+ * prezzo e "in vendita" sono quelli del più basso delle fonti scelte (`entryPrice`), le offerte la somma; la variazione
+ * resta quella di Steam (lo Shop non ha storico).
  */
-export function sortEntries(entries: readonly MarketEntry[], f: Pick<BoardFilters, "sort" | "order" | "move" | "period">, locale: string): MarketEntry[] {
+export function sortEntries(
+  entries: readonly MarketEntry[],
+  f: Pick<BoardFilters, "sort" | "order" | "move" | "period">,
+  locale: string,
+  sources: readonly PriceSourceId[] = STEAM_ONLY,
+): MarketEntry[] {
   const sort = effectiveSort(f);
   const order = f.order ?? defaultOrder({ sort, move: f.move });
   const sign = order === "asc" ? 1 : -1;
   const byName = (a: MarketEntry, b: MarketEntry) => a.title.localeCompare(b.title, locale) || a.hash.localeCompare(b.hash);
   const value = (e: MarketEntry): number | null =>
-    sort === "price" ? (e.price ?? e.lastPrice) : sort === "change" ? entryChange(e, f.period) : sort === "listings" ? e.listings : sort === "recent" ? Date.parse(e.lastSeen) || null : null;
+    sort === "price"
+      ? (entryPrice(e, sources) ?? (sources.includes("steam") ? e.lastPrice : null))
+      : sort === "change"
+        ? entryChange(e, f.period)
+        : sort === "listings"
+          ? entryListings(e, sources)
+          : sort === "recent"
+            ? Date.parse(e.lastSeen) || null
+            : null;
   return [...entries].sort((a, b) => {
     if (sort === "name") return sign * byName(a, b);
     if (sort === "sale") {
-      const s = Number(b.price !== null) - Number(a.price !== null);
+      const s = Number(entryPrice(b, sources) !== null) - Number(entryPrice(a, sources) !== null);
       if (s) return s;
       return sign * a.lastSeen.localeCompare(b.lastSeen) || byName(a, b);
     }
@@ -298,6 +359,7 @@ export function applyFilters(entries: readonly MarketEntry[], f: BoardFilters, c
     entries.filter((e) => matchesFilters(e, f, ctx)),
     f,
     ctx.locale,
+    ctx.sources,
   );
 }
 

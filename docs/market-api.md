@@ -27,9 +27,22 @@ link del tabellone filtrato si trasforma in una chiamata all'API cambiando solo 
 | `lang`     | `en`, `it`, `es`, `fr`, `pt`, `de`, `ru`, `zh-cn` | `en` | lingua delle etichette (`tags`) e degli indirizzi `url` |
 | `source`   | `all`, `steam`, `shop`     | `all`     | fonti dei prezzi: Steam, OmniMeta Shop o entrambe |
 
-Fonti: in fase 1 lo Shop di OmniMeta non dà ancora prezzi (`src/lib/market/sources/shop.ts`). Con `source=shop` o
-`source=all` la risposta usa Steam e lo dice: `source.fallback = true`, `source.used = ["steam"]`. Ogni pezzo ha
-`shop: null` finché lo Shop non è collegato (fase 2).
+Fonti (fase 2, 09/12/2026): oltre a Steam, i prezzi dell'**OmniMeta Shop**, letti dall'endpoint pubblico dello Shop
+`GET https://omnimeta.shop/api/public/prices?app=4429430` (variabile `SHOP_PRICES_URL`, `off` lo spegne; adattatore
+`src/lib/market/sources/shop.ts`, in cache 5 minuti). Un prezzo dello Shop si collega al pezzo con lo **stesso nome di
+Steam** (`hashName` = market_hash_name): lo Shop vende oggetti dell'inventario Steam. Un prezzo dello Shop di una carta
+che il tracker non ha mai visto su Steam resta fuori (il tabellone è quello di Steam).
+
+- `source=steam`: solo Steam; `shop` è sempre `null`.
+- `source=shop`: solo i pezzi in vendita sullo Shop; prezzi, `sale`, `min`/`max` e `sort=price` sul prezzo dello Shop.
+- `source=all` (partenza): tutti i pezzi; prezzo di un pezzo = **il più basso tra Steam e Shop**, ed è quello di
+  `sale`, `min`/`max` e `sort=price` (a pari valore il titolo). `sort=listings` somma le offerte delle due fonti;
+  `sort=change` e `move` restano su Steam (lo Shop non ha storico).
+- Lo Shop vende in euro: il confronto con Steam usa l'ultimo cambio BCE (`usdPerEur`); in `currency=EUR` il prezzo
+  dello Shop è quello esatto, in `USD` è convertito.
+- Se lo Shop non risponde, risponde male o nessun pezzo del tabellone è in vendita sullo Shop, con `source=shop` o
+  `source=all` la risposta usa Steam e lo dice: `source.fallback = true`, `source.used = ["steam"]`.
+  `source.shopEnabled` = lo Shop ha risposto. Sulla scheda (`/item`) basta che lo Shop dia almeno un prezzo.
 
 ## GET /api/market/board
 
@@ -70,7 +83,7 @@ Risposta (`MarketApiBoard`):
   "currency": "EUR",
   "usdPerEur": 1.0523,
   "updatedAt": "2026-12-09T10:05:12Z",
-  "source": { "requested": "all", "used": ["steam"], "fallback": true, "shopEnabled": false },
+  "source": { "requested": "all", "used": ["steam", "shop"], "fallback": false, "shopEnabled": true },
   "query": "legendary=1&sort=price",
   "total": 12,
   "count": 12,
@@ -101,11 +114,16 @@ Risposta (`MarketApiBoard`):
         "change": { "24h": 2.8, "7d": null, "30d": -8.6 },
         "listingUrl": "https://steamcommunity.com/market/listings/4429430/…"
       },
-      "shop": null
+      "shop": { "price": 71270, "listings": 1, "inStock": true, "url": "https://omnimeta.shop/card/Dracula%20…", "at": "2026-12-09T09:30:00.000Z" },
+      "best": "shop"
     }
   ]
 }
 ```
+
+`shop` (fase 2): prezzo più basso sullo Shop nella valuta della risposta, annunci attivi sullo Shop, pagina della carta
+sullo Shop, ultimo cambio tra quegli annunci; `null` se il pezzo non è in vendita sullo Shop o la fonte non è in uso.
+`best`: la fonte più conveniente tra quelle in uso (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte.
 
 `query` è la query string dei filtri applicati (solo quelli diversi dalla partenza): aggiunta a `/<lingua>/market?`
 apre lo stesso tabellone sul sito.
@@ -143,7 +161,8 @@ JSON `{ "error": "<codice>", "message": "<testo>" }`, tenuto in cache un minuto:
 
 ## Prossime fasi
 
-- Fase 2, prezzi dello Shop di OmniMeta: l'adattatore `omnimetaShopSource` (`src/lib/market/sources/shop.ts`) restituisce
-  `ShopQuote` collegati ai pezzi per `hashName` o per carta e variante; `shop` di ogni pezzo diventa
-  `{ price, inStock, url, at }` e `source.used` comprende `"shop"`. Nessun cambio di versione.
+- Fase 2, prezzi dello Shop di OmniMeta (09/12/2026, fatta): `shop` di ogni pezzo è
+  `{ price, listings, inStock, url, at }`, nuovo campo `best`, `source.used` comprende `"shop"`. Nessun cambio di
+  versione (campi nuovi). I prezzi veri arrivano quando l'endpoint dello Shop (`/api/public/prices`, repo
+  omnimeta-shop, branch `claude/public-prices`) è in produzione: prima lo Shop risponde 404 e si vede Steam.
 - Fase 3, avvisi di prezzo: rotte con l'accesso a OriginsMeta (Supabase), fuori da questa API pubblica.

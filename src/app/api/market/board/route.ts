@@ -3,7 +3,7 @@ import { marketEntries } from "@/lib/market/entries";
 import { parseFilters } from "@/lib/market/filters";
 import { API_LIMIT_DEFAULT, boardResponse, intParam } from "@/lib/market/api";
 import { apiCommon, apiError, apiHeaders, apiOptions, latestUsdPerEur, updatedAtOf } from "@/lib/market/apiServer";
-import { loadMarketSources } from "@/lib/market/sources";
+import { attachShopQuotes, loadMarketSources, shopPriceCount } from "@/lib/market/sources";
 
 /**
  * GET /api/market/board (09/12/2026, fase 1 del Mercato come app a sé): il tabellone del Mercato in JSON, pubblico e in
@@ -24,8 +24,9 @@ export async function GET(request: NextRequest) {
   }
   if (!sources.steam) return apiError(503, "unavailable", "The market tracker is not active.");
   const usdPerEur = latestUsdPerEur(sources.steam.fx);
+  const entries = attachShopQuotes(marketEntries(sources.steam.items, common.game, common.locale), sources.shop.quotes, usdPerEur);
   const body = boardResponse(
-    marketEntries(sources.steam.items, common.game, common.locale),
+    entries,
     filters,
     {
       game: common.game,
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
       updatedAt: updatedAtOf(sources.steam.status),
       pageBase: common.pageBase,
       shopEnabled: sources.shop.enabled,
-      shopQuotes: sources.shop.quotes,
+      shopPrices: shopPriceCount(entries),
       choice: filters.source,
     },
     { offset: intParam(params.get("offset"), 0), limit: intParam(params.get("limit"), API_LIMIT_DEFAULT) },

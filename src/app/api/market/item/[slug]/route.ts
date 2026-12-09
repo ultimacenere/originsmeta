@@ -4,7 +4,7 @@ import { parseFilters } from "@/lib/market/filters";
 import { itemResponse } from "@/lib/market/api";
 import { apiCommon, apiError, apiHeaders, apiOptions, latestUsdPerEur, updatedAtOf } from "@/lib/market/apiServer";
 import { loadMarketItem } from "@/lib/market/queries";
-import { omnimetaShopSource } from "@/lib/market/sources/shop";
+import { attachShopQuotes, loadShopPrices } from "@/lib/market/sources";
 import { MARKET_RANGES, rangePoints, type MarketRange } from "@/lib/market/market";
 
 /**
@@ -20,16 +20,16 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const range: MarketRange = r && (MARKET_RANGES as readonly string[]).includes(r) ? (r as MarketRange) : "30d";
   const { source: choice } = parseFilters(query);
   let data;
-  let quotes;
+  let shop;
   try {
-    [data, quotes] = await Promise.all([loadMarketItem(common.game, slug), omnimetaShopSource.enabled ? omnimetaShopSource.loadQuotes(common.game).catch(() => []) : Promise.resolve([])]);
+    [data, shop] = await Promise.all([loadMarketItem(common.game, slug), loadShopPrices(common.game)]);
   } catch (error) {
     console.error("[api/market/item]", error instanceof Error ? error.message : error);
     return apiError(502, "upstream", "Market data could not be read, try again shortly.");
   }
   if (!data) return apiError(404, "not_found", "No market item with this slug.");
-  const [entry, ...siblings] = marketEntries([data.item, ...data.siblings.map((s) => s.item)], common.game, common.locale);
   const usdPerEur = latestUsdPerEur(data.fx);
+  const [entry, ...siblings] = attachShopQuotes(marketEntries([data.item, ...data.siblings.map((s) => s.item)], common.game, common.locale), shop.quotes, usdPerEur);
   const history = rangePoints(range, data.hourly, data.daily, data.at);
   const body = itemResponse(entry, { range, ...history }, new Map(data.fx.map((f) => [f.day, f.usdPerEur])), siblings, {
     game: common.game,
@@ -37,8 +37,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     usdPerEur,
     updatedAt: updatedAtOf(data.status),
     pageBase: common.pageBase,
-    shopEnabled: omnimetaShopSource.enabled,
-    shopQuotes: quotes,
+    shopEnabled: shop.enabled,
+    // sulla scheda conta che lo Shop dia prezzi, anche se non per questo pezzo (allora `shop` è null)
+    shopPrices: shop.quotes.length,
     choice,
   });
   return NextResponse.json(body, { headers: apiHeaders });
