@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useRef, useState, useTransition, ty
 import Link from "@/components/IntentLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { isLocale, localeNames, locales, type Dictionary, type Locale } from "@/lib/i18n";
-import { GAME_PREFIX, OM_PREFIX, baseKey, decodeGameCode, decodeOmCode, encodeOmCode } from "@/lib/deckcode";
+import { OM_PREFIX, baseKey, decodeGameCode, decodeOmCode, encodeOmCode, hasGameCode } from "@/lib/deckcode";
 import { RULES, validateDeck, type DeckState } from "@/lib/deckrules";
 import { publishDeck, updateDeck, type ActionState } from "@/lib/community/actions";
 import { BUILDER_STORAGE_KEY, GUIDE_DRAFT_KEY, PENDING_PUBLISH_KEY, deckTypes, guideSections, type Guide } from "@/lib/community/types";
@@ -81,7 +81,7 @@ type DraftValues = Partial<Record<(typeof DRAFT_FIELDS)[number], string>>;
  * 2. hash del link (#OM1…), come lo apre il deck builder;
  * 3. mazzo in attesa (salvato qui prima dell'accesso);
  * 4. mazzo attivo del builder in questo browser.
- * Un codice del gioco (KGBLDC…) in `?deck=` lo converte `importDeckCode`, che è asincrono.
+ * Un codice del gioco (OTCG2…) in `?deck=` lo converte `importDeckCode`, che è asincrono.
  * `deckParam` arriva da `useSearchParams()`, non da window.location: in una navigazione lato client (il tasto
  * "Pubblica" di /account) il primo render vede ancora l'indirizzo della pagina di prima.
  */
@@ -90,7 +90,7 @@ function detectCode(deckParam: string | null): string | null {
     const q = deckParam?.trim();
     if (q && q.includes(OM_PREFIX)) return q.slice(q.indexOf(OM_PREFIX));
     // il codice del gioco lo converte l'effetto apposito: intanto niente mazzo, piuttosto che uno sbagliato
-    if (q && q.includes(GAME_PREFIX)) return null;
+    if (q && hasGameCode(q)) return null;
     const hash = window.location.hash.slice(1);
     if (hash.startsWith(OM_PREFIX)) return hash;
     const pending = localStorage.getItem(PENDING_PUBLISH_KEY);
@@ -122,7 +122,7 @@ type Imported = { ok: true; code: string; unknown: number } | { ok: false };
 
 /**
  * Codice incollato (o arrivato in `?deck=`) → codice OM1. Accetta il codice OriginsMeta e quello del gioco
- * (KGBLDC…): le carte del secondo si riconoscono dall'ID ufficiale (`key`); quelle che non conosciamo ancora
+ * (OTCG2…): le carte del secondo si riconoscono dall'ID ufficiale (`key`); quelle che non conosciamo ancora
  * si contano per dirlo all'utente, come fa l'import del deck builder.
  */
 async function importDeckCode(text: string, pool: PoolCard[]): Promise<Imported> {
@@ -131,7 +131,7 @@ async function importDeckCode(text: string, pool: PoolCard[]): Promise<Imported>
     const d = decodeOmCode(t);
     return d ? { ok: true, code: encodeOmCode(d), unknown: 0 } : { ok: false };
   }
-  if (!t.includes(GAME_PREFIX)) return { ok: false };
+  if (!hasGameCode(t)) return { ok: false };
   const res = await decodeGameCode(t);
   if ("error" in res) return { ok: false };
   const byKey = new Map<string, PoolCard>();
@@ -241,11 +241,11 @@ export function PublishDeckForm({ locale, mode, pool, archetypes, initial, label
     }
   }, [mode, code]);
 
-  /* codice del gioco arrivato nel link (?deck=KGBLDC…): la decodifica è asincrona (checksum SHA-256) */
+  /* codice del gioco arrivato nel link (?deck=OTCG2…): la decodifica è asincrona (checksum SHA-256) */
   useEffect(() => {
     if (mode !== "create" || !mounted) return;
     const q = deckParam;
-    if (!q || !q.includes(GAME_PREFIX)) return;
+    if (!q || !hasGameCode(q)) return;
     let alive = true;
     // un "+" del base64 non codificato nel link arriva come spazio
     importDeckCode(q.replace(/ /g, "+"), pool).then((r) => {
@@ -662,7 +662,7 @@ function PasteCode({ labels, onImport }: { labels: Labels; onImport: (text: stri
           onChange={(e) => setText(e.target.value)}
           spellCheck={false}
           autoComplete="off"
-          placeholder="KGBLDC… · https://originsmeta.com/…/deck-builder#…"
+          placeholder="OTCG2… · https://originsmeta.com/…/deck-builder#…"
           className={`${inputCls} font-mono text-xs`}
         />
         <span className="mt-1 block text-xs text-pale-muted">{labels.pasteHint}</span>

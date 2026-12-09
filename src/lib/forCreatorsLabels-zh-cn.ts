@@ -210,7 +210,7 @@ export const zhCn: ForCreatorsLabels = {
           { text: "在 OBS 中：停靠窗口 → 自定义浏览器停靠窗口。名称：Control room，URL：下面的地址。按应用：控制室会在 OBS 内打开（界面为英文）。", code: "https://originsmeta.com/broadcast?lang=en" },
           { text: "添加 Overlay：来源 → + → 浏览器，填入这个地址，宽度 1920、高度 1080。把它放在游戏采集上方。", code: "https://originsmeta.com/broadcast/live" },
           { text: "在控制室中填写锦标赛信息（名称、编号、阶段、Bo1、Bo3 或 Bo5）和两位选手。" },
-          { text: "载入卡组：如果锦标赛是你在 OriginsMeta 上举办的，填入锦标赛标签（OM-XXXX）；也可以填入锦标赛卡组的链接，或使用“Paste the game code (KGBLDC…)”。" },
+          { text: "载入卡组：如果锦标赛是你在 OriginsMeta 上举办的，填入锦标赛标签（OM-XXXX）；也可以填入锦标赛卡组的链接，或使用“Paste the game code (OTCG2…)”。" },
           { text: "对局期间：用 + 和 − 调整比分，用“Deck in play”选择场上的卡组，在预览列表中点击一张卡即标记打出一张。一局结束后，按“Next game (reset all copies)”。" },
           { text: "可选的赞助商：在“Sponsors”中打开“Show the sponsor space”，上传标志（612 × 204 px）或横幅（652 × 244 px）。" },
         ],

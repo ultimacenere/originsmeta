@@ -3,7 +3,7 @@
  *
  * Due giocatori (posti 0 e 1) si dividono le carte e ognuno costruisce un mazzo del formato del gioco: 1 Leggendaria e
  * 12 carte base, che diventano 25 con le due copie (`RULES` di deckrules.ts), quindi il mazzo si esporta con il codice
- * del gioco (KGBLDC) e si apre nel deck builder. Tre formati:
+ * del gioco (OTCG2) e si apre nel deck builder. Tre formati:
  *
  * - **Scambio** (`exchange`): Leggendaria fra 3 tue, le altre si bruciano; poi 10 giri in cui ognuno vede 3 carte sue:
  *   una la tiene, una la regala all'avversario, la terza si brucia. Pool di 20 carte, se ne giocano 12.

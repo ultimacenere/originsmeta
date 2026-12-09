@@ -36,7 +36,7 @@ export const LIMITS = {
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/;
 export const KEYWORD_PATTERN = /^![a-z0-9_]{2,24}$/;
 export const COLOR_PATTERN = /^#[0-9a-f]{6}$/;
-export const GAME_CODE_PATTERN = /^KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}$/;
+export const GAME_CODE_PATTERN = /^(?:KGBLDC[A-Za-z0-9+/=]+:[0-9a-f]{8}|OTCG2[0-9A-Z]+)$/;
 const USERNAME_PATTERN = /^[a-z0-9-]{3,39}$/;
 
 export type ParseMode = "strict" | "lenient";
@@ -222,7 +222,7 @@ export function parseConfig(input: unknown, mode: ParseMode = "strict"): ParsedC
       const dName = cleanText(raw.name);
       if (!dName || dName.length > LIMITS.name) err(`${p}.name`, `nome obbligatorio, al massimo ${LIMITS.name} caratteri`);
       const code = typeof raw.code === "string" ? raw.code.trim() : "";
-      if (code.length > LIMITS.code || !GAME_CODE_PATTERN.test(code)) err(`${p}.code`, "serve il codice del gioco (KGBLDC…)");
+      if (code.length > LIMITS.code || !GAME_CODE_PATTERN.test(code)) err(`${p}.code`, "serve il codice del gioco (OTCG2… o OTCG2…)");
       const color = typeof raw.color === "string" ? raw.color.trim().toLowerCase() : "";
       if (!COLOR_PATTERN.test(color)) err(`${p}.color`, "colore nella forma #rrggbb");
       const note = cleanText(raw.note);

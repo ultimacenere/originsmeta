@@ -206,7 +206,7 @@ export const pt: ForCreatorsLabels = {
           { text: "No OBS: Painéis (Docks) → Painéis de navegador personalizados (Custom Browser Docks). Nome: Sala de controle, URL: o endereço abaixo. Aperte Aplicar: a sala de controle abre dentro do OBS (ela está em inglês: “Control room”).", code: "https://originsmeta.com/broadcast?lang=en" },
           { text: "Adicione o overlay: Fontes → + → Navegador, este endereço, Largura 1920 e Altura 1080. Coloque-o acima da captura do jogo.", code: "https://originsmeta.com/broadcast/live" },
           { text: "Na sala de controle, preencha o torneio (nome, número, fase, Bo1, Bo3 ou Bo5) e os dois jogadores." },
-          { text: "Carregue os decks: a tag do torneio (OM-XXXX), se você o organizou no OriginsMeta, o link de um Deck de torneio ou “Paste the game code (KGBLDC…)”." },
+          { text: "Carregue os decks: a tag do torneio (OM-XXXX), se você o organizou no OriginsMeta, o link de um Deck de torneio ou “Paste the game code (OTCG2…)”." },
           { text: "Durante a partida: + e − para o placar, “Deck in play” para o deck na mesa, e um clique numa carta da lista na prévia marca uma cópia jogada. Quando um jogo termina, aperte “Next game (reset all copies)”." },
           { text: "Patrocinador, se quiser: em “Sponsors”, ative “Show the sponsor space” e envie o logo (612 × 204 px) ou o banner (652 × 244 px)." },
         ],

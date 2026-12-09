@@ -206,7 +206,7 @@ export const en: ForCreatorsLabels = {
           { text: "In OBS: Docks → Custom Browser Docks. Name: Control room, URL: the address below. Press Apply: the control room opens inside OBS.", code: "https://originsmeta.com/broadcast?lang=en" },
           { text: "Add the overlay: Sources → + → Browser, this address, Width 1920 and Height 1080. Put it above your game capture.", code: "https://originsmeta.com/broadcast/live" },
           { text: "In the control room fill in the tournament (name, number, stage, Bo1, Bo3 or Bo5) and the two players." },
-          { text: "Load the decks: the tournament tag (OM-XXXX) if you organised it on OriginsMeta, the link of a Tournament deck, or “Paste the game code (KGBLDC…)”." },
+          { text: "Load the decks: the tournament tag (OM-XXXX) if you organised it on OriginsMeta, the link of a Tournament deck, or “Paste the game code (OTCG2…)”." },
           { text: "During the match: + and − for the score, “Deck in play” for the deck on the table, and a click on a card in the preview list marks a copy played. When a game ends, press “Next game (reset all copies)”." },
           { text: "Optional sponsor: in “Sponsors” turn on “Show the sponsor space” and upload the logo (612 × 204 px) or the banner (652 × 244 px)." },
         ],

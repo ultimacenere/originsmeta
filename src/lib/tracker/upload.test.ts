@@ -506,3 +506,19 @@ describe("database: blocco TRACKER di supabase/schema.sql", () => {
     for (const c of P.OWN_MATCH_COLUMNS.split(",").map((x) => x.trim())) assert.ok(block.includes(`  ${c} `), c);
   });
 });
+
+describe("codici OTCG2 (09/12/2026)", () => {
+  test("la forma accetta le due versioni e nient'altro", () => {
+    assert.match("OTCG2PCD5Q3PE7HE2B3H50J152X2592HQ0", U.DECK_CODE_RE);
+    assert.match("KGBLDCdjF8QzAwMDAyX01C:6d5e3a43", U.DECK_CODE_RE);
+    for (const bad of ["OTCG2", "otcg2pcd5q", "OTCG3PCD5Q", "OTCG2PCD5Q x", "KGBLDC:6d5e3a43"]) assert.doesNotMatch(bad, U.DECK_CODE_RE, bad);
+  });
+
+  test("prima della migrazione il codice OTCG2 non arriva al database, la partita sì", () => {
+    const row = { id: "a", deckCode: "OTCG2PCD5Q3PE7HE2B3H50J152X2592HQ0" };
+    assert.deepEqual(U.forDatabase(row, false), { id: "a", deckCode: null });
+    assert.equal(U.forDatabase(row, true), row);
+    const old = { id: "b", deckCode: "KGBLDCdjF8QzAwMDAyX01C:6d5e3a43" };
+    assert.equal(U.forDatabase(old, false), old);
+  });
+});

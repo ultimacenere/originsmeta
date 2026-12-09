@@ -322,7 +322,7 @@ No playtest fechado, segundo jogadores no fórum do Steam em 14 de setembro de 2
 
 - **Origins TCG** é gratuito no [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/), em Acesso Antecipado desde 27 de outubro de 2026: a ranqueada está lá, e quem jogava a demo encontra a sua conta e o seu progresso.
 - **As notas dos patches** saem no Steam e no [Discord oficial](https://discord.gg/originstcg): as da versão 0.8, a que abriu a Divisão Grandmaster, saíram nos dois em 27 de outubro de 2026.
-- Para preparar os decks: o [deck builder](/pt/deck-builder) e [todos os decks de Origins TCG](/pt/decks) publicados pela comunidade, cada um com o código do jogo (KGBLDC…) para colar no Origins. As [13 Lendárias](/pt/guides/origins-tcg-legendaries) que os lideram estão descritas uma a uma no nosso guia.
+- Para preparar os decks: o [deck builder](/pt/deck-builder) e [todos os decks de Origins TCG](/pt/decks) publicados pela comunidade, cada um com o código do jogo (OTCG2…) para colar no Origins. As [13 Lendárias](/pt/guides/origins-tcg-legendaries) que os lideram estão descritas uma a uma no nosso guia.
 - Para os torneios no formato Conquest, como a Crimson Cup, que foi jogada com três decks: [como montar os três decks](/pt/guides/origins-tcg-conquest).
 
 ## O que o OriginsMeta vai fazer com a ranqueada {#originsmeta}
@@ -405,7 +405,7 @@ Se a Koin contar de outro jeito, por exemplo cópia por cópia, os números muda
 ## Monte os três decks no deck builder {#deck-builder}
 
 1. Abra o [deck builder](/pt/deck-builder) e passe de "Deck único" para **"Torneio (3 decks)"**.
-2. Os decks A, B e C têm cada um a sua aba. Monte-os a partir do pool de cartas, ou cole um código do jogo (KGBLDC…) em **Importar**: a importação só muda o deck em que você está.
+2. Os decks A, B e C têm cada um a sua aba. Monte-os a partir do pool de cartas, ou cole um código do jogo (OTCG2…) em **Importar**: a importação só muda o deck em que você está.
 3. Na página de qualquer deck da comunidade, **"Abrir no deck builder"** carrega aquela lista no deck ativo e deixa os outros dois como estão: um jeito rápido de testar pares de decks publicados.
 4. O quadro **"Verificação Conquest"** mostra, para cada par, quantas cartas únicas são diferentes: em verde com ✓ do mínimo para cima, em vermelho com ✗ abaixo dele. Passar o mouse sobre um número lista as cartas em comum. O mínimo é 8, o valor da Crimson Cup, e você pode mudá-lo (o Big Bob's Playtest Battle pedia 9). A verificação também sinaliza dois decks com a mesma Lendária.
 5. Quando os três decks são válidos e distantes o bastante, o quadro diz **OK ✓**. Copie cada deck com "Copiar código do jogo" e cole no Origins.
@@ -610,7 +610,7 @@ Origins TCG está em Acesso Antecipado no Steam desde 27 de outubro de 2026, com
       },
       {
         q: "Como experimento o deck?",
-        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou “Copiar código do jogo” para colar o código (KGBLDC…) no Origins.",
+        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou “Copiar código do jogo” para colar o código (OTCG2…) no Origins.",
       },
     ],
     body: `
@@ -776,7 +776,7 @@ A página do deck lista três: **nenhuma remoção em área**, **o Dark Omen pre
 
 ## Para onde ir depois
 
-- A [página do deck](/pt/decks/community/king-of-value-trade-fd14) tem a lista completa com os gráficos, as notas do autor, “Abrir no deck builder” e o código do jogo (KGBLDC…).
+- A [página do deck](/pt/decks/community/king-of-value-trade-fd14) tem a lista completa com os gráficos, as notas do autor, “Abrir no deck builder” e o código do jogo (OTCG2…).
 - As estatísticas das cartas são as do [patch 0.7 de 29 de setembro de 2026](/pt/news/patch-0-7), que subiu Bagheera para dois de mana e Spellbook para quatro; os feitiços que o Spellbook adiciona não podem mais ser o próprio Spellbook.
 `,
   },
@@ -799,7 +799,7 @@ A página do deck lista três: **nenhuma remoção em área**, **o Dark Omen pre
       },
       {
         q: "Como experimento o deck?",
-        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou copie o código do jogo (KGBLDC…) no Origins.",
+        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou copie o código do jogo (OTCG2…) no Origins.",
       },
     ],
     body: `
@@ -968,7 +968,7 @@ Dois, da página do deck: **o Mind Palace é muito importante, para você não f
 
 ## Para onde ir depois
 
-- A [página do deck](/pt/decks/community/the-trick-or-treat-legion-72c4) tem a lista com os gráficos, as notas do autor, “Abrir no deck builder” e o código do jogo (KGBLDC…).
+- A [página do deck](/pt/decks/community/the-trick-or-treat-legion-72c4) tem a lista com os gráficos, as notas do autor, “Abrir no deck builder” e o código do jogo (OTCG2…).
 - As estatísticas das cartas são as do [patch 0.7 de 29 de setembro de 2026](/pt/news/patch-0-7), que subiu Bagheera de um para dois de mana e Mind Palace de dois para três.
 `,
   },
@@ -991,7 +991,7 @@ Dois, da página do deck: **o Mind Palace é muito importante, para você não f
       },
       {
         q: "Como experimento o deck?",
-        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou “Copiar código do jogo” para colar o código do jogo (KGBLDC…) no Origins. O construtor de decks verifica a regra de 1 Lendária + 12 cartas × 2.",
+        a: "Abra a página do deck no OriginsMeta e aperte “Abrir no deck builder”, ou “Copiar código do jogo” para colar o código do jogo (OTCG2…) no Origins. O construtor de decks verifica a regra de 1 Lendária + 12 cartas × 2.",
       },
     ],
     body: `
@@ -1049,7 +1049,7 @@ A página do deck é clara sobre o principal ponto fraco: "sair da curva reduz m
 
 ## Para onde ir depois
 
-- A [página do deck](/pt/decks/community/3-pigs-mid-range-6311) tem a lista com os gráficos de curva de mana, sagas e palavras-chave, as notas do autor, o botão “Abrir no deck builder” para o [deck builder](/pt/deck-builder) e o código do jogo (KGBLDC…) para colar no Origins.
+- A [página do deck](/pt/decks/community/3-pigs-mid-range-6311) tem a lista com os gráficos de curva de mana, sagas e palavras-chave, as notas do autor, o botão “Abrir no deck builder” para o [deck builder](/pt/deck-builder) e o código do jogo (OTCG2…) para colar no Origins.
 - [Matchups, interações-chave e Conquest](/pt/guides/three-pigs-midrange-matchups) é a segunda parte deste guia.
 - As estatísticas das cartas são as do patch de 21 de setembro de 2026, verificadas no jogo em 22 de setembro, com as mudanças do [patch 0.7](/pt/news/patch-0-7) de 29 de setembro de 2026: Bagheera agora custa dois de mana e Mind Palace três. Várias cartas desta lista foram mexidas na 0.6.2 e na 0.6.3, e em 21 de setembro o Frog Prince deixou de apagar os buffs que já existiam: confira o histórico de balanceamento em cada página de carta.
 `,
@@ -1195,7 +1195,7 @@ Mantenha **Ali Baba, Baby Bear, Scarecrow, Van Helsing e Spellbook**. Contra dec
 
 ## Para onde ir depois
 
-- A [página do deck](/pt/decks/community/healing-healsing-9411) tem a lista com os gráficos da curva de mana e das palavras-chave, as notas do autor, o botão "Abrir no Deck builder" para o [Deck builder](/pt/deck-builder) e o código do jogo (KGBLDC…) para colar no Origins.
+- A [página do deck](/pt/decks/community/healing-healsing-9411) tem a lista com os gráficos da curva de mana e das palavras-chave, as notas do autor, o botão "Abrir no Deck builder" para o [Deck builder](/pt/deck-builder) e o código do jogo (OTCG2…) para colar no Origins.
 - [Matchups, interações-chave e erros a evitar](/pt/guides/healing-healsing-matchups) é a segunda parte deste guia.
 - As estatísticas das cartas são as do patch de 21 de setembro de 2026, conferidas no jogo em 22 de setembro, com as mudanças do [patch 0.7](/pt/news/patch-0-7) de 29 de setembro de 2026: Spellbook agora custa quatro de mana, e os feitiços que ele adiciona não podem mais ser Spellbook. Scarecrow, Van Helsing's Tools e outras cartas desta lista mudaram nos patches 0.6.2 e 0.6.3, e desde 21 de setembro Wooden Stake também pode mirar personagens com a Vida cheia: veja o histórico de balanceamento na página de cada carta.
 `,

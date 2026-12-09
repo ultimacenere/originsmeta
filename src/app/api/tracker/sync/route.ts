@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAnon } from "@/lib/supabase/public";
-import { UPLOAD_LIMITS, isUpload, type TrackerUpload } from "@/lib/tracker/upload";
+import { UPLOAD_LIMITS, forDatabase, isUpload, type TrackerUpload } from "@/lib/tracker/upload";
 import { enrichUpload, siteEnrichDeps } from "@/lib/tracker/enrich";
 import { TRACKER_HEADERS, bearerToken, dbErrorCode, readJsonBody, trackerFail } from "@/lib/tracker/http";
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   const now = Date.now();
   const valid = list.filter((m): m is TrackerUpload => isUpload(m, now));
-  const rows = valid.map((u) => enrichUpload(u, siteEnrichDeps, now));
+  const rows = valid.map((u) => forDatabase(enrichUpload(u, siteEnrichDeps, now)));
   const { data, error } = await db.rpc("tracker_submit", { p_token: token, p_matches: rows });
   if (error) {
     const reason = dbErrorCode(error);

@@ -250,18 +250,18 @@ describe("codifica per l'indirizzo dell'overlay", () => {
 
 describe("mazzi da codici e tornei", () => {
   const byKey = new Map([
-    ["C0001_MB", { slug: "merlin", legendary: true }],
-    ["C0002_MB", { slug: "roo", legendary: false }],
-    ["C0003_MB", { slug: "jill", legendary: false }],
+    ["C00001_MB", { slug: "merlin", legendary: true }],
+    ["C00002_MB", { slug: "roo", legendary: false }],
+    ["C00003_MB", { slug: "jill", legendary: false }],
   ]);
   test("chiavi del codice del gioco → Leggendaria, carte base e chiavi sconosciute", () => {
-    const { deck: d, unknown } = deckFromKeys(["C0002_MB_V00000", "C0001_MB", "C0003_MB_V00002", "C0099_MB"], (k) => byKey.get(k));
+    const { deck: d, unknown } = deckFromKeys(["C00002_MB_V00000", "C00001_MB", "C00003_MB_V00002", "C00099_MB"], (k) => byKey.get(k));
     assert.equal(d.legendary, "merlin");
     assert.deepEqual(d.cards, ["roo", "jill"]);
     assert.equal(unknown, 1);
   });
   test("il codice che copia il pubblico, incollato nella regia, ridà lo stesso mazzo", async () => {
-    const keys = ["C0003_MB", "C0001_MB", "C0002_MB"];
+    const keys = ["C00003_MB", "C00001_MB", "C00002_MB"];
     const code = await encodeGameCode(keys);
     const res = await decodeGameCode(code);
     assert.ok("keys" in res);

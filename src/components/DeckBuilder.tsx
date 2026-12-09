@@ -4,7 +4,7 @@ import Link from "@/components/IntentLink";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
 import { initials } from "@/lib/cardArt";
 import { RULES, emptyDeck, isComplete, manaCurve, maxSharedFor, sharedBaseCards, validateConquest, validateConquestShared, validateDeck, type BuilderCard, type DeckState } from "@/lib/deckrules";
-import { GAME_PREFIX, OM_PREFIX, baseKey, decodeGameCode, decodeOmCode, encodeGameCode, encodeOmCode, parseTextList, toTextList } from "@/lib/deckcode";
+import { OM_PREFIX, baseKey, decodeGameCode, hasGameCode, decodeOmCode, encodeGameCode, encodeOmCode, parseTextList, toTextList } from "@/lib/deckcode";
 import { BUILDER_STORAGE_KEY, PENDING_PUBLISH_KEY } from "@/lib/community/types";
 import { saveDeckPrivate, type ActionState } from "@/lib/community/actions";
 import { matchesPoolFilters, matchesSearch, POOL_COST_MAX, poolCost, searchHaystack, searchTerms, type PoolType } from "@/lib/cardSearch";
@@ -552,7 +552,8 @@ export function DeckBuilder({
     if (!text) return;
     // un mazzo importato non è più il mazzo privato aperto da /account: "Salva privato" ne creerà uno nuovo
     if (draftLink.current?.slot === active) draftLink.current = null;
-    if (text.includes(GAME_PREFIX)) {
+    // un link OM1 (base64url) può contenere per caso "-otcg…": prima il codice OriginsMeta, come in PublishDeckForm
+    if (hasGameCode(text) && !text.includes(OM_PREFIX)) {
       const res = await decodeGameCode(text);
       if ("error" in res) {
         setNotice({ text: labels.importError, bad: true });

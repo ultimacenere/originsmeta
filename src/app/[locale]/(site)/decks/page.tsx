@@ -50,7 +50,7 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
   const creators = creatorIndex(await listCreators());
   // win rate delle liste esatte giocate con OriginsMeta Tracker (11/10/2026, `DECK_WINRATE_PUBLIC`): una lettura per pagina
   const winrates = DECK_WINRATE_PUBLIC ? await readListWinrates() : null;
-  // Codice del gioco (KGBLDC…) di ogni mazzo, da copiare senza aprire la scheda: il codice OriginsMeta dall'interfaccia
+  // Codice del gioco (OTCG2…) di ogni mazzo, da copiare senza aprire la scheda: il codice OriginsMeta dall'interfaccia
   // è sparito (note del 22/09/2026). Se una carta non ha l'ID ufficiale il tasto non compare.
   const gameCodes = new Map(await Promise.all(community.map(async (deck) => [deck.slug, (await deckGameCode(deck)).code] as const)));
   // L'ordine lo decide l'elenco nel browser (di partenza: dal più recente, Pierluigi 23/09/2026; dal 09/11/2026 per data

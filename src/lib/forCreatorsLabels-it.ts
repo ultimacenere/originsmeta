@@ -206,7 +206,7 @@ export const it: ForCreatorsLabels = {
           { text: "In OBS: Pannelli (Docks) → Pannelli browser personalizzati (Custom Browser Docks). Nome: Regia, URL: l'indirizzo qui sotto. Premi Applica: la regia si apre dentro OBS.", code: "https://originsmeta.com/broadcast?lang=it" },
           { text: "Aggiungi l'overlay: Fonti → + → Browser, questo indirizzo, Larghezza 1920 e Altezza 1080. Mettilo sopra la cattura del gioco.", code: "https://originsmeta.com/broadcast/live" },
           { text: "Nella regia compila il torneo (nome, numero, fase, Bo1, Bo3 o Bo5) e i due giocatori." },
-          { text: "Carica i mazzi: il tag del torneo (OM-XXXX) se l'hai organizzato su OriginsMeta, il link di un Mazzo torneo oppure «Incolla il codice del gioco (KGBLDC…)»." },
+          { text: "Carica i mazzi: il tag del torneo (OM-XXXX) se l'hai organizzato su OriginsMeta, il link di un Mazzo torneo oppure «Incolla il codice del gioco (OTCG2…)»." },
           { text: "Durante la partita: + e − per il punteggio, «Mazzo in campo» per il mazzo che si gioca, e un clic su una carta della lista in anteprima segna una copia giocata. A fine partita premi «Nuova partita (rimetti tutte le copie)»." },
           { text: "Sponsor, se vuoi: in «Sponsor» accendi «Mostra lo spazio sponsor» e carica il logo (612 × 204 px) o il bannerino (652 × 244 px)." },
         ],

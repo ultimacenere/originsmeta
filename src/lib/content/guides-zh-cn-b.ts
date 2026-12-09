@@ -146,7 +146,7 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 
 ## 接下来
 
-- [卡组页面](/zh-cn/decks/community/healing-healsing-9411)有带法力曲线和关键词图表的卡表、作者笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可以粘贴到 Origins 中的卡组代码（KGBLDC……）。
+- [卡组页面](/zh-cn/decks/community/healing-healsing-9411)有带法力曲线和关键词图表的卡表、作者笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可以粘贴到 Origins 中的卡组代码（OTCG2……）。
 - [对局、关键互动和需要避免的失误](/zh-cn/guides/healing-healsing-matchups)是本攻略的第二部分。
 - 卡牌数值为 2026年9月21日试玩版补丁的数值，于 9月22日在游戏中核对，并包含 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Spellbook 现在费用为 4，且它加入的法术不会再是 Spellbook；2026年10月27日（抢先体验）的 0.8 补丁说明没有提到任何卡牌改动。这份卡表中的 Scarecrow、Van Helsing's Tools 和其他卡牌在 0.6.2 和 0.6.3 中有过改动，且自 9月21日起 Wooden Stake 也可以选择满生命值的角色为目标：平衡历史见各卡牌页面。
 `,

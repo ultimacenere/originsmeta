@@ -321,7 +321,7 @@ En el playtest cerrado, según los jugadores del foro de Steam el 14 de septiemb
 ## Dónde jugar a la clasificatoria {#antes-del-festival}
 
 - **Origins TCG** es gratuito en [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/), en Acceso anticipado desde el 27 de octubre de 2026, y la clasificatoria está dentro. La demo ya no existe: se puede desinstalar, porque el progreso pasó a la nueva versión.
-- Para preparar mazos: el [deck builder](/es/deck-builder) y [todos los mazos de Origins TCG](/es/decks) publicados por la comunidad, cada uno con el código del juego (KGBLDC…) para pegarlo en Origins. Las [13 Legendarias](/es/guides/origins-tcg-legendaries) que los lideran se describen una por una en nuestra guía.
+- Para preparar mazos: el [deck builder](/es/deck-builder) y [todos los mazos de Origins TCG](/es/decks) publicados por la comunidad, cada uno con el código del juego (OTCG2…) para pegarlo en Origins. Las [13 Legendarias](/es/guides/origins-tcg-legendaries) que los lideran se describen una por una en nuestra guía.
 - Para los torneos en Conquest, como la Crimson Cup, que se jugó con tres mazos: [cómo construir los tres mazos](/es/guides/origins-tcg-conquest).
 
 ## Qué hará OriginsMeta con la clasificatoria {#originsmeta}
@@ -404,7 +404,7 @@ Si Koin cuenta de otra forma, por ejemplo copia por copia, los números cambian:
 ## Construye los tres mazos en el deck builder {#deck-builder}
 
 1. Abre el [deck builder](/es/deck-builder) y cambia de "Un solo mazo" a **"Torneo (3 mazos)"**.
-2. Los mazos A, B y C tienen cada uno su pestaña. Constrúyelos con las cartas disponibles o pega un código del juego (KGBLDC…) en **Importar**: la importación solo cambia el mazo en el que estás.
+2. Los mazos A, B y C tienen cada uno su pestaña. Constrúyelos con las cartas disponibles o pega un código del juego (OTCG2…) en **Importar**: la importación solo cambia el mazo en el que estás.
 3. Desde la página de cualquier mazo de la comunidad, **"Abrir en el deck builder"** carga esa lista en el mazo activo y deja los otros dos como estaban: una forma rápida de probar pares de mazos publicados.
 4. El recuadro **"Comprobación de Conquest"** muestra, para cada par, cuántas cartas únicas son distintas: en verde con ✓ a partir del mínimo y en rojo con ✗ por debajo. Al pasar el cursor por un número aparecen las cartas en común. El mínimo es 8, el valor de la Crimson Cup, y puedes cambiarlo (Big Bob's Playtest Battle pedía 9). La comprobación también avisa si dos mazos tienen la misma Legendaria.
 5. Cuando los tres mazos son válidos y lo bastante distintos, el recuadro dice **OK ✓**. Copia cada mazo con "Copiar código del juego" y pégalo en Origins.
@@ -558,7 +558,7 @@ Esta lista recoge las 44 ubicaciones que hemos registrado hasta ahora. Todavía 
       },
       {
         q: "¿Cómo pruebo el mazo?",
-        a: "Abre la página del mazo en OriginsMeta y usa “Abrir en el deck builder”, o “Copiar código del juego” para pegar el código (KGBLDC…) en Origins.",
+        a: "Abre la página del mazo en OriginsMeta y usa “Abrir en el deck builder”, o “Copiar código del juego” para pegar el código (OTCG2…) en Origins.",
       },
     ],
     body: `
@@ -724,7 +724,7 @@ La página del mazo enumera tres: **ninguna eliminación de área**, **Dark Omen
 
 ## Adónde ir ahora
 
-- La [página del mazo](/es/decks/community/king-of-value-trade-fd14) tiene la lista completa con los gráficos, las notas del autor, “Abrir en el deck builder” y el código del juego (KGBLDC…).
+- La [página del mazo](/es/decks/community/king-of-value-trade-fd14) tiene la lista completa con los gráficos, las notas del autor, “Abrir en el deck builder” y el código del juego (OTCG2…).
 - Las estadísticas de las cartas son las del [parche 0.7 del 29 de septiembre de 2026](/es/news/patch-0-7), que subió el coste de Bagheera a dos de maná y el de Spellbook a cuatro; los hechizos que añade Spellbook ya no pueden ser Spellbook.
 `,
   },
@@ -747,7 +747,7 @@ La página del mazo enumera tres: **ninguna eliminación de área**, **Dark Omen
       },
       {
         q: "¿Cómo pruebo el mazo?",
-        a: "Abre la página del mazo en OriginsMeta y usa “Abrir en el deck builder”, o copia el código del juego (KGBLDC…) en Origins.",
+        a: "Abre la página del mazo en OriginsMeta y usa “Abrir en el deck builder”, o copia el código del juego (OTCG2…) en Origins.",
       },
     ],
     body: `
@@ -916,7 +916,7 @@ Son dos, según la ficha del mazo: **Mind Palace es muy importante para no queda
 
 ## Adónde ir ahora
 
-- La [ficha del mazo](/es/decks/community/the-trick-or-treat-legion-72c4) tiene la lista con los gráficos, las notas del autor, “Abrir en el deck builder” y el código del juego (KGBLDC…).
+- La [ficha del mazo](/es/decks/community/the-trick-or-treat-legion-72c4) tiene la lista con los gráficos, las notas del autor, “Abrir en el deck builder” y el código del juego (OTCG2…).
 - Las estadísticas de las cartas son las del [parche 0.7 del 29 de septiembre de 2026](/es/news/patch-0-7), que subió el coste de Bagheera de uno a dos de maná y el de Mind Palace de dos a tres.
 `,
   },
@@ -939,7 +939,7 @@ Son dos, según la ficha del mazo: **Mind Palace es muy importante para no queda
       },
       {
         q: "¿Cómo pruebo el mazo?",
-        a: "Abre la ficha del mazo en OriginsMeta y pulsa “Abrir en el deck builder”, o “Copiar código del juego” para pegar el código del juego (KGBLDC…) en Origins. El deck builder comprueba la regla de 1 Legendaria + 12 cartas × 2.",
+        a: "Abre la ficha del mazo en OriginsMeta y pulsa “Abrir en el deck builder”, o “Copiar código del juego” para pegar el código del juego (OTCG2…) en Origins. El deck builder comprueba la regla de 1 Legendaria + 12 cartas × 2.",
       },
     ],
     body: `
@@ -997,7 +997,7 @@ La ficha del mazo es clara sobre el principal punto débil: "salirse de la curva
 
 ## Adónde ir ahora
 
-- La [ficha del mazo](/es/decks/community/3-pigs-mid-range-6311) tiene la lista con los gráficos de curva de maná, sagas y palabras clave, las notas del autor, el botón “Abrir en el deck builder” para el [deck builder](/es/deck-builder) y el código del juego (KGBLDC…) para pegar en Origins.
+- La [ficha del mazo](/es/decks/community/3-pigs-mid-range-6311) tiene la lista con los gráficos de curva de maná, sagas y palabras clave, las notas del autor, el botón “Abrir en el deck builder” para el [deck builder](/es/deck-builder) y el código del juego (OTCG2…) para pegar en Origins.
 - [Matchups, interacciones clave y Conquest](/es/guides/three-pigs-midrange-matchups) es la segunda parte de esta guía.
 - Las estadísticas de las cartas son las del parche del 21 de septiembre de 2026, comprobadas en el juego el 22 de septiembre, con los cambios del [parche 0.7](/es/news/patch-0-7) del 29 de septiembre de 2026: Bagheera ahora cuesta dos de maná y Mind Palace, tres. Varias cartas de esta lista se retocaron en los parches 0.6.2 y 0.6.3, y el 21 de septiembre Frog Prince dejó de borrar las mejoras que ya tenía: consulta el historial de cambios de equilibrio en la ficha de cada carta.
 `,
@@ -1143,7 +1143,7 @@ Conserva **Ali Baba, Baby Bear, Scarecrow, Van Helsing y Spellbook**. Contra maz
 
 ## Adónde ir ahora
 
-- La [ficha del mazo](/es/decks/community/healing-healsing-9411) tiene la lista con los gráficos de curva de maná y palabras clave, las notas del autor, el botón “Abrir en el deck builder” para el [deck builder](/es/deck-builder) y el código del juego (KGBLDC…) para pegar en Origins.
+- La [ficha del mazo](/es/decks/community/healing-healsing-9411) tiene la lista con los gráficos de curva de maná y palabras clave, las notas del autor, el botón “Abrir en el deck builder” para el [deck builder](/es/deck-builder) y el código del juego (OTCG2…) para pegar en Origins.
 - [Matchups, interacciones clave y errores que evitar](/es/guides/healing-healsing-matchups) es la segunda parte de esta guía.
 - Las estadísticas de las cartas son las del parche del 21 de septiembre de 2026, comprobadas en el juego el 22 de septiembre, con los cambios del [parche 0.7](/es/news/patch-0-7) del 29 de septiembre de 2026: Spellbook ahora cuesta cuatro de maná y los hechizos que añade ya no pueden ser Spellbook. Scarecrow, Van Helsing's Tools y otras cartas de esta lista cambiaron en los parches 0.6.2 y 0.6.3, y desde el 21 de septiembre Wooden Stake también puede elegir personajes con la Salud completa: consulta el historial de cambios de equilibrio en la ficha de cada carta.
 `,
