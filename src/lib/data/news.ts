@@ -213,7 +213,7 @@ const raw: RawNews[] = [
     slug: "originsmeta-tracker-2-0",
     image: "/media/news-tracker-2-0.webp",
     guides: ["streaming-tools", "play-the-demo"],
-    date: "2026-12-08", // giorno di uscita della 0.9
+    date: "2026-12-09", // uscita del Tracker 2.0, il giorno dopo la 0.9 (registro della partita riacceso da Koin il 9/12)
     title: n(
       "OriginsMeta Tracker 2.0 arrives with Origins TCG 0.9: every card of the match, live and on Twitch",
       "OriginsMeta Tracker 2.0 esce con Origins TCG 0.9: ogni carta della partita, dal vivo e su Twitch",

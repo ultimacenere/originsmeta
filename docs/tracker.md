@@ -1090,7 +1090,7 @@ Conseguenza voluta: se l'app parte con la partita già all'ultimo round e vede s
 Le partite finte già sul sito si tolgono a mano (`scripts/tracker-fix-match.mjs`). Per vedere quale schermata veniva letta
 come stendardo servirebbe una sessione con `npm run frames` e il gioco in alt-tab.
 
-## Tracker V2.0 (2.0.0) per la versione 0.9 del gioco (17/11–02/12/2026, da pubblicare)
+## Tracker V2.0 (2.0.0) per la versione 0.9 del gioco (17/11–02/12/2026, pubblicato il 09/12/2026)
 
 Nome deciso da Pierluigi il 17/11: «Tracker V2.0», versione 2.0.0 (tag delle release `analytics-v2.0.0`, sulla scia di
 `analytics-v0.5.4`). Branch `claude/tracker-v2-release` (dal lavoro di `claude/tracker-v2` e
@@ -1103,7 +1103,8 @@ nostre scritte da zero.
 un `.jsonl` per partita) e lo stato dello schermo per gli overlay (`state.json`), se `CompanionFiles.ini` nella sua
 cartella dei dati li accende. L'app scrive quel file (sezioni `[MatchLog]` e `[StreamOverlay]`, il resto non si tocca;
 `tracker/src/main/companionFiles.ts`), acceso di default e spegnibile da Setup → «File del gioco (v0.9)»; lo stato acceso o
-spento lo legge dalle righe di `Player.log`. Il gioco non viene mai modificato.
+spento lo legge dalle righe di `Player.log` e, se mancano (build 402 della 0.9, 09/12), dalle ore dei file:
+`companionStatusIn`/`companionFromFiles`. Il gioco non viene mai modificato.
 
 | Pezzo | Dove |
 | --- | --- |
@@ -1115,7 +1116,8 @@ spento lo legge dalle righe di `Player.log`. Il gioco non viene mai modificato.
 
 Il nome dell'avversario nel registro è un codice di 16 caratteri: non si legge. I bot si riconoscono dalla coda
 (Practice, Boss, Tutorial), non dal nome. Con il registro attivo lo scanner dello schermo va in pausa («Match log on»
-in `Player.log`); con il gioco prima della 0.9, o con i file spenti, tutto come nella 0.5.x, compresa la correzione delle
+in `Player.log` oppure, dalla build 402 che quella riga non la scrive più, `MatchLog/latest.json` scritto dopo la fine
+della sessione precedente del gioco, cioè dopo l'ora di `Player-prev.log`); con il gioco prima della 0.9, o con i file spenti, tutto come nella 0.5.x, compresa la correzione delle
 partite finte del 29/11. Schermo e statistiche 0.8 saltano le partite che il registro ha già portato (`nearLog`).
 
 **Carta dell'anteprima.** Dal 24/11 i render di `cdn.origins-tcg.com` sono la carta da collezione (cornice bianca, testo
@@ -1180,3 +1182,15 @@ app 2.0.0, workflow della release. Niente va su main prima dell'uscita.
 5. **Dopo**: KB §1 e §10, messaggio a Pierluigi con l'esito. Restano a lui: la versione nuova dell'estensione Twitch nella
    console di Twitch (zip come nel README di `twitch-extension/`) e la copia di riserva dello zip su Vercel Blob
    (`TRACKER_MIRROR_URL`).
+
+**Com'è andata (09/12/2026).** La 0.9 è uscita su Steam l'8/12 alle 23:50 italiane (build 27229551, nel gioco 0.9.0 build
+402) con registro e stato spenti; Koin (Scorpio) li ha accesi da remoto la mattina del 9/12. Prova sulla partita vera di
+Pierluigi delle 8:26 (classificata, resa al sesto round, 98 eventi dello schema 2): `v09-smoke.ts` `"ok": true`, partita
+pronta per il sito (sconfitta, classificata, 6 round, 14 giocate), mazzo di 13 carte (la voce `Tower` del mazzo si salta),
+luoghi con nome e testo, `state.json` fuori partita (`match: null`) letto. Una sola differenza dalla build 400: `Player.log`
+non scrive più «Match log on», quindi l'app ripiega sulle ore dei file (`companionStatusIn`, test in
+`companionFiles.test.ts`); senza, lo scanner non andava in pausa e l'app diceva «nessuna riga». La Leggendaria avversaria
+c'è solo se l'avversario la gioca: la prova lo controlla solo in quel caso. La partita di allenamento con il controllo
+dello schermo non è stata giocata (bastava la partita vera di Pierluigi; il gioco sul suo PC non si apre senza chiedere).
+I codici del mazzo nell'app restano KGBLDC finché il lavoro sui codici OTCG2 (branch `claude/quizzical-stonebraker-d5b8f4`,
+con la migrazione del controllo in `schema.sql`) non arriva su main: poi una 2.0.1.

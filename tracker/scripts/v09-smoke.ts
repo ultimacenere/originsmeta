@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "../src/main/companionFiles";
+import { companionStatus, companionStatusIn, gameDataDirs, readPlayerLogTail, writeCompanion } from "../src/main/companionFiles";
 import { PRODUCTS } from "../src/main/paths";
 import { matchLogQueue, readMatchLog, splitLines, trackedFromLog } from "../../src/lib/tracker/matchlog";
 import { readStreamDoc } from "../../src/lib/tracker/streamState";
@@ -51,10 +51,12 @@ if (!dir) {
 } else {
   if (args.includes("--write")) report.companionWritten = writeCompanion(dir, true);
   report.companionFile = fs.existsSync(path.join(dir, "CompanionFiles.ini"));
-  const status = companionStatus(readPlayerLogTail(dir));
-  report.playerLog = status;
-  if (status.matchLog !== "on") problems.push(`registro della partita: ${status.matchLog ?? "nessuna riga in Player.log"}`);
-  if (status.streamOverlay !== "on") problems.push(`stato per l'overlay: ${status.streamOverlay ?? "nessuna riga in Player.log"}`);
+  // Player.log della build 402 non ha più le righe "Match log on": l'app ripiega sulle ore dei file (companionStatusIn)
+  report.playerLog = companionStatus(readPlayerLogTail(dir));
+  const status = companionStatusIn(dir);
+  report.companionStatus = status;
+  if (status.matchLog !== "on") problems.push(`registro della partita: ${status.matchLog ?? "né righe in Player.log né file scritti in questa sessione"}`);
+  if (status.streamOverlay !== "on") problems.push(`stato per l'overlay: ${status.streamOverlay ?? "né righe in Player.log né file scritti in questa sessione"}`);
 
   // l'ultima partita del registro
   const logDir = path.join(dir, "MatchLog");
@@ -91,7 +93,9 @@ if (!dir) {
     if (summary.deckCards !== 13) problems.push(`mazzo dal registro: ${summary.deckCards} carte invece di 13`);
     if (mine === 0) problems.push("nessuna mia giocata letta dal registro");
     if (theirs === 0) problems.push("nessuna giocata dell'avversario letta dal registro");
-    if (!s.oppLegendary) problems.push("Leggendaria dell'avversario non letta");
+    // la Leggendaria avversaria si conosce solo se l'avversario la gioca: una partita finita prima (resa) non la ha
+    const oppPlayedLegendary = events.some((e) => (e.t === "place" || e.t === "reveal") && e.seat !== 0 && /_MC(_|$)/.test(String((e.card as { key?: unknown } | undefined)?.key ?? "")));
+    if (oppPlayedLegendary && !s.oppLegendary) problems.push("Leggendaria dell'avversario giocata ma non letta");
     const tracked = await trackedFromLog(s, "smoke-test");
     report.trackedForSite = tracked ? { result: tracked.result, queue: tracked.queue, turns: tracked.turns, plays: tracked.plays?.length ?? 0 } : null;
     // allenamento, boss, tutorial e amichevoli non si registrano: lì null è giusto

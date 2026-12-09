@@ -88,7 +88,7 @@ import { MatchLogWatcher } from "./matchLogWatcher";
 import { scanFromLog } from "../shared/fromMatchLog";
 import { StreamStateWatcher } from "./streamStateWatcher";
 import { withLocationText } from "../../../src/lib/tracker/streamState";
-import { companionStatus, gameDataDirs, readPlayerLogTail, writeCompanion } from "./companionFiles";
+import { companionStatusIn, gameDataDirs, writeCompanion } from "./companionFiles";
 import { PRODUCTS } from "./paths";
 
 const HIDDEN = process.argv.includes("--hidden");
@@ -531,7 +531,7 @@ function syncScanner() {
 /** Che cosa dice il gioco dei suoi file (Player.log): "on", "off" o null (0.8, o spenti da Koin). */
 function companionView() {
   for (const d of companionDirs()) {
-    const st = companionStatus(readPlayerLogTail(d));
+    const st = companionStatusIn(d);
     if (st.matchLog || st.streamOverlay) return { on: companionOnPref, ...st };
   }
   return { on: companionOnPref, matchLog: null, streamOverlay: null };

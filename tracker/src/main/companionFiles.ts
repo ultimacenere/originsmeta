@@ -78,6 +78,35 @@ export function companionStatus(playerLog: string): { matchLog: CompanionState; 
   return { matchLog: last("MatchLogRecorder", "Match log"), streamOverlay: last("StreamOverlayFeed", "Stream overlay feed") };
 }
 
+/**
+ * Riserva quando Player.log tace (09/12/2026): la build 402 della 0.9 scrive registro e stato senza la riga
+ * "[MatchLogRecorder] Match log on" in Player.log (partita vera di Pierluigi delle 8:26, Player.log della stessa sessione
+ * senza la riga). Un file scritto dopo la fine della sessione precedente del gioco (l'ora di Player-prev.log, che il
+ * gioco crea rinominando il Player.log vecchio all'avvio) è stato scritto in questa sessione: quindi è acceso. Senza
+ * Player-prev.log (primo avvio) basta che il file ci sia. Tempi in millisecondi, null = file assente.
+ */
+export function companionFromFiles(t: { prevLog: number | null; matchLog: number | null; streamState: number | null }): {
+  matchLog: CompanionState;
+  streamOverlay: CompanionState;
+} {
+  const on = (at: number | null): CompanionState => (at !== null && (t.prevLog === null || at > t.prevLog) ? "on" : null);
+  return { matchLog: on(t.matchLog), streamOverlay: on(t.streamState) };
+}
+
+/** Lo stato dei due file: le righe di Player.log se ci sono, altrimenti la riserva dalle ore dei file. */
+export function companionStatusIn(dir: string): { matchLog: CompanionState; streamOverlay: CompanionState } {
+  const st = companionStatus(readPlayerLogTail(dir));
+  if (st.matchLog || st.streamOverlay) return st;
+  const at = (...p: string[]) => {
+    try {
+      return fs.statSync(path.join(dir, ...p)).mtimeMs;
+    } catch {
+      return null;
+    }
+  };
+  return companionFromFiles({ prevLog: at("Player-prev.log"), matchLog: at("MatchLog", "latest.json"), streamState: at("StreamOverlay", "state.json") });
+}
+
 /* ---------- file system (processo principale) ---------- */
 
 /**

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { companionOn, companionStatus, withCompanion } from "./companionFiles";
+import { companionFromFiles, companionOn, companionStatus, withCompanion } from "./companionFiles";
 
 describe("CompanionFiles.ini", () => {
   test("file nuovo: le due sezioni accese", () => {
@@ -43,5 +43,20 @@ describe("stato da Player.log", () => {
     ].join("\n");
     assert.deepEqual(companionStatus(log), { matchLog: "on", streamOverlay: "off" });
     assert.deepEqual(companionStatus("niente"), { matchLog: null, streamOverlay: null });
+  });
+});
+
+describe("riserva dalle ore dei file (build 402, 09/12/2026)", () => {
+  test("file scritti dopo la sessione precedente: accesi", () => {
+    // partita vera di Pierluigi: Player-prev.log alle 2:05, registro alle 8:26, stato alle 8:29 (ora italiana)
+    const t = { prevLog: Date.parse("2026-12-09T01:05:00Z"), matchLog: Date.parse("2026-12-09T07:26:57Z"), streamState: Date.parse("2026-12-09T07:29:12Z") };
+    assert.deepEqual(companionFromFiles(t), { matchLog: "on", streamOverlay: "on" });
+  });
+  test("file di una sessione vecchia o assenti: null", () => {
+    const prev = Date.parse("2026-12-09T10:00:00Z");
+    assert.deepEqual(companionFromFiles({ prevLog: prev, matchLog: prev - 1000, streamState: null }), { matchLog: null, streamOverlay: null });
+  });
+  test("primo avvio senza Player-prev.log: basta il file", () => {
+    assert.deepEqual(companionFromFiles({ prevLog: null, matchLog: 1, streamState: null }), { matchLog: "on", streamOverlay: null });
   });
 });
