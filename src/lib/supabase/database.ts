@@ -162,6 +162,38 @@ export type MarketItemRow = {
   first_seen: string;
   last_seen: string;
 };
+/** Avvisi di prezzo del Mercato (blocco AVVISI DI PREZZO, 09/12/2026): ognuno legge e scrive solo i suoi. */
+export type MarketAlertRow = {
+  id: number;
+  user_id: string;
+  game: "origins" | "standin";
+  scope: "item" | "card";
+  hash_name: string;
+  slug: string;
+  card: string | null;
+  name: string;
+  source: "steam" | "shop" | "any";
+  kind: "abs" | "pct";
+  threshold: number;
+  direction: "up" | "down" | "both";
+  currency: "EUR" | "USD";
+  baseline: number | null;
+  baseline_at: string | null;
+  cooldown_minutes: number;
+  lang: string;
+  active: boolean;
+  last_fired_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+/** Colonne che l'utente scrive (grant per colonna): user_id lo mette il database, last_fired_at solo market_alert_fire. */
+export type MarketAlertInsert = Pick<MarketAlertRow, "game" | "scope" | "hash_name" | "slug" | "card" | "name" | "source" | "kind" | "threshold" | "direction" | "currency" | "baseline" | "baseline_at" | "cooldown_minutes" | "lang"> & { active?: boolean };
+export type MarketAlertUpdate = Partial<Pick<MarketAlertRow, "source" | "kind" | "threshold" | "direction" | "currency" | "baseline" | "baseline_at" | "cooldown_minutes" | "lang" | "active">>;
+export type MarketAlertEventRow = { id: number; alert_id: number | null; notification_id: number | null; source: "steam" | "shop"; price: number; baseline: number; currency: "EUR" | "USD"; created_at: string };
+/** Indirizzi push (blocco AVVISI DI PREZZO): il client legge le colonne senza chiavi e cancella; si registrano con market_push_subscribe. */
+export type PushSubscriptionRow = { id: number; kind: "web" | "fcm"; endpoint: string; user_agent: string | null; created_at: string; last_ok_at: string | null };
+/** Un avviso da controllare (market_alerts_due, solo il cron). */
+export type MarketAlertDueRow = Omit<MarketAlertRow, "active" | "baseline_at" | "created_at" | "updated_at">;
 export type MarketPriceRow = { source: string; hash_name: string; open: number; low: number; high: number; close: number; listings: number; samples: number };
 type ReadOnly<Row> = { Row: Row; Insert: Partial<Row>; Update: Partial<Row>; Relationships: [] };
 /** Versioni di prima delle carte di un mazzo (blocco VERSIONI, 30/09/2026): solo lettura, le scrive il trigger. */
@@ -414,7 +446,7 @@ export type FollowRow = { follower: string; followed: string; created_at: string
 export type NotificationRow = {
   id: number;
   user_id: string;
-  kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement";
+  kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement" | "price_alert";
   actor_id: string;
   /** percorso interno senza lingua: /decks/community/<slug>, /guides/community/<slug>, /u/<nome utente>, /tournaments/<slug>/match/<id> */
   target: string;
@@ -630,6 +662,12 @@ export type Database = {
       market_prices_hourly: ReadOnly<MarketPriceRow & { hour: string }>;
       market_prices_daily: ReadOnly<MarketPriceRow & { day: string }>;
       market_fx: ReadOnly<{ day: string; usd_per_eur: number | string }>;
+      /** avvisi di prezzo (blocco AVVISI DI PREZZO, 09/12/2026): RLS, ognuno solo i suoi */
+      market_alerts: { Row: MarketAlertRow; Insert: MarketAlertInsert; Update: MarketAlertUpdate; Relationships: [] };
+      /** scatti degli avvisi: lettura del proprietario, li scrive solo market_alert_fire */
+      market_alert_events: { Row: MarketAlertEventRow; Insert: Record<string, never>; Update: Record<string, never>; Relationships: [] };
+      /** indirizzi push: lettura (senza chiavi) e cancellazione del proprietario */
+      push_subscriptions: { Row: PushSubscriptionRow; Insert: Record<string, never>; Update: Record<string, never>; Relationships: [] };
       /** voti alle carte da 1 a 10 (blocco VOTI ALLE CARTE, 06/10/2026): ognuno legge e scrive solo i suoi; gli aggregati da card_ratings */
       card_votes: {
         Row: CardVoteRow;
@@ -1253,6 +1291,19 @@ export type Database = {
         Args: { p_source: string };
         Returns: (Omit<MarketItemRow, "source"> & { price_24h: number | null; price_7d: number | null; price_30d: number | null; last_price: number | null; last_price_at: string | null })[];
       };
+      /* avvisi di prezzo (blocco AVVISI DI PREZZO, 09/12/2026) */
+      /** registra l'indirizzo push del browser di chi ha fatto l'accesso; restituisce l'id */
+      market_push_subscribe: { Args: { p_kind: string; p_endpoint: string; p_p256dh: string | null; p_auth: string | null; p_user_agent?: string | null }; Returns: number };
+      /** gli avvisi da controllare (solo il cron, con il segreto) */
+      market_alerts_due: { Args: { p_key: string }; Returns: MarketAlertDueRow[] };
+      /** primo riferimento di un avviso creato senza offerte; true se scritto */
+      market_alert_rebase: { Args: { p_key: string; p_alert: number; p_price: number }; Returns: boolean };
+      /** uno scatto: avviso nella busta, scatto e nuovo riferimento; null se non è scattato */
+      market_alert_fire: { Args: { p_key: string; p_alert: number; p_price: number; p_source: string }; Returns: { notification: number | null; event: number; user: string; baseline: number; lang: string } | null };
+      /** indirizzi push degli utenti (chiavi comprese), solo il cron */
+      market_push_targets: { Args: { p_key: string; p_users: string[] }; Returns: { id: number; user_id: string; kind: "web" | "fcm"; endpoint: string; p256dh: string | null; auth: string | null }[] };
+      /** esito degli invii: arrivati e scaduti (che si tolgono) */
+      market_push_result: { Args: { p_key: string; p_ok: number[]; p_gone: number[] }; Returns: undefined };
       /** partite dall'app (anon, con il token, dalla rotta /api/tracker/sync); restituisce quante aggiunte */
       tracker_submit: { Args: { p_token: string; p_matches: unknown[] }; Returns: number };
       /** scollega un proprio PC; true se c'era */

@@ -3,7 +3,7 @@ import type { Locale } from "./i18n";
 /**
  * Testi del Mercato come app a sé (09/12/2026, fase 1, decisioni di Pierluigi: il tracker resta su /<lingua>/market ma
  * con una barra sua, accesso libero, filtri nell'indirizzo, selettore delle fonti "Steam / OmniMeta Shop / Entrambi",
- * avvisi di prezzo "in arrivo"). Tutte e otto le lingue del sito; `en` è il tipo di riferimento, nessun import a runtime
+ * avvisi di prezzo, dal 09/12/2026 la pagina "I miei avvisi" con i testi in marketAlertLabels.ts). Tutte e otto le lingue del sito; `en` è il tipo di riferimento, nessun import a runtime
  * (marketApp.test.ts controlla chiavi e segnaposto uguali e lo spazio insecabile del francese prima di : ; ? !).
  * I nomi di rarità e tipo delle carte vengono dal dizionario del sito (`dict.common`), quelli dei tipi di oggetto da
  * marketLabels.ts (`board.kinds`).
@@ -15,8 +15,6 @@ const en = {
     nav: "Market sections",
     board: "Board",
     alerts: "My alerts",
-    soon: "coming soon",
-    alertsText: "Price alerts are coming soon: you will only need to sign in to OriginsMeta, with Discord or email.",
     demo: "Engine test",
   },
   source: {
@@ -82,8 +80,6 @@ const it: MarketAppLabels = {
     nav: "Sezioni del Mercato",
     board: "Tabellone",
     alerts: "I miei avvisi",
-    soon: "in arrivo",
-    alertsText: "Gli avvisi di prezzo arrivano presto: basterà l'accesso a OriginsMeta, con Discord o con l'email.",
     demo: "Prova del motore",
   },
   source: {
@@ -147,8 +143,6 @@ const es: MarketAppLabels = {
     nav: "Secciones del Mercado",
     board: "Tablero",
     alerts: "Mis alertas",
-    soon: "muy pronto",
-    alertsText: "Las alertas de precio llegan muy pronto: solo tendrás que iniciar sesión en OriginsMeta, con Discord o con tu correo.",
     demo: "Prueba del motor",
   },
   source: {
@@ -212,8 +206,6 @@ const fr: MarketAppLabels = {
     nav: "Sections du Marché",
     board: "Tableau",
     alerts: "Mes alertes",
-    soon: "bientôt",
-    alertsText: "Les alertes de prix arrivent bientôt : il suffira de se connecter à OriginsMeta, avec Discord ou par e-mail.",
     demo: "Test du moteur",
   },
   source: {
@@ -277,8 +269,6 @@ const pt: MarketAppLabels = {
     nav: "Seções do Mercado",
     board: "Painel",
     alerts: "Meus alertas",
-    soon: "em breve",
-    alertsText: "Os alertas de preço chegam em breve: basta entrar no OriginsMeta, com o Discord ou com o e-mail.",
     demo: "Teste do motor",
   },
   source: {
@@ -342,8 +332,6 @@ const de: MarketAppLabels = {
     nav: "Bereiche des Markts",
     board: "Übersicht",
     alerts: "Meine Alarme",
-    soon: "bald",
-    alertsText: "Preisalarme kommen bald: Du musst dich nur bei OriginsMeta anmelden, mit Discord oder per E-Mail.",
     demo: "Test der Engine",
   },
   source: {
@@ -407,8 +395,6 @@ const ru: MarketAppLabels = {
     nav: "Разделы рынка",
     board: "Витрина",
     alerts: "Мои оповещения",
-    soon: "скоро",
-    alertsText: "Оповещения о ценах скоро появятся: достаточно будет войти в OriginsMeta через Discord или по почте.",
     demo: "Проверка движка",
   },
   source: {
@@ -472,8 +458,6 @@ const zhCn: MarketAppLabels = {
     nav: "市场栏目",
     board: "行情板",
     alerts: "我的提醒",
-    soon: "即将推出",
-    alertsText: "价格提醒即将推出：只需用 Discord 或邮箱登录 OriginsMeta 即可。",
     demo: "引擎测试",
   },
   source: {

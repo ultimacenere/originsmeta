@@ -28,6 +28,7 @@ import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { useMounted } from "@/lib/useMounted";
 import { CurrencySwitch, MarketMoney, ShopMoney, useMarketCurrency } from "./currency";
 import { Change } from "./Change";
+import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
 import "./market.css";
 
@@ -102,6 +103,7 @@ export function Showcase({
   base,
   cardBase,
   wide = false,
+  alerts,
 }: {
   items: MarketEntry[];
   /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
@@ -120,6 +122,8 @@ export function Showcase({
   cardBase: string;
   /** immagini larghe (le skin della controfigura CS2) invece che in formato carta */
   wide?: boolean;
+  /** "Crea avviso" sotto i pezzi (09/12/2026): pagina "I miei avvisi", testi, controfigura o no */
+  alerts?: { href: string; label: string; aria: string; demo: boolean };
 }) {
   const l = labels.showcase;
   const fl = labels.app.filters;
@@ -435,6 +439,7 @@ export function Showcase({
                     {labels.app.source.shopLink} <span aria-hidden="true">↗</span>
                   </a>
                 ) : null}
+                {alerts ? <AlertButton variant="link" alertsHref={alerts.href} slug={lead.slug} demo={alerts.demo} name={[lead.title, ...lead.tags].join(" · ")} label={alerts.label} aria={alerts.aria} /> : null}
               </div>
             );
           })}

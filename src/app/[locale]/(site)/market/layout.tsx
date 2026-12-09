@@ -13,7 +13,7 @@ export default async function MarketLayout({ children, params }: { children: Rea
   const l = marketAppLabels[locale];
   return (
     <>
-      <MarketAppBar labels={{ app: l.app, source: l.source }} board={href(locale, "/market")} demo={href(locale, "/market/demo")} />
+      <MarketAppBar labels={{ app: l.app, source: l.source }} board={href(locale, "/market")} demo={href(locale, "/market/demo")} alerts={href(locale, "/market/alerts")} />
       {children}
     </>
   );

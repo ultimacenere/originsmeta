@@ -165,4 +165,121 @@ JSON `{ "error": "<codice>", "message": "<testo>" }`, tenuto in cache un minuto:
   `{ price, listings, inStock, url, at }`, nuovo campo `best`, `source.used` comprende `"shop"`. Nessun cambio di
   versione (campi nuovi). I prezzi veri arrivano quando l'endpoint dello Shop (`/api/public/prices`, repo
   omnimeta-shop, branch `claude/public-prices`) è in produzione: prima lo Shop risponde 404 e si vede Steam.
-- Fase 3, avvisi di prezzo: rotte con l'accesso a OriginsMeta (Supabase), fuori da questa API pubblica.
+- Fase 3, avvisi di prezzo (09/12/2026, fatta): rotte con l'accesso a OriginsMeta, qui sotto.
+
+# Avvisi di prezzo (fase 3, 09/12/2026)
+
+Rotte personali: ognuno vede e cambia solo i suoi avvisi (policy RLS del blocco `09/12/2026: AVVISI DI PREZZO` di
+`supabase/schema.sql`). Logica e forme in `src/lib/market/alerts.ts` (`ApiAlert`, `parseAlertInput`,
+`parseAlertPatch`, `evaluateAlert`); parti comuni delle rotte in `src/lib/market/alertsServer.ts`.
+
+- **Accesso dall'app** (Android o altro client): `Authorization: Bearer <access token di Supabase>`, il token della
+  sessione di Supabase Auth dello stesso progetto del sito (accesso con Discord o email, come su originsmeta.com). Il
+  server lo verifica con `getClaims` e lo passa al database. Token scaduto o sbagliato: `401 unauthorized`; l'app
+  rinnova il token con il refresh token e riprova.
+- **Accesso dal sito**: la sessione nei cookie. Le richieste che cambiano qualcosa (`POST`, `PATCH`, `DELETE`) devono
+  arrivare dallo stesso sito (header `Origin`) e con `Content-Type: application/json`, altrimenti `403 forbidden`.
+- Mai in cache (`Cache-Control: private, no-store`), nessun CORS: l'app chiama direttamente, i browser solo dal sito.
+- Errori come l'API pubblica: `{ "error": "<codice>", "message": "<testo>" }`. Codici: `400` con il nome del campo
+  sbagliato (`slug`, `threshold`, `source`…) o `invalid_body`, `401 unauthorized`, `403 forbidden`,
+  `404 not_found`, `409 too_many` (al massimo 50 avvisi per account), `502 db`/`upstream`, `503 unavailable`
+  (database senza il blocco AVVISI DI PREZZO, o account non attivi).
+
+## Come scatta un avviso
+
+Un avviso guarda un pezzo (`scope: "item"`) o il pezzo più economico della stessa carta (`scope: "card"`) su una fonte
+(`steam`, `shop` o `any` = la più bassa delle due). Alla creazione il prezzo di adesso diventa il **riferimento**
+(`baseline`; senza offerte resta `null` e il primo prezzo letto lo diventa, senza scatto). Il cron
+`/api/cron/market-alerts` (ogni 10 minuti) confronta il prezzo di adesso con il riferimento: se la differenza arriva
+alla soglia (`kind: "pct"` in percento, `kind: "abs"` in centesimi della valuta dell'avviso) nel verso scelto
+(`down`, `up`, `both`) e la pausa dall'ultimo scatto (`cooldownMinutes`) è passata, l'avviso scatta: notifica
+`price_alert` nella busta del sito, notifica push ai browser iscritti, e il prezzo di adesso diventa il nuovo
+riferimento.
+
+## GET /api/market/alerts
+
+```json
+{ "version": 1, "max": 50, "count": 1, "alerts": [ApiAlert] }
+```
+
+`ApiAlert`:
+
+| campo | tipo | note |
+| --- | --- | --- |
+| `id` | number | |
+| `game` | `"origins"` \| `"standin"` | `standin` = controfigura (/market/demo) |
+| `scope` | `"item"` \| `"card"` | |
+| `slug`, `hashName`, `name` | string | il pezzo (per `card`, quello da cui è stato creato) |
+| `card` | string \| null | slug della carta |
+| `source` | `"steam"` \| `"shop"` \| `"any"` | |
+| `kind` | `"pct"` \| `"abs"` | |
+| `threshold` | number | percento (0,5–1000, due decimali) o centesimi interi (1–100000000) |
+| `direction` | `"down"` \| `"up"` \| `"both"` | |
+| `currency` | `"EUR"` \| `"USD"` | valuta di soglia, riferimento e prezzi |
+| `cooldownMinutes` | number | 60–10080 (il sito offre 60, 360, 1440, 10080) |
+| `lang` | string | lingua dei testi delle notifiche (`en`, `it`, `es`, `fr`, `pt`, `de`, `ru`, `zh-cn`) |
+| `active` | boolean | `false` = in pausa |
+| `baseline`, `baselineAt` | number \| null, string \| null | riferimento in centesimi e quando |
+| `lastFiredAt`, `createdAt` | string \| null, string | |
+| `current`, `currentSource` | number \| null, `"steam"` \| `"shop"` \| null | prezzo di adesso sulla fonte dell'avviso |
+| `change` | number \| null | variazione di adesso dal riferimento, percento con un decimale |
+| `path` | string | scheda del pezzo senza lingua (`/market/<slug>`) |
+
+## POST /api/market/alerts
+
+Corpo JSON; solo `slug` e `threshold` sono obbligatori:
+
+```json
+{ "slug": "dracula-alpha-unique", "game": "origins", "scope": "item", "source": "any", "kind": "pct",
+  "threshold": 10, "direction": "both", "currency": "EUR", "cooldownMinutes": 360, "lang": "it" }
+```
+
+Valori di partenza: `game: "origins"`, `scope: "item"`, `source: "any"`, `kind: "pct"`, `direction: "both"`,
+`cooldownMinutes: 360`, `lang: "en"`, `currency` quella della lingua (USD per en, pt, ru, zh-cn; EUR per le altre).
+Risposta `201` `{ "version": 1, "alert": ApiAlert }`.
+
+## PATCH /api/market/alerts/{id}
+
+Solo i campi da cambiare: `source`, `kind` (con `threshold`), `threshold`, `direction`, `currency`,
+`cooldownMinutes`, `lang`, `active`, `rebase` (`true` = il riferimento riparte dal prezzo di adesso; succede da solo
+cambiando `source` o `currency`). Pezzo, carta e scope non si cambiano: si cancella e si crea un avviso nuovo.
+Risposta `{ "version": 1, "alert": ApiAlert }` (`current` è letto solo quando il riferimento riparte).
+
+## DELETE /api/market/alerts/{id}
+
+Risposta `{ "version": 1, "deleted": <id> }`; `404` se l'avviso non c'è o è di un altro.
+
+## Notifiche push: /api/market/push-subscriptions
+
+- `GET` (pubblica, cache 5 minuti): `{ "version": 1, "webPush": { "enabled": true, "publicKey": "<VAPID>" }, "fcm": { "enabled": false } }`.
+  `publicKey` è l'`applicationServerKey` di `PushManager.subscribe`.
+- `POST` (con accesso): il risultato di `PushSubscription.toJSON()`, più `userAgent` facoltativo:
+  `{ "endpoint": "https://fcm.googleapis.com/fcm/send/…", "keys": { "p256dh": "…", "auth": "…" } }`. Risposta `201`
+  `{ "version": 1, "id": <id> }`. Solo i servizi push dei browser (Firebase, Mozilla, Windows, Apple) in https; al
+  massimo 10 indirizzi per account (i più vecchi si tolgono); un indirizzo già usato da un altro account passa a chi lo
+  registra adesso. `503 push_off` se il sito non ha le chiavi VAPID.
+- `DELETE` (con accesso): `{ "endpoint": "…" }`, risposta `{ "version": 1, "deleted": <quanti> }`.
+
+Il contenuto delle push (cifrato, RFC 8291) è JSON `{ "title", "body", "url", "tag" }` nella lingua dell'avviso; sul
+sito lo mostra `public/sw-market.js`. Un indirizzo che il servizio push dà per scaduto (404/410) si toglie da solo.
+
+**App Android (FCM), più avanti**: la tabella `push_subscriptions` ha già `kind = 'fcm'` (token di Firebase al posto
+dell'endpoint, senza chiavi), ma l'API oggi accetta solo `kind: "web"` e `fcm.enabled` è `false`: servono il progetto
+Firebase e le sue credenziali di servizio. Allora `POST` accetterà `{ "kind": "fcm", "token": "…" }` e il cron
+manderà le notifiche anche a FCM (canale da aggiungere in `src/app/api/cron/market-alerts/route.ts`, accanto a Web
+Push). Lo stesso per l'email (Resend), quando ci sarà l'account.
+
+## Cron e variabili d'ambiente
+
+- `/api/cron/market-alerts` (vercel.json, `*/10 * * * *`): `Authorization: Bearer <CRON_SECRET>`, come
+  `/api/cron/live`; le funzioni del database partono solo con il segreto giusto (`notify_key_ok`). Risponde
+  `{ ok, checked, fired, rebased, failed, push, pushed, gone }`; `skipped: "no_schema"` prima della migrazione.
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (solo server, su Vercel): chiavi P-256 in base64url (65
+  byte la pubblica, 32 la privata) e un contatto `mailto:` o `https:`. Senza, gli avvisi arrivano solo nella busta del
+  sito (`push: "off"`) e la pagina dice che le notifiche del browser non sono ancora attive. Si generano una volta con:
+
+  ```sh
+  node -e "const c=require('crypto');const k=c.generateKeyPairSync('ec',{namedCurve:'prime256v1'});const j=k.privateKey.export({format:'jwk'});console.log('VAPID_PUBLIC_KEY='+Buffer.from(k.publicKey.export({format:'der',type:'spki'})).subarray(-65).toString('base64url'));console.log('VAPID_PRIVATE_KEY='+j.d)"
+  ```
+
+  Cambiare le chiavi invalida tutte le iscrizioni dei browser (si riattivano dalla pagina "I miei avvisi").

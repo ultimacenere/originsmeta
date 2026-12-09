@@ -21,15 +21,18 @@ import type { InboxStatus } from "./messages";
  *   - `tournament_announcement` (19/11/2026, blocco ANNUNCI DEI TORNEI): l'organizzatore o un arbitro di un torneo a cui
  *     sei iscritto (anche in lista d'attesa) ha pubblicato un annuncio; lo scrive `tournament_announcement_post`, chi
  *     l'ha "causato" è chi ha scritto; porta alla bacheca della scheda del torneo (`/tournaments/<slug>#announcements`).
+ *   - `price_alert` (09/12/2026, blocco AVVISI DI PREZZO): un tuo avviso di prezzo del Mercato è scattato; lo scrive
+ *     `market_alert_fire` dal cron /api/cron/market-alerts, chi l'ha "causato" sei tu; porta alla scheda del pezzo
+ *     (`/market/<slug>`, `/market/demo/<slug>` per la controfigura). Prezzo e riferimento in market_alert_events.
  * Ogni avviso porta a un percorso interno senza lingua (`target`): la scheda del mazzo, la guida
  * (`/guides/community/<slug>`), il fumetto (`/news/comics/<slug>`), la pagina /u di chi è in diretta. Il sito lo ricontrolla (`isSafeTarget`) prima di farne
  * un link. Il database verifica che il mazzo o la guida esistano, siano pubblicati e siano dell'autore dell'avviso.
  */
 
-export const NOTIFICATION_KINDS = ["deck_published", "live", "guide_published", "comic_published", "deck_set_published", "match_ready", "deck_comment", "comment_reply", "tournament_announcement"] as const;
+export const NOTIFICATION_KINDS = ["deck_published", "live", "guide_published", "comic_published", "deck_set_published", "match_ready", "deck_comment", "comment_reply", "tournament_announcement", "price_alert"] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 /** I tipi che partono da chi pubblica (RPC `notify_followers`); la diretta parte dal cron (`notify_live`), la partita pronta dal tabellone, i commenti da `deck_comment_add`, gli annunci da `tournament_announcement_post`. */
-export type PublishKind = Exclude<NotificationKind, "live" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement">;
+export type PublishKind = Exclude<NotificationKind, "live" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement" | "price_alert">;
 
 /** Gli avvisi dei commenti (22/10/2026): portano alla sezione dei commenti della scheda. */
 export const COMMENT_KINDS: readonly NotificationKind[] = ["deck_comment", "comment_reply"];
@@ -65,6 +68,15 @@ const COMIC_TARGET = /^\/news\/comics\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const MATCH_TARGET = /^\/tournaments\/[a-z0-9-]{1,90}\/match\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** La scheda di un torneo (19/11/2026, avviso `tournament_announcement`), come la scrive tournament_announcement_post. */
 const TOURNAMENT_TARGET = /^\/tournaments\/([a-z0-9-]{1,90})$/;
+/** La scheda di un pezzo del Mercato (09/12/2026, avviso `price_alert`), come la scrive market_alert_fire (slug fino a 120). */
+const MARKET_TARGET = /^\/market\/(demo\/)?([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+
+/** Gioco e slug del pezzo di un avviso `price_alert`, altrimenti null. */
+export function marketTargetOf(target: string): { game: "origins" | "standin"; slug: string } | null {
+  const m = MARKET_TARGET.exec(target);
+  if (!m || m[2].length > 120) return null;
+  return { game: m[1] ? "standin" : "origins", slug: m[2] };
+}
 
 function isGuideTarget(target: string): boolean {
   const slug = GUIDE_TARGET.exec(target)?.[1];
@@ -78,7 +90,7 @@ function isComicTarget(target: string): boolean {
 
 /** Il percorso di un avviso è uno di quelli che il sito sa aprire: scheda di un mazzo, guida della community, fumetto, pagina /u, stanza partita, scheda di un torneo. */
 export function isSafeTarget(target: unknown): target is string {
-  return typeof target === "string" && target.length <= 160 && (DECK_TARGET.test(target) || DECK_SET_TARGET.test(target) || isGuideTarget(target) || isComicTarget(target) || PROFILE_TARGET.test(target) || MATCH_TARGET.test(target) || TOURNAMENT_TARGET.test(target));
+  return typeof target === "string" && target.length <= 160 && (DECK_TARGET.test(target) || DECK_SET_TARGET.test(target) || isGuideTarget(target) || isComicTarget(target) || PROFILE_TARGET.test(target) || MATCH_TARGET.test(target) || TOURNAMENT_TARGET.test(target) || marketTargetOf(target) !== null);
 }
 
 /** Lo slug del torneo di un avviso `tournament_announcement` (per leggerne il nome), altrimenti null. */

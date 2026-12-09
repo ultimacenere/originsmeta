@@ -282,6 +282,16 @@
 .mkt-shop-link:focus-visible {
   color: var(--color-chalk);
 }
+/* "Crea avviso" sotto i pezzi del tabellone (09/12/2026, avvisi di prezzo): più discreto del link allo Shop */
+.mkt-shop-link.mkt-alert-link {
+  color: var(--color-pale-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mkt-shop-link.mkt-alert-link:hover,
+.mkt-shop-link.mkt-alert-link:focus-visible {
+  color: var(--color-mint);
+}
 .mkt-prices {
   display: grid;
   gap: 0.4rem;

@@ -12068,3 +12068,307 @@ revoke all on function public.tournament_set_paid(uuid, uuid, boolean) from publ
 grant execute on function public.tournament_set_paid(uuid, uuid, boolean) to authenticated;
 
 comment on table public.tournament_payments is 'Quote d''iscrizione segnate a mano dallo staff del torneo (02/12/2026): il pagamento va direttamente all''organizzatore, OriginsMeta non incassa.';
+
+-- =====================================================================================================
+-- ===== 09/12/2026: AVVISI DI PREZZO =====
+-- =====================================================================================================
+-- 09/12/2026 — AVVISI DI PREZZO DEL MERCATO (fase 3 del Mercato come app a sé; decisioni di Pierluigi del 09/12/2026:
+--   l'accesso è quello di OriginsMeta, Supabase Auth con Discord o email, e serve solo per creare avvisi; notifiche nel sito
+--   (tabella notifications) e Web Push del browser adesso; email (Resend) e push Android (Firebase FCM) in un secondo
+--   momento, quando Pierluigi aprirà gli account: push_subscriptions accetta già `kind = 'fcm'`).
+--
+--   market_alerts        gli avvisi di un utente: un pezzo del Mercato (hash_name di Steam, slug della sua scheda) o, con
+--                        scope 'card', il pezzo più economico di quella carta; fonte del prezzo (steam, shop = OmniMeta
+--                        Shop, any = la più bassa delle due); soglia in centesimi della valuta (`kind = 'abs'`) o in
+--                        percento (`kind = 'pct'`); verso (up, down, both); prezzo di riferimento (`baseline`, nella valuta
+--                        dell'avviso: quello alla creazione o all'ultimo scatto) con la sua data; pausa fra due scatti
+--                        (`cooldown_minutes`, 1 ora - 7 giorni); lingua dei testi della notifica push. Ognuno legge, crea,
+--                        cambia e cancella SOLO i suoi (RLS, grant per colonna): `user_id` lo mette il database
+--                        (auth.uid()), `last_fired_at` lo scrive solo market_alert_fire. Al massimo 50 a testa
+--                        (MARKET_ALERT_MAX in src/lib/market/alerts.ts, trigger guard_market_alert).
+--   market_alert_events  gli scatti (prezzo, riferimento, fonte, valuta), letti dal proprietario per il testo dell'avviso
+--                        nella busta; li scrive solo market_alert_fire. Si cancellano con l'avviso nella busta (90 giorni).
+--   push_subscriptions   dove mandare le notifiche push di un utente: `web` (Web Push: endpoint https del servizio push del
+--                        browser, chiavi p256dh e auth) e, più avanti, `fcm` (token di Firebase per l'app Android). Il
+--                        proprietario le legge e le cancella; si registrano con market_push_subscribe (lo stesso browser
+--                        passa a chi ha fatto l'accesso per ultimo), al massimo 10 a testa (le più recenti).
+--
+--   Il controllo lo fa la rotta /api/cron/market-alerts (cron di Vercel ogni 10 minuti, CRON_SECRET): legge gli avvisi da
+--   controllare (market_alerts_due), confronta il prezzo di adesso con il riferimento (evaluateAlert, regole pure con test
+--   in src/lib/market/alerts.ts: lo Shop non sta nel database, quindi il confronto lo fa il server) e per ogni scatto
+--   chiama market_alert_fire, che ricontrolla attivo e pausa, scrive l'avviso nella busta (tipo `price_alert`, chi l'ha
+--   "causato" è l'utente stesso, porta alla scheda del pezzo), lo scatto e il nuovo riferimento. Poi manda le push agli
+--   indirizzi di market_push_targets e toglie quelli che il servizio push dà per scaduti (market_push_result). Tutte e
+--   quattro girano per anon (il cron non ha una sessione) e partono solo con il segreto giusto (notify_key_ok).
+--
+--   Nessuna grant né revoke su public.profiles. Idempotente (create … if not exists, create or replace, drop … if exists).
+-- =====================================================================================================
+
+create table if not exists public.market_alerts (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  game text not null default 'origins' check (game in ('origins', 'standin')),
+  scope text not null default 'item' check (scope in ('item', 'card')),
+  -- il pezzo scelto (anche con scope 'card': è la scheda a cui porta l'avviso)
+  hash_name text not null check (char_length(hash_name) between 1 and 300),
+  slug text not null check (char_length(slug) between 1 and 120 and slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  card text check (card is null or (char_length(card) between 1 and 120 and card ~ '^[a-z0-9]+(-[a-z0-9]+)*$')),
+  name text not null check (char_length(name) between 1 and 300),
+  source text not null default 'any' check (source in ('steam', 'shop', 'any')),
+  kind text not null check (kind in ('abs', 'pct')),
+  threshold numeric(12, 2) not null,
+  direction text not null default 'both' check (direction in ('up', 'down', 'both')),
+  currency text not null default 'EUR' check (currency in ('EUR', 'USD')),
+  baseline integer check (baseline is null or baseline between 0 and 100000000),
+  baseline_at timestamptz,
+  cooldown_minutes integer not null default 360 check (cooldown_minutes between 60 and 10080),
+  lang text not null default 'en' check (lang in ('en', 'it', 'es', 'fr', 'pt', 'de', 'ru', 'zh-cn')),
+  active boolean not null default true,
+  last_fired_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint market_alerts_threshold_check check (
+    (kind = 'pct' and threshold between 0.5 and 1000)
+    or (kind = 'abs' and threshold between 1 and 100000000 and threshold = trunc(threshold))
+  ),
+  constraint market_alerts_card_scope check (scope = 'item' or card is not null)
+);
+create index if not exists market_alerts_user_idx on public.market_alerts (user_id, created_at desc);
+create index if not exists market_alerts_active_idx on public.market_alerts (id) where active;
+comment on table public.market_alerts is 'Avvisi di prezzo del Mercato (09/12/2026): ognuno legge e scrive solo i suoi (al massimo 50); il cron /api/cron/market-alerts li controlla con market_alerts_due e market_alert_fire.';
+
+create table if not exists public.market_alert_events (
+  id bigint generated always as identity primary key,
+  alert_id bigint references public.market_alerts(id) on delete set null,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  notification_id bigint references public.notifications(id) on delete cascade,
+  -- la fonte del prezzo che ha fatto scattare l'avviso (con 'any', la più bassa)
+  source text not null check (source in ('steam', 'shop')),
+  price integer not null check (price between 0 and 100000000),
+  baseline integer not null check (baseline between 0 and 100000000),
+  currency text not null check (currency in ('EUR', 'USD')),
+  created_at timestamptz not null default now()
+);
+create index if not exists market_alert_events_user_idx on public.market_alert_events (user_id, created_at desc);
+create index if not exists market_alert_events_notification_idx on public.market_alert_events (notification_id);
+create index if not exists market_alert_events_created_idx on public.market_alert_events (created_at);
+comment on table public.market_alert_events is 'Scatti degli avvisi di prezzo (09/12/2026): prezzo, riferimento e fonte, per il testo dell''avviso nella busta. Li scrive solo market_alert_fire, li legge il proprietario. 90 giorni.';
+
+create table if not exists public.push_subscriptions (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  -- 'web' = Web Push del browser (adesso), 'fcm' = token di Firebase Cloud Messaging per l'app Android (più avanti)
+  kind text not null default 'web' check (kind in ('web', 'fcm')),
+  endpoint text not null unique check (char_length(endpoint) between 8 and 1000),
+  p256dh text check (p256dh is null or (char_length(p256dh) between 40 and 200 and p256dh ~ '^[A-Za-z0-9_-]+$')),
+  auth text check (auth is null or (char_length(auth) between 8 and 100 and auth ~ '^[A-Za-z0-9_-]+$')),
+  user_agent text check (user_agent is null or char_length(user_agent) <= 300),
+  created_at timestamptz not null default now(),
+  last_ok_at timestamptz,
+  constraint push_subscriptions_web_keys check (kind <> 'web' or (endpoint ~ '^https://' and p256dh is not null and auth is not null))
+);
+create index if not exists push_subscriptions_user_idx on public.push_subscriptions (user_id, created_at desc);
+comment on table public.push_subscriptions is 'Indirizzi delle notifiche push (09/12/2026): Web Push dei browser e, più avanti, token FCM dell''app Android. Il proprietario le legge e le cancella; si registrano con market_push_subscribe; le usa il cron degli avvisi di prezzo.';
+
+-- Creazione e modifica: al massimo 50 avvisi a testa (lock per persona: due creazioni insieme non passano il tetto), la
+-- data di creazione e l'ultimo scatto li decide il database, la data di modifica la scrive il trigger.
+create or replace function public.guard_market_alert()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  n integer;
+begin
+  if tg_op = 'INSERT' then
+    new.created_at := now();
+    new.updated_at := now();
+    new.last_fired_at := null;
+    perform pg_advisory_xact_lock(hashtext('om_market_alert:' || new.user_id::text));
+    select count(*) into n from public.market_alerts a where a.user_id = new.user_id;
+    if n >= 50 then raise exception 'too_many'; end if;
+  else
+    new.user_id := old.user_id;
+    new.created_at := old.created_at;
+    new.updated_at := now();
+  end if;
+  return new;
+end $$;
+revoke all on function public.guard_market_alert() from public, anon, authenticated;
+drop trigger if exists market_alerts_guard on public.market_alerts;
+create trigger market_alerts_guard before insert or update on public.market_alerts
+  for each row execute function public.guard_market_alert();
+
+alter table public.market_alerts enable row level security;
+alter table public.market_alert_events enable row level security;
+alter table public.push_subscriptions enable row level security;
+
+drop policy if exists "market alerts read own" on public.market_alerts;
+create policy "market alerts read own" on public.market_alerts for select to authenticated
+  using (user_id = (select auth.uid()));
+drop policy if exists "market alerts insert own" on public.market_alerts;
+create policy "market alerts insert own" on public.market_alerts for insert to authenticated
+  with check (user_id = (select auth.uid()));
+drop policy if exists "market alerts update own" on public.market_alerts;
+create policy "market alerts update own" on public.market_alerts for update to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+drop policy if exists "market alerts delete own" on public.market_alerts;
+create policy "market alerts delete own" on public.market_alerts for delete to authenticated
+  using (user_id = (select auth.uid()));
+
+drop policy if exists "market alert events read own" on public.market_alert_events;
+create policy "market alert events read own" on public.market_alert_events for select to authenticated
+  using (user_id = (select auth.uid()));
+drop policy if exists "market alert events no direct write" on public.market_alert_events;
+create policy "market alert events no direct write" on public.market_alert_events as restrictive for insert to anon, authenticated with check (false);
+
+drop policy if exists "push subscriptions read own" on public.push_subscriptions;
+create policy "push subscriptions read own" on public.push_subscriptions for select to authenticated
+  using (user_id = (select auth.uid()));
+drop policy if exists "push subscriptions delete own" on public.push_subscriptions;
+create policy "push subscriptions delete own" on public.push_subscriptions for delete to authenticated
+  using (user_id = (select auth.uid()));
+drop policy if exists "push subscriptions no direct insert" on public.push_subscriptions;
+create policy "push subscriptions no direct insert" on public.push_subscriptions as restrictive for insert to anon, authenticated with check (false);
+
+revoke all on public.market_alerts, public.market_alert_events, public.push_subscriptions from anon, authenticated;
+grant select (id, user_id, game, scope, hash_name, slug, card, name, source, kind, threshold, direction, currency, baseline, baseline_at, cooldown_minutes, lang, active, last_fired_at, created_at, updated_at) on public.market_alerts to authenticated;
+grant insert (game, scope, hash_name, slug, card, name, source, kind, threshold, direction, currency, baseline, baseline_at, cooldown_minutes, lang, active) on public.market_alerts to authenticated;
+grant update (source, kind, threshold, direction, currency, baseline, baseline_at, cooldown_minutes, lang, active) on public.market_alerts to authenticated;
+grant delete on public.market_alerts to authenticated;
+grant select (id, alert_id, notification_id, source, price, baseline, currency, created_at) on public.market_alert_events to authenticated;
+-- le chiavi del browser (p256dh, auth) non tornano al client: le legge solo il cron
+grant select (id, kind, endpoint, user_agent, created_at, last_ok_at) on public.push_subscriptions to authenticated;
+grant delete on public.push_subscriptions to authenticated;
+
+-- Il tipo di avviso nuovo (elenco uguale a NOTIFICATION_KINDS in src/lib/community/notifications.ts).
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check check (kind in ('deck_published', 'live', 'guide_published', 'comic_published', 'deck_set_published', 'match_ready', 'deck_comment', 'comment_reply', 'tournament_announcement', 'price_alert')) not valid;
+alter table public.notification_events drop constraint if exists notification_events_kind_check;
+alter table public.notification_events add constraint notification_events_kind_check check (kind in ('deck_published', 'live', 'guide_published', 'comic_published', 'deck_set_published', 'match_ready', 'deck_comment', 'comment_reply', 'tournament_announcement', 'price_alert')) not valid;
+
+-- Registra (o aggiorna) l'indirizzo push del browser o, più avanti, il token FCM dell'app di chi ha fatto l'accesso. Lo
+-- stesso indirizzo registrato da un altro account (browser condiviso, cambio di account) passa a chi chiama: le notifiche
+-- arrivano a chi usa il browser adesso. Al massimo 10 a testa: oltre, si tolgono le più vecchie. Restituisce l'id.
+-- Errori: not_logged_in, invalid.
+create or replace function public.market_push_subscribe(p_kind text, p_endpoint text, p_p256dh text, p_auth text, p_user_agent text default null)
+returns bigint language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  me uuid := auth.uid();
+  v_id bigint;
+begin
+  if me is null then raise exception 'not_logged_in'; end if;
+  if p_kind is null or p_kind not in ('web', 'fcm') or p_endpoint is null then raise exception 'invalid'; end if;
+  perform pg_advisory_xact_lock(hashtext('om_push:' || me::text));
+  delete from public.push_subscriptions s where s.endpoint = p_endpoint and s.user_id <> me;
+  begin
+    insert into public.push_subscriptions as s (user_id, kind, endpoint, p256dh, auth, user_agent)
+    values (me, p_kind, p_endpoint, nullif(p_p256dh, ''), nullif(p_auth, ''), left(nullif(btrim(coalesce(p_user_agent, '')), ''), 300))
+    on conflict (endpoint) do update set kind = excluded.kind, p256dh = excluded.p256dh, auth = excluded.auth, user_agent = excluded.user_agent
+    returning s.id into v_id;
+  exception when check_violation then
+    raise exception 'invalid';
+  end;
+  delete from public.push_subscriptions s
+   where s.user_id = me and s.id in (select x.id from public.push_subscriptions x where x.user_id = me order by x.created_at desc, x.id desc offset 10);
+  return v_id;
+end $$;
+revoke all on function public.market_push_subscribe(text, text, text, text, text) from public, anon;
+grant execute on function public.market_push_subscribe(text, text, text, text, text) to authenticated;
+
+-- Gli avvisi da controllare adesso (attivi e fuori dalla pausa dall'ultimo scatto), per il cron con il segreto.
+create or replace function public.market_alerts_due(p_key text)
+returns table (id bigint, user_id uuid, game text, scope text, hash_name text, slug text, card text, name text, source text,
+               kind text, threshold numeric, direction text, currency text, baseline integer, cooldown_minutes integer,
+               lang text, last_fired_at timestamptz)
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  return query
+    select a.id, a.user_id, a.game, a.scope, a.hash_name, a.slug, a.card, a.name, a.source, a.kind, a.threshold, a.direction,
+           a.currency, a.baseline, a.cooldown_minutes, a.lang, a.last_fired_at
+      from public.market_alerts a
+     where a.active and (a.last_fired_at is null or a.last_fired_at <= now() - make_interval(mins => a.cooldown_minutes))
+     order by a.id
+     limit 5000;
+end $$;
+revoke all on function public.market_alerts_due(text) from public;
+grant execute on function public.market_alerts_due(text) to anon, authenticated;
+
+-- Il primo prezzo di un avviso creato quando il pezzo non aveva offerte (riferimento vuoto): diventa il riferimento,
+-- senza scatto. true se l'ha scritto.
+create or replace function public.market_alert_rebase(p_key text, p_alert bigint, p_price integer)
+returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_price is null or p_price < 0 or p_price > 100000000 then raise exception 'invalid'; end if;
+  update public.market_alerts set baseline = p_price, baseline_at = now() where id = p_alert and active and baseline is null;
+  return found;
+end $$;
+revoke all on function public.market_alert_rebase(text, bigint, integer) from public;
+grant execute on function public.market_alert_rebase(text, bigint, integer) to anon, authenticated;
+
+-- Uno scatto deciso dal cron (evaluateAlert): ricontrolla che l'avviso sia attivo, abbia un riferimento e sia fuori dalla
+-- pausa (lock della riga: due giri insieme non scattano due volte), scrive l'avviso nella busta (`price_alert`, verso la
+-- scheda del pezzo), lo scatto e il nuovo riferimento (`p_price`, nella valuta dell'avviso). Restituisce
+-- {notification, event, user, baseline (quello di prima), lang} o null se non è scattato.
+create or replace function public.market_alert_fire(p_key text, p_alert bigint, p_price integer, p_source text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  a public.market_alerts%rowtype;
+  v_now timestamptz := now();
+  v_target text;
+  v_nid bigint;
+  v_eid bigint;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_price is null or p_price < 0 or p_price > 100000000 or p_source is null or p_source not in ('steam', 'shop') then raise exception 'invalid'; end if;
+  select * into a from public.market_alerts where id = p_alert for update;
+  if not found or not a.active or a.baseline is null then return null; end if;
+  if a.last_fired_at is not null and a.last_fired_at > v_now - make_interval(mins => a.cooldown_minutes) then return null; end if;
+  v_target := case when a.game = 'standin' then '/market/demo/' else '/market/' end || a.slug;
+  insert into public.notifications (user_id, kind, actor_id, target, event_key)
+  values (a.user_id, 'price_alert', a.user_id, v_target, 'price:' || a.id || ':' || floor(extract(epoch from v_now))::bigint)
+  on conflict (user_id, kind, event_key) do nothing
+  returning id into v_nid;
+  insert into public.market_alert_events (alert_id, user_id, notification_id, source, price, baseline, currency)
+  values (a.id, a.user_id, v_nid, p_source, p_price, a.baseline, a.currency)
+  returning id into v_eid;
+  update public.market_alerts set baseline = p_price, baseline_at = v_now, last_fired_at = v_now where id = a.id;
+  delete from public.market_alert_events where created_at < now() - interval '90 days';
+  perform public.notifications_prune();
+  return jsonb_build_object('notification', v_nid, 'event', v_eid, 'user', a.user_id, 'baseline', a.baseline, 'lang', a.lang);
+end $$;
+revoke all on function public.market_alert_fire(text, bigint, integer, text) from public;
+grant execute on function public.market_alert_fire(text, bigint, integer, text) to anon, authenticated;
+
+-- Gli indirizzi push degli utenti con uno scatto (chiavi comprese), per il cron.
+create or replace function public.market_push_targets(p_key text, p_users uuid[])
+returns table (id bigint, user_id uuid, kind text, endpoint text, p256dh text, auth text)
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_users is null or cardinality(p_users) = 0 then return; end if;
+  return query
+    select s.id, s.user_id, s.kind, s.endpoint, s.p256dh, s.auth
+      from public.push_subscriptions s
+     where s.user_id = any (p_users)
+     order by s.user_id, s.created_at desc;
+end $$;
+revoke all on function public.market_push_targets(text, uuid[]) from public;
+grant execute on function public.market_push_targets(text, uuid[]) to anon, authenticated;
+
+-- Esito degli invii push: quando sono arrivati (`p_ok`) e quali indirizzi il servizio push dà per scaduti (404/410,
+-- `p_gone`), che si tolgono.
+create or replace function public.market_push_result(p_key text, p_ok bigint[], p_gone bigint[])
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_ok is not null and cardinality(p_ok) > 0 then
+    update public.push_subscriptions set last_ok_at = now() where id = any (p_ok);
+  end if;
+  if p_gone is not null and cardinality(p_gone) > 0 then
+    delete from public.push_subscriptions where id = any (p_gone);
+  end if;
+end $$;
+revoke all on function public.market_push_result(text, bigint[], bigint[]) from public;
+grant execute on function public.market_push_result(text, bigint[], bigint[]) to anon, authenticated;

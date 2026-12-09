@@ -12,6 +12,7 @@ import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } f
 import { marketEntries } from "@/lib/market/entries";
 import { boardFacets } from "@/lib/market/filters";
 import { marketAppLabels } from "@/lib/marketAppLabels";
+import { marketAlertLabels } from "@/lib/marketAlertLabels";
 import { marketAccess } from "@/lib/market/access";
 import { MARKET_PUBLIC } from "@/lib/community/badges";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
@@ -19,6 +20,7 @@ import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { LocalTime } from "@/components/LocalTime";
 import { PageNotes } from "@/components/PageNotes";
 import { ItemPrices } from "./ItemPrices";
+import { AlertButton } from "./AlertButton";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
@@ -224,6 +226,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             base={path}
             cardBase={href(locale, "/cards")}
             wide={demo}
+            alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />
         </div>
       ) : !demo ? (
@@ -327,6 +330,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
                 {l.story.cardPage}
               </Link>
             ) : null}
+            <AlertButton alertsHref={href(locale, "/market/alerts")} slug={item.slug} demo={demo} name={self.title} label={marketAlertLabels[locale].button.label} aria={marketAlertLabels[locale].button.aria} />
           </div>
           {shopPrices.quotes.length ? (
             <ItemPrices

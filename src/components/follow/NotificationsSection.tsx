@@ -8,6 +8,8 @@ import { fillFollowLabel, followLabels, type FollowLabels } from "@/lib/followLa
 import { Avatar } from "@/components/AccountMenu";
 import { InboxTime } from "@/components/inbox/InboxTime";
 import { MarkAllRead, MarkGoneRead, NotificationLink } from "./NotificationControls";
+import { formatMoney } from "@/lib/market/market";
+import { changeFrom, formatPct } from "@/lib/market/alerts";
 
 /**
  * Sezione "Notifiche" di /account/messages (pacchetto SEGUI, 27/09/2026): gli avvisi dei profili seguiti (mazzo
@@ -84,8 +86,19 @@ export async function NotificationsJump({ locale, supabase, userId }: { locale: 
   );
 }
 
+/** Avviso di prezzo del Mercato (09/12/2026): pezzo, variazione, prezzo di adesso e riferimento, se lo scatto si legge. */
+function priceAlertText(n: NotificationItem, L: FollowLabels["notifications"], locale: string): string {
+  const p = n.priceAlert;
+  const item = p?.name ?? n.target.split("/").pop() ?? "";
+  if (!p || p.price === null || p.baseline === null || !p.currency) return fillFollowLabel(L.priceAlertGone, { item });
+  const pct = changeFrom(p.baseline, p.price);
+  const values = { item, pct: pct === null ? "" : formatPct(pct, locale), price: formatMoney(p.price, p.currency, locale), before: formatMoney(p.baseline, p.currency, locale) };
+  return fillFollowLabel(p.price >= p.baseline ? L.priceAlertUp : L.priceAlertDown, values);
+}
+
 /** Il testo di un avviso: chi ha fatto che cosa, con il nome del mazzo o il titolo della guida quando c'è. Solo testo semplice. */
-function notificationText(n: NotificationItem, L: FollowLabels["notifications"]): string {
+function notificationText(n: NotificationItem, L: FollowLabels["notifications"], locale: string): string {
+  if (n.kind === "price_alert") return priceAlertText(n, L, locale);
   const name = n.actor ? authorName(n.actor) : L.someone;
   if (n.kind === "live") return fillFollowLabel(L.live, { name });
   if (n.kind === "match_ready") return fillFollowLabel(L.matchReady, { name });
@@ -120,9 +133,9 @@ function NotificationCard({ item: n, locale, L }: { item: NotificationItem; loca
       <span className="flex min-w-0 flex-1 basis-48 flex-col gap-1.5">
         <span className="flex flex-wrap items-center gap-2">
           {unread ? <span className="stat-pill bg-mint text-[11px] font-semibold uppercase text-ink">{L.newBadge}</span> : null}
-          <span className={`stat-pill text-[11px] font-semibold uppercase ${n.kind === "live" ? "bg-crimson-deep text-chalk" : n.kind === "match_ready" || n.kind === "tournament_announcement" ? "bg-gold text-ink" : "bg-sky text-ink"}`}>{L.kinds[n.kind]}</span>
+          <span className={`stat-pill text-[11px] font-semibold uppercase ${n.kind === "live" ? "bg-crimson-deep text-chalk" : n.kind === "match_ready" || n.kind === "tournament_announcement" ? "bg-gold text-ink" : n.kind === "price_alert" ? "bg-mint text-ink" : "bg-sky text-ink"}`}>{L.kinds[n.kind]}</span>
         </span>
-        <span className={`break-words leading-snug ${unread ? "font-bold text-pale" : "text-pale-muted"}`}>{notificationText(n, L)}</span>
+        <span className={`break-words leading-snug ${unread ? "font-bold text-pale" : "text-pale-muted"}`}>{notificationText(n, L, locale)}</span>
         <span className="font-mono text-xs text-pale-muted">
           <InboxTime iso={n.created_at} locale={locale} utcLabel={L.utcLabel} />
         </span>

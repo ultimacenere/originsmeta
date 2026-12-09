@@ -78,7 +78,7 @@
  *                         nell'elenco "Chi segui" di /account                       guide_page | account)
  *     notification_open   clic su un avviso nella sezione "Notifiche" di           kind (deck_published | live |
  *                         /account/messages (pacchetto SEGUI)                      guide_published | comic_published |
- *                                                                                 deck_set_published)
+ *                                                                                 deck_set_published | price_alert…)
  *     faq_ask             domanda all'assistente della FAQ, risposta arrivata     sources (fonti citate nella risposta)
  *   ★ steam_click         clic su un link verso Steam, tasti e link di testo      target (store | demo | news | next_fest |
  *                                                                                 community | other), placement, cta
@@ -293,7 +293,7 @@ export type EventParams = {
   message_read: { placement: "account" | "staff_area" };
   follow: { placement: "profile" | "deck_page" | "guide_page" | "comic_page" };
   unfollow: { placement: "profile" | "deck_page" | "guide_page" | "comic_page" | "account" };
-  notification_open: { kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement" };
+  notification_open: { kind: "deck_published" | "live" | "guide_published" | "comic_published" | "deck_set_published" | "match_ready" | "deck_comment" | "comment_reply" | "tournament_announcement" | "price_alert" };
   faq_ask: { sources: number };
   steam_click: { target: string; placement: string; cta: string };
   discord_click: { server: DiscordServer; placement: string; cta: string };

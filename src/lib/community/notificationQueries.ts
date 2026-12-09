@@ -8,6 +8,7 @@ import {
   deckSlugOf,
   guideSlugOf,
   isNotificationKind,
+  marketTargetOf,
   missingHeadCount,
   notificationErrorCode,
   notificationsSince,
@@ -33,7 +34,10 @@ export type NotificationActor = Profile & { id: string };
  * guida il titolo (null se la guida non è più online: riportata tra le bozze, nascosta dallo staff o eliminata).
  * `gone`: il mazzo o la guida sono stati cercati e non ci sono più (con un errore di lettura resta false).
  */
-export type NotificationItem = NotificationRow & { actor: NotificationActor | null; deckName: string | null; guideTitle: string | null; comicTitle: string | null; setName?: string | null; tournamentName?: string | null; gone: boolean };
+export type NotificationItem = NotificationRow & { actor: NotificationActor | null; deckName: string | null; guideTitle: string | null; comicTitle: string | null; setName?: string | null; tournamentName?: string | null; priceAlert?: PriceAlertDetail | null; gone: boolean };
+
+/** Avviso di prezzo del Mercato (09/12/2026): nome del pezzo e scatto (prezzo e riferimento in centesimi della valuta). */
+export type PriceAlertDetail = { name: string | null; price: number | null; baseline: number | null; currency: "EUR" | "USD" | null };
 
 export type NotificationsResult = { ok: true; data: { items: NotificationItem[]; unread: number } } | { ok: false; error: NotificationErrorCode };
 
@@ -45,6 +49,10 @@ function missing(error: { message?: string; code?: string } | null): boolean {
   if (notificationErrorCode(error) !== "unavailable") return false;
   state.missingUntil = Date.now() + MISSING_RETRY_MS;
   return true;
+}
+
+function priceDetail(e: { price: number; baseline: number; currency: "EUR" | "USD" } | undefined, name: string | undefined): PriceAlertDetail {
+  return { name: name ?? null, price: e?.price ?? null, baseline: e?.baseline ?? null, currency: e?.currency ?? null };
 }
 
 /**
@@ -100,8 +108,11 @@ export async function listNotifications(client: Db, userId: string): Promise<Not
   const setSlugs = [...new Set(rows.flatMap((r) => (setKind(r) ? [deckSetSlugOf(r.target)] : [])).filter((s): s is string => Boolean(s)))];
   // annunci dei tornei (19/11/2026): il nome del torneo dalla scheda (un torneo privato che non si vede più resta senza nome)
   const tournamentSlugs = [...new Set(rows.flatMap((r) => (r.kind === "tournament_announcement" ? [tournamentSlugOf(r.target)] : [])).filter((s): s is string => Boolean(s)))];
+  // avvisi di prezzo (09/12/2026): lo scatto (prezzo, riferimento) e il nome del pezzo; un errore lascia il testo generico
+  const priceRows = rows.filter((r) => r.kind === "price_alert");
+  const marketSlugs = [...new Set(priceRows.map((r) => marketTargetOf(r.target)?.slug).filter((s): s is string => Boolean(s)))];
   const none = Promise.resolve({ data: [], error: null });
-  const [actors, decks, guides, comics, sets, tournaments, unread] = await Promise.all([
+  const [actors, decks, guides, comics, sets, tournaments, unread, priceEvents, marketNames] = await Promise.all([
     actorIds.length ? client.from("profiles").select("id, username, display_name, avatar_url, badge").in("id", actorIds) : none,
     slugs.length ? client.from("community_decks").select("slug, name").in("slug", slugs).eq("status", "published") : none,
     // guide ancora online (revisione del 27/09/2026): prima l'avviso portava anche a una guida tornata tra le bozze
@@ -112,7 +123,11 @@ export async function listNotifications(client: Db, userId: string): Promise<Not
     setSlugs.length ? client.from("community_deck_sets").select("slug, name").in("slug", setSlugs).eq("status", "published") : none,
     tournamentSlugs.length ? client.from("tournaments").select("slug, name").in("slug", tournamentSlugs) : none,
     unreadNotificationCount(client, userId),
+    priceRows.length ? client.from("market_alert_events").select("notification_id, price, baseline, currency").in("notification_id", priceRows.map((r) => r.id)) : none,
+    marketSlugs.length ? client.from("market_items").select("slug, name").in("slug", marketSlugs) : none,
   ]);
+  const priceByNotification = new Map(((priceEvents.data ?? []) as { notification_id: number | null; price: number; baseline: number; currency: "EUR" | "USD" }[]).map((e) => [e.notification_id, e]));
+  const marketNameBySlug = new Map(((marketNames.data ?? []) as { slug: string; name: string }[]).map((m) => [m.slug, m.name]));
   // profili, nomi dei mazzi e titoli delle guide sono un di più: con un errore (anche la tabella delle guide che non c'è
   // ancora) l'avviso resta, con "un profilo che segui" e senza nome
   if (actors.error) console.error("[follows] profili degli avvisi:", actors.error.message);
@@ -140,6 +155,7 @@ export async function listNotifications(client: Db, userId: string): Promise<Not
       comicTitle: comic ? (comicTitles.get(comic) ?? null) : null,
       setName: set ? (setNames.get(set) ?? null) : null,
       tournamentName: r.kind === "tournament_announcement" ? (tournamentNames.get(tournamentSlugOf(r.target) ?? "") ?? null) : null,
+      priceAlert: r.kind === "price_alert" ? priceDetail(priceByNotification.get(r.id), marketNameBySlug.get(marketTargetOf(r.target)?.slug ?? "")) : null,
       gone: slug ? !decks.error && !names.has(slug) : guide ? !guides.error && !titles.has(guide) : comic ? !comics.error && !comicTitles.has(comic) : set ? !sets.error && !setNames.has(set) : false,
     };
   });

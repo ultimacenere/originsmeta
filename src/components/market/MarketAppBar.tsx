@@ -2,7 +2,6 @@
 
 import Link from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { PRICE_SOURCE_CHOICES, type PriceSourceChoice } from "@/lib/market/filters";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
@@ -10,17 +9,17 @@ import "./market.css";
 
 /**
  * La barra del Mercato (09/12/2026, fase 1, Pierluigi: il tracker resta su /<lingua>/market ma deve sembrare un'app a
- * sé): marchio, sezioni (Tabellone; I miei avvisi "in arrivo", che arriveranno con l'accesso a OriginsMeta in fase 3) e,
+ * sé): marchio, sezioni (Tabellone; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3) e,
  * sul tabellone, il selettore delle fonti dei prezzi "Steam / OmniMeta Shop / Entrambi", scritto nell'indirizzo
  * (`source`). Sotto l'header del sito, che resta con il footer e le pagine legali.
  */
-export function MarketAppBar({ labels, board, demo }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string }) {
+export function MarketAppBar({ labels, board, demo, alerts }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string; alerts: string }) {
   const pathname = usePathname() ?? "";
   const filters = useBoardFilters();
-  const [alertsOpen, setAlertsOpen] = useState(false);
   const inDemo = pathname === demo || pathname.startsWith(`${demo}/`);
   const home = inDemo ? demo : board;
   const onBoard = pathname === board || pathname === demo;
+  const onAlerts = pathname === alerts;
   const a = labels.app;
   const s = labels.source;
   const boardHref = filters.source !== "all" ? `${home}?source=${filters.source}` : home;
@@ -39,9 +38,9 @@ export function MarketAppBar({ labels, board, demo }: { labels: Pick<MarketAppLa
           <Link href={boardHref} className={`mkt-tab ${onBoard ? "is-on" : ""}`} aria-current={onBoard ? "page" : undefined}>
             {a.board}
           </Link>
-          <button type="button" className="mkt-tab" aria-expanded={alertsOpen} aria-controls="mkt-alerts-note" onClick={() => setAlertsOpen((o) => !o)}>
-            {a.alerts} <span className="mkt-pill">{a.soon}</span>
-          </button>
+          <Link href={alerts} prefetch={false} className={`mkt-tab ${onAlerts ? "is-on" : ""}`} aria-current={onAlerts ? "page" : undefined}>
+            {a.alerts}
+          </Link>
         </nav>
         {onBoard ? (
           <div role="group" aria-label={s.label} className="flex items-center gap-1.5 sm:ml-auto">
@@ -54,11 +53,6 @@ export function MarketAppBar({ labels, board, demo }: { labels: Pick<MarketAppLa
           </div>
         ) : null}
       </div>
-      {alertsOpen ? (
-        <p id="mkt-alerts-note" className="mx-auto max-w-7xl px-4 pb-3 text-sm text-pale sm:px-6">
-          {a.alertsText}
-        </p>
-      ) : null}
     </div>
   );
 }
