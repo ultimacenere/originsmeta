@@ -1192,5 +1192,5 @@ non scrive più «Match log on», quindi l'app ripiega sulle ore dei file (`comp
 `companionFiles.test.ts`); senza, lo scanner non andava in pausa e l'app diceva «nessuna riga». La Leggendaria avversaria
 c'è solo se l'avversario la gioca: la prova lo controlla solo in quel caso. La partita di allenamento con il controllo
 dello schermo non è stata giocata (bastava la partita vera di Pierluigi; il gioco sul suo PC non si apre senza chiedere).
-I codici del mazzo nell'app restano KGBLDC finché il lavoro sui codici OTCG2 (branch `claude/quizzical-stonebraker-d5b8f4`,
-con la migrazione del controllo in `schema.sql`) non arriva su main: poi una 2.0.1.
+I codici del mazzo escono già OTCG2: prima del tag la release ha unito main con i codici OTCG2 e la loro
+migrazione (84923125), quindi `encodeGameCode` del lettore scrive il formato della 0.9 e il database lo accetta.
