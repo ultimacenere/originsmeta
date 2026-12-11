@@ -125,6 +125,7 @@ describe("numeri delle pagine", () => {
   test("durata, mana e luoghi dalle righe del database", () => {
     const r = M.toMatchStats(
       {
+        durations: [{ turns: 5, games: 2 }, { turns: 7, games: 4 }, { turns: 9, games: 2 }],
         rounds: [{ legendary: "C1", turns: 5, games: 2, wins: 2 }, { legendary: "C1", turns: 9, games: 2, wins: 0 }, { legendary: "C2", turns: 7, games: 4, wins: 1 }],
         mana: [{ legendary: "C1", turn: 1, games: 4, mana: 4 }, { legendary: "C2", turn: 1, games: 4, mana: 8 }, { legendary: "C1", turn: 12, games: 1, mana: 5 }],
         totals: [{ games: 10, timed: 5, seconds: 1500, conceded: 2, opener_games: 10, opener_wins: 5, break_games: 8, break_wins: 6 }],
@@ -136,6 +137,7 @@ describe("numeri delle pagine", () => {
       slugOf,
       isLeg,
     );
+    assert.deepEqual(r.histogram.map((h) => [h.round, h.share]), [[5, 0.25], [7, 0.5], [9, 0.25]]);
     assert.equal(r.median, 7);
     assert.equal(r.avgRounds, 7);
     const merlin = r.lengths.find((l) => l.slug === "merlin")!;

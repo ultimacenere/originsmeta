@@ -12485,16 +12485,22 @@ returns jsonb language sql stable security definer set search_path = public, pg_
     select r.owner, r.id, r.win, r.legendary, r.opponent, d.data as d
       from r join public.tracked_match_details d on d.owner = r.owner and d.id = r.id
   ),
-  -- tutti e due i lati: la Leggendaria avversaria vince quando chi registra perde
+  -- tutti e due i lati: la Leggendaria avversaria vince quando chi registra perde. Solo le partite di cui si conoscono
+  -- tutte e due (come bothSides di snapshot.ts): chi registra vince più della metà delle sue, e contarlo da solo gonfia
   rside as (
-    select r.owner, r.legendary, r.win, r.turns from r where r.legendary is not null
+    select r.owner, r.legendary, r.win, r.turns from r where r.legendary is not null and r.opponent is not null
     union all
-    select r.owner, r.opponent, not r.win, r.turns from r where r.opponent is not null
+    select r.owner, r.opponent, not r.win, r.turns from r where r.legendary is not null and r.opponent is not null
   ),
   xside as materialized (
-    select x.owner, x.id, x.legendary, x.win, x.d, (x.d ->> 'opener')::boolean as opens from x where x.legendary is not null
+    select x.owner, x.id, x.legendary, x.win, x.d, (x.d ->> 'opener')::boolean as opens from x where x.legendary is not null and x.opponent is not null
     union all
-    select x.owner, x.id, x.opponent, not x.win, x.d, not (x.d ->> 'opener')::boolean from x where x.opponent is not null
+    select x.owner, x.id, x.opponent, not x.win, x.d, not (x.d ->> 'opener')::boolean from x where x.legendary is not null and x.opponent is not null
+  ),
+  durations as (
+    select r.turns, count(*) as games from r where r.turns between 1 and 40
+     group by r.turns
+    having public.tracker_stats_ok(count(*), count(distinct r.owner))
   ),
   rounds as (
     select s.legendary, s.turns, count(*) as games, count(*) filter (where s.win) as wins
@@ -12596,9 +12602,9 @@ returns jsonb language sql stable security definer set search_path = public, pg_
     having public.tracker_stats_ok(count(*), count(distinct l.owner))
   ),
   lside as (
-    select l.owner, l.key, l.legendary, l.win from loc l where l.legendary is not null
+    select l.owner, l.key, l.legendary, l.win from loc l where l.legendary is not null and l.opponent is not null
     union all
-    select l.owner, l.key, l.opponent, not l.win from loc l where l.opponent is not null
+    select l.owner, l.key, l.opponent, not l.win from loc l where l.legendary is not null and l.opponent is not null
   ),
   loc_legs as (
     select s.key, s.legendary, count(*) as games, count(*) filter (where s.win) as wins
@@ -12613,6 +12619,7 @@ returns jsonb language sql stable security definer set search_path = public, pg_
     having public.tracker_stats_ok(count(distinct l.id), count(distinct l.owner)) and count(distinct l.id) >= 5
   )
   select jsonb_build_object(
+    'durations', coalesce((select jsonb_agg(to_jsonb(q) order by q.turns) from durations q), '[]'::jsonb),
     'rounds', coalesce((select jsonb_agg(to_jsonb(q) order by q.legendary, q.turns) from rounds q), '[]'::jsonb),
     'mana', coalesce((select jsonb_agg(to_jsonb(q) order by q.legendary, q.turn) from mana q), '[]'::jsonb),
     'totals', coalesce((select jsonb_agg(to_jsonb(q)) from totals q), '[]'::jsonb),

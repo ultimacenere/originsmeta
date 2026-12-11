@@ -88,7 +88,9 @@ export default async function MatchPage({ params, searchParams }: { params: Loca
     brief.push(rich(L.pace, { fast: name(a.slug), a: N(a.rounds), slow: name(b.slug), b: N(b.rounds) }));
   }
 
-  const bars = stats.histogram.filter((h) => h.round < CAP).map((h) => ({ label: String(h.round), share: h.share }));
+  // i primi round, dove non finisce quasi nessuna partita, restano fuori
+  const start = stats.histogram.find((h) => h.share >= 0.005)?.round ?? 1;
+  const bars = stats.histogram.filter((h) => h.round >= start && h.round < CAP).map((h) => ({ label: String(h.round), share: h.share }));
   const tail = stats.histogram.filter((h) => h.round >= CAP).reduce((a, h) => a + h.share, 0);
   if (tail > 0) bars.push({ label: `${CAP}+`, share: tail });
   const topBar = Math.max(0.01, ...bars.map((b) => b.share));

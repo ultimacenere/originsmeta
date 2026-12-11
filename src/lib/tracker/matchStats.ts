@@ -67,9 +67,10 @@ export function toMatchStats(raw: unknown, slugOf: (key: string) => string | nul
     const slug = slugOf(s(r.legendary));
     const turns = n(r.turns);
     if (!turns) continue;
-    perRound.set(turns, (perRound.get(turns) ?? 0) + n(r.games));
     if (slug && isLegendary(slug)) bySlug.set(slug, [...(bySlug.get(slug) ?? []), { turns, games: n(r.games), wins: n(r.wins) }]);
   }
+  // quanto durano: ogni partita una volta sola
+  for (const r of rowsOf(raw, "durations")) if (n(r.turns)) perRound.set(n(r.turns), n(r.games));
   const total = [...perRound.values()].reduce((a, b) => a + b, 0);
   const histogram = [...perRound].sort((a, b) => a[0] - b[0]).map(([round, games]) => ({ round, games, share: total ? games / total : 0 }));
   let median: number | null = null;
