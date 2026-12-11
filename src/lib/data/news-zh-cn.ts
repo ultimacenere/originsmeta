@@ -14,6 +14,136 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "patch-notes-1216-phantom-cinderella": {
+    title: "Origins TCG 12月16日补丁说明：Phantom of the Opera 与 Cinderella 卡组登场，19 张卡牌改动",
+    metaTitle: "Origins TCG 12月16日补丁：21 张新卡，19 张改动",
+    description:
+      "Origins TCG 2026年12月16日补丁说明：以 Phantom of the Opera 和 Cinderella 为首的两套新卡组共 21 张卡牌即将加入游戏，另有 19 张现有卡牌迎来平衡改动，包括 Roo、Obliterate、Sandman、Dorothy、Merlin 和 Dr. Frank。",
+    summary:
+      "Koin Games 公布了 Origins TCG 下一个补丁的说明，计划于 2026年12月16日（周三）上线。两套卡组即将加入，分别由 Phantom of the Opera 和 Cinderella 领衔，共 21 张卡牌；另有 19 张现有卡牌改动：Roo、Obliterate 和 Paul Bunyan 变弱，Sandman、Dorothy 和 Merlin 变强。Christmas Clash 将在这个补丁上进行。",
+    body: `## 何时上线 {#he-shi-shang-xian}
+
+Koin Games 团队的 apix 于**北京时间 2026年12月12日 07:20**（UTC 时间 12月11日 23:20）在 Origins TCG 官方 Discord 上分三条消息发布了补丁说明。帖子写道：“The plan is to drop these on Wednesday Dec 16”，也就是说，补丁计划于 **12月16日（周三）**上线，在那之前游戏仍是 [0.9](/zh-cn/news/patch-notes-0-9) 版本。0.9 的补丁说明原本提到的是 12月15日。
+
+## Phantom of the Opera 卡组：10 张卡牌 {#phantom}
+
+两套新卡组中的第一套围绕移动展开，既包括你的移动，也包括对手的移动。Phantom of the Opera 是一张[传奇卡牌](/zh-cn/guides/origins-tcg-legendaries)，它的传奇之力是：“对战开始：将 Phantom's Mask 加入你的手牌。”
+
+| 卡牌 | 法力 | ⚔️/❤️ | 文本 |
+| --- | --- | --- | --- |
+| Phantom of the Opera | 4 | 1/7 | 展示时：所有角色向我移动一格。当友方角色移动时，我在本回合获得死触；当敌人移动时，我在本回合获得先攻。 |
+| Phantom's Mask | 1 | 法术 | 选择任意两个角色。使它们各向对方移动一格。 |
+| [Gargoyle](/zh-cn/cards/gargoyle) | 2 | 0/5 | 移动。当另一个角色进入此处时，对其造成 1 点伤害。 |
+| [Balor](/zh-cn/cards/balor) | 4 | 3/6 | 当敌人移动时，对其造成等同于我的 ⚔️ 的伤害。 |
+| Blue Knight | 5 | 4/4 | 战斗前，如果你在此处处于劣势，我获得 +2⚔️/+2❤️。 |
+| [Moriarty](/zh-cn/cards/moriarty) | 3 | 2/2 | 战斗前，如果本回合有任意角色移动过，我获得 +2⚔️/+2❤️。 |
+| [Sherlock](/zh-cn/cards/sherlock) | 4 | 2/3 | 展示时：如果本回合有敌人在此处被打出，抽 2 张牌。当一张牌进入你的手牌时，我获得 +1⚔️/+1❤️。 |
+| [Watson](/zh-cn/cards/watson) | 3 | 3/3 | 战斗后，如果本回合没有敌人在此处被打出，抽一张牌。 |
+| [Jabberwock](/zh-cn/cards/jabberwock) | 6 | 8/8 | 展示时：本回合打出的敌人移动到此处。 |
+| [Bass Reeves](/zh-cn/cards/bass-reeves) | 4 | 4/4 | 所有法术打出时费用增加 2。 |
+
+## Cinderella 卡组：11 张卡牌 {#cinderella}
+
+第二套卡组把角色移回手牌，并从中获益。Cinderella 同样是传奇卡牌：“对战开始：将一张 Glass Slipper 加入你的手牌。”
+
+| 卡牌 | 法力 | ⚔️/❤️ | 文本 |
+| --- | --- | --- | --- |
+| [Cinderella](/zh-cn/cards/cinderella) | 3 | 2/2 | 展示时：将一只 Glass Slipper 加入你的手牌。本局每有一个角色从场上被移回手牌，我便拥有 +1⚔️/+1❤️。 |
+| [Glass Slipper](/zh-cn/cards/glass-slipper) | 1 | 法术 | 将一个友方角色和其对面的敌人移回其拥有者的手牌。 |
+| [El Charro Negro](/zh-cn/cards/el-charro-negro) | 5 | 5/3 | 展示时：你永久获得 +2 法力。死亡时：你永久获得 -2 法力。 |
+| [Queen Guinevere](/zh-cn/cards/queen-guinevere) | 5 | 2/3 | 展示时：给予你所有的屏障护盾。 |
+| [Prince Charming](/zh-cn/cards/prince-charming) | 3 | 3/1 | 展示时：移除任意其他角色的能力。 |
+| [Tigger](/zh-cn/cards/tigger) | 3 | 1/3 | 战斗后，我回到你的手牌，并使我的 ⚔️ 翻倍。 |
+| [Little Miss Muffet](/zh-cn/cards/little-miss-muffet) | 2 | 1/4 | 当一个友方角色被移回你的手牌时，在其格子召唤一只 Itsy Bitsy Spider。 |
+| [Barry](/zh-cn/cards/barry) | 3 | 2/3 | 当任意其他角色在此处受到伤害后存活时，将其移回其拥有者的手牌。 |
+| [Butch Cassidy](/zh-cn/cards/butch-cassidy) | 3 | 4/4 | 当你在此处打出一个友方角色时，将我移回你的手牌。 |
+| [Buffalo Bill](/zh-cn/cards/buffalo-bill) | 3 | 3/2 | 狙击 1。当你打出一个友方角色时，我对该处的敌方屏障造成等同于我狙击数值的伤害。 |
+| [Pied Piper](/zh-cn/cards/pied-piper) | 5 | 2/2 | 展示时：从对手的卡组中召唤一个随机角色到此处，但在你这一侧。 |
+
+## 哪些是我们已经认识的 {#hui-gui}
+
+21 张卡牌中有 18 张早已收录在我们的[卡牌数据库](/zh-cn/cards)里，属于目前不在游戏中的卡牌。我们从未见过的是 Phantom of the Opera、Phantom's Mask 和 Blue Knight。与我们存档的最后版本相比，有四张回归时发生了变化：
+
+- **Gargoyle** 从 1/4 变为 0/5。
+- **Sherlock** 从 2/2 变为 2/3。
+- **Bass Reeves** 现在会提高所有法术的费用，包括你自己的。以前只影响对手的法术。
+- **Buffalo Bill** 从 5 法力 4/5 变为 3 法力 3/2，对屏障的伤害也改为等同于他的狙击数值，而不再固定为 1。
+
+## 所有平衡改动 {#suo-you-gai-dong}
+
+格式：法力 · 力量/生命。
+
+| 卡牌 | 改动前 | 改动后 | 改了什么 |
+| --- | --- | --- | --- |
+| [Ali Baba](/zh-cn/cards/ali-baba) | 3 · 2/3 | 3 · 2/2 | 生命 -1 |
+| [Bandersnatch](/zh-cn/cards/bandersnatch) | 8 · 7/7 | 7 · 7/7 | 费用减少 1 |
+| [Don Quixote](/zh-cn/cards/don-quixote) | 2 · 2/3 | 2 · 3/3 | 力量 +1 |
+| [Dorothy](/zh-cn/cards/dorothy) | 4 · 3/3 | 4 · 3/3 | 传奇之力：Twister Toss 费用减少 1 |
+| [Dr. Frank](/zh-cn/cards/dr-frank) | 5 · 2/2 | 5 · 2/2 | 获得重生 |
+| [Hare](/zh-cn/cards/hare) | 5 · 4/1 | 4 · 4/1 | 费用减少 1 |
+| [Humpty](/zh-cn/cards/humpty) | 3 · 4/1 | 2 · 2/1 | 费用减少 1，力量 -2 |
+| [Jack-in-the-Box](/zh-cn/cards/jack-in-the-box) | 2 · 2/1 | 3 · 3/1 | 费用增加 1，力量 +1 |
+| [Lady of the Lake](/zh-cn/cards/lady-of-the-lake) | 2 · 2/2 | 2 · 2/3 | 生命 +1 |
+| [Merlin](/zh-cn/cards/merlin) | 5 · 5/5 | 5 · 5/5 | 传奇之力：Merlin's Prophecy 费用减少 1 |
+| [Morgan le Fay](/zh-cn/cards/morgan-le-fay) | 2 · 1/1 | 2 · 1/2 | 生命 +1 |
+| [Obliterate](/zh-cn/cards/obliterate) | 10 · 10 点伤害 | 10 · 9 点伤害 | 伤害 -1 |
+| [Paul Bunyan](/zh-cn/cards/paul-bunyan) | 7 · 10/10 | 8 · 10/10 | 费用增加 1 |
+| [Phuong Hoang](/zh-cn/cards/phuong-hoang) | 4 · 2/3 | 3 · 2/2 | 费用减少 1，生命 -1 |
+| [Queen of the Night](/zh-cn/cards/queen-of-the-night) | 3 · 2/3 | 3 · 3/3 | 力量 +1 |
+| [Roo](/zh-cn/cards/roo) | 2 · 2/4 | 2 · 2/3 | 生命 -1 |
+| [Sandman](/zh-cn/cards/sandman) | 2 · 1/2 | 2 · 1/3 | 生命 +1，法术费用最低为 1 法力 |
+| [Shahrazad](/zh-cn/cards/shahrazad) | 2 · 1/4 | 2 · 1/5 | 生命 +1 |
+| [Toto](/zh-cn/cards/toto) | 1 · 1/1 | 1 · 2/1 | 力量 +1 |
+
+## 哪些卡牌变弱 {#xue-ruo}
+
+- **Roo**：Koin 说它是 Origins 中使用最多的卡牌，挤占了其他 2 法力角色的空间。
+- **Obliterate**：赢下的对局比 Koin 希望的要多。现在造成 9 点伤害，团队会先观察环境如何变化，再决定是否继续调整。
+- **Paul Bunyan**：胜率和使用率都比 Koin 希望的略高，因此费用变为 8。
+- **Ali Baba**：生命变为 2 后，会被 [Rain of Arrows](/zh-cn/cards/rain-of-arrows) 击杀。
+- **Humpty**：费用降低，但力量减少 2。在 Koin 看来，它一张卡就兼顾了进攻、防守和卡牌优势。
+
+## 哪些卡牌变强 {#zeng-qiang}
+
+- **2 法力角色。** Don Quixote、Lady of the Lake、Shahrazad 和 Morgan le Fay 各增加一点属性，好与 Roo 竞争。关于 Morgan，Koin 承认从 1/3 降到 1/1 是矫枉过正。
+- **Sandman** 恢复为 1/3，但它的减费不能再让法术低于 1 法力。
+- **传奇卡牌。** Dorothy 和 Merlin 的传奇之力使用费用减少 1 法力；Dr. Frank 获得重生，因为他太脆弱，难以发挥作用。
+- **法术与治疗。** Queen of the Night 变为 3/3，Koin 以此增强法术卡组，而不是撤回[对 Glinda 的改动](/zh-cn/news/balance-patch-1123-harvest-bowl)。Phuong Hoang 费用变为 3，让治疗卡组有办法应对 Obliterate。
+- **Hare 和 Bandersnatch** 费用减少 1，**Toto** 力量 +1。
+- **Jack-in-the-Box** 变为 3 法力 3/1：Koin 写道，这是对法力曲线的调整。
+
+## Christmas Clash 将在这个补丁上进行 {#christmas-clash}
+
+Christmas Clash 的第一场资格赛于**北京时间 12月18日（周五）01:00**（UTC 时间 12月17日 17:00，补丁计划上线的次日）开始。另外两场在北京时间 12月18日 09:00 和 19:00 举行，瑞士轮和八强赛在 12月19日和 20日。每位玩家携带两套没有任何重复卡牌的卡组，没有禁用环节，必须用两套卡组各赢一局。游戏中的所有卡牌都可以使用，包括新卡：Koin 早已在 Steam 上关于该赛事的帖子中说明。报名请前往 [compete.origins-tcg.com](https://compete.origins-tcg.com/)。
+
+## OriginsMeta 上的变化 {#originsmeta}
+
+- 在补丁正式上线之前，[卡牌数据库](/zh-cn/cards)、[卡组构筑器](/zh-cn/deck-builder)和 [MetaShifting](/zh-cn/metashifting) 保持 0.9 的数值。
+- 我们已收录的 18 张卡牌现在就可以在 [Theory craft](/zh-cn/theory-craft) 中试用，数值是我们掌握的最后版本：请留意有变化的那四张。
+
+## 我们还不知道的 {#hai-bu-zhi-dao}
+
+- 补丁在 16日几点上线，以及日期是否会变：Koin 称之为计划。
+- Twister Toss 和 Merlin's Prophecy 的减费是只适用于传奇之力给的那一张（King Arthur 目前就是如此），还是也适用于卡组中的同名卡牌。
+- Phantom of the Opera、Phantom's Mask 和 Blue Knight 的稀有度和阵营。
+
+来源：apix 在 Origins TCG 官方 Discord #game-announcements 频道发布的“Patch notes for the next update”（2026年12月11日，UTC 时间 23:20）；赛事信息来自 [Koin 在 Steam 上关于 Christmas Clash 的帖子](https://store.steampowered.com/news/app/4429430/view/1851095567589368)。本文发布时，Steam 上还没有这份补丁说明。`,
+    highlights: [
+      { label: "何时上线", text: "Koin 计划在 12月16日（周三）", anchor: "he-shi-shang-xian" },
+      { label: "Phantom of the Opera", text: "一张新的传奇卡牌，外加九张围绕移动的卡牌", anchor: "phantom" },
+      { label: "Cinderella", text: "一张传奇卡牌，外加十张把角色移回手牌的卡牌", anchor: "cinderella" },
+      { label: "19 张卡牌改动", text: "改动前后的完整表格", anchor: "suo-you-gai-dong" },
+      { label: "变弱", text: "Roo 2/3，Obliterate 9 点伤害，Paul Bunyan 8 法力，Ali Baba 2/2", anchor: "xue-ruo" },
+      { label: "变强", text: "Sandman 1/3，Dr. Frank 获得重生，Dorothy 和 Merlin 的传奇之力更便宜", anchor: "zeng-qiang" },
+      { label: "Christmas Clash", text: "12月17日起在这个补丁上进行，新卡可用", anchor: "christmas-clash" },
+    ],
+    faq: [
+      { q: "Origins TCG 的下一个补丁什么时候上线？", a: "Koin Games 计划于 2026年12月16日（周三）上线，即 Christmas Clash 第一场资格赛的前一天。具体时间尚未公布。" },
+      { q: "12月16日 Origins TCG 会加入哪些新卡牌？", a: "两套卡组共 21 张。Phantom of the Opera 卡组包括 Phantom of the Opera、Phantom's Mask、Gargoyle、Balor、Blue Knight、Moriarty、Sherlock、Watson、Jabberwock 和 Bass Reeves。Cinderella 卡组包括 Cinderella、Glass Slipper、El Charro Negro、Queen Guinevere、Prince Charming、Tigger、Little Miss Muffet、Barry、Butch Cassidy、Buffalo Bill 和 Pied Piper。" },
+      { q: "12月16日 Origins TCG 哪些卡牌被削弱？", a: "Roo 从 2/4 变为 2/3，Obliterate 的伤害从 10 点降为 9 点，Paul Bunyan 从 7 法力变为 8 法力，Ali Baba 从 2/3 变为 2/2。Humpty 力量减少 2，但费用从 3 法力降为 2 法力。" },
+      { q: "Christmas Clash 可以使用新卡牌吗？", a: "可以。Koin Games 允许使用游戏中的所有卡牌，包括随 12月16日补丁加入的卡牌。资格赛在 2026年12月17日和 18日举行。" },
+    ],
+  },
   "originsmeta-tracker-2-0": {
     title: "OriginsMeta Tracker 2.0 随 Origins TCG 0.9 推出：对局中的每一张牌，实时呈现，也能上 Twitch",
     metaTitle: "OriginsMeta Tracker 2.0：适配 Origins TCG 0.9",

@@ -7,6 +7,136 @@ import type { NewsCopy } from "./news-fr";
  * carte uguali a quelli del gioco (card-lore-ru.ts, docs/testi-ufficiali/ru.tsv): regole e glossario in docs/russo.md.
  */
 export const ruText: Record<string, NewsCopy> = {
+  "patch-notes-1216-phantom-cinderella": {
+    title: "Патч Origins TCG 16 декабря: колоды Phantom of the Opera и Cinderella, меняются 19 карт",
+    metaTitle: "Патч Origins TCG 16.12: 21 новая карта, 19 изменений",
+    description:
+      "Патч-ноуты Origins TCG к 16 декабря: колоды Phantom of the Opera и Cinderella, всего 21 карта, а также изменения Roo, Obliterate, Sandman и других карт.",
+    summary:
+      "Koin Games опубликовала патч-ноуты следующего обновления Origins TCG, запланированного на среду, 16 декабря 2026 года. Выходят две колоды во главе с Phantom of the Opera и Cinderella, всего 21 карта, и меняются 19 карт, которые уже есть в игре: Roo, Obliterate и Paul Bunyan становятся слабее, Sandman, Dorothy и Merlin — сильнее. На этом патче пройдёт Christmas Clash.",
+    body: `## Когда он выйдет {#kogda}
+
+apix из команды Koin Games опубликовал патч-ноуты тремя сообщениями в официальном Discord Origins TCG **12 декабря 2026 года в 02:20 по московскому времени** (11 декабря, 23:20 UTC). «The plan is to drop these on Wednesday Dec 16», говорится в посте: значит, патч запланирован на **среду, 16 декабря**, а до тех пор игра остаётся на [0.9](/ru/news/patch-notes-0-9). В патч-ноутах 0.9 называлось 15 декабря.
+
+## Колода Phantom of the Opera: 10 карт {#phantom}
+
+Первая из двух новых колод построена на перемещениях, ваших и противника. Phantom of the Opera — [легендарная карта](/ru/guides/origins-tcg-legendaries) с такой силой: «Начало партии: Добавляет Phantom's Mask в вашу руку».
+
+| Карта | Мана | ⚔️/❤️ | Текст |
+| --- | --- | --- | --- |
+| Phantom of the Opera | 4 | 1/7 | При раскрытии: ВСЕ персонажи перемещаются на одну ячейку ближе ко мне. Когда союзник перемещается, получаю Смертельное касание в этом раунде, а когда перемещается враг, получаю Первый удар в этом раунде. |
+| Phantom's Mask | 1 | заклинание | Выберите ЛЮБЫХ двух персонажей. Перемещает обоих на одну ячейку навстречу друг другу. |
+| [Gargoyle](/ru/cards/gargoyle) | 2 | 0/5 | Перемещение. Когда сюда входит другой персонаж, наношу ему 1 урон. |
+| [Balor](/ru/cards/balor) | 4 | 3/6 | Когда враг перемещается, наносит ему урон, равный моей ⚔️. |
+| Blue Knight | 5 | 4/4 | Перед боем, если вы здесь проигрываете, получаю +2⚔️/+2❤️. |
+| [Moriarty](/ru/cards/moriarty) | 3 | 2/2 | Перед боем, если в этом раунде перемещался ЛЮБОЙ персонаж, получаю +2⚔️/+2❤️. |
+| [Sherlock](/ru/cards/sherlock) | 4 | 2/3 | При раскрытии: Если в этом раунде здесь был сыгран враг, возьмите 2 карты. Когда карта попадает в вашу руку, получаю +1⚔️/+1❤️. |
+| [Watson](/ru/cards/watson) | 3 | 3/3 | После боя, если в этом раунде здесь не был сыгран враг, возьмите карту. |
+| [Jabberwock](/ru/cards/jabberwock) | 6 | 8/8 | При раскрытии: Враги, сыгранные в этом раунде, перемещаются сюда. |
+| [Bass Reeves](/ru/cards/bass-reeves) | 4 | 4/4 | ВСЕ заклинания стоят на 2 больше. |
+
+## Колода Cinderella: 11 карт {#cinderella}
+
+Вторая колода возвращает персонажей в руку и получает за это выгоду. Cinderella — тоже легендарная карта: «Начало партии: Добавляет Glass Slipper в вашу руку».
+
+| Карта | Мана | ⚔️/❤️ | Текст |
+| --- | --- | --- | --- |
+| [Cinderella](/ru/cards/cinderella) | 3 | 2/2 | При раскрытии: Добавляет Glass Slipper в вашу руку. Имею +1⚔️/+1❤️ за каждого персонажа, возвращённого из игры в руку в этой партии. |
+| [Glass Slipper](/ru/cards/glass-slipper) | 1 | заклинание | Возвращает союзника и врага напротив него в руки их владельцев. |
+| [El Charro Negro](/ru/cards/el-charro-negro) | 5 | 5/3 | При раскрытии: Вы получаете +2 маны навсегда. При смерти: Вы получаете -2 маны навсегда. |
+| [Queen Guinevere](/ru/cards/queen-guinevere) | 5 | 2/3 | При раскрытии: Даёт всем вашим барьерам Щит. |
+| [Prince Charming](/ru/cards/prince-charming) | 3 | 3/1 | При раскрытии: Убирает способности у ЛЮБОГО другого персонажа. |
+| [Tigger](/ru/cards/tigger) | 3 | 1/3 | После боя возвращаюсь в вашу руку и удваиваю свою ⚔️. |
+| [Little Miss Muffet](/ru/cards/little-miss-muffet) | 2 | 1/4 | Когда союзник возвращается в вашу руку, призывает Itsy Bitsy Spider в его ячейку. |
+| [Barry](/ru/cards/barry) | 3 | 2/3 | Когда ЛЮБОЙ другой персонаж здесь переживает урон, возвращает его в руку владельца. |
+| [Butch Cassidy](/ru/cards/butch-cassidy) | 3 | 4/4 | Когда вы играете союзника здесь, возвращаюсь в вашу руку. |
+| [Buffalo Bill](/ru/cards/buffalo-bill) | 3 | 3/2 | Меткий выстрел 1. Когда вы играете союзника, наношу барьеру противника там урон, равный моему Меткому выстрелу. |
+| [Pied Piper](/ru/cards/pied-piper) | 5 | 2/2 | При раскрытии: Призывает сюда случайного персонажа из колоды противника, но на вашей стороне. |
+
+## Какие карты мы уже знали {#vozvrashchenie}
+
+18 из 21 карты уже были в нашей [базе карт](/ru/cards) среди тех, которых нет в игре. Впервые мы видим Phantom of the Opera, Phantom's Mask и Blue Knight. По сравнению с последней версией в нашем архиве четыре карты возвращаются другими:
+
+- **Gargoyle** становится 0/5 вместо 1/4.
+- **Sherlock** становится 2/3 вместо 2/2.
+- **Bass Reeves** теперь повышает стоимость всех заклинаний, включая ваши. Раньше он действовал только на заклинания противника.
+- **Buffalo Bill** стоит 3 маны и становится 3/2 вместо 4/5 за 5 маны, а его урон барьеру зависит от Меткого выстрела, а не всегда равен 1.
+
+## Все изменения баланса {#izmeneniya}
+
+Формат: мана · Сила/Здоровье.
+
+| Карта | До | После | Что меняется |
+| --- | --- | --- | --- |
+| [Ali Baba](/ru/cards/ali-baba) | 3 · 2/3 | 3 · 2/2 | -1 к Здоровью |
+| [Bandersnatch](/ru/cards/bandersnatch) | 8 · 7/7 | 7 · 7/7 | стоит на 1 меньше |
+| [Don Quixote](/ru/cards/don-quixote) | 2 · 2/3 | 2 · 3/3 | +1 к Силе |
+| [Dorothy](/ru/cards/dorothy) | 4 · 3/3 | 4 · 3/3 | Легендарная сила: Twister Toss стоит на 1 меньше |
+| [Dr. Frank](/ru/cards/dr-frank) | 5 · 2/2 | 5 · 2/2 | получает Возрождение |
+| [Hare](/ru/cards/hare) | 5 · 4/1 | 4 · 4/1 | стоит на 1 меньше |
+| [Humpty](/ru/cards/humpty) | 3 · 4/1 | 2 · 2/1 | стоит на 1 меньше, -2 к Силе |
+| [Jack-in-the-Box](/ru/cards/jack-in-the-box) | 2 · 2/1 | 3 · 3/1 | стоит на 1 больше, +1 к Силе |
+| [Lady of the Lake](/ru/cards/lady-of-the-lake) | 2 · 2/2 | 2 · 2/3 | +1 к Здоровью |
+| [Merlin](/ru/cards/merlin) | 5 · 5/5 | 5 · 5/5 | Легендарная сила: Merlin's Prophecy стоит на 1 меньше |
+| [Morgan le Fay](/ru/cards/morgan-le-fay) | 2 · 1/1 | 2 · 1/2 | +1 к Здоровью |
+| [Obliterate](/ru/cards/obliterate) | 10 · 10 урона | 10 · 9 урона | -1 к урону |
+| [Paul Bunyan](/ru/cards/paul-bunyan) | 7 · 10/10 | 8 · 10/10 | стоит на 1 больше |
+| [Phuong Hoang](/ru/cards/phuong-hoang) | 4 · 2/3 | 3 · 2/2 | стоит на 1 меньше, -1 к Здоровью |
+| [Queen of the Night](/ru/cards/queen-of-the-night) | 3 · 2/3 | 3 · 3/3 | +1 к Силе |
+| [Roo](/ru/cards/roo) | 2 · 2/4 | 2 · 2/3 | -1 к Здоровью |
+| [Sandman](/ru/cards/sandman) | 2 · 1/2 | 2 · 1/3 | +1 к Здоровью, заклинания не дешевле 1 маны |
+| [Shahrazad](/ru/cards/shahrazad) | 2 · 1/4 | 2 · 1/5 | +1 к Здоровью |
+| [Toto](/ru/cards/toto) | 1 · 1/1 | 1 · 2/1 | +1 к Силе |
+
+## Кто становится слабее {#nerfy}
+
+- **Roo** — самая популярная карта в Origins, пишет Koin, и она почти не оставляет места другим персонажам за 2 маны.
+- **Obliterate** выигрывает больше партий, чем хотелось бы Koin. Теперь карта наносит 9 урона, а команда посмотрит, как изменится мета, прежде чем решать, нужны ли новые правки.
+- **Paul Bunyan** побеждает и встречается чуть чаще, чем хотелось бы Koin, поэтому теперь стоит 8.
+- **Ali Baba** с 2 Здоровья теперь погибает от [Rain of Arrows](/ru/cards/rain-of-arrows).
+- **Humpty** стоит меньше, но теряет 2 Силы: по мнению Koin, он давал и атаку, и защиту, и преимущество по картам сразу.
+
+## Кто становится сильнее {#baffy}
+
+- **Персонажи за 2 маны.** Don Quixote, Lady of the Lake, Shahrazad и Morgan le Fay получают по одному очку, чтобы соперничать с Roo. О Morgan разработчики пишут, что переход с 1/3 на 1/1 был чрезмерным.
+- **Sandman** снова 1/3, но его скидка больше не может опустить стоимость заклинания ниже 1 маны.
+- **Легендарные карты.** Силы Dorothy и Merlin стоят на 1 ману меньше, а Dr. Frank получает Возрождение, потому что был слишком хрупким для своей роли.
+- **Заклинания и лечение.** Queen of the Night становится 3/3: так Koin усиливает колоды на заклинаниях, не отменяя [изменение Glinda](/ru/news/balance-patch-1123-harvest-bowl). Phuong Hoang стоит 3, чтобы у колод на лечении был ответ на Obliterate.
+- **Hare и Bandersnatch** стоят на 1 меньше, а **Toto** получает +1 к Силе.
+- **Jack-in-the-Box** теперь стоит 3 маны и становится 3/1: это правка кривой маны, пишет Koin.
+
+## Christmas Clash пройдёт на этом патче {#christmas-clash}
+
+Первая квалификация Christmas Clash начинается в **четверг, 17 декабря, в 20:00 по московскому времени** (17:00 UTC), на следующий день после патча. Ещё две пройдут 18 декабря в 04:00 и 14:00 по московскому времени, а швейцарский этап и топ-8 — 19 и 20 декабря. Каждый игрок приносит две колоды без единой общей карты, банов нет, и победить нужно обеими. Разрешены все карты игры, включая новые: Koin уже писала об этом в посте Steam о турнире. Регистрация открыта на [compete.origins-tcg.com](https://compete.origins-tcg.com/).
+
+## На OriginsMeta {#originsmeta}
+
+- [База карт](/ru/cards), [конструктор колод](/ru/deck-builder) и [MetaShifting](/ru/metashifting) сохраняют значения 0.9, пока патч не вышел.
+- 18 знакомых нам карт уже можно попробовать в [Theory craft](/ru/theory-craft) с последними известными нам значениями: обратите внимание на четыре карты, которые изменились.
+
+## Чего мы пока не знаем {#chego-my-poka-ne-znaem}
+
+- В котором часу 16 декабря выйдет патч и не сдвинется ли дата: Koin называет это планом.
+- Действует ли скидка на Twister Toss и Merlin's Prophecy только на копию от легендарной силы, как уже происходит с King Arthur, или и на копии в колоде.
+- Редкость и мировоззрение Phantom of the Opera, Phantom's Mask и Blue Knight.
+
+Источники: пост apix «Patch notes for the next update» в официальном Discord Origins TCG, #game-announcements (11 декабря 2026 года, 23:20 UTC), а о турнире — [пост Koin в Steam о Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). Когда вышла эта статья, патч-ноутов в Steam ещё не было.`,
+    highlights: [
+      { label: "Когда", text: "в среду, 16 декабря, по планам Koin", anchor: "kogda" },
+      { label: "Phantom of the Opera", text: "новая легендарная карта и девять карт вокруг перемещений", anchor: "phantom" },
+      { label: "Cinderella", text: "легендарная карта и десять карт, которые возвращают персонажей в руку", anchor: "cinderella" },
+      { label: "Меняются 19 карт", text: "полная таблица: до и после", anchor: "izmeneniya" },
+      { label: "Слабее", text: "Roo 2/3, Obliterate 9 урона, Paul Bunyan за 8 маны, Ali Baba 2/2", anchor: "nerfy" },
+      { label: "Сильнее", text: "Sandman 1/3, Dr. Frank с Возрождением, силы Dorothy и Merlin дешевле", anchor: "baffy" },
+      { label: "Christmas Clash", text: "пройдёт на этом патче с 17 декабря, новые карты разрешены", anchor: "christmas-clash" },
+    ],
+    faq: [
+      { q: "Когда выйдет следующий патч Origins TCG?", a: "Koin Games планирует выпустить его в среду, 16 декабря 2026 года, за день до первой квалификации Christmas Clash. Время не объявлено." },
+      { q: "Какие новые карты появятся в Origins TCG 16 декабря?", a: "21 карта в двух колодах. В колоде Phantom of the Opera: Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock и Bass Reeves. В колоде Cinderella: Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill и Pied Piper." },
+      { q: "Какие карты Origins TCG ослабнут 16 декабря?", a: "Roo становится 2/3 вместо 2/4, Obliterate наносит 9 урона вместо 10, Paul Bunyan стоит 8 маны вместо 7, а Ali Baba становится 2/2 вместо 2/3. Humpty теряет 2 Силы, но стоит 2 маны вместо 3." },
+      { q: "Можно ли играть новыми картами на Christmas Clash?", a: "Да. Koin Games разрешает все карты игры, включая те, что выйдут с патчем 16 декабря. Квалификации пройдут 17 и 18 декабря 2026 года." },
+    ],
+  },
   "originsmeta-tracker-2-0": {
     title: "OriginsMeta Tracker 2.0 выходит вместе с Origins TCG 0.9: каждая карта партии — в реальном времени и на Twitch",
     metaTitle: "OriginsMeta Tracker 2.0 для Origins TCG 0.9",

@@ -200,6 +200,415 @@ function withTranslations(item: RawNews): NewsItem {
 
 const raw: RawNews[] = [
   {
+    // Patch notes della patch prevista per il 16/12/2026. Fonte: apix nel Discord ufficiale, #game-announcements, tre messaggi dell'11/12
+    // fra le 23:20:47 e le 23:21:22 UTC ("PATCH NOTES FOR THE NEXT UPDATE"), letti per intero il 12/12; su Steam ancora niente
+    // (ISteamNews, 12/12). Le regole e gli orari del Christmas Clash vengono dal post Steam del 07/12 (gid 1851095567589368).
+    // La patch NON è ancora nel gioco: carte, statistiche e patchOrder restano alla 0.9 finché non esce. 18 delle 21 carte erano
+    // già fra le rimosse (i testi nelle altre lingue sono quelli di card-lore, con le modifiche delle note); Phantom of the Opera,
+    // Phantom's Mask e Blue Knight sono nuove e tradotte da noi col glossario del gioco. Le battute ("The sauce") non sono copiate.
+    // Da fare all'uscita: patch in cards.ts con questa news nel campo `news`, carte attive, testi letti nel gioco.
+    // Copertina: scripts/patch-1216-image.mjs (tre carte ufficiali intere, crediti leggibili).
+    slug: "patch-notes-1216-phantom-cinderella",
+    image: "/media/news-patch-1216.webp",
+    url: "https://discord.gg/originstcg",
+    source: "press",
+    cards: ["cinderella", "gargoyle", "balor", "moriarty", "sherlock", "watson", "jabberwock", "bass-reeves", "glass-slipper", "el-charro-negro", "queen-guinevere", "prince-charming", "tigger", "little-miss-muffet", "barry", "butch-cassidy", "buffalo-bill", "pied-piper", "ali-baba", "bandersnatch", "don-quixote", "dorothy", "dr-frank", "hare", "humpty", "jack-in-the-box", "lady-of-the-lake", "merlin", "morgan-le-fay", "obliterate", "paul-bunyan", "phuong-hoang", "queen-of-the-night", "roo", "sandman", "shahrazad", "toto"],
+    guides: ["roadmap-and-dates", "origins-tcg-legendaries", "origins-tcg-ranked", "dorothy-combo-guide"],
+    date: "2026-12-12",
+    title: n(
+      "Origins TCG patch notes for 16 December: Phantom of the Opera and Cinderella decks, 19 cards change",
+      "Patch di Origins TCG del 16 dicembre: i mazzi di Phantom of the Opera e Cinderella, cambiano 19 carte",
+      "Parche de Origins TCG del 16 de diciembre: mazos de Phantom of the Opera y Cinderella, cambian 19 cartas",
+    ),
+    metaTitle: n(
+      "Origins TCG patch 16 Dec: 21 new cards, 19 changes",
+      "Patch Origins TCG 16/12: 21 carte nuove, 19 modifiche",
+      "Parche Origins TCG 16/12: 21 cartas nuevas, 19 cambios",
+    ),
+    description: n(
+      "Origins TCG patch notes for 16 December: the Phantom of the Opera and Cinderella decks, 21 cards in all, plus changes to Roo, Obliterate, Sandman and more.",
+      "Le patch notes di Origins TCG del 16 dicembre: arrivano i mazzi di Phantom of the Opera e Cinderella, 21 carte, e cambiano Roo, Obliterate, Sandman e altre.",
+      "Las notas del parche de Origins TCG del 16 de diciembre: los mazos de Phantom of the Opera y Cinderella, 21 cartas, y cambios en Roo, Obliterate y Sandman.",
+    ),
+    summary: n(
+      "Koin Games has published the notes of the next Origins TCG patch, planned for Wednesday 16 December 2026. Two decks arrive, led by Phantom of the Opera and Cinderella, for 21 cards in all, and 19 cards already in the game change: Roo, Obliterate and Paul Bunyan get weaker, Sandman, Dorothy and Merlin get stronger. It is the patch the Christmas Clash will be played on.",
+      "Koin Games ha pubblicato le note della prossima patch di Origins TCG, prevista per mercoledì 16 dicembre 2026. Arrivano due mazzi, guidati da Phantom of the Opera e Cinderella, per 21 carte in tutto, e cambiano 19 carte già nel gioco: si indeboliscono Roo, Obliterate e Paul Bunyan, si rafforzano Sandman, Dorothy e Merlin. È la patch con cui si giocherà il Christmas Clash.",
+      "Koin Games ha publicado las notas del próximo parche de Origins TCG, previsto para el miércoles 16 de diciembre de 2026. Llegan dos mazos, liderados por Phantom of the Opera y Cinderella, con 21 cartas en total, y cambian 19 cartas que ya estaban en el juego: Roo, Obliterate y Paul Bunyan se debilitan, y Sandman, Dorothy y Merlin mejoran. Es el parche con el que se jugará el Christmas Clash.",
+    ),
+    highlights: {
+      en: [
+        { label: "When", text: "Wednesday 16 December, in Koin's plans", anchor: "when" },
+        { label: "Phantom of the Opera", text: "a new Legendary and nine cards built on movement", anchor: "phantom" },
+        { label: "Cinderella", text: "a Legendary and ten cards that return characters to hand", anchor: "cinderella" },
+        { label: "19 cards change", text: "the full table, before and after", anchor: "changes" },
+        { label: "Weaker", text: "Roo 2/3, Obliterate 9 damage, Paul Bunyan 8 mana, Ali Baba 2/2", anchor: "nerfs" },
+        { label: "Stronger", text: "Sandman 1/3, Dr. Frank with Rebirth, cheaper powers for Dorothy and Merlin", anchor: "buffs" },
+        { label: "Christmas Clash", text: "played on this patch from 17 December, new cards allowed", anchor: "christmas-clash" },
+      ],
+      it: [
+        { label: "Quando", text: "mercoledì 16 dicembre, nei piani di Koin", anchor: "quando" },
+        { label: "Phantom of the Opera", text: "una Leggendaria nuova e nove carte sui movimenti", anchor: "phantom" },
+        { label: "Cinderella", text: "una Leggendaria e dieci carte che riportano i personaggi in mano", anchor: "cinderella" },
+        { label: "Cambiano 19 carte", text: "la tabella completa, prima e dopo", anchor: "modifiche" },
+        { label: "Più deboli", text: "Roo 2/3, Obliterate 9 danni, Paul Bunyan 8 mana, Ali Baba 2/2", anchor: "nerf" },
+        { label: "Più forti", text: "Sandman 1/3, Dr. Frank con Rinascita, poteri meno cari per Dorothy e Merlin", anchor: "buff" },
+        { label: "Christmas Clash", text: "si gioca con questa patch dal 17 dicembre, carte nuove comprese", anchor: "christmas-clash" },
+      ],
+      es: [
+        { label: "Cuándo", text: "miércoles 16 de diciembre, según los planes de Koin", anchor: "cuando" },
+        { label: "Phantom of the Opera", text: "una Legendaria nueva y nueve cartas basadas en el movimiento", anchor: "phantom" },
+        { label: "Cinderella", text: "una Legendaria y diez cartas que devuelven personajes a la mano", anchor: "cinderella" },
+        { label: "Cambian 19 cartas", text: "la tabla completa, antes y después", anchor: "cambios" },
+        { label: "Más débiles", text: "Roo 2/3, Obliterate 9 de daño, Paul Bunyan 8 de maná, Ali Baba 2/2", anchor: "nerfs" },
+        { label: "Más fuertes", text: "Sandman 1/3, Dr. Frank con Renacer, poderes más baratos para Dorothy y Merlin", anchor: "buffs" },
+        { label: "Christmas Clash", text: "se juega con este parche desde el 17 de diciembre, cartas nuevas incluidas", anchor: "christmas-clash" },
+      ],
+    },
+    faq: {
+      en: [
+        { q: "When is the next Origins TCG patch?", a: "Koin Games plans to release it on Wednesday 16 December 2026, the day before the first Christmas Clash qualifier. The time has not been announced." },
+        { q: "Which new cards arrive in Origins TCG on 16 December?", a: "21 cards in two decks. The Phantom of the Opera deck has Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock and Bass Reeves. The Cinderella deck has Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill and Pied Piper." },
+        { q: "Which Origins TCG cards get nerfed on 16 December?", a: "Roo goes from 2/4 to 2/3, Obliterate from 10 to 9 damage, Paul Bunyan from 7 to 8 mana and Ali Baba from 2/3 to 2/2. Humpty loses 2 Power but costs 2 mana instead of 3." },
+        { q: "Can you use the new cards in the Christmas Clash?", a: "Yes. Koin Games allows every card in the game, including those arriving with the patch of 16 December. The qualifiers are on 17 and 18 December 2026." },
+      ],
+      it: [
+        { q: "Quando esce la prossima patch di Origins TCG?", a: "Koin Games prevede di pubblicarla mercoledì 16 dicembre 2026, il giorno prima della prima qualificazione del Christmas Clash. L'ora non è stata annunciata." },
+        { q: "Quali carte nuove arrivano in Origins TCG il 16 dicembre?", a: "21 carte in due mazzi. Quello di Phantom of the Opera ha Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock e Bass Reeves. Quello di Cinderella ha Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill e Pied Piper." },
+        { q: "Quali carte di Origins TCG vengono indebolite il 16 dicembre?", a: "Roo passa da 2/4 a 2/3, Obliterate da 10 a 9 danni, Paul Bunyan da 7 a 8 mana e Ali Baba da 2/3 a 2/2. Humpty perde 2 Potenza ma costa 2 mana invece di 3." },
+        { q: "Si possono usare le carte nuove nel Christmas Clash?", a: "Sì. Koin Games ammette tutte le carte del gioco, comprese quelle in arrivo con la patch del 16 dicembre. Le qualificazioni sono il 17 e il 18 dicembre 2026." },
+      ],
+      es: [
+        { q: "¿Cuándo sale el próximo parche de Origins TCG?", a: "Koin Games prevé publicarlo el miércoles 16 de diciembre de 2026, el día antes de la primera clasificatoria del Christmas Clash. La hora no se ha anunciado." },
+        { q: "¿Qué cartas nuevas llegan a Origins TCG el 16 de diciembre?", a: "21 cartas en dos mazos. El de Phantom of the Opera tiene Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock y Bass Reeves. El de Cinderella tiene Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill y Pied Piper." },
+        { q: "¿Qué cartas de Origins TCG se debilitan el 16 de diciembre?", a: "Roo pasa de 2/4 a 2/3, Obliterate de 10 a 9 de daño, Paul Bunyan de 7 a 8 de maná y Ali Baba de 2/3 a 2/2. Humpty pierde 2 de Poder, pero cuesta 2 de maná en vez de 3." },
+        { q: "¿Se pueden usar las cartas nuevas en el Christmas Clash?", a: "Sí. Koin Games permite todas las cartas del juego, incluidas las que llegan con el parche del 16 de diciembre. Las clasificatorias son el 17 y el 18 de diciembre de 2026." },
+      ],
+    },
+    body: n(
+      `## When it arrives {#when}
+
+apix, from the Koin Games team, posted the notes in three parts on the official Origins TCG Discord on **11 December 2026 at 23:20 UTC** (00:20 CET on 12 December). "The plan is to drop these on Wednesday Dec 16", the post says: so the patch is expected on **Wednesday 16 December**, and until then the game stays on [0.9](/en/news/patch-notes-0-9). The 0.9 notes had pointed to 15 December.
+
+## The Phantom of the Opera deck: 10 cards {#phantom}
+
+The first of the two new decks is built on movement, yours and your opponent's. Phantom of the Opera is a [Legendary](/en/guides/origins-tcg-legendaries), with this power: "Game Start: Add Phantom's Mask to your hand."
+
+| Card | Mana | ⚔️/❤️ | Text |
+| --- | --- | --- | --- |
+| Phantom of the Opera | 4 | 1/7 | On Reveal: ALL characters move one space closer to me. When an ally moves, I get Deathtouch this round and when an enemy moves, I get First Strike this round. |
+| Phantom's Mask | 1 | spell | Choose ANY two characters. Move both one space toward each other. |
+| [Gargoyle](/en/cards/gargoyle) | 2 | 0/5 | Move. When another character enters here, deal 1 damage to it. |
+| [Balor](/en/cards/balor) | 4 | 3/6 | When an enemy moves, deal damage to it equal to my ⚔️. |
+| Blue Knight | 5 | 4/4 | Before combat, if you are losing here, I get +2⚔️/+2❤️. |
+| [Moriarty](/en/cards/moriarty) | 3 | 2/2 | Before combat, if ANY character moved this round, I get +2⚔️/+2❤️. |
+| [Sherlock](/en/cards/sherlock) | 4 | 2/3 | On Reveal: If an enemy was played here this round, draw 2 cards. When a card enters your hand, I get +1⚔️/+1❤️. |
+| [Watson](/en/cards/watson) | 3 | 3/3 | After combat, if an enemy wasn't played here this round, draw a card. |
+| [Jabberwock](/en/cards/jabberwock) | 6 | 8/8 | On Reveal: Enemies played this round move here. |
+| [Bass Reeves](/en/cards/bass-reeves) | 4 | 4/4 | ALL spells cost 2 more to play. |
+
+## The Cinderella deck: 11 cards {#cinderella}
+
+The second deck returns characters to hand and gets paid for it. Cinderella is a Legendary too: "Game Start: Add a Glass Slipper to your hand."
+
+| Card | Mana | ⚔️/❤️ | Text |
+| --- | --- | --- | --- |
+| [Cinderella](/en/cards/cinderella) | 3 | 2/2 | On Reveal: Add a Glass Slipper to your hand. I have +1⚔️/+1❤️ for each character returned from play to a hand this game. |
+| [Glass Slipper](/en/cards/glass-slipper) | 1 | spell | Return an ally and the enemy across from it to their owners' hands. |
+| [El Charro Negro](/en/cards/el-charro-negro) | 5 | 5/3 | On Reveal: You get +2 mana permanently. On Death: You get -2 mana permanently. |
+| [Queen Guinevere](/en/cards/queen-guinevere) | 5 | 2/3 | On Reveal: Give all your barriers Shield. |
+| [Prince Charming](/en/cards/prince-charming) | 3 | 3/1 | On Reveal: Remove abilities from ANY other character. |
+| [Tigger](/en/cards/tigger) | 3 | 1/3 | After combat, I return to your hand and double my ⚔️. |
+| [Little Miss Muffet](/en/cards/little-miss-muffet) | 2 | 1/4 | When an ally is returned to your hand, summon an Itsy Bitsy Spider on its space. |
+| [Barry](/en/cards/barry) | 3 | 2/3 | When ANY other character survives damage here, return it to its owner's hand. |
+| [Butch Cassidy](/en/cards/butch-cassidy) | 3 | 4/4 | When you play an ally here, return me to your hand. |
+| [Buffalo Bill](/en/cards/buffalo-bill) | 3 | 3/2 | Snipe 1. When you play an ally, I deal damage equal to my Snipe to the enemy barrier there. |
+| [Pied Piper](/en/cards/pied-piper) | 5 | 2/2 | On Reveal: Summon a random character from the opponent's deck here, but on your side. |
+
+## Which ones we already knew {#returning}
+
+18 of the 21 cards were already in our [card database](/en/cards), among those that are not in the game. The ones we had never seen are Phantom of the Opera, Phantom's Mask and Blue Knight. Compared with the last version we have on file, four come back different:
+
+- **Gargoyle** goes from 1/4 to 0/5.
+- **Sherlock** goes from 2/2 to 2/3.
+- **Bass Reeves** now raises the cost of all spells, yours included. Before, he only taxed your opponent's.
+- **Buffalo Bill** goes from 5 mana 4/5 to 3 mana 3/2, and his damage to the barrier follows his Snipe instead of always being 1.
+
+## All the balance changes {#changes}
+
+Format: mana · Power/Health.
+
+| Card | Before | After | What changes |
+| --- | --- | --- | --- |
+| [Ali Baba](/en/cards/ali-baba) | 3 · 2/3 | 3 · 2/2 | -1 Health |
+| [Bandersnatch](/en/cards/bandersnatch) | 8 · 7/7 | 7 · 7/7 | costs 1 less |
+| [Don Quixote](/en/cards/don-quixote) | 2 · 2/3 | 2 · 3/3 | +1 Power |
+| [Dorothy](/en/cards/dorothy) | 4 · 3/3 | 4 · 3/3 | Legendary Power: Twister Toss costs 1 less |
+| [Dr. Frank](/en/cards/dr-frank) | 5 · 2/2 | 5 · 2/2 | gains Rebirth |
+| [Hare](/en/cards/hare) | 5 · 4/1 | 4 · 4/1 | costs 1 less |
+| [Humpty](/en/cards/humpty) | 3 · 4/1 | 2 · 2/1 | costs 1 less, -2 Power |
+| [Jack-in-the-Box](/en/cards/jack-in-the-box) | 2 · 2/1 | 3 · 3/1 | costs 1 more, +1 Power |
+| [Lady of the Lake](/en/cards/lady-of-the-lake) | 2 · 2/2 | 2 · 2/3 | +1 Health |
+| [Merlin](/en/cards/merlin) | 5 · 5/5 | 5 · 5/5 | Legendary Power: Merlin's Prophecy costs 1 less |
+| [Morgan le Fay](/en/cards/morgan-le-fay) | 2 · 1/1 | 2 · 1/2 | +1 Health |
+| [Obliterate](/en/cards/obliterate) | 10 · 10 damage | 10 · 9 damage | -1 damage |
+| [Paul Bunyan](/en/cards/paul-bunyan) | 7 · 10/10 | 8 · 10/10 | costs 1 more |
+| [Phuong Hoang](/en/cards/phuong-hoang) | 4 · 2/3 | 3 · 2/2 | costs 1 less, -1 Health |
+| [Queen of the Night](/en/cards/queen-of-the-night) | 3 · 2/3 | 3 · 3/3 | +1 Power |
+| [Roo](/en/cards/roo) | 2 · 2/4 | 2 · 2/3 | -1 Health |
+| [Sandman](/en/cards/sandman) | 2 · 1/2 | 2 · 1/3 | +1 Health, spells cannot go below 1 mana |
+| [Shahrazad](/en/cards/shahrazad) | 2 · 1/4 | 2 · 1/5 | +1 Health |
+| [Toto](/en/cards/toto) | 1 · 1/1 | 1 · 2/1 | +1 Power |
+
+## Who gets weaker {#nerfs}
+
+- **Roo** is the most-played card in the game, Koin says, and leaves little room for the other 2-mana characters.
+- **Obliterate** wins more games than Koin would like. It now deals 9 damage, and the team will watch how the meta adapts before deciding on further changes.
+- **Paul Bunyan** has a win rate and a play rate a little higher than Koin would like, so he costs 8.
+- **Ali Baba**, with 2 Health, now dies to [Rain of Arrows](/en/cards/rain-of-arrows).
+- **Humpty** costs less but loses 2 Power: for Koin he was offence, defence and card advantage in a single card.
+
+## Who gets stronger {#buffs}
+
+- **2-mana characters.** Don Quixote, Lady of the Lake, Shahrazad and Morgan le Fay gain one point each, to compete with Roo. On Morgan, Koin admits that going from 1/3 to 1/1 was an overcorrection.
+- **Sandman** returns to 1/3, but his discount can no longer bring a spell below 1 mana.
+- **Legendaries.** The powers of Dorothy and Merlin cost 1 mana less to use, and Dr. Frank gains Rebirth, because he was too fragile to do his job.
+- **Spells and healing.** Queen of the Night goes to 3/3, instead of undoing the [change to Glinda](/en/news/balance-patch-1123-harvest-bowl). Phuong Hoang costs 3, to give healing decks an answer to Obliterate.
+- **Hare and Bandersnatch** cost 1 less, and **Toto** gains 1 Power.
+- **Jack-in-the-Box** goes to 3 mana and 3/1: a correction to the mana curve, Koin writes.
+
+## The Christmas Clash is played on this patch {#christmas-clash}
+
+The first qualifier of the Christmas Clash starts on **Thursday 17 December at 17:00 UTC** (18:00 CET), the day after the patch. Two more follow on 18 December, at 01:00 and 11:00 UTC, and the Swiss stage and top 8 are on 19 and 20 December. Everyone brings two decks with no card in common, with no bans, and has to win with both. Every card in the game is allowed, new ones included: Koin had already written this in its Steam post on the tournament. You sign up on [compete.origins-tcg.com](https://compete.origins-tcg.com/).
+
+## On OriginsMeta {#originsmeta}
+
+- The [card database](/en/cards), the [deck builder](/en/deck-builder) and [MetaShifting](/en/metashifting) keep the 0.9 values until the patch is in the game.
+- You can already try the 18 cards we know in [Theory craft](/en/theory-craft), with the last values we have: mind the four that change.
+
+## What we don't know yet {#unknown}
+
+- What time the patch arrives on the 16th, and whether the date holds: Koin calls it a plan.
+- Whether the discount on Twister Toss and Merlin's Prophecy only applies to the copy given by the Legendary Power, as already happens with King Arthur, or also to the copies in your deck.
+- The rarity and alignment of Phantom of the Opera, Phantom's Mask and Blue Knight.
+
+Sources: the "Patch notes for the next update" post by apix on the official Origins TCG Discord, #game-announcements (11 December 2026, 23:20 UTC) and, for the tournament, Koin's [Steam post on the Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). When this article came out, the notes were not on Steam yet.`,
+      `## Quando arriva {#quando}
+
+apix, del team di Koin Games, ha pubblicato le note in tre parti sul Discord ufficiale di Origins TCG il **12 dicembre 2026 alle 00:20 italiane**. "The plan is to drop these on Wednesday Dec 16", scrive: la patch è quindi prevista per **mercoledì 16 dicembre**, e fino ad allora il gioco resta alla [0.9](/it/news/patch-notes-0-9). Le note della 0.9 indicavano il 15 dicembre.
+
+## Il mazzo di Phantom of the Opera: 10 carte {#phantom}
+
+Il primo dei due mazzi nuovi è costruito sui movimenti, tuoi e dell'avversario. Phantom of the Opera è una [Leggendaria](/it/guides/origins-tcg-legendaries), con questo potere: "Inizio partita: Aggiungi Phantom's Mask alla tua mano."
+
+| Carta | Mana | ⚔️/❤️ | Testo |
+| --- | --- | --- | --- |
+| Phantom of the Opera | 4 | 1/7 | Alla Rivelazione: TUTTI i personaggi si muovono di uno spazio verso di me. Quando un alleato si muove, ottengo Tocco letale in questo round e quando un nemico si muove, ottengo Primo colpo in questo round. |
+| Phantom's Mask | 1 | magia | Scegli due personaggi QUALSIASI. Muovili entrambi di uno spazio l'uno verso l'altro. |
+| [Gargoyle](/it/cards/gargoyle) | 2 | 0/5 | Muovere. Quando un altro personaggio entra qui, infliggigli 1 danno. |
+| [Balor](/it/cards/balor) | 4 | 3/6 | Quando un nemico si muove, infliggigli danni pari al mio ⚔️. |
+| Blue Knight | 5 | 4/4 | Prima del combattimento, se qui stai perdendo, ottengo +2⚔️/+2❤️. |
+| [Moriarty](/it/cards/moriarty) | 3 | 2/2 | Prima del combattimento, se QUALSIASI personaggio si è mosso in questo round, ottengo +2⚔️/+2❤️. |
+| [Sherlock](/it/cards/sherlock) | 4 | 2/3 | Alla Rivelazione: Se un nemico è stato giocato qui in questo round, pesca 2 carte. Quando una carta entra nella tua mano, ottengo +1⚔️/+1❤️. |
+| [Watson](/it/cards/watson) | 3 | 3/3 | Dopo il combattimento, se nessun nemico è stato giocato qui in questo round, pesca una carta. |
+| [Jabberwock](/it/cards/jabberwock) | 6 | 8/8 | Alla Rivelazione: I nemici giocati in questo round si muovono qui. |
+| [Bass Reeves](/it/cards/bass-reeves) | 4 | 4/4 | TUTTE le magie costano 2 in più. |
+
+## Il mazzo di Cinderella: 11 carte {#cinderella}
+
+Il secondo mazzo riporta i personaggi in mano e ci guadagna. Anche Cinderella è una Leggendaria: "Inizio partita: Aggiungi una Glass Slipper alla tua mano."
+
+| Carta | Mana | ⚔️/❤️ | Testo |
+| --- | --- | --- | --- |
+| [Cinderella](/it/cards/cinderella) | 3 | 2/2 | Alla Rivelazione: Aggiungi una Glass Slipper alla tua mano. Ho +1⚔️/+1❤️ per ogni personaggio riportato dal gioco in una mano in questa partita. |
+| [Glass Slipper](/it/cards/glass-slipper) | 1 | magia | Riporta un alleato e il nemico di fronte a lui nelle mani dei rispettivi proprietari. |
+| [El Charro Negro](/it/cards/el-charro-negro) | 5 | 5/3 | Alla Rivelazione: Ottieni +2 mana in modo permanente. Alla Morte: Ottieni -2 mana in modo permanente. |
+| [Queen Guinevere](/it/cards/queen-guinevere) | 5 | 2/3 | Alla Rivelazione: Dai Scudo a tutte le tue barriere. |
+| [Prince Charming](/it/cards/prince-charming) | 3 | 3/1 | Alla Rivelazione: Rimuovi le abilità di QUALSIASI altro personaggio. |
+| [Tigger](/it/cards/tigger) | 3 | 1/3 | Dopo il combattimento, torno nella tua mano e raddoppio il mio ⚔️. |
+| [Little Miss Muffet](/it/cards/little-miss-muffet) | 2 | 1/4 | Quando un alleato torna nella tua mano, evoca un Itsy Bitsy Spider sul suo spazio. |
+| [Barry](/it/cards/barry) | 3 | 2/3 | Quando QUALSIASI altro personaggio sopravvive a un danno qui, riportalo nella mano del suo proprietario. |
+| [Butch Cassidy](/it/cards/butch-cassidy) | 3 | 4/4 | Quando giochi un alleato qui, riportami nella tua mano. |
+| [Buffalo Bill](/it/cards/buffalo-bill) | 3 | 3/2 | Tiro di precisione 1. Quando giochi un alleato, infliggo danni pari al mio Tiro di precisione alla barriera nemica lì. |
+| [Pied Piper](/it/cards/pied-piper) | 5 | 2/2 | Alla Rivelazione: Evoca qui un personaggio casuale dal mazzo dell'avversario, ma dalla tua parte. |
+
+## Quali conoscevamo già {#ritorni}
+
+18 delle 21 carte erano già nel nostro [database delle carte](/it/cards), fra quelle che non sono nel gioco. Mai viste prima sono Phantom of the Opera, Phantom's Mask e Blue Knight. Rispetto all'ultima versione che abbiamo in archivio, quattro tornano diverse:
+
+- **Gargoyle** passa da 1/4 a 0/5.
+- **Sherlock** passa da 2/2 a 2/3.
+- **Bass Reeves** ora alza il costo di tutte le magie, anche le tue. Prima colpiva solo quelle dell'avversario.
+- **Buffalo Bill** passa da 5 mana 4/5 a 3 mana 3/2, e i danni alla barriera seguono il suo Tiro di precisione invece di essere sempre 1.
+
+## Tutte le modifiche di bilanciamento {#modifiche}
+
+Formato: mana · Potenza/Salute.
+
+| Carta | Prima | Dopo | Cosa cambia |
+| --- | --- | --- | --- |
+| [Ali Baba](/it/cards/ali-baba) | 3 · 2/3 | 3 · 2/2 | -1 Salute |
+| [Bandersnatch](/it/cards/bandersnatch) | 8 · 7/7 | 7 · 7/7 | costa 1 in meno |
+| [Don Quixote](/it/cards/don-quixote) | 2 · 2/3 | 2 · 3/3 | +1 Potenza |
+| [Dorothy](/it/cards/dorothy) | 4 · 3/3 | 4 · 3/3 | Potere leggendario: Twister Toss costa 1 in meno |
+| [Dr. Frank](/it/cards/dr-frank) | 5 · 2/2 | 5 · 2/2 | ottiene Rinascita |
+| [Hare](/it/cards/hare) | 5 · 4/1 | 4 · 4/1 | costa 1 in meno |
+| [Humpty](/it/cards/humpty) | 3 · 4/1 | 2 · 2/1 | costa 1 in meno, -2 Potenza |
+| [Jack-in-the-Box](/it/cards/jack-in-the-box) | 2 · 2/1 | 3 · 3/1 | costa 1 in più, +1 Potenza |
+| [Lady of the Lake](/it/cards/lady-of-the-lake) | 2 · 2/2 | 2 · 2/3 | +1 Salute |
+| [Merlin](/it/cards/merlin) | 5 · 5/5 | 5 · 5/5 | Potere leggendario: Merlin's Prophecy costa 1 in meno |
+| [Morgan le Fay](/it/cards/morgan-le-fay) | 2 · 1/1 | 2 · 1/2 | +1 Salute |
+| [Obliterate](/it/cards/obliterate) | 10 · 10 danni | 10 · 9 danni | -1 danno |
+| [Paul Bunyan](/it/cards/paul-bunyan) | 7 · 10/10 | 8 · 10/10 | costa 1 in più |
+| [Phuong Hoang](/it/cards/phuong-hoang) | 4 · 2/3 | 3 · 2/2 | costa 1 in meno, -1 Salute |
+| [Queen of the Night](/it/cards/queen-of-the-night) | 3 · 2/3 | 3 · 3/3 | +1 Potenza |
+| [Roo](/it/cards/roo) | 2 · 2/4 | 2 · 2/3 | -1 Salute |
+| [Sandman](/it/cards/sandman) | 2 · 1/2 | 2 · 1/3 | +1 Salute, le magie non scendono sotto 1 mana |
+| [Shahrazad](/it/cards/shahrazad) | 2 · 1/4 | 2 · 1/5 | +1 Salute |
+| [Toto](/it/cards/toto) | 1 · 1/1 | 1 · 2/1 | +1 Potenza |
+
+## Chi si indebolisce {#nerf}
+
+- **Roo** è la carta più giocata di Origins, dice Koin, e lascia poco spazio agli altri personaggi da 2 mana.
+- **Obliterate** vince più partite di quanto Koin vorrebbe. Ora infligge 9 danni, e prima di decidere altre modifiche il team guarderà come si adatta il meta.
+- **Paul Bunyan** ha win rate e presenze un po' più alti di quanto Koin vorrebbe, quindi costa 8.
+- **Ali Baba**, con 2 Salute, ora muore con [Rain of Arrows](/it/cards/rain-of-arrows).
+- **Humpty** costa meno ma perde 2 Potenza: per Koin era attacco, difesa e vantaggio carte in una carta sola.
+
+## Chi si rafforza {#buff}
+
+- **Personaggi da 2 mana.** Don Quixote, Lady of the Lake, Shahrazad e Morgan le Fay guadagnano un punto a testa, per competere con Roo. Su Morgan, Koin ammette che passare da 1/3 a 1/1 era stata una correzione eccessiva.
+- **Sandman** torna 1/3, ma il suo sconto non può più portare una magia sotto 1 mana.
+- **Leggendarie.** I poteri di Dorothy e Merlin costano 1 mana in meno da usare, e Dr. Frank ottiene Rinascita, perché era troppo fragile per fare il suo lavoro.
+- **Magie e cure.** Queen of the Night passa a 3/3, al posto di un passo indietro sulla [modifica a Glinda](/it/news/balance-patch-1123-harvest-bowl). Phuong Hoang costa 3, per dare ai mazzi di cura una risposta a Obliterate.
+- **Hare e Bandersnatch** costano 1 in meno, e **Toto** guadagna 1 Potenza.
+- **Jack-in-the-Box** passa a 3 mana e 3/1: una correzione alla curva di mana, scrive Koin.
+
+## Il Christmas Clash si gioca con questa patch {#christmas-clash}
+
+La prima qualificazione del Christmas Clash parte **giovedì 17 dicembre alle 18:00 italiane**, il giorno dopo la patch. Altre due seguono il 18 dicembre, alle 02:00 e alle 12:00, e la fase svizzera e la top 8 sono il 19 e il 20 dicembre. Ognuno porta due mazzi senza nessuna carta in comune, senza ban, e deve vincere con tutti e due. Valgono tutte le carte del gioco, comprese le nuove: Koin lo aveva già scritto nel post su Steam dedicato al torneo. Ci si iscrive su [compete.origins-tcg.com](https://compete.origins-tcg.com/).
+
+## Su OriginsMeta {#originsmeta}
+
+- Il [database delle carte](/it/cards), il [deck builder](/it/deck-builder) e [MetaShifting](/it/metashifting) tengono i valori della 0.9 finché la patch non è nel gioco.
+- Le 18 carte che conosciamo si possono già provare in [Theory craft](/it/theory-craft), con gli ultimi valori che abbiamo: attenzione alle quattro che cambiano.
+
+## Cosa non sappiamo ancora {#da-sapere}
+
+- A che ora arriva la patch il 16, e se la data regge: Koin lo chiama un piano.
+- Se lo sconto su Twister Toss e Merlin's Prophecy vale solo per la copia data dal potere leggendario, come succede già con King Arthur, o anche per le copie nel mazzo.
+- Rarità e allineamento di Phantom of the Opera, Phantom's Mask e Blue Knight.
+
+Fonti: il post "Patch notes for the next update" di apix sul Discord ufficiale di Origins TCG, #game-announcements (12 dicembre 2026, 00:20 italiane) e, per il torneo, il [post di Koin su Steam dedicato al Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). All'uscita di questo articolo le note non erano ancora su Steam.`,
+      `## Cuándo llega {#cuando}
+
+apix, del equipo de Koin Games, publicó las notas en tres partes en el Discord oficial de Origins TCG el **11 de diciembre de 2026 a las 23:20 UTC** (00:20 del 12 de diciembre en España). "The plan is to drop these on Wednesday Dec 16", dice el mensaje: el parche está previsto, por tanto, para el **miércoles 16 de diciembre**, y hasta entonces el juego sigue en la [0.9](/es/news/patch-notes-0-9). Las notas de la 0.9 hablaban del 15 de diciembre.
+
+## El mazo de Phantom of the Opera: 10 cartas {#phantom}
+
+El primero de los dos mazos nuevos se basa en el movimiento, el tuyo y el del oponente. Phantom of the Opera es una [Legendaria](/es/guides/origins-tcg-legendaries), con este poder: "Inicio de partida: Añade Phantom's Mask a tu mano."
+
+| Carta | Maná | ⚔️/❤️ | Texto |
+| --- | --- | --- | --- |
+| Phantom of the Opera | 4 | 1/7 | Al revelar: TODOS los personajes se mueven un espacio hacia mí. Cuando un aliado se mueve, obtengo Toque mortal esta ronda y cuando un enemigo se mueve, obtengo Primer golpe esta ronda. |
+| Phantom's Mask | 1 | hechizo | Elige dos personajes CUALESQUIERA. Mueve a ambos un espacio el uno hacia el otro. |
+| [Gargoyle](/es/cards/gargoyle) | 2 | 0/5 | Mover. Cuando otro personaje entra aquí, inflígele 1 de daño. |
+| [Balor](/es/cards/balor) | 4 | 3/6 | Cuando un enemigo se mueve, inflígele daño igual a mi ⚔️. |
+| Blue Knight | 5 | 4/4 | Antes del combate, si vas perdiendo aquí, obtengo +2⚔️/+2❤️. |
+| [Moriarty](/es/cards/moriarty) | 3 | 2/2 | Antes del combate, si CUALQUIER personaje se movió esta ronda, obtengo +2⚔️/+2❤️. |
+| [Sherlock](/es/cards/sherlock) | 4 | 2/3 | Al revelar: Si un enemigo fue jugado aquí esta ronda, roba 2 cartas. Cuando una carta entra en tu mano, obtengo +1⚔️/+1❤️. |
+| [Watson](/es/cards/watson) | 3 | 3/3 | Después del combate, si ningún enemigo fue jugado aquí esta ronda, roba una carta. |
+| [Jabberwock](/es/cards/jabberwock) | 6 | 8/8 | Al revelar: Los enemigos jugados esta ronda se mueven aquí. |
+| [Bass Reeves](/es/cards/bass-reeves) | 4 | 4/4 | TODOS los hechizos cuestan 2 más. |
+
+## El mazo de Cinderella: 11 cartas {#cinderella}
+
+El segundo mazo devuelve personajes a la mano y saca partido de ello. Cinderella también es una Legendaria: "Inicio de partida: Añade una Glass Slipper a tu mano."
+
+| Carta | Maná | ⚔️/❤️ | Texto |
+| --- | --- | --- | --- |
+| [Cinderella](/es/cards/cinderella) | 3 | 2/2 | Al revelar: Añade una Glass Slipper a tu mano. Tengo +1⚔️/+1❤️ por cada personaje devuelto del juego a una mano esta partida. |
+| [Glass Slipper](/es/cards/glass-slipper) | 1 | hechizo | Devuelve a un aliado y al enemigo frente a él a las manos de sus dueños. |
+| [El Charro Negro](/es/cards/el-charro-negro) | 5 | 5/3 | Al revelar: Obtienes +2 maná permanentemente. Al morir: Obtienes -2 maná permanentemente. |
+| [Queen Guinevere](/es/cards/queen-guinevere) | 5 | 2/3 | Al revelar: Da Escudo a todas tus barreras. |
+| [Prince Charming](/es/cards/prince-charming) | 3 | 3/1 | Al revelar: Elimina las habilidades de CUALQUIER otro personaje. |
+| [Tigger](/es/cards/tigger) | 3 | 1/3 | Después del combate, vuelvo a tu mano y duplico mi ⚔️. |
+| [Little Miss Muffet](/es/cards/little-miss-muffet) | 2 | 1/4 | Cuando un aliado vuelve a tu mano, invoca una Itsy Bitsy Spider en su espacio. |
+| [Barry](/es/cards/barry) | 3 | 2/3 | Cuando CUALQUIER otro personaje sobrevive a un daño aquí, devuélvelo a la mano de su dueño. |
+| [Butch Cassidy](/es/cards/butch-cassidy) | 3 | 4/4 | Cuando juegas un aliado aquí, devuélveme a tu mano. |
+| [Buffalo Bill](/es/cards/buffalo-bill) | 3 | 3/2 | Disparo certero 1. Cuando juegas un aliado, inflijo daño igual a mi Disparo certero a la barrera enemiga allí. |
+| [Pied Piper](/es/cards/pied-piper) | 5 | 2/2 | Al revelar: Invoca aquí un personaje aleatorio del mazo del oponente, pero en tu lado. |
+
+## Cuáles ya conocíamos {#regresos}
+
+18 de las 21 cartas ya estaban en nuestra [base de datos de cartas](/es/cards), entre las que no están en el juego. Las que nunca habíamos visto son Phantom of the Opera, Phantom's Mask y Blue Knight. Respecto a la última versión que tenemos archivada, cuatro vuelven distintas:
+
+- **Gargoyle** pasa de 1/4 a 0/5.
+- **Sherlock** pasa de 2/2 a 2/3.
+- **Bass Reeves** ahora sube el coste de todos los hechizos, también los tuyos. Antes solo afectaba a los del oponente.
+- **Buffalo Bill** pasa de 5 de maná 4/5 a 3 de maná 3/2, y su daño a la barrera depende de su Disparo certero en vez de ser siempre 1.
+
+## Todos los cambios de equilibrio {#cambios}
+
+Formato: maná · Poder/Salud.
+
+| Carta | Antes | Después | Qué cambia |
+| --- | --- | --- | --- |
+| [Ali Baba](/es/cards/ali-baba) | 3 · 2/3 | 3 · 2/2 | -1 de Salud |
+| [Bandersnatch](/es/cards/bandersnatch) | 8 · 7/7 | 7 · 7/7 | cuesta 1 menos |
+| [Don Quixote](/es/cards/don-quixote) | 2 · 2/3 | 2 · 3/3 | +1 de Poder |
+| [Dorothy](/es/cards/dorothy) | 4 · 3/3 | 4 · 3/3 | Poder legendario: Twister Toss cuesta 1 menos |
+| [Dr. Frank](/es/cards/dr-frank) | 5 · 2/2 | 5 · 2/2 | obtiene Renacer |
+| [Hare](/es/cards/hare) | 5 · 4/1 | 4 · 4/1 | cuesta 1 menos |
+| [Humpty](/es/cards/humpty) | 3 · 4/1 | 2 · 2/1 | cuesta 1 menos, -2 de Poder |
+| [Jack-in-the-Box](/es/cards/jack-in-the-box) | 2 · 2/1 | 3 · 3/1 | cuesta 1 más, +1 de Poder |
+| [Lady of the Lake](/es/cards/lady-of-the-lake) | 2 · 2/2 | 2 · 2/3 | +1 de Salud |
+| [Merlin](/es/cards/merlin) | 5 · 5/5 | 5 · 5/5 | Poder legendario: Merlin's Prophecy cuesta 1 menos |
+| [Morgan le Fay](/es/cards/morgan-le-fay) | 2 · 1/1 | 2 · 1/2 | +1 de Salud |
+| [Obliterate](/es/cards/obliterate) | 10 · 10 de daño | 10 · 9 de daño | -1 de daño |
+| [Paul Bunyan](/es/cards/paul-bunyan) | 7 · 10/10 | 8 · 10/10 | cuesta 1 más |
+| [Phuong Hoang](/es/cards/phuong-hoang) | 4 · 2/3 | 3 · 2/2 | cuesta 1 menos, -1 de Salud |
+| [Queen of the Night](/es/cards/queen-of-the-night) | 3 · 2/3 | 3 · 3/3 | +1 de Poder |
+| [Roo](/es/cards/roo) | 2 · 2/4 | 2 · 2/3 | -1 de Salud |
+| [Sandman](/es/cards/sandman) | 2 · 1/2 | 2 · 1/3 | +1 de Salud, los hechizos no bajan de 1 de maná |
+| [Shahrazad](/es/cards/shahrazad) | 2 · 1/4 | 2 · 1/5 | +1 de Salud |
+| [Toto](/es/cards/toto) | 1 · 1/1 | 1 · 2/1 | +1 de Poder |
+
+## Quién se debilita {#nerfs}
+
+- **Roo** es la carta más jugada de Origins, dice Koin, y deja poco sitio a los demás personajes de 2 de maná.
+- **Obliterate** gana más partidas de las que Koin querría. Ahora inflige 9 de daño, y el equipo verá cómo se adapta el meta antes de decidir más cambios.
+- **Paul Bunyan** tiene un porcentaje de victorias y de uso algo más alto de lo que Koin querría, así que cuesta 8.
+- **Ali Baba**, con 2 de Salud, ahora muere con [Rain of Arrows](/es/cards/rain-of-arrows).
+- **Humpty** cuesta menos pero pierde 2 de Poder: para Koin era ataque, defensa y ventaja de cartas en una sola carta.
+
+## Quién mejora {#buffs}
+
+- **Personajes de 2 de maná.** Don Quixote, Lady of the Lake, Shahrazad y Morgan le Fay ganan un punto cada uno, para competir con Roo. Sobre Morgan, Koin admite que pasar de 1/3 a 1/1 fue una corrección excesiva.
+- **Sandman** vuelve a ser 1/3, pero su descuento ya no puede dejar un hechizo por debajo de 1 de maná.
+- **Legendarias.** Los poderes de Dorothy y Merlin cuestan 1 de maná menos de usar, y Dr. Frank obtiene Renacer, porque era demasiado frágil para cumplir su función.
+- **Hechizos y curación.** Queen of the Night pasa a 3/3, en lugar de dar marcha atrás con el [cambio de Glinda](/es/news/balance-patch-1123-harvest-bowl). Phuong Hoang cuesta 3, para dar a los mazos de curación una respuesta a Obliterate.
+- **Hare y Bandersnatch** cuestan 1 menos, y **Toto** gana 1 de Poder.
+- **Jack-in-the-Box** pasa a 3 de maná y 3/1: un ajuste de la curva de maná, escribe Koin.
+
+## El Christmas Clash se juega con este parche {#christmas-clash}
+
+La primera clasificatoria del Christmas Clash empieza el **jueves 17 de diciembre a las 17:00 UTC** (18:00 en España), el día después del parche. Otras dos siguen el 18 de diciembre, a las 01:00 y a las 11:00 UTC, y la fase suiza y el top 8 son el 19 y el 20 de diciembre. Cada jugador lleva dos mazos sin ninguna carta en común, sin baneos, y tiene que ganar con los dos. Valen todas las cartas del juego, también las nuevas: Koin ya lo había escrito en su publicación de Steam sobre el torneo. La inscripción está en [compete.origins-tcg.com](https://compete.origins-tcg.com/).
+
+## En OriginsMeta {#originsmeta}
+
+- La [base de datos de cartas](/es/cards), el [deck builder](/es/deck-builder) y [MetaShifting](/es/metashifting) mantienen los valores de la 0.9 hasta que el parche esté en el juego.
+- Las 18 cartas que conocemos ya se pueden probar en [Theory craft](/es/theory-craft), con los últimos valores que tenemos: cuidado con las cuatro que cambian.
+
+## Lo que aún no sabemos {#por-saber}
+
+- A qué hora llega el parche el día 16, y si la fecha se mantiene: Koin lo llama un plan.
+- Si el descuento de Twister Toss y Merlin's Prophecy solo vale para la copia que da el poder legendario, como ya ocurre con King Arthur, o también para las copias del mazo.
+- La rareza y el alineamiento de Phantom of the Opera, Phantom's Mask y Blue Knight.
+
+Fuentes: el mensaje "Patch notes for the next update" de apix en el Discord oficial de Origins TCG, #game-announcements (11 de diciembre de 2026, 23:20 UTC) y, para el torneo, la [publicación de Koin en Steam sobre el Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). Al publicar este artículo, las notas aún no estaban en Steam.`,
+    ),
+  },
+  {
     // OriginsMeta Tracker 2.0 (03/12/2026): l'app esce insieme alla versione 0.9 di Origins TCG. Novità del sito ("site"),
     // come le Upgrade Meta del Tracker (upgrade-meta-1012, -1013). Regola di Pierluigi del 03/12: dire che cosa fa per chi
     // gioca e per chi trasmette, MAI come funziona (niente file del gioco, registri, API, schermo o nomi di file: "non
