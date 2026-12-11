@@ -23,7 +23,7 @@ export const zhCnText: Record<string, NewsCopy> = {
       "Koin Games 公布了 Origins TCG 下一个补丁的说明，计划于 2026年12月16日（周三）上线。两套卡组即将加入，分别由 Phantom of the Opera 和 Cinderella 领衔，共 21 张卡牌；另有 19 张现有卡牌改动：Roo、Obliterate 和 Paul Bunyan 变弱，Sandman、Dorothy 和 Merlin 变强。Christmas Clash 将在这个补丁上进行。",
     body: `## 何时上线 {#he-shi-shang-xian}
 
-Koin Games 团队的 apix 于**北京时间 2026年12月12日 07:20**（UTC 时间 12月11日 23:20）在 Origins TCG 官方 Discord 上分三条消息发布了补丁说明。帖子写道：“The plan is to drop these on Wednesday Dec 16”，也就是说，补丁计划于 **12月16日（周三）**上线，在那之前游戏仍是 [0.9](/zh-cn/news/patch-notes-0-9) 版本。0.9 的补丁说明原本提到的是 12月15日。
+Koin Games 团队的 apix 于**北京时间 2026年12月12日 07:20**（UTC 时间 12月11日 23:20）在 Origins TCG 官方 Discord 上分三条消息发布了补丁说明。帖子写道：“The plan is to drop these on Wednesday Dec 16”，也就是说，补丁计划于 **12月16日**（周三）上线，在那之前游戏仍是 [0.9](/zh-cn/news/patch-notes-0-9) 版本。0.9 的补丁说明原本提到的是 12月15日。
 
 ## Phantom of the Opera 卡组：10 张卡牌 {#phantom}
 
