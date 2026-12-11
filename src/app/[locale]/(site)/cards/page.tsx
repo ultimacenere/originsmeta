@@ -103,6 +103,7 @@ export default async function CardsPage({ params }: { params: LocaleParams }) {
       <div className="mt-6">
         <CardExplorer
             cards={list}
+            adLabel={adsLabels[locale].label}
             sagas={sagaOptions}
             alignments={(["good", "evil", "neutral"] as const).map((id) => ({ id, label: alignLabel[id] }))}
             rarities={(["common", "rare", "epic", "legendary"] as const).map((id) => ({ id, label: rarityLabel[id] }))}

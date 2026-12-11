@@ -83,6 +83,7 @@ export function loadNitroScript(siteId: string): void {
 
 /** Crea uno spazio; con lo script bloccato (ad blocker, rete) la richiesta resta in coda e la pagina non cambia. */
 export function createAd(id: string, options: NitroAdOptions): void {
+  live.set(id, options);
   try {
     void nitroAds()
       .createAd(id, options)
@@ -92,8 +93,40 @@ export function createAd(id: string, options: NitroAdOptions): void {
   }
 }
 
+/** Gli spazi chiesti in questa scheda, con le loro opzioni: servono a `retryEmptyAdsOnConsent`. */
+const live = new Map<string, NitroAdOptions>();
+
+/**
+ * Appena il visitatore risponde alla finestra del consenso, gli spazi rimasti vuoti si chiedono di nuovo (11/12/2026).
+ * Nitro divide i visitatori fra due sistemi d'asta: quello di Prebid aspetta la risposta, l'altro (Scalibur) chiede prima,
+ * senza consenso non trova nessuno e ci riprova solo al giro dopo, quando molti hanno già cambiato pagina.
+ */
+export function retryEmptyAdsOnConsent(): () => void {
+  let done = false;
+  const start = () => {
+    window.__tcfapi?.("addEventListener", 2, (data, success) => {
+      if (done || !success || !data || data.eventStatus !== "useractioncomplete") return;
+      done = true;
+      window.setTimeout(() => {
+        for (const [id, options] of [...live]) {
+          const el = document.getElementById(id);
+          if (!el) live.delete(id);
+          else if (el.dataset.bidder === "blank") createAd(id, options);
+        }
+      }, 300);
+    });
+  };
+  if (window.nitroAds?.loaded) start();
+  else document.addEventListener("nitroAds.loaded", start, { once: true });
+  return () => {
+    done = true;
+    document.removeEventListener("nitroAds.loaded", start);
+  };
+}
+
 /** Toglie uno spazio: Nitro vede sparire l'elemento e libera da solo le sue risorse (NitroAd.onNavigate, api-docs). */
 export function removeAd(id: string): void {
+  live.delete(id);
   const el = document.getElementById(id);
   // le colonne stanno dentro un contenitore fisso di Nitro, col tasto per chiuderle
   (el?.closest(".na-rail") ?? el)?.remove();

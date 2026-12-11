@@ -18,6 +18,7 @@ import { newestCardsFirst } from "@/lib/community/deckVersions";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { THEORY_DECKS_PATH, THEORY_PATH, splitTheory, theoryCards } from "@/lib/theoryCraft";
 import { fillTheory, theoryCraftLabels } from "@/lib/theoryCraftLabels";
+import { adsLabels } from "@/lib/adsLabels";
 
 /**
  * Mazzi theory craft (29/10/2026, Pierluigi: "una sottosezione con tutti i deck theory craftati esattamente uguale alla
@@ -93,6 +94,7 @@ export default async function TheoryDecksPage({ params }: { params: LocaleParams
         <DeckExplorer
           decks={list}
           labels={{
+            ad: adsLabels[locale].label,
             legendary: d.common.filterLegendary,
             archetype: d.common.filterArchetype,
             publishedBy: d.common.publishedBy,

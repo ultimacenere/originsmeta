@@ -16,6 +16,8 @@ import { authorName } from "@/lib/community/util";
 import { supabaseUrl } from "@/lib/supabase/env";
 import { comicLabels } from "@/lib/comicLabels";
 import { ComicCtaBox } from "@/components/comics/ComicCtaBox";
+import { withListAds } from "@/components/ads/listAds";
+import { adsLabels } from "@/lib/adsLabels";
 
 /**
  * Dal 29/09/2026 (pacchetto FUMETTI) fra le news ci sono anche i fumetti dei creator, che stanno nel database: la pagina è
@@ -73,7 +75,8 @@ export default async function NewsPage({ params }: { params: LocaleParams }) {
       {/* "Pubblica un fumetto" per chi può (Creator e Staff): lo decide il browser */}
       <ComicCtaBox labels={C.cta} href={href(locale, "/news/comics/new")} />
       <ol className="mt-10 space-y-4">
-        {feed.map((e) => {
+        {withListAds(
+feed.map((e) => {
           if (e.kind === "comic") {
             const c = e.comic;
             return (
@@ -142,7 +145,9 @@ export default async function NewsPage({ params }: { params: LocaleParams }) {
               )}
             </li>
           );
-        })}
+        }),
+  { label: adsLabels[locale].label, first: 3, every: 5 },
+)}
       </ol>
       <p className="mt-8 text-sm">
         <Link href={href(locale, "/news/comics")} className="link-mint font-bold">

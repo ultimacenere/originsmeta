@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { GLOBAL_PLACEMENTS, NITRO_SITE_ID, RAIL_PLACEMENTS, adsEnabled, contentWidth, pageKind, railSizes } from "@/lib/ads/nitro";
-import { createAd, loadNitroScript, refreshCcpaLinks, removeAd, setNitroCmpLanguage, syncGaConsentFromNitro } from "@/lib/ads/nitroClient";
+import { createAd, loadNitroScript, refreshCcpaLinks, removeAd, retryEmptyAdsOnConsent, setNitroCmpLanguage, syncGaConsentFromNitro } from "@/lib/ads/nitroClient";
 
 /** Altezza dell'anchor in fondo allo schermo: la leggono il piede della pagina e i tasti fissi (globals.css, FeedbackWidget…). */
 const ANCHOR_VAR = "--ad-anchor-h";
@@ -55,20 +55,26 @@ export function NitroAds() {
     if (!kind) document.documentElement.style.removeProperty(ANCHOR_VAR);
   }, [kind]);
 
+  useEffect(() => (adsEnabled() ? retryEmptyAdsOnConsent() : undefined), []);
+
   // Le colonne laterali (11/12/2026): le misure che entrano accanto al contenuto di questa pagina, rifatte quando cambia
   // pagina o la finestra cambia larghezza. Un annuncio nuovo solo se le misure sono diverse da quelle di prima.
   const rails = useRef("");
   useEffect(() => {
     if (!adsEnabled()) return;
     const place = () => {
-      const sizes = kind ? railSizes(document.documentElement.clientWidth, window.innerHeight, contentWidth(pathname)) : [];
-      const key = JSON.stringify(sizes);
+      const fit = (video: boolean) => (kind ? railSizes(document.documentElement.clientWidth, window.innerHeight, contentWidth(pathname), video) : []);
+      const sizes = { left: fit(false), right: fit(kind === "content") };
+      // sotto la testata, il calendario e, in home, lo slider
+      const top = Math.round((document.getElementById("main")?.getBoundingClientRect().top ?? 0) + window.scrollY);
+      const key = JSON.stringify([sizes, top]);
       if (key === rails.current) return;
       rails.current = key;
       const footer = document.querySelector("body > footer")?.clientHeight ?? 0;
       for (const p of RAIL_PLACEMENTS) {
         removeAd(p.id);
-        if (sizes.length) createAd(p.id, { ...p.options, sizes, railOffsetBottom: footer + 24 });
+        const own = p.id === "om-rail-left" ? sizes.left : sizes.right;
+        if (own.length) createAd(p.id, { ...p.options, sizes: own, railOffsetTop: top + 10, railOffsetBottom: footer + 24 });
       }
     };
     let timer = window.setTimeout(place, 0);

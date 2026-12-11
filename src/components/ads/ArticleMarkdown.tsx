@@ -7,8 +7,8 @@ import { Markdown } from "@/components/Markdown";
 import { AdSlot } from "./AdSlot";
 
 /**
- * Il testo di una news o di una guida con gli annunci fra una sezione e l'altra (11/12/2026): circa uno ogni schermata e
- * mezza, al massimo MAX_ARTICLE_ADS per articolo. `part` distingue i pezzi di un testo già diviso dalla pagina (liste dei
+ * Il testo di una news o di una guida con gli annunci fra una sezione e l'altra (11/12/2026): circa uno ogni schermata
+ * di testo, al massimo MAX_ARTICLE_ADS per articolo. `part` distingue i pezzi di un testo già diviso dalla pagina (liste dei
  * mazzi, video), così due spazi non hanno mai lo stesso id. Con gli annunci spenti è il solo `<Markdown>`.
  */
 export function ArticleMarkdown({ source, locale, slot, part = 0, speakers }: { source: string; locale: Locale; slot: Extract<InContentSlot, "newsMid" | "guideMid">; part?: number; speakers?: string[] }) {

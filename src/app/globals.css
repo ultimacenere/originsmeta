@@ -7708,7 +7708,8 @@
     min-height: 100px;
   }
   /* finché l'annuncio non c'è (consenso non dato, niente offerte) non si scrive "Pubblicità" sopra il vuoto */
-  .ad-slot:has(> .ad-slot-box:empty) .ad-slot-label {
+  .ad-slot:has(> .ad-slot-box:empty) .ad-slot-label,
+  .ad-slot:has(> .ad-slot-box[data-bidder="blank"]) .ad-slot-label {
     visibility: hidden;
   }
   .ccpa-link a {

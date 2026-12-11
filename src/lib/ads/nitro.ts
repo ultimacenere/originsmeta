@@ -178,14 +178,15 @@ export const RAIL_TOP = 76;
  * Le misure che entrano in una colonna laterale senza toccare il contenuto (larghezza e altezza della finestra, in px);
  * [] = niente colonna. Il contenuto ha 24 px di margine interno, la colonna 10 px dal bordo e 14 px d'aria.
  */
-export function railSizes(width: number, height: number, content: number): [number, number][] {
+export function railSizes(width: number, height: number, content: number, video = false): [number, number][] {
   const room = (width - content) / 2 + 24 - 10 - 14;
   const tall = height - RAIL_TOP >= 610;
   const out: [number, number][] = [];
   if (room >= 300 && tall) out.push([300, 600]);
   if (room >= 160 && tall) out.push([160, 600]);
   if (room >= 300) out.push([300, 250]);
-  return out;
+  // a destra, dove c'è anche il video flottante (alto 169 px, sopra l'anchor), solo le misure che restano sopra il video
+  return video ? out.filter(([, h]) => RAIL_TOP + 70 + h <= height - 290) : out;
 }
 
 /** Opzioni di `nitroAds.createAd` (api-docs.nitropay.com, NitroAdOptions): si incollano quelle del Placement Builder. */
@@ -204,11 +205,11 @@ export const GLOBAL_PLACEMENTS: readonly (NitroPlacement & { tools: boolean })[]
   { id: "om-video", tools: false, options: { format: "floating" } },
 ];
 
-/** Le colonne laterali: `sizes` e `railOffsetBottom` (il piede della pagina) li mette NitroAds.tsx misurando la pagina. */
+/** Le colonne laterali: `sizes`, `railOffsetTop` (sotto calendario e slider) e `railOffsetBottom` (il piede) li mette NitroAds.tsx misurando la pagina. */
 export const RAIL_PLACEMENTS: readonly NitroPlacement[] = (["right", "left"] as const).map((side) => ({
   id: `om-rail-${side}`,
   // senza whitelist Nitro non cerca collisioni: le misure sono già quelle che ci stanno
-  options: { format: "rail", rail: side, railVerticalAlign: "top", railStickyTop: RAIL_TOP, railOffsetTop: 64, railSpacing: 10 },
+  options: { format: "rail", rail: side, railVerticalAlign: "top", railStickyTop: RAIL_TOP, railSpacing: 10 },
 }));
 
 /**
@@ -261,4 +262,4 @@ export const IN_CONTENT_SLOTS = {
 export type InContentSlot = keyof typeof IN_CONTENT_SLOTS;
 
 /** Quanti spazi al massimo dentro il testo di una news o di una guida (splitMarkdown.ts). */
-export const MAX_ARTICLE_ADS = 4;
+export const MAX_ARTICLE_ADS = 6;

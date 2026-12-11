@@ -164,6 +164,9 @@ describe("colonne e misure", () => {
     assert.deepEqual(railSizes(1521, 640, 768), [[300, 250]]);
     assert.deepEqual(railSizes(1351, 640, 1280), []);
     assert.deepEqual(railSizes(375, 800, 768), []);
+    // a destra col video flottante: il riquadro basso, o niente
+    assert.deepEqual(railSizes(1905, 950, 1280, true), [[300, 250]]);
+    assert.deepEqual(railSizes(1351, 750, 768, true), []);
   });
 
   test("ogni misura proposta sta davvero fra il bordo e il contenuto", () => {

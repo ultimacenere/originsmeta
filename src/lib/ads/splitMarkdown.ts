@@ -4,10 +4,10 @@
  * fondo. I pezzi, rimessi in fila, sono il testo di partenza. Funzione pura, test in nitro.test.ts.
  */
 
-/** Circa una schermata e mezza di testo (caratteri latini). */
-export const AD_CHUNK_CHARS = 1800;
-/** L'ultimo pezzo: sotto la metà si unisce a quello prima (l'annuncio dopo l'articolo arriva subito). */
-const TAIL_CHARS = 900;
+/** Circa una schermata di testo (caratteri latini). */
+export const AD_CHUNK_CHARS = 1400;
+/** L'ultimo pezzo: se è corto si unisce a quello prima (l'annuncio dopo l'articolo arriva subito). */
+const TAIL_CHARS = 700;
 
 /** Un ideogramma occupa il posto di circa due lettere e mezzo. */
 const weight = (s: string) => s.length + (s.match(/[\u3400-\u9fff]/g)?.length ?? 0) * 1.5;

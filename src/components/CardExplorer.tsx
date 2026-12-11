@@ -8,6 +8,7 @@ import type { CardFilterLabels } from "@/lib/cardFilterLabels";
 import { CARD_RANKED_MIN_VOTES, tierFromScore, votesWord } from "@/lib/cardVotes";
 import type { CardVoteWidgetLabels } from "./CardVote";
 import { CardQuickVote, useMyCardVotes } from "./card/CardQuickVote";
+import { withListAds } from "./ads/listAds";
 
 /**
  * Carta del database: i dati della carta che si gira (`FlipCard`, la stessa della scheda di un mazzo, costruiti
@@ -85,6 +86,7 @@ export function CardExplorer({
   keywordOptions,
   filterLabels,
   vote,
+  adLabel,
 }: {
   cards: ExplorerCard[];
   labels: Labels;
@@ -96,6 +98,8 @@ export function CardExplorer({
   filterLabels: CardFilterLabels;
   /** assente: niente voto rapido (community spenta) */
   vote?: ExplorerVote;
+  /** la scritta "Pubblicità" sopra gli annunci fra le carte */
+  adLabel: string;
 }) {
   const initialQ = useSyncExternalStore(noSubscribe, readQueryQ, emptyQ);
   const [qEdit, setQEdit] = useState<string | null>(null);
@@ -375,13 +379,16 @@ export function CardExplorer({
         /* Griglia di illustrazioni: l'immagine è il contenuto, i dettagli si scoprono al passaggio del mouse
            (su touch restano nome e statistiche sotto la carta, e la scheda è a un tocco). Stessa carta della
            scheda di un mazzo (`FlipCard`); qui il piede con nome e statistiche c'è sempre. */
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {list.map((c) => (
+        <ul className="grid grid-flow-dense grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {withListAds(
+list.map((c) => (
             <li key={c.slug} className={`min-w-0${vote && c.votable ? " card-qv-host" : ""}`}>
               <FlipCard card={withLive(c)} labels={flipLabels} sizes="(min-width: 1280px) 190px, (min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw" />
               {vote && c.votable ? <CardQuickVote slug={c.slug} name={c.name} my={my} labels={vote.labels} onVoted={onVoted} /> : null}
             </li>
-          ))}
+          )),
+  { label: adLabel, first: 12, every: 24, max: 5 },
+)}
         </ul>
       )}
     </div>

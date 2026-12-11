@@ -13,6 +13,7 @@ import { LiveBadge } from "./LiveBadge";
 import { ArchetypeIcon } from "./ArchetypeIcon";
 import { bumpDeckStat } from "@/lib/community/deckStatsClient";
 import { compareSaved, compareTrending, recentAt } from "@/lib/community/favorites";
+import { withListAds } from "./ads/listAds";
 
 type DeckCard = {
   name: string;
@@ -115,6 +116,8 @@ export type ExplorerDeck = {
 };
 
 type Labels = {
+  /** la scritta "Pubblicità" sopra gli annunci fra i mazzi */
+  ad: string;
   legendary: string;
   archetype: string;
   /** "Pubblicato da": filtro sulla persona e riga delle schede (27/09/2026, prima "Autore") */
@@ -518,9 +521,10 @@ export function DeckExplorer({ decks, labels, invite }: { decks: ExplorerDeck[];
         <p className="card-night p-6 text-pale-muted">{labels.noResults}</p>
       ) : view === "blocks" ? (
         /* Blocchi: la Leggendaria in grande accanto al mazzo, le dodici carte in griglia. */
-        <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <ul className="grid grid-flow-dense grid-cols-1 gap-4 xl:grid-cols-2">
           {showInvite ? inviteBlock : null}
-          {list.map((d) => (
+          {withListAds(
+list.map((d) => (
             <li key={d.slug} className="card-night p-4 sm:p-5">
               <div className="flex gap-4">
                 <div className="w-[140px] shrink-0">
@@ -596,13 +600,16 @@ export function DeckExplorer({ decks, labels, invite }: { decks: ExplorerDeck[];
                 ))}
               </Link>
             </li>
-          ))}
+          )),
+  { label: labels.ad, first: 6, every: 10 },
+)}
         </ul>
       ) : (
         /* Lista: una riga per mazzo, con tutte le carte in fila. */
         <ul className="flex flex-col gap-2">
           {showInvite ? inviteRow : null}
-          {list.map((d, i) => (
+          {withListAds(
+list.map((d, i) => (
             <li key={d.slug} className="card-night flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:flex-nowrap">
               <span className="w-6 shrink-0 text-right font-mono text-sm text-chalk-muted">{i + 1}.</span>
               <span className="min-w-0 basis-56 sm:shrink-0">
@@ -634,7 +641,9 @@ export function DeckExplorer({ decks, labels, invite }: { decks: ExplorerDeck[];
                 {d.code ? <CopyCode code={d.code} labels={labels} statsSlug={d.statsSlug} /> : null}
               </span>
             </li>
-          ))}
+          )),
+  { label: labels.ad, first: 10, every: 15 },
+)}
         </ul>
       )}
     </div>

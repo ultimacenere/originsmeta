@@ -17,6 +17,7 @@ import { communityGuideLabels } from "@/lib/communityGuideLabels";
 import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
+import { withListAds } from "@/components/ads/listAds";
 
 /**
  * Le guide di Origins TCG in un solo elenco (29/09/2026, Pierluigi: "le guide non devono avere distinzioni tra guide
@@ -146,8 +147,9 @@ export default async function GuidesPage({ params }: { params: LocaleParams }) {
         })}
       </ul>
       <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
-      <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {entries.map((g) => (
+      <ul className="mt-8 grid grid-flow-dense grid-cols-1 gap-6 md:grid-cols-3">
+        {withListAds(
+entries.map((g) => (
           <li key={g.key} className="min-w-0">
             <Link href={g.href} prefetch={false} className="card-night card-night-hover flex h-full min-w-0 flex-col overflow-hidden">
               {g.image ? (
@@ -178,7 +180,9 @@ export default async function GuidesPage({ params }: { params: LocaleParams }) {
               </div>
             </Link>
           </li>
-        ))}
+        )),
+  { label: adsLabels[locale].label, first: 6, every: 12 },
+)}
       </ul>
     </div>
   );

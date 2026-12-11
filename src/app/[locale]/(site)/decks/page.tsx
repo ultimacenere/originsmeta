@@ -227,6 +227,7 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
         <DeckExplorer
           decks={[...list, ...communityList]}
           labels={{
+            ad: adsLabels[locale].label,
             legendary: d.common.filterLegendary,
             archetype: d.common.filterArchetype,
             publishedBy: d.common.publishedBy,
