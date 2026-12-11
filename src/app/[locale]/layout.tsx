@@ -25,6 +25,8 @@ import { SupportPopup } from "@/components/SupportPopup";
 const SUPPORT_POPUP_ON = false;
 import { TOURNAMENT_PROMO, promoActive } from "@/lib/tournamentPromo";
 import { tournamentPromoText } from "@/lib/tournamentPromoLabels";
+import { NitroAds } from "@/components/ads/NitroAds";
+import { adsEnabled } from "@/lib/ads/nitro";
 
 /**
  * I caratteri del sito sono ingranditi con `size-adjust` (src/fonts/index.ts). Safari prima della 17 non lo conosce e
@@ -166,8 +168,15 @@ export default async function LocaleLayout({ children, params }: Props) {
         ) : null}
         {/* Popup "Sostieni OriginsMeta" col tasto PayPal (25/11/2026): a ogni visita, anche a chi l'ha già visto */}
         {/* Spento il 28/11/2026 durante l'Harvest Bowl (Pierluigi: "lo riattiviamo domani"): per riaccenderlo
-            rimettere SUPPORT_POPUP_ON a true. */}
-        {SUPPORT_POPUP_ON ? <SupportPopup locale={l} donateLabel={d.nav.donate} donateAria={d.nav.donateAria} /> : null}
+            rimettere SUPPORT_POPUP_ON a true. Con la pubblicità di Nitro accesa non c'è comunque (Pierluigi, 26/11/2026:
+            "il pop up quando la pubblicità è attiva verrà rimosso") */}
+        {SUPPORT_POPUP_ON && !adsEnabled() ? (
+          <SupportPopup locale={l} donateLabel={d.nav.donate} donateAria={d.nav.donateAria} />
+        ) : null}
+        {/* Pubblicità con Nitro (14/11/2026): script, spazi di tutte le pagine e finestra del consenso per l'UE, solo con
+            gli annunci accesi (NITRO_SITE_ID in src/lib/ads/nitro.ts) e prima del nostro banner, che dove vale il GDPR lascia
+            il posto alla finestra di Nitro */}
+        {adsEnabled() ? <NitroAds /> : null}
         <CookieBanner labels={d.cookies} privacyHref={href(l, "/privacy")} />
         {/* Il grafo del sito su ogni pagina (Ondata 2, GEO-08): il sito nella lingua, OriginsMeta con i fondatori, Koin
             Games come entità propria e il gioco, che la usa per @id come sviluppatore ed editore */}
