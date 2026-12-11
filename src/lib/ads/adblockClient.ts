@@ -2,7 +2,7 @@
  * Le prove nel browser per la finestra dell'ad blocker (11/12/2026): regola e motivi in adblock.ts. Solo per i componenti
  * client. Nessun dato viene letto o salvato: si guarda soltanto se i file di Nitro arrivano.
  */
-import { neverWalled, adblockDetected, adblockSuspected, type AdblockSignals, type Fetched } from "./adblock";
+import { AUCTION_FILES, neverWalled, adblockDetected, adblockSuspected, type AdblockSignals, type Fetched } from "./adblock";
 import { NITRO_SITE_ID, nitroScriptUrl } from "./nitro";
 
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
@@ -39,6 +39,25 @@ async function testScript(): Promise<AdblockSignals["script"]> {
   if (window.__omAds !== "loaded") return "pending";
   for (let i = 0; i < 24 && !window.nitroAds?.loaded; i++) await wait(250);
   return window.nitroAds?.loaded ? "ok" : "stub";
+}
+
+/**
+ * Un file di pubblicità si raggiunge? Solo l'intestazione, senza cookie e senza eseguirlo; qualunque risposta del server
+ * va bene. "fail" è il rifiuto subito, "pending" la rete lenta.
+ */
+async function reachable(url: string): Promise<Fetched> {
+  try {
+    await fetch(url, { method: "HEAD", mode: "no-cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) });
+    return "ok";
+  } catch (e) {
+    return e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError") ? "pending" : "fail";
+  }
+}
+
+/** Quante aziende della pubblicità sono bloccate: basta un loro file fermato. */
+async function testAuctions(): Promise<number> {
+  const blocked = await Promise.all(Object.values(AUCTION_FILES).map(async (urls) => (await Promise.all(urls.map(reachable))).includes("fail")));
+  return blocked.filter(Boolean).length;
 }
 
 /** Un riquadro vuoto fuori dallo schermo con i nomi che gli ad blocker nascondono. */
@@ -83,12 +102,13 @@ let verdict: Promise<boolean> | null = null;
 export function detectAdblock(): Promise<boolean> {
   verdict ??= (async () => {
     if (neverWalled(navigator.userAgent, navigator.webdriver)) return false;
-    const [pixel, script, baitHidden] = await Promise.all([testPixel(), testScript(), testBait()]);
-    const signals: AdblockSignals = { pixel, script, baitHidden };
+    const [pixel, script, baitHidden, auctionsBlocked] = await Promise.all([testPixel(), testScript(), testBait(), testAuctions()]);
+    const signals: AdblockSignals = { pixel, script, baitHidden, auctionsBlocked };
     if (!adblockSuspected(signals)) return false;
     await wait(1500);
     if (signals.script === "fail" && (await retryScript())) signals.script = "pending";
     if (signals.pixel === "fail") signals.pixel = await testPixel();
+    if (signals.auctionsBlocked) signals.auctionsBlocked = await testAuctions();
     if (!adblockSuspected(signals)) return false;
     return adblockDetected(signals, await testReach());
   })().catch(() => false);

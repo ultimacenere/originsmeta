@@ -203,12 +203,19 @@ describe("annunci dentro gli articoli", () => {
 });
 
 describe("chi blocca gli annunci", () => {
-  const ok = { pixel: "ok" as const, script: "ok" as const, baitHidden: false };
+  const ok = { pixel: "ok" as const, script: "ok" as const, baitHidden: false, auctionsBlocked: 0 };
 
   test("blocco vero: tutti e due i file fermati, oppure uno più il riquadro nascosto", () => {
     assert.equal(adblockDetected({ ...ok, pixel: "fail", script: "fail" }, true), true);
     assert.equal(adblockDetected({ ...ok, pixel: "fail", baitHidden: true }, true), true);
     assert.equal(adblockDetected({ ...ok, script: "stub", baitHidden: true }, true), true);
+  });
+
+  test("Nitro passa ma le aste no (11/12/2026): due aziende ferme bastano, una no, e mai senza rete", () => {
+    assert.equal(adblockDetected({ ...ok, auctionsBlocked: 2 }, true), true);
+    assert.equal(adblockDetected({ ...ok, auctionsBlocked: 3 }, true), true);
+    assert.equal(adblockDetected({ ...ok, auctionsBlocked: 1 }, true), false);
+    assert.equal(adblockDetected({ ...ok, auctionsBlocked: 3 }, false), false);
   });
 
   test("nessun blocco: tutto arrivato, rete lenta, un solo segnale, Nitro giù o rete caduta", () => {
