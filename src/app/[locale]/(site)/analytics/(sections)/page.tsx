@@ -19,7 +19,6 @@ import { PageNotes } from "@/components/PageNotes";
 import { TierSectionNotes, TierSourceLine } from "@/components/TierListHeader";
 import { ArchetypeIcon } from "@/components/ArchetypeIcon";
 import { AnalyticsSource } from "@/components/analytics/AnalyticsSource";
-import { CrimsonPromo } from "@/components/crimson/CrimsonPromo";
 import { Band, MoveTag, Portrait, SecHead, Spark, WrBar, fill, rich } from "@/components/analytics/sections/parts";
 import { CopyCode } from "@/components/analytics/sections/CopyCode";
 
@@ -138,7 +137,6 @@ export default async function AnalyticsOverview({ params, searchParams }: { para
         {jsonLd}
         <Band top tone="stage">
           <SecHead as="h1" title={w.h1} brief={[C.unavailable]} />
-          <CrimsonPromo locale={locale} legendaryLabel={d.common.legendary} />
         </Band>
         {notes}
       </>
@@ -219,7 +217,6 @@ export default async function AnalyticsOverview({ params, searchParams }: { para
             </Link>
           ) : null}
         </div>
-        <CrimsonPromo locale={locale} legendaryLabel={d.common.legendary} />
       </Band>
 
       {prudent.length >= 3 ? (

@@ -101,9 +101,9 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
             sub: [
               { label: dict.nav.analytics, path: "/analytics" },
               { label: dict.nav.tracker, path: "/tracker", mobile: true },
-              // i numeri ufficiali della Crimson Cup (20/10/2026, Pierluigi: "si metti la voce crimson cup"), anche nella
-              // tendina del telefono e nel footer
-              { label: dict.nav.crimsonCup, path: "/analytics/crimson-cup", mobile: true },
+              // la voce "Crimson Cup" (20/10–11/12/2026) non c'è più: torneo concluso, pagina in archivio (Pierluigi,
+              // 11/12/2026: "archivia dall analytics le sezioni dedicate alla crimsoncup"); ci porta la scheda dell'evento
+              // fra i passati di /tournaments
             ],
           },
         ]

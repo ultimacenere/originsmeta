@@ -2,7 +2,7 @@ import type { CrimsonCardRow, CrimsonLegendaryRow, CrimsonQualifier, CrimsonStat
 
 /**
  * Crimson Cup: i numeri derivati dalle tabelle ufficiali di Koin (src/lib/data/crimsonCup.ts), per la pagina
- * /analytics/crimson-cup, le schede carta e la fascia di /analytics (20/10/2026). Funzioni pure, senza import a runtime
+ * /analytics/crimson-cup, e le schede carta (20/10/2026). Funzioni pure, senza import a runtime
  * (`node --test src/lib/crimsonCup.test.ts`): i dati si passano come argomenti.
  *
  * Regole:

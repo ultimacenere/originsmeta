@@ -17,6 +17,7 @@ import {
   type PoPlayer,
   type Side,
 } from "@/lib/crimsonPlayoffs";
+import { crimsonCupLabels } from "@/lib/crimsonCupLabels";
 import { crimsonPlayoffsLabels, fillPo, poRoundLabel } from "@/lib/crimsonPlayoffsLabels";
 import { CRIMSON_PLAYOFFS_URL, loadPlayoffs, readPlayoffCreators } from "@/lib/crimsonPlayoffsSource";
 import { CRIMSON_RESULT_URL, crimsonFinals } from "@/lib/data/crimsonCup";
@@ -80,6 +81,7 @@ export default async function CrimsonPlayoffsPage({ params }: { params: LocalePa
         </Link>
       </p>
       <h1 className="t-page mt-2">{L.h1}</h1>
+      <p className="cc-archived">{crimsonCupLabels[locale].archived}</p>
       {extra}
       <div className="an-head-actions">
         <Link href={href(locale, "/analytics/crimson-cup")} prefetch={false} className="btn btn-ghost text-xs">

@@ -1,8 +1,8 @@
 import type { Locale } from "./i18n";
 
 /*
-  Testi della pagina /analytics/crimson-cup, del riquadro "Nella Crimson Cup" delle schede carta e della fascia di
-  /analytics (20/10/2026), nelle sei lingue. Nessun import a runtime: li legge anche il test (crimsonCup.test.ts), che
+  Testi della pagina /analytics/crimson-cup, del riquadro "Nella Crimson Cup" delle schede carta e della nota
+  d'archivio delle due pagine (`archived`), nelle otto lingue. Nessun import a runtime: li legge anche il test (crimsonCup.test.ts), che
   controlla title e description nei limiti di Google e gli stessi segnaposto {…} in ogni lingua.
 
   Parole: "mazzi consegnati" / decks submitted / mazos entregados / decks remis / decks entregues (la consegna dei mazzi
@@ -122,7 +122,8 @@ export type CrimsonLabels = {
     conquestAnchor: string;
   };
   card: { title: string; legendary: string; reached: string; furthest: string; card: string; link: string; source: string };
-  promo: { plate: string; title: string; text: string; cta: string; banned: string; brought: string; card: string };
+  /** nota in cima alle due pagine della Crimson Cup, in archivio dall'11/12/2026 */
+  archived: string;
 };
 
 /** Numero d'ordine nella lingua: 1st / 1ª / 1.ª / 1re / 1ª / 1. / 1-я (Leggendaria e carta sono femminili dove serve). */
@@ -292,15 +293,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "All the Crimson Cup numbers",
       source: "Official Koin Games numbers",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "The tournament numbers",
-      text: "Koin Games' official tables after {q}: who gets banned, who gets brought and the most played cards, next to the ladder.",
-      cta: "Open the Crimson Cup numbers",
-      banned: "Most banned",
-      brought: "Most brought",
-      card: "Most played card",
-    },
+    archived: "This tournament ended on 25 October 2026. This page is an archive.",
   },
   it: {
     meta: {
@@ -454,15 +447,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Tutti i numeri della Crimson Cup",
       source: "Numeri ufficiali di Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "I numeri del torneo",
-      text: "Le tabelle ufficiali di Koin Games dopo la {q}: chi viene bandita, chi viene portata e le carte più giocate, accanto al ladder.",
-      cta: "Apri i numeri della Crimson Cup",
-      banned: "La più bandita",
-      brought: "La più portata",
-      card: "La carta più giocata",
-    },
+    archived: "Torneo concluso il 25 ottobre 2026: questa pagina è in archivio.",
   },
   es: {
     meta: {
@@ -616,15 +601,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Todos los números de la Crimson Cup",
       source: "Números oficiales de Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "Los números del torneo",
-      text: "Las tablas oficiales de Koin Games tras el {q}: quién se banea, quién se lleva y las cartas más usadas, junto al ladder.",
-      cta: "Abrir los números de la Crimson Cup",
-      banned: "La más baneada",
-      brought: "La más llevada",
-      card: "La carta más usada",
-    },
+    archived: "Torneo finalizado el 25 de octubre de 2026: esta página está archivada.",
   },
   fr: {
     meta: {
@@ -778,15 +755,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Tous les chiffres de la Crimson Cup",
       source: "Chiffres officiels de Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "Les chiffres du tournoi",
-      text: "Les tableaux officiels de Koin Games après la qualification {q} : qui est bannie, qui est apportée et les cartes les plus jouées, à côté du ladder.",
-      cta: "Ouvrir les chiffres de la Crimson Cup",
-      banned: "La plus bannie",
-      brought: "La plus apportée",
-      card: "La carte la plus jouée",
-    },
+    archived: "Tournoi terminé le 25 octobre 2026 : cette page est archivée.",
   },
   pt: {
     meta: {
@@ -940,15 +909,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Todos os números da Crimson Cup",
       source: "Números oficiais da Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "Os números do torneio",
-      text: "As tabelas oficiais da Koin Games depois da {q}: quem é banida, quem é levada e as cartas mais usadas, ao lado da ladder.",
-      cta: "Abrir os números da Crimson Cup",
-      banned: "A mais banida",
-      brought: "A mais levada",
-      card: "A carta mais usada",
-    },
+    archived: "Torneio encerrado em 25 de outubro de 2026: esta página está arquivada.",
   },
   de: {
     meta: {
@@ -1102,15 +1063,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Alle Zahlen des Crimson Cup",
       source: "Offizielle Zahlen von Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "Die Zahlen des Turniers",
-      text: "Die offiziellen Tabellen von Koin Games nach {q}: wer gebannt wird, wer mitgebracht wird und die meistgespielten Karten, neben der Ladder.",
-      cta: "Zahlen des Crimson Cup öffnen",
-      banned: "Am häufigsten gebannt",
-      brought: "Am häufigsten mitgebracht",
-      card: "Meistgespielte Karte",
-    },
+    archived: "Das Turnier endete am 25. Oktober 2026: Diese Seite ist archiviert.",
   },
   ru: {
     meta: {
@@ -1264,15 +1217,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Все числа Crimson Cup",
       source: "Официальные числа Koin Games",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "Числа турнира",
-      text: "Официальные таблицы Koin Games после {q}: кого банят, кого берут и самые популярные карты рядом с ладдером.",
-      cta: "Открыть числа Crimson Cup",
-      banned: "Чаще всех банят",
-      brought: "Чаще всех берут",
-      card: "Самая популярная карта",
-    },
+    archived: "Турнир завершился 25 октября 2026 года: эта страница в архиве.",
   },
   "zh-cn": {
     meta: {
@@ -1427,15 +1372,7 @@ export const crimsonCupLabels: Record<Locale, CrimsonLabels> = {
       link: "Crimson Cup 全部数据",
       source: "Koin Games 官方数据",
     },
-    promo: {
-      plate: "Crimson Cup",
-      title: "锦标赛数据",
-      text: "{q} 之后 Koin Games 的官方数据表：谁被禁用、谁被携带、使用最多的卡牌，并与天梯对比。",
-      cta: "打开 Crimson Cup 数据",
-      banned: "禁用最多",
-      brought: "携带最多",
-      card: "使用最多的卡牌",
-    },
+    archived: "锦标赛已于 2026年10月25日结束，本页面已归档。",
   },
 };
 

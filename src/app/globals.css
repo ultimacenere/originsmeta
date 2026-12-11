@@ -6388,51 +6388,16 @@
     color: var(--color-chalk);
   }
 
-  /* la fascia "Crimson Cup" di /analytics */
-  .cc-promo {
-    display: grid;
-    gap: 16px;
-    margin-top: 26px;
-    padding: 18px 20px;
-  }
-  @media (min-width: 900px) {
-    .cc-promo {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
-      align-items: center;
-      padding: 22px 26px;
-    }
-  }
-  .cc-promo p {
-    margin-top: 8px;
-    font-size: 0.88rem;
-    color: var(--color-pale);
-  }
-  .cc-promo-facts {
-    display: grid;
-    gap: 10px;
-  }
-  @media (min-width: 640px) {
-    .cc-promo-facts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .cc-promo-fact {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 10px;
-    align-items: center;
-  }
-  .cc-promo-fact .kicker {
-    color: var(--color-sky);
-  }
-  .cc-promo-fact b {
-    display: block;
-    font: 700 0.9rem var(--font-display);
-    color: var(--color-chalk);
-    overflow-wrap: anywhere;
-  }
-  .cc-promo-fact span.font-mono {
-    font-size: 0.85rem;
+  /* la nota "in archivio" sotto il titolo delle pagine della Crimson Cup (11/12/2026) */
+  .cc-archived {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border: 2px solid var(--color-sky);
+    border-radius: 8px;
+    background: var(--color-night);
+    font-size: 0.875rem;
     color: var(--color-pale);
   }
   .an-reveal.is-pending .cc-fill {

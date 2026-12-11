@@ -62,6 +62,10 @@ import { CrimsonTabs, type CrimsonTab } from "@/components/crimson/CrimsonTabs";
   colorate con una sola tinta per tabella (rosa per i ban, menta per le quote) e il numero sempre scritto; "Insieme" somma
   le tabelle, "Variazione" è l'ultima qualificazione meno quella prima. Le carte che Koin non pubblica in una qualificazione
   hanno il trattino: non zero, e nessuna stima.
+
+  In archivio dall'11/12/2026 (Pierluigi: "archivia dall analytics le sezioni dedicate alla crimsoncup"): via il riquadro da
+  /analytics e la voce dal menu, nota sotto il titolo (`archived`); la pagina e il tabellone restano online, indicizzabili e
+  in sitemap, perché li linkano news, guide e la scheda dell'evento in /tournaments.
 */
 export const revalidate = 300;
 
@@ -1062,6 +1066,7 @@ export default async function CrimsonCupPage({ params }: { params: LocaleParams 
           </Link>
         </p>
         <h1 className="t-page mt-2">{L.h1}</h1>
+        <p className="cc-archived">{L.archived}</p>
         <div className="an-head-actions">
           <Link href={href(locale, "/analytics")} prefetch={false} className="btn btn-ghost text-xs">
             ← {L.back}
