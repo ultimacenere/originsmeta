@@ -70,6 +70,65 @@ export const steamNextFest = {
 
 export const events: Event[] = [
   {
+    // 12/12/2026: il Christmas Clash, torneo di Koin Games del 17-20/12 sul loro Tournament Hub (compete.origins-tcg.com), non su
+    // OriginsMeta. Date, formato e premi dal post Steam del 07/12/2026 alle 23:19 UTC (gid 1851095567589368); check-in e
+    // iscrizioni aperte letti sulla pagina della prima qualificazione il 12/12. Il montepremi completo non è ancora uscito.
+    slug: "christmas-clash",
+    official: true,
+    start: "2026-12-17",
+    end: "2026-12-20",
+    title: n("Christmas Clash", "Christmas Clash", "Christmas Clash", "Christmas Clash", "Christmas Clash", "Christmas Clash", "Christmas Clash", "Christmas Clash"),
+    where: n(
+      "Online, in game; sign-ups and brackets on Koin Games' Tournament Hub",
+      "Online, in gioco; iscrizioni e tabelloni sul Tournament Hub di Koin Games",
+      "Online, en el juego; inscripciones y cuadros en el Tournament Hub de Koin Games",
+      "En ligne, dans le jeu ; inscriptions et tableaux sur le Tournament Hub de Koin Games",
+      "Online, no jogo; inscrições e chaves no Tournament Hub da Koin Games",
+      "Online, im Spiel; Anmeldung und Brackets im Tournament Hub von Koin Games",
+      "Онлайн, в игре; регистрация и сетки на Tournament Hub от Koin Games",
+      "线上，游戏内进行；报名和对阵表在 Koin Games 的 Tournament Hub 上",
+    ),
+    format: n(
+      "Three open qualifiers with no player cap, and you can enter all of them: Thursday 17 December at 17:00 UTC, Friday 18 December at 01:00 and 11:00 UTC. Up to 7 matches, out after 3 losses; 128 players go through in total. Saturday 19 and Sunday 20 December from 15:00 UTC: 7-round Swiss and Top 8. Best-of-3 Conquest with two decks that share no cards, no bans: you have to win with both.",
+      "Tre qualificazioni aperte senza limite di posti, e si possono giocare tutte: giovedì 17 dicembre alle 18:00 italiane, venerdì 18 dicembre alle 02:00 e alle 12:00. Fino a 7 partite, fuori dopo 3 sconfitte; passano in tutto 128 giocatori. Sabato 19 e domenica 20 dicembre dalle 16:00: svizzera da 7 turni e Top 8. Conquest al meglio di tre con due mazzi senza carte in comune, senza ban: bisogna vincere con tutti e due.",
+      "Tres clasificatorias abiertas sin límite de plazas, y puedes jugarlas todas: jueves 17 de diciembre a las 17:00 UTC, viernes 18 de diciembre a la 01:00 y a las 11:00 UTC. Hasta 7 partidas, fuera tras 3 derrotas; pasan 128 jugadores en total. Sábado 19 y domingo 20 de diciembre desde las 15:00 UTC: suizo de 7 rondas y Top 8. Conquest al mejor de tres con dos mazos sin cartas en común, sin bans: hay que ganar con los dos.",
+      "Trois qualifications ouvertes sans limite de places, et on peut toutes les jouer : jeudi 17 décembre à 18 h (heure de Paris), vendredi 18 décembre à 2 h et à 12 h. Jusqu'à 7 matchs, éliminé après 3 défaites ; 128 joueurs passent au total. Samedi 19 et dimanche 20 décembre à partir de 16 h : rondes suisses en 7 tours et Top 8. Conquest en deux manches gagnantes avec deux decks sans aucune carte en commun, sans ban : il faut gagner avec les deux.",
+      "Três classificatórias abertas sem limite de vagas, e dá para jogar todas: quinta-feira, 17 de dezembro, às 17:00 UTC; sexta-feira, 18 de dezembro, à 01:00 e às 11:00 UTC. Até 7 partidas, fora após 3 derrotas; passam 128 jogadores no total. Sábado, 19, e domingo, 20 de dezembro, a partir das 15:00 UTC: suíço de 7 rodadas e Top 8. Conquest em melhor de três com dois decks sem nenhuma carta em comum, sem bans: é preciso vencer com os dois.",
+      "Drei offene Qualifier ohne Teilnehmerlimit, und du kannst alle spielen: Donnerstag, 17. Dezember, 18:00 Uhr MEZ, Freitag, 18. Dezember, 02:00 und 12:00 Uhr MEZ. Bis zu 7 Matches, nach 3 Niederlagen ist Schluss; insgesamt kommen 128 Spieler weiter. Samstag, 19., und Sonntag, 20. Dezember, ab 16:00 Uhr MEZ: Schweizer System mit 7 Runden und Top 8. Conquest im Best-of-3 mit zwei Decks ohne gemeinsame Karten, ohne Bans: Du musst mit beiden gewinnen.",
+      "Три открытые квалификации без ограничения мест, играть можно во всех: четверг, 17 декабря, 17:00 UTC; пятница, 18 декабря, 01:00 и 11:00 UTC. До 7 матчей, вылет после 3 поражений; всего проходят 128 игроков. Суббота, 19 декабря, и воскресенье, 20 декабря, с 15:00 UTC: швейцарка из 7 туров и Top 8. Conquest до двух побед с двумя колодами без общих карт и без банов: выиграть нужно обеими.",
+      "三场公开资格赛，不限人数，可全部参加：12月17日周四 UTC 17:00，12月18日周五 UTC 01:00 和 11:00。最多 7 场对局，输 3 场即淘汰；共 128 人晋级。12月19日周六和 20日周日 UTC 15:00 起：7 轮瑞士轮加八强。Conquest 赛制，三局两胜，两套卡组不能有任何相同卡牌，没有禁用环节：必须用两套卡组各赢一局。",
+    ),
+    prizes: n(
+      "From the Top 128: Spellbook as the tournament promo card, card backs in several tiers and packs. Koin Games has not published the full breakdown yet.",
+      "Dalla Top 128: Spellbook come carta promo del torneo, dorsi di vari livelli e pacchetti. Koin Games non ha ancora pubblicato la ripartizione completa.",
+      "Desde el Top 128: Spellbook como carta promo del torneo, dorsos de varios niveles y sobres. Koin Games aún no ha publicado el reparto completo.",
+      "À partir du Top 128 : Spellbook en carte promo du tournoi, des dos de cartes de plusieurs niveaux et des boosters. Koin Games n'a pas encore publié la répartition complète.",
+      "A partir do Top 128: Spellbook como carta promo do torneio, versos de carta de vários níveis e pacotes. A Koin Games ainda não publicou a divisão completa.",
+      "Ab den Top 128: Spellbook als Promokarte des Turniers, Kartenrücken in mehreren Stufen und Packs. Die vollständige Aufteilung hat Koin Games noch nicht veröffentlicht.",
+      "Начиная с Top 128: Spellbook как промокарта турнира, рубашки карт нескольких уровней и паки. Полное распределение призов Koin Games ещё не опубликовала.",
+      "前 128 名起：赛事促销卡 Spellbook、多个等级的卡背和卡包。Koin Games 尚未公布完整的奖励分配。",
+    ),
+    text: n(
+      "Koin Games' Christmas tournament for Origins TCG, played on its new Tournament Hub: sign in with Steam, register and submit your two decks. Check-in opens two hours before the first qualifier. It will be played on the patch planned for 16 December, and every card in the game is allowed, new ones included.",
+      "Il torneo di Natale di Origins TCG organizzato da Koin Games, sul suo nuovo Tournament Hub: si entra con Steam, ci si iscrive e si consegnano i due mazzi. Il check-in apre due ore prima della prima qualificazione. Si gioca con la patch prevista per il 16 dicembre e valgono tutte le carte del gioco, comprese le nuove.",
+      "El torneo navideño de Origins TCG de Koin Games, en su nuevo Tournament Hub: entras con Steam, te inscribes y entregas tus dos mazos. El check-in abre dos horas antes de la primera clasificatoria. Se juega con el parche previsto para el 16 de diciembre y valen todas las cartas del juego, incluidas las nuevas.",
+      "Le tournoi de Noël d'Origins TCG organisé par Koin Games, sur son nouveau Tournament Hub : on se connecte avec Steam, on s'inscrit et on dépose ses deux decks. Le check-in ouvre deux heures avant la première qualification. Il se joue sur le patch prévu pour le 16 décembre, et toutes les cartes du jeu sont autorisées, nouvelles comprises.",
+      "O torneio de Natal de Origins TCG da Koin Games, no seu novo Tournament Hub: entre com o Steam, inscreva-se e envie seus dois decks. O check-in abre duas horas antes da primeira classificatória. Será jogado no patch previsto para 16 de dezembro, e valem todas as cartas do jogo, inclusive as novas.",
+      "Das Weihnachtsturnier von Koin Games für Origins TCG, im neuen Tournament Hub: mit Steam anmelden, registrieren und deine zwei Decks einreichen. Der Check-in öffnet zwei Stunden vor dem ersten Qualifier. Gespielt wird auf dem für den 16. Dezember geplanten Patch, und alle Karten im Spiel sind erlaubt, auch die neuen.",
+      "Рождественский турнир Koin Games по Origins TCG, на новом Tournament Hub: войдите через Steam, зарегистрируйтесь и сдайте две колоды. Check-in открывается за два часа до первой квалификации. Играть будут на патче, запланированном на 16 декабря; разрешены все карты игры, включая новые.",
+      "Koin Games 举办的 Origins TCG 圣诞锦标赛，在其全新的 Tournament Hub 上进行：用 Steam 登录、报名并提交两套卡组。首场资格赛开始前两小时开放签到。比赛使用计划于 12月16日上线的补丁，游戏中的所有卡牌均可使用，包括新卡。",
+    ),
+    rules: { news: "patch-notes-1216-phantom-cinderella", label: n("Patch for the Christmas Clash", "La patch del Christmas Clash", "El parche del Christmas Clash", "Le patch du Christmas Clash", "O patch do Christmas Clash", "Der Patch zum Christmas Clash", "Патч для Christmas Clash", "Christmas Clash 使用的补丁") },
+    signup: { label: n("Christmas Clash sign-up", "Iscriviti al Christmas Clash", "Inscríbete en el Christmas Clash", "S'inscrire au Christmas Clash", "Inscreva-se no Christmas Clash", "Zum Christmas Clash anmelden", "Записаться на Christmas Clash", "报名 Christmas Clash"), url: "https://compete.origins-tcg.com/" },
+    source: "https://store.steampowered.com/news/app/4429430/view/1851095567589368",
+    // Inizio della prima qualificazione come nel post Steam: 12 PM ET (ora solare, -05:00) = 17:00 UTC.
+    ld: {
+      name: n("Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026", "Christmas Clash 2026"),
+      alternateName: n("Origins TCG Christmas Clash", "Christmas Clash di Origins TCG", "Christmas Clash de Origins TCG", "Christmas Clash d'Origins TCG", "Christmas Clash de Origins TCG", "Christmas Clash von Origins TCG", "Christmas Clash по Origins TCG", "Origins TCG Christmas Clash"),
+      startAt: "2026-12-17T12:00:00-05:00",
+    },
+  },
+  {
     // 01/11/2026: finita la Crimson Cup il calendario era vuoto e la striscia spariva (EventTicker non disegna niente senza
     // eventi futuri). Date dalle fonti già usate da src/lib/kickstarter.ts: apertura il 27/10/2026 (post Steam di Koin),
     // chiusura mercoledì 2 dicembre 2026 alle 09:01 CET (pagina della campagna). Niente tasto con il link referral: la

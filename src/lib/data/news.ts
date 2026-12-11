@@ -817,6 +817,7 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
     // gioco (build 27229551, 08/12), quelli dei luoghi no (i file non dicono quali sono attivi). La grafica del post dice
     // "22 New Locations", le note "twenty": la news segue le note e lo dice. I valori "prima" dei luoghi vengono da locations.ts.
     // Dal 09/12 la 0.9 è in patchOrder e le dodici carte in `enteredGame` (cards.ts): nomi e testi nell'articolo.
+    // Il 12/12 il prossimo bilanciamento passa dal 15 al 16/12: post di apix su Discord, news patch-notes-1216-phantom-cinderella.
     // Copertina: ritaglio 16:9 della testata ufficiale del post (1920×622), solo l'illustrazione, portato a 1600×900.
     slug: "patch-notes-0-9",
     image: "/media/news-patch-0-9.webp",
@@ -825,7 +826,7 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
     cards: ["beowulf", "lancelot", "reflection", "merlins-prophecy", "dragons-breath", "eeyores-tail", "burning-oil", "magic-lamp", "slime", "baba-yaga", "count-orlok", "bell-witch", "eeyore", "grendel", "sinbad"],
     guides: ["roadmap-and-dates", "collector-economy", "origins-tcg-ranked", "origins-tcg-legendaries"],
     date: "2026-12-08",
-    updated: "2026-12-09",
+    updated: "2026-12-12",
     title: n(
       "Origins TCG 0.9 patch notes: 12 new cards, 20 new locations, Lancelot and Reflection change",
       "Patch notes della 0.9 di Origins TCG: 12 carte e 20 luoghi nuovi, cambiano Lancelot e Reflection",
@@ -842,16 +843,16 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
       "Notas del parche 0.9 de Origins TCG: 12 cartas y 20 lugares nuevos, cambios en Lancelot, Reflection y siete lugares, el Battle Log y el Collector Pass.",
     ),
     summary: n(
-      "Koin Games published the notes for update 0.9 of Origins TCG on 8 December 2026 and calls it its biggest update yet. It adds 12 cards and 20 locations, changes Lancelot, Reflection and seven existing locations, and brings the Battle Log, the Collector Pass and an in-game Marketplace. The next balance update is on 15 December, before the Christmas Clash.",
-      "L'8 dicembre 2026 Koin Games ha pubblicato le note dell'aggiornamento 0.9 di Origins TCG, che definisce il più grande finora. Arrivano 12 carte e 20 luoghi, cambiano Lancelot, Reflection e sette luoghi già nel gioco, e debuttano il Battle Log, il Collector Pass e un Marketplace nel gioco. Il prossimo bilanciamento è il 15 dicembre, prima del Christmas Clash.",
-      "El 8 de diciembre de 2026 Koin Games publicó las notas de la actualización 0.9 de Origins TCG, la más grande hasta ahora según el estudio. Añade 12 cartas y 20 lugares, cambia Lancelot, Reflection y siete lugares que ya estaban en el juego, y trae el Battle Log, el Collector Pass y un Marketplace dentro del juego. El próximo cambio de equilibrio es el 15 de diciembre, antes del Christmas Clash.",
+      "Koin Games published the notes for update 0.9 of Origins TCG on 8 December 2026 and calls it its biggest update yet. It adds 12 cards and 20 locations, changes Lancelot, Reflection and seven existing locations, and brings the Battle Log, the Collector Pass and an in-game Marketplace. The next balance update is planned for 16 December, before the Christmas Clash.",
+      "L'8 dicembre 2026 Koin Games ha pubblicato le note dell'aggiornamento 0.9 di Origins TCG, che definisce il più grande finora. Arrivano 12 carte e 20 luoghi, cambiano Lancelot, Reflection e sette luoghi già nel gioco, e debuttano il Battle Log, il Collector Pass e un Marketplace nel gioco. Il prossimo bilanciamento è previsto per il 16 dicembre, prima del Christmas Clash.",
+      "El 8 de diciembre de 2026 Koin Games publicó las notas de la actualización 0.9 de Origins TCG, la más grande hasta ahora según el estudio. Añade 12 cartas y 20 lugares, cambia Lancelot, Reflection y siete lugares que ya estaban en el juego, y trae el Battle Log, el Collector Pass y un Marketplace dentro del juego. El próximo cambio de equilibrio está previsto para el 16 de diciembre, antes del Christmas Clash.",
     ),
     highlights: {
       en: [
         { label: "New content", text: "12 cards and 20 locations", anchor: "new" },
         { label: "Lancelot and Reflection", text: "summoned allies count, and Reflection is now played first", anchor: "cards" },
         { label: "Seven locations", text: "The Hill, The Gallows, Wonderland and more; Training Dojo leaves ranked", anchor: "locations" },
-        { label: "Next balance update", text: "15 December, before the Christmas Clash", anchor: "balance" },
+        { label: "Next balance update", text: "16 December, before the Christmas Clash", anchor: "balance" },
         { label: "Battle Log", text: "press L during a match", anchor: "battle-log" },
         { label: "Collecting", text: "Collector Pass, Curio Chests, Prestige and Marketplace", anchor: "collecting" },
         { label: "Faster combat and deck building", text: "shorter deck codes, and the old ones still work", anchor: "improvements" },
@@ -860,7 +861,7 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
         { label: "Contenuti nuovi", text: "12 carte e 20 luoghi", anchor: "novita" },
         { label: "Lancelot e Reflection", text: "contano anche gli alleati evocati, e Reflection ora si gioca prima", anchor: "carte" },
         { label: "Sette luoghi", text: "The Hill, The Gallows, Wonderland e altri; Training Dojo esce dalle ranked", anchor: "luoghi" },
-        { label: "Prossimo bilanciamento", text: "il 15 dicembre, prima del Christmas Clash", anchor: "bilanciamento" },
+        { label: "Prossimo bilanciamento", text: "il 16 dicembre, prima del Christmas Clash", anchor: "bilanciamento" },
         { label: "Battle Log", text: "si apre con il tasto L durante la partita", anchor: "battle-log" },
         { label: "Collezione", text: "Collector Pass, Curio Chest, Prestige e Marketplace", anchor: "collezione" },
         { label: "Combattimento e deck builder più veloci", text: "codici mazzo più corti, e i vecchi valgono ancora", anchor: "miglioramenti" },
@@ -869,7 +870,7 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
         { label: "Contenido nuevo", text: "12 cartas y 20 lugares", anchor: "novedades" },
         { label: "Lancelot y Reflection", text: "cuentan también los aliados invocados, y Reflection ahora se juega antes", anchor: "cartas" },
         { label: "Siete lugares", text: "The Hill, The Gallows, Wonderland y más; Training Dojo sale de las clasificatorias", anchor: "lugares" },
-        { label: "Próximo cambio de equilibrio", text: "el 15 de diciembre, antes del Christmas Clash", anchor: "equilibrio" },
+        { label: "Próximo cambio de equilibrio", text: "el 16 de diciembre, antes del Christmas Clash", anchor: "equilibrio" },
         { label: "Battle Log", text: "se abre con la tecla L durante la partida", anchor: "battle-log" },
         { label: "Colección", text: "Collector Pass, Curio Chests, Prestige y Marketplace", anchor: "coleccion" },
         { label: "Combate y deck builder más rápidos", text: "códigos de mazo más cortos, y los antiguos siguen funcionando", anchor: "mejoras" },
@@ -879,19 +880,19 @@ OriginsMeta es un sitio fan no oficial, sin afiliación con Koin Games.`,
       en: [
         { q: "What is new in Origins TCG update 0.9?", a: "12 new cards, 20 new locations, the Battle Log, ranked seasons with their own leaderboards, the Lifetime Collector Pass with weekly Curio Chests, the Prestige system and an in-game Marketplace. Lancelot, Reflection and seven existing locations change." },
         { q: "How does Reflection work after update 0.9?", a: "It repeats every allied On Reveal ability that occurs for the rest of the round. So you play it before the cards you want to repeat, like Merlin's Prophecy, and no longer after them." },
-        { q: "When is the next Origins TCG balance update?", a: "On 15 December 2026, just before the Christmas Clash tournament of 17-20 December. Koin says it will publish the changes ahead of time." },
+        { q: "When is the next Origins TCG balance update?", a: "Koin Games plans it for 16 December 2026, the day before the Christmas Clash, the tournament of 17-20 December. The 0.9 notes had said the 15th. The changes are already public." },
         { q: "Do old Origins TCG deck codes still work in 0.9?", a: "Yes. New deck codes are around 30 characters long, and Koin writes that the old ones still work." },
       ],
       it: [
         { q: "Che cosa c'è di nuovo nell'aggiornamento 0.9 di Origins TCG?", a: "12 carte nuove, 20 luoghi nuovi, il Battle Log, le stagioni ranked con una classifica propria, il Lifetime Collector Pass con le Curio Chest settimanali, il sistema Prestige e un Marketplace nel gioco. Cambiano Lancelot, Reflection e sette luoghi già esistenti." },
         { q: "Come funziona Reflection dopo l'aggiornamento 0.9?", a: "Ripete ogni abilità Alla Rivelazione degli alleati che avviene nel resto del round. Quindi si gioca prima delle carte da ripetere, come Merlin's Prophecy, e non più dopo." },
-        { q: "Quando arriva il prossimo bilanciamento di Origins TCG?", a: "Il 15 dicembre 2026, poco prima del Christmas Clash, il torneo del 17-20 dicembre. Koin dice che pubblicherà le modifiche in anticipo." },
+        { q: "Quando arriva il prossimo bilanciamento di Origins TCG?", a: "Koin Games lo prevede per il 16 dicembre 2026, il giorno prima del Christmas Clash, il torneo del 17-20 dicembre. Le note della 0.9 indicavano il 15. Le modifiche sono già pubbliche." },
         { q: "I vecchi codici mazzo di Origins TCG funzionano ancora con la 0.9?", a: "Sì. I codici nuovi sono lunghi circa 30 caratteri e Koin scrive che quelli vecchi valgono ancora." },
       ],
       es: [
         { q: "¿Qué hay de nuevo en la actualización 0.9 de Origins TCG?", a: "12 cartas nuevas, 20 lugares nuevos, el Battle Log, temporadas clasificatorias con su propia tabla, el Lifetime Collector Pass con Curio Chests semanales, el sistema Prestige y un Marketplace dentro del juego. Cambian Lancelot, Reflection y siete lugares que ya existían." },
         { q: "¿Cómo funciona Reflection después de la actualización 0.9?", a: "Repite todas las habilidades Al revelar de tus aliados que ocurran durante el resto de la ronda. Así que se juega antes de las cartas que quieres repetir, como Merlin's Prophecy, y ya no después." },
-        { q: "¿Cuándo es el próximo cambio de equilibrio de Origins TCG?", a: "El 15 de diciembre de 2026, justo antes del Christmas Clash, el torneo del 17 al 20 de diciembre. Koin dice que publicará los cambios con antelación." },
+        { q: "¿Cuándo es el próximo cambio de equilibrio de Origins TCG?", a: "Koin Games lo prevé para el 16 de diciembre de 2026, el día antes del Christmas Clash, el torneo del 17 al 20 de diciembre. Las notas de la 0.9 indicaban el 15. Los cambios ya son públicos." },
         { q: "¿Siguen funcionando los códigos de mazo antiguos de Origins TCG en la 0.9?", a: "Sí. Los códigos nuevos tienen unos 30 caracteres, y Koin escribe que los antiguos siguen funcionando." },
       ],
     },
@@ -944,9 +945,9 @@ It is the update Tim Jooste had dated 8 December in the [State of Origins](/en/n
 
 **Movable** is the new keyword for Move; Koin will apply it more widely in the next update. The notes also mention fixes to interactions with Defender, Move, Rebirth, Silence and several cards and locations: some edge cases may behave differently, so check your combos.
 
-## Next balance update: 15 December {#balance}
+## Next balance update: 16 December {#balance}
 
-Koin does not usually mix balance changes with large feature updates, so the next ones arrive on **15 December**, just before the Christmas Clash, the tournament of 17-20 December. Koin says it will publish them ahead of time. On the state of the meta, it writes that at the [Harvest Bowl](/en/news/harvest-bowl-baine1-wins) every available card appeared in at least one deck.
+Koin does not usually mix balance changes with large feature updates, so the next ones come separately, just before the Christmas Clash, the tournament of 17-20 December. The 0.9 notes gave 15 December as the date. **Update of 12 December:** Koin now plans them for **16 December** and has already published them, together with two new decks: [all the changes](/en/news/patch-notes-1216-phantom-cinderella). On the state of the meta, it writes that at the [Harvest Bowl](/en/news/harvest-bowl-baine1-wins) every available card appeared in at least one deck.
 
 ## Battle Log {#battle-log}
 
@@ -987,7 +988,6 @@ The 12 cards are in the [card database](/en/cards) and in the [deck builder](/en
 ## What we don't know yet {#unknown}
 
 - How many new locations there are: the graphic of the Steam post says 22, the notes say twenty.
-- Which cards change on 15 December.
 - What the Grandmaster fix will be, and when the next update arrives.
 
 Sources: the "Our biggest update ever is here!" post on Steam (8 December 2026, 18:07 UTC) and, for the dates of the tournament, Koin's Steam post on the Christmas Clash. Names, stats and texts of the 12 cards: the game, version 0.9, read on 8 December 2026.`,
@@ -1039,9 +1039,9 @@ Entrano nel gioco **dodici carte** e **venti luoghi**. Le note non ne elencano n
 
 **Movable** è la nuova parola chiave per Move: Koin la userà in modo più esteso nel prossimo aggiornamento. Le note parlano anche di correzioni alle interazioni con Defender, Move, Rebirth, Silence e con diverse carte e luoghi: qualche caso limite può funzionare in modo diverso, quindi ricontrolla le tue combo.
 
-## Prossimo bilanciamento: 15 dicembre {#bilanciamento}
+## Prossimo bilanciamento: 16 dicembre {#bilanciamento}
 
-Di solito Koin non mescola i bilanciamenti con i grandi aggiornamenti, quindi le prossime modifiche arrivano il **15 dicembre**, poco prima del Christmas Clash, il torneo del 17-20 dicembre. Koin dice che le pubblicherà in anticipo. Sullo stato del meta scrive che all'[Harvest Bowl](/it/news/harvest-bowl-baine1-wins) ogni carta disponibile è comparsa in almeno un mazzo.
+Di solito Koin non mescola i bilanciamenti con i grandi aggiornamenti, quindi le prossime modifiche arrivano a parte, poco prima del Christmas Clash, il torneo del 17-20 dicembre. Le note della 0.9 indicavano il 15 dicembre. **Aggiornamento del 12 dicembre:** ora Koin le prevede per il **16 dicembre** e le ha già pubblicate, insieme a due mazzi nuovi: [tutte le modifiche](/it/news/patch-notes-1216-phantom-cinderella). Sullo stato del meta scrive che all'[Harvest Bowl](/it/news/harvest-bowl-baine1-wins) ogni carta disponibile è comparsa in almeno un mazzo.
 
 ## Battle Log {#battle-log}
 
@@ -1082,7 +1082,6 @@ Le 12 carte sono nel [database carte](/it/cards) e nel [deck builder](/it/deck-b
 ## Che cosa non sappiamo ancora {#non-sappiamo}
 
 - Quanti sono i luoghi nuovi: la grafica del post su Steam dice 22, le note venti.
-- Quali carte cambiano il 15 dicembre.
 - Come sarà la correzione per Grandmaster e quando esce il prossimo aggiornamento.
 
 Fonti: il post "Our biggest update ever is here!" su Steam (8 dicembre 2026, 19:07 italiane) e, per le date del torneo, il post di Koin su Steam dedicato al Christmas Clash. Nomi, statistiche e testi delle 12 carte: il gioco, versione 0.9, letto l'8 dicembre 2026.`,
@@ -1134,9 +1133,9 @@ Llegan al juego **doce cartas** y **veinte lugares**. Las notas no dan ni sus no
 
 **Movable** es la nueva palabra clave para Move; Koin la aplicará de forma más amplia en la próxima actualización. Las notas también mencionan correcciones en las interacciones con Defender, Move, Rebirth, Silence y varias cartas y lugares: algunos casos límite pueden funcionar de otra manera, así que revisa tus combos.
 
-## Próximo cambio de equilibrio: 15 de diciembre {#equilibrio}
+## Próximo cambio de equilibrio: 16 de diciembre {#equilibrio}
 
-Koin no suele mezclar los cambios de equilibrio con las grandes actualizaciones, así que los próximos llegan el **15 de diciembre**, justo antes del Christmas Clash, el torneo del 17 al 20 de diciembre. Koin dice que los publicará con antelación. Sobre el estado del meta, escribe que en la [Harvest Bowl](/es/news/harvest-bowl-baine1-wins) todas las cartas disponibles aparecieron en al menos un mazo.
+Koin no suele mezclar los cambios de equilibrio con las grandes actualizaciones, así que los próximos llegan aparte, justo antes del Christmas Clash, el torneo del 17 al 20 de diciembre. Las notas de la 0.9 indicaban el 15 de diciembre. **Actualización del 12 de diciembre:** ahora Koin los prevé para el **16 de diciembre** y ya los ha publicado, junto con dos mazos nuevos: [todos los cambios](/es/news/patch-notes-1216-phantom-cinderella). Sobre el estado del meta, escribe que en la [Harvest Bowl](/es/news/harvest-bowl-baine1-wins) todas las cartas disponibles aparecieron en al menos un mazo.
 
 ## Battle Log {#battle-log}
 
@@ -1177,7 +1176,6 @@ Las 12 cartas están en la [base de datos de cartas](/es/cards) y en el [deck bu
 ## Lo que todavía no sabemos {#pendiente}
 
 - Cuántos son los lugares nuevos: la imagen de la publicación de Steam dice 22; las notas, veinte.
-- Qué cartas cambian el 15 de diciembre.
 - Cómo será la corrección para Grandmaster y cuándo sale la próxima actualización.
 
 Fuentes: la publicación "Our biggest update ever is here!" en Steam (8 de diciembre de 2026, 18:07 UTC) y, para las fechas del torneo, la publicación de Koin en Steam sobre el Christmas Clash. Nombres, estadísticas y textos de las 12 cartas: el juego, versión 0.9, leído el 8 de diciembre de 2026.`,

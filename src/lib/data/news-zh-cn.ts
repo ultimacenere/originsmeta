@@ -210,9 +210,9 @@ OriginsMeta Tracker 2.0 与 Origins TCG 的 0.9 版本同时推出。这是我�
     title: "Origins TCG 0.9 补丁说明：12 张新卡牌、20 个新地点，Lancelot 和 Reflection 改动",
     metaTitle: "Origins TCG 0.9 补丁说明：12 张新卡牌和 20 个新地点",
     description:
-      "Origins TCG 0.9 补丁说明，2026年12月8日公布：新增 12 张卡牌和 20 个地点，Lancelot、Reflection 和七个地点改动，加入对战记录 Battle Log、Collector Pass、Prestige 和游戏内 Marketplace，下一次平衡更新定于 12月15日。",
+      "Origins TCG 0.9 补丁说明，2026年12月8日公布：新增 12 张卡牌和 20 个地点，Lancelot、Reflection 和七个地点改动，加入对战记录 Battle Log、Collector Pass、Prestige 和游戏内 Marketplace，下一次平衡更新定于 12月16日。",
     summary:
-      "2026年12月8日，Koin Games 公布了 Origins TCG 0.9 更新的补丁说明，并称这是迄今最大的一次更新。更新新增 12 张卡牌和 20 个地点，改动了 Lancelot、Reflection 和七个现有地点，并带来 Battle Log、Collector Pass 和游戏内的 Marketplace。下一次平衡更新在 12月15日，赶在 Christmas Clash 之前。",
+      "2026年12月8日，Koin Games 公布了 Origins TCG 0.9 更新的补丁说明，并称这是迄今最大的一次更新。更新新增 12 张卡牌和 20 个地点，改动了 Lancelot、Reflection 和七个现有地点，并带来 Battle Log、Collector Pass 和游戏内的 Marketplace。下一次平衡更新计划于 12月16日上线，赶在 Christmas Clash 之前。",
     body: `**12月9日更新：**0.9 已经上线。本文现在列出了 12 张新卡牌的名称和文本，均读取自游戏。
 
 ## 何时上线 {#he-shi-shang-xian}
@@ -261,9 +261,9 @@ Koin Games 于 **2026年12月8日 UTC 时间 18:07**（北京时间 12月9日 02
 
 **Movable** 是 Move 的新关键词，Koin 将在下次更新中更全面地使用它。补丁说明还提到修复了与 Defender、Move、Rebirth、Silence 以及若干卡牌和地点有关的互动：某些特殊情况的表现可能有变化，请重新检查你的连招。
 
-## 下一次平衡更新：12月15日 {#ping-heng}
+## 下一次平衡更新：12月16日 {#ping-heng}
 
-Koin 通常不会把平衡改动和大型功能更新放在一起，所以下一批改动将在 **12月15日**上线，就在 12月17日至 20日的锦标赛 Christmas Clash 之前。Koin 表示会提前公布改动内容。关于当前环境，Koin 写道，在 [Harvest Bowl](/zh-cn/news/harvest-bowl-baine1-wins) 上，每一张可用卡牌都至少出现在一套卡组中。
+Koin 通常不会把平衡改动和大型功能更新放在一起，所以下一批改动会单独上线，就在 12月17日至 20日的锦标赛 Christmas Clash 之前。0.9 补丁说明给出的日期是 12月15日。**12月12日更新**：Koin 现计划于 **12月16日**上线，并已公布全部改动和两套新卡组：[查看所有改动](/zh-cn/news/patch-notes-1216-phantom-cinderella)。关于当前环境，Koin 写道，在 [Harvest Bowl](/zh-cn/news/harvest-bowl-baine1-wins) 上，每一张可用卡牌都至少出现在一套卡组中。
 
 ## Battle Log {#battle-log}
 
@@ -304,7 +304,6 @@ Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游
 ## 我们还不知道的 {#hai-bu-zhi-dao}
 
 - 新地点到底有多少个：Steam 帖子的配图写的是 22 个，补丁说明写的是二十个。
-- 12月15日会改动哪些卡牌。
 - Grandmaster 的修正具体是什么，以及下次更新何时推出。
 
 来源：Steam 上的帖子“Our biggest update ever is here!”（2026年12月8日，UTC 时间 18:07）；锦标赛日期来自 Koin 在 Steam 上关于 Christmas Clash 的帖子。12 张卡牌的名称、数值和文本：游戏 0.9 版本，读取于 2026年12月8日。`,
@@ -312,7 +311,7 @@ Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游
       { label: "新内容", text: "12 张卡牌和 20 个地点", anchor: "xin-nei-rong" },
       { label: "Lancelot 和 Reflection", text: "被召唤的友方角色也算，Reflection 现在要先打出", anchor: "ka-pai" },
       { label: "七个地点", text: "The Hill、The Gallows、Wonderland 等；Training Dojo 移出排位", anchor: "di-dian" },
-      { label: "下一次平衡更新", text: "12月15日，赶在 Christmas Clash 之前", anchor: "ping-heng" },
+      { label: "下一次平衡更新", text: "12月16日，赶在 Christmas Clash 之前", anchor: "ping-heng" },
       { label: "Battle Log", text: "对局中按 L 键打开", anchor: "battle-log" },
       { label: "收藏", text: "Collector Pass、Curio Chest、Prestige 和 Marketplace", anchor: "shou-cang" },
       { label: "战斗和构筑更快", text: "卡组代码更短，旧代码仍然有效", anchor: "gai-jin" },
@@ -328,7 +327,7 @@ Koin 重申，这些内容全是外观：所有竞技卡牌仍然可以通过游
       },
       {
         q: "Origins TCG 下一次平衡更新是什么时候？",
-        a: "2026年12月15日，就在 12月17日至 20日的锦标赛 Christmas Clash 之前。Koin 表示会提前公布改动内容。",
+        a: "Koin Games 计划于 2026年12月16日上线，即 12月17日至 20日的锦标赛 Christmas Clash 开赛前一天。0.9 补丁说明原定为 15日。改动内容已经公布。",
       },
       {
         q: "Origins TCG 的旧卡组代码在 0.9 中还能用吗？",

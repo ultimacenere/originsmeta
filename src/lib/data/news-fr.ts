@@ -218,7 +218,7 @@ OriginsMeta est un site de fans non officiel, non affilié à Koin Games.`,
     description:
       "Notes du patch 0.9 d'Origins TCG : 12 cartes et 20 lieux en plus, Lancelot, Reflection et sept lieux modifiés, le Battle Log et le Collector Pass.",
     summary:
-      "Le 8 décembre 2026, Koin Games a publié les notes de la mise à jour 0.9 d'Origins TCG, la plus grande à ce jour selon le studio. Elle ajoute 12 cartes et 20 lieux, modifie Lancelot, Reflection et sept lieux déjà présents, et apporte le Battle Log, le Collector Pass et un Marketplace dans le jeu. Le prochain équilibrage arrive le 15 décembre, avant le Christmas Clash.",
+      "Le 8 décembre 2026, Koin Games a publié les notes de la mise à jour 0.9 d'Origins TCG, la plus grande à ce jour selon le studio. Elle ajoute 12 cartes et 20 lieux, modifie Lancelot, Reflection et sept lieux déjà présents, et apporte le Battle Log, le Collector Pass et un Marketplace dans le jeu. Le prochain équilibrage est prévu pour le 16 décembre, avant le Christmas Clash.",
     body: `**Mise à jour du 9 décembre :** la 0.9 est dans le jeu. L'article donne maintenant les noms et les textes des 12 nouvelles cartes, lus dans le jeu.
 
 ## Quand elle arrive {#quand}
@@ -267,9 +267,9 @@ C'est la mise à jour que Tim Jooste avait fixée au 8 décembre dans le [State 
 
 **Movable** est le nouveau mot-clé pour Move ; Koin l'appliquera plus largement dans la prochaine mise à jour. Les notes mentionnent aussi des corrections sur les interactions avec Defender, Move, Rebirth, Silence et plusieurs cartes et lieux : certains cas limites peuvent fonctionner autrement, alors vérifiez vos combos.
 
-## Prochain équilibrage : le 15 décembre {#equilibrage}
+## Prochain équilibrage : le 16 décembre {#equilibrage}
 
-En général, Koin ne mélange pas l'équilibrage et les grandes mises à jour : les prochains changements arrivent donc le **15 décembre**, juste avant le Christmas Clash, le tournoi du 17 au 20 décembre. Koin dit qu'il les publiera à l'avance. Sur l'état du méta, le studio écrit qu'à la [Harvest Bowl](/fr/news/harvest-bowl-baine1-wins), toutes les cartes disponibles sont apparues dans au moins un deck.
+En général, Koin ne mélange pas l'équilibrage et les grandes mises à jour : les prochains changements arrivent donc à part, juste avant le Christmas Clash, le tournoi du 17 au 20 décembre. Les notes de la 0.9 indiquaient le 15 décembre. **Mise à jour du 12 décembre :** Koin les prévoit maintenant pour le **16 décembre** et les a déjà publiés, avec deux nouveaux decks : [tous les changements](/fr/news/patch-notes-1216-phantom-cinderella). Sur l'état du méta, le studio écrit qu'à la [Harvest Bowl](/fr/news/harvest-bowl-baine1-wins), toutes les cartes disponibles sont apparues dans au moins un deck.
 
 ## Battle Log {#battle-log}
 
@@ -310,7 +310,6 @@ Les 12 cartes sont dans la [base de données des cartes](/fr/cards) et dans le [
 ## Ce que nous ne savons pas encore {#a-savoir}
 
 - Combien il y a de nouveaux lieux : l'image du post Steam en annonce 22, les notes vingt.
-- Quelles cartes changent le 15 décembre.
 - En quoi consistera la correction pour Grandmaster, et quand sort la prochaine mise à jour.
 
 Sources : le post « Our biggest update ever is here! » sur Steam (8 décembre 2026, 18:07 UTC) et, pour les dates du tournoi, le post Steam de Koin sur le Christmas Clash. Noms, statistiques et textes des 12 cartes : le jeu, version 0.9, lu le 8 décembre 2026.`,
@@ -318,7 +317,7 @@ Sources : le post « Our biggest update ever is here! » sur Steam (8 décemb
       { label: "Nouveau contenu", text: "12 cartes et 20 lieux", anchor: "nouveautes" },
       { label: "Lancelot et Reflection", text: "les alliés invoqués comptent aussi, et Reflection se joue désormais avant", anchor: "cartes" },
       { label: "Sept lieux", text: "The Hill, The Gallows, Wonderland et d'autres ; Training Dojo quitte le mode classé", anchor: "lieux" },
-      { label: "Prochain équilibrage", text: "le 15 décembre, avant le Christmas Clash", anchor: "equilibrage" },
+      { label: "Prochain équilibrage", text: "le 16 décembre, avant le Christmas Clash", anchor: "equilibrage" },
       { label: "Battle Log", text: "touche L pendant la partie", anchor: "battle-log" },
       { label: "Collection", text: "Collector Pass, Curio Chests, Prestige et Marketplace", anchor: "collection" },
       { label: "Combat et deck builder plus rapides", text: "codes de deck plus courts, et les anciens fonctionnent toujours", anchor: "ameliorations" },
@@ -334,7 +333,7 @@ Sources : le post « Our biggest update ever is here! » sur Steam (8 décemb
       },
       {
         q: "Quand arrive le prochain équilibrage d'Origins TCG ?",
-        a: "Le 15 décembre 2026, juste avant le Christmas Clash, le tournoi du 17 au 20 décembre. Koin dit qu'il publiera les changements à l'avance.",
+        a: "Koin Games le prévoit pour le 16 décembre 2026, la veille du Christmas Clash, le tournoi du 17 au 20 décembre. Les notes de la 0.9 indiquaient le 15. Les changements sont déjà publics.",
       },
       {
         q: "Les anciens codes de deck d'Origins TCG fonctionnent-ils encore avec la 0.9 ?",

@@ -207,7 +207,7 @@ OriginsMeta ist eine inoffizielle Fanseite und nicht mit Koin Games verbunden.`,
     description:
       "Die Patchnotes 0.9 von Origins TCG: 12 neue Karten, 20 neue Orte, Änderungen an Lancelot, Reflection und sieben Orten, Battle Log und Collector Pass.",
     summary:
-      "Am 8. Dezember 2026 hat Koin Games die Patchnotes zum Update 0.9 von Origins TCG veröffentlicht, laut Studio das bisher größte. Es bringt 12 Karten und 20 Orte, ändert Lancelot, Reflection und sieben vorhandene Orte und führt das Battle Log, den Collector Pass und einen Marketplace im Spiel ein. Das nächste Balance-Update kommt am 15. Dezember, vor dem Christmas Clash.",
+      "Am 8. Dezember 2026 hat Koin Games die Patchnotes zum Update 0.9 von Origins TCG veröffentlicht, laut Studio das bisher größte. Es bringt 12 Karten und 20 Orte, ändert Lancelot, Reflection und sieben vorhandene Orte und führt das Battle Log, den Collector Pass und einen Marketplace im Spiel ein. Das nächste Balance-Update ist für den 16. Dezember geplant, vor dem Christmas Clash.",
     body: `**Update vom 9. Dezember:** 0.9 ist im Spiel. Der Artikel enthält jetzt die Namen und Texte der 12 neuen Karten, gelesen im Spiel.
 
 ## Wann es kommt {#wann}
@@ -256,9 +256,9 @@ Es ist das Update, das Tim Jooste im [State of Origins](/de/news/state-of-origin
 
 **Movable** ist das neue Schlüsselwort für Move; Koin will es im nächsten Update breiter einsetzen. Die Patchnotes nennen außerdem Korrekturen bei Interaktionen mit Defender, Move, Rebirth, Silence und mehreren Karten und Orten: Einzelne Grenzfälle können sich anders verhalten, also prüf deine Combos.
 
-## Nächstes Balance-Update: 15. Dezember {#balance}
+## Nächstes Balance-Update: 16. Dezember {#balance}
 
-Koin mischt Balance-Änderungen in der Regel nicht mit großen Updates, deshalb kommen die nächsten am **15. Dezember**, kurz vor dem Christmas Clash, dem Turnier vom 17. bis 20. Dezember. Laut Koin werden sie vorab veröffentlicht. Zum Stand des Metas schreibt Koin, dass beim [Harvest Bowl](/de/news/harvest-bowl-baine1-wins) jede verfügbare Karte in mindestens einem Deck vorkam.
+Koin mischt Balance-Änderungen in der Regel nicht mit großen Updates, deshalb kommen die nächsten getrennt, kurz vor dem Christmas Clash, dem Turnier vom 17. bis 20. Dezember. Die Patchnotes zur 0.9 nannten den 15. Dezember. **Update vom 12. Dezember:** Koin plant sie jetzt für den **16. Dezember** und hat sie schon veröffentlicht, zusammen mit zwei neuen Decks: [alle Änderungen](/de/news/patch-notes-1216-phantom-cinderella). Zum Stand des Metas schreibt Koin, dass beim [Harvest Bowl](/de/news/harvest-bowl-baine1-wins) jede verfügbare Karte in mindestens einem Deck vorkam.
 
 ## Battle Log {#battle-log}
 
@@ -299,7 +299,6 @@ Die 12 Karten sind in der [Kartendatenbank](/de/cards) und im [Deckbuilder](/de/
 ## Was wir noch nicht wissen {#offen}
 
 - Wie viele neue Orte es sind: Die Grafik des Steam-Beitrags nennt 22, die Patchnotes zwanzig.
-- Welche Karten sich am 15. Dezember ändern.
 - Wie die Korrektur für Grandmaster aussieht und wann das nächste Update kommt.
 
 Quellen: der Beitrag „Our biggest update ever is here!“ auf Steam (8. Dezember 2026, 18:07 UTC) und, für die Turniertermine, Koins Steam-Beitrag zum Christmas Clash. Namen, Werte und Texte der 12 Karten: das Spiel, Version 0.9, gelesen am 8. Dezember 2026.`,
@@ -307,7 +306,7 @@ Quellen: der Beitrag „Our biggest update ever is here!“ auf Steam (8. Dezemb
       { label: "Neue Inhalte", text: "12 Karten und 20 Orte", anchor: "neu" },
       { label: "Lancelot und Reflection", text: "beschworene Verbündete zählen mit, und Reflection spielst du jetzt zuerst", anchor: "karten" },
       { label: "Sieben Orte", text: "The Hill, The Gallows, Wonderland und mehr; Training Dojo verlässt die Rangliste", anchor: "orte" },
-      { label: "Nächstes Balance-Update", text: "15. Dezember, vor dem Christmas Clash", anchor: "balance" },
+      { label: "Nächstes Balance-Update", text: "16. Dezember, vor dem Christmas Clash", anchor: "balance" },
       { label: "Battle Log", text: "Taste L während des Matches", anchor: "battle-log" },
       { label: "Sammeln", text: "Collector Pass, Curio Chests, Prestige und Marketplace", anchor: "sammeln" },
       { label: "Kampf und Deckbuilder schneller", text: "kürzere Deckcodes, und die alten funktionieren weiterhin", anchor: "verbesserungen" },
@@ -323,7 +322,7 @@ Quellen: der Beitrag „Our biggest update ever is here!“ auf Steam (8. Dezemb
       },
       {
         q: "Wann kommt das nächste Balance-Update von Origins TCG?",
-        a: "Am 15. Dezember 2026, kurz vor dem Christmas Clash, dem Turnier vom 17. bis 20. Dezember. Laut Koin werden die Änderungen vorab veröffentlicht.",
+        a: "Koin Games plant es für den 16. Dezember 2026, einen Tag vor dem Christmas Clash, dem Turnier vom 17. bis 20. Dezember. Die Patchnotes zur 0.9 nannten den 15. Die Änderungen sind schon veröffentlicht.",
       },
       {
         q: "Funktionieren alte Deckcodes von Origins TCG in 0.9 noch?",
