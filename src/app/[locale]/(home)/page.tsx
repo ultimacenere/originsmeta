@@ -40,7 +40,9 @@ import { TRACKER2_PATH, TRACKER2_SLIDE_IMAGE, tracker2SlideLabels } from "@/lib/
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 import { KickstarterBar } from "@/components/KickstarterBar";
-import { eventPath } from "@/lib/event/links";
+import { eventPath } from "@/lib/event/links";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /** Fino a quando la slide dell'Attrix Showmatch sta nella home (16/11/2026: fino alla fine del 22/11, ora italiana). */
 const ATTRIX_SLIDE_UNTIL = Date.parse("2026-11-23T00:00:00+01:00");
@@ -603,6 +605,8 @@ export default async function Home({ params }: { params: LocaleParams }) {
             {supabaseEnabled ? <TierInvite text={ti.intro.replace(/\{min\}/g, String(COMMUNITY_MIN_LISTS))} cta={ti.cta} href={href(locale, "/tier-list/create")} /> : null}
           </section>
 
+          <AdSlot slot="home" n={1} label={adsLabels[locale].label} />
+
           {/* MetaShifting: striscia della stessa misura e dello stesso stile della tier list (note 7.0), con il post-it
               grande "META" ruotato dall'altra parte, così le due etichette non sembrano fotocopie (disegno del 22/09/2026) */}
           <section className="strip-labeled card-night mt-8 flex flex-col justify-center" aria-labelledby="home-metashift" data-om-placement="home_metashift">
@@ -689,6 +693,10 @@ export default async function Home({ params }: { params: LocaleParams }) {
         </section>
 
         {/* Parti da qui: tre guide per chi arriva adesso, in ordine di lettura, numerate a penna */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <AdSlot slot="home" n={2} label={adsLabels[locale].label} />
+        </div>
+
         <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6" aria-labelledby="home-start" data-om-placement="home_guides">
           <HomeHead id="home-start" title={d.home.guidesTitle} link={{ href: href(locale, "/guides"), label: d.common.viewAll }} />
           <ol className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">

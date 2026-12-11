@@ -25,7 +25,9 @@ import { CardName } from "@/components/CardChip";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { communityExplorerDecks, deckArt } from "@/lib/community/explorerDecks";
 import { newestCardsFirst } from "@/lib/community/deckVersions";
-import { officialDecks } from "@/lib/theoryCraft";
+import { officialDecks } from "@/lib/theoryCraft";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /** I mazzi della community arrivano da Supabase: la pagina si rigenera al massimo ogni 5 minuti (e subito dopo ogni pubblicazione). */
 export const revalidate = 300;
@@ -218,6 +220,7 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
         </Link>
       </p>
 
+      <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
       <div className="mt-6">
         {/* sposta l'anteprima della carta quando uscirebbe dai bordi della finestra */}
         <CardMentionEdges />
@@ -259,6 +262,8 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
           invite={{ href: href(locale, "/deck-builder"), title: d.decks.inviteTitle, text: d.decks.inviteText, cta: d.decks.inviteCta }}
         />
       </div>
+
+      <AdSlot slot="list" label={adsLabels[locale].label} />
 
       {/*
         I migliori mazzi adesso (Ondata 3, C18): la classifica dei voti, con l'ancora tradotta per lingua

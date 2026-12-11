@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { href, type Locale } from "@/lib/i18n";
 import { videoLabels } from "@/lib/videoLabels";
 import { splitAfterSection, type GuideSegment, type GuideVideoItem } from "@/lib/videos";
-import { Markdown } from "./Markdown";
+import { ArticleMarkdown } from "./ads/ArticleMarkdown";
 import { VideoEmbed } from "./VideoEmbed";
 
 type Common = {
@@ -39,7 +39,7 @@ export function GuideVideoList({ items, title, locale, className = "" }: Common 
 
 /**
  * Il testo della guida con i video indicati da `before` fra un pezzo e l'altro, poi quelli in fondo (`at: "end"`).
- * Senza video è il solo `<Markdown>` di prima, con il testo intero. `insert` mette un blocco della pagina alla fine della
+ * Senza video è il testo intero, con gli annunci fra le sezioni (`ArticleMarkdown`). `insert` mette un blocco della pagina alla fine della
  * sezione con quell'ancora (`splitAfterSection`): le promo Alpha nella guida al Kickstarter.
  */
 export function GuideBody({ segments, end, title, locale, insert }: Common & { segments: GuideSegment[]; end: GuideVideoItem[]; insert?: { anchor: string; node: ReactNode } }) {
@@ -48,12 +48,12 @@ export function GuideBody({ segments, end, title, locale, insert }: Common & { s
       {segments.map((s, i) => {
         if (s.kind !== "md") return <GuideVideoList key={i} items={s.items} title={title} locale={locale} className="my-8" />;
         const parts = insert ? splitAfterSection(s.source, insert.anchor) : null;
-        if (!parts) return <Markdown key={i} source={s.source} linkCards={locale} />;
+        if (!parts) return <ArticleMarkdown key={i} slot="guideMid" part={i} source={s.source} locale={locale} />;
         return (
           <Fragment key={i}>
-            <Markdown source={parts[0]} linkCards={locale} />
+            <ArticleMarkdown slot="guideMid" part={i} source={parts[0]} locale={locale} />
             {insert?.node}
-            {parts[1].trim() ? <Markdown source={parts[1]} linkCards={locale} /> : null}
+            {parts[1].trim() ? <ArticleMarkdown slot="guideMid" part={i + 5} source={parts[1]} locale={locale} /> : null}
           </Fragment>
         );
       })}

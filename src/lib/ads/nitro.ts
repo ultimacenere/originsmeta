@@ -67,46 +67,125 @@ export function nitroDemo(hostname: string): boolean {
 }
 
 /**
- * Le sezioni con gli annunci: le pagine da leggere. Mai negli strumenti (deck builder, draft, Tracker, Mercato), nei
- * tornei e negli eventi in onda, nell'account e nei moduli, nelle landing (Kickstarter, /twitch, /for-creators, /tracker),
- * in /live (le dirette hanno già il loro lettore), nelle pagine legali e negli overlay (che stanno fuori da [locale]).
- * "" è la home.
+ * Le sezioni con gli annunci: dall'11/12/2026 quasi tutto il sito (Pierluigi: "oggi devono entrare i soldi delle
+ * pubblicità"). Le pagine da leggere hanno tutti gli spazi, gli strumenti quelli che non coprono i comandi (niente video
+ * flottante: `pageKind`). "" è la home. Una cartella nuova in src/app/[locale] va scritta qui o in NO_AD_SECTIONS: il test
+ * le confronta.
  */
 export const AD_SECTIONS = [
   "",
-  "news",
-  "guides",
-  "cards",
-  "locations",
-  "tier-list",
-  "metashifting",
-  "decks",
+  "about",
   "analytics",
-  "creators",
-  "faq",
   "authors",
-  "u",
+  "cards",
+  "creators",
+  "deck-builder",
+  "decks",
+  "draft",
+  "events",
+  "faq",
+  "for-creators",
+  "guides",
+  "kickstarter",
+  "live",
+  "locations",
+  "market",
+  // Analytics e Mercato senza l'accesso: l'indirizzo è il loro, la pagina servita è questa (src/proxy.ts)
+  "members-only",
+  "metashifting",
+  "news",
   "theory-craft",
+  "tier-list",
+  "tournaments",
+  "tracker",
+  "tracker-2",
+  "twitch",
+  "u",
 ] as const;
 
-/** Pezzi del percorso che sono moduli o strumenti anche dentro una sezione con gli annunci (modifica, pubblicazione…). */
+/** Senza annunci: account e accesso, pagine legali, la pagina interna dello stile. Gli overlay stanno fuori da [locale]. */
+export const NO_AD_SECTIONS = ["account", "login", "privacy", "style", "terms"] as const;
+
+/** Sezioni che sono strumenti, per intero: niente video flottante sopra i comandi. */
+const TOOL_SECTIONS = ["deck-builder", "draft", "events", "live", "market"] as const;
+
+/** Pezzi del percorso che sono moduli o strumenti dentro una sezione da leggere (modifica, pubblicazione…). */
 export const TOOL_SEGMENTS = ["new", "edit", "publish", "submit", "create"] as const;
+
+/** Pagine di regia degli eventi, usate da caster e mod mentre si va in onda: niente annunci. */
+const STAFF_SEGMENTS = ["regia", "mod", "board"] as const;
 
 /** Lingue del sito, scritte per esteso come nel matcher di src/proxy.ts (il test le confronta con `locales`). */
 const LOCALE_PREFIX = /^\/(en|it|es|fr|pt|de|ru|zh-cn)(?:\/(.*))?$/;
 
-/** Se una pagina (percorso con la lingua, senza query) può mostrare gli annunci. */
-export function adsAllowedPath(pathname: string): boolean {
+/** I pezzi del percorso dopo la lingua; null se la lingua non c'è. */
+function pathParts(pathname: string): string[] | null {
   const path = pathname.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
   const m = LOCALE_PREFIX.exec(path);
-  if (!m) return false;
-  const parts = (m[2] ?? "").split("/").filter(Boolean);
+  return m ? (m[2] ?? "").split("/").filter(Boolean) : null;
+}
+
+const has = (list: readonly string[], v: string) => list.includes(v);
+
+/** Che pagina è per gli annunci: "content" tutti gli spazi, "tool" senza il video flottante, null nessun annuncio. */
+export function pageKind(pathname: string): "content" | "tool" | null {
+  const parts = pathParts(pathname);
+  if (!parts) return null;
   const section = parts[0] ?? "";
-  if (!(AD_SECTIONS as readonly string[]).includes(section)) return false;
-  if (parts.some((p) => (TOOL_SEGMENTS as readonly string[]).includes(p))) return false;
-  // Theory craft: il deck builder no, l'elenco dei mazzi sì
-  if (section === "theory-craft" && parts[1] !== "decks") return false;
-  return true;
+  if (!has(AD_SECTIONS, section)) return null;
+  if (section === "events" && parts.some((p) => has(STAFF_SEGMENTS, p))) return null;
+  if (has(TOOL_SECTIONS, section) || parts.some((p) => has(TOOL_SEGMENTS, p))) return "tool";
+  // la scheda di un torneo: check-in, consegna dei mazzi, stanza partita, gestione
+  if (section === "tournaments" && parts.length > 1) return "tool";
+  // Theory craft: il deck builder è uno strumento, l'elenco dei mazzi si legge
+  if (section === "theory-craft" && parts[1] !== "decks") return "tool";
+  return "content";
+}
+
+/** Se una pagina (percorso con la lingua, senza query) può mostrare gli annunci. */
+export function adsAllowedPath(pathname: string): boolean {
+  return pageKind(pathname) !== null;
+}
+
+/**
+ * Se una pagina può chiudersi con la finestra dell'ad blocker (adblock.ts): tutte quelle con gli annunci tranne la scheda
+ * di un torneo e le sue pagine, dove un giocatore in gara deve poter fare il check-in e mettere il risultato.
+ */
+export function wallAllowedPath(pathname: string): boolean {
+  const parts = pathParts(pathname);
+  if (!parts || pageKind(pathname) === null) return false;
+  return !(parts[0] === "tournaments" && parts.length > 1);
+}
+
+/** Quanto è largo al massimo il contenuto di una pagina, in px: i `max-w-*` delle pagine. Serve alle colonne laterali. */
+export function contentWidth(pathname: string): number {
+  const [section = "", second] = pathParts(pathname) ?? [];
+  if (section === "news") return !second ? 896 : second === "comics" ? 1024 : 768;
+  if (section === "guides") return second && second !== "community" ? 896 : 1280;
+  if (section === "cards") return second ? 1024 : 1280;
+  if (section === "decks") return second === "community" ? 1024 : second === "tournament" ? 1152 : 1280;
+  if (section === "tournaments") return second ? 1024 : 1280;
+  if (section === "faq" || section === "about" || section === "authors") return 896;
+  if (section === "creators" || section === "live" || section === "tracker" || section === "tracker-2") return 1024;
+  if (section === "kickstarter" || section === "for-creators") return 1152;
+  return 1280;
+}
+
+/** Altezza dell'header fisso più l'aria sotto: le colonne stanno più in basso. */
+export const RAIL_TOP = 76;
+
+/**
+ * Le misure che entrano in una colonna laterale senza toccare il contenuto (larghezza e altezza della finestra, in px);
+ * [] = niente colonna. Il contenuto ha 24 px di margine interno, la colonna 10 px dal bordo e 14 px d'aria.
+ */
+export function railSizes(width: number, height: number, content: number): [number, number][] {
+  const room = (width - content) / 2 + 24 - 10 - 14;
+  const tall = height - RAIL_TOP >= 610;
+  const out: [number, number][] = [];
+  if (room >= 300 && tall) out.push([300, 600]);
+  if (room >= 160 && tall) out.push([160, 600]);
+  if (room >= 300) out.push([300, 250]);
+  return out;
 }
 
 /** Opzioni di `nitroAds.createAd` (api-docs.nitropay.com, NitroAdOptions): si incollano quelle del Placement Builder. */
@@ -114,51 +193,72 @@ export type NitroAdOptions = Record<string, unknown>;
 export type NitroPlacement = { id: string; options: NitroAdOptions };
 
 /**
- * Gli spazi di tutte le pagine con gli annunci, dal layout di partenza consigliato da Nitro (guida di onboarding,
- * "Recommended Quick-Start Layout"): anchor in fondo allo schermo, colonna fissa a destra solo dove c'è posto accanto
- * alla pagina (che è larga al massimo 1280 px), video flottante su desktop e telefono. Non hanno bisogno di un
- * contenitore nella pagina. Quando arrivano i frammenti del Placement Builder del pannello, le opzioni si incollano qui.
+ * Gli spazi di tutte le pagine con gli annunci, dal layout consigliato da Nitro ("anchor, a rail or two, a video player,
+ * and then in-content units spaced out to include 1 per page viewport"): anchor in fondo allo schermo, video flottante
+ * (non sugli strumenti) e, dall'11/12/2026, una colonna per lato dove c'è posto (`RAIL_PLACEMENTS`, misure da
+ * `railSizes`). Non hanno bisogno di un contenitore nella pagina.
  */
-export const GLOBAL_PLACEMENTS: readonly NitroPlacement[] = [
+export const GLOBAL_PLACEMENTS: readonly (NitroPlacement & { tools: boolean })[] = [
   // chiudibile, solo per la pagina in cui lo si chiude (anchorPersistClose resta false)
-  { id: "om-anchor", options: { format: "anchor-v2", anchor: "bottom", anchorClose: true } },
-  {
-    id: "om-rail-right",
-    options: {
-      format: "rail",
-      rail: "right",
-      railOffsetTop: 96,
-      railSpacing: 16,
-      sizes: [
-        [160, 600],
-        [300, 600],
-        [300, 250],
-      ],
-      mediaQuery: "(min-width: 1700px)",
-    },
-  },
-  { id: "om-video", options: { format: "floating" } },
+  { id: "om-anchor", tools: true, options: { format: "anchor-v2", anchor: "bottom", anchorClose: true } },
+  { id: "om-video", tools: false, options: { format: "floating" } },
 ];
 
-/**
- * Gli spazi nel testo (`AdSlot`): solo sotto la prima schermata, al massimo uno per altezza di schermo, caricati quando
- * stanno per entrare nello schermo (`renderVisibleOnly`), come chiede Nitro.
- */
-export const IN_CONTENT_OPTIONS: NitroAdOptions = {
-  format: "display",
-  renderVisibleOnly: true,
-  sizes: [
-    [300, 250],
-    [336, 280],
-    [728, 90],
-  ],
-};
+/** Le colonne laterali: `sizes` e `railOffsetBottom` (il piede della pagina) li mette NitroAds.tsx misurando la pagina. */
+export const RAIL_PLACEMENTS: readonly NitroPlacement[] = (["right", "left"] as const).map((side) => ({
+  id: `om-rail-${side}`,
+  // senza whitelist Nitro non cerca collisioni: le misure sono già quelle che ci stanno
+  options: { format: "rail", rail: side, railVerticalAlign: "top", railStickyTop: RAIL_TOP, railOffsetTop: 64, railSpacing: 10 },
+}));
 
-/** Gli id degli spazi nel testo, uno per posto: due spazi sulla stessa pagina non hanno mai lo stesso id. */
+/**
+ * Gli spazi nel testo (`AdSlot`): al massimo uno per altezza di schermo, caricati quando stanno per entrare nello schermo
+ * (`renderVisibleOnly`), come chiede Nitro. Più misure entrano, più inserzionisti fanno offerte: `slotSizes` tiene
+ * quelle che stanno nella larghezza vera dello spazio.
+ */
+export const IN_CONTENT_OPTIONS: NitroAdOptions = { format: "display", renderVisibleOnly: true };
+
+/** "box" è il riquadro fra i contenuti (alto 280 px), "banner" la fascia bassa in cima agli elenchi (100 px). */
+export const SLOT_SIZES = {
+  box: [
+    [970, 250],
+    [728, 90],
+    [336, 280],
+    [300, 250],
+  ],
+  banner: [
+    [970, 90],
+    [728, 90],
+    [320, 100],
+    [320, 50],
+  ],
+} as const satisfies Record<string, readonly (readonly [number, number])[]>;
+
+export type SlotShape = keyof typeof SLOT_SIZES;
+
+/** Le misure che entrano in uno spazio largo `width` px. */
+export function slotSizes(shape: SlotShape, width: number): [number, number][] {
+  return SLOT_SIZES[shape].filter(([w]) => w <= width).map(([w, h]) => [w, h]);
+}
+
+/**
+ * Gli spazi nel testo, uno per posto (con `n` in AdSlot quando ce n'è più d'uno): due spazi sulla stessa pagina non hanno
+ * mai lo stesso id, che è anche il nome dello spazio nei rapporti di Nitro.
+ */
 export const IN_CONTENT_SLOTS = {
   news: "om-news-after-article",
+  newsMid: "om-news-mid",
   guide: "om-guide-after-article",
+  guideMid: "om-guide-mid",
   card: "om-card-after-details",
+  deck: "om-deck-mid",
+  list: "om-list-mid",
+  top: "om-list-top",
+  home: "om-home",
+  end: "om-page-end",
 } as const;
 
 export type InContentSlot = keyof typeof IN_CONTENT_SLOTS;
+
+/** Quanti spazi al massimo dentro il testo di una news o di una guida (splitMarkdown.ts). */
+export const MAX_ARTICLE_ADS = 4;

@@ -10,7 +10,6 @@ import { patchOrder, patches } from "@/lib/data/cards";
 import { relatedNews } from "@/lib/relatedNews";
 import { linkLabels } from "@/lib/linkLabels";
 import { NewsPatchChanges, patchItems, patchOfNews } from "@/components/NewsPatchChanges";
-import { Markdown } from "@/components/Markdown";
 import { CardChipList } from "@/components/CardChip";
 import { CardMentionEdges } from "@/components/CardMentionEdges";
 import { NewsCover } from "@/components/NewsCover";
@@ -24,6 +23,7 @@ import { events } from "@/lib/data/events";
 import { entityLabels } from "@/lib/entityLabels";
 import { eventNode } from "@/lib/jsonld/events";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { ArticleMarkdown } from "@/components/ads/ArticleMarkdown";
 import { adsLabels } from "@/lib/adsLabels";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -218,12 +218,12 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
         {/* I nomi delle carte nel testo diventano link alla scheda con l'anteprima della carta al passaggio del mouse */}
         {bodyParts && item.decklists ? (
           <>
-            <Markdown source={bodyParts[0]} linkCards={locale} speakers={item.speakers} />
+            <ArticleMarkdown slot="newsMid" source={bodyParts[0]} locale={locale} speakers={item.speakers} />
             <NewsDecklists lists={item.decklists} locale={locale} dict={d} />
-            <Markdown source={bodyParts[1]} linkCards={locale} speakers={item.speakers} />
+            <ArticleMarkdown slot="newsMid" part={1} source={bodyParts[1]} locale={locale} speakers={item.speakers} />
           </>
         ) : body ? (
-          <Markdown source={body} linkCards={locale} speakers={item.speakers} />
+          <ArticleMarkdown slot="newsMid" source={body} locale={locale} speakers={item.speakers} />
         ) : null}
 
         {/* Sulle patch notes del playtest, senza testo, il blocco porta anche la nota di ogni modifica */}

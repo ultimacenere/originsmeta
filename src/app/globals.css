@@ -7121,7 +7121,7 @@
   .ks-sticky {
     position: fixed;
     inset-inline: 0;
-    bottom: 0;
+    bottom: var(--ad-anchor-h, 0px);
     z-index: 40;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--color-felt-deep) 92%, transparent);
@@ -7700,6 +7700,16 @@
     min-height: 280px;
     align-items: center;
     justify-content: center;
+  }
+  .ad-slot.is-banner {
+    margin-block: 1.5rem;
+  }
+  .ad-slot.is-banner .ad-slot-box {
+    min-height: 100px;
+  }
+  /* finché l'annuncio non c'è (consenso non dato, niente offerte) non si scrive "Pubblicità" sopra il vuoto */
+  .ad-slot:has(> .ad-slot-box:empty) .ad-slot-label {
+    visibility: hidden;
   }
   .ccpa-link a {
     display: block;

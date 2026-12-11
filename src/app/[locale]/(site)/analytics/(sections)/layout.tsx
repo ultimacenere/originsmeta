@@ -6,7 +6,9 @@ import { analyticsSectionsLabels } from "@/lib/analyticsSectionsLabels";
 import { loadAllPatches, patchName } from "@/lib/community/analyticsSections";
 import { SectionNav } from "@/components/analytics/sections/SectionNav";
 import { fill } from "@/components/analytics/sections/parts";
-import "@/components/analytics/sections/sections.css";
+import "@/components/analytics/sections/sections.css";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /*
   Analytics a sezioni (27/11/2026, Pierluigi: "Pagina di oggi, ma meglio", "sotto analytics diverse sezioni, in cui
@@ -27,6 +29,9 @@ export default async function SectionsLayout({ children, params }: { children: R
       <Suspense fallback={<div className="sez-nav" />}>
         <SectionNav base={href(locale, "/analytics")} labels={L.nav} patches={patches} />
       </Suspense>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
+      </div>
       {children}
     </div>
   );

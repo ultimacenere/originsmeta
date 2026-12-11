@@ -14,7 +14,9 @@ import { badgeStyle } from "@/lib/cardArt";
 import { supabaseUrl } from "@/lib/supabase/env";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { communityGuideLabels } from "@/lib/communityGuideLabels";
-import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
+import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /**
  * Le guide di Origins TCG in un solo elenco (29/09/2026, Pierluigi: "le guide non devono avere distinzioni tra guide
@@ -143,6 +145,7 @@ export default async function GuidesPage({ params }: { params: LocaleParams }) {
           );
         })}
       </ul>
+      <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
       <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
         {entries.map((g) => (
           <li key={g.key} className="min-w-0">

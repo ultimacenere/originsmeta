@@ -28,7 +28,9 @@ import { fill, tierReplayLabels } from "@/lib/tierReplayLabels";
 import { ReplayStage } from "@/components/tierReplay/ReplayStage";
 import { ReplayTable } from "@/components/tierReplay/ReplayTable";
 import { buildReplay, dayMonth, fmtInt, fmtPct, type Replay } from "@/components/tierReplay/frames";
-import { buildCardReplay } from "@/components/tierReplay/cardFrames";
+import { buildCardReplay } from "@/components/tierReplay/cardFrames";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /*
   Tier list di OriginsMeta (riprogettazione del 24/09/2026, §1 punto 32 della KB, decisioni di Pierluigi).
@@ -250,6 +252,8 @@ export default async function TierListPage({ params }: { params: LocaleParams })
           <ReplayTable replay={legReplay} />
         </details>
       </section>
+
+      <AdSlot slot="list" label={adsLabels[locale].label} />
 
       <section id="cards" className="mt-12 scroll-mt-32" aria-labelledby="cards-title">
         <h2 id="cards-title" className="t-section">

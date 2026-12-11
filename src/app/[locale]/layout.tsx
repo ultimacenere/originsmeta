@@ -26,6 +26,10 @@ const SUPPORT_POPUP_ON = false;
 import { TOURNAMENT_PROMO, promoActive } from "@/lib/tournamentPromo";
 import { tournamentPromoText } from "@/lib/tournamentPromoLabels";
 import { NitroAds } from "@/components/ads/NitroAds";
+import { AdWall } from "@/components/ads/AdWall";
+import { ADBLOCK_WALL } from "@/lib/ads/adblock";
+import { nitroBootScript } from "@/lib/ads/nitroBoot";
+import { adWallLabels } from "@/lib/adWallLabels";
 import { adsEnabled } from "@/lib/ads/nitro";
 
 /**
@@ -108,6 +112,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const d = getDictionary(l);
   // Popup di un torneo (05/11/2026): qui solo i dati (e niente popup nelle build dopo la fine); ora esatta, banner dei
   // cookie e pagina li decide il browser
+  const nitroBoot = nitroBootScript(l);
   const promo = TOURNAMENT_PROMO && promoActive(new Date().getTime(), TOURNAMENT_PROMO) ? TOURNAMENT_PROMO : null;
   return (
     <html
@@ -119,6 +124,12 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Script id="om-no-size-adjust" strategy="beforeInteractive">
           {NO_SIZE_ADJUST}
         </Script>
+        {/* Pubblicità con Nitro: lo script parte dall'HTML, senza aspettare React (11/12/2026, src/lib/ads/nitroBoot.ts) */}
+        {nitroBoot ? (
+          <Script id="om-nitro" strategy="beforeInteractive">
+            {nitroBoot}
+          </Script>
+        ) : null}
         {/* Feed RSS delle news nella lingua della pagina (Ondata 2): React 19 porta i <link> nel <head>. Percorso e titolo
             dal modulo leggero newsFeedMeta.ts (non da newsFeed.ts, che legge news, autori e file). Non passa dai
             metadati perché `alternates` di `pageMeta` (canonical e hreflang di ogni pagina) sostituirebbe quello del layout. */}
@@ -177,6 +188,8 @@ export default async function LocaleLayout({ children, params }: Props) {
             gli annunci accesi (NITRO_SITE_ID in src/lib/ads/nitro.ts) e prima del nostro banner, che dove vale il GDPR lascia
             il posto alla finestra di Nitro */}
         {adsEnabled() ? <NitroAds /> : null}
+        {/* Chi blocca gli annunci (11/12/2026): una finestra che si chiude solo spegnendo l'ad blocker, src/lib/ads/adblock.ts */}
+        {adsEnabled() && ADBLOCK_WALL ? <AdWall labels={adWallLabels[l]} /> : null}
         <CookieBanner labels={d.cookies} privacyHref={href(l, "/privacy")} />
         {/* Il grafo del sito su ogni pagina (Ondata 2, GEO-08): il sito nella lingua, OriginsMeta con i fondatori, Koin
             Games come entità propria e il gioco, che la usa per @id come sviluppatore ed editore */}

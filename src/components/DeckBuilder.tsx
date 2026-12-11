@@ -1522,7 +1522,7 @@ export function DeckBuilder({
       <div
         role="region"
         aria-label={labels.summaryBar}
-        className="sticky bottom-0 z-30 mt-6 rounded-t-2xl border-[3px] border-b-0 border-sky bg-night-2/95 px-4 pt-3 shadow-lift backdrop-blur lg:hidden"
+        className="sticky bottom-[var(--ad-anchor-h,0px)] z-30 mt-6 rounded-t-2xl border-[3px] border-b-0 border-sky bg-night-2/95 px-4 pt-3 shadow-lift backdrop-blur lg:hidden"
         style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
       >
         <div className="flex items-center gap-3">

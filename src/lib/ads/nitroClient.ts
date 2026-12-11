@@ -4,6 +4,7 @@
  * Regole e indirizzi in nitro.ts; API in api-docs.nitropay.com e nelle guide di nitropay.com/docs.
  */
 import { NITRO_CMP_LANG, NITRO_GA_CONSENT_ID, nitroDemo, nitroScriptUrl, type NitroAdOptions } from "./nitro";
+import { NITRO_SCRIPT_ID } from "./nitroBoot";
 import { getConsent, setConsent } from "../consent";
 
 type NitroAdsApi = {
@@ -24,6 +25,8 @@ type TcfApi = {
 declare global {
   interface Window {
     nitroAds?: NitroAdsApi;
+    /** lo script degli annunci è arrivato? (nitroBoot.ts; lo legge la prova dell'ad blocker) */
+    __omAds?: "loaded" | "error";
     /** API TCF della CMP di Nitro: c'è solo dove vale il GDPR (e non con un ad blocker) */
     __tcfapi?: TcfApi;
     /** comandi della CMP di Nitro (`showModal` riapre la finestra del consenso): solo dove vale il GDPR */
@@ -33,7 +36,7 @@ declare global {
   }
 }
 
-const SCRIPT_ID = "nitro-ads-script";
+const SCRIPT_ID = NITRO_SCRIPT_ID;
 
 /**
  * La coda di Nitro, come nel loro frammento: le `createAd` chiamate prima dello script restano in coda e le esegue lo
@@ -51,7 +54,7 @@ function nitroAds(): NitroAdsApi {
 }
 
 /**
- * Lo script di Nitro nel <head>, una volta per scheda (guida di onboarding, passo 1): `data-spa="auto"` perché Next
+ * Lo script di Nitro nel <head>, una volta per scheda, se non l'ha già messo l'HTML (nitroBoot.ts) (guida di onboarding, passo 1): `data-spa="auto"` perché Next
  * cambia pagina senza ricaricarla (Nitro rinfresca da solo gli annunci), `data-demo` fuori dalla produzione.
  */
 /**
@@ -73,6 +76,8 @@ export function loadNitroScript(siteId: string): void {
   s.setAttribute("data-cfasync", "false");
   s.setAttribute("data-spa", "auto");
   if (nitroDemo(window.location.hostname)) s.setAttribute("data-demo", "true");
+  s.onload = () => (window.__omAds = "loaded");
+  s.onerror = () => (window.__omAds = "error");
   document.head.appendChild(s);
 }
 
@@ -89,7 +94,9 @@ export function createAd(id: string, options: NitroAdOptions): void {
 
 /** Toglie uno spazio: Nitro vede sparire l'elemento e libera da solo le sue risorse (NitroAd.onNavigate, api-docs). */
 export function removeAd(id: string): void {
-  document.getElementById(id)?.remove();
+  const el = document.getElementById(id);
+  // le colonne stanno dentro un contenitore fisso di Nitro, col tasto per chiuderle
+  (el?.closest(".na-rail") ?? el)?.remove();
 }
 
 /**

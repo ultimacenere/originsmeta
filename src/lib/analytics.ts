@@ -168,6 +168,9 @@
  *                         placement=twitch, la richiesta del ruolo del passo zero   del passo zero)
  *                         è creator_apply_click con placement=twitch;
  *                         le visite sono le pagine viste di /xx/twitch.
+ *     adblock_wall_view   la finestra "disattiva l'ad blocker" compare (11/12/2026,  (nessun parametro)
+ *                         AdWall.tsx, src/lib/ads/adblock.ts)
+ *     adblock_wall_reload clic su "L'ho disattivato, ricarica" della finestra      (nessun parametro)
  *     tournament_promo_view  il popup di un torneo si apre da solo (05/11/2026,     tournament (il tag, OM-XXXX)
  *                         TournamentPromo.tsx, src/lib/tournamentPromo.ts): una volta per browser
  *     tournament_promo_click clic su "Iscriviti al torneo" del popup, verso la     tournament
@@ -325,6 +328,8 @@ export type EventParams = {
   creator_kit_download: { file: string; placement: string };
   for_creators_open: { placement: ForCreatorsPlacement };
   twitch_setup_click: { target: "extension" | "code" | "twitch_code" | "guides" | "login" };
+  adblock_wall_view: Record<string, never>;
+  adblock_wall_reload: Record<string, never>;
   tournament_promo_view: { tournament: string };
   tournament_promo_click: { tournament: string };
   tournament_promo_close: { tournament: string; method: "close" | "later" | "esc" | "backdrop" };
@@ -398,6 +403,8 @@ export const VERCEL_PROPS = {
   creator_kit_download: ["file", "placement"],
   for_creators_open: ["placement"],
   twitch_setup_click: ["target"],
+  adblock_wall_view: [],
+  adblock_wall_reload: [],
   tournament_promo_view: ["tournament"],
   tournament_promo_click: ["tournament"],
   tournament_promo_close: ["method", "tournament"],

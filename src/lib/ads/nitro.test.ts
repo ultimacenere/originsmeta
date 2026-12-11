@@ -12,9 +12,15 @@ import { fileURLToPath } from "node:url";
 // Node vuole l'estensione `.ts` nel percorso, ma il tsconfig del progetto non ha `allowImportingTsExtensions`:
 // TypeScript segnala TS5097 sulle righe seguenti e le ignoriamo apposta, come in hubMeta.test.ts.
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { AD_SECTIONS, GLOBAL_PLACEMENTS, IN_CONTENT_SLOTS, NITRO_CMP_LANG, NITRO_GA_CONSENT_ID, NITRO_SITE_ID, adsAllowedPath, adsEnabled, nitroAdsTxtUrl, nitroDemo, nitroScriptUrl } from "./nitro.ts";
+import { AD_SECTIONS, GLOBAL_PLACEMENTS, NO_AD_SECTIONS, RAIL_PLACEMENTS, contentWidth, pageKind, railSizes, slotSizes, wallAllowedPath, IN_CONTENT_SLOTS, NITRO_CMP_LANG, NITRO_GA_CONSENT_ID, NITRO_SITE_ID, adsAllowedPath, adsEnabled, nitroAdsTxtUrl, nitroDemo, nitroScriptUrl } from "./nitro.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { adsLabels } from "../adsLabels.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { adWallLabels } from "../adWallLabels.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { adblockDetected, neverWalled } from "./adblock.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { splitForAds } from "./splitMarkdown.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { en } from "../dictionaries/en.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
@@ -114,46 +120,25 @@ describe("pagine con gli annunci", () => {
     assert.equal(adsAllowedPath("/it/news/patch-0-7?x=1#in-breve"), true);
   });
 
-  test("mai negli strumenti, nei moduli, nell'account, nei tornei, negli eventi e nelle landing", () => {
-    for (const path of [
-      "/",
-      "/xx/news",
-      "/news",
-      "/it/deck-builder",
-      "/it/draft",
-      "/it/draft/r/abcd",
-      "/it/tracker",
-      "/it/market",
-      "/it/account",
-      "/it/account/messages",
-      "/it/login",
-      "/it/tournaments",
-      "/it/tournaments/om-btgp/manage",
-      "/it/events/attrix-showmatch",
-      "/it/events/attrix-showmatch/regia",
-      "/it/kickstarter",
-      "/it/twitch",
-      "/it/for-creators",
-      "/it/live",
-      "/it/privacy",
-      "/it/terms",
-      "/it/about",
-      "/it/style",
-      "/it/theory-craft",
-      "/it/tier-list/create",
-      "/it/decks/publish",
-      "/it/decks/tournament/publish",
-      "/it/decks/community/glinda-pigs/edit",
-      "/it/guides/new",
-      "/it/guides/submit",
-      "/it/guides/community/una-guida/edit",
-      "/it/news/comics/new",
-      "/it/news/comics/un-fumetto/edit",
-      "/overlay/deck/glinda-pigs",
-      "/broadcast",
-    ]) {
+  test("niente annunci su account, accesso, pagine legali, regia degli eventi e overlay", () => {
+    for (const path of ["/", "/xx/news", "/news", "/it/account", "/it/account/messages", "/it/login", "/it/privacy", "/it/terms", "/it/style", "/it/events/attrix-showmatch/regia", "/it/events/attrix-showmatch/mod", "/it/non-esiste", "/overlay/deck/glinda-pigs", "/broadcast"]) {
       assert.equal(adsAllowedPath(path), false, path);
+      assert.equal(wallAllowedPath(path), false, path);
     }
+  });
+
+  test("sugli strumenti gli annunci ci sono, ma senza il video sopra i comandi", () => {
+    for (const path of ["/it/deck-builder", "/it/draft", "/it/draft/r/abcd", "/it/market", "/it/live", "/it/tournaments/om-btgp", "/it/tournaments/om-btgp/match/1", "/it/tier-list/create", "/it/theory-craft", "/it/decks/publish", "/it/guides/new", "/it/events/attrix-showmatch"]) {
+      assert.equal(pageKind(path), "tool", path);
+    }
+    for (const path of ["/it", "/it/tournaments", "/it/theory-craft/decks", "/it/tracker", "/it/kickstarter", "/it/twitch", "/it/analytics/cards"]) assert.equal(pageKind(path), "content", path);
+    assert.equal(GLOBAL_PLACEMENTS.find((p: { id: string }) => p.id === "om-video")?.tools, false);
+  });
+
+  test("ogni cartella di src/app/[locale] è classificata, con o senza annunci", () => {
+    const base = join(ROOT, "src", "app", "[locale]");
+    const dirs = ["(site)", "(landing)"].flatMap((g) => readdirSync(join(base, g)).filter((n) => statSync(join(base, g, n)).isDirectory() && n !== "[...rest]"));
+    assert.deepEqual([...new Set(dirs)].sort(), [...AD_SECTIONS.filter((s: string) => s), ...NO_AD_SECTIONS].sort());
   });
 
   test("il prefisso delle lingue di nitro.ts copre tutte le lingue del sito", () => {
@@ -163,15 +148,111 @@ describe("pagine con gli annunci", () => {
     assert.deepEqual(m[1].split("|").sort(), siteLocales().sort());
   });
 
-  test("le sezioni con gli annunci non sono strumenti", () => {
-    for (const s of ["deck-builder", "draft", "tracker", "market", "account", "login", "tournaments", "events", "kickstarter", "live"]) {
-      assert.equal((AD_SECTIONS as readonly string[]).includes(s), false, s);
-    }
+  test("gli spazi hanno id tutti diversi", () => {
+    const ids = [...GLOBAL_PLACEMENTS, ...RAIL_PLACEMENTS].map((p: { id: string }) => p.id).concat( Object.values(IN_CONTENT_SLOTS));
+    assert.equal(new Set(ids).size, ids.length);
+  });
+});
+
+describe("colonne e misure", () => {
+  test("la colonna entra solo dove c'è posto accanto al contenuto", () => {
+    assert.deepEqual(railSizes(1905, 950, 1280), [[300, 600], [160, 600], [300, 250]]);
+    assert.deepEqual(railSizes(1685, 950, 1280), [[160, 600]]);
+    assert.deepEqual(railSizes(1521, 750, 768), [[300, 600], [160, 600], [300, 250]]);
+    assert.deepEqual(railSizes(1351, 750, 768), [[160, 600]]);
+    // portatile basso: le colonne alte no, il riquadro sì se c'è larghezza
+    assert.deepEqual(railSizes(1521, 640, 768), [[300, 250]]);
+    assert.deepEqual(railSizes(1351, 640, 1280), []);
+    assert.deepEqual(railSizes(375, 800, 768), []);
   });
 
-  test("gli spazi hanno id tutti diversi", () => {
-    const ids = [...GLOBAL_PLACEMENTS.map((p: { id: string }) => p.id), ...Object.values(IN_CONTENT_SLOTS)];
-    assert.equal(new Set(ids).size, ids.length);
+  test("ogni misura proposta sta davvero fra il bordo e il contenuto", () => {
+    for (let w = 320; w < 2600; w += 37) for (const c of [768, 896, 1024, 1152, 1280]) for (const [s] of railSizes(w, 900, c)) assert.ok(10 + s <= (w - c) / 2 + 24, `${w}/${c}/${s}`);
+  });
+
+  test("larghezza delle pagine e misure degli spazi nel testo", () => {
+    assert.equal(contentWidth("/it/news/patch-0-7"), 768);
+    assert.equal(contentWidth("/it/cards"), 1280);
+    assert.deepEqual(slotSizes("box", 343), [[336, 280], [300, 250]]);
+    assert.deepEqual(slotSizes("box", 288), []);
+    assert.deepEqual(slotSizes("banner", 343), [[320, 100], [320, 50]]);
+  });
+});
+
+describe("annunci dentro gli articoli", () => {
+  const section = (n: number, len: number) => `## Sezione ${n}\n\n${"parola ".repeat(len)}\n\n`;
+
+  test("i pezzi rimessi in fila sono il testo, e cominciano da un titolo", () => {
+    const md = `intro\n\n${[1, 2, 3, 4, 5, 6].map((n) => section(n, 200)).join("")}`;
+    const parts = splitForAds(md, 4);
+    assert.equal(parts.join(""), md);
+    assert.ok(parts.length > 1 && parts.length <= 5);
+    for (const p of parts.slice(1)) assert.match(p, /^## /);
+  });
+
+  test("testo corto intero; mai dentro un blocco di codice; mai una coda corta", () => {
+    assert.equal(splitForAds(section(1, 50) + section(2, 50), 4).length, 1);
+    const code = `${"x ".repeat(1500)}\n\n\`\`\`\n## non è un titolo\n\`\`\`\n`;
+    assert.equal(splitForAds(code, 4).length, 1);
+    assert.equal(splitForAds(section(1, 400) + section(2, 20), 4).length, 1);
+    assert.equal(splitForAds(section(1, 400) + section(2, 400), 0).length, 1);
+  });
+});
+
+describe("chi blocca gli annunci", () => {
+  const ok = { pixel: "ok" as const, script: "ok" as const, baitHidden: false };
+
+  test("blocco vero: tutti e due i file fermati, oppure uno più il riquadro nascosto", () => {
+    assert.equal(adblockDetected({ ...ok, pixel: "fail", script: "fail" }, true), true);
+    assert.equal(adblockDetected({ ...ok, pixel: "fail", baitHidden: true }, true), true);
+    assert.equal(adblockDetected({ ...ok, script: "stub", baitHidden: true }, true), true);
+  });
+
+  test("nessun blocco: tutto arrivato, rete lenta, un solo segnale, Nitro giù o rete caduta", () => {
+    assert.equal(adblockDetected(ok, true), false);
+    assert.equal(adblockDetected({ ...ok, baitHidden: true }, true), false);
+    assert.equal(adblockDetected({ ...ok, pixel: "pending", script: "pending" }, true), false);
+    assert.equal(adblockDetected({ ...ok, pixel: "fail" }, true), false);
+    assert.equal(adblockDetected({ ...ok, pixel: "fail", script: "fail", baitHidden: true }, false), false);
+  });
+
+  test("i robot di ricerca e delle IA non arrivano nemmeno alla prova", () => {
+    for (const ua of [
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)",
+      "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+      "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)",
+      "Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)",
+      "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+      "Mozilla/5.0 (compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
+      "Mozilla/5.0 (compatible; Claude-SearchBot/1.0)",
+      "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+      "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17 Safari/605.1.15 (Applebot/0.1)",
+      "Mozilla/5.0 (compatible; YandexBot/3.0)",
+      "Mozilla/5.0 (compatible; Baiduspider/2.0)",
+      "Mozilla/5.0 (compatible; YandexRenderResourcesBot/1.0)",
+      "DuckAssistBot/1.2",
+      "Mozilla/5.0 (compatible; MistralAI-User/1.0)",
+      "meta-externalagent/1.1",
+      "Mozilla/5.0 HeadlessChrome/125",
+    ])
+      assert.equal(neverWalled(ua, false), true, ua);
+    assert.equal(neverWalled("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36", false), false);
+  });
+
+  test("la finestra non chiude le pagine del torneo, dove si fa il check-in", () => {
+    for (const p of ["/it/tournaments/om-btgp", "/it/tournaments/om-btgp/match/12", "/en/tournaments/om-btgp/deck"]) assert.equal(wallAllowedPath(p), false, p);
+    for (const p of ["/it", "/it/tournaments", "/it/deck-builder", "/it/news/patch-0-7"]) assert.equal(wallAllowedPath(p), true, p);
+  });
+
+  test("testi della finestra in ogni lingua", () => {
+    assert.deepEqual(Object.keys(adWallLabels).sort(), siteLocales().sort());
+    for (const [l, w] of Object.entries(adWallLabels) as [string, { steps: readonly string[] }][]) {
+      for (const v of Object.values(w)) assert.ok(v.length > 0, l);
+      assert.ok(w.steps[1].includes("originsmeta.com") && w.steps[2].includes("nitropay.com"), l);
+    }
   });
 });
 

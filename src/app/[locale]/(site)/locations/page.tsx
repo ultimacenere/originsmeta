@@ -6,7 +6,9 @@ import { getCard, patchLabel } from "@/lib/data/cards";
 import { countByTag, locationTagLabels, locationTags, locationsByName, locationsPatch, locationsVerified } from "@/lib/data/locations";
 import { locationNews } from "@/lib/locationNews";
 import { LocationExplorer, type ExplorerLocation } from "@/components/LocationExplorer";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /*
   I Luoghi (23/09/2026). Pagina statica come il database carte: i dati stanno in src/lib/data/locations.ts e non
@@ -85,6 +87,7 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
         ))}
       </div>
 
+      <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
       <div className="mt-8">
         <LocationExplorer
           locations={list}

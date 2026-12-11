@@ -1201,7 +1201,7 @@ export function TierListMaker({
       {/* Carta selezionata: le fasce a portata di pollice, senza risalire la pagina (sul telefono le non classificate
           stanno molto sotto le fasce). Resta anche sul computer: è l'alternativa al trascinamento con i tasti veri. */}
       {held ? (
-        <div role="region" aria-label={fmt(labels.barLabel, { card: heldName })} className="fixed inset-x-0 bottom-0 z-50 border-t-[3px] border-sky bg-night-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-12px_rgba(14,7,31,0.9)]">
+        <div role="region" aria-label={fmt(labels.barLabel, { card: heldName })} className="fixed inset-x-0 bottom-[var(--ad-anchor-h,0px)] z-50 border-t-[3px] border-sky bg-night-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-12px_rgba(14,7,31,0.9)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2">
             <p className="w-full min-w-0 truncate text-sm font-bold text-pale sm:w-auto sm:max-w-xs">{fmt(labels.barLabel, { card: heldName })}</p>
             <div className="flex gap-1.5">

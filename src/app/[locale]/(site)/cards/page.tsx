@@ -13,7 +13,9 @@ import { supabaseEnabled } from "@/lib/supabase/env";
 import { votesWord } from "@/lib/cardVotes";
 import { keywordLabel, keywordLabels } from "@/lib/keywordLabels";
 import { cardFilterLabels } from "@/lib/cardFilterLabels";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /*
   Dal 07/10/2026 la pagina legge i voti degli iscritti alle carte (Pierluigi: "nella pagina carte non vedo i voti alle
@@ -97,6 +99,7 @@ export default async function CardsPage({ params }: { params: LocaleParams }) {
           {d.cards.exploreLocations} →
         </Link>
       </p>
+      <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />
       <div className="mt-6">
         <CardExplorer
             cards={list}

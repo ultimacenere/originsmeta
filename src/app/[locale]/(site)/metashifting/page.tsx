@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/IntentLink";
 import { formatDate, href } from "@/lib/i18n";
@@ -8,7 +9,9 @@ import { ChangeChip, StatDelta } from "@/components/ChangeChip";
 import { CardName } from "@/components/CardChip";
 import { PatchCompare } from "@/components/PatchCompare";
 import { newTabProps } from "@/components/SteamButton";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /*
   MetaShifting su una pagina sua (24/09/2026, Pierluigi: "si, crea un url dedicato /metashifting, poi capiremo se
@@ -79,8 +82,11 @@ export default async function MetaShiftingPage({ params }: { params: LocaleParam
         ))}
       </nav>
 
-      {groups.map(({ patch, items }) => (
-        <section key={patch} id={`patch-${patch}`} className="mt-10 scroll-mt-32" aria-labelledby={`patch-${patch}-title`}>
+      {groups.map(({ patch, items }, i) => (
+        <Fragment key={patch}>
+        {/* dopo la prima patch, poi una ogni tre */}
+        {i > 0 && i % 3 === 1 ? <AdSlot slot="list" n={i} label={adsLabels[locale].label} /> : null}
+        <section id={`patch-${patch}`} className="mt-10 scroll-mt-32" aria-labelledby={`patch-${patch}-title`}>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-sky pb-2">
             <h2 id={`patch-${patch}-title`} className="t-section">
               {d.common.patch} {patchLabel(patch, locale)}
@@ -155,6 +161,7 @@ export default async function MetaShiftingPage({ params }: { params: LocaleParam
             </tbody>
           </table>
         </section>
+        </Fragment>
       ))}
 
       <p className="mt-10 text-sm">

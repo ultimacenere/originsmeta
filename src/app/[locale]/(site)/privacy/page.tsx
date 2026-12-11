@@ -19,6 +19,8 @@ import { profileNameLabels } from "@/lib/profileNameLabels";
 import { steamLabels } from "@/lib/steamLabels";
 import { eventPrivacy } from "@/lib/eventPrivacy";
 import { adsLabels } from "@/lib/adsLabels";
+import { adWallLabels } from "@/lib/adWallLabels";
+import { ADBLOCK_WALL } from "@/lib/ads/adblock";
 import { adsEnabled } from "@/lib/ads/nitro";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -53,6 +55,7 @@ export default async function PrivacyPage({ params }: { params: LocaleParams }) 
                 </span>
               ),
             )}{" "}
+            {ADBLOCK_WALL ? `${adWallLabels[locale].privacy} ` : null}
             <span data-ccpa-link="1" className="ccpa-link" />
           </p>
         ) : null}

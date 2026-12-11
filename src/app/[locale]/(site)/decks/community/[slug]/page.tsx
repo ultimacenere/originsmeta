@@ -54,7 +54,9 @@ import { supabaseUrl } from "@/lib/supabase/env";
 import { ANALYTICS_PUBLIC, DECK_WINRATE_PUBLIC } from "@/lib/community/badges";
 import { deckListKey, percent } from "@/lib/tracker/stats";
 import { THEORY_DECKS_PATH, builderPathFor, isTheoryDeck, theorySlugsOf } from "@/lib/theoryCraft";
-import { theoryCraftLabels } from "@/lib/theoryCraftLabels";
+import { theoryCraftLabels } from "@/lib/theoryCraftLabels";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -596,6 +598,8 @@ export default async function CommunityDeckPage({ params }: { params: Params }) 
         </div>
         {/* Per le dirette (pacchetto STREAM): link breve, comando di chat, overlay per OBS e immagine del mazzo */}
         <DeckStreamTools slug={deck.slug} ownerId={deck.owner} updatedAt={deck.updated_at} locale={locale} site={siteUrl} labels={streamLabels[locale].tools} />
+
+        <AdSlot slot="deck" label={adsLabels[locale].label} className="-mx-6 sm:mx-0" />
 
         {sections.length ? (
           <>

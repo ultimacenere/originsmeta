@@ -129,7 +129,7 @@ export function BracketViewport({ columns, labels, resetKey, children }: { colum
 
   const zoomBtn = "btn btn-ink !px-3 !py-1 font-mono text-sm disabled:opacity-40";
   return (
-    <div data-bracket-view="" className={full ? "fixed inset-0 z-[90] flex flex-col bg-felt p-3 sm:p-4" : ""}>
+    <div data-bracket-view="" className={full ? "fixed inset-x-0 top-0 bottom-[var(--ad-anchor-h,0px)] z-[90] flex flex-col bg-felt p-3 sm:p-4" : ""}>
       {/* sul telefono i turni su una riga loro e lo zoom sotto; da 640 px tutto su una riga */}
       <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <nav aria-label={labels.rounds} className="flex min-w-0 flex-wrap gap-1.5 sm:flex-1">

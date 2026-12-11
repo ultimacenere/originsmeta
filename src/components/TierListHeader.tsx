@@ -1,5 +1,7 @@
 import Link from "@/components/IntentLink";
-import { href, type Dictionary, type Locale } from "@/lib/i18n";
+import { href, type Dictionary, type Locale } from "@/lib/i18n";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { adsLabels } from "@/lib/adsLabels";
 
 /**
  * Testata unica della sezione Tier list (riprogettazione del 24/09/2026, §1 punto 32 della KB), al posto della
@@ -86,6 +88,8 @@ export function TierListHeader({
           ))}
         </nav>
       ) : null}
+      {/* non sullo strumento per farsi la propria tier list */}
+      {current === "create" ? null : <AdSlot slot="top" shape="banner" label={adsLabels[locale].label} />}
     </>
   );
 }

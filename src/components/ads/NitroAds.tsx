@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { GLOBAL_PLACEMENTS, NITRO_SITE_ID, adsAllowedPath, adsEnabled } from "@/lib/ads/nitro";
+import { GLOBAL_PLACEMENTS, NITRO_SITE_ID, RAIL_PLACEMENTS, adsEnabled, contentWidth, pageKind, railSizes } from "@/lib/ads/nitro";
 import { createAd, loadNitroScript, refreshCcpaLinks, removeAd, setNitroCmpLanguage, syncGaConsentFromNitro } from "@/lib/ads/nitroClient";
 
 /** Altezza dell'anchor in fondo allo schermo: la leggono il piede della pagina e i tasti fissi (globals.css, FeedbackWidget…). */
@@ -20,13 +20,13 @@ function visibleHeight(el: HTMLElement | null): number {
 
 /**
  * Gli annunci di Nitro su tutto il sito (14/11/2026), nel layout della lingua: carica lo script una volta per scheda,
- * crea gli spazi di tutte le pagine (anchor, colonna, video) solo sulle pagine che li ammettono e li toglie dalle altre,
+ * crea gli spazi di tutte le pagine (anchor, video, colonne) solo sulle pagine che li ammettono e li toglie dalle altre,
  * riporta la scelta su Google Analytics fatta nella finestra di Nitro, rimette il link della CCPA dopo ogni cambio di
  * pagina e scrive l'altezza dell'anchor in `--ad-anchor-h`. Si monta solo con gli annunci accesi (`adsEnabled`).
  */
 export function NitroAds() {
   const pathname = usePathname();
-  const allowed = adsAllowedPath(pathname);
+  const kind = pageKind(pathname);
 
   // La finestra del consenso nella lingua della pagina (cookie ncmp-lang, 26/11/2026), prima dello script e a ogni cambio
   const locale = pathname.split("/")[1] ?? "";
@@ -42,20 +42,46 @@ export function NitroAds() {
 
   useEffect(() => {
     if (!adsEnabled()) return;
-    if (allowed) {
-      for (const p of GLOBAL_PLACEMENTS) {
+    for (const p of GLOBAL_PLACEMENTS) {
+      if (kind === "content" || (kind === "tool" && p.tools)) {
         if (requested.has(p.id) || document.getElementById(p.id)) continue;
         requested.add(p.id);
         createAd(p.id, p.options);
-      }
-    } else {
-      for (const p of GLOBAL_PLACEMENTS) {
+      } else if (requested.has(p.id)) {
         removeAd(p.id);
         requested.delete(p.id);
       }
-      document.documentElement.style.removeProperty(ANCHOR_VAR);
     }
-  }, [allowed]);
+    if (!kind) document.documentElement.style.removeProperty(ANCHOR_VAR);
+  }, [kind]);
+
+  // Le colonne laterali (11/12/2026): le misure che entrano accanto al contenuto di questa pagina, rifatte quando cambia
+  // pagina o la finestra cambia larghezza. Un annuncio nuovo solo se le misure sono diverse da quelle di prima.
+  const rails = useRef("");
+  useEffect(() => {
+    if (!adsEnabled()) return;
+    const place = () => {
+      const sizes = kind ? railSizes(document.documentElement.clientWidth, window.innerHeight, contentWidth(pathname)) : [];
+      const key = JSON.stringify(sizes);
+      if (key === rails.current) return;
+      rails.current = key;
+      const footer = document.querySelector("body > footer")?.clientHeight ?? 0;
+      for (const p of RAIL_PLACEMENTS) {
+        removeAd(p.id);
+        if (sizes.length) createAd(p.id, { ...p.options, sizes, railOffsetBottom: footer + 24 });
+      }
+    };
+    let timer = window.setTimeout(place, 0);
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(place, 500);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [kind, pathname]);
 
   useEffect(() => {
     if (adsEnabled()) refreshCcpaLinks();
