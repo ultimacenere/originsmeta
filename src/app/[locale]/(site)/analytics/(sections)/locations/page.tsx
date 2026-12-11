@@ -114,7 +114,7 @@ export default async function LocationsPage({ params, searchParams }: { params: 
         <LocationBoard
           locations={board}
           legendaries={legendaries}
-          labels={{ pick: L.pick, pickAll: L.pickAll, pickHint: L.pickHint, search: L.search, none: L.none, better: L.better, worse: L.worse, cards: L.cards, fewGames: L.fewGames, showAll: fill(L.showAll, { n: board.length }) }}
+          labels={{ pick: L.pick, pickAll: L.pickAll, pickHint: L.pickHint, search: L.search, none: L.none, better: L.better, worse: L.worse, cards: L.cards, showAll: fill(L.showAll, { n: board.length }) }}
         />
         {all}
       </Band>

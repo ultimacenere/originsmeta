@@ -18,7 +18,7 @@ export type BoardLocation = {
   legs: BoardLeg[];
   cards: { slug: string; name: string; href: string; wr: string; games: string }[];
 };
-type Labels = { pick: string; pickAll: string; pickHint: string; search: string; none: string; better: string; worse: string; cards: string; fewGames: string; showAll: string };
+type Labels = { pick: string; pickAll: string; pickHint: string; search: string; none: string; better: string; worse: string; cards: string; showAll: string };
 
 /** Quanti luoghi prima di «Mostra tutti». */
 const FIRST = 18;
@@ -108,7 +108,6 @@ function Split({ l, labels }: { l: BoardLocation; labels: Labels }) {
   const sorted = [...l.legs].sort((a, b) => b.delta - a.delta);
   const up = sorted.filter((x) => x.delta > 0).slice(0, 2);
   const down = sorted.filter((x) => x.delta < 0).slice(-2).reverse();
-  if (!up.length && !down.length) return <p className="sez-note">{labels.fewGames}</p>;
   return (
     <>
       {up.length ? (
