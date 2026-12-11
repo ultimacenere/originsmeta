@@ -1,13 +1,14 @@
 import "server-only";
 import { cache } from "react";
-import { getCard, getCardByKey, patchLabel, patchOrder, type PatchId } from "@/lib/data/cards";
+import { cards, getCard, getCardByKey, patchLabel, patchOrder, type PatchId } from "@/lib/data/cards";
 import { href, type Locale } from "@/lib/i18n";
 import { listPublishedDecks } from "@/lib/community/queries";
 import { authorName } from "@/lib/community/util";
 import { officialDecks } from "@/lib/theoryCraft";
 import { encodeGameCode, encodeOmCode } from "@/lib/deckcode";
-import { readTrackerPatch } from "@/lib/community/trackerStatsQueries";
+import { readTrackerMatch, readTrackerPatch } from "@/lib/community/trackerStatsQueries";
 import { listKeyOf, num, toSecPatch, type SecPatch } from "@/lib/tracker/sections";
+import { toMatchStats, type MatchStats } from "@/lib/tracker/matchStats";
 import { archetypeStats, type ArchetypeRef } from "@/lib/tracker/snapshot";
 import { archetypeOfKeys } from "@/lib/tracker/enrich";
 import { deckCardsDate } from "@/lib/community/deckVersions";
@@ -65,6 +66,17 @@ export async function loadSections(searchParams: SearchParams): Promise<Sections
   const idx = found >= 0 ? found : all.length - 1;
   return { all, cur: all[idx], prev: idx > 0 ? all[idx - 1] : null, latest: idx === all.length - 1 };
 }
+
+/**
+ * I numeri della patch scelta per «La partita» e «Luoghi» (11/12/2026); null se il database non risponde o prima della
+ * migrazione. Il costo delle carte glielo passa il sito: è quello di oggi.
+ */
+export const loadMatchStats = cache(async (patch: string): Promise<MatchStats | null> => {
+  const costs = Object.fromEntries(cards.flatMap((c) => (c.key && typeof c.mana === "number" ? [[c.key, c.mana] as const] : [])));
+  const raw = await readTrackerMatch(patch as PatchId, costs);
+  if (raw === null || raw === "missing") return null;
+  return toMatchStats(raw, slugOf, (slug) => !!getCard(slug)?.legendary);
+});
 
 /** Link a una sezione che tiene la patch scelta (solo se non è l'ultima). */
 export function sectionHref(locale: Locale, path: string, s: Pick<Sections, "latest" | "cur">): string {

@@ -1,8 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 
 /**
- * Testi di Analytics a sezioni (27/11/2026): sottomenu, Panoramica, Scontri, Chi sale e chi scende, La partita e Luoghi.
- * Leggendarie, Mazzi e Carte hanno i loro file (analyticsLegendariesLabels.ts, analyticsDecksCardsLabels.ts). `en` è il
+ * Testi di Analytics a sezioni (27/11/2026): sottomenu, Panoramica, Scontri, Chi sale e chi scende.
+ * Leggendarie, Mazzi e Carte hanno i loro file (analyticsLegendariesLabels.ts, analyticsDecksCardsLabels.ts), La partita e Luoghi in analyticsMatchLabels.ts. `en` è il
  * tipo di riferimento; nessun import a runtime (lo legge il test). I segnaposto fra graffe ({name}, {p}, {games}…) li
  * riempie la pagina; nelle frasi «da sapere» i valori escono in grassetto. Il test controlla che ogni lingua abbia le
  * stesse chiavi e gli stessi segnaposto.
@@ -18,7 +18,6 @@ const en = {
     trends: "Risers and fallers",
     match: "The match",
     locations: "Locations",
-    soon: "0.9",
     patch: "Patch",
     patchGames: "{n} games",
   },
@@ -96,32 +95,6 @@ const en = {
     rework: "Rework",
     deck: "Deck change",
   },
-  v2: {
-    soon: "Coming with 0.9.",
-    soonText: "No numbers here yet: Tracker 2.0 reads this data from the match log, but for now it stays on the player's PC.",
-    certain: "In the 0.9 match log",
-    koin: "To confirm with Koin",
-    matchTitle: "The match",
-    matchLead: "The pace of the games: towers, mana, rounds and mulligans, counted over every recorded game.",
-    matchSlots: [
-      { title: "Win curve", text: "When you're ahead by so many tower points at a given round, how often you win." },
-      { title: "How long a game lasts", text: "Rounds and minutes per Legendary, and how many games end in a concession: the fastest and slowest decks." },
-      { title: "Mana on the table", text: "How much mana is spent round by round and how much is left unused, per Legendary." },
-      { title: "Mulligan and opening hand", text: "The cards worth keeping and the ones to swap, with the win rate of those who keep them. The full hand after the mulligan is a question for Koin." },
-      { title: "First or second", text: "How much opening the round matters, overall and per Legendary." },
-      { title: "Cards that die and cards created", text: "The cards that die most often, those created during the game and the damage to towers." },
-    ],
-    locationsTitle: "Locations",
-    locationsLead: "How locations change games. No stats site does this yet: it would be ours alone.",
-    locationsSlots: [
-      { title: "Legendaries on each location", text: "For each location, the Legendaries that do better or worse than their usual win rate, counted from both sides." },
-      { title: "Locations that decide games", text: "How often a location's lane decides the game. Who takes the location comes from the towers, if Koin confirms the lane order." },
-      { title: "How often each location shows up", text: "In how many games each location appears, and in which lane." },
-      { title: "Cards and locations", text: "The cards that do best on a specific location." },
-    ],
-    locationsLink: "The 44 locations and their effects are already on the {link} page.",
-    locationsLinkText: "Locations",
-  },
 };
 
 export type AnalyticsSectionsLabels = typeof en;
@@ -137,7 +110,6 @@ const it: AnalyticsSectionsLabels = {
     trends: "Chi sale e chi scende",
     match: "La partita",
     locations: "Luoghi",
-    soon: "0.9",
     patch: "Patch",
     patchGames: "{n} partite",
   },
@@ -215,32 +187,6 @@ const it: AnalyticsSectionsLabels = {
     rework: "Rifatta",
     deck: "Cambio di mazzo",
   },
-  v2: {
-    soon: "Arriva con la 0.9.",
-    soonText: "Qui non ci sono ancora numeri: il Tracker 2.0 legge questi dati dal registro della partita, ma per ora restano sul PC di chi gioca.",
-    certain: "Nel registro della 0.9",
-    koin: "Da confermare con Koin",
-    matchTitle: "La partita",
-    matchLead: "Il ritmo delle partite: torri, mana, round e mulligan, contati su tutte le partite registrate.",
-    matchSlots: [
-      { title: "Curva della vittoria", text: "Chi è avanti di tanti punti di torre a un certo round, quanto spesso vince." },
-      { title: "Quanto dura una partita", text: "Round e minuti per Leggendaria, e quante partite finiscono con una resa: i mazzi più veloci e quelli più lenti." },
-      { title: "Mana sul tavolo", text: "Quanto mana si usa round per round e quanto ne resta inutilizzato, per Leggendaria." },
-      { title: "Mulligan e mano iniziale", text: "Le carte che conviene tenere e quelle da cambiare, con il win rate di chi le tiene. La mano completa dopo il mulligan va chiesta a Koin." },
-      { title: "Primo o secondo", text: "Quanto conta aprire il round, in generale e per Leggendaria." },
-      { title: "Carte che muoiono e carte create", text: "Le carte che muoiono più spesso, quelle create in partita e i danni alle torri." },
-    ],
-    locationsTitle: "Luoghi",
-    locationsLead: "Come i luoghi cambiano le partite. Nessun sito di statistiche lo fa ancora: sarebbe una cosa solo nostra.",
-    locationsSlots: [
-      { title: "Le Leggendarie su ogni luogo", text: "Per ogni luogo, le Leggendarie che rendono sopra e sotto il loro solito win rate, contate da tutti e due i lati." },
-      { title: "Luoghi che decidono", text: "Quanto spesso la corsia di un luogo decide la partita. Chi conquista il luogo si ricava dalle torri, se Koin conferma l'ordine delle corsie." },
-      { title: "Quanto esce ogni luogo", text: "In quante partite compare ogni luogo e in quale corsia." },
-      { title: "Carte e luoghi", text: "Le carte che rendono di più su un luogo preciso." },
-    ],
-    locationsLink: "I 44 luoghi con i loro effetti sono già nella pagina {link}.",
-    locationsLinkText: "Luoghi",
-  },
 };
 
 const es: AnalyticsSectionsLabels = {
@@ -254,7 +200,6 @@ const es: AnalyticsSectionsLabels = {
     trends: "Quién sube y quién baja",
     match: "La partida",
     locations: "Ubicaciones",
-    soon: "0.9",
     patch: "Parche",
     patchGames: "{n} partidas",
   },
@@ -332,32 +277,6 @@ const es: AnalyticsSectionsLabels = {
     rework: "Rework",
     deck: "Cambio de mazo",
   },
-  v2: {
-    soon: "Llega con la 0.9.",
-    soonText: "Aquí todavía no hay números: el Tracker 2.0 lee estos datos del registro de la partida, pero por ahora se quedan en el PC de quien juega.",
-    certain: "En el registro de la 0.9",
-    koin: "Por confirmar con Koin",
-    matchTitle: "La partida",
-    matchLead: "El ritmo de las partidas: torres, maná, rondas y mulligan, contados sobre todas las partidas registradas.",
-    matchSlots: [
-      { title: "Curva de la victoria", text: "Cuando vas por delante por tantos puntos de torre en una ronda concreta, con qué frecuencia ganas." },
-      { title: "Cuánto dura una partida", text: "Rondas y minutos por Legendaria, y cuántas partidas acaban en rendición: los mazos más rápidos y los más lentos." },
-      { title: "Maná sobre la mesa", text: "Cuánto maná se gasta ronda a ronda y cuánto queda sin usar, por Legendaria." },
-      { title: "Mulligan y mano inicial", text: "Las cartas que conviene quedarse y las que conviene cambiar, con el win rate de quien se las queda. La mano completa después del mulligan hay que pedírsela a Koin." },
-      { title: "Primero o segundo", text: "Cuánto importa abrir la ronda, en general y por Legendaria." },
-      { title: "Cartas que mueren y cartas creadas", text: "Las cartas que mueren más a menudo, las creadas durante la partida y el daño a las torres." },
-    ],
-    locationsTitle: "Ubicaciones",
-    locationsLead: "Cómo las ubicaciones cambian las partidas. Ningún sitio de estadísticas lo hace todavía: sería algo solo nuestro.",
-    locationsSlots: [
-      { title: "Las Legendarias en cada ubicación", text: "Para cada ubicación, las Legendarias que rinden por encima o por debajo de su win rate habitual, contadas desde los dos lados." },
-      { title: "Ubicaciones que deciden", text: "Con qué frecuencia el carril de una ubicación decide la partida. Quién se queda con la ubicación se deduce de las torres, si Koin confirma el orden de los carriles." },
-      { title: "Cuánto sale cada ubicación", text: "En cuántas partidas aparece cada ubicación y en qué carril." },
-      { title: "Cartas y ubicaciones", text: "Las cartas que rinden más en una ubicación concreta." },
-    ],
-    locationsLink: "Las 44 ubicaciones con sus efectos ya están en la página {link}.",
-    locationsLinkText: "Ubicaciones",
-  },
 };
 
 const fr: AnalyticsSectionsLabels = {
@@ -371,7 +290,6 @@ const fr: AnalyticsSectionsLabels = {
     trends: "Qui monte, qui descend",
     match: "La partie",
     locations: "Lieux",
-    soon: "0.9",
     patch: "Patch",
     patchGames: "{n} parties",
   },
@@ -449,32 +367,6 @@ const fr: AnalyticsSectionsLabels = {
     rework: "Rework",
     deck: "Changement de deck",
   },
-  v2: {
-    soon: "Arrive avec la 0.9.",
-    soonText: "Pas encore de chiffres ici : le Tracker 2.0 lit ces données dans le journal de la partie, mais pour l'instant elles restent sur le PC du joueur.",
-    certain: "Dans le journal de la 0.9",
-    koin: "À confirmer avec Koin",
-    matchTitle: "La partie",
-    matchLead: "Le rythme des parties : tours, mana, manches et mulligans, comptés sur toutes les parties enregistrées.",
-    matchSlots: [
-      { title: "Courbe de victoire", text: "Quand vous menez de tant de points de tour à une manche donnée, à quelle fréquence vous gagnez." },
-      { title: "Durée d'une partie", text: "Manches et minutes par Légendaire, et combien de parties se terminent par un abandon : les decks les plus rapides et les plus lents." },
-      { title: "Le mana sur la table", text: "Combien de mana est dépensé manche après manche et combien reste inutilisé, par Légendaire." },
-      { title: "Mulligan et main de départ", text: "Les cartes à garder et celles à changer, avec le win rate de ceux qui les gardent. La main complète après le mulligan reste une question pour Koin." },
-      { title: "Premier ou second", text: "À quel point ouvrir la manche compte, en général et par Légendaire." },
-      { title: "Cartes qui meurent et cartes créées", text: "Les cartes qui meurent le plus souvent, celles créées pendant la partie et les dégâts aux tours." },
-    ],
-    locationsTitle: "Lieux",
-    locationsLead: "Comment les lieux changent les parties. Aucun site de statistiques ne le fait encore : nous serions les seuls.",
-    locationsSlots: [
-      { title: "Les Légendaires sur chaque lieu", text: "Pour chaque lieu, les Légendaires qui font mieux ou moins bien que leur win rate habituel, comptées des deux côtés." },
-      { title: "Les lieux qui décident", text: "À quelle fréquence la ligne d'un lieu décide de la partie. Qui prend le lieu se déduit des tours, si Koin confirme l'ordre des lignes." },
-      { title: "La fréquence de chaque lieu", text: "Dans combien de parties chaque lieu apparaît, et sur quelle ligne." },
-      { title: "Cartes et lieux", text: "Les cartes qui font le mieux sur un lieu précis." },
-    ],
-    locationsLink: "Les 44 lieux et leurs effets sont déjà sur la page {link}.",
-    locationsLinkText: "Lieux",
-  },
 };
 
 const pt: AnalyticsSectionsLabels = {
@@ -488,7 +380,6 @@ const pt: AnalyticsSectionsLabels = {
     trends: "Quem sobe e quem cai",
     match: "A partida",
     locations: "Locais",
-    soon: "0.9",
     patch: "Patch",
     patchGames: "{n} partidas",
   },
@@ -566,32 +457,6 @@ const pt: AnalyticsSectionsLabels = {
     rework: "Rework",
     deck: "Mudança de deck",
   },
-  v2: {
-    soon: "Chega com a 0.9.",
-    soonText: "Ainda não há números aqui: o Tracker 2.0 lê esses dados do registro da partida, mas por enquanto eles ficam no PC de quem joga.",
-    certain: "No registro da 0.9",
-    koin: "A confirmar com a Koin",
-    matchTitle: "A partida",
-    matchLead: "O ritmo das partidas: torres, mana, rodadas e mulligans, contados em todas as partidas registradas.",
-    matchSlots: [
-      { title: "Curva da vitória", text: "Quando você está à frente por tantos pontos de torre em uma certa rodada, com que frequência você vence." },
-      { title: "Quanto dura uma partida", text: "Rodadas e minutos por Lendária, e quantas partidas terminam em desistência: os decks mais rápidos e os mais lentos." },
-      { title: "Mana na mesa", text: "Quanto mana se gasta rodada a rodada e quanto sobra sem uso, por Lendária." },
-      { title: "Mulligan e mão inicial", text: "As cartas que vale a pena manter e as que é melhor trocar, com o win rate de quem as mantém. A mão completa depois do mulligan é uma pergunta para a Koin." },
-      { title: "Primeiro ou segundo", text: "Quanto importa abrir a rodada, no geral e por Lendária." },
-      { title: "Cartas que morrem e cartas criadas", text: "As cartas que morrem com mais frequência, as criadas durante a partida e o dano às torres." },
-    ],
-    locationsTitle: "Locais",
-    locationsLead: "Como os locais mudam as partidas. Nenhum site de estatísticas faz isso ainda: seria só nosso.",
-    locationsSlots: [
-      { title: "As Lendárias em cada local", text: "Para cada local, as Lendárias que rendem acima ou abaixo do seu win rate de sempre, contadas dos dois lados." },
-      { title: "Locais que decidem", text: "Com que frequência a linha de um local decide a partida. Quem conquista o local se deduz das torres, se a Koin confirmar a ordem das linhas." },
-      { title: "Quanto aparece cada local", text: "Em quantas partidas cada local aparece e em qual linha." },
-      { title: "Cartas e locais", text: "As cartas que rendem mais em um local específico." },
-    ],
-    locationsLink: "Os 44 locais com seus efeitos já estão na página {link}.",
-    locationsLinkText: "Locais",
-  },
 };
 
 const de: AnalyticsSectionsLabels = {
@@ -605,7 +470,6 @@ const de: AnalyticsSectionsLabels = {
     trends: "Aufsteiger und Absteiger",
     match: "Das Spiel",
     locations: "Orte",
-    soon: "0.9",
     patch: "Patch",
     patchGames: "{n} Spiele",
   },
@@ -683,32 +547,6 @@ const de: AnalyticsSectionsLabels = {
     rework: "Rework",
     deck: "Deck-Änderung",
   },
-  v2: {
-    soon: "Kommt mit 0.9.",
-    soonText: "Hier gibt es noch keine Zahlen: Tracker 2.0 liest diese Daten aus dem Spielprotokoll, aber vorerst bleiben sie auf dem PC des Spielers.",
-    certain: "Im Spielprotokoll von 0.9",
-    koin: "Mit Koin zu klären",
-    matchTitle: "Das Spiel",
-    matchLead: "Das Tempo der Spiele: Türme, Mana, Runden und Mulligans, gezählt über alle aufgezeichneten Spiele.",
-    matchSlots: [
-      { title: "Siegkurve", text: "Wie oft du gewinnst, wenn du in einer bestimmten Runde mit so vielen Turmpunkten vorne liegst." },
-      { title: "Wie lange ein Spiel dauert", text: "Runden und Minuten pro Legendäre und wie viele Spiele mit einer Aufgabe enden: die schnellsten und die langsamsten Decks." },
-      { title: "Mana auf dem Tisch", text: "Wie viel Mana Runde für Runde ausgegeben wird und wie viel ungenutzt bleibt, pro Legendäre." },
-      { title: "Mulligan und Starthand", text: "Die Karten, die du behalten solltest, und die, die du tauschen solltest, mit der Win-Rate derer, die sie behalten. Die vollständige Hand nach dem Mulligan ist eine Frage an Koin." },
-      { title: "Erster oder Zweiter", text: "Wie viel es ausmacht, die Runde zu eröffnen, insgesamt und pro Legendäre." },
-      { title: "Karten, die sterben, und erschaffene Karten", text: "Die Karten, die am häufigsten sterben, die im Spiel erschaffenen und der Schaden an den Türmen." },
-    ],
-    locationsTitle: "Orte",
-    locationsLead: "Wie Orte die Spiele verändern. Das macht noch keine Statistikseite: Es wäre etwas, das nur wir haben.",
-    locationsSlots: [
-      { title: "Die Legendären an jedem Ort", text: "Für jeden Ort die Legendären, die besser oder schlechter abschneiden als ihre übliche Win-Rate, von beiden Seiten gezählt." },
-      { title: "Orte, die entscheiden", text: "Wie oft die Bahn eines Ortes das Spiel entscheidet. Wer den Ort erobert, ergibt sich aus den Türmen, wenn Koin die Reihenfolge der Bahnen bestätigt." },
-      { title: "Wie oft jeder Ort vorkommt", text: "In wie vielen Spielen jeder Ort erscheint und auf welcher Bahn." },
-      { title: "Karten und Orte", text: "Die Karten, die an einem bestimmten Ort am besten abschneiden." },
-    ],
-    locationsLink: "Die 44 Orte mit ihren Effekten stehen schon auf der Seite {link}.",
-    locationsLinkText: "Orte",
-  },
 };
 
 const ru: AnalyticsSectionsLabels = {
@@ -722,7 +560,6 @@ const ru: AnalyticsSectionsLabels = {
     trends: "Кто растёт, кто падает",
     match: "Партия",
     locations: "Локации",
-    soon: "0.9",
     patch: "Патч",
     patchGames: "партий: {n}",
   },
@@ -800,32 +637,6 @@ const ru: AnalyticsSectionsLabels = {
     rework: "Переработка",
     deck: "Изменение колоды",
   },
-  v2: {
-    soon: "Появится в 0.9.",
-    soonText: "Здесь пока нет чисел: Tracker 2.0 читает эти данные из журнала партии, но пока они остаются на ПК игрока.",
-    certain: "В журнале партии 0.9",
-    koin: "Нужно уточнить у Koin",
-    matchTitle: "Партия",
-    matchLead: "Темп партий: башни, мана, раунды и муллиганы по всем записанным партиям.",
-    matchSlots: [
-      { title: "Кривая победы", text: "Как часто вы побеждаете, если в определённом раунде опережаете соперника на столько-то очков башен." },
-      { title: "Сколько длится партия", text: "Раунды и минуты для каждой Легендарной и сколько партий заканчивается сдачей: самые быстрые и самые медленные колоды." },
-      { title: "Мана на столе", text: "Сколько маны тратится раунд за раундом и сколько остаётся неиспользованной, для каждой Легендарной." },
-      { title: "Муллиган и стартовая рука", text: "Карты, которые стоит оставлять, и те, что лучше менять, с винрейтом тех, кто их оставляет. Полная рука после муллигана — вопрос к Koin." },
-      { title: "Первым или вторым", text: "Насколько важно открывать раунд, в целом и для каждой Легендарной." },
-      { title: "Погибающие и созданные карты", text: "Карты, которые погибают чаще всего, карты, созданные во время партии, и урон по башням." },
-    ],
-    locationsTitle: "Локации",
-    locationsLead: "Как локации меняют партии. Ни один сайт со статистикой этого пока не делает: это было бы только у нас.",
-    locationsSlots: [
-      { title: "Легендарные на каждой локации", text: "Для каждой локации — Легендарные, которые играют лучше или хуже своего обычного винрейта, с учётом обеих сторон." },
-      { title: "Локации, которые решают", text: "Как часто линия локации решает исход партии. Кто захватывает локацию, видно по башням, если Koin подтвердит порядок линий." },
-      { title: "Как часто выпадает каждая локация", text: "В скольких партиях появляется каждая локация и на какой линии." },
-      { title: "Карты и локации", text: "Карты, которые лучше всего играют на конкретной локации." },
-    ],
-    locationsLink: "Все 44 локации с их эффектами уже есть на странице {link}.",
-    locationsLinkText: "Локации",
-  },
 };
 
 const zhCn: AnalyticsSectionsLabels = {
@@ -839,7 +650,6 @@ const zhCn: AnalyticsSectionsLabels = {
     trends: "涨跌榜",
     match: "对局",
     locations: "地点",
-    soon: "0.9",
     patch: "补丁",
     patchGames: "{n} 局",
   },
@@ -916,32 +726,6 @@ const zhCn: AnalyticsSectionsLabels = {
     nerf: "削弱",
     rework: "重做",
     deck: "卡组改动",
-  },
-  v2: {
-    soon: "随 0.9 推出。",
-    soonText: "这里还没有数字：Tracker 2.0 会从对局日志中读取这些数据，但目前它们只保存在玩家自己的电脑上。",
-    certain: "0.9 对局日志中已有",
-    koin: "待 Koin 确认",
-    matchTitle: "对局",
-    matchLead: "对局节奏：塔、法力、回合和调度，基于所有已记录的对局统计。",
-    matchSlots: [
-      { title: "胜利曲线", text: "在某个回合领先多少塔分时，获胜的频率有多高。" },
-      { title: "一局对局有多长", text: "每张传说卡的回合数和分钟数，以及有多少对局以投降结束：最快和最慢的卡组。" },
-      { title: "桌面上的法力", text: "按传说卡统计，每回合花费多少法力、有多少法力没用掉。" },
-      { title: "调度与起手", text: "值得保留的卡和应该换掉的卡，以及保留它们的玩家的胜率。调度后的完整手牌还需向 Koin 确认。" },
-      { title: "先手还是后手", text: "开启回合有多重要，总体及按传说卡统计。" },
-      { title: "阵亡的卡与生成的卡", text: "最常阵亡的卡、对局中生成的卡，以及对塔造成的伤害。" },
-    ],
-    locationsTitle: "地点",
-    locationsLead: "地点如何改变对局。还没有任何数据网站做这个：这会是我们独有的。",
-    locationsSlots: [
-      { title: "每个地点上的传说卡", text: "每个地点上表现高于或低于自身常规胜率的传说卡，统计双方。" },
-      { title: "决定胜负的地点", text: "某个地点所在的路有多常决定对局胜负。谁拿下地点可以从塔推算出来，前提是 Koin 确认各路的顺序。" },
-      { title: "每个地点出现的频率", text: "每个地点在多少对局中出现，以及出现在哪一路。" },
-      { title: "卡牌与地点", text: "在特定地点上表现最好的卡牌。" },
-    ],
-    locationsLink: "44 个地点及其效果已在{link}页面列出。",
-    locationsLinkText: "地点",
   },
 };
 

@@ -324,3 +324,29 @@ export async function readTrackerPatch(patch: PatchId): Promise<WinrateData | nu
     return null;
   }
 }
+
+/**
+ * I numeri di una patch per le sezioni «La partita» e «Luoghi» (11/12/2026): la risposta di tracker_stats_match così com'è,
+ * da leggere con `toMatchStats`. `costs` è il costo in mana di ogni carta, che il database non ha. "missing" prima della
+ * migrazione, null con un errore: le pagine lo dicono e non cadono.
+ */
+export async function readTrackerMatch(patch: PatchId, costs: Record<string, number>): Promise<unknown | "missing" | null> {
+  const db = statsClient();
+  if (!db) return null;
+  try {
+    return await shared(`match:${patch}`, async () => {
+      let res: Rpc = await db.rpc("tracker_stats_match", { p_patch: patch, p_costs: costs });
+      for (const wait of retryDelays()) {
+        if (!res.error || !isStatementTimeout(res.error)) break;
+        await sleep(wait);
+        res = await db.rpc("tracker_stats_match", { p_patch: patch, p_costs: costs });
+      }
+      if (!res.error) return res.data;
+      if (isMissing(res)) return "missing" as const;
+      throw new Error(res.error.message);
+    });
+  } catch (error) {
+    console.warn(`[analytics] partita ${patch}: ${error instanceof Error ? error.message : error}`);
+    return null;
+  }
+}

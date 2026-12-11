@@ -131,6 +131,32 @@ describe("SyncQueue", () => {
     }
   });
 
+  test("dettagli: solo di partite già sul sito, una volta sola; se il sito non li conosce si riprova più tardi", async () => {
+    const dir = tmp();
+    try {
+      let now = T0;
+      const details = (n: number) => ({ id: match(n).id }) as never;
+      const net = fakeNet([{ status: 200, body: { added: 1 } }, { status: 200, body: { added: 0 } }, { status: 200, body: { added: 0, details: 1 } }]);
+      const q = new SyncQueue(dir, { site: "https://originsmeta.com", fetch: net.fetch, now: () => now });
+      assert.equal(await q.runDetails([details(1)], TOKEN), 0, "la partita non è ancora sul sito");
+      assert.equal(net.calls.length, 0);
+      await q.run([match(1)], TOKEN);
+      assert.equal(await q.runDetails([details(1), details(2)], TOKEN), 0, "risposta di un sito che non li conosce");
+      assert.deepEqual(net.calls[1].body, { matches: [], details: [details(1)] });
+      assert.equal(await q.runDetails([details(1)], TOKEN), 0);
+      assert.equal(net.calls.length, 2, "prima dell'attesa non si riprova");
+      assert.equal(q.status([match(1)]).problem, null, "lo stato degli invii non cambia");
+      now += RETRY.details;
+      assert.equal(await q.runDetails([details(1)], TOKEN), 1);
+      const again = new SyncQueue(dir, { site: "https://originsmeta.com", fetch: net.fetch, now: () => now });
+      again.load();
+      assert.equal(await again.runDetails([details(1)], TOKEN), 0);
+      assert.equal(net.calls.length, 3);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test("rete assente: si ferma, riprova dopo un minuto e poi con attese crescenti; \"Invia ora\" non aspetta", async () => {
     const dir = tmp();
     try {

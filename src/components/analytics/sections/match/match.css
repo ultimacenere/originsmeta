@@ -1,0 +1,138 @@
+/* Sezione «La partita» di Analytics (11/12/2026): istogramma dei round, tabelle e mana. */
+.mt-bars {
+  display: grid;
+  align-items: end;
+  gap: 6px;
+  margin-top: 18px;
+  max-width: 820px;
+  min-height: 180px;
+}
+.mt-bars li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.mt-bar {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--color-sky);
+}
+.mt-bar-v {
+  font-size: 0.8rem;
+}
+.mt-bar-x {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-pale);
+}
+@media (max-width: 640px) {
+  .mt-bars {
+    gap: 3px;
+  }
+  .mt-bar-v {
+    font-size: 0.62rem;
+  }
+  .mt-bar-x {
+    font-size: 0.8rem;
+  }
+}
+/* tabelle: scorrono di lato sul telefono, con la prima colonna ferma */
+.mt-scroll {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 2px solid rgba(63, 196, 232, 0.35);
+  background: var(--color-night);
+}
+.mt-table,
+.mt-heat {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.mt-table th,
+.mt-table td,
+.mt-heat th,
+.mt-heat td {
+  padding: 9px 12px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mt-table tbody tr:last-child > *,
+.mt-heat tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.mt-table thead th,
+.mt-heat thead th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-sky);
+}
+.mt-table th:first-child,
+.mt-heat th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: var(--color-night);
+}
+.mt-table tbody th,
+.mt-heat tbody th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-chalk);
+}
+.mt-table td .sez-note {
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+.mt-leg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  line-height: 1.25;
+}
+.mt-leg .sez-note {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+.mt-heat td {
+  min-width: 92px;
+}
+.mt-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-pale);
+  white-space: nowrap;
+}
+.mt-mana {
+  display: grid;
+  gap: 8px;
+  max-width: 820px;
+}
+.mt-mana li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 12px;
+}
+.mt-mana li > :last-child {
+  text-align: right;
+  font-size: 0.9rem;
+}
+.mt-mana-bar {
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+.mt-mana-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-sky);
+}

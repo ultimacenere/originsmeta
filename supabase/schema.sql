@@ -12372,3 +12372,260 @@ begin
 end $$;
 revoke all on function public.market_push_result(text, bigint[], bigint[]) from public;
 grant execute on function public.market_push_result(text, bigint[], bigint[]) to anon, authenticated;
+
+-- ===== 11/12/2026: LA PARTITA E I LUOGHI =====
+-- Le sezioni «La partita» e «Luoghi» di /analytics (Pierluigi, 11/12/2026: "Riempile di dati"). Due cose:
+-- 1. tracked_match_details: i dettagli di una partita dal registro della 0.9 (src/lib/tracker/details.ts: durata, resa,
+--    chi ha aperto, luoghi, vita delle barriere per round, mulligan, carte morte e create, danni). Li manda l'app dalla
+--    2.1.0 con tracker_submit_details, solo per partite dell'utente del token che ci sono già; si cancellano con la
+--    partita. tracked_matches, tracker_match_ok e tracker_submit non cambiano: le app vecchie continuano come prima.
+--    Regole di sempre: dell'avversario niente di nuovo (solo la vita delle sue barriere), mai nomi, id o rank.
+-- 2. tracker_stats_match: gli aggregati di una patch per le due pagine, in una lettura, come tracker_stats_bundle (una
+--    volta per impronta, coda di tracker_stats_queue, soglia di tracker_stats_ok, mai il numero di giocatori).
+--    Durata in round e mana vengono da tutte le partite della patch, il resto dai dettagli. p_costs: il costo in mana
+--    di ogni carta ({"C00118_MC": 3, …}), che il database non ha.
+create table if not exists public.tracked_match_details (
+  owner uuid not null,
+  id text not null,
+  data jsonb not null check (jsonb_typeof(data) = 'object'),
+  created_at timestamptz not null default now(),
+  primary key (owner, id),
+  constraint tracked_match_details_match_fkey foreign key (owner, id) references public.tracked_matches (owner, id) on delete cascade
+);
+alter table public.tracked_match_details enable row level security;
+drop policy if exists "tracked match details: owner reads" on public.tracked_match_details;
+create policy "tracked match details: owner reads" on public.tracked_match_details for select to authenticated using (owner = (select auth.uid()));
+revoke all on public.tracked_match_details from anon, authenticated;
+grant select on public.tracked_match_details to authenticated;
+comment on table public.tracked_match_details is 'Dettagli delle partite dal registro della 0.9 (durata, luoghi, barriere, mulligan), uno per partita registrata (11/12/2026). Dell''avversario solo la vita delle barriere.';
+
+-- Un array di chiavi di carta, al massimo n.
+create or replace function public.tracker_keys_ok(v jsonb, n integer)
+returns boolean language sql immutable set search_path = public, pg_temp as $$
+  select case
+    when jsonb_typeof(v) is distinct from 'array' then false
+    when jsonb_array_length(v) > n then false
+    else not exists (select 1 from jsonb_array_elements(v) as k(x) where public.tracker_key_ok(x) is not true)
+  end;
+$$;
+
+-- I dettagli come li manda l'app (`detailsOk` di src/lib/tracker/details.ts: stessi campi e stessi limiti).
+create or replace function public.tracker_detail_ok(d jsonb)
+returns boolean language sql immutable set search_path = public, pg_temp as $$
+  select case
+    when jsonb_typeof(d) is distinct from 'object' or char_length(d::text) > 12000 then false
+    when (d - array['id', 'seconds', 'conceded', 'opener', 'locations', 'score', 'breaks', 'kept', 'back', 'played', 'deaths', 'made', 'hits']) <> '{}'::jsonb then false
+    when not (d ?& array['id', 'seconds', 'conceded', 'opener', 'locations', 'score', 'breaks', 'kept', 'back', 'played', 'deaths', 'made', 'hits']) then false
+    when jsonb_typeof(d -> 'id') <> 'string' or (d ->> 'id') !~ '^[0-9a-f]{32}$' then false
+    when jsonb_typeof(d -> 'seconds') <> 'null' and not public.tracker_int_ok(d -> 'seconds', 0, 7200) then false
+    when jsonb_typeof(d -> 'conceded') <> 'boolean' or jsonb_typeof(d -> 'opener') not in ('null', 'boolean') then false
+    when jsonb_typeof(d -> 'locations') <> 'array' or jsonb_typeof(d -> 'score') <> 'array' or jsonb_typeof(d -> 'breaks') <> 'array'
+      or jsonb_typeof(d -> 'played') <> 'array' or jsonb_typeof(d -> 'hits') <> 'array' then false
+    when jsonb_array_length(d -> 'locations') <> 3 or jsonb_array_length(d -> 'score') > 60 or jsonb_array_length(d -> 'breaks') > 6
+      or jsonb_array_length(d -> 'played') > 80 or jsonb_array_length(d -> 'hits') > 60 then false
+    when not public.tracker_keys_ok(d -> 'kept', 12) or not public.tracker_keys_ok(d -> 'back', 12)
+      or not public.tracker_keys_ok(d -> 'deaths', 120) or not public.tracker_keys_ok(d -> 'made', 120) then false
+    when exists (select 1 from jsonb_array_elements(d -> 'locations') as l(x)
+                  where case jsonb_typeof(x) when 'null' then false when 'string' then (x #>> '{}') !~ '^LN[0-9]{4}$' else true end) then false
+    when exists (select 1 from jsonb_array_elements((d -> 'score') || (d -> 'breaks') || (d -> 'played') || (d -> 'hits')) as e(x)
+                  where jsonb_typeof(x) <> 'array') then false
+    when exists (select 1 from jsonb_array_elements(d -> 'score') as s(x)
+                  where jsonb_array_length(x) <> 3 or (public.tracker_int_ok(x -> 0, 1, 60) and public.tracker_int_ok(x -> 1, 0, 200) and public.tracker_int_ok(x -> 2, 0, 200)) is not true) then false
+    when exists (select 1 from jsonb_array_elements(d -> 'breaks') as b(x)
+                  where jsonb_array_length(x) <> 3 or (public.tracker_int_ok(x -> 0, 0, 60) and public.tracker_int_ok(x -> 1, 0, 1) and public.tracker_int_ok(x -> 2, 0, 2)) is not true) then false
+    when exists (select 1 from jsonb_array_elements(d -> 'played') as p(x)
+                  where jsonb_array_length(x) <> 2 or public.tracker_key_ok(x -> 0) is not true or (jsonb_typeof(x -> 1) <> 'null' and public.tracker_int_ok(x -> 1, 0, 2) is not true)) then false
+    when exists (select 1 from jsonb_array_elements(d -> 'hits') as h(x)
+                  where jsonb_array_length(x) <> 2 or public.tracker_key_ok(x -> 0) is not true or public.tracker_int_ok(x -> 1, 0, 2000) is not true) then false
+    else true
+  end;
+$$;
+
+-- I dettagli dall'app (anon, con il token, attraverso /api/tracker/sync). Al massimo 50 per chiamata; quelli di una
+-- partita che l'utente non ha, già arrivati o senza la forma prevista si saltano. Restituisce quanti ne ha aggiunti.
+create or replace function public.tracker_submit_details(p_token text, p_details jsonb)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  dev_owner uuid;
+  d jsonb;
+  n integer;
+  added integer := 0;
+begin
+  if p_token is null or p_token !~ '^omt_[0-9a-f]{64}$' then raise exception 'invalid_token'; end if;
+  select t.owner into dev_owner from public.tracker_devices t
+   where t.token_hash = encode(sha256(convert_to(p_token, 'UTF8')), 'hex') and t.revoked_at is null;
+  if dev_owner is null then raise exception 'invalid_token'; end if;
+  if jsonb_typeof(p_details) is distinct from 'array' or jsonb_array_length(p_details) > 50 then raise exception 'invalid_matches'; end if;
+  for d in select value from jsonb_array_elements(p_details) loop
+    continue when public.tracker_detail_ok(d) is not true;
+    insert into public.tracked_match_details (owner, id, data)
+    select dev_owner, t.id, d - 'id' from public.tracked_matches t where t.owner = dev_owner and t.id = d ->> 'id'
+    on conflict (owner, id) do nothing;
+    get diagnostics n = row_count;
+    added := added + n;
+  end loop;
+  return added;
+end $$;
+revoke all on function public.tracker_submit_details(text, jsonb) from public;
+grant execute on function public.tracker_submit_details(text, jsonb) to anon, authenticated;
+
+create or replace function public.tracker_stats_match(p_patch text, p_costs jsonb default '{}'::jsonb)
+returns jsonb language sql stable security definer set search_path = public, pg_temp set statement_timeout = '20s' as $$
+  with r as materialized (
+    select distinct on (t.id) t.owner, t.id, t.result = 'W' as win, t.deck_legendary as legendary, t.opponent_legendary as opponent, t.turns::integer as turns, t.plays
+      from public.tracked_matches t
+     where p_patch is not null
+       and t.patch = p_patch
+       and t.result in ('W', 'L')
+       and (public.tracker_stats_queue() is null or t.queue = public.tracker_stats_queue())
+     order by t.id, t.created_at
+  ),
+  -- le partite con i dettagli
+  x as materialized (
+    select r.owner, r.id, r.win, r.legendary, r.opponent, d.data as d
+      from r join public.tracked_match_details d on d.owner = r.owner and d.id = r.id
+  ),
+  -- tutti e due i lati: la Leggendaria avversaria vince quando chi registra perde
+  rside as (
+    select r.owner, r.legendary, r.win, r.turns from r where r.legendary is not null
+    union all
+    select r.owner, r.opponent, not r.win, r.turns from r where r.opponent is not null
+  ),
+  xside as materialized (
+    select x.owner, x.id, x.legendary, x.win, x.d, (x.d ->> 'opener')::boolean as opens from x where x.legendary is not null
+    union all
+    select x.owner, x.id, x.opponent, not x.win, x.d, not (x.d ->> 'opener')::boolean from x where x.opponent is not null
+  ),
+  rounds as (
+    select s.legendary, s.turns, count(*) as games, count(*) filter (where s.win) as wins
+      from rside s where s.turns between 1 and 40
+     group by s.legendary, s.turns
+    having public.tracker_stats_ok(count(*), count(distinct s.owner))
+  ),
+  -- mana: le partite con le giocate lette bene (una mia giocata in almeno metà dei round)
+  mine as (
+    select r.id, (p.x ->> 't')::integer as turn,
+           sum(case when jsonb_typeof(p_costs -> (p.x ->> 'c')) = 'number' then (p_costs ->> (p.x ->> 'c'))::numeric else 0 end) as mana, count(*) as cards
+      from r cross join lateral jsonb_array_elements(r.plays) as p(x)
+     where r.turns between 1 and 40 and p.x ->> 'm' = 'true' and jsonb_typeof(p.x -> 'c') = 'string'
+     group by r.id, (p.x ->> 't')::integer
+  ),
+  good as (
+    select r.id, r.owner, r.legendary, r.turns
+      from r join (select m.id, count(*) as n from mine m where m.turn > 0 group by m.id) k on k.id = r.id
+     where r.legendary is not null and k.n * 2 >= r.turns
+  ),
+  mana as (
+    select g.legendary, t.turn, count(*) as games, round(coalesce(sum(m.mana), 0), 1) as mana, coalesce(sum(m.cards), 0) as cards
+      from good g cross join lateral generate_series(1, least(g.turns, 12)) as t(turn)
+      left join mine m on m.id = g.id and m.turn = t.turn
+     group by g.legendary, t.turn
+    having public.tracker_stats_ok(count(*), count(distinct g.owner))
+  ),
+  totals as (
+    select count(*) as games, count(*) filter (where (x.d ->> 'conceded')::boolean) as conceded,
+           count(*) filter (where jsonb_typeof(x.d -> 'seconds') = 'number') as timed, coalesce(sum((x.d ->> 'seconds')::integer), 0) as seconds,
+           count(*) filter (where jsonb_typeof(x.d -> 'opener') = 'boolean') as opener_games,
+           count(*) filter (where (x.d ->> 'opener')::boolean = x.win) as opener_wins,
+           count(*) filter (where jsonb_array_length(x.d -> 'breaks') > 0) as break_games,
+           count(*) filter (where jsonb_array_length(x.d -> 'breaks') > 0 and ((x.d #>> '{breaks,0,1}') = '1') = x.win) as break_wins
+      from x
+    having public.tracker_stats_ok(count(*), count(distinct x.owner))
+  ),
+  legs as (
+    select s.legendary, count(*) as games, count(*) filter (where s.win) as wins,
+           count(*) filter (where jsonb_typeof(s.d -> 'seconds') = 'number') as timed, coalesce(sum((s.d ->> 'seconds')::integer), 0) as seconds,
+           count(*) filter (where not s.win and (s.d ->> 'conceded')::boolean) as conceded,
+           count(*) filter (where s.opens) as first_games, count(*) filter (where s.opens and s.win) as first_wins,
+           count(*) filter (where not s.opens) as second_games, count(*) filter (where not s.opens and s.win) as second_wins
+      from xside s
+     group by s.legendary
+    having public.tracker_stats_ok(count(*), count(distinct s.owner))
+  ),
+  -- chi ha perso meno vita di barriere all'inizio del round: quanto spesso vince (1: 1–5 punti, 2: 6–10, 3: 11–20, 4: oltre)
+  lead as (
+    select x.owner, x.win, (e.v ->> 0)::integer as round, (e.v ->> 2)::integer - (e.v ->> 1)::integer as pts
+      from x cross join lateral jsonb_array_elements(x.d -> 'score') as e(v)
+  ),
+  curve as (
+    select l.round, case when abs(l.pts) <= 5 then 1 when abs(l.pts) <= 10 then 2 when abs(l.pts) <= 20 then 3 else 4 end as lead,
+           count(*) as games, count(*) filter (where (l.pts > 0) = l.win) as wins
+      from lead l where l.pts <> 0 and l.round between 2 and 12
+     group by 1, 2
+    having public.tracker_stats_ok(count(*), count(distinct l.owner))
+  ),
+  hand as (
+    select h.card, count(distinct x.id) filter (where h.kept) as kept_games, count(distinct x.id) filter (where h.kept and x.win) as kept_wins,
+           count(distinct x.id) filter (where not h.kept) as back_games, count(distinct x.id) filter (where not h.kept and x.win) as back_wins
+      from x cross join lateral (
+        select k.c as card, true as kept from jsonb_array_elements_text(x.d -> 'kept') as k(c)
+        union all
+        select b.c, false from jsonb_array_elements_text(x.d -> 'back') as b(c)
+      ) h
+     group by h.card
+    having public.tracker_stats_ok(count(*), count(distinct x.owner))
+  ),
+  pl as (
+    select x.owner, x.id, x.win, p.v ->> 0 as card, (p.v ->> 1)::integer as lane, x.d
+      from x cross join lateral jsonb_array_elements(x.d -> 'played') as p(v)
+  ),
+  pcount as (select pl.card, count(*) as copies, count(distinct pl.id) as games, count(distinct pl.id) filter (where pl.win) as wins from pl group by pl.card
+             having public.tracker_stats_ok(count(*), count(distinct pl.owner))),
+  dead as (select k.c as card, count(*) as n from x cross join lateral jsonb_array_elements_text(x.d -> 'deaths') as k(c) group by k.c),
+  made as (select k.c as card, count(*) as n, count(distinct x.id) as games from x cross join lateral jsonb_array_elements_text(x.d -> 'made') as k(c) group by k.c
+           having public.tracker_stats_ok(count(*), count(distinct x.owner))),
+  hit as (select h.v ->> 0 as card, sum((h.v ->> 1)::integer) as dmg from x cross join lateral jsonb_array_elements(x.d -> 'hits') as h(v) group by 1),
+  cards as (
+    select p.card, p.copies, p.games, p.wins, coalesce(d.n, 0) as deaths, coalesce(h.dmg, 0) as damage
+      from pcount p left join dead d on d.card = p.card left join hit h on h.card = p.card
+  ),
+  -- luoghi: uno per corsia
+  loc as materialized (
+    select x.owner, x.id, x.win, x.legendary, x.opponent, l.key, (l.ord - 1)::integer as lane, x.d
+      from x cross join lateral jsonb_array_elements_text(x.d -> 'locations') with ordinality as l(key, ord)
+     where l.key is not null
+  ),
+  locations as (
+    select l.key, count(*) as games,
+           count(*) filter (where exists (select 1 from jsonb_array_elements(l.d -> 'breaks') as b(v) where (b.v ->> 2)::integer = l.lane)) as broken,
+           -- quante volte la prima barriera a cadere è quella della sua corsia, sulle partite in cui ne è caduta una
+           count(*) filter (where jsonb_array_length(l.d -> 'breaks') > 0) as first_games,
+           count(*) filter (where (l.d #>> '{breaks,0,2}')::integer = l.lane) as first_broken
+      from loc l
+     group by l.key
+    having public.tracker_stats_ok(count(*), count(distinct l.owner))
+  ),
+  lside as (
+    select l.owner, l.key, l.legendary, l.win from loc l where l.legendary is not null
+    union all
+    select l.owner, l.key, l.opponent, not l.win from loc l where l.opponent is not null
+  ),
+  loc_legs as (
+    select s.key, s.legendary, count(*) as games, count(*) filter (where s.win) as wins
+      from lside s
+     group by s.key, s.legendary
+    having public.tracker_stats_ok(count(*), count(distinct s.owner))
+  ),
+  loc_cards as (
+    select l.key, p.card, count(distinct l.id) as games, count(distinct l.id) filter (where l.win) as wins
+      from loc l join pl p on p.id = l.id and p.owner = l.owner and p.lane = l.lane
+     group by l.key, p.card
+    having public.tracker_stats_ok(count(distinct l.id), count(distinct l.owner)) and count(distinct l.id) >= 5
+  )
+  select jsonb_build_object(
+    'rounds', coalesce((select jsonb_agg(to_jsonb(q) order by q.legendary, q.turns) from rounds q), '[]'::jsonb),
+    'mana', coalesce((select jsonb_agg(to_jsonb(q) order by q.legendary, q.turn) from mana q), '[]'::jsonb),
+    'totals', coalesce((select jsonb_agg(to_jsonb(q)) from totals q), '[]'::jsonb),
+    'legs', coalesce((select jsonb_agg(to_jsonb(q) order by q.games desc, q.legendary) from legs q), '[]'::jsonb),
+    'curve', coalesce((select jsonb_agg(to_jsonb(q) order by q.round, q.lead) from curve q), '[]'::jsonb),
+    'hand', coalesce((select jsonb_agg(to_jsonb(q) order by q.kept_games desc, q.card) from hand q), '[]'::jsonb),
+    'cards', coalesce((select jsonb_agg(to_jsonb(q) order by q.copies desc, q.card) from cards q), '[]'::jsonb),
+    'made', coalesce((select jsonb_agg(to_jsonb(q) order by q.n desc, q.card) from made q), '[]'::jsonb),
+    'locations', coalesce((select jsonb_agg(to_jsonb(q) order by q.games desc, q.key) from locations q), '[]'::jsonb),
+    'loc_legs', coalesce((select jsonb_agg(to_jsonb(q) order by q.key, q.games desc) from loc_legs q), '[]'::jsonb),
+    'loc_cards', coalesce((select jsonb_agg(to_jsonb(q) order by q.key, q.games desc) from loc_cards q), '[]'::jsonb)
+  );
+$$;
+revoke all on function public.tracker_stats_match(text, jsonb) from public;
+grant execute on function public.tracker_stats_match(text, jsonb) to anon, authenticated;
+comment on function public.tracker_stats_match(text, jsonb) is 'Aggregati anonimi di una patch per le sezioni La partita e Luoghi di /analytics (11/12/2026).';

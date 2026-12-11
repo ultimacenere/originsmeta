@@ -11,7 +11,7 @@ import type { AnalyticsSectionsLabels } from "@/lib/analyticsSectionsLabels";
   le voci scorrono di lato (quella aperta si porta in vista) e la patch è una tendina.
 */
 
-export type SectionItem = { path: string; key: Exclude<keyof AnalyticsSectionsLabels["nav"], "label" | "soon" | "patch" | "patchGames">; soon?: boolean };
+export type SectionItem = { path: string; key: Exclude<keyof AnalyticsSectionsLabels["nav"], "label" | "patch" | "patchGames"> };
 
 export const SECTION_ITEMS: SectionItem[] = [
   { path: "", key: "overview" },
@@ -20,8 +20,8 @@ export const SECTION_ITEMS: SectionItem[] = [
   { path: "/cards", key: "cards" },
   { path: "/matchups", key: "matchups" },
   { path: "/trends", key: "trends" },
-  { path: "/match", key: "match", soon: true },
-  { path: "/locations", key: "locations", soon: true },
+  { path: "/match", key: "match" },
+  { path: "/locations", key: "locations" },
 ];
 
 export function SectionNav({
@@ -59,7 +59,6 @@ export function SectionNav({
           {SECTION_ITEMS.map((it) => (
             <Link key={it.path} href={`${base}${it.path}${q(cur)}`} prefetch={false} className={`sez-tab${active(it.path) ? " is-on" : ""}`} aria-current={active(it.path) ? "page" : undefined}>
               {labels[it.key]}
-              {it.soon ? <span className="sez-soon">{labels.soon}</span> : null}
             </Link>
           ))}
         </nav>

@@ -1275,6 +1275,10 @@ export type Database = {
       twitch_link_claim: { Args: { p_key: string; p_code: string; p_channel: string }; Returns: string | null };
       /** scollega il proprio canale; true se c'era */
       twitch_unlink: { Args: Record<string, never>; Returns: boolean };
+      /** dettagli delle partite dal registro della 0.9 (anon, con il token, blocco LA PARTITA E I LUOGHI); quanti ne ha aggiunti */
+      tracker_submit_details: { Args: { p_token: string; p_details: unknown }; Returns: number };
+      /** aggregati di una patch per le sezioni La partita e Luoghi di /analytics (src/lib/tracker/matchStats.ts) */
+      tracker_stats_match: { Args: { p_patch: string; p_costs: Record<string, number> }; Returns: unknown };
       /** stato dal vivo dall'app (anon, con il token); restituisce il canale collegato o null */
       tracker_live_push: { Args: { p_token: string; p_state: unknown }; Returns: string | null };
       /** ultimo stato di un canale collegato (anon), per l'estensione */

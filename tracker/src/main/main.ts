@@ -85,6 +85,8 @@ import { findGamePid } from "./gameProcess";
 import type { GameDeck } from "../../../src/lib/tracker/profile";
 import { trackedFromLog } from "../../../src/lib/tracker/matchlog";
 import { MatchLogWatcher } from "./matchLogWatcher";
+import { DetailStore, backfill, matchOfLog } from "./details";
+import { detailsFromLog } from "../../../src/lib/tracker/details";
 import { scanFromLog } from "../shared/fromMatchLog";
 import { StreamStateWatcher } from "./streamStateWatcher";
 import { withLocationText } from "../../../src/lib/tracker/streamState";
@@ -157,6 +159,8 @@ let store: Store;
 let watcher: MatchWatcher;
 /** Il registro della partita della v0.9 (Tracker V2.0, 17/11/2026): matchLogWatcher.ts. */
 let matchLog: MatchLogWatcher | null = null;
+/** I dettagli delle partite per le sezioni di Analytics (2.1.0, 11/12/2026): details.ts. */
+let detailStore: DetailStore;
 /** Lo stato dello schermo della v0.9 per l'estensione Twitch (Tracker V2.0, 17/11/2026): streamStateWatcher.ts. */
 let streamState: StreamStateWatcher | null = null;
 let account: Account;
@@ -544,10 +548,12 @@ async function onLogEnded(st: NonNullable<MatchLogWatcher["state"]>) {
   fromLog.push(Number.isFinite(at) ? at : Date.now());
   const m = await trackedFromLog(st, watcher?.lastAccountId ?? null);
   frames?.event("matchlog-ended", { queue: st.queue, outcome: st.end?.outcome ?? null, reason: st.end?.reason ?? null, recorded: Boolean(m) });
-  if (m && store.add(m)) {
-    push();
-    scheduleSync(5000);
-  }
+  const added = m ? store.add(m) : false;
+  // i dettagli della partita per Analytics (2.1.0): anche quando lo storico l'aveva già dallo schermo
+  const mine = m && (added ? m : matchOfLog(st, store.matches));
+  if (mine) detailStore.add(detailsFromLog(st, mine.id));
+  if (added) push();
+  if (mine) scheduleSync(5000);
 }
 
 /* ---------- scanner dello schermo: acceso di default, avviso al primo avvio ---------- */
@@ -1052,6 +1058,7 @@ async function runSync(force: boolean) {
   if (r.unlinked) forgetLink();
   else if (r.verified) noteVerified();
   push();
+  if (account.token === token) await sync.runDetails(detailStore.list, token);
 }
 
 /** Il sito non riconosce più il token (PC scollegato da /account/tracker, account eliminato): si dimentica, lo si dice, l'app si blocca. */
@@ -1574,6 +1581,14 @@ async function boot() {
   loadCompanionPref();
   loadStreamPref();
   applyCompanion();
+  detailStore = new DetailStore(app.getPath("userData"));
+  detailStore.load();
+  // le partite già giocate con la 0.9: il gioco ne tiene i registri sul PC. Dopo l'avvio, per non rallentarlo
+  setTimeout(() => {
+    if (CAPTURE) return;
+    const n = backfill(companionDirs(), store.matches, detailStore);
+    if (n) scheduleSync(2000);
+  }, 20_000);
   matchLog = new MatchLogWatcher(companionDirs());
   matchLog.on("ended", (st) => void onLogEnded(st));
   matchLog.on("state", () => {

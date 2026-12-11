@@ -107,7 +107,29 @@ const cardOf = (v: unknown): CardInfo | null => {
 
 export type LogPlay = { turn: number; me: boolean; card: string; lane: number | null };
 
+/** La partita in numeri per le sezioni «La partita» e «Luoghi» di Analytics (details.ts, 11/12/2026). */
+export type LogExtras = {
+  /** Le mie carte della mano iniziale (prima del mulligan) e quelle rimandate nel mazzo. */
+  opening: string[];
+  sentBack: string[];
+  /** Vita delle barriere all'inizio di ogni round, per posto. */
+  scores: { round: number; towers: [number[], number[]] }[];
+  /** Le barriere cadute: in che round, di chi, in quale corsia. Quella che chiude la partita non si vede. */
+  breaks: { round: number; seat: Seat; lane: number }[];
+  /** Barriere cadute di cui si aspetta la corsia, dalla riga `phase` successiva. */
+  pendingBreaks: Seat[];
+  /** Chi ha aperto il round 1 (l'apertura si alterna a ogni round). */
+  opener: Seat | null;
+  revealOrder: { round: number; seat: Seat }[];
+  /** Le mie carte morte, quelle create dalle mie, e i danni delle mie alle barriere avversarie. */
+  deaths: string[];
+  made: string[];
+  hits: Record<string, number>;
+  durationS: number | null;
+};
+
 export type MatchLogState = {
+  extras: LogExtras;
   logId: string | null;
   startedAt: string | null;
   version: string | null;
@@ -149,6 +171,7 @@ export type MatchLogState = {
 
 export function emptyLogState(): MatchLogState {
   return {
+    extras: { opening: [], sentBack: [], scores: [], breaks: [], pendingBreaks: [], opener: null, revealOrder: [], deaths: [], made: [], hits: {}, durationS: null },
     logId: null,
     startedAt: null,
     version: null,
@@ -178,8 +201,83 @@ export function emptyLogState(): MatchLogState {
 
 const beforeAfter = <T>(v: unknown, f: (x: unknown) => T) => (v && typeof v === "object" ? { before: f(before(v, "before")), after: f(before(v, "after")) } : null);
 
+/** Vita di una barriera intera. Caduta, torna con più vita (40 nella 0.9, meno con certi luoghi). */
+const BARRIER_HEALTH = 20;
+
+/** Gli `extras` dopo una riga del registro; `s` è lo stato dopo la stessa riga, `prev` quello di prima. */
+function applyExtras(prev: MatchLogState, s: MatchLogState, e: LogEvent): LogExtras {
+  const x = prev.extras;
+  const seat = seatOf(e.seat);
+  const mine = seat !== null && seat === s.localSeat;
+  switch (e.t) {
+    case "draw": {
+      const c = cardOf(e.card);
+      return c && mine && s.round === 0 && s.phase === "opening_hand" ? { ...x, opening: [...x.opening, c.base] } : x;
+    }
+    case "mulligan": {
+      if (!mine || !Array.isArray(e.cards)) return x;
+      return { ...x, sentBack: [...x.sentBack, ...(e.cards as unknown[]).flatMap((c) => cardOf(c)?.base ?? [])] };
+    }
+    case "tower":
+      return seat === null ? x : { ...x, pendingBreaks: [...x.pendingBreaks, seat] };
+    case "phase": {
+      const now = s.towers;
+      if (!now || now.some((t) => t.length !== 3) || !pair(e.towers, (v) => v)) return x;
+      let out = x;
+      // la corsia di una barriera caduta: quella, non ancora caduta, la cui vita è salita di più (è tornata intera)
+      for (const b of x.pendingBreaks) {
+        const was = prev.towers?.[b] ?? [];
+        const free = [0, 1, 2].filter((l) => !out.breaks.some((k) => k.seat === b && k.lane === l) && now[b][l] > (was[l] ?? BARRIER_HEALTH));
+        const lane = free.sort((p, q) => now[b][q] - (was[q] ?? 0) - (now[b][p] - (was[p] ?? 0)))[0];
+        // la riga dopo il combattimento è già quella del round seguente: la barriera è caduta nel round prima
+        if (lane !== undefined) out = { ...out, breaks: [...out.breaks, { round: prev.round, seat: b, lane }] };
+      }
+      if (out.pendingBreaks.length) out = { ...out, pendingBreaks: [] };
+      if (e.phase === "round_begin" && s.round > 0 && !out.scores.some((k) => k.round === s.round)) out = { ...out, scores: [...out.scores, { round: s.round, towers: now }] };
+      return out;
+    }
+    case "reveal": {
+      if (seat === null || s.round <= 0 || x.opener !== null) return x;
+      const revealOrder = [...x.revealOrder, { round: s.round, seat }];
+      // un round in cui hanno rivelato tutti e due dice chi ha aperto quel round, e quindi il primo
+      const here = revealOrder.filter((r) => r.round === s.round);
+      const first = here[0].seat;
+      const both = here.some((r) => r.seat !== first);
+      return { ...x, revealOrder, opener: both ? (s.round % 2 === 1 ? first : first === 0 ? 1 : 0) : null };
+    }
+    case "kill": {
+      const id = intOr(e.card);
+      const c = id !== null ? s.seen[id] : undefined;
+      return c && mine && isCardKey(c.base) && /_M[BC]$/.test(c.base) ? { ...x, deaths: [...x.deaths, c.base] } : x;
+    }
+    case "summon": {
+      const c = cardOf(e.card);
+      return c && mine && e.from === "created" && isCardKey(c.base) ? { ...x, made: [...x.made, c.base] } : x;
+    }
+    case "damage": {
+      // un bersaglio che non è una carta vista in gioco è una barriera
+      const from = intOr(e.source);
+      const to = intOr(e.target);
+      const n = intOr(e.amount) ?? 0;
+      const c = from !== null ? s.seen[from] : undefined;
+      if (!c || to === null || n <= 0 || s.seen[to] || c.seat !== s.localSeat || !isCardKey(c.base)) return x;
+      return { ...x, hits: { ...x.hits, [c.base]: (x.hits[c.base] ?? 0) + n } };
+    }
+    case "end":
+      return { ...x, durationS: intOr(e.durationS) };
+    default:
+      return x;
+  }
+}
+
 /** Lo stato dopo una riga del registro (lo stato in ingresso non si tocca). */
 export function applyEvent(prev: MatchLogState, e: LogEvent): MatchLogState {
+  const s = applyLine(prev, e);
+  const extras = applyExtras(prev, s, e);
+  return extras === s.extras ? s : { ...s, extras };
+}
+
+function applyLine(prev: MatchLogState, e: LogEvent): MatchLogState {
   const s: MatchLogState = { ...prev };
   const me = (seat: Seat | null) => seat !== null && seat === s.localSeat;
   const note = (c: CardInfo, seat: Seat, created: boolean) => {

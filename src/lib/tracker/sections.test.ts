@@ -111,6 +111,8 @@ describe("testi delle sezioni nelle otto lingue", async () => {
   const b: typeof import("../analyticsLegendariesLabels") = await import("../analyticsLegendariesLabels.ts");
   // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
   const c: typeof import("../analyticsDecksCardsLabels") = await import("../analyticsDecksCardsLabels.ts");
+  // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+  const m: typeof import("../analyticsMatchLabels") = await import("../analyticsMatchLabels.ts");
   const flat = (o: unknown, p = ""): [string, string][] =>
     typeof o === "string" ? [[p, o]] : Object.entries(o as Record<string, unknown>).flatMap(([k, v]) => flat(v, p ? `${p}.${k}` : k));
   const marks = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
@@ -118,6 +120,7 @@ describe("testi delle sezioni nelle otto lingue", async () => {
     ["analyticsSectionsLabels", a.analyticsSectionsLabels],
     ["analyticsLegendariesLabels", b.analyticsLegendariesLabels],
     ["analyticsDecksCardsLabels", c.analyticsDecksCardsLabels],
+    ["analyticsMatchLabels", m.analyticsMatchLabels],
   ] as const) {
     test(`${file}: stesse chiavi, segnaposto e pezzi in ogni lingua`, () => {
       const en = new Map(flat(all.en));

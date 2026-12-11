@@ -1,0 +1,80 @@
+/* Sezione «Luoghi» di Analytics (11/12/2026). */
+.lc-field {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--color-sky);
+  background: var(--color-night);
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+}
+.lc-grid {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.lc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lc-face {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--color-night-3);
+}
+.lc-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.lc-unsure {
+  color: var(--color-pale-muted);
+}
+.lc-breaks {
+  display: grid;
+  gap: 8px;
+  max-width: 900px;
+}
+.lc-breaks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.lc-break-bar {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.lc-break-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-sky);
+}
+/* un terzo: quello che farebbe il caso */
+.lc-break-bar::after {
+  content: "";
+  position: absolute;
+  left: 33.3%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+@media (max-width: 640px) {
+  .lc-breaks li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lc-break-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

@@ -766,13 +766,15 @@ Quando il canale Twitch ufficiale (twitch.tv/originstcg, profilo OriginsTCG del 
 | Carte | `/analytics/cards` | «Quando si gioca» (round medio) e tabella con ricerca |
 | Scontri | `/analytics/matchups` | `MatchupExplorer` |
 | Chi sale e chi scende | `/analytics/trends` | Leggendarie e carte fra due patch, carte cambiate da Koin |
-| La partita, Luoghi | `/analytics/match`, `/analytics/locations` | i posti per i dati del Tracker 2.0, senza numeri |
+| La partita | `/analytics/match` | durata in round e minuti, quanto vale un vantaggio di barriere, Leggendaria per Leggendaria (partite corte e lunghe, primo e secondo), mana speso, mulligan, carte che muoiono, nascono e colpiscono |
+| Luoghi | `/analytics/locations` | per ogni luogo quanto esce, Leggendarie sopra e sotto il loro solito, carte che vincono, dove cade la prima barriera |
 
 - **Patch**: `?patch=<id>` fra quelle con numeri dalla 0.7 (`SECTION_PATCHES` in `src/lib/community/analyticsSections.ts`), confronto con la precedente. Le pagine si rendono a ogni richiesta; le letture (`readTrackerPatch`) restano in cache 5 minuti come prima.
 - **Numeri**: `src/lib/tracker/sections.ts` (puro: conversione da chiavi a slug, Leggendarie e scontri a due lati, carte di una Leggendaria con e senza, spostamenti netti), test `node --test src/lib/tracker/sections.test.ts` (anche chiavi e segnaposto dei testi nelle otto lingue).
 - **Testi**: `src/lib/analyticsSectionsLabels.ts`, `analyticsLegendariesLabels.ts`, `analyticsDecksCardsLabels.ts`.
 - **Accesso**: riservate agli iscritti come la Panoramica (`ANALYTICS_SECTIONS` in `src/lib/membersOnly.ts` e matcher di `src/proxy.ts`); noindex, fuori da sitemap e hreflang. Per provarle in locale senza accesso: `ANALYTICS_MEMBERS_ONLY = false` solo sul proprio PC, mai nel commit.
 - **Copia del codice**: evento ★ `game_code_copy` con placement `analytics`.
+- **La partita e Luoghi (11/12/2026)**: numeri di `tracker_stats_match` (blocco `LA PARTITA E I LUOGHI` di `schema.sql`), letti da `loadMatchStats` e messi in forma da `src/lib/tracker/matchStats.ts`. Durata e mana vengono da tutte le partite; il resto dai **dettagli** del registro della 0.9 (`src/lib/tracker/details.ts`, tabella `tracked_match_details`), che l'app manda dalla 2.1.0 nel campo `details` di `/api/tracker/sync`, anche per le partite già registrate se il gioco ne tiene ancora il registro. Testi in `analyticsMatchLabels.ts`; test `details.test.ts` (sito e app). Il sito regge senza migrazione. Un luogo che il sito non conosce non si mostra: `node scripts/location-keys.mjs` elenca le chiavi da aggiungere a `src/lib/data/locationKeys.ts`. Ordine del rilascio: migrazione, sito, Tracker 2.1.0.
 
 ## Tracker dei prezzi del Mercato di Steam (fase 1, 17/10/2026)
 

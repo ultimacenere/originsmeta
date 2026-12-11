@@ -45,6 +45,16 @@ export function SecHead({ title, brief, action, as = "h2" }: { title: string; br
   );
 }
 
+/** Titolo di un pezzo della pagina con una riga che dice come si legge (11/12/2026). */
+export function Head({ title, lead }: { title: string; lead?: string }) {
+  return (
+    <div className="sez-head">
+      <h2 className="sez-h2">{title}</h2>
+      {lead ? <p className="sez-lead">{lead}</p> : null}
+    </div>
+  );
+}
+
 /** Barra del win rate con l'intervallo al 95% e il 50% segnato. Sotto le 20 partite più tenue. */
 export function WrBar({ n, locale, className = "" }: { n: Num; locale: Locale; className?: string }) {
   return (

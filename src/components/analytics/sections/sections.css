@@ -49,18 +49,6 @@
   background: var(--color-mint);
   color: var(--color-ink);
 }
-.sez-soon {
-  padding: 0 6px;
-  border-radius: 999px;
-  border: 1.5px solid var(--color-gold);
-  color: var(--color-gold);
-  font-size: 0.7rem;
-  line-height: 1.4;
-}
-.sez-tab.is-on .sez-soon {
-  border-color: var(--color-ink);
-  color: var(--color-ink);
-}
 .sez-patches {
   display: flex;
   flex-shrink: 0;

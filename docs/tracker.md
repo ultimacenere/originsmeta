@@ -1090,6 +1090,22 @@ Conseguenza voluta: se l'app parte con la partita già all'ultimo round e vede s
 Le partite finte già sul sito si tolgono a mano (`scripts/tracker-fix-match.mjs`). Per vedere quale schermata veniva letta
 come stendardo servirebbe una sessione con `npm run frames` e il gioco in alt-tab.
 
+## Dettagli delle partite (2.1.0, 11/12/2026)
+
+Pierluigi, sulle sezioni «La partita» e «Luoghi» di Analytics ancora vuote: "Riempile di dati". L'app manda al sito, per
+ogni partita letta dal registro della 0.9, i dettagli che la partita di sempre non porta: durata, resa, chi ha aperto, i
+tre luoghi, la vita delle barriere round per round, il mulligan, le carte morte e create e i danni alle barriere. Dell'
+avversario niente di nuovo, tranne la vita delle sue barriere; mai nomi, id o rank.
+
+- Forma e controllo: `src/lib/tracker/details.ts` (`detailsFromLog`, `detailsOk`), uguali a `tracker_detail_ok` del
+  database; i numeri nascono negli `extras` di `matchlog.ts`.
+- Nell'app: `tracker/src/main/details.ts` (`details.jsonl` accanto allo storico). All'avvio `backfill` rilegge i registri
+  che il gioco ha lasciato in `MatchLog` e recupera le partite già nello storico: non ne aggiunge mai di nuove.
+- Invio: `runDetails` di `sync.ts`, campo `details` di `/api/tracker/sync`, solo per partite che il sito ha già. Un sito
+  senza la migrazione non risponde con `details` e l'app riprova dopo sei ore.
+- Database: `tracked_match_details` e `tracker_submit_details`, aggregati con `tracker_stats_match` (solo somme, mai il
+  numero di giocatori).
+
 ## Tracker V2.0 (2.0.0) per la versione 0.9 del gioco (17/11–02/12/2026, pubblicato il 09/12/2026)
 
 Nome deciso da Pierluigi il 17/11: «Tracker V2.0», versione 2.0.0 (tag delle release `analytics-v2.0.0`, sulla scia di
