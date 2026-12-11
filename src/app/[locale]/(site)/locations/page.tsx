@@ -4,6 +4,7 @@ import { href, siteUrl } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
 import { getCard, patchLabel } from "@/lib/data/cards";
 import { countByTag, locationTagLabels, locationTags, locationsByName, locationsPatch, locationsVerified } from "@/lib/data/locations";
+import { locationNews } from "@/lib/locationNews";
 import { LocationExplorer, type ExplorerLocation } from "@/components/LocationExplorer";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 
@@ -12,6 +13,9 @@ import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/J
   vengono da Supabase. L'elenco è esplorabile nel browser (ricerca e filtri, `LocationExplorer`), ma parte già
   scritto nell'HTML, quindi i motori di ricerca lo leggono tutto.
 */
+
+/** Una volta al giorno: il segnalino NEW dei luoghi si spegne da solo (locationNews.ts). */
+export const revalidate = 86400;
 
 /** Il filtro dei luoghi entrati con la patch dell'elenco (`since` di locations.ts). */
 const FRESH = "fresh";
@@ -25,12 +29,15 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
   const { locale, dict: d } = await resolveLocale(params);
   const t = d.locations;
   const counts = countByTag();
+  // eslint-disable-next-line react-hooks/purity -- pagina generata sul server, una volta al giorno
+  const now = Date.now();
 
   const list: ExplorerLocation[] = locationsByName.map((l) => ({
     slug: l.slug,
     name: l.name,
     effect: l.effect[locale],
     effectEn: locale !== "en" && l.effect.en !== l.effect[locale] ? l.effect.en : undefined,
+    news: locationNews(l, locale, now),
     tags: l.since ? [FRESH, ...l.tags] : l.tags,
     cards: (l.cards ?? []).flatMap((slug) => {
       const card = getCard(slug);

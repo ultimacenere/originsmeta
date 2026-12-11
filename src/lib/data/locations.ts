@@ -75,6 +75,8 @@ export type GameLocation = {
   cards?: string[];
   /** La patch con cui il luogo è entrato nel gioco, se è recente: pastiglia e filtro «Nuovi» di /locations. */
   since?: PatchId;
+  /** L'ultima patch che ha cambiato un luogo già esistente (effetto, nome, rarità, pool), dalle patch notes: segnalino NEW. */
+  changed?: PatchId;
 };
 
 /** Ultimo confronto dei luoghi con il gioco: data e numero. Finché è `null` i dati vengono solo da World of Origins. */
@@ -259,6 +261,7 @@ export const locations: GameLocation[] = [
   {
     slug: "giants-beacon",
     name: "Giant's Beacon",
+    changed: "0.9",
     effect: { en: "Draw your highest-cost card. Set its cost to 5.", it: "Pesca la tua carta con il costo più alto. Imposta il suo costo a 5.", es: "Roba tu carta de mayor coste. Fija su coste a 5.", fr: "Piochez votre carte au coût le plus élevé. Fixez son coût à 5.", pt: "Compra a sua carta de maior custo. Define o seu custo como 5.", de: "Ziehe deine Karte mit den höchsten Kosten. Setze ihre Kosten auf 5.", ru: "Возьмите свою карту с наибольшей стоимостью. Её стоимость становится 5.", "zh-cn": "抽出你费用最高的卡牌。将其费用设为 5。" },
     tags: ["cards", "mana"],
   },
@@ -279,6 +282,7 @@ export const locations: GameLocation[] = [
   {
     slug: "gold-spinning-wheel",
     name: "Gold Spinning Wheel",
+    changed: "0.9",
     effect: { en: "Spells cost 1 less to play.", it: "Le magie costano 1 in meno da giocare.", es: "Los hechizos cuestan 1 menos al jugarlos.", fr: "Les sorts coûtent 1 de moins à jouer.", pt: "Os feitiços custam 1 menos ao serem jogados.", de: "Zauber kosten 1 weniger.", ru: "Заклинания стоят на 1 меньше.", "zh-cn": "法术费用减少 1 点。" },
     tags: ["mana"],
   },
@@ -338,6 +342,7 @@ export const locations: GameLocation[] = [
   {
     slug: "london-bridge",
     name: "London Bridge",
+    changed: "0.9",
     effect: { en: "After combat, deal 1 damage to both barriers here.", it: "Dopo il combattimento, infliggi 1 danno a entrambe le barriere qui.", es: "Después del combate, inflige 1 de daño a ambas barreras aquí.", fr: "Après le combat, infligez 1 dégât aux deux barrières ici.", pt: "Depois do combate, causa 1 de dano a ambas as barreiras aqui.", de: "Füge nach dem Kampf beiden Barrieren hier 1 Schaden zu.", ru: "После боя наносит 1 урон обоим барьерам здесь.", "zh-cn": "战斗后，对此处双方的屏障各造成 1 点伤害。" },
     tags: ["barrier", "damage"],
   },
@@ -408,6 +413,7 @@ export const locations: GameLocation[] = [
   {
     slug: "sherwood-forest",
     name: "Sherwood Forest",
+    changed: "ea-1117",
     effect: { en: "Summon a Merry Man at a random location every turn.", it: "Evoca un Merry Man in un luogo casuale a ogni turno.", es: "Invoca un Merry Man en una ubicación aleatoria en cada turno.", fr: "Invoquez un Merry Man dans un lieu aléatoire à chaque tour.", pt: "Invoca um Merry Man em um local aleatório a cada turno.", de: "Beschwöre jede Runde einen Merry Man an einem zufälligen Ort.", ru: "Каждый ход призывает Merry Man в случайную локацию.", "zh-cn": "每回合在一个随机地点召唤一个 Merry Man。" },
     tags: ["summon"],
     cards: ["merry-man"],
@@ -440,12 +446,14 @@ export const locations: GameLocation[] = [
   {
     slug: "the-gallows",
     name: "The Gallows",
+    changed: "0.9",
     effect: { en: "When an ally enters play here, destroy a random enemy here.", it: "Quando un alleato entra in gioco qui, distruggi un nemico casuale qui.", es: "Cuando un aliado entra en juego aquí, destruye un enemigo aleatorio aquí.", fr: "Quand un allié entre en jeu ici, détruisez un ennemi aléatoire ici.", pt: "Quando um aliado entra em jogo aqui, destrói um inimigo aleatório aqui.", de: "Wenn hier ein Verbündeter ins Spiel kommt, zerstöre einen zufälligen Gegner hier.", ru: "Когда союзник входит в игру здесь, уничтожает случайного врага здесь.", "zh-cn": "当友方角色在此处进入战场时，摧毁此处一个随机敌方角色。" },
     tags: ["destroy"],
   },
   {
     slug: "the-hill",
     name: "The Hill",
+    changed: "0.9",
     effect: { en: "After combat, destroy ALL characters here except for those that share the highest power.", it: "Dopo il combattimento, distruggi TUTTI i personaggi qui, tranne quelli che condividono la potenza più alta.", es: "Después del combate, destruye a TODOS los personajes aquí, excepto a los que compartan el poder más alto.", fr: "Après le combat, détruisez TOUS les personnages ici, sauf ceux qui partagent la puissance la plus élevée.", pt: "Depois do combate, destrói TODOS os personagens aqui, exceto os que partilhem o Poder mais alto.", de: "Zerstöre nach dem Kampf ALLE Charaktere hier, außer denen, die sich die höchste Kraft teilen.", ru: "После боя уничтожает здесь ВСЕХ персонажей, кроме тех, у кого наибольшая Сила.", "zh-cn": "战斗后，摧毁此处所有角色，力量并列最高的除外。" },
     tags: ["destroy"],
   },
@@ -499,6 +507,7 @@ export const locations: GameLocation[] = [
   {
     slug: "training-dojo",
     name: "Training Dojo",
+    changed: "0.9",
     effect: { en: "After combat, ALL characters here get +1 power.", it: "Dopo il combattimento, TUTTI i personaggi qui ottengono +1 potenza.", es: "Después del combate, TODOS los personajes de aquí obtienen +1 de poder.", fr: "Après le combat, TOUS les personnages ici obtiennent +1 puissance.", pt: "Depois do combate, TODOS os personagens aqui recebem +1 de Poder.", de: "Nach dem Kampf: ALLE Charaktere hier erhalten +1 Kraft.", ru: "После боя ВСЕ персонажи здесь получают +1 к Силе.", "zh-cn": "战斗后，此处所有角色获得 +1 力量。" },
     tags: ["buff"],
   },
@@ -550,6 +559,7 @@ export const locations: GameLocation[] = [
   {
     slug: "wonderland",
     name: "Wonderland",
+    changed: "0.9",
     effect: { en: "Characters here have Movable.", it: "I personaggi qui sono Spostabili.", es: "Los personajes aquí son Movibles.", fr: "Les personnages ici sont Mobiles.", pt: "Os personagens aqui são Móveis.", de: "Charaktere hier sind Beweglich.", ru: "Персонажи здесь Подвижные.", "zh-cn": "此处的角色可移动。" },
     tags: ["keyword", "move"],
   },

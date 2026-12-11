@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
-import { getCard } from "@/lib/data/cards";
+import { activeCards, getCard } from "@/lib/data/cards";
 import { getLocation } from "@/lib/data/locations";
 import { locationSlugOfKey } from "@/lib/data/locationKeys";
 import { requireAnalyticsAccess } from "@/lib/community/analyticsAccess";
@@ -12,7 +12,8 @@ import { analyticsSectionsLabels } from "@/lib/analyticsSectionsLabels";
 import { analyticsMatchLabels } from "@/lib/analyticsMatchLabels";
 import { loadMatchStats, loadSections, type SearchParams } from "@/lib/community/analyticsSections";
 import { byPrudent } from "@/lib/tracker/sections";
-import { fmtInt, pct } from "@/lib/tracker/snapshot";
+import { fmtInt, pct, shortName } from "@/lib/tracker/snapshot";
+import { locationNews } from "@/lib/locationNews";
 import { Band, Head, SecHead, fill, rich } from "@/components/analytics/sections/parts";
 import { LocationBoard, type BoardLocation } from "@/components/analytics/sections/locations/LocationBoard";
 import "@/components/analytics/sections/locations/locations.css";
@@ -47,7 +48,7 @@ export default async function LocationsPage({ params, searchParams }: { params: 
 
   const list = (stats?.locations ?? []).flatMap((l) => {
     const loc = getLocation(locationSlugOfKey[l.key] ?? "");
-    return loc ? [{ ...l, loc, legs: l.legendaries.filter((x) => x.here.games >= MIN_GAMES).map((x) => ({ ...x, delta: x.here.r - x.usual.r })) }] : [];
+    return loc ? [{ ...l, loc, legs: l.legendaries.map((x) => ({ ...x, delta: x.here.r - x.usual.r })) }] : [];
   });
   const all = (
     <p className="mt-6">
@@ -76,17 +77,22 @@ export default async function LocationsPage({ params, searchParams }: { params: 
   if (fb && fb.games >= 20) brief.push(rich(L.breaker, { p: P(fb.r) }));
   if (stats.totals) brief.push(rich(L.base, { games: games(stats.totals.games) }));
 
+  // eslint-disable-next-line react-hooks/purity -- pagina resa sul server a ogni richiesta
+  const now = Date.now();
   const board: BoardLocation[] = list.map((l) => ({
     slug: l.loc.slug,
     name: l.loc.name,
     effect: l.loc.effect[locale],
     share: fill(L.inGames, { p: P(l.share) }),
     href: `${href(locale, "/locations")}#${l.loc.slug}`,
+    news: locationNews(l.loc, locale, now),
     legs: l.legs.map((x) => ({
       slug: x.slug,
       name: name(x.slug),
       art: getCard(x.slug)?.art ?? null,
-      delta: Math.round(x.delta * 100),
+      // sotto MIN_GAMES partite il confronto col solito non si fa: restano il numero e le partite
+      delta: x.here.games >= MIN_GAMES ? Math.round(x.delta * 100) : null,
+      n: x.here.games,
       // netto solo quando l'intervallo del luogo non contiene il solito
       sure: x.here.lo > x.usual.r || x.here.hi < x.usual.r,
       text: fill(L.here, { p: P(x.here.r), usual: P(x.usual.r) }),
@@ -98,8 +104,10 @@ export default async function LocationsPage({ params, searchParams }: { params: 
       .slice(0, 3)
       .map((c) => ({ slug: c.slug, name: name(c.slug), href: href(locale, `/cards/${c.slug}`), wr: P(c.r), games: games(c.games) })),
   }));
-  const legendaries = [...new Map(board.flatMap((b) => b.legs.map((x) => [x.slug, x.name] as const)))]
-    .map(([slug, label]) => ({ slug, name: label }))
+  // tutte le Leggendarie, anche quelle ancora senza partite: fino all'11/12 il menu elencava solo quelle con 5 partite su un luogo
+  const legendaries = activeCards
+    .filter((c) => c.legendary)
+    .map((c) => ({ slug: c.slug, name: c.name, short: shortName(c.name), src: c.image, thumb: c.thumb }))
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
   const breaks = list
@@ -114,7 +122,7 @@ export default async function LocationsPage({ params, searchParams }: { params: 
         <LocationBoard
           locations={board}
           legendaries={legendaries}
-          labels={{ pick: L.pick, pickAll: L.pickAll, pickHint: L.pickHint, search: L.search, none: L.none, better: L.better, worse: L.worse, cards: L.cards, showAll: fill(L.showAll, { n: board.length }) }}
+          labels={{ pick: L.pick, pickAll: L.pickAll, pickHint: L.pickHint, noLeg: L.noLeg, search: L.search, none: L.none, better: L.better, worse: L.worse, cards: L.cards, showAll: fill(L.showAll, { n: board.length }) }}
         />
         {all}
       </Band>

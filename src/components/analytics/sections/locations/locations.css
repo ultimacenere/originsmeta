@@ -7,6 +7,21 @@
   color: var(--color-chalk);
   font-family: var(--font-display);
 }
+/* le Leggendarie da scegliere: le carte degli Scontri (.an-picks), con la scelta che si può togliere */
+@media (min-width: 1024px) {
+  .lc-picks {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 84px));
+  }
+}
+.lc-picks .an-pick[aria-pressed="true"] .an-pick-art {
+  box-shadow: 0 0 0 3px var(--color-felt), 0 0 0 6px var(--color-mint);
+}
+.lc-picks .an-pick[aria-pressed="true"] .an-pick-name {
+  color: var(--color-mint);
+}
+.lc-picks.has-pick .an-pick[aria-pressed="false"]:not(:hover, :focus-visible) .an-pick-art {
+  opacity: 0.66;
+}
 .lc-grid {
   margin-top: 18px;
   display: grid;
@@ -14,6 +29,7 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 .lc-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;

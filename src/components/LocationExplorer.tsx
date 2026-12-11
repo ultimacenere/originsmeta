@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
+import { NewMark } from "@/components/NewMark";
 
 /**
  * Elenco esplorabile dei Luoghi (23/09/2026, richiesta di Pierluigi: "i competitor hanno inserito tutte le
@@ -24,6 +25,8 @@ export type ExplorerLocation = {
   tags: string[];
   /** carte citate dall'effetto, già con nome e indirizzo nella lingua della pagina */
   cards: { slug: string; name: string; href: string }[];
+  /** segnalino NEW: luogo nuovo o cambiato di recente (locationNews.ts) */
+  news?: { label: string; tip: string };
 };
 
 export type LocationLabels = {
@@ -103,7 +106,8 @@ export function LocationExplorer({ locations, tags, labels }: { locations: Explo
       ) : (
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {list.map((l) => (
-            <li key={l.slug} id={l.slug} className="card-night flex scroll-mt-24 flex-col p-5">
+            <li key={l.slug} id={l.slug} className="card-night relative flex scroll-mt-24 flex-col p-5">
+              {l.news ? <NewMark {...l.news} /> : null}
               <h2 className="t-item leading-tight">{l.name}</h2>
               <p className="mt-2 flex-1 text-pale">{l.effect}</p>
               <p className="mt-3 flex flex-wrap gap-1.5">
