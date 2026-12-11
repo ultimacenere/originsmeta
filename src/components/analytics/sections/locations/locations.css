@@ -10,7 +10,9 @@
 /* le Leggendarie da scegliere: le carte degli Scontri (.an-picks), con la scelta che si può togliere */
 @media (min-width: 1024px) {
   .lc-picks {
-    grid-template-columns: repeat(auto-fit, minmax(64px, 84px));
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 84px);
+    grid-auto-flow: column;
   }
 }
 .lc-picks .an-pick[aria-pressed="true"] .an-pick-art {
