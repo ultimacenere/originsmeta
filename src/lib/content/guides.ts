@@ -562,7 +562,7 @@ Koin Games' posts on Steam of [25 August](https://store.steampowered.com/news/ap
     updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
-      { q: "How many locations are there in Origins TCG?", a: "OriginsMeta has recorded 44 so far, not yet checked one by one in the game. The official Steam page speaks of a pool of more than one hundred rotating locations." },
+      { q: "How many locations are there in Origins TCG?", a: "OriginsMeta has recorded 66 so far, not yet checked one by one in the game. The official Steam page speaks of a pool of more than one hundred rotating locations." },
       { q: "When do you see the locations of a game?", a: "One per round over the first three rounds: the first is known from the start, the second arrives in round two and the third in round three. From round four you play with the whole board in sight." },
       { q: "Does a location work for both players?", a: "Yes. A location is a rule of that lane, not a bonus for whoever gets there first: Amplifying Amphitheatre doubles your damage and theirs." },
       { q: "Where can I see the full list?", a: "On the OriginsMeta locations page, with search, filters by kind of effect and links to the cards some of them summon." },
@@ -572,7 +572,7 @@ Koin Games' posts on Steam of [25 August](https://store.steampowered.com/news/ap
 
 Origins TCG is played across **three locations**, and each one carries a rule that applies to that lane for the whole game. It is the part of the game that a decklist cannot control: two players can sit down with the same twenty-five cards and get two completely different games, because one board doubles damage and the other makes everything cost one less.
 
-OriginsMeta has recorded **44 locations** so far. The [official Steam page](https://store.steampowered.com/app/4429430/Origins_TCG/), read on 28 October 2026, speaks of "a pool of 100+ rotating locations". The complete list with every effect is on the [locations page](/en/locations), searchable and filterable; this guide is about what to do with them.
+OriginsMeta has recorded **66 locations** so far. The [official Steam page](https://store.steampowered.com/app/4429430/Origins_TCG/), read on 28 October 2026, speaks of "a pool of 100+ rotating locations". The complete list with every effect is on the [locations page](/en/locations), searchable and filterable; this guide is about what to do with them.
 
 ## How they arrive
 
@@ -621,7 +621,7 @@ You cannot choose the board, but you can build a deck that is rarely helpless on
 
 The effects changed by [update 0.9](/en/news/patch-notes-0-9) of 8 December 2026 are up to date in this guide; its 20 new locations are not in our list yet. Since 0.9, Training Dojo is out of the ranked and tournament pools.
 
-This list holds the 44 locations recorded so far. We have not yet gone through the locations one by one inside the game, as we did with the 122 cards on 22 September 2026: when we do, the [locations page](/en/locations) will say so, with the date and the count.
+This list holds the 66 locations recorded so far. We have not yet gone through the locations one by one inside the game, as we did with the 122 cards on 22 September 2026: when we do, the [locations page](/en/locations) will say so, with the date and the count.
 `,
   },
   "on-reveal-midrange-guide": {
@@ -2250,7 +2250,7 @@ I post di Koin Games su Steam del [25 agosto](https://store.steampowered.com/new
     updated: "2026-12-09",
     image: "/media/ss-board-locations.webp",
     faq: [
-      { q: "Quanti Luoghi ci sono in Origins TCG?", a: "OriginsMeta ne ha registrati 44 finora, non ancora verificati uno per uno nel gioco. La pagina Steam ufficiale parla di un insieme di oltre cento luoghi che ruotano." },
+      { q: "Quanti Luoghi ci sono in Origins TCG?", a: "OriginsMeta ne ha registrati 66 finora, non ancora verificati uno per uno nel gioco. La pagina Steam ufficiale parla di un insieme di oltre cento luoghi che ruotano." },
       { q: "Quando si vedono i luoghi di una partita?", a: "Uno per round nei primi tre round: il primo si conosce da subito, il secondo arriva al secondo round e il terzo al terzo. Dal quarto si gioca vedendo tutto il tabellone." },
       { q: "L'effetto di un luogo vale per entrambi i giocatori?", a: "Sì. Un luogo è una regola di quella corsia, non un bonus per chi ci arriva prima: Amplifying Amphitheatre raddoppia i tuoi danni e anche i suoi." },
       { q: "Dove vedo l'elenco completo?", a: "Nella pagina dei Luoghi di OriginsMeta, con ricerca, filtri per tipo di effetto e collegamenti alle carte che alcuni luoghi evocano." },
@@ -2260,7 +2260,7 @@ I post di Koin Games su Steam del [25 agosto](https://store.steampowered.com/new
 
 Origins TCG si gioca su **tre luoghi**, e ognuno porta una regola che vale in quella corsia per tutta la partita. È la parte di gioco che una lista non può controllare: due giocatori possono sedersi con le stesse venticinque carte e ritrovarsi in due partite diverse, perché un tabellone raddoppia i danni e l'altro fa costare tutto uno in meno.
 
-OriginsMeta ne ha registrati **44** finora. La [pagina Steam ufficiale](https://store.steampowered.com/app/4429430/Origins_TCG/), letta il 28 ottobre 2026, parla di un insieme di "100+ rotating locations", oltre cento luoghi che ruotano. L'elenco completo con tutti gli effetti sta nella [pagina dei Luoghi](/it/locations), con ricerca e filtri; questa guida serve a sapere che farsene.
+OriginsMeta ne ha registrati **66** finora. La [pagina Steam ufficiale](https://store.steampowered.com/app/4429430/Origins_TCG/), letta il 28 ottobre 2026, parla di un insieme di "100+ rotating locations", oltre cento luoghi che ruotano. L'elenco completo con tutti gli effetti sta nella [pagina dei Luoghi](/it/locations), con ricerca e filtri; questa guida serve a sapere che farsene.
 
 ## Come arrivano
 
@@ -2309,7 +2309,7 @@ Il tabellone non lo scegli, ma puoi costruire un mazzo che quasi mai si trova se
 
 Gli effetti cambiati dall'[aggiornamento 0.9](/it/news/patch-notes-0-9) dell'8 dicembre 2026 in questa guida sono aggiornati; i suoi 20 luoghi nuovi non sono ancora nel nostro elenco. Dalla 0.9 Training Dojo è fuori dai pool di classificata e tornei.
 
-Questo elenco raccoglie i 44 luoghi registrati finora. Non abbiamo ancora controllato i luoghi uno per uno dentro il gioco, come abbiamo fatto con le 122 carte il 22 settembre 2026: quando lo faremo, la [pagina dei Luoghi](/it/locations) lo dirà, con la data e il conteggio.
+Questo elenco raccoglie i 66 luoghi registrati finora. Non abbiamo ancora controllato i luoghi uno per uno dentro il gioco, come abbiamo fatto con le 122 carte il 22 settembre 2026: quando lo faremo, la [pagina dei Luoghi](/it/locations) lo dirà, con la data e il conteggio.
 `,
   },
   "on-reveal-midrange-guide": {

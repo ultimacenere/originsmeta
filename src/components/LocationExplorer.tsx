@@ -37,7 +37,7 @@ export type LocationLabels = {
   clear: string;
 };
 
-export function LocationExplorer({ locations, tags, labels }: { locations: ExplorerLocation[]; tags: { id: string; label: string; count: number }[]; labels: LocationLabels }) {
+export function LocationExplorer({ locations, tags, labels }: { locations: ExplorerLocation[]; tags: { id: string; label: string; count: number; fresh?: boolean }[]; labels: LocationLabels }) {
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("all");
 
@@ -108,7 +108,7 @@ export function LocationExplorer({ locations, tags, labels }: { locations: Explo
               <p className="mt-2 flex-1 text-pale">{l.effect}</p>
               <p className="mt-3 flex flex-wrap gap-1.5">
                 {l.tags.map((t) => (
-                  <span key={t} className="stat-pill bg-night-3 text-[11px] text-pale">
+                  <span key={t} className={`stat-pill text-[11px] ${tags.find((x) => x.id === t)?.fresh ? "bg-mint text-ink" : "bg-night-3 text-pale"}`}>
                     {tags.find((x) => x.id === t)?.label ?? t}
                   </span>
                 ))}

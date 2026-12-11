@@ -852,7 +852,9 @@ export const fr: Dictionary = {
     clear: "Effacer les filtres",
     source: "Les noms et les effets des lieux se réfèrent à la version {patch} ; les effets en français sont une traduction d'OriginsMeta, avec le glossaire officiel du jeu.",
     notVerified: "Nous ne les avons pas encore vérifiés un par un dans le jeu : nous le ferons, comme pour les cartes, et cette ligne le dira.",
-    update09: "La mise à jour 0.9 du 8 décembre 2026 a changé cinq de ces lieux : Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill et Wonderland ont le nouveau texte, lu dans les fichiers du jeu. Training Dojo ne fait plus partie des lieux du mode classé et des tournois. Les 20 nouveaux lieux et London Bridge (anciennement Tectonic Decay) ne sont pas encore dans cette liste.",
+    /* filtro dei luoghi entrati con l'ultima patch */
+    fresh: "Nouveaux de la {patch}",
+    update09: "La mise à jour 0.9 du 8 décembre 2026 a changé cinq de ces lieux : Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill et Wonderland ont le nouveau texte, lu dans les fichiers du jeu. Training Dojo ne fait plus partie des lieux du mode classé et des tournois. La liste comprend aussi les nouveaux lieux et London Bridge (anciennement Tectonic Decay), avec le texte officiel du jeu.",
     rarity: "Depuis le patch 0.7 du 29 septembre 2026, chaque lieu a une rareté, commun, rare, très rare ou ultra rare, qui décide de sa fréquence d'apparition. Les patch notes ne disent pas quel lieu a quelle rareté.",
     verified: "Vérifiés un par un dans le jeu : {n} lieux.",
     guideCta: "Lire le guide des lieux",

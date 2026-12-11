@@ -488,7 +488,7 @@ Os posts da Koin Games no Steam de [25 de agosto](https://store.steampowered.com
 
 Origins TCG é jogado em **três locais**, e cada um traz uma regra que vale para aquela linha durante a partida inteira. É a parte do jogo que uma decklist não consegue controlar: dois jogadores podem sentar com as mesmas vinte e cinco cartas e ter duas partidas completamente diferentes, porque um tabuleiro dobra o dano e o outro faz tudo custar um a menos.
 
-Até agora registramos **44 locais**. A [página oficial no Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) diz que o jogo sorteia os locais "from a pool of 100+ rotating locations that reshape the board and demand a unique strategy", um conjunto de mais de cem locais que mudam o tabuleiro e pedem uma estratégia própria. A lista completa, com cada efeito, está na [página de locais](/pt/locations), com busca e filtros; este guia é sobre o que fazer com eles.
+Até agora registramos **66 locais**. A [página oficial no Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) diz que o jogo sorteia os locais "from a pool of 100+ rotating locations that reshape the board and demand a unique strategy", um conjunto de mais de cem locais que mudam o tabuleiro e pedem uma estratégia própria. A lista completa, com cada efeito, está na [página de locais](/pt/locations), com busca e filtros; este guia é sobre o que fazer com eles.
 
 ## Como eles chegam
 
@@ -537,7 +537,7 @@ Você não pode escolher o tabuleiro, mas pode montar um deck que raramente fica
 
 Os efeitos mudados pela [atualização 0.9](/pt/news/patch-notes-0-9) de 8 de dezembro de 2026 estão em dia neste guia; os 20 locais novos dela ainda não estão na nossa lista. Desde a 0.9, Training Dojo está fora dos locais da ranqueada e dos torneios.
 
-Esta lista reúne os 44 locais registrados até agora. Ainda não conferimos os locais um por um dentro do jogo, como fizemos com as 122 cartas em 22 de setembro de 2026: quando fizermos, a [página de locais](/pt/locations) vai dizer, com a data e a contagem.
+Esta lista reúne os 66 locais registrados até agora. Ainda não conferimos os locais um por um dentro do jogo, como fizemos com as 122 cartas em 22 de setembro de 2026: quando fizermos, a [página de locais](/pt/locations) vai dizer, com a data e a contagem.
 `,
   },
   "origins-tcg-explained": {

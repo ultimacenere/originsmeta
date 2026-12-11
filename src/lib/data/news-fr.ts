@@ -99,7 +99,7 @@ C'est la mise à jour que Tim Jooste avait fixée au 8 décembre dans le [State 
 
 ## 12 nouvelles cartes et 20 nouveaux lieux {#nouveautes}
 
-**Douze cartes** et **vingt lieux** rejoignent le jeu. Les notes ne donnent ni leurs noms ni leurs textes : ceux des cartes, nous les avons lus dans le jeu, et les nouveaux lieux ne sont pas encore sur le site.
+**Douze cartes** et **vingt lieux** rejoignent le jeu. Les notes ne donnent ni leurs noms ni leurs textes : ceux des cartes, nous les avons lus dans le jeu, et les nouveaux lieux sont sur la [page des lieux](/fr/locations).
 
 | Carte | Mana | ⚔️/❤️ | Texte |
 | --- | --- | --- | --- |
@@ -179,7 +179,7 @@ Les 12 cartes sont dans la [base de données des cartes](/fr/cards) et dans le [
 
 ## Ce que nous ne savons pas encore {#a-savoir}
 
-- Les noms et les textes des 20 nouveaux lieux. L'image du post Steam parle de 22 nouveaux lieux, les notes de vingt.
+- Combien il y a de nouveaux lieux : l'image du post Steam en annonce 22, les notes vingt.
 - Quelles cartes changent le 15 décembre.
 - En quoi consistera la correction pour Grandmaster, et quand sort la prochaine mise à jour.
 

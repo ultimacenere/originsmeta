@@ -89,7 +89,7 @@ A Koin Games publicou no Steam as notas da atualização 0.9 de Origins TCG em *
 
 ## 12 cartas e 20 locais novos {#novidades}
 
-Entram no jogo **doze cartas** e **vinte locais**. As notas não trazem nem os nomes nem os textos: os das cartas nós lemos no jogo, e os locais novos ainda não estão no site.
+Entram no jogo **doze cartas** e **vinte locais**. As notas não trazem nem os nomes nem os textos: os das cartas nós lemos no jogo, e os locais novos estão na [página de locais](/pt/locations).
 
 | Carta | Mana | ⚔️/❤️ | Texto |
 | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ As 12 cartas estão no [banco de dados de cartas](/pt/cards) e no [deck builder]
 
 ## O que ainda não sabemos {#o-que-nao-sabemos}
 
-- Os nomes e os textos dos 20 locais novos. A imagem do post no Steam fala em 22 locais novos; as notas, em vinte.
+- Quantos são os locais novos: a imagem do post no Steam fala em 22; as notas, em vinte.
 - Quais cartas mudam em 15 de dezembro.
 - Como será a correção para o Grandmaster e quando sai a próxima atualização.
 

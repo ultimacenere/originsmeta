@@ -6,6 +6,7 @@
 //                                            carte della collezione
 //   node scripts/game-texts.mjs --json <f>   scrive anche tutti i dati letti (costo, statistiche, rarità, testi in otto lingue
 //                                            e potere leggendario, carte create e rimosse comprese) in <f>, per confrontarli
+//   node scripts/game-texts.mjs --luoghi LN0310,LN0317   nome ed effetto ufficiali di quei luoghi, in JSON
 //   --gioco <cartella>  installazione del gioco (predefinita quella di Steam)
 //   --dati <cartella>   cartella CardBaseData (predefinita la build più recente scaricata dal gioco)
 //
@@ -187,6 +188,23 @@ function render(lang, text, args) {
     .trim();
 }
 const french = (s) => s.replace(/ ([:;?!])/g, `${NBSP}$1`).replace(/« /g, `«${NBSP}`).replace(/ »/g, `${NBSP}»`);
+
+// --luoghi LN0310,LN0317 (11/12/2026): nome ed effetto ufficiali di quei luoghi nelle otto lingue, in JSON. I file del gioco
+// ne hanno di non ancora usciti: si chiedono per chiave, solo quelli già visti in partita o annunciati.
+if (opt("--luoghi")) {
+  const locDir = path.join(path.dirname(cardDir()), "LocationData");
+  const out = opt("--luoghi").split(",").map((key) => {
+    const j = JSON.parse(readFileSync(path.join(locDir, `GameData_Locations_Data_${key}.json`), "utf8").replace(/^\uFEFF/, ""));
+    const text = {};
+    for (const l of Object.keys(LANGS)) {
+      const r = render(l, raw(l, j.DescriptionLocKey) ?? (l === "en" ? j.Description : undefined), j.DescriptionArguments ?? {});
+      text[l] = l === "fr" && r ? french(r) : r;
+    }
+    return { key, name: j.Name, text };
+  });
+  console.log(JSON.stringify(out, null, 1));
+  process.exit(0);
+}
 
 const dir = cardDir();
 const version = path.basename(path.dirname(dir));

@@ -6,8 +6,7 @@ import type { PatchId } from "./cards";
  *
  * Ogni partita si gioca su tre luoghi, estratti da un mazzo di luoghi che cambia il tabellone: la pagina Steam
  * ufficiale parla di "100+ rotating locations that reshape the board and demand a unique strategy". Quelli registrati
- * finora sono i 44 qui sotto (quelli in rotazione nella demo dopo la patch del 21/09/2026; la demo è finita il
- * 27/10/2026 con l'Accesso anticipato).
+ * finora sono quelli qui sotto: i 44 della demo dopo la patch del 21/09/2026 e, dall'11/12/2026, i 22 della 0.9.
  *
  * DA DOVE VENGONO I DATI. Nome ed effetto sono trascritti dal database della community World of Origins
  * (worldoforigins.fun/locations, sezione "Demo v2 2026"), l'eccezione autorizzata da Pierluigi il 15/09/2026 per i
@@ -20,9 +19,10 @@ import type { PatchId } from "./cards";
  *
  * LA 0.9 (08/12/2026). Cinque luoghi dell'elenco hanno l'effetto nuovo (Giant's Beacon, Gold Spinning Wheel, The Gallows,
  * The Hill, Wonderland), con i testi ufficiali letti nei file del gioco nelle otto lingue (⚔️ scritto a parole, come nelle altre
- * voci). Training Dojo non cambia effetto ma è fuori dai pool di classificata e tornei. Tectonic Decay, ora London Bridge, qui
- * non c'è mai stato. I 20 luoghi nuovi non si aggiungono: i file del gioco ne hanno 138 e non dicono quali sono attivi. Lo dice
- * la riga `locations.update09` dei dizionari, in fondo a /locations.
+ * voci). Training Dojo non cambia effetto ma è fuori dai pool di classificata e tornei. Dall'11/12/2026 ci sono anche i luoghi
+ * nuovi (Pierluigi: "perché loro hanno tutte le nuove locations e noi no"), `since: "0.9"`, e London Bridge (prima Tectonic
+ * Decay), con i testi ufficiali delle otto lingue (`node scripts/game-texts.mjs --luoghi <chiavi>`). I file del gioco ne hanno
+ * altri che non si vedono ancora in partita: quelli non si aggiungono. Lo dice la riga `locations.update09` dei dizionari.
  *
  * COME È FATTA UNA VOCE
  * - `slug`: chiave stabile, usata nell'indirizzo della pagina e nelle ancore.
@@ -73,13 +73,15 @@ export type GameLocation = {
   effect: L10n;
   tags: LocationTag[];
   cards?: string[];
+  /** La patch con cui il luogo è entrato nel gioco, se è recente: pastiglia e filtro «Nuovi» di /locations. */
+  since?: PatchId;
 };
 
 /** Ultimo confronto dei luoghi con il gioco: data e numero. Finché è `null` i dati vengono solo da World of Origins. */
 export const locationsVerified: { date: string; count: number } | null = null;
 
 /** Versione del gioco a cui si riferisce questo elenco (etichetta `patchLabel` della patch corrispondente). */
-export const locationsPatch: PatchId = "demo-0921";
+export const locationsPatch: PatchId = "0.9";
 
 export const locations: GameLocation[] = [
   {
@@ -144,10 +146,24 @@ export const locations: GameLocation[] = [
     cards: ["bandersnatch"],
   },
   {
+    slug: "berserkers-ring",
+    name: "Berserker's Ring",
+    effect: { en: "When a character here survives damage, it gets +2 power.", it: "Quando un personaggio sopravvive a un danno qui, ottiene +2 potenza.", es: "Cuando un personaje sobrevive a un daño aquí, obtiene +2 de poder.", fr: "Quand un personnage survit à des dégâts ici, il gagne +2 puissance.", pt: "Quando um personagem sobrevive a dano aqui, ele recebe +2 de Poder.", de: "Wenn ein Charakter hier Schaden überlebt, erhält er +2 Kraft.", ru: "Когда персонаж здесь переживает урон, он получает +2 к Силе.", "zh-cn": "当此处的角色承受伤害后存活时，它获得 +2 力量。" },
+    tags: ["buff", "damage"],
+    since: "0.9",
+  },
+  {
     slug: "blessed-grounds",
     name: "Blessed Grounds",
     effect: { en: "When a Good character is played here, it gets Shield.", it: "Quando un personaggio Buono viene giocato qui, ottiene Scudo.", es: "Cuando un personaje Bueno es jugado aquí, obtiene Escudo.", fr: "Quand un personnage Bon est joué ici, il obtient Bouclier.", pt: "Quando um personagem Bom é jogado aqui, recebe Escudo.", de: "Wenn hier ein guter Charakter gespielt wird, erhält er Schild.", ru: "Когда здесь играют Доброго персонажа, он получает Щит.", "zh-cn": "当一个善良角色在此处被打出时，它获得护盾。" },
     tags: ["keyword"],
+  },
+  {
+    slug: "breadcrumb-trail",
+    name: "Breadcrumb Trail",
+    effect: { en: "The first character you play here gets Double Attack.", it: "Il primo personaggio che giochi qui ottiene Doppio attacco.", es: "El primer personaje que juegues aquí obtiene Ataque doble.", fr: "Le premier personnage que vous jouez ici gagne Double attaque.", pt: "O primeiro personagem que você jogar aqui recebe Ataque duplo.", de: "Der erste Charakter, den du hier spielst, erhält Doppelangriff.", ru: "Первый персонаж, которого вы играете здесь, получает Двойную атаку.", "zh-cn": "你在此处打出的第一个角色获得双重攻击。" },
+    tags: ["keyword"],
+    since: "0.9",
   },
   {
     slug: "broken-gate",
@@ -172,6 +188,20 @@ export const locations: GameLocation[] = [
     name: "Burnturn Arena",
     effect: { en: "After combat, deal 1 damage to ALL characters here.", it: "Dopo il combattimento, infliggi 1 danno a TUTTI i personaggi qui.", es: "Después del combate, inflige 1 de daño a TODOS los personajes de aquí.", fr: "Après le combat, infligez 1 dégât à TOUS les personnages ici.", pt: "Depois do combate, causa 1 de dano a TODOS os personagens aqui.", de: "Nach dem Kampf: Füge ALLEN Charakteren hier 1 Schaden zu.", ru: "После боя наносит 1 урон ВСЕМ персонажам здесь.", "zh-cn": "战斗后，对此处所有角色造成 1 点伤害。" },
     tags: ["damage"],
+  },
+  {
+    slug: "camelot-courtyard",
+    name: "Camelot Courtyard",
+    effect: { en: "When a character enters play here, it gets +1/+1.", it: "Quando un personaggio entra in gioco qui, ottiene +1/+1.", es: "Cuando un personaje entra en juego aquí, obtiene +1/+1.", fr: "Quand un personnage entre en jeu ici, il gagne +1/+1.", pt: "Quando um personagem entra em jogo aqui, ele recebe +1/+1.", de: "Wenn hier ein Charakter ins Spiel kommt, erhält er +1/+1.", ru: "Когда персонаж входит в игру здесь, он получает +1/+1.", "zh-cn": "当角色在此处进入战场时，它获得 +1/+1。" },
+    tags: ["buff"],
+    since: "0.9",
+  },
+  {
+    slug: "castle-frankenstein",
+    name: "Castle Frankenstein",
+    effect: { en: "Give the first character you play here Rebirth.", it: "Dai Rinascita al primo personaggio che giochi qui.", es: "Da Renacer al primer personaje que juegues aquí.", fr: "Donnez Renaissance au premier personnage que vous jouez ici.", pt: "Dá Renascimento ao primeiro personagem que você jogar aqui.", de: "Gib dem ersten Charakter, den du hier spielst, Wiedergeburt.", ru: "Даёт Возрождение первому персонажу, которого вы играете здесь.", "zh-cn": "使你在此处打出的第一个角色获得重生。" },
+    tags: ["keyword"],
+    since: "0.9",
   },
   {
     slug: "castle-in-the-clouds",
@@ -200,10 +230,31 @@ export const locations: GameLocation[] = [
     tags: ["move"],
   },
   {
+    slug: "darkwood-trail",
+    name: "Darkwood Trail",
+    effect: { en: "After a character is revealed here, move a random enemy here to another random location.", it: "Dopo che un personaggio viene rivelato qui, sposta un nemico a caso da qui in un altro luogo a caso.", es: "Después de que se revela un personaje aquí, mueve un enemigo al azar de aquí a otra ubicación al azar.", fr: "Après qu'un personnage est révélé ici, déplacez un ennemi au hasard d'ici vers un autre lieu au hasard.", pt: "Depois que um personagem é revelado aqui, move um inimigo aleatório daqui para outro local aleatório.", de: "Nachdem hier ein Charakter aufgedeckt wurde, bewege einen zufälligen Gegner von hier an einen anderen zufälligen Ort.", ru: "После того как персонаж раскрыт здесь, перемещает случайного врага отсюда в другую случайную локацию.", "zh-cn": "在角色于此处被展示后，将此处的一个随机敌方角色移动到另一个随机地点。" },
+    tags: ["move"],
+    since: "0.9",
+  },
+  {
+    slug: "echo-cavern",
+    name: "Echo Cavern",
+    effect: { en: "Summon a copy of the first character you play here to another random location.", it: "Evoca una copia del primo personaggio che giochi qui in un altro luogo casuale.", es: "Invoca una copia del primer personaje que juegues aquí en otra ubicación aleatoria.", fr: "Invoquez une copie du premier personnage que vous jouez ici à un autre lieu aléatoire.", pt: "Invoca uma cópia do primeiro personagem que você jogar aqui em outro local aleatório.", de: "Beschwöre eine Kopie des ersten Charakters, den du hier spielst, an einem anderen zufälligen Ort.", ru: "Призывает копию первого персонажа, которого вы играете здесь, в другой случайной локации.", "zh-cn": "在另一个随机地点召唤一个你在此处打出的第一个角色的复制。" },
+    tags: ["summon"],
+    since: "0.9",
+  },
+  {
     slug: "field-of-mice",
     name: "Field of Mice",
     effect: { en: "After a character enters play here, stun it.", it: "Dopo che un personaggio entra in gioco qui, stordiscilo.", es: "Después de que un personaje entra en juego aquí, atúrdelo.", fr: "Après qu'un personnage entre en jeu ici, étourdissez-le.", pt: "Depois de um personagem entrar em jogo aqui, atordoa-o.", de: "Nachdem ein Charakter hier ins Spiel gekommen ist, betäube ihn.", ru: "После того как персонаж входит в игру здесь, оглушает его.", "zh-cn": "当一个角色在此处进场后，眩晕它。" },
     tags: ["ability"],
+  },
+  {
+    slug: "foot-race",
+    name: "Foot Race",
+    effect: { en: "Characters here have power equal to their health.", it: "I personaggi qui hanno potenza pari alla loro salute.", es: "Los personajes de aquí tienen poder igual a su salud.", fr: "Les personnages ici ont une puissance égale à leur Santé.", pt: "Os personagens aqui têm Poder igual à sua Vida.", de: "Charaktere hier haben Kraft in Höhe ihres Lebens.", ru: "Сила персонажей здесь равна их Здоровью.", "zh-cn": "此处角色的力量等同于其生命值。" },
+    tags: ["buff"],
+    since: "0.9",
   },
   {
     slug: "giants-beacon",
@@ -212,10 +263,31 @@ export const locations: GameLocation[] = [
     tags: ["cards", "mana"],
   },
   {
+    slug: "goblin-market",
+    name: "Goblin Market",
+    effect: { en: "On round 4, all cards cost 5 mana to play.", it: "Nel turno 4, tutte le carte costano 5 mana da giocare.", es: "En el turno 4, todas las cartas cuestan 5 de maná.", fr: "Au tour 4, toutes les cartes coûtent 5 mana à jouer.", pt: "Na rodada 4, todas as cartas custam 5 de mana para serem jogadas.", de: "In Runde 4 kosten alle Karten 5 Mana.", ru: "В 4-м раунде все карты стоят 5 маны.", "zh-cn": "第 4 回合，所有卡牌的费用变为 5 点法力。" },
+    tags: ["mana"],
+    since: "0.9",
+  },
+  {
+    slug: "godmothers-cottage",
+    name: "Godmother's Cottage",
+    effect: { en: "The first character you play here gets +3/+3.", it: "Il primo personaggio che giochi qui ottiene +3/+3.", es: "El primer personaje que juegues aquí obtiene +3/+3.", fr: "Le premier personnage que vous jouez ici gagne +3/+3.", pt: "O primeiro personagem que você jogar aqui recebe +3/+3.", de: "Der erste Charakter, den du hier spielst, erhält +3/+3.", ru: "Первый персонаж, которого вы играете здесь, получает +3/+3.", "zh-cn": "你在此处打出的第一个角色获得 +3/+3。" },
+    tags: ["buff"],
+    since: "0.9",
+  },
+  {
     slug: "gold-spinning-wheel",
     name: "Gold Spinning Wheel",
     effect: { en: "Spells cost 1 less to play.", it: "Le magie costano 1 in meno da giocare.", es: "Los hechizos cuestan 1 menos al jugarlos.", fr: "Les sorts coûtent 1 de moins à jouer.", pt: "Os feitiços custam 1 menos ao serem jogados.", de: "Zauber kosten 1 weniger.", ru: "Заклинания стоят на 1 меньше.", "zh-cn": "法术费用减少 1 点。" },
     tags: ["mana"],
+  },
+  {
+    slug: "grendels-mere",
+    name: "Grendel's Mere",
+    effect: { en: "After combat, draw a card if you have a damaged character here.", it: "Dopo il combattimento, pesca una carta se hai un personaggio danneggiato qui.", es: "Después del combate, roba una carta si tienes un personaje dañado aquí.", fr: "Après le combat, piochez une carte si vous avez un personnage blessé ici.", pt: "Depois do combate, compra uma carta se você tiver um personagem danificado aqui.", de: "Ziehe nach dem Kampf eine Karte, wenn du hier einen beschädigten Charakter hast.", ru: "После боя возьмите карту, если у вас здесь есть повреждённый персонаж.", "zh-cn": "战斗后，如果你在此处有已受伤的角色，抽一张牌。" },
+    tags: ["cards"],
+    since: "0.9",
   },
   {
     slug: "hero-emerges",
@@ -257,6 +329,19 @@ export const locations: GameLocation[] = [
     tags: ["cards"],
   },
   {
+    slug: "lake-sanctuary",
+    name: "Lake Sanctuary",
+    effect: { en: "The first character you play here gets Shield.", it: "Il primo personaggio che giochi qui ottiene Scudo.", es: "El primer personaje que juegues aquí obtiene Escudo.", fr: "Le premier personnage que vous jouez ici gagne Bouclier.", pt: "O primeiro personagem que você jogar aqui recebe Escudo.", de: "Der erste Charakter, den du hier spielst, erhält Schild.", ru: "Первый персонаж, которого вы играете здесь, получает Щит.", "zh-cn": "你在此处打出的第一个角色获得护盾。" },
+    tags: ["keyword"],
+    since: "0.9",
+  },
+  {
+    slug: "london-bridge",
+    name: "London Bridge",
+    effect: { en: "After combat, deal 1 damage to both barriers here.", it: "Dopo il combattimento, infliggi 1 danno a entrambe le barriere qui.", es: "Después del combate, inflige 1 de daño a ambas barreras aquí.", fr: "Après le combat, infligez 1 dégât aux deux barrières ici.", pt: "Depois do combate, causa 1 de dano a ambas as barreiras aqui.", de: "Füge nach dem Kampf beiden Barrieren hier 1 Schaden zu.", ru: "После боя наносит 1 урон обоим барьерам здесь.", "zh-cn": "战斗后，对此处双方的屏障各造成 1 点伤害。" },
+    tags: ["barrier", "damage"],
+  },
+  {
     slug: "mana-battery",
     name: "Mana Battery",
     effect: { en: "Keep your leftover mana between rounds.", it: "Conservi il mana avanzato da un round all'altro.", es: "Conserva tu maná sobrante entre rondas.", fr: "Vous conservez votre mana restant d'une manche à l'autre.", pt: "Você mantém a mana que sobra de uma rodada para a outra.", de: "Behalte dein übriges Mana von Runde zu Runde.", ru: "Неизрасходованная мана сохраняется между раундами.", "zh-cn": "回合之间保留你剩余的法力。" },
@@ -267,6 +352,13 @@ export const locations: GameLocation[] = [
     name: "Mirror Dimension",
     effect: { en: "On Reveal abilities happen twice here.", it: "Le abilità Alla Rivelazione avvengono due volte qui.", es: "Las habilidades Al revelar ocurren dos veces aquí.", fr: "Les capacités À la révélation se produisent deux fois ici.", pt: "As habilidades Ao revelar acontecem duas vezes aqui.", de: "Fähigkeiten Beim Aufdecken werden hier zweimal ausgelöst.", ru: "Способности При раскрытии здесь срабатывают дважды.", "zh-cn": "揭示时能力在此处触发两次。" },
     tags: ["ability"],
+  },
+  {
+    slug: "musketeer-manor",
+    name: "Musketeer Manor",
+    effect: { en: "The first character you play here gets First Strike.", it: "Il primo personaggio che giochi qui ottiene Primo colpo.", es: "El primer personaje que juegues aquí obtiene Primer golpe.", fr: "Le premier personnage que vous jouez ici gagne Première frappe.", pt: "O primeiro personagem que você jogar aqui recebe Primeiro golpe.", de: "Der erste Charakter, den du hier spielst, erhält Erstschlag.", ru: "Первый персонаж, которого вы играете здесь, получает Первый удар.", "zh-cn": "你在此处打出的第一个角色获得先攻。" },
+    tags: ["keyword"],
+    since: "0.9",
   },
   {
     slug: "nostradamus-call",
@@ -295,6 +387,13 @@ export const locations: GameLocation[] = [
     tags: ["barrier", "damage"],
   },
   {
+    slug: "poison-apple-orchard",
+    name: "Poison Apple Orchard",
+    effect: { en: "The first character you play here gets Deathtouch.", it: "Il primo personaggio che giochi qui ottiene Tocco letale.", es: "El primer personaje que juegues aquí obtiene Toque mortal.", fr: "Le premier personnage que vous jouez ici gagne Contact mortel.", pt: "O primeiro personagem que você jogar aqui recebe Toque mortífero.", de: "Der erste Charakter, den du hier spielst, erhält Todesberührung.", ru: "Первый персонаж, которого вы играете здесь, получает Смертельное касание.", "zh-cn": "你在此处打出的第一个角色获得死触。" },
+    tags: ["keyword"],
+    since: "0.9",
+  },
+  {
     slug: "poison-grounds",
     name: "Poison Grounds",
     effect: { en: "Evil characters here have Deathtouch.", it: "I personaggi Malvagi qui hanno Tocco letale.", es: "Los personajes Malvados de aquí tienen Toque mortal.", fr: "Les personnages Mauvais ici ont Contact mortel.", pt: "Os personagens Malignos aqui têm Toque mortífero.", de: "Böse Charaktere hier haben Todesberührung.", ru: "У Злых персонажей здесь есть Смертельное касание.", "zh-cn": "此处的邪恶角色拥有死触。" },
@@ -320,6 +419,13 @@ export const locations: GameLocation[] = [
     tags: ["barrier", "damage"],
   },
   {
+    slug: "spikestone-ridge",
+    name: "Spikestone Ridge",
+    effect: { en: "After a character is played here, deal 1 damage to it.", it: "Dopo che un personaggio viene giocato qui, infliggigli 1 danno.", es: "Después de que se juega un personaje aquí, inflígele 1 de daño.", fr: "Après qu'un personnage est joué ici, infligez-lui 1 dégât.", pt: "Depois que um personagem é jogado aqui, causa 1 de dano a ele.", de: "Nachdem hier ein Charakter gespielt wurde, füge ihm 1 Schaden zu.", ru: "После того как персонаж сыгран здесь, наносит ему 1 урон.", "zh-cn": "在角色于此处被打出后，对它造成 1 点伤害。" },
+    tags: ["damage"],
+    since: "0.9",
+  },
+  {
     slug: "stomping-grounds",
     name: "Stomping Grounds",
     effect: { en: "Characters here have Trample.", it: "I personaggi qui hanno Travolgere.", es: "Los personajes de aquí tienen Arrollar.", fr: "Les personnages ici ont Piétinement.", pt: "Os personagens aqui têm Atropelar.", de: "Charaktere hier haben Überrennen.", ru: "У персонажей здесь есть Пробивной удар.", "zh-cn": "此处的角色拥有践踏。" },
@@ -342,6 +448,27 @@ export const locations: GameLocation[] = [
     name: "The Hill",
     effect: { en: "After combat, destroy ALL characters here except for those that share the highest power.", it: "Dopo il combattimento, distruggi TUTTI i personaggi qui, tranne quelli che condividono la potenza più alta.", es: "Después del combate, destruye a TODOS los personajes aquí, excepto a los que compartan el poder más alto.", fr: "Après le combat, détruisez TOUS les personnages ici, sauf ceux qui partagent la puissance la plus élevée.", pt: "Depois do combate, destrói TODOS os personagens aqui, exceto os que partilhem o Poder mais alto.", de: "Zerstöre nach dem Kampf ALLE Charaktere hier, außer denen, die sich die höchste Kraft teilen.", ru: "После боя уничтожает здесь ВСЕХ персонажей, кроме тех, у кого наибольшая Сила.", "zh-cn": "战斗后，摧毁此处所有角色，力量并列最高的除外。" },
     tags: ["destroy"],
+  },
+  {
+    slug: "the-nursery",
+    name: "The Nursery",
+    effect: { en: "Characters here have +1 health.", it: "I personaggi qui hanno +1 salute.", es: "Los personajes de aquí tienen +1 de salud.", fr: "Les personnages ici ont +1 Santé.", pt: "Os personagens aqui têm +1 de Vida.", de: "Charaktere hier haben +1 Leben.", ru: "У персонажей здесь +1 к Здоровью.", "zh-cn": "此处的角色拥有 +1 生命值。" },
+    tags: ["buff"],
+    since: "0.9",
+  },
+  {
+    slug: "the-old-womans-shoe",
+    name: "The Old Woman's Shoe",
+    effect: { en: "Characters without abilities here have +3 power.", it: "I personaggi senza abilità qui hanno +3 potenza.", es: "Los personajes sin habilidades aquí tienen +3 de poder.", fr: "Les personnages sans capacités ici ont +3 puissance.", pt: "Os personagens sem habilidades aqui têm +3 de Poder.", de: "Charaktere ohne Fähigkeiten hier haben +3 Kraft.", ru: "У персонажей без способностей здесь +3 к Силе.", "zh-cn": "此处没有能力的角色拥有 +3 力量。" },
+    tags: ["buff"],
+    since: "0.9",
+  },
+  {
+    slug: "the-robbers-den",
+    name: "The Robbers' Den",
+    effect: { en: "Draw 2 cards from your opponent's deck.", it: "Pesca 2 carte dal mazzo del tuo avversario.", es: "Roba 2 cartas del mazo de tu rival.", fr: "Piochez 2 cartes dans le deck de votre adversaire.", pt: "Compra 2 cartas do deck do seu oponente.", de: "Ziehe 2 Karten aus dem Deck deines Gegners.", ru: "Вы берёте 2 карты из колоды противника.", "zh-cn": "你从对手的卡组抽 2 张牌。" },
+    tags: ["cards"],
+    since: "0.9",
   },
   {
     slug: "the-sultans-court",
@@ -376,10 +503,24 @@ export const locations: GameLocation[] = [
     tags: ["buff"],
   },
   {
+    slug: "treasure-cave",
+    name: "Treasure Cave",
+    effect: { en: "At the start of round 7, whoever is winning here gets +7 mana this round.", it: "All'inizio del turno 7, chi sta vincendo qui ottiene +7 mana questo turno.", es: "Al inicio del turno 7, quien vaya ganando aquí obtiene +7 maná este turno.", fr: "Au début du tour 7, le joueur en tête ici gagne +7 mana ce tour-ci.", pt: "No início da rodada 7, quem estiver ganhando aqui recebe +7 de mana nesta rodada.", de: "Am Anfang von Runde 7 erhält, wer hier vorne liegt, in dieser Runde +7 Mana.", ru: "В начале раунда 7 тот, кто побеждает здесь, получает +7 маны в этом раунде.", "zh-cn": "第 7 回合开始时，在此处占优的玩家本回合获得 +7 点法力。" },
+    tags: ["mana"],
+    since: "0.9",
+  },
+  {
     slug: "treasurers-office",
     name: "Treasurer's Office",
     effect: { en: "Cards cost 1 more to play this round.", it: "Le carte costano 1 in più da giocare in questo round.", es: "Las cartas cuestan 1 más esta ronda.", fr: "Les cartes coûtent 1 de plus cette manche.", pt: "As cartas custam 1 a mais ao serem jogadas nesta rodada.", de: "Karten kosten beim Ausspielen in dieser Runde 1 mehr.", ru: "В этом раунде карты стоят на 1 больше.", "zh-cn": "本回合所有牌打出时费用增加 1。" },
     tags: ["mana"],
+  },
+  {
+    slug: "troll-bridge",
+    name: "Troll Bridge",
+    effect: { en: "The first character you play here gets Defender.", it: "Il primo personaggio che giochi qui ottiene Difensore.", es: "El primer personaje que juegues aquí obtiene Defensor.", fr: "Le premier personnage que vous jouez ici gagne Défenseur.", pt: "O primeiro personagem que você jogar aqui recebe Defensor.", de: "Der erste Charakter, den du hier spielst, erhält Verteidiger.", ru: "Первый персонаж, которого вы играете здесь, получает Защитника.", "zh-cn": "你在此处打出的第一个角色获得守护者。" },
+    tags: ["keyword"],
+    since: "0.9",
   },
   {
     slug: "vacant-armory",
@@ -394,6 +535,13 @@ export const locations: GameLocation[] = [
     tags: ["destroy"],
   },
   {
+    slug: "wild-boar-woods",
+    name: "Wild Boar Woods",
+    effect: { en: "The first character you play here gets Trample.", it: "Il primo personaggio che giochi qui ottiene Travolgere.", es: "El primer personaje que juegues aquí obtiene Arrollar.", fr: "Le premier personnage que vous jouez ici gagne Piétinement.", pt: "O primeiro personagem que você jogar aqui recebe Atropelar.", de: "Der erste Charakter, den du hier spielst, erhält Überrennen.", ru: "Первый персонаж, которого вы играете здесь, получает Пробивной удар.", "zh-cn": "你在此处打出的第一个角色获得践踏。" },
+    tags: ["keyword"],
+    since: "0.9",
+  },
+  {
     slug: "windmill-ridge",
     name: "Windmill Ridge",
     effect: { en: "Characters here have Defender.", it: "I personaggi qui hanno Difensore.", es: "Los personajes de aquí tienen Defensor.", fr: "Les personnages ici ont Défenseur.", pt: "Os personagens aqui têm Defensor.", de: "Charaktere hier haben Verteidiger.", ru: "У персонажей здесь есть Защитник.", "zh-cn": "此处的角色拥有守卫。" },
@@ -404,6 +552,13 @@ export const locations: GameLocation[] = [
     name: "Wonderland",
     effect: { en: "Characters here have Movable.", it: "I personaggi qui sono Spostabili.", es: "Los personajes aquí son Movibles.", fr: "Les personnages ici sont Mobiles.", pt: "Os personagens aqui são Móveis.", de: "Charaktere hier sind Beweglich.", ru: "Персонажи здесь Подвижные.", "zh-cn": "此处的角色可移动。" },
     tags: ["keyword", "move"],
+  },
+  {
+    slug: "yellow-brick-road",
+    name: "Yellow Brick Road",
+    effect: { en: "The first character you play here gets Move.", it: "Il primo personaggio che giochi qui ottiene Muovere.", es: "El primer personaje que juegues aquí obtiene Mover.", fr: "Le premier personnage que vous jouez ici gagne Déplacer.", pt: "O primeiro personagem que você jogar aqui recebe Mover.", de: "Der erste Charakter, den du hier spielst, erhält Bewegen.", ru: "Первый персонаж, которого вы играете здесь, получает Перемещение.", "zh-cn": "你在此处打出的第一个角色获得移动。" },
+    tags: ["keyword", "move"],
+    since: "0.9",
   },
 ];
 

@@ -467,7 +467,7 @@ Las publicaciones de Koin Games en Steam del [25 de agosto](https://store.steamp
     faq: [
       {
         q: "¿Cuántas ubicaciones hay en Origins TCG?",
-        a: "OriginsMeta ha registrado 44 hasta ahora, todavía no verificadas una por una en el juego. La página oficial de Steam dice que el juego las saca de un conjunto de más de cien ubicaciones.",
+        a: "OriginsMeta ha registrado 66 hasta ahora, todavía no verificadas una por una en el juego. La página oficial de Steam dice que el juego las saca de un conjunto de más de cien ubicaciones.",
       },
       {
         q: "¿Cuándo se ven las ubicaciones de una partida?",
@@ -487,7 +487,7 @@ Las publicaciones de Koin Games en Steam del [25 de agosto](https://store.steamp
 
 Origins TCG se juega en **tres ubicaciones**, y cada una trae una regla que se aplica a ese carril durante toda la partida. Es la parte del juego que una lista de mazo no puede controlar: dos jugadores pueden sentarse con las mismas veinticinco cartas y encontrarse con dos partidas completamente distintas, porque un tablero duplica el daño y el otro hace que todo cueste uno menos.
 
-Hasta ahora hemos registrado **44 ubicaciones**. La [página oficial de Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) dice que el juego las saca "from a pool of 100+ rotating locations that reshape the board and demand a unique strategy". La lista completa con todos los efectos está en la [página de ubicaciones](/es/locations), con búsqueda y filtros; esta guía trata de qué hacer con ellas.
+Hasta ahora hemos registrado **66 ubicaciones**. La [página oficial de Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) dice que el juego las saca "from a pool of 100+ rotating locations that reshape the board and demand a unique strategy". La lista completa con todos los efectos está en la [página de ubicaciones](/es/locations), con búsqueda y filtros; esta guía trata de qué hacer con ellas.
 
 ## Cómo llegan
 
@@ -536,7 +536,7 @@ No puedes elegir el tablero, pero sí construir un mazo que rara vez se quede in
 
 Los efectos que cambió la [actualización 0.9](/es/news/patch-notes-0-9) del 8 de diciembre de 2026 están al día en esta guía; sus 20 ubicaciones nuevas todavía no están en nuestra lista. Desde la 0.9, Training Dojo está fuera de las ubicaciones de clasificatoria y torneos.
 
-Esta lista recoge las 44 ubicaciones que hemos registrado hasta ahora. Todavía no hemos revisado las ubicaciones una por una dentro del juego, como hicimos con las 122 cartas el 22 de septiembre de 2026: cuando lo hagamos, la [página de ubicaciones](/es/locations) lo indicará, con la fecha y el recuento.
+Esta lista recoge las 66 ubicaciones que hemos registrado hasta ahora. Todavía no hemos revisado las ubicaciones una por una dentro del juego, como hicimos con las 122 cartas el 22 de septiembre de 2026: cuando lo hagamos, la [página de ubicaciones](/es/locations) lo indicará, con la fecha y el recuento.
 `,
   },
   "on-reveal-midrange-guide": {

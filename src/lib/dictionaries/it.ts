@@ -823,7 +823,7 @@ export const it: Dictionary = {
   },
   locations: {
     title: "I Luoghi di Origins TCG: tutti gli effetti",
-    description: "Tutti i Luoghi di Origins TCG con il loro effetto, in italiano: ricerca, filtri per tipo di effetto e collegamenti alle carte: i 44 registrati finora.",
+    description: "Tutti i Luoghi di Origins TCG con il loro effetto, in italiano: ricerca, filtri per tipo di effetto e collegamenti alle carte: i 66 registrati finora.",
     /* nome breve della sezione (link da /cards); l'H1 della pagina è `headline`, con il gioco e quanti sono ({n}) */
     h1: "I Luoghi",
     headline: "I {n} Luoghi di Origins TCG registrati finora e i loro effetti",
@@ -841,7 +841,9 @@ export const it: Dictionary = {
     clear: "Azzera i filtri",
     source: "Nomi ed effetti dei luoghi si riferiscono alla {patch}; gli effetti in italiano sono una traduzione di OriginsMeta, con il glossario ufficiale del gioco.",
     notVerified: "Non li abbiamo ancora confrontati uno per uno con il gioco: lo faremo come per le carte, e da quel momento questa riga lo dirà.",
-    update09: "L'aggiornamento 0.9 dell'8 dicembre 2026 ha cambiato cinque di questi luoghi: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill e Wonderland hanno il testo nuovo, letto nei file del gioco. Training Dojo è fuori dai pool di classificata e tornei. I 20 luoghi nuovi e London Bridge (prima Tectonic Decay) non sono ancora nell'elenco.",
+    /* filtro dei luoghi entrati con l'ultima patch */
+    fresh: "Nuovi della {patch}",
+    update09: "L'aggiornamento 0.9 dell'8 dicembre 2026 ha cambiato cinque di questi luoghi: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill e Wonderland hanno il testo nuovo, letto nei file del gioco. Training Dojo è fuori dai pool di classificata e tornei. Nell'elenco ci sono anche i luoghi nuovi e London Bridge (prima Tectonic Decay), con il testo ufficiale del gioco.",
     rarity: "Dalla patch 0.7 del 29 settembre 2026 ogni luogo ha una rarità, comune, rara, molto rara o ultra rara, che decide quanto spesso compare. Le patch notes non dicono quale luogo ha quale rarità.",
     verified: "Confrontati uno per uno nel gioco: {n} luoghi.",
     guideCta: "Leggi la guida ai Luoghi",

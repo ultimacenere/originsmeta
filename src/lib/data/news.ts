@@ -497,7 +497,7 @@ It is the update Tim Jooste had dated 8 December in the [State of Origins](/en/n
 
 ## 12 new cards and 20 new locations {#new}
 
-**Twelve new cards** and **twenty new locations** join the game. The notes do not list their names or their texts: those of the cards are the ones we read in the game, the new locations are not on the site yet.
+**Twelve new cards** and **twenty new locations** join the game. The notes do not list their names or their texts: those of the cards are the ones we read in the game, the new locations are on the [locations page](/en/locations).
 
 | Card | Mana | ⚔️/❤️ | Text |
 | --- | --- | --- | --- |
@@ -577,7 +577,7 @@ The 12 cards are in the [card database](/en/cards) and in the [deck builder](/en
 
 ## What we don't know yet {#unknown}
 
-- The names and texts of the 20 new locations. The graphic of the Steam post says 22 new locations, the notes say twenty.
+- How many new locations there are: the graphic of the Steam post says 22, the notes say twenty.
 - Which cards change on 15 December.
 - What the Grandmaster fix will be, and when the next update arrives.
 
@@ -592,7 +592,7 @@ Koin Games ha pubblicato su Steam le note dell'aggiornamento 0.9 di Origins TCG 
 
 ## 12 carte e 20 luoghi nuovi {#novita}
 
-Entrano nel gioco **dodici carte** e **venti luoghi**. Le note non ne elencano né i nomi né i testi: quelli delle carte li abbiamo letti nel gioco, i luoghi nuovi non sono ancora sul sito.
+Entrano nel gioco **dodici carte** e **venti luoghi**. Le note non ne elencano né i nomi né i testi: quelli delle carte li abbiamo letti nel gioco, i luoghi nuovi sono nella [pagina dei Luoghi](/it/locations).
 
 | Carta | Mana | ⚔️/❤️ | Testo |
 | --- | --- | --- | --- |
@@ -672,7 +672,7 @@ Le 12 carte sono nel [database carte](/it/cards) e nel [deck builder](/it/deck-b
 
 ## Che cosa non sappiamo ancora {#non-sappiamo}
 
-- Nomi e testi dei 20 luoghi nuovi. La grafica del post su Steam parla di 22 luoghi nuovi, le note di venti.
+- Quanti sono i luoghi nuovi: la grafica del post su Steam dice 22, le note venti.
 - Quali carte cambiano il 15 dicembre.
 - Come sarà la correzione per Grandmaster e quando esce il prossimo aggiornamento.
 
@@ -687,7 +687,7 @@ Es la actualización que Tim Jooste había fijado para el 8 de diciembre en el [
 
 ## 12 cartas y 20 lugares nuevos {#novedades}
 
-Llegan al juego **doce cartas** y **veinte lugares**. Las notas no dan ni sus nombres ni sus textos: los de las cartas los hemos leído en el juego, y los lugares nuevos todavía no están en el sitio.
+Llegan al juego **doce cartas** y **veinte lugares**. Las notas no dan ni sus nombres ni sus textos: los de las cartas los hemos leído en el juego, y los lugares nuevos están en la [página de ubicaciones](/es/locations).
 
 | Carta | Maná | ⚔️/❤️ | Texto |
 | --- | --- | --- | --- |
@@ -767,7 +767,7 @@ Las 12 cartas están en la [base de datos de cartas](/es/cards) y en el [deck bu
 
 ## Lo que todavía no sabemos {#pendiente}
 
-- Los nombres y textos de los 20 lugares nuevos. La imagen de la publicación de Steam habla de 22 lugares nuevos; las notas, de veinte.
+- Cuántos son los lugares nuevos: la imagen de la publicación de Steam dice 22; las notas, veinte.
 - Qué cartas cambian el 15 de diciembre.
 - Cómo será la corrección para Grandmaster y cuándo sale la próxima actualización.
 

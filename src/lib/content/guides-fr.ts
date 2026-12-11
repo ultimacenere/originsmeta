@@ -488,7 +488,7 @@ Les posts de Koin Games sur Steam du [25 août](https://store.steampowered.com/n
 
 Origins TCG se joue sur **trois lieux**, et chacun porte une règle qui s'applique à cette ligne pendant toute la partie. C'est la partie du jeu qu'une liste de deck ne peut pas contrôler : deux joueurs peuvent s'asseoir avec les mêmes vingt-cinq cartes et vivre deux parties complètement différentes, parce qu'un plateau double les dégâts et que l'autre fait tout coûter un de moins.
 
-Nous avons enregistré **44 lieux** jusqu'ici. La [page Steam officielle](https://store.steampowered.com/app/4429430/Origins_TCG/) dit que le jeu puise « from a pool of 100+ rotating locations that reshape the board and demand a unique strategy ». La liste complète avec chaque effet est sur la [page des lieux](/fr/locations), avec recherche et filtres ; ce guide explique quoi en faire.
+Nous avons enregistré **66 lieux** jusqu'ici. La [page Steam officielle](https://store.steampowered.com/app/4429430/Origins_TCG/) dit que le jeu puise « from a pool of 100+ rotating locations that reshape the board and demand a unique strategy ». La liste complète avec chaque effet est sur la [page des lieux](/fr/locations), avec recherche et filtres ; ce guide explique quoi en faire.
 
 ## Comment ils arrivent
 
@@ -537,7 +537,7 @@ Vous ne pouvez pas choisir le plateau, mais vous pouvez construire un deck qui y
 
 Les effets changés par la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026 sont à jour dans ce guide ; ses 20 nouveaux lieux ne sont pas encore dans notre liste. Depuis la 0.9, Training Dojo ne fait plus partie des lieux du mode classé et des tournois.
 
-Cette liste rassemble les 44 lieux enregistrés jusqu'ici. Nous n'avons pas encore passé les lieux un par un dans le jeu, comme nous l'avons fait avec les 122 cartes le 22 septembre 2026 : quand ce sera fait, la [page des lieux](/fr/locations) le dira, avec la date et le décompte.
+Cette liste rassemble les 66 lieux enregistrés jusqu'ici. Nous n'avons pas encore passé les lieux un par un dans le jeu, comme nous l'avons fait avec les 122 cartes le 22 septembre 2026 : quand ce sera fait, la [page des lieux](/fr/locations) le dira, avec la date et le décompte.
 `,
   },
   "origins-tcg-explained": {

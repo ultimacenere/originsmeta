@@ -470,7 +470,7 @@ Die Posts von Koin Games auf Steam vom [25. August](https://store.steampowered.c
     faq: [
       {
         q: "Wie viele Orte gibt es in Origins TCG?",
-        a: "Wir haben bisher 44 erfasst, noch nicht im Spiel geprüft. Laut der offiziellen Steam-Seite zieht das Spiel sie aus einem Pool von mehr als hundert wechselnden Orten.",
+        a: "Wir haben bisher 66 erfasst, noch nicht im Spiel geprüft. Laut der offiziellen Steam-Seite zieht das Spiel sie aus einem Pool von mehr als hundert wechselnden Orten.",
       },
       {
         q: "Wann siehst du die Orte einer Partie?",
@@ -490,7 +490,7 @@ Die Posts von Koin Games auf Steam vom [25. August](https://store.steampowered.c
 
 Origins TCG wird an **drei Orten** gespielt, und jeder trägt eine Regel, die die ganze Partie über für diese Lane gilt. Es ist der Teil des Spiels, den eine Decklist nicht kontrollieren kann: Zwei Spieler können sich mit denselben fünfundzwanzig Karten hinsetzen und zwei völlig verschiedene Partien bekommen, weil auf dem einen Spielfeld der Schaden verdoppelt wird und auf dem anderen alles eins weniger kostet.
 
-Bisher haben wir **44 Orte** erfasst. Laut der [offiziellen Steam-Seite](https://store.steampowered.com/app/4429430/Origins_TCG/) zieht das Spiel sie „aus einem Pool von über 100 rotierenden Orten“, „die das Spielfeld umgestalten und eine eigene Strategie verlangen“. Die vollständige Liste mit allen Effekten steht auf der [Seite der Orte](/de/locations), durchsuchbar und filterbar; in diesem Guide geht es darum, was du mit ihnen anfängst.
+Bisher haben wir **66 Orte** erfasst. Laut der [offiziellen Steam-Seite](https://store.steampowered.com/app/4429430/Origins_TCG/) zieht das Spiel sie „aus einem Pool von über 100 rotierenden Orten“, „die das Spielfeld umgestalten und eine eigene Strategie verlangen“. Die vollständige Liste mit allen Effekten steht auf der [Seite der Orte](/de/locations), durchsuchbar und filterbar; in diesem Guide geht es darum, was du mit ihnen anfängst.
 
 ## Wie sie ins Spiel kommen
 
@@ -539,7 +539,7 @@ Das Spielfeld kannst du nicht wählen, aber du kannst ein Deck bauen, das darauf
 
 Die Effekte, die [Update 0.9](/de/news/patch-notes-0-9) vom 8. Dezember 2026 geändert hat, sind in diesem Guide aktuell; seine 20 neuen Orte stehen noch nicht in unserer Liste. Seit 0.9 gehört Training Dojo nicht mehr zu den Orten in Ranglistenspielen und Turnieren.
 
-Diese Liste enthält die 44 Orte, die wir bisher erfasst haben. Wir sind die Orte noch nicht einzeln im Spiel durchgegangen, wie wir es am 22. September 2026 mit den 122 Karten getan haben: Wenn wir es tun, sagt es die [Seite der Orte](/de/locations), mit Datum und Anzahl.
+Diese Liste enthält die 66 Orte, die wir bisher erfasst haben. Wir sind die Orte noch nicht einzeln im Spiel durchgegangen, wie wir es am 22. September 2026 mit den 122 Karten getan haben: Wenn wir es tun, sagt es die [Seite der Orte](/de/locations), mit Datum und Anzahl.
 `,
   },
   "origins-tcg-explained": {

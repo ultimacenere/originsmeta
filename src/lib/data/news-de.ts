@@ -88,7 +88,7 @@ Es ist das Update, das Tim Jooste im [State of Origins](/de/news/state-of-origin
 
 ## 12 neue Karten und 20 neue Orte {#neu}
 
-**Zwölf Karten** und **zwanzig Orte** kommen ins Spiel. Die Patchnotes nennen weder ihre Namen noch ihre Texte: Die der Karten haben wir im Spiel gelesen, die neuen Orte sind noch nicht auf der Seite.
+**Zwölf Karten** und **zwanzig Orte** kommen ins Spiel. Die Patchnotes nennen weder ihre Namen noch ihre Texte: Die der Karten haben wir im Spiel gelesen, die neuen Orte stehen auf der [Seite der Orte](/de/locations).
 
 | Karte | Mana | ⚔️/❤️ | Text |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ Die 12 Karten sind in der [Kartendatenbank](/de/cards) und im [Deckbuilder](/de/
 
 ## Was wir noch nicht wissen {#offen}
 
-- Namen und Texte der 20 neuen Orte. Die Grafik des Steam-Beitrags spricht von 22 neuen Orten, die Patchnotes von zwanzig.
+- Wie viele neue Orte es sind: Die Grafik des Steam-Beitrags nennt 22, die Patchnotes zwanzig.
 - Welche Karten sich am 15. Dezember ändern.
 - Wie die Korrektur für Grandmaster aussieht und wann das nächste Update kommt.
 

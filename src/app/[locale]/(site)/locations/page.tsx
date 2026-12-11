@@ -13,6 +13,9 @@ import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/J
   scritto nell'HTML, quindi i motori di ricerca lo leggono tutto.
 */
 
+/** Il filtro dei luoghi entrati con la patch dell'elenco (`since` di locations.ts). */
+const FRESH = "fresh";
+
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale, dict } = await resolveLocale(params);
   return pageMeta(locale, "/locations", dict.locations.title, dict.locations.description);
@@ -28,14 +31,19 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
     name: l.name,
     effect: l.effect[locale],
     effectEn: locale !== "en" && l.effect.en !== l.effect[locale] ? l.effect.en : undefined,
-    tags: l.tags,
+    tags: l.since ? [FRESH, ...l.tags] : l.tags,
     cards: (l.cards ?? []).flatMap((slug) => {
       const card = getCard(slug);
       return card ? [{ slug, name: card.name, href: href(locale, `/cards/${slug}`) }] : [];
     }),
   }));
 
-  const tags = locationTags.filter((id) => counts[id] > 0).map((id) => ({ id, label: locationTagLabels[id][locale], count: counts[id] }));
+  // i luoghi dell'ultima patch per primi fra i filtri (11/12/2026)
+  const fresh = list.filter((l) => l.tags.includes(FRESH)).length;
+  const tags = [
+    ...(fresh ? [{ id: FRESH, label: t.fresh.replace("{patch}", patchLabel(locationsPatch, locale)), count: fresh, fresh: true }] : []),
+    ...locationTags.filter((id) => counts[id] > 0).map((id) => ({ id: id as string, label: locationTagLabels[id][locale], count: counts[id] })),
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -91,7 +99,7 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
           {t.source.replace("{patch}", patchLabel(locationsPatch, locale))}{" "}
           {locationsVerified ? t.verified.replace("{n}", String(locationsVerified.count)) : t.notVerified}
         </p>
-        {/* 0.9 dell'08/12/2026: cinque effetti nuovi, Training Dojo fuori dai pool, i luoghi nuovi non ancora nell'elenco */}
+        {/* 0.9 dell'08/12/2026: cinque effetti nuovi, Training Dojo fuori dai pool, i luoghi nuovi */}
         <p className="mt-3">{t.update09}</p>
         {/* Patch 0.7 del 29/09/2026: i luoghi hanno una rarità, ma le patch notes non dicono quale; va qui e non fra i fatti (griglia a tre) */}
         <p className="mt-3">{t.rarity}</p>

@@ -838,7 +838,7 @@ export const en = {
   },
   locations: {
     title: "Origins TCG locations and their effects",
-    description: "Every Origins TCG location with its effect: search, filter by kind of effect and jump to the cards they summon: the 44 recorded so far.",
+    description: "Every Origins TCG location with its effect: search, filter by kind of effect and jump to the cards they summon: the 66 recorded so far.",
     /* nome breve della sezione (link da /cards); l'H1 della pagina è `headline`, con il gioco e quanti sono ({n}) */
     h1: "Locations",
     headline: "Origins TCG locations: the {n} recorded so far and their effects",
@@ -856,7 +856,9 @@ export const en = {
     clear: "Clear filters",
     source: "Location names and effects refer to {patch}.",
     notVerified: "We have not checked them one by one in the game yet: we will, as we did for the cards, and this line will say so.",
-    update09: "Update 0.9 of 8 December 2026 changed five of these locations: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill and Wonderland have the new text, read in the game's files. Training Dojo is out of the ranked and tournament pools. The 20 new locations and London Bridge (formerly Tectonic Decay) are not in this list yet.",
+    /* filtro dei luoghi entrati con l'ultima patch */
+    fresh: "New in {patch}",
+    update09: "Update 0.9 of 8 December 2026 changed five of these locations: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill and Wonderland have the new text, read in the game's files. Training Dojo is out of the ranked and tournament pools. The new locations and London Bridge (formerly Tectonic Decay) are in the list too, with the game's own text.",
     rarity: "Since patch 0.7 of 29 September 2026 every location has a rarity, common, rare, very rare or ultra rare, which decides how often it shows up. The patch notes don't say which location has which rarity.",
     verified: "Checked one by one in the game: {n} locations.",
     guideCta: "Read the locations guide",

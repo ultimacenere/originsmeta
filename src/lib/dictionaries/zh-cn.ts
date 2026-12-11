@@ -843,7 +843,7 @@ export const zhCn: Dictionary = {
   },
   locations: {
     title: "Origins TCG 地点及其效果",
-    description: "Origins TCG 所有地点及其效果一览：每局对局在三个地点上展开，地点会让伤害翻倍、改变费用、移动或召唤角色。目前已收录 44 个地点，支持搜索，可按效果类型筛选，还能直接跳转到地点召唤的卡牌，帮你提前读懂战场、想好每一回合该怎么出牌。",
+    description: "Origins TCG 所有地点及其效果一览：每局对局在三个地点上展开，地点会让伤害翻倍、改变费用、移动或召唤角色。目前已收录 66 个地点，支持搜索，可按效果类型筛选，还能直接跳转到地点召唤的卡牌，帮你提前读懂战场、想好每一回合该怎么出牌。",
     /* nome breve della sezione (link da /cards); l'H1 della pagina è `headline`, con il gioco e quanti sono ({n}) */
     h1: "地点",
     headline: "Origins TCG 地点：目前已收录的 {n} 个地点及其效果",
@@ -861,7 +861,9 @@ export const zhCn: Dictionary = {
     clear: "清除筛选",
     source: "地点名称和效果以 {patch} 为准。",
     notVerified: "我们还没有在游戏中逐一核对：我们会像核对卡牌那样核对它们，届时这一行会注明。",
-    update09: "2026年12月8日的 0.9 更新改动了其中五个地点：Giant's Beacon、Gold Spinning Wheel、The Gallows、The Hill 和 Wonderland 已换成从游戏文件中读取的新文本。Training Dojo 已不在排位和锦标赛的地点池中。20 个新地点和 London Bridge（原名 Tectonic Decay）尚未收录在此列表中。",
+    /* filtro dei luoghi entrati con l'ultima patch */
+    fresh: "{patch} 新增",
+    update09: "2026年12月8日的 0.9 更新改动了其中五个地点：Giant's Beacon、Gold Spinning Wheel、The Gallows、The Hill 和 Wonderland 已换成从游戏文件中读取的新文本。Training Dojo 已不在排位和锦标赛的地点池中。新地点和 London Bridge（原名 Tectonic Decay）也已收录，采用游戏的官方文本。",
     rarity: "自 2026年9月29日的 0.7 补丁起，每个地点都有稀有度（普通、稀有、非常稀有或极稀有），决定它出现的频率。补丁说明没有写明哪个地点是哪种稀有度。",
     verified: "已在游戏中逐一核对：{n} 个地点。",
     guideCta: "阅读地点攻略",
