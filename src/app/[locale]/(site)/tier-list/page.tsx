@@ -28,7 +28,7 @@ import { fill, tierReplayLabels } from "@/lib/tierReplayLabels";
 import { ReplayStage } from "@/components/tierReplay/ReplayStage";
 import { ReplayTable } from "@/components/tierReplay/ReplayTable";
 import { buildReplay, dayMonth, fmtInt, fmtPct, type Replay } from "@/components/tierReplay/frames";
-import { buildCardReplay } from "@/components/tierReplay/cardFrames";
+import { buildCardReplay } from "@/components/tierReplay/cardFrames";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

@@ -40,7 +40,7 @@ import { TRACKER2_PATH, TRACKER2_SLIDE_IMAGE, tracker2SlideLabels } from "@/lib/
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
 import { KickstarterBar } from "@/components/KickstarterBar";
-import { eventPath } from "@/lib/event/links";
+import { eventPath } from "@/lib/event/links";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

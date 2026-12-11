@@ -25,7 +25,7 @@ import { CardName } from "@/components/CardChip";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { communityExplorerDecks, deckArt } from "@/lib/community/explorerDecks";
 import { newestCardsFirst } from "@/lib/community/deckVersions";
-import { officialDecks } from "@/lib/theoryCraft";
+import { officialDecks } from "@/lib/theoryCraft";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

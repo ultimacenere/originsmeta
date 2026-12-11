@@ -54,7 +54,7 @@ import { supabaseUrl } from "@/lib/supabase/env";
 import { ANALYTICS_PUBLIC, DECK_WINRATE_PUBLIC } from "@/lib/community/badges";
 import { deckListKey, percent } from "@/lib/tracker/stats";
 import { THEORY_DECKS_PATH, builderPathFor, isTheoryDeck, theorySlugsOf } from "@/lib/theoryCraft";
-import { theoryCraftLabels } from "@/lib/theoryCraftLabels";
+import { theoryCraftLabels } from "@/lib/theoryCraftLabels";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

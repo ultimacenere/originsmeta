@@ -13,7 +13,7 @@ import { supabaseEnabled } from "@/lib/supabase/env";
 import { votesWord } from "@/lib/cardVotes";
 import { keywordLabel, keywordLabels } from "@/lib/keywordLabels";
 import { cardFilterLabels } from "@/lib/cardFilterLabels";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

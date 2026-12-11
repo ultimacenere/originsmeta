@@ -6,7 +6,7 @@ import { analyticsSectionsLabels } from "@/lib/analyticsSectionsLabels";
 import { loadAllPatches, patchName } from "@/lib/community/analyticsSections";
 import { SectionNav } from "@/components/analytics/sections/SectionNav";
 import { fill } from "@/components/analytics/sections/parts";
-import "@/components/analytics/sections/sections.css";
+import "@/components/analytics/sections/sections.css";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

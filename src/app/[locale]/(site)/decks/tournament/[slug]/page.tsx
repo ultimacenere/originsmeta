@@ -43,7 +43,7 @@ import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { DeckStatsBeacon } from "@/components/DeckStatsBeacon";
 import { DeckStreamTools } from "@/components/stream/StreamTools";
 import { deckSetImageAlt, deckSetOgImage } from "@/lib/stream";
-import { streamLabels } from "@/lib/streamLabels";
+import { streamLabels } from "@/lib/streamLabels";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

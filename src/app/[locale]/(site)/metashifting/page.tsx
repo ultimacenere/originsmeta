@@ -9,7 +9,7 @@ import { ChangeChip, StatDelta } from "@/components/ChangeChip";
 import { CardName } from "@/components/CardChip";
 import { PatchCompare } from "@/components/PatchCompare";
 import { newTabProps } from "@/components/SteamButton";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

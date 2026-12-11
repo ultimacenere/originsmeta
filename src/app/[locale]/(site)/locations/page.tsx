@@ -6,7 +6,7 @@ import { getCard, patchLabel } from "@/lib/data/cards";
 import { countByTag, locationTagLabels, locationTags, locationsByName, locationsPatch, locationsVerified } from "@/lib/data/locations";
 import { locationNews } from "@/lib/locationNews";
 import { LocationExplorer, type ExplorerLocation } from "@/components/LocationExplorer";
-import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
+import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 

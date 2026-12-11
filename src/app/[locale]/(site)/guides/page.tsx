@@ -14,7 +14,7 @@ import { badgeStyle } from "@/lib/cardArt";
 import { supabaseUrl } from "@/lib/supabase/env";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { communityGuideLabels } from "@/lib/communityGuideLabels";
-import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
+import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 import { withListAds } from "@/components/ads/listAds";

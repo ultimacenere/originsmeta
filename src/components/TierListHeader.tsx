@@ -1,5 +1,5 @@
 import Link from "@/components/IntentLink";
-import { href, type Dictionary, type Locale } from "@/lib/i18n";
+import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { adsLabels } from "@/lib/adsLabels";
 
