@@ -26,7 +26,7 @@ Die Liste der neuen Karten in der ersten Fassung der Patchnotes war falsch, und 
 - **Bass Reeves** verteuert nur die Zauber deines Gegners.
 - **Buffalo Bill** kostet 5 Mana und ist 4/5, nicht 3 Mana 3/2, und fügt der Barriere immer 1 Schaden zu.
 - **Moriarty** zählt jede Karte, die sich bewegt hat, nicht nur Charaktere.
-- **Li'l Billy Goat Gruff** kommt ins Deck von Cinderella: Es sind 22 neue Karten, nicht 21.
+- **[Li'l Billy Goat Gruff](/de/cards/lil-billy-goat-gruff)** kommt ins Deck von Cinderella: Es sind 22 neue Karten, nicht 21.
 
 ## Wann er kommt {#wann}
 
@@ -58,7 +58,7 @@ Das zweite Deck bringt Charaktere auf die Hand zurück und profitiert davon. Auc
 | [Cinderella](/de/cards/cinderella) | 3 | 2/2 | Beim Aufdecken: Füge deiner Hand einen Glass Slipper hinzu. Ich habe +1⚔️/+1❤️ für jeden Charakter, der in dieser Partie aus dem Spiel auf eine Hand zurückgekehrt ist. |
 | [Glass Slipper](/de/cards/glass-slipper) | 1 | Zauber | Bringe einen Verbündeten und den Feind ihm gegenüber auf die Hand ihrer Besitzer zurück. |
 | [El Charro Negro](/de/cards/el-charro-negro) | 5 | 5/3 | Beim Aufdecken: Du erhältst dauerhaft +2 Mana. Bei Tod: Du erhältst dauerhaft -2 Mana. |
-| [Li'l Billy Goat Gruff](/de/cards/lil-billy-goat-gruff) | 3 | 4/1 | Feinde mit Verteidiger können mir keinen Schaden zufügen. Beim Aufdecken: Füge deiner Hand Billy Goat Gruff [6⚔️/2❤️] hinzu. |
+| [Li'l Billy Goat Gruff](/de/cards/lil-billy-goat-gruff) | 3 | 4/1 | Feinde mit Verteidiger können mir keinen Schaden zufügen. Beim Aufdecken: Füge deiner Hand &#66;illy Goat Gruff [6⚔️/2❤️] hinzu. |
 | [Queen Guinevere](/de/cards/queen-guinevere) | 5 | 2/3 | Beim Aufdecken: Gib allen deinen Barrieren Schild. |
 | [Prince Charming](/de/cards/prince-charming) | 3 | 3/1 | Beim Aufdecken: Entferne die Fähigkeiten von EINEM BELIEBIGEN anderen Charakter. |
 | [Tigger](/de/cards/tigger) | 3 | 1/3 | Nach dem Kampf kehre ich auf deine Hand zurück und verdopple meine ⚔️. |

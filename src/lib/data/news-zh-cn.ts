@@ -31,7 +31,7 @@ export const zhCnText: Record<string, NewsCopy> = {
 - **Bass Reeves** 只提高对手法术的费用。
 - **Buffalo Bill** 是 5 法力 4/5，不是 3 法力 3/2，并且对屏障固定造成 1 点伤害。
 - **Moriarty** 计算任意移动过的卡牌，而不仅是角色。
-- **Li'l Billy Goat Gruff** 加入 Cinderella 卡组：新卡共 22 张，不是 21 张。
+- **[Li'l Billy Goat Gruff](/zh-cn/cards/lil-billy-goat-gruff)** 加入 Cinderella 卡组：新卡共 22 张，不是 21 张。
 
 ## 何时上线 {#he-shi-shang-xian}
 
@@ -63,7 +63,7 @@ Koin Games 团队的 apix 于**北京时间 2026年12月12日 07:20**（UTC 时�
 | [Cinderella](/zh-cn/cards/cinderella) | 3 | 2/2 | 展示时：将一只 Glass Slipper 加入你的手牌。本局每有一个角色从场上被移回手牌，我便拥有 +1⚔️/+1❤️。 |
 | [Glass Slipper](/zh-cn/cards/glass-slipper) | 1 | 法术 | 将一个友方角色和其对面的敌人移回其拥有者的手牌。 |
 | [El Charro Negro](/zh-cn/cards/el-charro-negro) | 5 | 5/3 | 展示时：你永久获得 +2 法力。死亡时：你永久获得 -2 法力。 |
-| [Li'l Billy Goat Gruff](/zh-cn/cards/lil-billy-goat-gruff) | 3 | 4/1 | 拥有守卫的敌人无法对我造成伤害。展示时：将 Billy Goat Gruff [6⚔️/2❤️] 加入你的手牌。 |
+| [Li'l Billy Goat Gruff](/zh-cn/cards/lil-billy-goat-gruff) | 3 | 4/1 | 拥有守卫的敌人无法对我造成伤害。展示时：将 &#66;illy Goat Gruff [6⚔️/2❤️] 加入你的手牌。 |
 | [Queen Guinevere](/zh-cn/cards/queen-guinevere) | 5 | 2/3 | 展示时：给予你所有的屏障护盾。 |
 | [Prince Charming](/zh-cn/cards/prince-charming) | 3 | 3/1 | 展示时：移除任意其他角色的能力。 |
 | [Tigger](/zh-cn/cards/tigger) | 3 | 1/3 | 战斗后，我回到你的手牌，并使我的 ⚔️ 翻倍。 |

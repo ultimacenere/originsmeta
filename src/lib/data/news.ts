@@ -302,7 +302,7 @@ The list of new cards in the first version of the notes was wrong, and so was th
 - **Bass Reeves** only raises the cost of your opponent's spells.
 - **Buffalo Bill** costs 5 mana and is 4/5, not 3 mana 3/2, and always deals 1 damage to the barrier.
 - **Moriarty** counts any card that moved, not only characters.
-- **Li'l Billy Goat Gruff** joins the Cinderella deck: that makes 22 new cards, not 21.
+- **[Li'l Billy Goat Gruff](/en/cards/lil-billy-goat-gruff)** joins the Cinderella deck: that makes 22 new cards, not 21.
 
 ## When it arrives {#when}
 
@@ -334,7 +334,7 @@ The second deck returns characters to hand and gets paid for it. Cinderella is a
 | [Cinderella](/en/cards/cinderella) | 3 | 2/2 | On Reveal: Add a Glass Slipper to your hand. I have +1⚔️/+1❤️ for each character returned from play to a hand this game. |
 | [Glass Slipper](/en/cards/glass-slipper) | 1 | spell | Return an ally and the enemy across from it to their owners' hands. |
 | [El Charro Negro](/en/cards/el-charro-negro) | 5 | 5/3 | On Reveal: You get +2 mana permanently. On Death: You get -2 mana permanently. |
-| [Li'l Billy Goat Gruff](/en/cards/lil-billy-goat-gruff) | 3 | 4/1 | I can't be damaged by enemies with Defender. On Reveal: Add Billy Goat Gruff [6⚔️/2❤️] to your hand. |
+| [Li'l Billy Goat Gruff](/en/cards/lil-billy-goat-gruff) | 3 | 4/1 | I can't be damaged by enemies with Defender. On Reveal: Add &#66;illy Goat Gruff [6⚔️/2❤️] to your hand. |
 | [Queen Guinevere](/en/cards/queen-guinevere) | 5 | 2/3 | On Reveal: Give all your barriers Shield. |
 | [Prince Charming](/en/cards/prince-charming) | 3 | 3/1 | On Reveal: Remove abilities from ANY other character. |
 | [Tigger](/en/cards/tigger) | 3 | 1/3 | After combat, I return to your hand and double my ⚔️. |
@@ -417,7 +417,7 @@ L'elenco delle carte nuove nella prima versione delle note era sbagliato, e quin
 - **Bass Reeves** alza il costo solo alle magie dell'avversario.
 - **Buffalo Bill** costa 5 mana ed è 4/5, non 3 mana 3/2, e infligge sempre 1 danno alla barriera.
 - **Moriarty** conta qualsiasi carta che si è mossa, non solo i personaggi.
-- **Li'l Billy Goat Gruff** entra nel mazzo di Cinderella: le carte nuove sono 22, non 21.
+- **[Li'l Billy Goat Gruff](/it/cards/lil-billy-goat-gruff)** entra nel mazzo di Cinderella: le carte nuove sono 22, non 21.
 
 ## Quando arriva {#quando}
 
@@ -449,7 +449,7 @@ Il secondo mazzo riporta i personaggi in mano e ci guadagna. Anche Cinderella è
 | [Cinderella](/it/cards/cinderella) | 3 | 2/2 | Alla Rivelazione: Aggiungi una Glass Slipper alla tua mano. Ho +1⚔️/+1❤️ per ogni personaggio riportato dal gioco in una mano in questa partita. |
 | [Glass Slipper](/it/cards/glass-slipper) | 1 | magia | Riporta un alleato e il nemico di fronte a lui nelle mani dei rispettivi proprietari. |
 | [El Charro Negro](/it/cards/el-charro-negro) | 5 | 5/3 | Alla Rivelazione: Ottieni +2 mana in modo permanente. Alla Morte: Ottieni -2 mana in modo permanente. |
-| [Li'l Billy Goat Gruff](/it/cards/lil-billy-goat-gruff) | 3 | 4/1 | Non posso essere danneggiato dai nemici con Difensore. Alla Rivelazione: Aggiungi Billy Goat Gruff [6⚔️/2❤️] alla tua mano. |
+| [Li'l Billy Goat Gruff](/it/cards/lil-billy-goat-gruff) | 3 | 4/1 | Non posso essere danneggiato dai nemici con Difensore. Alla Rivelazione: Aggiungi &#66;illy Goat Gruff [6⚔️/2❤️] alla tua mano. |
 | [Queen Guinevere](/it/cards/queen-guinevere) | 5 | 2/3 | Alla Rivelazione: Dai Scudo a tutte le tue barriere. |
 | [Prince Charming](/it/cards/prince-charming) | 3 | 3/1 | Alla Rivelazione: Rimuovi le abilità di QUALSIASI altro personaggio. |
 | [Tigger](/it/cards/tigger) | 3 | 1/3 | Dopo il combattimento, torno nella tua mano e raddoppio il mio ⚔️. |
@@ -532,7 +532,7 @@ La lista de cartas nuevas de la primera versión de las notas era incorrecta, y 
 - **Bass Reeves** solo sube el coste de los hechizos del oponente.
 - **Buffalo Bill** cuesta 5 de maná y es 4/5, no 3 de maná 3/2, y siempre inflige 1 de daño a la barrera.
 - **Moriarty** cuenta cualquier carta que se haya movido, no solo los personajes.
-- **Li'l Billy Goat Gruff** entra en el mazo de Cinderella: las cartas nuevas son 22, no 21.
+- **[Li'l Billy Goat Gruff](/es/cards/lil-billy-goat-gruff)** entra en el mazo de Cinderella: las cartas nuevas son 22, no 21.
 
 ## Cuándo llega {#cuando}
 
@@ -564,7 +564,7 @@ El segundo mazo devuelve personajes a la mano y saca partido de ello. Cinderella
 | [Cinderella](/es/cards/cinderella) | 3 | 2/2 | Al revelar: Añade una Glass Slipper a tu mano. Tengo +1⚔️/+1❤️ por cada personaje devuelto del juego a una mano esta partida. |
 | [Glass Slipper](/es/cards/glass-slipper) | 1 | hechizo | Devuelve a un aliado y al enemigo frente a él a las manos de sus dueños. |
 | [El Charro Negro](/es/cards/el-charro-negro) | 5 | 5/3 | Al revelar: Obtienes +2 maná permanentemente. Al morir: Obtienes -2 maná permanentemente. |
-| [Li'l Billy Goat Gruff](/es/cards/lil-billy-goat-gruff) | 3 | 4/1 | Los enemigos con Defensor no pueden dañarme. Al revelar: Añade Billy Goat Gruff [6⚔️/2❤️] a tu mano. |
+| [Li'l Billy Goat Gruff](/es/cards/lil-billy-goat-gruff) | 3 | 4/1 | Los enemigos con Defensor no pueden dañarme. Al revelar: Añade &#66;illy Goat Gruff [6⚔️/2❤️] a tu mano. |
 | [Queen Guinevere](/es/cards/queen-guinevere) | 5 | 2/3 | Al revelar: Da Escudo a todas tus barreras. |
 | [Prince Charming](/es/cards/prince-charming) | 3 | 3/1 | Al revelar: Elimina las habilidades de CUALQUIER otro personaje. |
 | [Tigger](/es/cards/tigger) | 3 | 1/3 | Después del combate, vuelvo a tu mano y duplico mi ⚔️. |

@@ -24,7 +24,7 @@ export const ruText: Record<string, NewsCopy> = {
 - **Bass Reeves** повышает стоимость только заклинаний противника.
 - **Buffalo Bill** стоит 5 маны и имеет 4/5, а не 3/2 за 3 маны, и всегда наносит барьеру 1 урон.
 - **Moriarty** учитывает любую переместившуюся карту, а не только персонажей.
-- **Li'l Billy Goat Gruff** входит в колоду Cinderella: новых карт 22, а не 21.
+- **[Li'l Billy Goat Gruff](/ru/cards/lil-billy-goat-gruff)** входит в колоду Cinderella: новых карт 22, а не 21.
 
 ## Когда он выйдет {#kogda}
 
@@ -56,7 +56,7 @@ apix из команды Koin Games опубликовал патч-ноуты �
 | [Cinderella](/ru/cards/cinderella) | 3 | 2/2 | При раскрытии: Добавляет Glass Slipper в вашу руку. Имею +1⚔️/+1❤️ за каждого персонажа, возвращённого из игры в руку в этой партии. |
 | [Glass Slipper](/ru/cards/glass-slipper) | 1 | заклинание | Возвращает союзника и врага напротив него в руки их владельцев. |
 | [El Charro Negro](/ru/cards/el-charro-negro) | 5 | 5/3 | При раскрытии: Вы получаете +2 маны навсегда. При смерти: Вы получаете -2 маны навсегда. |
-| [Li'l Billy Goat Gruff](/ru/cards/lil-billy-goat-gruff) | 3 | 4/1 | Враги с Защитником не могут наносить мне урон. При раскрытии: Добавляет Billy Goat Gruff [6⚔️/2❤️] в вашу руку. |
+| [Li'l Billy Goat Gruff](/ru/cards/lil-billy-goat-gruff) | 3 | 4/1 | Враги с Защитником не могут наносить мне урон. При раскрытии: Добавляет &#66;illy Goat Gruff [6⚔️/2❤️] в вашу руку. |
 | [Queen Guinevere](/ru/cards/queen-guinevere) | 5 | 2/3 | При раскрытии: Даёт всем вашим барьерам Щит. |
 | [Prince Charming](/ru/cards/prince-charming) | 3 | 3/1 | При раскрытии: Убирает способности у ЛЮБОГО другого персонажа. |
 | [Tigger](/ru/cards/tigger) | 3 | 1/3 | После боя возвращаюсь в вашу руку и удваиваю свою ⚔️. |

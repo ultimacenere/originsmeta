@@ -37,7 +37,7 @@ La liste des nouvelles cartes dans la première version des notes était fausse,
 - **Bass Reeves** n'augmente que le coût des sorts de l'adversaire.
 - **Buffalo Bill** coûte 5 mana et est 4/5, pas 3 mana 3/2, et inflige toujours 1 dégât à la barrière.
 - **Moriarty** compte toute carte qui s'est déplacée, pas seulement les personnages.
-- **Li'l Billy Goat Gruff** rejoint le deck Cinderella : cela fait 22 nouvelles cartes, pas 21.
+- **[Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff)** rejoint le deck Cinderella : cela fait 22 nouvelles cartes, pas 21.
 
 ## Quand il arrive {#quand}
 
@@ -69,7 +69,7 @@ Le deuxième deck renvoie des personnages en main et en tire profit. Cinderella 
 | [Cinderella](/fr/cards/cinderella) | 3 | 2/2 | À la révélation : Ajoutez une Glass Slipper à votre main. J'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu dans une main au cours de cette partie. |
 | [Glass Slipper](/fr/cards/glass-slipper) | 1 | sort | Renvoyez un allié et l'ennemi en face de lui dans les mains de leurs propriétaires respectifs. |
 | [El Charro Negro](/fr/cards/el-charro-negro) | 5 | 5/3 | À la révélation : Vous obtenez +2 mana de façon permanente. À la mort : Vous obtenez -2 mana de façon permanente. |
-| [Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff) | 3 | 4/1 | Les ennemis avec Défenseur ne peuvent pas m'infliger de dégâts. À la révélation : Ajoutez Billy Goat Gruff [6⚔️/2❤️] à votre main. |
+| [Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff) | 3 | 4/1 | Les ennemis avec Défenseur ne peuvent pas m'infliger de dégâts. À la révélation : Ajoutez &#66;illy Goat Gruff [6⚔️/2❤️] à votre main. |
 | [Queen Guinevere](/fr/cards/queen-guinevere) | 5 | 2/3 | À la révélation : Donnez Bouclier à toutes vos barrières. |
 | [Prince Charming](/fr/cards/prince-charming) | 3 | 3/1 | À la révélation : Retirez les capacités de N'IMPORTE QUEL autre personnage. |
 | [Tigger](/fr/cards/tigger) | 3 | 1/3 | Après le combat, je retourne dans votre main et je double ma ⚔️. |
