@@ -421,7 +421,7 @@ L'elenco delle carte nuove nella prima versione delle note era sbagliato, e quin
 
 ## Quando arriva {#quando}
 
-apix, del team di Koin Games, ha pubblicato le note in tre parti sul Discord ufficiale di Origins TCG il **12 dicembre 2026 alle 00:20 italiane**. "The plan is to drop these on Wednesday Dec 16", scrive: la patch è quindi prevista per **mercoledì 16 dicembre**, e fino ad allora il gioco resta alla [0.9](/it/news/patch-notes-0-9). Le note della 0.9 indicavano il 15 dicembre. Il post di apix non è più nel canale e quello corretto dice solo "coming next week", la prossima settimana: il 16 resta quindi l'unica data data da Koin.
+apix, del team di Koin Games, ha pubblicato le note in tre parti sul Discord ufficiale di Origins TCG il **12 dicembre 2026 alle 00:20 italiane**. "The plan is to drop these on Wednesday Dec 16", scrive: la patch è quindi prevista per **mercoledì 16 dicembre**, e fino ad allora il gioco resta alla [0.9](/it/news/patch-notes-0-9). Le note della 0.9 indicavano il 15 dicembre. Il post di apix non è più nel canale e quello corretto dice solo "coming next week", la prossima settimana: il 16 resta quindi l'unica data indicata da Koin.
 
 ## Il mazzo di Phantom of the Opera: 10 carte {#phantom}
 
