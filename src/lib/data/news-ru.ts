@@ -9,14 +9,26 @@ import type { NewsCopy } from "./news-fr";
 export const ruText: Record<string, NewsCopy> = {
   "patch-notes-1216-phantom-cinderella": {
     title: "Патч Origins TCG 16 декабря: колоды Phantom of the Opera и Cinderella, меняются 19 карт",
-    metaTitle: "Патч Origins TCG 16.12: 21 новая карта, 19 изменений",
+    metaTitle: "Патч Origins TCG 16.12: 22 новые карты, 19 изменений",
     description:
-      "Патч-ноуты Origins TCG к 16 декабря: колоды Phantom of the Opera и Cinderella, всего 21 карта, а также изменения Roo, Obliterate, Sandman и других карт.",
+      "Патч-ноуты Origins TCG к 16 декабря: колоды Phantom of the Opera и Cinderella, всего 22 карты, а также изменения Roo, Obliterate, Sandman и других карт.",
     summary:
-      "Koin Games опубликовала патч-ноуты следующего обновления Origins TCG, запланированного на среду, 16 декабря 2026 года. Выходят две колоды во главе с Phantom of the Opera и Cinderella, всего 21 карта, и меняются 19 карт, которые уже есть в игре: Roo, Obliterate и Paul Bunyan становятся слабее, Sandman, Dorothy и Merlin — сильнее. На этом патче пройдёт Christmas Clash.",
-    body: `## Когда он выйдет {#kogda}
+      "Koin Games опубликовала патч-ноуты следующего обновления Origins TCG, запланированного на среду, 16 декабря 2026 года. Выходят две колоды во главе с Phantom of the Opera и Cinderella, всего 22 карты, и меняются 19 карт, которые уже есть в игре: Roo, Obliterate и Paul Bunyan становятся слабее, Sandman, Dorothy и Merlin — сильнее. На этом патче пройдёт Christmas Clash. Статья исправлена 12 декабря по новому списку карт от Koin.",
+    body: `## Исправление от 12 декабря {#ispravlenie}
 
-apix из команды Koin Games опубликовал патч-ноуты тремя сообщениями в официальном Discord Origins TCG **12 декабря 2026 года в 02:20 по московскому времени** (11 декабря, 23:20 UTC). «The plan is to drop these on Wednesday Dec 16», говорится в посте: значит, патч запланирован на **среду, 16 декабря**, а до тех пор игра остаётся на [0.9](/ru/news/patch-notes-0-9). В патч-ноутах 0.9 называлось 15 декабря.
+Список новых карт в первой версии патч-ноутов был неверным, а значит, и эта статья тоже. **12 декабря в 04:12 по московскому времени** (01:12 UTC) команда Koin Games удалила пост apix (об этом написал аккаунт Sylvermyst), а в 05:47 опубликовала правильный список: он приведён ниже. 19 изменений баланса остались прежними: Koin опубликовала их снова с пометкой «for sure correct». Что изменилось по сравнению с первой версией:
+
+- **Phantom of the Opera** имеет Смертельное касание и, пережив урон, перемещается на одну ячейку вправо. Других персонажей эта карта к себе не притягивает.
+- **Phantom's Mask** перемещает одного персонажа в случайную ячейку, а не сближает двух.
+- **Gargoyle** — 1/4, а не 0/5, **Sherlock** — 2/2, а не 2/3.
+- **Bass Reeves** повышает стоимость только заклинаний противника.
+- **Buffalo Bill** стоит 5 маны и имеет 4/5, а не 3/2 за 3 маны, и всегда наносит барьеру 1 урон.
+- **Moriarty** учитывает любую переместившуюся карту, а не только персонажей.
+- **Li'l Billy Goat Gruff** входит в колоду Cinderella: новых карт 22, а не 21.
+
+## Когда он выйдет {#kogda}
+
+apix из команды Koin Games опубликовал патч-ноуты тремя сообщениями в официальном Discord Origins TCG **12 декабря 2026 года в 02:20 по московскому времени** (11 декабря, 23:20 UTC). «The plan is to drop these on Wednesday Dec 16», говорится в посте: значит, патч запланирован на **среду, 16 декабря**, а до тех пор игра остаётся на [0.9](/ru/news/patch-notes-0-9). В патч-ноутах 0.9 называлось 15 декабря. Поста apix в канале больше нет, а в исправленном сказано только «coming next week», то есть на следующей неделе: 16 декабря остаётся единственной датой, которую назвала Koin.
 
 ## Колода Phantom of the Opera: 10 карт {#phantom}
 
@@ -24,18 +36,18 @@ apix из команды Koin Games опубликовал патч-ноуты �
 
 | Карта | Мана | ⚔️/❤️ | Текст |
 | --- | --- | --- | --- |
-| Phantom of the Opera | 4 | 1/7 | При раскрытии: ВСЕ персонажи перемещаются на одну ячейку ближе ко мне. Когда союзник перемещается, получаю Смертельное касание в этом раунде, а когда перемещается враг, получаю Первый удар в этом раунде. |
-| Phantom's Mask | 1 | заклинание | Выберите ЛЮБЫХ двух персонажей. Перемещает обоих на одну ячейку навстречу друг другу. |
-| [Gargoyle](/ru/cards/gargoyle) | 2 | 0/5 | Перемещение. Когда сюда входит другой персонаж, наношу ему 1 урон. |
+| Phantom of the Opera | 4 | 1/7 | Смертельное касание. Когда переживаю урон, перемещаюсь на одну ячейку вправо. |
+| Phantom's Mask | 1 | заклинание | Перемещает ЛЮБОГО персонажа в случайную ячейку. |
+| [Gargoyle](/ru/cards/gargoyle) | 2 | 1/4 | Перемещение. Когда сюда входит другой персонаж, наношу ему 1 урон. |
 | [Balor](/ru/cards/balor) | 4 | 3/6 | Когда враг перемещается, наносит ему урон, равный моей ⚔️. |
 | Blue Knight | 5 | 4/4 | Перед боем, если вы здесь проигрываете, получаю +2⚔️/+2❤️. |
-| [Moriarty](/ru/cards/moriarty) | 3 | 2/2 | Перед боем, если в этом раунде перемещался ЛЮБОЙ персонаж, получаю +2⚔️/+2❤️. |
-| [Sherlock](/ru/cards/sherlock) | 4 | 2/3 | При раскрытии: Если в этом раунде здесь был сыгран враг, возьмите 2 карты. Когда карта попадает в вашу руку, получаю +1⚔️/+1❤️. |
+| [Moriarty](/ru/cards/moriarty) | 3 | 2/2 | Перед боем, если в этом раунде перемещалась ЛЮБАЯ карта, получаю +2⚔️/+2❤️. |
+| [Sherlock](/ru/cards/sherlock) | 4 | 2/2 | При раскрытии: Если в этом раунде здесь был сыгран враг, возьмите 2 карты. Когда карта попадает в вашу руку, получаю +1⚔️/+1❤️. |
 | [Watson](/ru/cards/watson) | 3 | 3/3 | После боя, если в этом раунде здесь не был сыгран враг, возьмите карту. |
 | [Jabberwock](/ru/cards/jabberwock) | 6 | 8/8 | При раскрытии: Враги, сыгранные в этом раунде, перемещаются сюда. |
-| [Bass Reeves](/ru/cards/bass-reeves) | 4 | 4/4 | ВСЕ заклинания стоят на 2 больше. |
+| [Bass Reeves](/ru/cards/bass-reeves) | 4 | 4/4 | Заклинания вашего противника стоят на 2 больше. |
 
-## Колода Cinderella: 11 карт {#cinderella}
+## Колода Cinderella: 12 карт {#cinderella}
 
 Вторая колода возвращает персонажей в руку и получает за это выгоду. Cinderella — тоже легендарная карта: «Начало партии: Добавляет Glass Slipper в вашу руку».
 
@@ -44,23 +56,19 @@ apix из команды Koin Games опубликовал патч-ноуты �
 | [Cinderella](/ru/cards/cinderella) | 3 | 2/2 | При раскрытии: Добавляет Glass Slipper в вашу руку. Имею +1⚔️/+1❤️ за каждого персонажа, возвращённого из игры в руку в этой партии. |
 | [Glass Slipper](/ru/cards/glass-slipper) | 1 | заклинание | Возвращает союзника и врага напротив него в руки их владельцев. |
 | [El Charro Negro](/ru/cards/el-charro-negro) | 5 | 5/3 | При раскрытии: Вы получаете +2 маны навсегда. При смерти: Вы получаете -2 маны навсегда. |
+| [Li'l Billy Goat Gruff](/ru/cards/lil-billy-goat-gruff) | 3 | 4/1 | Враги с Защитником не могут наносить мне урон. При раскрытии: Добавляет Billy Goat Gruff [6⚔️/2❤️] в вашу руку. |
 | [Queen Guinevere](/ru/cards/queen-guinevere) | 5 | 2/3 | При раскрытии: Даёт всем вашим барьерам Щит. |
 | [Prince Charming](/ru/cards/prince-charming) | 3 | 3/1 | При раскрытии: Убирает способности у ЛЮБОГО другого персонажа. |
 | [Tigger](/ru/cards/tigger) | 3 | 1/3 | После боя возвращаюсь в вашу руку и удваиваю свою ⚔️. |
-| [Little Miss Muffet](/ru/cards/little-miss-muffet) | 2 | 1/4 | Когда союзник возвращается в вашу руку, призывает Itsy Bitsy Spider в его ячейку. |
+| [Little Miss Muffet](/ru/cards/little-miss-muffet) | 2 | 1/4 | Когда союзник возвращается в вашу руку, призывает Itsy Bitsy Spider [1⚔️/1❤️] в его ячейку. |
 | [Barry](/ru/cards/barry) | 3 | 2/3 | Когда ЛЮБОЙ другой персонаж здесь переживает урон, возвращает его в руку владельца. |
 | [Butch Cassidy](/ru/cards/butch-cassidy) | 3 | 4/4 | Когда вы играете союзника здесь, возвращаюсь в вашу руку. |
-| [Buffalo Bill](/ru/cards/buffalo-bill) | 3 | 3/2 | Меткий выстрел 1. Когда вы играете союзника, наношу барьеру противника там урон, равный моему Меткому выстрелу. |
+| [Buffalo Bill](/ru/cards/buffalo-bill) | 5 | 4/5 | Меткий выстрел 1. Когда вы играете союзника, наношу 1 урон барьеру противника там. |
 | [Pied Piper](/ru/cards/pied-piper) | 5 | 2/2 | При раскрытии: Призывает сюда случайного персонажа из колоды противника, но на вашей стороне. |
 
 ## Какие карты мы уже знали {#vozvrashchenie}
 
-18 из 21 карты уже были в нашей [базе карт](/ru/cards) среди тех, которых нет в игре. Впервые мы видим Phantom of the Opera, Phantom's Mask и Blue Knight. По сравнению с последней версией в нашем архиве четыре карты возвращаются другими:
-
-- **Gargoyle** становится 0/5 вместо 1/4.
-- **Sherlock** становится 2/3 вместо 2/2.
-- **Bass Reeves** теперь повышает стоимость всех заклинаний, включая ваши. Раньше он действовал только на заклинания противника.
-- **Buffalo Bill** стоит 3 маны и становится 3/2 вместо 4/5 за 5 маны, а его урон барьеру зависит от Меткого выстрела, а не всегда равен 1.
+19 из 22 карт уже были в нашей [базе карт](/ru/cards) среди тех, которых нет в игре. Впервые мы видим Phantom of the Opera, Phantom's Mask и Blue Knight. В исправленном списке Koin мана, характеристики и эффекты этих 19 карт совпадают с последней версией в нашем архиве.
 
 ## Все изменения баланса {#izmeneniya}
 
@@ -112,7 +120,7 @@ apix из команды Koin Games опубликовал патч-ноуты �
 ## На OriginsMeta {#originsmeta}
 
 - [База карт](/ru/cards), [конструктор колод](/ru/deck-builder) и [MetaShifting](/ru/metashifting) сохраняют значения 0.9, пока патч не вышел.
-- 18 знакомых нам карт уже можно попробовать в [Theory craft](/ru/theory-craft) с последними известными нам значениями: обратите внимание на четыре карты, которые изменились.
+- 19 знакомых нам карт уже можно попробовать в [Theory craft](/ru/theory-craft): их значения совпадают с исправленным списком Koin.
 
 ## Чего мы пока не знаем {#chego-my-poka-ne-znaem}
 
@@ -120,11 +128,12 @@ apix из команды Koin Games опубликовал патч-ноуты �
 - Действует ли скидка на Twister Toss и Merlin's Prophecy только на копию от легендарной силы, как уже происходит с King Arthur, или и на копии в колоде.
 - Редкость и мировоззрение Phantom of the Opera, Phantom's Mask и Blue Knight.
 
-Источники: пост apix «Patch notes for the next update» в официальном Discord Origins TCG, #game-announcements (11 декабря 2026 года, 23:20 UTC), а о турнире — [пост Koin в Steam о Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). Когда вышла эта статья, патч-ноутов в Steam ещё не было.`,
+Источники: в официальном Discord Origins TCG, #game-announcements, посты Sylvermyst с изменениями баланса и исправленным списком новых карт (12 декабря 2026 года, 01:12 и 02:47 UTC) и удалённый позже пост apix «Patch notes for the next update» (11 декабря, 23:20 UTC); о турнире — [пост Koin в Steam о Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). Когда вышла эта статья, патч-ноутов в Steam ещё не было.`,
     highlights: [
+      { label: "Исправлено 12 декабря", text: "Koin исправила список новых карт: что изменилось", anchor: "ispravlenie" },
       { label: "Когда", text: "в среду, 16 декабря, по планам Koin", anchor: "kogda" },
       { label: "Phantom of the Opera", text: "новая легендарная карта и девять карт вокруг перемещений", anchor: "phantom" },
-      { label: "Cinderella", text: "легендарная карта и десять карт, которые возвращают персонажей в руку", anchor: "cinderella" },
+      { label: "Cinderella", text: "легендарная карта и одиннадцать карт вокруг возврата персонажей в руку", anchor: "cinderella" },
       { label: "Меняются 19 карт", text: "полная таблица: до и после", anchor: "izmeneniya" },
       { label: "Слабее", text: "Roo 2/3, Obliterate 9 урона, Paul Bunyan за 8 маны, Ali Baba 2/2", anchor: "nerfy" },
       { label: "Сильнее", text: "Sandman 1/3, Dr. Frank с Возрождением, силы Dorothy и Merlin дешевле", anchor: "baffy" },
@@ -132,7 +141,7 @@ apix из команды Koin Games опубликовал патч-ноуты �
     ],
     faq: [
       { q: "Когда выйдет следующий патч Origins TCG?", a: "Koin Games планирует выпустить его в среду, 16 декабря 2026 года, за день до первой квалификации Christmas Clash. Время не объявлено." },
-      { q: "Какие новые карты появятся в Origins TCG 16 декабря?", a: "21 карта в двух колодах. В колоде Phantom of the Opera: Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock и Bass Reeves. В колоде Cinderella: Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill и Pied Piper." },
+      { q: "Какие новые карты появятся в Origins TCG 16 декабря?", a: "22 карты в двух колодах. В колоде Phantom of the Opera: Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock и Bass Reeves. В колоде Cinderella: Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill, Pied Piper и Li'l Billy Goat Gruff." },
       { q: "Какие карты Origins TCG ослабнут 16 декабря?", a: "Roo становится 2/3 вместо 2/4, Obliterate наносит 9 урона вместо 10, Paul Bunyan стоит 8 маны вместо 7, а Ali Baba становится 2/2 вместо 2/3. Humpty теряет 2 Силы, но стоит 2 маны вместо 3." },
       { q: "Можно ли играть новыми картами на Christmas Clash?", a: "Да. Koin Games разрешает все карты игры, включая те, что выйдут с патчем 16 декабря. Квалификации пройдут 17 и 18 декабря 2026 года." },
     ],
