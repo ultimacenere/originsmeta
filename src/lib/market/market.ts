@@ -162,9 +162,14 @@ export function listingsUrl(source: MarketSource, hashName: string, start = 0): 
 export const LISTINGS_PAGE = 20;
 /**
  * Richieste di offerte per giro, tentativi compresi: circa metà delle volte Steam risponde "occupato" (eResult 10, visto il
- * 13/12/2026), quindi una pagina ne chiede in media due. Con 60 carte e circa 120 pagine ognuna si rilegge in quattro-cinque ore.
+ * 13/12/2026), quindi una pagina ne chiede in media due. Le carte sono circa 56, con 124 pagine: dal 13/12 sera si leggono
+ * prima quelle che il giro dei prezzi dice cambiate e, se il resto è recente, solo le 20 offerte meno care
+ * (`market_offers_queue`). Su Supabase 16 richieste, dal PC 10 (lì tutto sta in un giro di otto minuti).
  */
 export const GRADE_REQUESTS_PER_RUN = 10;
+export const GRADE_REQUESTS_SUPABASE = 16;
+/** Offerte salvate al massimo per carta, uguale al tetto dell'SQL. */
+export const OFFERS_MAX = 3000;
 /** Gradi dal più alto: S (premi dei tornei), 10E = Enhanced 10, poi 10, 9.5 … 1; "-" = offerta senza grado. Uguale all'SQL. */
 export const GRADE_RE = /^(S|10E|10|[1-9](\.5)?|-)$/;
 
@@ -200,17 +205,13 @@ export function parseListings(json: unknown): ListingsPage | null {
   return { currency: currency ?? "USD", total: Math.max(0, intOr(d.total_count, 0)), more: d.more === true, seen: d.listings.length, rows };
 }
 
-/** Di ogni grado il prezzo più basso e quante offerte: [grado, centesimi, quante]. La stessa offerta vista due volte conta una. */
-export function gradeSummary(rows: ListingsPage["rows"]): [string, number, number][] {
-  const seen = new Set<string>();
-  const by = new Map<string, [number, number]>();
-  for (const { id, grade, cents } of rows) {
-    if (seen.has(id) || grade === null) continue;
-    seen.add(id);
-    const g = by.get(grade);
-    by.set(grade, g ? [Math.min(g[0], cents), g[1] + 1] : [cents, 1]);
-  }
-  return [...by].map(([g, [min, n]]): [string, number, number] => [g, min, n]).sort((a, b) => gradeRank(b[0]) - gradeRank(a[0]));
+/** Le offerte come le vuole market_ingest_offers: [id, grado, centesimi], dalla meno cara; grado "?" se non lo sappiamo leggere. */
+export function offerRows(rows: ListingsPage["rows"]): [string, string, number][] {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  return [...byId.values()]
+    .sort((x, y) => x.cents - y.cents)
+    .slice(0, OFFERS_MAX)
+    .map((r) => [r.id, r.grade ?? "?", r.cents]);
 }
 
 /** Per ordinare i gradi: S sopra tutti, poi Enhanced 10, 10 … 1, in fondo le copie senza grado. */

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_RE, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, MARKET_SOURCES, gradeOf, gradeSummary, listingsUrl, parseListings } from "./market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_RE, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, MARKET_SOURCES, gradeOf, listingsUrl, offerRows, parseListings } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { attachGrades, gradeName, gradeRows, ticketGrades } from "./grades.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
@@ -30,11 +30,11 @@ describe("offerte di Steam", () => {
     assert.equal(gradeOf(html("Grade Boh")), null);
     assert.equal(gradeOf(html("Grade 11")), null);
   });
-  test("prezzo che paga chi compra, più basso per grado, offerta doppia contata una volta", () => {
-    const json = { data: { eResult: 1, more: true, total_count: 47, listings: [listing("1", "Grade 8", 54, 7), listing("2", "Grade 10", 261, 39), listing("3", "Grade 8", 60, 8), listing("4", null, 10, 2)] } };
+  test("prezzo che paga chi compra, dalla meno cara, offerta doppia contata una volta, grado illeggibile \"?\"", () => {
+    const json = { data: { eResult: 1, more: true, total_count: 47, listings: [listing("1", "Grade 8", 54, 7), listing("2", "Grade 10", 261, 39), listing("3", "Grade Boh", 60, 8), listing("4", null, 10, 2)] } };
     const p = parseListings(json)!;
     assert.deepEqual([p.currency, p.total, p.more, p.seen], ["EUR", 47, true, 4]);
-    assert.deepEqual(gradeSummary([...p.rows, p.rows[0]]), [["10", 300, 1], ["8", 61, 2], ["-", 12, 1]]);
+    assert.deepEqual(offerRows([...p.rows, p.rows[0]]), [["4", "-", 12], ["1", "8", 61], ["3", "?", 68], ["2", "10", 300]]);
   });
   test("Steam occupato, valute miste o sconosciute, forma diversa: null", () => {
     assert.equal(parseListings({ data: { eResult: 10, listings: [], total_count: 0 } }), null);

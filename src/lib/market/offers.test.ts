@@ -1,0 +1,91 @@
+/**
+ * Tutti gli annunci del Mercato insieme (13/12/2026): `node --test src/lib/market/offers.test.ts` (in `npm test`). Righe del
+ * database, annunci di adesso ricavati dal giro dei prezzi, ordine e riepilogo, testi nelle otto lingue, blocco SQL.
+ */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { describe, test } from "node:test";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { OFFERS_MAX } from "./market.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerStats, sortOffers } from "./offers.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
+import { marketOfferLabels } from "../marketOfferLabels.ts";
+
+const AT = "2026-12-13T20:00:00+00:00";
+const T = Date.parse(AT);
+const it = (hash_name: string, price: number | null, listings = price === null ? 0 : 5) => ({ hash_name, price, listings });
+
+describe("righe del database", () => {
+  test("carte: grado, data in millisecondi; senza grado o illeggibile = null; sporche e mai lette fuori", () => {
+    const m = gradedOffers([{ hash_name: "a", read_at: AT, offers: [["1", "10E", 900, 1_797_000_000], ["2", "-", 50, null], ["3", "?", 60, null], ["4", "8", "x", null], null] }, { hash_name: "b", read_at: AT, offers: null }, null]);
+    assert.deepEqual([...m.keys()], ["a"]);
+    assert.deepEqual(m.get("a"), {
+      at: T,
+      offers: [
+        { grade: "10E", cents: 900, n: 1, seen: 1_797_000_000_000 },
+        { grade: null, cents: 50, n: 1, seen: null },
+        { grade: null, cents: 60, n: 1, seen: null },
+      ],
+    });
+    assert.equal(gradedOffers("x").size, 0);
+  });
+  test("altri oggetti: una riga per prezzo, prezzi uguali uniti", () => {
+    assert.deepEqual(bookOffers([{ hash_name: "e", book_at: AT, sells: [[8, 2], [8, 1], [9, 4], [0, 1]] }]).get("e")?.offers.map((o) => [o.cents, o.n]), [[8, 3], [9, 4]]);
+  });
+});
+
+describe("annunci di adesso", () => {
+  const graded = gradedOffers([{ hash_name: "a", read_at: AT, offers: [["1", "8", 100, null], ["2", "9", 200, null]] }]);
+  const book = bookOffers([{ hash_name: "e", book_at: AT, sells: [[10, 3]] }, { hash_name: "a", book_at: AT, sells: [[1, 1]] }]);
+  const live = (items: ReturnType<typeof it>[], at: number | null = T + 600_000) => liveOffers(items, graded, book, at).map((o) => [o.hash, o.grade, o.cents, o.n, o.seen]);
+  test("prezzo uguale, con il margine del cambio: restano come letti, le carte con il grado", () => {
+    assert.deepEqual(live([it("a", 102), it("e", 10)]), [["a", "8", 100, 1, null], ["a", "9", 200, 1, null], ["e", null, 10, 3, null]]);
+  });
+  test("prezzo salito: quello più basso è stato venduto", () => assert.deepEqual(live([it("a", 200)]), [["a", "9", 200, 1, null]]));
+  test("prezzo sceso: in testa quello nuovo, con l'ora del giro", () => assert.deepEqual(live([it("a", 60)])[0], ["a", null, 60, 1, T + 600_000]));
+  test("prezzo fra due annunci letti: via il primo, dentro il nuovo", () => assert.deepEqual(live([it("a", 150)]), [["a", null, 150, 1, T + 600_000], ["a", "9", 200, 1, null]]));
+  test("annunci letti dopo il giro dei prezzi: valgono loro", () => assert.equal(live([it("a", 60)], T - 1)[0][2], 100));
+  test("senza offerte niente righe; mai letto: solo il prezzo più basso, senza data", () => assert.deepEqual(live([it("a", null), it("z", 7)]), [["z", null, 7, 1, null]]));
+});
+
+describe("ordine e riepilogo", () => {
+  const rows = [{ title: "Bea", cents: 30, seen: null, n: 1 }, { title: "Ada", cents: 50, seen: 2, n: 1 }, { title: "Cid", cents: 10, seen: null, n: 4 }, { title: "Ada", cents: 20, seen: 9, n: 1 }];
+  const by = (s: (typeof OFFER_SORTS)[number]) => sortOffers(rows, s, "it").map((r) => r.cents);
+  test("più recenti prima, poi dal meno caro", () => assert.deepEqual(by("new"), [20, 50, 10, 30]));
+  test("prezzo e nome", () => assert.deepEqual([by("low"), by("high"), by("name")], [[10, 20, 30, 50], [50, 30, 20, 10], [20, 50, 30, 10]]));
+  test("il prezzo di mezzo conta i pezzi", () => {
+    assert.deepEqual(offerStats(rows), { n: 7, low: 10, median: 10 });
+    assert.deepEqual(offerStats([]), { n: 0, low: null, median: null });
+  });
+});
+
+describe("testi e SQL", () => {
+  const flat = (o: unknown, p = ""): [string, string][] => (typeof o === "string" ? [[p, o]] : Object.entries(o as object).flatMap(([k, v]) => flat(v, `${p}.${k}`)));
+  const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+  test("otto lingue con le stesse chiavi, gli stessi segnaposto e le misure per Google", () => {
+    assert.deepEqual(Object.keys(marketOfferLabels).sort(), ["de", "en", "es", "fr", "it", "pt", "ru", "zh-cn"]);
+    const en = flat(marketOfferLabels.en);
+    for (const [locale, l] of Object.entries(marketOfferLabels)) {
+      assert.deepEqual(flat(l).map(([k, v]) => [k, ph(v)]), en.map(([k, v]) => [k, ph(v)]), locale);
+      assert.ok(l.meta.title.includes("Origins TCG") && l.meta.title.length <= 60, locale);
+      assert.ok(l.meta.description.length >= 120 && l.meta.description.length <= 158, `${locale} ${l.meta.description.length}`);
+    }
+    const fr = flat(marketOfferLabels.fr).map(([, v]) => v).join("\n");
+    assert.doesNotMatch(fr, / [:;?!]/);
+    assert.doesNotMatch(fr, /[A-Za-zÀ-ÿ)}][:;?!]/);
+  });
+  test("blocco ANNUNCI: una volta, dopo i prezzi per grado, scrive solo la funzione con il segreto, stesso tetto del codice", () => {
+    const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8");
+    const title = "-- ===== 13/12/2026: ANNUNCI DEL MERCATO =====";
+    assert.equal(sql.split(title).length, 2);
+    assert.ok(sql.indexOf(title) > sql.indexOf("-- ===== 13/12/2026: PREZZI PER GRADO DEL MERCATO ====="));
+    const rest = sql.slice(sql.indexOf(title));
+    const next = rest.indexOf("\n-- ===== ", 10);
+    const block = next < 0 ? rest : rest.slice(0, next);
+    assert.ok(block.includes(`jsonb_array_length(v_it -> 'offers') > ${OFFERS_MAX}`));
+    assert.match(block, /if not public\.notify_key_ok\(p_key\) then raise exception 'forbidden'/);
+    assert.doesNotMatch(block, /grant (insert|update|delete|all)/i);
+    assert.equal(block.split("security definer").length, 2);
+  });
+});

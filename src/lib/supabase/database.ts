@@ -179,7 +179,7 @@ export type MarketDepthRow = {
   tried_at: string;
 };
 /** Prezzo più basso per grado (blocco PREZZI PER GRADO DEL MERCATO, 13/12/2026): grades = [[grado, centesimi, offerte], …]. */
-export type MarketGradesRow = { source: string; hash_name: string; grades: unknown; total: number; read: number; read_at: string | null; tried_at: string };
+export type MarketGradesRow = { source: string; hash_name: string; grades: unknown; total: number; read: number; read_at: string | null; tried_at: string; /** [[id, grado, centesimi, secondi|null], …] (blocco ANNUNCI DEL MERCATO) */ offers: unknown; full_at: string | null };
 /** Avvisi di prezzo del Mercato (blocco AVVISI DI PREZZO, 09/12/2026): ognuno legge e scrive solo i suoi. */
 export type MarketAlertRow = {
   id: number;

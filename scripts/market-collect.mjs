@@ -13,7 +13,7 @@
 // fino alla fine del tempo e, se Origins non avanza, esce con 1: il lavoro diventa rosso e GitHub avvisa per email.
 // Dopo i prezzi, solo dal PC (13/12/2026): vendite e libro degli ordini di pochi oggetti di Origins, i meno aggiornati per
 // primi, una richiesta ogni 11,5 secondi e stop al primo 429 (Steam blocca l'indirizzo, e con lui i prezzi).
-// Per ultimi i prezzi per grado delle carte da collezione: poche pagine di offerte a giro, oltre il tempo di --budget (circa
+// Per ultime le offerte una per una delle carte da collezione, con il loro grado: poche pagine a giro, oltre il tempo di --budget (circa
 // due minuti in più, dentro gli 8 minuti del PC).
 // Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
 // Dal 25/11/2026 Steam risponde 429 anche ai server di GitHub: ogni 10 minuti parte anche dal PC di Pierluigi
@@ -21,18 +21,18 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, gradeSummary, listingsUrl, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const RETRY_429_MS = 45_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Un giro del raccoglitore. `parts`: "prices" (prezzi e offerte di tutte le fonti), "depth" (vendite e ordini), "grades"
- * (prezzi per grado). Vendite e gradi partono solo se i prezzi dello stesso giro sono andati bene; chiesti da soli partono
+ * (offerte una per una, con i prezzi per grado). Vendite e gradi partono solo se i prezzi dello stesso giro sono andati bene; chiesti da soli partono
  * comunque. Non esce e non legge file: lo usano lo script qui sotto e la funzione di Supabase.
- * @param {{ secret: string, supabaseUrl: string, supabaseKey: string, cardRefs: { slug: string, name: string }[], budgetMs: number, backup?: boolean, parts?: string[] }} options
+ * @param {{ secret: string, supabaseUrl: string, supabaseKey: string, cardRefs: { slug: string, name: string }[], budgetMs: number, backup?: boolean, parts?: string[], gradeRequests?: number }} options
  */
-export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, budgetMs, backup = false, parts = ["prices", "depth", "grades"] }) {
+export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, budgetMs, backup = false, parts = ["prices", "depth", "grades"], gradeRequests = GRADE_REQUESTS_PER_RUN }) {
   const headers = { apikey: supabaseKey, authorization: `Bearer ${supabaseKey}`, "content-type": "application/json" };
 
   async function rest(pathAndQuery, init = {}) {
@@ -184,46 +184,42 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
     return !stopped;
   }
 
-  /** Una lettura completa della carta fatta da meno di un giorno: meglio quella di una nuova fermata a metà. */
-  async function hasFullGrades(source, hashName) {
-    const r = await rest(`market_grades?select=total,read,read_at&source=eq.${source.id}&hash_name=eq.${encodeURIComponent(hashName)}`);
-    const old = r.ok ? r.body?.[0] : null;
-    return Boolean(old?.read_at && old.read >= old.total && Date.now() - Date.parse(old.read_at) < 86_400_000);
-  }
-
   /**
-   * Prezzi per grado (13/12/2026): tutte le pagine di offerte di una carta, poi il più basso di ogni grado. Steam risponde
-   * spesso "occupato" (eResult 10): si richiede la stessa pagina finché ci sono richieste. Una carta fermata a metà si salva
-   * con le sole offerte meno care (la pagina lo dice), a meno che ce ne sia una completa di oggi.
+   * Le offerte una per una (13/12/2026), da cui il database ricava i prezzi per grado: tutte le pagine di una carta, o solo la
+   * prima se il resto l'abbiamo letto da poco (`quick`). Steam risponde spesso "occupato" (eResult 10): si richiede la stessa
+   * pagina finché ci sono richieste. Una carta fermata a metà si salva con le sole offerte lette: il database tiene le altre.
    */
-  async function gradesPass() {
+  async function offersPass() {
     const source = MARKET_SOURCES.origins;
-    const queue = await rest("rpc/market_grades_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: GRADE_REQUESTS_PER_RUN }) });
+    const queue = await rest("rpc/market_offers_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: gradeRequests }) });
     if (!queue.ok) {
-      console.warn(queue.status === 404 ? "[gradi] funzioni non ancora nel database: salto" : `[gradi] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
+      console.warn(queue.status === 404 ? "[offerte] funzioni non ancora nel database: salto" : `[offerte] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
       return;
     }
-    let left = GRADE_REQUESTS_PER_RUN;
+    let left = gradeRequests;
     let saved = 0;
+    let quickOnes = 0;
     let busy = 0;
     let first = true;
-    for (const { hash_name, listings } of queue.body ?? []) {
-      if (left <= 0) break;
+    let stopped = false;
+    for (const { hash_name, listings, quick } of queue.body ?? []) {
+      if (left <= 0 || stopped) break;
       // una carta si legge tutta nello stesso giro, due richieste a pagina in media: se non ci sta, prima una più corta
-      if (!first && Math.ceil(listings / LISTINGS_PAGE) * 2 > left) continue;
+      if (!first && (quick ? 1 : Math.ceil(listings / LISTINGS_PAGE)) * 2 > left) continue;
       first = false;
       const rows = [];
       let start = 0;
       let total = 0;
       let currency = null;
       let complete = false;
-      while (left > 0 && !complete) {
+      let enough = false;
+      while (left > 0 && !complete && !enough) {
         await sleep(DEPTH_GAP_MS);
         left -= 1;
         const json = await steamJson(listingsUrl(source, hash_name, start));
         if (json === "stop") {
-          console.log(`[gradi] ${saved} carte lette, fermato da Steam (429)`);
-          return;
+          stopped = true;
+          break;
         }
         const page = parseListings(json);
         if (!page) {
@@ -238,26 +234,31 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
         total = page.total;
         start += page.seen;
         complete = !page.more || page.seen === 0;
+        enough = quick;
       }
+      // fermato prima di leggere qualcosa: la carta resta in testa alla coda
+      if (stopped && !rows.length) break;
       const unknown = rows.filter((r) => r.grade === null).length;
-      if (unknown) console.warn(`[gradi] ${hash_name}: ${unknown} offerte con un grado che non so leggere`);
-      const ok = complete || (rows.length > 0 && !(await hasFullGrades(source, hash_name)));
-      const read = complete ? total : Math.min(total, new Set(rows.map((r) => r.id)).size);
-      const item = { hash_name, currency: currency ?? "USD", total, read, grades: ok ? gradeSummary(rows) : null };
-      const r = await rest("rpc/market_ingest_grades", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
+      if (unknown) console.warn(`[offerte] ${hash_name}: ${unknown} con un grado che non so leggere`);
+      const read = complete || rows.length > 0;
+      const item = { hash_name, currency: currency ?? "USD", total, complete, offers: read ? offerRows(rows) : null };
+      const r = await rest("rpc/market_ingest_offers", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
       if (!r.ok) {
-        console.warn(`[gradi] market_ingest_grades: ${r.status} ${JSON.stringify(r.body)}`);
+        console.warn(`[offerte] market_ingest_offers: ${r.status} ${JSON.stringify(r.body)}`);
         break;
       }
-      if (ok) saved += Number(r.body) || 0;
+      if (read) {
+        saved += Number(r.body) || 0;
+        if (!complete && quick) quickOnes += 1;
+      }
     }
-    console.log(`[gradi] ${saved} carte lette${busy ? `, Steam occupato ${busy} volte` : ""}`);
+    console.log(`[offerte] ${saved} carte lette${quickOnes ? ` (${quickOnes} solo la prima pagina)` : ""}${busy ? `, Steam occupato ${busy} volte` : ""}${stopped ? ", fermato da Steam (429)" : ""}`);
   }
   if (!backup && !rateLimited && !failed && (originsPages > 0 || !parts.includes("prices"))) {
     try {
-      if (!parts.includes("depth") || (await depthPass())) if (parts.includes("grades")) await gradesPass();
+      if (!parts.includes("depth") || (await depthPass())) if (parts.includes("grades")) await offersPass();
     } catch (error) {
-      console.warn(`[vendite e gradi] ${error instanceof Error ? error.message : error}`);
+      console.warn(`[vendite e offerte] ${error instanceof Error ? error.message : error}`);
     }
   }
   return { failed, rateLimited, originsPages };

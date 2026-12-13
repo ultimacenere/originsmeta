@@ -12952,3 +12952,134 @@ begin
 end $$;
 revoke all on function public.market_ingest_grades(text, text, jsonb, numeric) from public;
 grant execute on function public.market_ingest_grades(text, text, jsonb, numeric) to anon, authenticated;
+
+-- ===== 13/12/2026: ANNUNCI DEL MERCATO =====
+-- =====================================================================================================
+-- 13/12/2026 — TUTTI GLI ANNUNCI INSIEME (MagicOfHands su Discord: dall'altro sito si vede tutto in una schermata e si
+--   aggiorna in fretta, che è quello che serve a chi cerca l'offerta più bassa). Le offerte delle carte si leggevano già una
+--   per una per i prezzi per grado, ma si teneva solo il riassunto: ora restano, e i prezzi per grado si ricavano da lì.
+--   market_grades.offers   [[id, grado, centesimi di dollaro, vista], …] dalla meno cara; "vista" = secondi della prima volta
+--                          che l'abbiamo trovata (Steam non dice quando è stata messa), null se c'era già prima di noi
+--   market_grades.full_at  ultima lettura di tutte le pagine
+--   market_offers_queue    le carte da leggere: prima quelle che il giro dei prezzi dice cambiate. `quick` = basta la prima
+--                          pagina (le 20 meno care), perché il resto l'abbiamo letto da meno di sei ore e i conti tornano
+--   market_ingest_offers   salva una lettura, anche solo delle prime pagine: il resto resta quello di prima
+--   market_depth_queue     come prima, ma i pezzi cambiati passano avanti di due ore
+--   Le funzioni di prima (market_grades_queue, market_ingest_grades) restano per il raccoglitore vecchio. Idempotente.
+-- =====================================================================================================
+
+alter table public.market_grades add column if not exists offers jsonb;
+alter table public.market_grades add column if not exists full_at timestamptz;
+
+-- Cambiata = numero di offerte o prezzo più basso diversi dall'ultima lettura (3% di margine: Steam converte col suo cambio,
+-- noi con quello della BCE), o una lettura rimasta a metà.
+create or replace function public.market_offers_queue(p_source text, p_limit integer)
+returns table (hash_name text, listings integer, quick boolean) language sql stable security invoker set search_path = public, pg_temp as $$
+  select q.hash_name, q.listings, q.known from (
+    select i.hash_name, i.listings, g.tried_at,
+           coalesce(g.offers is not null and g.read = g.total and g.full_at > now() - interval '6 hours', false) as known,
+           coalesce(g.total <> i.listings or g.read <> g.total or abs(i.price - (g.offers -> 0 ->> 2)::integer) > greatest(2, i.price * 0.03), true) as changed
+      from market_items i
+      left join market_grades g on g.source = i.source and g.hash_name = i.hash_name
+     where i.source = p_source and i.listings > 0 and right(i.hash_name, 7) = '_unique') q
+   where q.changed or not q.known
+   order by q.tried_at - case when q.changed then interval '3 hours' else interval '0' end asc nulls first, q.hash_name
+   limit least(greatest(coalesce(p_limit, 0), 0), 50);
+$$;
+revoke all on function public.market_offers_queue(text, integer) from public;
+grant execute on function public.market_offers_queue(text, integer) to anon, authenticated;
+
+create or replace function public.market_depth_queue(p_source text, p_limit integer)
+returns table (hash_name text) language sql stable security invoker set search_path = public, pg_temp as $$
+  select i.hash_name from market_items i
+    left join market_depth d on d.source = i.source and d.hash_name = i.hash_name
+   where i.source = p_source and i.last_seen > now() - interval '30 days'
+   order by d.tried_at - case when i.listings <> d.sell_orders or abs(i.price - (d.sells -> 0 ->> 0)::integer) > greatest(2, i.price * 0.03)
+                              then interval '2 hours' else interval '0' end asc nulls first, i.hash_name
+   limit least(greatest(coalesce(p_limit, 0), 0), 50);
+$$;
+revoke all on function public.market_depth_queue(text, integer) from public;
+grant execute on function public.market_depth_queue(text, integer) to anon, authenticated;
+
+-- Salva poche carte (al massimo 20): {hash_name, currency, total, complete, offers}. offers = [[id, grado, centesimi], …]
+-- dalla meno cara, grado "?" se non lo sappiamo leggere; null = Steam non ha risposto, la carta torna in fondo alla coda. Con
+-- complete = false sono le prime pagine: delle offerte di prima restano solo quelle più care dell'ultima letta adesso.
+create or replace function public.market_ingest_offers(p_key text, p_source text, p_items jsonb, p_usd_per_eur numeric)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_it jsonb;
+  v_hash text;
+  v_cur text;
+  v_rate numeric;
+  v_old jsonb;
+  v_known boolean;
+  v_full boolean;
+  v_total integer;
+  v_top integer;
+  v_old_top integer;
+  v_offers jsonb;
+  v_grades jsonb;
+  v_now bigint := extract(epoch from now())::bigint;
+  v_saved integer := 0;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 20 then raise exception 'bad_items'; end if;
+
+  for v_it in select value from jsonb_array_elements(p_items) loop
+    begin
+      v_hash := v_it ->> 'hash_name';
+      v_cur := v_it ->> 'currency';
+      v_full := coalesce((v_it ->> 'complete')::boolean, false);
+      if not exists (select 1 from market_items m where m.source = p_source and m.hash_name = v_hash) then raise exception 'unknown_item'; end if;
+      insert into market_grades as g (source, hash_name, tried_at) values (p_source, v_hash, now())
+        on conflict (source, hash_name) do update set tried_at = now();
+      if jsonb_typeof(v_it -> 'offers') = 'array' and (v_full or jsonb_array_length(v_it -> 'offers') > 0) then
+        if v_cur is null or v_cur not in ('USD', 'EUR') then raise exception 'bad_currency'; end if;
+        v_rate := case when v_cur = 'USD' then 1 else coalesce(p_usd_per_eur, (select f.usd_per_eur from market_fx f order by f.day desc limit 1)) end;
+        if v_rate is null or v_rate not between 0.2 and 5 then raise exception 'bad_rate'; end if;
+        if jsonb_array_length(v_it -> 'offers') > 3000 or exists (
+          select 1 from jsonb_array_elements(v_it -> 'offers') as e(v)
+           where coalesce(e.v ->> 0, '') !~ '^[0-9]{1,20}$' or coalesce(e.v ->> 1, '') !~ '^(S|10E|10|[1-9](\.5)?|-|\?)$' or coalesce((e.v ->> 2)::bigint, 0) not between 1 and 100000000
+        ) then raise exception 'bad_offers'; end if;
+        v_total := greatest((v_it ->> 'total')::integer, 0);
+        -- le offerte di prima, e se le conoscevamo tutte (solo allora una mai vista è davvero nuova)
+        select g.offers, g.offers is not null and g.read >= g.total into v_old, v_known from market_grades g where g.source = p_source and g.hash_name = v_hash;
+        select max((e.v ->> 2)::integer) into v_old_top from jsonb_array_elements(coalesce(v_old, '[]'::jsonb)) as e(v);
+        select max(round((e.v ->> 2)::numeric * v_rate)::integer) into v_top from jsonb_array_elements(v_it -> 'offers') as e(v);
+
+        with fresh as (
+          select distinct on (e.v ->> 0) e.v ->> 0 as id, e.v ->> 1 as grade, round((e.v ->> 2)::numeric * v_rate)::integer as cents
+            from jsonb_array_elements(v_it -> 'offers') as e(v) order by e.v ->> 0
+        ), old as (
+          select e.v ->> 0 as id, e.v ->> 1 as grade, (e.v ->> 2)::integer as cents, (e.v ->> 3)::bigint as seen from jsonb_array_elements(coalesce(v_old, '[]'::jsonb)) as e(v)
+        ), merged as (
+          select f.id, f.grade, f.cents, case when o.id is not null then o.seen when v_known or f.cents <= v_old_top then v_now end as seen from fresh f left join old o on o.id = f.id
+          union all
+          select o.id, o.grade, o.cents, o.seen from old o where not v_full and o.cents >= v_top and not exists (select 1 from fresh f where f.id = o.id)
+        )
+        select coalesce(jsonb_agg(jsonb_build_array(m.id, m.grade, m.cents, m.seen) order by m.cents, m.id), '[]'::jsonb) into v_offers from merged m;
+
+        select coalesce(jsonb_agg(jsonb_build_array(q.grade, q.low, q.n) order by q.rank desc), '[]'::jsonb) into v_grades from (
+          select e.v ->> 1 as grade, min((e.v ->> 2)::integer) as low, count(*)::integer as n,
+                 case e.v ->> 1 when 'S' then 12 when '10E' then 11 when '-' then 0 else (e.v ->> 1)::numeric end as rank
+            from jsonb_array_elements(v_offers) as e(v) where e.v ->> 1 <> '?' group by e.v ->> 1) q;
+
+        update market_grades set offers = v_offers, grades = v_grades, total = v_total, read_at = now(),
+               read = case when v_full then v_total else jsonb_array_length(v_offers) end,
+               full_at = case when v_full then now() else full_at end
+         where source = p_source and hash_name = v_hash;
+        insert into market_grades_daily (source, hash_name, day, grades) values (p_source, v_hash, (now() at time zone 'utc')::date, v_grades)
+          on conflict (source, hash_name, day) do update set grades = excluded.grades;
+      end if;
+      v_saved := v_saved + 1;
+    exception when others then
+      insert into market_grades as g (source, hash_name, tried_at)
+        select m.source, m.hash_name, now() from market_items m where m.source = p_source and m.hash_name = v_hash
+        on conflict (source, hash_name) do update set tried_at = now();
+      raise warning 'market_ingest_offers: carta saltata (%): %', left(coalesce(v_hash, '?'), 80), sqlerrm;
+    end;
+  end loop;
+  return v_saved;
+end $$;
+revoke all on function public.market_ingest_offers(text, text, jsonb, numeric) from public;
+grant execute on function public.market_ingest_offers(text, text, jsonb, numeric) to anon, authenticated;

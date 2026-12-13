@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, marketRunRequest, readElsewhere } from "./market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_SUPABASE, marketRunRequest, readElsewhere } from "./market.ts";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -27,7 +27,10 @@ describe("letture senza PC", () => {
 
   test("ogni metà sta nei 400 secondi di Supabase e finisce prima che parta l'altra", () => {
     assert.ok(40 + (2 * DEPTH_ITEMS_PER_RUN * DEPTH_GAP_MS) / 1000 < 300);
-    assert.ok((GRADE_REQUESTS_PER_RUN * DEPTH_GAP_MS) / 1000 < 300);
+    // un secondo e mezzo a richiesta oltre alla pausa
+    assert.ok((GRADE_REQUESTS_SUPABASE * (DEPTH_GAP_MS + 1500)) / 1000 < 300);
+    // in tutto: 6 richieste per i prezzi, due a pezzo per vendite e ordini, poi le offerte, sei giri l'ora
+    assert.ok((6 + 2 * DEPTH_ITEMS_PER_RUN + GRADE_REQUESTS_SUPABASE) * 6 <= 230);
     const crons = JSON.parse(read("../../../vercel.json")).crons as { path: string; schedule: string }[];
     assert.equal(crons.find((c) => c.path === "/api/cron/market-run?part=prices")?.schedule, "8-58/10 * * * *");
     assert.equal(crons.find((c) => c.path === "/api/cron/market-run?part=grades")?.schedule, "3-53/10 * * * *");

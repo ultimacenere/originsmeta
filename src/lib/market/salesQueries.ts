@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { cache } from "react";
 import { supabasePublic } from "@/lib/supabase/public";
 import { gradeRows, type ItemGrades } from "./grades";
+import { bookOffers, gradedOffers, type ItemOffers } from "./offers";
 import { bookSide, depthRows, parseOverview, pointsFromRows, type BookSide, type DepthSummary, type SaleLine, type SalesOverview, type SalesPoint } from "./sales";
 
 /**
@@ -24,7 +25,7 @@ const SOURCE = "origins";
 const PAGE = 1000;
 const MISSING = new Set(["42P01", "42883", "PGRST202", "PGRST205"]);
 
-type Fixture = { grades?: unknown[]; board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
+type Fixture = { grades?: unknown[]; books?: unknown[]; board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
 function fixture(): Fixture | null {
   const path = process.env.MARKET_SALES_FIXTURE;
   return process.env.NODE_ENV === "development" && path ? (JSON.parse(readFileSync(path, "utf8")) as Fixture) : null;
@@ -76,6 +77,21 @@ export const loadGrades = cache(async (): Promise<ItemGrades[]> => {
     out.push(...rows);
     if (rows.length < PAGE) return gradeRows(out);
   }
+});
+
+/** Gli annunci letti, per la pagina /market/listings: quelli delle carte uno per uno (blocco ANNUNCI DEL MERCATO), gli altri dal libro degli ordini. */
+export const loadOfferReads = cache(async (): Promise<{ graded: Map<string, ItemOffers>; book: Map<string, ItemOffers> }> => {
+  const fx = fixture();
+  if (fx) return { graded: gradedOffers(fx.grades ?? []), book: bookOffers(fx.books ?? []) };
+  const db = supabasePublic();
+  if (!db) return { graded: new Map(), book: new Map() };
+  const [graded, book] = await Promise.all([
+    db.from("market_grades").select("hash_name, offers, read_at").eq("source", SOURCE).not("offers", "is", null).order("hash_name").limit(PAGE),
+    db.from("market_depth").select("hash_name, sells, book_at").eq("source", SOURCE).not("book_at", "is", null).order("hash_name").limit(PAGE),
+  ]);
+  // 42703: la colonna degli annunci non c'è ancora (migrazione da fare): anche le carte dal libro degli ordini, senza grado
+  const noColumn = graded.error?.code === "42703";
+  return { graded: gradedOffers(noColumn || missing(graded) ? [] : rowsOf(graded)), book: bookOffers(missing(book) ? [] : rowsOf(book)) };
 });
 
 /** Vendite e libro di un pezzo; null se non attive o se il pezzo non è ancora stato letto. */

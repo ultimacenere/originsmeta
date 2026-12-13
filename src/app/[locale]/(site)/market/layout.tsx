@@ -1,6 +1,7 @@
 import { href } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { marketAppLabels } from "@/lib/marketAppLabels";
+import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
 import { MarketAppBar } from "@/components/market/MarketAppBar";
 
@@ -14,7 +15,7 @@ export default async function MarketLayout({ children, params }: { children: Rea
   const l = marketAppLabels[locale];
   return (
     <>
-      <MarketAppBar labels={{ app: l.app, source: l.source }} board={href(locale, "/market")} demo={href(locale, "/market/demo")} alerts={href(locale, "/market/alerts")} sales={{ href: href(locale, "/market/sales"), label: marketSalesLabels[locale].nav }} />
+      <MarketAppBar labels={{ app: l.app, source: l.source }} board={href(locale, "/market")} demo={href(locale, "/market/demo")} alerts={href(locale, "/market/alerts")} sales={{ href: href(locale, "/market/sales"), label: marketSalesLabels[locale].nav }} listings={{ href: href(locale, "/market/listings"), label: marketOfferLabels[locale].nav }} />
       {children}
     </>
   );

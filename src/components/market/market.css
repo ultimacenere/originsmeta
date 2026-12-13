@@ -669,6 +669,54 @@ a.mkt-twin:focus-visible {
   font-size: 0.8rem;
 }
 
+/* ---------- tutti gli annunci (13/12/2026) ---------- */
+/* quattro sezioni in una riga anche a 375 px */
+@media (max-width: 479px) {
+  .mkt-tab { padding: 0.3rem 0.5rem; font-size: 0.8rem; }
+}
+.mkt-max {
+  width: 5.5rem;
+}
+@media (min-width: 768px) {
+  .mkt-strip.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mkt-offers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .mkt-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .mkt-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mkt-offers li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.2rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-felt-line);
+}
+.mkt-offer-price {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-mint);
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-offer-price:hover,
+.mkt-offer-price:focus-visible {
+  text-decoration: underline;
+}
+
 /* ---------- prezzi per grado (13/12/2026) ---------- */
 .mkt-grades {
   display: grid;

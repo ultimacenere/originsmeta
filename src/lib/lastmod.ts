@@ -90,6 +90,7 @@ export const PAGE_UPDATED = {
   "/twitch": "2026-11-12", // 12/11: nascita della pagina: Tracker più estensione Twitch in una schermata, il passo zero sul sito (accesso e richiesta del ruolo Creator), sette passi e i contatti
   "/for-creators": "2026-11-12", // 12/11: sotto i tasti della testata la riga verso /twitch (Tracker ed estensione in una schermata); 10/11: sezioni e guide degli strumenti a tendina (ac32960); 30/10: nascita della pagina per i creator (strumenti con le guide passo passo, media kit, ruolo Creator)
   "/market": "2026-12-13", // 13/12: pezzi in gruppi per tipo, totali di vendite e ordini, prezzi per grado; nasce la sua sitemap
+  "/market/listings": "2026-12-13", // 13/12: nascita della pagina con tutti gli annunci
   "/market/sales": "2026-12-13", // 13/12: nascita della pagina delle vendite
   "/market/[slug]": "2026-12-13", // 13/12: vendite, ordini e prezzi per grado; title e description sul prezzo, indicizzabile da 10 vendite
 } as const satisfies Record<string, Day>;

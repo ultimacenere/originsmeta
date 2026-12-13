@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import { href, type Locale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/page";
+import { dropHreflang } from "@/lib/community/deckQuality";
+import { marketEntries } from "@/lib/market/entries";
+import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl } from "@/lib/market/market";
+import { liveOffers } from "@/lib/market/offers";
+import { loadMarketBoard } from "@/lib/market/queries";
+import { loadOfferReads } from "@/lib/market/salesQueries";
+import { marketGradeLabels } from "@/lib/marketGradeLabels";
+import { marketGroupLabels } from "@/lib/marketGroupLabels";
+import { marketLabels } from "@/lib/marketLabels";
+import { marketOfferLabels } from "@/lib/marketOfferLabels";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
+import { PageNotes } from "@/components/PageNotes";
+import { OfferList, type OfferPiece, type OfferRow } from "./OfferList";
+import { ReadAgo } from "./ReadAgo";
+
+/**
+ * /market/listings: tutti gli annunci di Steam insieme (13/12/2026, richiesta di MagicOfHands), per chi compra e cerca
+ * l'offerta più bassa. Solo Origins. Le regole stanno in src/lib/market/offers.ts, l'elenco con i filtri in OfferList.tsx.
+ */
+
+export async function marketOffersMeta(locale: Locale): Promise<Metadata> {
+  const m = marketOfferLabels[locale].meta;
+  const indexable = Boolean((await loadMarketBoard("origins"))?.items.some((i) => i.price !== null));
+  const meta = pageMeta(locale, "/market/listings", m.title, m.description, undefined, { noindex: !indexable });
+  return indexable ? meta : dropHreflang(meta);
+}
+
+export async function MarketOffersPage({ locale }: { locale: Locale }) {
+  const L = marketOfferLabels[locale];
+  const l = marketLabels[locale];
+  const groups = marketGroupLabels[locale].names;
+  const [board, reads] = await Promise.all([loadMarketBoard("origins"), loadOfferReads()]);
+  const readAt = board?.status?.lastPageAt ?? null;
+  const offers = liveOffers(board?.items ?? [], reads.graded, reads.book, readAt ? Date.parse(readAt) : null);
+  // i pezzi una volta sola, gli annunci come righe corte che li indicano: sono migliaia
+  const pieces: OfferPiece[] = [];
+  const index = new Map<string, number>();
+  const listed = new Set(offers.map((o) => o.hash));
+  for (const e of marketEntries(board?.items ?? [], "origins", locale)) {
+    if (!listed.has(e.hash)) continue;
+    index.set(e.hash, pieces.length);
+    const group = e.group ?? "other";
+    pieces.push({
+      slug: e.slug,
+      title: e.title,
+      tags: e.tags,
+      type: CARD_GROUPS.includes(group) ? "cards" : group,
+      image: e.art ?? (e.icon ? iconUrl(e.icon, 200) : e.fallback),
+      steam: listingUrl(MARKET_SOURCES.origins, e.hash),
+      haystack: e.haystack,
+    });
+  }
+  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, o.grade, o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000)]);
+  const present = new Set(pieces.map((p) => p.type));
+  const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <JsonLd
+        data={[
+          breadcrumbs([
+            { name: "OriginsMeta", path: href(locale) },
+            { name: l.h1, path: href(locale, "/market") },
+            { name: L.h1, path: href(locale, "/market/listings") },
+          ]),
+        ]}
+      />
+      <h1 className="t-page">{L.h1}</h1>
+      {readAt && rows.length ? (
+        <p className="mt-3 text-sm text-pale-muted first-letter:uppercase">
+          {l.showcase.lastRead} <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
+        </p>
+      ) : null}
+      {rows.length ? (
+        <OfferList
+          pieces={pieces}
+          rows={rows}
+          types={types}
+          usdPerEur={board?.fx.length ? board.fx[board.fx.length - 1].usdPerEur : null}
+          locale={locale}
+          base={href(locale, "/market")}
+          labels={L}
+          grades={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
+          currencyLabel={l.currency.label}
+          utcLabel={l.status.utc}
+        />
+      ) : (
+        <p className="mt-4 max-w-3xl text-pale">{L.soon}</p>
+      )}
+      <PageNotes>
+        <section aria-labelledby="offers-notes" className="max-w-3xl">
+          <h2 id="offers-notes" className="t-section">
+            {l.notes.title}
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
+            {[...L.notes, l.notes.points[1]].map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </section>
+      </PageNotes>
+    </div>
+  );
+}
