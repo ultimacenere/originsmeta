@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { marketEntries } from "@/lib/market/entries";
+import { attachSales } from "@/lib/market/sales";
+import { loadDepthBoard } from "@/lib/market/salesQueries";
 import { parseFilters } from "@/lib/market/filters";
 import { API_LIMIT_DEFAULT, boardResponse, intParam } from "@/lib/market/api";
 import { apiCommon, apiError, apiHeaders, apiOptions, latestUsdPerEur, updatedAtOf } from "@/lib/market/apiServer";
@@ -24,7 +26,8 @@ export async function GET(request: NextRequest) {
   }
   if (!sources.steam) return apiError(503, "unavailable", "The market tracker is not active.");
   const usdPerEur = latestUsdPerEur(sources.steam.fx);
-  const entries = attachShopQuotes(marketEntries(sources.steam.items, common.game, common.locale), sources.shop.quotes, usdPerEur);
+  const depth = common.game === "origins" ? await loadDepthBoard() : null;
+  const entries = attachSales(attachShopQuotes(marketEntries(sources.steam.items, common.game, common.locale), sources.shop.quotes, usdPerEur), depth ?? []);
   const body = boardResponse(
     entries,
     filters,

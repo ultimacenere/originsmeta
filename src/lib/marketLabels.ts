@@ -280,7 +280,7 @@ const en: Labels = {
   notes: {
     title: "How we read prices",
     points: [
-      "Source: the public pages of the Steam Community Market. For every item we record the lowest price on sale and the number of listings; Steam does not publish its sales history without an account, so the history on this page is built by OriginsMeta, check after check.",
+      "Source: the public pages of the Steam Community Market. For every item we record the lowest price on sale and the number of listings; the history of those prices is built by OriginsMeta, check after check, while sales and buy orders are the ones Steam shows on each item's page.",
       "Prices in dollars are Steam's; prices in euros are converted with the European Central Bank reference rate of the day, so they can differ by a few cents from what Steam shows in euros.",
       "The lowest price on sale is not the price of the last sale. Prices are for information only and are not financial advice.",
       "OriginsMeta is not affiliated with Koin Games or Valve.",
@@ -442,7 +442,7 @@ const it: Labels = {
   notes: {
     title: "Come leggiamo i prezzi",
     points: [
-      "Fonte: le pagine pubbliche del Mercato della Comunità di Steam. Per ogni oggetto registriamo il prezzo più basso in vendita e il numero di offerte; Steam non pubblica lo storico delle vendite senza un account, quindi lo storico di questa pagina lo costruisce OriginsMeta, controllo dopo controllo.",
+      "Fonte: le pagine pubbliche del Mercato della Comunità di Steam. Per ogni oggetto registriamo il prezzo più basso in vendita e il numero di offerte; lo storico di questi prezzi lo costruisce OriginsMeta, controllo dopo controllo, mentre vendite e ordini di acquisto sono quelli che Steam mostra nella pagina di ogni oggetto.",
       "I prezzi in dollari sono quelli di Steam; quelli in euro sono convertiti con il cambio di riferimento della Banca centrale europea del giorno, quindi possono differire di qualche centesimo da quelli che Steam mostra in euro.",
       "Il prezzo più basso in vendita non è il prezzo dell'ultima vendita. I prezzi sono informativi e non sono un consiglio finanziario.",
       "OriginsMeta non è affiliato a Koin Games né a Valve.",
@@ -604,7 +604,7 @@ const es: Labels = {
   notes: {
     title: "Cómo leemos los precios",
     points: [
-      "Fuente: las páginas públicas del Mercado de la Comunidad de Steam. De cada objeto registramos el precio más bajo a la venta y el número de ofertas; Steam no publica el historial de ventas sin una cuenta, así que el historial de esta página lo construye OriginsMeta, revisión tras revisión.",
+      "Fuente: las páginas públicas del Mercado de la Comunidad de Steam. De cada objeto registramos el precio más bajo a la venta y el número de ofertas; el historial de esos precios lo construye OriginsMeta, revisión tras revisión, mientras que las ventas y las órdenes de compra son las que Steam muestra en la página de cada objeto.",
       "Los precios en dólares son los de Steam; los de euros se convierten con el tipo de cambio de referencia del Banco Central Europeo del día, así que pueden diferir unos céntimos de los que Steam muestra en euros.",
       "El precio más bajo a la venta no es el precio de la última venta. Los precios son informativos y no son un consejo financiero.",
       "OriginsMeta no está afiliado a Koin Games ni a Valve.",
@@ -766,7 +766,7 @@ const fr: Labels = {
   notes: {
     title: "Comment nous lisons les prix",
     points: [
-      "Source : les pages publiques du Marché de la communauté Steam. Pour chaque objet, nous enregistrons le prix le plus bas en vente et le nombre d'offres ; Steam ne publie pas l'historique des ventes sans compte, donc l'historique de cette page est construit par OriginsMeta, vérification après vérification.",
+      "Source : les pages publiques du Marché de la communauté Steam. Pour chaque objet, nous enregistrons le prix le plus bas en vente et le nombre d'offres ; l'historique de ces prix est construit par OriginsMeta, vérification après vérification, tandis que les ventes et les ordres d'achat sont ceux que Steam affiche sur la page de chaque objet.",
       "Les prix en dollars sont ceux de Steam ; les prix en euros sont convertis au taux de référence du jour de la Banque centrale européenne et peuvent donc différer de quelques centimes de ceux que Steam affiche en euros.",
       "Le prix le plus bas en vente n'est pas le prix de la dernière vente. Les prix sont donnés à titre indicatif et ne constituent pas un conseil financier.",
       "OriginsMeta n'est affilié ni à Koin Games ni à Valve.",
@@ -929,7 +929,7 @@ const pt: Labels = {
   notes: {
     title: "Como lemos os preços",
     points: [
-      "Fonte: as páginas públicas do Mercado da Comunidade Steam. Para cada item registramos o menor preço à venda e o número de ofertas; a Steam não publica o histórico de vendas sem uma conta, por isso o histórico desta página é montado pelo OriginsMeta, verificação após verificação.",
+      "Fonte: as páginas públicas do Mercado da Comunidade Steam. Para cada item registramos o menor preço à venda e o número de ofertas; o histórico desses preços é montado pelo OriginsMeta, verificação após verificação, enquanto as vendas e as ordens de compra são as que a Steam mostra na página de cada item.",
       "Os preços em dólares são os da Steam; os preços em euros são convertidos com a taxa de referência do dia do Banco Central Europeu, por isso podem diferir em alguns centavos dos que a Steam mostra em euros.",
       "O menor preço à venda não é o preço da última venda. Os preços são apenas informativos e não são recomendação financeira.",
       "OriginsMeta não é afiliado à Koin Games nem à Valve.",
@@ -1092,7 +1092,7 @@ const de: Labels = {
   notes: {
     title: "Wie wir die Preise lesen",
     points: [
-      "Quelle: die öffentlichen Seiten des Steam-Communitymarkts. Für jeden Gegenstand speichern wir den niedrigsten Verkaufspreis und die Zahl der Angebote; Steam veröffentlicht seinen Verkaufsverlauf nicht ohne Konto, deshalb baut OriginsMeta den Verlauf auf dieser Seite selbst auf, Prüfung für Prüfung.",
+      "Quelle: die öffentlichen Seiten des Steam-Communitymarkts. Für jeden Gegenstand speichern wir den niedrigsten Verkaufspreis und die Zahl der Angebote; den Verlauf dieser Preise baut OriginsMeta selbst auf, Prüfung für Prüfung; Verkäufe und Kaufaufträge sind die, die Steam auf der Seite jedes Gegenstands zeigt.",
       "Die Preise in Dollar sind die von Steam; die Preise in Euro werden mit dem Referenzkurs der Europäischen Zentralbank vom selben Tag umgerechnet und können daher um einige Cent von dem abweichen, was Steam in Euro anzeigt.",
       "Der niedrigste Verkaufspreis ist nicht der Preis des letzten Verkaufs. Die Preise dienen nur zur Information und sind keine Finanzberatung.",
       "OriginsMeta ist nicht mit Koin Games oder Valve verbunden.",
@@ -1255,7 +1255,7 @@ const ru: Labels = {
   notes: {
     title: "Как мы читаем цены",
     points: [
-      "Источник: публичные страницы Торговой площадки Steam. Для каждого предмета мы записываем минимальную цену продажи и число лотов; Steam не публикует историю продаж без аккаунта, поэтому история на этой странице строится OriginsMeta, проверка за проверкой.",
+      "Источник: публичные страницы Торговой площадки Steam. Для каждого предмета мы записываем минимальную цену продажи и число лотов; историю этих цен строит OriginsMeta, проверка за проверкой, а продажи и заявки на покупку — те, что Steam показывает на странице каждого предмета.",
       "Цены в долларах — это цены Steam; цены в евро пересчитаны по справочному курсу Европейского центрального банка на тот же день, поэтому могут на несколько центов отличаться от того, что Steam показывает в евро.",
       "Минимальная цена продажи — это не цена последней сделки. Цены приводятся только для информации и не являются финансовой рекомендацией.",
       "OriginsMeta не связан с Koin Games и Valve.",
@@ -1418,7 +1418,7 @@ const zhCn: Labels = {
   notes: {
     title: "我们如何解读价格",
     points: [
-      "来源：Steam 社区市场的公开页面。我们为每件物品记录最低售价和在售数量；Steam 不会在未登录的情况下公开销售历史，因此本页的历史记录由 OriginsMeta 一次次检查自行建立。",
+      "来源：Steam 社区市场的公开页面。我们为每件物品记录最低售价和在售数量；这些价格的历史由 OriginsMeta 一次次检查自行建立，成交和求购订单则取自 Steam 每件物品的页面。",
       "美元价格来自 Steam；欧元价格按欧洲中央银行当日参考汇率换算，因此可能与 Steam 显示的欧元价格相差几分钱。",
       "最低售价不等于最近一笔成交价。价格仅供参考，不构成投资建议。",
       "OriginsMeta 与 Koin Games 和 Valve 无关联。",

@@ -92,6 +92,67 @@ export function searchUrl(source: MarketSource, start: number): string {
   return `https://steamcommunity.com/market/actions?q=Search&qp=${encodeURIComponent(JSON.stringify([query]))}`;
 }
 
+/**
+ * Vendite e libro degli ordini di un oggetto (13/12/2026), dalle stesse pagine pubbliche del mercato: le vendite ora per
+ * ora con tutto il passato (`QueryPriceHistory`) e chi compra e chi vende adesso (`orderbook`). Steam blocca l'indirizzo
+ * (429) dopo qualche centinaio di richieste in un'ora, e con lui il giro dei prezzi: quindi pochi oggetti a giro, uno alla
+ * volta, i meno aggiornati per primi (`market_depth_queue`).
+ */
+export function salesUrl(source: MarketSource, hashName: string): string {
+  return `https://steamcommunity.com/market/actions?q=QueryPriceHistory&qp=${encodeURIComponent(JSON.stringify([source.appid, hashName]))}`;
+}
+export function bookUrl(source: MarketSource, hashName: string): string {
+  return `https://steamcommunity.com/market/orderbook?q=Load&qp=${encodeURIComponent(JSON.stringify([source.appid, hashName]))}`;
+}
+/** Oggetti per giro (due richieste l'uno) e pausa fra due richieste: con circa 140 oggetti ognuno si rilegge ogni 2-3 ore. */
+export const DEPTH_ITEMS_PER_RUN = 9;
+export const DEPTH_GAP_MS = 11_500;
+/** Vendite mandate al massimo per oggetto (le più recenti), uguale al tetto dell'SQL. */
+export const DEPTH_SALES_MAX = 5000;
+
+/** Valute di Steam che sappiamo leggere (il prezzo arriva nella valuta del posto da cui si chiede). */
+const STEAM_CURRENCY: Readonly<Record<number, MarketCurrency>> = { 1: "USD", 3: "EUR" };
+
+/** Vendite di un oggetto: [secondi dell'ora, prezzo mediano in centesimi, quante]. */
+export type SalesRead = { currency: MarketCurrency; sales: [number, number, number][] };
+/** Libro degli ordini: [centesimi, pezzi] dal prezzo migliore; i totali contano i pezzi. */
+export type BookRead = { currency: MarketCurrency; buys: [number, number][]; sells: [number, number][]; buy_orders: number; sell_orders: number };
+
+/** Risposta di `salesUrl`; null se non è quella attesa o la valuta non la sappiamo leggere. `price_median` è in unità intere (4.77 = 4,77 €). */
+export function parseSales(json: unknown): SalesRead | null {
+  const d = (json as { data?: { ecurrency?: unknown; prices?: unknown } } | null)?.data;
+  const currency = STEAM_CURRENCY[Number(d?.ecurrency)];
+  if (!d || !currency || !Array.isArray(d.prices)) return null;
+  const sales: [number, number, number][] = [];
+  for (const p of d.prices as { time?: unknown; price_median?: unknown; purchases?: unknown }[]) {
+    const t = Number(p?.time);
+    const cents = Math.round(Number(p?.price_median) * 10_000) / 100;
+    const n = Number(p?.purchases);
+    if (!Number.isInteger(t) || t <= 0 || !Number.isFinite(cents) || cents < 0 || cents > PRICE_MAX || !Number.isInteger(n) || n <= 0) continue;
+    sales.push([t, cents, n]);
+  }
+  return { currency, sales: sales.sort((a, b) => a[0] - b[0]).slice(-DEPTH_SALES_MAX) };
+}
+
+/** Risposta di `bookUrl`: gli elenchi compatti sono [prezzo, pezzi, prezzo, pezzi, …] in centesimi. */
+export function parseBook(json: unknown): BookRead | null {
+  const j = json as { success?: unknown; data?: Record<string, unknown> } | null;
+  const d = j?.data;
+  const currency = STEAM_CURRENCY[Number(d?.eCurrency)];
+  if (!d || !currency || !Array.isArray(d.rgCompactBuyOrders) || !Array.isArray(d.rgCompactSellOrders)) return null;
+  const pairs = (flat: unknown[]): [number, number][] => {
+    const out: [number, number][] = [];
+    for (let i = 0; i + 1 < flat.length; i += 2) {
+      const [price, n] = [Number(flat[i]), Number(flat[i + 1])];
+      if (Number.isInteger(price) && price >= 0 && price <= PRICE_MAX && Number.isInteger(n) && n > 0) out.push([price, n]);
+    }
+    return out;
+  };
+  const buys = pairs(d.rgCompactBuyOrders).sort((a, b) => b[0] - a[0]);
+  const sells = pairs(d.rgCompactSellOrders).sort((a, b) => a[0] - b[0]);
+  return { currency, buys, sells, buy_orders: Math.max(0, intOr(d.cBuyOrders, 0)), sell_orders: Math.max(0, intOr(d.cSellOrders, 0)) };
+}
+
 /** Senza questa intestazione /market/actions risponde con la pagina HTML invece che con il JSON. */
 export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "application/json" };
 

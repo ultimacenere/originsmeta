@@ -106,6 +106,7 @@ export function Showcase({
   cardBase,
   wide = false,
   alerts,
+  soldLabel,
 }: {
   items: MarketEntry[];
   /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
@@ -126,6 +127,8 @@ export function Showcase({
   wide?: boolean;
   /** "Crea avviso" sotto i pezzi (09/12/2026): pagina "I miei avvisi", testi, controfigura o no */
   alerts?: { href: string; label: string; aria: string; demo: boolean };
+  /** "{n} venduti in 7 giorni" sul cartellino (13/12/2026) */
+  soldLabel: string;
 }) {
   const l = labels.showcase;
   const fl = labels.app.filters;
@@ -250,6 +253,7 @@ export function Showcase({
                     (listings === 1 ? l.offersOne : fillMarket(l.offers, { n: fmt(listings) })).split(" · ").pop()}
               </span>
             </div>
+            {!stack && it.sold7d ? <div className="mkt-sub">{fillMarket(soldLabel, { n: fmt(it.sold7d) })}</div> : null}
             {!stack && before !== null && used.includes("steam") ? (
               <div className="mkt-sub">
                 <Change now={it.price} before={before} locale={locale} /> <span className="text-pale-muted">{fl.periods[f.period]}</span>
@@ -298,7 +302,7 @@ export function Showcase({
           {inPanel > 0 ? <span className="mkt-pill ml-1.5">{fillMarket(fl.active, { n: fmt(inPanel) })}</span> : null}
         </button>
         <select className="mkt-select" value={f.sort} onChange={(e) => set({ sort: e.target.value as BoardFilters["sort"], order: null })} aria-label={fl.sort}>
-          {BOARD_SORTS.map((k) => (
+          {BOARD_SORTS.filter((k) => k !== "sold" || f.sort === "sold" || items.some((it) => it.sold7d)).map((k) => (
             <option key={k} value={k}>
               {fl.sorts[k]}
             </option>

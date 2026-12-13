@@ -25,8 +25,8 @@ export type ChangePeriod = "24h" | "7d" | "30d";
 export const CHANGE_PERIODS: readonly ChangePeriod[] = ["24h", "7d", "30d"];
 export type ChangeMove = "up" | "down";
 /** Ordinamenti: "in vendita prima" (partenza), prezzo, variazione nel periodo, nome, offerte, visti di recente. */
-export type BoardSort = "sale" | "price" | "change" | "name" | "listings" | "recent";
-export const BOARD_SORTS: readonly BoardSort[] = ["sale", "price", "change", "name", "listings", "recent"];
+export type BoardSort = "sale" | "price" | "change" | "name" | "listings" | "recent" | "sold";
+export const BOARD_SORTS: readonly BoardSort[] = ["sale", "price", "change", "name", "listings", "recent", "sold"];
 export type SortOrder = "asc" | "desc";
 /**
  * Da dove vengono i prezzi (selettore "Steam / OmniMeta Shop / Entrambi"). Dal 09/12/2026 (fase 2) lo Shop dà i suoi
@@ -132,6 +132,8 @@ export type MarketEntry = {
   haystack: string;
   /** prezzo dello Shop di OmniMeta, se il pezzo ce l'ha (`attachShopQuotes` in sources/types.ts) */
   shop?: EntryShop | null;
+  /** pezzi venduti su Steam negli ultimi 7 giorni (`attachSales` in sales.ts); null o assente se non li abbiamo ancora letti */
+  sold7d?: number | null;
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -340,7 +342,9 @@ export function sortEntries(
           ? entryListings(e, sources)
           : sort === "recent"
             ? Date.parse(e.lastSeen) || null
-            : null;
+            : sort === "sold"
+              ? (e.sold7d ?? null)
+              : null;
   return [...entries].sort((a, b) => {
     if (sort === "name") return sign * byName(a, b);
     if (sort === "sale") {

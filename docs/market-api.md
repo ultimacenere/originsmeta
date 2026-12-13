@@ -66,7 +66,7 @@ Filtri (tutti facoltativi, combinabili):
 | `cur`       | `USD`, `EUR` | valuta di `min` e `max` (partenza: `currency`) |
 | `period`    | `24h`, `7d`, `30d` | periodo della variazione (partenza `24h`) |
 | `move`      | `up`, `down` | solo chi sale o solo chi scende nel periodo |
-| `sort`      | `sale`, `price`, `change`, `name`, `listings`, `recent` | partenza `sale`: prima in vendita, poi i visti più di recente |
+| `sort`      | `sale`, `price`, `change`, `name`, `listings`, `recent`, `sold` | partenza `sale`: prima in vendita, poi i visti più di recente; `sold` = più venduti su Steam in 7 giorni |
 | `order`     | `asc`, `desc` | verso; partenza: `name` dalla A alla Z, i numeri dal più alto, `move=down` dal calo più forte |
 | `offset`    | intero | partenza 0 |
 | `limit`     | intero | partenza 200, massimo 500 |

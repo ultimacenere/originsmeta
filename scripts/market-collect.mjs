@@ -8,13 +8,15 @@
 // Uso: CRON_SECRET=… node scripts/market-collect.mjs [--budget <secondi>] [--backup]   (Node 24: importa i .ts direttamente)
 // --backup (GitHub, 13/12/2026): se il PC ha letto da poco non fa niente; se i prezzi sono in ritardo riprova dopo ogni 429
 // fino alla fine del tempo e, se Origins non avanza, esce con 1: il lavoro diventa rosso e GitHub avvisa per email.
+// Dopo i prezzi, solo dal PC (13/12/2026): vendite e libro degli ordini di pochi oggetti di Origins, i meno aggiornati per
+// primi, una richiesta ogni 11,5 secondi e stop al primo 429 (Steam blocca l'indirizzo, e con lui i prezzi).
 // Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
 // Dal 25/11/2026 Steam risponde 429 anche ai server di GitHub: ogni 10 minuti lo lancia il PC di Pierluigi
 // (scripts/market-pc-run.mjs, attività pianificata "OriginsMeta Mercato"), GitHub Actions resta la riserva oraria.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARKET_SOURCE_IDS, backupPlan, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, MARKET_SOURCE_IDS, backupPlan, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -144,6 +146,64 @@ for (const id of MARKET_SOURCE_IDS) {
   }
   if (pages && Date.now() >= deadline) console.log(`[${id}] tempo finito: ${pages} pagine, ${saved} oggetti; riprendo dal cursore ${start}`);
   await sleep(STEAM_PAGE_GAP_MS);
+}
+
+/** Una richiesta a Steam: il JSON, "stop" se limita o è occupato, null se la risposta non va. */
+async function steamJson(url) {
+  try {
+    const res = await fetch(url, { headers: STEAM_SEARCH_HEADERS, signal: AbortSignal.timeout(20_000) });
+    if (res.status === 429) return "stop";
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Vendite e ordini (13/12/2026). Un errore qui non fa fallire il giro: i prezzi sono già salvati. */
+async function depthPass() {
+  const source = MARKET_SOURCES.origins;
+  const queue = await rest("rpc/market_depth_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: DEPTH_ITEMS_PER_RUN }) });
+  if (!queue.ok) {
+    console.warn(queue.status === 404 ? "[vendite] funzioni non ancora nel database: salto" : `[vendite] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
+    return;
+  }
+  let saved = 0;
+  let stopped = false;
+  for (const { hash_name } of queue.body ?? []) {
+    // due richieste con le loro pause più il salvataggio: se non ci stanno nel tempo, al prossimo giro
+    if (stopped || Date.now() + 2 * DEPTH_GAP_MS > deadline) break;
+    await sleep(DEPTH_GAP_MS);
+    const salesJson = await steamJson(salesUrl(source, hash_name));
+    let bookJson = null;
+    if (salesJson === "stop") stopped = true;
+    else {
+      await sleep(DEPTH_GAP_MS);
+      bookJson = await steamJson(bookUrl(source, hash_name));
+      if (bookJson === "stop") stopped = true;
+    }
+    const sales = stopped && salesJson === "stop" ? null : parseSales(salesJson);
+    const book = bookJson === "stop" ? null : parseBook(bookJson);
+    if (stopped && !sales && !book) break;
+    if (sales && book && sales.currency !== book.currency) {
+      console.warn(`[vendite] ${hash_name}: valute diverse, salto`);
+      continue;
+    }
+    const item = { hash_name, currency: (sales ?? book)?.currency ?? "USD", sales: sales?.sales ?? null, book: book ? { buys: book.buys, sells: book.sells, buy_orders: book.buy_orders, sell_orders: book.sell_orders } : null };
+    const r = await rest("rpc/market_ingest_depth", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
+    if (!r.ok) {
+      console.warn(`[vendite] market_ingest_depth: ${r.status} ${JSON.stringify(r.body)}`);
+      break;
+    }
+    saved += Number(r.body) || 0;
+  }
+  console.log(`[vendite] ${saved} oggetti letti${stopped ? ", fermato da Steam (429)" : ""}`);
+}
+if (!backup && !rateLimited && !failed && originsPages > 0) {
+  try {
+    await depthPass();
+  } catch (error) {
+    console.warn(`[vendite] ${error instanceof Error ? error.message : error}`);
+  }
 }
 
 if (backup && originsPages === 0) {

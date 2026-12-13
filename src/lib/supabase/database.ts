@@ -162,6 +162,22 @@ export type MarketItemRow = {
   first_seen: string;
   last_seen: string;
 };
+/** Vendite e ordini del mercato (blocco VENDITE E ORDINI DEL MERCATO, 13/12/2026): righe pubbliche, le scrive solo market_ingest_depth. */
+export type MarketSalesRow = { source: string; hash_name: string; hour: string; price: number; sold: number };
+export type MarketDepthRow = {
+  source: string;
+  hash_name: string;
+  buy_price: number | null;
+  buy_orders: number;
+  sell_orders: number;
+  sell_value: number;
+  buy_value: number;
+  buys: unknown;
+  sells: unknown;
+  book_at: string | null;
+  sales_at: string | null;
+  tried_at: string;
+};
 /** Avvisi di prezzo del Mercato (blocco AVVISI DI PREZZO, 09/12/2026): ognuno legge e scrive solo i suoi. */
 export type MarketAlertRow = {
   id: number;
@@ -659,6 +675,8 @@ export type Database = {
       /** mercato di Steam (blocco MERCATO, 17/10/2026): lettura per tutti, scrittura solo con market_ingest */
       market_sources: ReadOnly<MarketSourceRow>;
       market_items: ReadOnly<MarketItemRow>;
+      market_sales: ReadOnly<MarketSalesRow>;
+      market_depth: ReadOnly<MarketDepthRow>;
       market_prices_hourly: ReadOnly<MarketPriceRow & { hour: string }>;
       market_prices_daily: ReadOnly<MarketPriceRow & { day: string }>;
       market_fx: ReadOnly<{ day: string; usd_per_eur: number | string }>;
@@ -1295,6 +1313,12 @@ export type Database = {
         Args: { p_source: string };
         Returns: (Omit<MarketItemRow, "source"> & { price_24h: number | null; price_7d: number | null; price_30d: number | null; last_price: number | null; last_price_at: string | null })[];
       };
+      /** vendite e ordini di ogni oggetto, riassunti (blocco VENDITE E ORDINI DEL MERCATO, 13/12/2026; anon) */
+      market_depth_board: {
+        Args: { p_source: string };
+        Returns: { hash_name: string; buy_price: number | null; buy_orders: number; sell_value: number; buy_value: number; sold_24h: number; value_24h: number; sold_7d: number; value_7d: number; last_sale_price: number | null; last_sale_at: string | null; book_at: string | null; sales_at: string | null }[];
+      };
+      market_sales_overview: { Args: { p_source: string }; Returns: unknown };
       /* avvisi di prezzo (blocco AVVISI DI PREZZO, 09/12/2026) */
       /** registra l'indirizzo push del browser di chi ha fatto l'accesso; restituisce l'id */
       market_push_subscribe: { Args: { p_kind: string; p_endpoint: string; p_p256dh: string | null; p_auth: string | null; p_user_agent?: string | null }; Returns: number };

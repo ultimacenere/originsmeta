@@ -12636,3 +12636,215 @@ $$;
 revoke all on function public.tracker_stats_match(text, jsonb) from public;
 grant execute on function public.tracker_stats_match(text, jsonb) to anon, authenticated;
 comment on function public.tracker_stats_match(text, jsonb) is 'Aggregati anonimi di una patch per le sezioni La partita e Luoghi di /analytics (11/12/2026).';
+
+-- =====================================================================================================
+-- ===== 13/12/2026: VENDITE E ORDINI DEL MERCATO =====
+-- =====================================================================================================
+-- 13/12/2026 — VENDITE E ORDINI DI ACQUISTO DEL MERCATO DI STEAM (Pierluigi: "parti con vendite e ordini di acquisto").
+--   Dal 25/11/2026 le pagine pubbliche del mercato di Steam danno anche, per ogni oggetto, le vendite fatte (ora per ora:
+--   prezzo mediano e quante, con tutto il passato; oltre circa un mese Steam le raggruppa per giorno) e il libro degli
+--   ordini (chi compra e chi vende, prezzo per prezzo). Il raccoglitore del PC ne legge pochi a ogni giro, i meno
+--   aggiornati per primi (market_depth_queue), e li salva qui con market_ingest_depth e il segreto del cron.
+--   market_sales          una riga per oggetto e ora con vendite: prezzo mediano in centesimi di dollaro, quante
+--   market_depth          il libro degli ordini di adesso (una riga per oggetto) e quando l'abbiamo letto
+--   market_orders_daily   l'ordine di acquisto più alto di ogni giorno, per lo storico che Steam non dà
+--   market_depth_board, market_sales_overview   letture pubbliche per le pagine /market e /market/sales
+--   Steam risponde nella valuta del posto da cui si chiede (euro dall'Italia): i prezzi si salvano in dollari con il
+--   cambio BCE del giorno della vendita (market_fx), lo stesso con cui la pagina torna agli euro. Idempotente.
+-- =====================================================================================================
+
+create table if not exists public.market_sales (
+  source text not null,
+  hash_name text not null,
+  hour timestamptz not null,
+  price integer not null check (price between 0 and 100000000),
+  sold integer not null check (sold between 1 and 10000000),
+  primary key (source, hash_name, hour),
+  foreign key (source, hash_name) references public.market_items (source, hash_name) on delete cascade
+);
+create index if not exists market_sales_hour_idx on public.market_sales (source, hour desc);
+comment on table public.market_sales is 'Vendite del mercato di Steam (13/12/2026): per oggetto e ora, prezzo mediano in centesimi di dollaro e quante. Scrive solo market_ingest_depth.';
+
+create table if not exists public.market_depth (
+  source text not null,
+  hash_name text not null,
+  buy_price integer check (buy_price is null or buy_price between 0 and 100000000),
+  buy_orders integer not null default 0 check (buy_orders >= 0),
+  sell_orders integer not null default 0 check (sell_orders >= 0),
+  sell_value bigint not null default 0 check (sell_value >= 0),
+  buy_value bigint not null default 0 check (buy_value >= 0),
+  buys jsonb not null default '[]'::jsonb,
+  sells jsonb not null default '[]'::jsonb,
+  book_at timestamptz,
+  sales_at timestamptz,
+  tried_at timestamptz not null default now(),
+  primary key (source, hash_name),
+  foreign key (source, hash_name) references public.market_items (source, hash_name) on delete cascade
+);
+comment on table public.market_depth is 'Libro degli ordini di un oggetto all''ultima lettura (13/12/2026): buys e sells sono [[prezzo, quanti], …] in centesimi di dollaro, i migliori 40.';
+
+create table if not exists public.market_orders_daily (
+  source text not null,
+  hash_name text not null,
+  day date not null,
+  buy_price integer not null check (buy_price between 0 and 100000000),
+  buy_orders integer not null check (buy_orders >= 0),
+  primary key (source, hash_name, day),
+  foreign key (source, hash_name) references public.market_items (source, hash_name) on delete cascade
+);
+
+alter table public.market_sales enable row level security;
+alter table public.market_depth enable row level security;
+alter table public.market_orders_daily enable row level security;
+revoke all on public.market_sales, public.market_depth, public.market_orders_daily from anon, authenticated;
+grant select on public.market_sales, public.market_depth, public.market_orders_daily to anon, authenticated;
+drop policy if exists market_sales_read on public.market_sales;
+create policy market_sales_read on public.market_sales for select using (true);
+drop policy if exists market_depth_read on public.market_depth;
+create policy market_depth_read on public.market_depth for select using (true);
+drop policy if exists market_orders_daily_read on public.market_orders_daily;
+create policy market_orders_daily_read on public.market_orders_daily for select using (true);
+
+-- Gli oggetti da leggere a questo giro: mai letti, poi i meno aggiornati; solo quelli visti sul mercato negli ultimi 30 giorni.
+create or replace function public.market_depth_queue(p_source text, p_limit integer)
+returns table (hash_name text) language sql stable security invoker set search_path = public, pg_temp as $$
+  select i.hash_name from market_items i
+    left join market_depth d on d.source = i.source and d.hash_name = i.hash_name
+   where i.source = p_source and i.last_seen > now() - interval '30 days'
+   order by d.tried_at asc nulls first, i.hash_name
+   limit least(greatest(coalesce(p_limit, 0), 0), 50);
+$$;
+revoke all on function public.market_depth_queue(text, integer) from public;
+grant execute on function public.market_depth_queue(text, integer) to anon, authenticated;
+
+-- Salva le letture di pochi oggetti (al massimo 20): {hash_name, currency, sales, book}. `sales` = [[secondi, centesimi,
+-- quante], …] o null se Steam non ha risposto; `book` = {buys, sells, buy_orders, sell_orders} o null. Delle vendite si
+-- prendono tutte la prima volta, poi quelle dopo l'ultima salvata e le 48 ore prima (solo se recenti): le più vecchie Steam
+-- le raggruppa per giorno e si conterebbero due volte. Ogni oggetto si salva da solo: uno sporco si salta senza fermare gli altri.
+create or replace function public.market_ingest_depth(p_key text, p_source text, p_items jsonb, p_usd_per_eur numeric)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_it jsonb;
+  v_hash text;
+  v_cur text;
+  v_book jsonb;
+  v_rate numeric;
+  v_last timestamptz;
+  v_buys jsonb;
+  v_sells jsonb;
+  v_buy integer;
+  v_saved integer := 0;
+  v_day date := (now() at time zone 'utc')::date;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 20 then raise exception 'bad_items'; end if;
+
+  for v_it in select value from jsonb_array_elements(p_items) loop
+    begin
+      v_hash := v_it ->> 'hash_name';
+      v_cur := v_it ->> 'currency';
+      if not exists (select 1 from market_items m where m.source = p_source and m.hash_name = v_hash) then raise exception 'unknown_item'; end if;
+      if v_cur is null or v_cur not in ('USD', 'EUR') then raise exception 'bad_currency'; end if;
+      v_rate := case when v_cur = 'USD' then 1 else coalesce(p_usd_per_eur, (select f.usd_per_eur from market_fx f order by f.day desc limit 1)) end;
+      if v_rate is null or v_rate not between 0.2 and 5 then raise exception 'bad_rate'; end if;
+      insert into market_depth as d (source, hash_name, tried_at) values (p_source, v_hash, now())
+        on conflict (source, hash_name) do update set tried_at = now();
+
+      if jsonb_typeof(v_it -> 'sales') = 'array' and jsonb_array_length(v_it -> 'sales') <= 5000 then
+        select max(s.hour) into v_last from market_sales s where s.source = p_source and s.hash_name = v_hash;
+        insert into market_sales as s (source, hash_name, hour, price, sold)
+        select p_source, v_hash, q.hour,
+               round(sum(q.cents * q.n) / sum(q.n))::integer, sum(q.n)::integer
+          from (
+            select date_trunc('hour', to_timestamp((e.v ->> 0)::bigint)) as hour,
+                   (e.v ->> 2)::integer as n,
+                   (e.v ->> 1)::numeric * case when v_cur = 'USD' then 1 else coalesce(
+                     (select f.usd_per_eur from market_fx f where f.day <= (to_timestamp((e.v ->> 0)::bigint) at time zone 'utc')::date order by f.day desc limit 1), v_rate) end as cents
+              from jsonb_array_elements(v_it -> 'sales') as e(v)
+             where (e.v ->> 2)::integer > 0 and (e.v ->> 0)::bigint between 1767225600 and extract(epoch from now())::bigint + 3600
+          ) q
+         where v_last is null or q.hour > v_last or (q.hour >= v_last - interval '48 hours' and q.hour > now() - interval '25 days')
+         group by q.hour
+        on conflict (source, hash_name, hour) do update set price = excluded.price, sold = excluded.sold;
+        update market_depth set sales_at = now() where source = p_source and hash_name = v_hash;
+      end if;
+
+      v_book := v_it -> 'book';
+      if jsonb_typeof(v_book) = 'object' then
+        select coalesce(jsonb_agg(jsonb_build_array(round((e.v ->> 0)::numeric * v_rate)::integer, (e.v ->> 1)::integer) order by e.n), '[]'::jsonb)
+          into v_buys from jsonb_array_elements(v_book -> 'buys') with ordinality as e(v, n) where (e.v ->> 1)::integer > 0;
+        select coalesce(jsonb_agg(jsonb_build_array(round((e.v ->> 0)::numeric * v_rate)::integer, (e.v ->> 1)::integer) order by e.n), '[]'::jsonb)
+          into v_sells from jsonb_array_elements(v_book -> 'sells') with ordinality as e(v, n) where (e.v ->> 1)::integer > 0;
+        v_buy := (v_buys -> 0 ->> 0)::integer;
+        update market_depth set
+          buy_price = v_buy,
+          buy_orders = greatest((v_book ->> 'buy_orders')::integer, 0),
+          sell_orders = greatest((v_book ->> 'sell_orders')::integer, 0),
+          buy_value = (select coalesce(sum((e.v ->> 0)::bigint * (e.v ->> 1)::bigint), 0) from jsonb_array_elements(v_buys) as e(v)),
+          sell_value = (select coalesce(sum((e.v ->> 0)::bigint * (e.v ->> 1)::bigint), 0) from jsonb_array_elements(v_sells) as e(v)),
+          buys = (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb) from jsonb_array_elements(v_buys) with ordinality as e(v, n) where e.n <= 40),
+          sells = (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb) from jsonb_array_elements(v_sells) with ordinality as e(v, n) where e.n <= 40),
+          book_at = now()
+         where source = p_source and hash_name = v_hash;
+        if v_buy is not null then
+          insert into market_orders_daily (source, hash_name, day, buy_price, buy_orders)
+          values (p_source, v_hash, v_day, v_buy, greatest((v_book ->> 'buy_orders')::integer, 0))
+          on conflict (source, hash_name, day) do update set buy_price = excluded.buy_price, buy_orders = excluded.buy_orders;
+        end if;
+      end if;
+      v_saved := v_saved + 1;
+    exception when others then
+      -- letto male adesso: torna in fondo alla coda, se no la bloccherebbe
+      insert into market_depth as d (source, hash_name, tried_at)
+        select m.source, m.hash_name, now() from market_items m where m.source = p_source and m.hash_name = v_hash
+        on conflict (source, hash_name) do update set tried_at = now();
+      raise warning 'market_ingest_depth: oggetto saltato (%): %', left(coalesce(v_hash, '?'), 80), sqlerrm;
+    end;
+  end loop;
+  return v_saved;
+end $$;
+revoke all on function public.market_ingest_depth(text, text, jsonb, numeric) from public;
+grant execute on function public.market_ingest_depth(text, text, jsonb, numeric) to anon, authenticated;
+
+-- Per la vetrina: di ogni oggetto letto, vendite e incasso delle ultime 24 ore e dei 7 giorni, ultima vendita, ordine più alto.
+create or replace function public.market_depth_board(p_source text)
+returns table (hash_name text, buy_price integer, buy_orders integer, sell_value bigint, buy_value bigint,
+               sold_24h bigint, value_24h bigint, sold_7d bigint, value_7d bigint, last_sale_price integer, last_sale_at timestamptz,
+               book_at timestamptz, sales_at timestamptz)
+language sql stable security invoker set search_path = public, pg_temp as $$
+  select d.hash_name, d.buy_price, d.buy_orders, d.sell_value, d.buy_value,
+         coalesce(w.s1, 0), coalesce(w.v1, 0), coalesce(w.s7, 0), coalesce(w.v7, 0), l.price, l.hour, d.book_at, d.sales_at
+    from market_depth d
+    left join lateral (
+      select sum(s.sold) filter (where s.hour > now() - interval '24 hours') as s1,
+             sum(s.sold::bigint * s.price) filter (where s.hour > now() - interval '24 hours') as v1,
+             sum(s.sold) as s7, sum(s.sold::bigint * s.price) as v7
+        from market_sales s where s.source = d.source and s.hash_name = d.hash_name and s.hour > now() - interval '7 days') w on true
+    left join lateral (
+      select s.price, s.hour from market_sales s where s.source = d.source and s.hash_name = d.hash_name order by s.hour desc limit 1) l on true
+   where d.source = p_source
+   order by d.hash_name;
+$$;
+revoke all on function public.market_depth_board(text) from public;
+grant execute on function public.market_depth_board(text) to anon, authenticated;
+
+-- Per la pagina delle vendite, in una lettura: ore degli ultimi 30 giorni, giorni di tutto lo storico, ultime 60 vendite.
+create or replace function public.market_sales_overview(p_source text)
+returns jsonb language sql stable security invoker set search_path = public, pg_temp as $$
+  select jsonb_build_object(
+    'hours', coalesce((select jsonb_agg(jsonb_build_array(extract(epoch from q.hour)::bigint, q.n, q.v) order by q.hour)
+                         from (select s.hour, sum(s.sold) as n, sum(s.sold::bigint * s.price) as v from market_sales s
+                                where s.source = p_source and s.hour > now() - interval '30 days' group by s.hour) q), '[]'::jsonb),
+    'days', coalesce((select jsonb_agg(jsonb_build_array(q.day, q.n, q.v) order by q.day)
+                        from (select (s.hour at time zone 'utc')::date as day, sum(s.sold) as n, sum(s.sold::bigint * s.price) as v from market_sales s
+                               where s.source = p_source group by 1) q), '[]'::jsonb),
+    'latest', coalesce((select jsonb_agg(jsonb_build_array(q.hash_name, extract(epoch from q.hour)::bigint, q.price, q.sold) order by q.hour desc, q.hash_name)
+                          from (select s.hash_name, s.hour, s.price, s.sold from market_sales s
+                                 where s.source = p_source order by s.hour desc, s.hash_name limit 60) q), '[]'::jsonb),
+    'oldest_read', (select min(d.sales_at) from market_depth d join market_items i on i.source = d.source and i.hash_name = d.hash_name
+                     where d.source = p_source and i.listings > 0),
+    'read', (select count(*) from market_depth d where d.source = p_source and d.sales_at is not null)
+  );
+$$;
+revoke all on function public.market_sales_overview(text) from public;
+grant execute on function public.market_sales_overview(text) to anon, authenticated;

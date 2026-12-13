@@ -1,0 +1,88 @@
+import { readFileSync } from "node:fs";
+import { cache } from "react";
+import { supabasePublic } from "@/lib/supabase/public";
+import { bookSide, depthRows, parseOverview, pointsFromRows, type BookSide, type DepthSummary, type SaleLine, type SalesOverview, type SalesPoint } from "./sales";
+
+/**
+ * Letture di vendite e ordini del mercato di Origins (13/12/2026, blocco VENDITE E ORDINI DEL MERCATO di schema.sql).
+ * null = non ancora attive (migrazione da fare o community spenta): le pagine fanno come prima. Gli altri errori lanciano,
+ * così l'ISR tiene la pagina di prima. Solo in `next dev`, MARKET_SALES_FIXTURE=<file.json> dà dati da un file.
+ */
+
+export type ItemSales = {
+  lines: SaleLine[];
+  hours: SalesPoint[];
+  days: SalesPoint[];
+  buys: BookSide;
+  sells: BookSide;
+  salesAt: string | null;
+  bookAt: string | null;
+};
+
+const SOURCE = "origins";
+const PAGE = 1000;
+const MISSING = new Set(["42P01", "42883", "PGRST202", "PGRST205"]);
+
+type Fixture = { board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
+function fixture(): Fixture | null {
+  const path = process.env.MARKET_SALES_FIXTURE;
+  return process.env.NODE_ENV === "development" && path ? (JSON.parse(readFileSync(path, "utf8")) as Fixture) : null;
+}
+
+type Res<T> = { data: T; error: { code?: string; message: string } | null };
+/** Tabella o funzione non ancora nel database: vendite non attive. */
+const missing = (res: Res<unknown>) => Boolean(res.error && MISSING.has(res.error.code ?? ""));
+function rowsOf<T>(res: Res<T>): T {
+  if (res.error) throw new Error(`[market sales] ${res.error.message}`);
+  return res.data;
+}
+
+export const loadDepthBoard = cache(async (): Promise<DepthSummary[] | null> => {
+  const fx = fixture();
+  if (fx) return depthRows(fx.board);
+  const db = supabasePublic();
+  if (!db) return null;
+  const out: unknown[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const res = await db.rpc("market_depth_board", { p_source: SOURCE }).range(from, from + PAGE - 1);
+    if (missing(res)) return null;
+    const rows = rowsOf(res) ?? [];
+    out.push(...rows);
+    if (rows.length < PAGE) return depthRows(out);
+  }
+});
+
+export const loadSalesOverview = cache(async (): Promise<SalesOverview | null> => {
+  const fx = fixture();
+  if (fx) return parseOverview(fx.overview);
+  const db = supabasePublic();
+  if (!db) return null;
+  const res = await db.rpc("market_sales_overview", { p_source: SOURCE });
+  return missing(res) ? null : parseOverview(rowsOf(res));
+});
+
+/** Vendite e libro di un pezzo; null se non attive o se il pezzo non è ancora stato letto. */
+export const loadItemSales = cache(async (hash: string): Promise<ItemSales | null> => {
+  const build = (rows: unknown[], d: Record<string, unknown>): ItemSales => ({
+    ...pointsFromRows(rows),
+    buys: bookSide(d.buys, Number(d.buy_orders) || 0),
+    sells: bookSide(d.sells, Number(d.sell_orders) || 0),
+    salesAt: (d.sales_at as string | null) ?? null,
+    bookAt: (d.book_at as string | null) ?? null,
+  });
+  const fx = fixture();
+  if (fx) return fx.items[hash] ? build(fx.items[hash].sales, fx.items[hash].depth) : null;
+  const db = supabasePublic();
+  if (!db) return null;
+  const res = await db.from("market_depth").select("buy_orders, sell_orders, buys, sells, book_at, sales_at").eq("source", SOURCE).eq("hash_name", hash).maybeSingle();
+  if (missing(res)) return null;
+  const depth = rowsOf(res);
+  if (!depth) return null;
+  const rows: unknown[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const page = rowsOf(await db.from("market_sales").select("hour, price, sold").eq("source", SOURCE).eq("hash_name", hash).order("hour").range(from, from + PAGE - 1)) ?? [];
+    rows.push(...page);
+    if (page.length < PAGE) break;
+  }
+  return build(rows, depth);
+});

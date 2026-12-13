@@ -10,6 +10,9 @@ import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingU
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
+import { attachSales, marketSummary } from "@/lib/market/sales";
+import { loadDepthBoard, loadItemSales } from "@/lib/market/salesQueries";
+import { marketSalesLabels } from "@/lib/marketSalesLabels";
 import { boardFacets } from "@/lib/market/filters";
 import { marketAppLabels } from "@/lib/marketAppLabels";
 import { marketAlertLabels } from "@/lib/marketAlertLabels";
@@ -22,6 +25,7 @@ import { ItemPrices } from "./ItemPrices";
 import { AlertButton } from "./AlertButton";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
+import { ItemSalesSection, SalesStrip } from "./Sales";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
 /**
@@ -174,13 +178,14 @@ function MarketLocked({ locale }: { locale: Locale }) {
 export async function MarketBoardPage({ locale, source }: { locale: Locale; source: MarketSourceId }) {
   const l = marketLabels[locale];
   if (!(await marketAccess())) return <MarketLocked locale={locale} />;
-  const sources = await loadMarketSources(source);
+  const [sources, depth] = await Promise.all([loadMarketSources(source), source === "origins" ? loadDepthBoard() : null]);
   const board = sources.steam;
   const demo = source === "standin";
   const path = href(locale, basePath(source));
   const items = board?.items ?? [];
   // i pezzi con il prezzo dell'OmniMeta Shop, dove c'è (fase 2, 09/12/2026): il confronto in dollari con l'ultimo cambio
-  const entries = attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null);
+  const entries = attachSales(attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null), depth ?? []);
+  const summary = depth ? marketSummary(depth, items) : null;
   const facets = boardFacets(entries, locale);
   // le saghe con il loro nome nella lingua della pagina
   facets.sagas = facets.sagas.map((o) => ({ ...o, label: sagas[o.value as SagaId]?.[locale] ?? o.label })).sort((a, b) => a.label.localeCompare(b.label, locale));
@@ -212,6 +217,8 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
         <StatusLine locale={locale} status={board.status} live={false} />
       )}
 
+      {summary ? <SalesStrip locale={locale} summary={summary} usdPerEur={latestFx(board!.fx)} link /> : null}
+
       {items.length ? (
         <div className="mt-6">
           <Showcase
@@ -226,6 +233,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             base={path}
             cardBase={href(locale, "/cards")}
             wide={demo}
+            soldLabel={marketSalesLabels[locale].ticket}
             alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />
         </div>
@@ -277,6 +285,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const [data, shopPrices] = await Promise.all([loadMarketItem(source, slug), loadShopPrices(source)]);
   if (!data) notFound();
   const { item } = data;
+  const sales = source === "origins" ? await loadItemSales(item.hash_name) : null;
   const demo = source === "standin";
   const app = marketAppLabels[locale];
   const board = href(locale, basePath(source));
@@ -373,6 +382,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
           twins={twins}
         />
       </div>
+      {sales ? <ItemSalesSection locale={locale} sales={sales} fx={data.fx} now={data.at} /> : null}
 
       <Notes locale={locale} />
     </div>
