@@ -27,7 +27,7 @@ const STEP = 120;
 /** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
 const REFRESH_MS = 150_000;
 
-export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string }) {
+export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel, read }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string; read: { at: string; label: string } | null }) {
   const router = useRouter();
   const view = useMarketView("table");
   const currency = useMarketCurrency(locale);
@@ -75,7 +75,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   );
 
   return (
-    <div className="mt-4">
+    <div>
       <div className="mkt-tools">
         <label className="mkt-search lg:mr-auto lg:max-w-md">
           <span className="sr-only">{L.search}</span>
@@ -124,6 +124,14 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
             <dd>{value}</dd>
           </div>
         ))}
+        {read ? (
+          <div className="is-read">
+            <dt>{read.label}</dt>
+            <dd>
+              <ReadAgo iso={read.at} locale={locale} utcLabel={utcLabel} />
+            </dd>
+          </div>
+        ) : null}
       </dl>
 
       {shown.length ? (

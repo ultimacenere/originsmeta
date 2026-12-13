@@ -28,7 +28,7 @@ export const de: Dictionary = {
     guides: "Guides",
     locations: "Orte",
     market: "Markt",
-    marketTracker: "Market-Tracker",
+    marketTracker: "MarketAnalytics",
     locked: "reserviert",
     analytics: "Analytics",
     tracker: "Tracker",

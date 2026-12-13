@@ -201,7 +201,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
   };
   const h1 = demo ? l.demoH1 : l.h1;
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${demo ? "py-12" : "py-6"}`}>
       <JsonLd
         data={[
           breadcrumbs([
@@ -212,7 +212,8 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
         ]}
       />
       {demo ? <DemoBanner locale={locale} /> : null}
-      <h1 className="t-page">{h1}</h1>
+      {/* il titolo lo ha sostituito il listino (13/12/2026, Pierluigi): resta per Google e per i lettori di schermo */}
+      <h1 className={demo ? "t-page" : "sr-only"}>{h1}</h1>
       {!board ? (
         <p className="felt-panel-mint mt-6 max-w-3xl p-6 text-pale">{l.status.unavailable}</p>
       ) : items.length ? (

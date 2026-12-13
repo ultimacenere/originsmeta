@@ -81,6 +81,11 @@ async function readStatus(source: MarketSourceId): Promise<MarketStatus | null> 
   return { total: row.total, lastSweepAt: row.last_sweep_at, lastPageAt: row.last_page_at, sweeping: row.sweep_started_at !== null };
 }
 
+/** L'ora dell'ultima lettura di una fonte (GET /api/market/status). */
+export async function loadMarketReadAt(source: MarketSourceId): Promise<string | null> {
+  return (await readStatus(source))?.lastPageAt ?? null;
+}
+
 async function readFx(): Promise<{ day: string; usdPerEur: number }[]> {
   const db = supabasePublic();
   if (!db) return [];

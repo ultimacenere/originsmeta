@@ -23,9 +23,9 @@ export default async function MarketAlertsPage({ params }: { params: LocaleParam
   const { locale } = await resolveLocale(params);
   const L = marketAlertLabels[locale];
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <h1 className="t-page">{L.h1}</h1>
-      <p className="mt-3 max-w-2xl text-pale">{L.intro}</p>
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+      <h1 className="sr-only">{L.h1}</h1>
+      <p className="max-w-2xl text-pale">{L.intro}</p>
       <Suspense fallback={<p className="mt-8 text-sm text-pale-muted">{L.list.loading}</p>}>
         <AlertsApp locale={locale} labels={L} board={href(locale, "/market")} demo={href(locale, "/market/demo")} self={href(locale, "/market/alerts")} />
       </Suspense>

@@ -15,7 +15,6 @@ import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { PageNotes } from "@/components/PageNotes";
 import { OfferList, type OfferPiece, type OfferRow } from "./OfferList";
-import { ReadAgo } from "./ReadAgo";
 
 /**
  * /market/listings: tutti gli annunci di Steam insieme (13/12/2026, richiesta di MagicOfHands), per chi compra e cerca
@@ -59,7 +58,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
   const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
     // a tutta larghezza dal 13/12/2026 (Pierluigi): più annunci in una schermata, la griglia aggiunge colonne da sola
-    <div className="px-4 py-8 sm:px-6 2xl:px-10">
+    <div className="px-4 py-5 sm:px-6 2xl:px-10">
       <JsonLd
         data={[
           breadcrumbs([
@@ -69,14 +68,8 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           ]),
         ]}
       />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h1 className="t-page">{L.h1}</h1>
-        {readAt && rows.length ? (
-          <p className="text-sm text-pale-muted first-letter:uppercase">
-            {l.showcase.lastRead} <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
-          </p>
-        ) : null}
-      </div>
+      {/* al suo posto si vede il listino */}
+      <h1 className="sr-only">{L.h1}</h1>
       {rows.length ? (
         <OfferList
           pieces={pieces}
@@ -89,6 +82,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           grades={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
           currencyLabel={l.currency.label}
           utcLabel={l.status.utc}
+          read={readAt ? { at: readAt, label: l.showcase.lastRead } : null}
         />
       ) : (
         <p className="mt-4 max-w-3xl text-pale">{L.soon}</p>

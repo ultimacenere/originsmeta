@@ -701,6 +701,19 @@ a.mkt-twin:focus-visible {
   font-variant-numeric: tabular-nums;
   color: var(--color-chalk);
 }
+.mkt-sum > .is-read {
+  flex-direction: row;
+  margin-left: auto;
+}
+.mkt-sum > .is-read dt::first-letter { text-transform: uppercase; }
+.mkt-sum > .is-read dd {
+  color: inherit;
+  font-weight: 400;
+  font-size: inherit;
+}
+@media (max-width: 639.98px) {
+  .mkt-sum > .is-read { margin-left: 0; }
+}
 /* le colonne le decide lo spazio: una sul telefono, tre a 1280 px, quattro a 1920, sei a 2560 */
 .mkt-offers {
   display: grid;
@@ -915,7 +928,8 @@ a.mkt-twin:focus-visible {
   color: var(--color-chalk);
 }
 
-/* ---------- listino in cima alle pagine del Mercato (13/12/2026, MarketTape.tsx) ---------- */
+/* ---------- listino sotto la barra del Mercato, al posto dei titoli (13/12/2026, MarketTape.tsx) ---------- */
+.mkt-tape { border-top: 0; }
 .mkt-tape .ticker-track {
   gap: 0;
   padding-block: 0.35rem;

@@ -104,7 +104,7 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
   // totali e grafico solo a giro completo: con metà dei pezzi letti direbbero meno del vero
   const ready = summary && overview?.latest.length ? { summary, overview } : null;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <JsonLd
         data={[
           breadcrumbs([
@@ -114,10 +114,13 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
           ]),
         ]}
       />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="t-page">{L.h1}</h1>
-        {ready ? <CurrencySwitch locale={locale} label={l.currency.label} /> : null}
-      </div>
+      {/* al suo posto si vede il listino */}
+      <h1 className="sr-only">{L.h1}</h1>
+      {ready ? (
+        <div className="flex justify-end">
+          <CurrencySwitch locale={locale} label={l.currency.label} />
+        </div>
+      ) : null}
       {ready ? (
         <>
           <SalesStrip locale={locale} summary={ready.summary} usdPerEur={usdPerEur} />

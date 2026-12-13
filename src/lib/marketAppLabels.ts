@@ -10,7 +10,7 @@ import type { Locale } from "./i18n";
  */
 const en = {
   app: {
-    brand: "Market",
+    brand: "MarketAnalytics",
     tagline: "Origins TCG card prices",
     nav: "Market sections",
     board: "Board",
@@ -76,7 +76,7 @@ export type MarketAppLabels = typeof en;
 
 const it: MarketAppLabels = {
   app: {
-    brand: "Mercato",
+    brand: "MarketAnalytics",
     tagline: "Prezzi delle carte di Origins TCG",
     nav: "Sezioni del Mercato",
     board: "Tabellone",
@@ -140,7 +140,7 @@ const it: MarketAppLabels = {
 
 const es: MarketAppLabels = {
   app: {
-    brand: "Mercado",
+    brand: "MarketAnalytics",
     tagline: "Precios de las cartas de Origins TCG",
     nav: "Secciones del Mercado",
     board: "Tablero",
@@ -204,7 +204,7 @@ const es: MarketAppLabels = {
 
 const fr: MarketAppLabels = {
   app: {
-    brand: "Marché",
+    brand: "MarketAnalytics",
     tagline: "Prix des cartes d'Origins TCG",
     nav: "Sections du Marché",
     board: "Tableau",
@@ -268,7 +268,7 @@ const fr: MarketAppLabels = {
 
 const pt: MarketAppLabels = {
   app: {
-    brand: "Mercado",
+    brand: "MarketAnalytics",
     tagline: "Preços das cartas de Origins TCG",
     nav: "Seções do Mercado",
     board: "Painel",
@@ -332,7 +332,7 @@ const pt: MarketAppLabels = {
 
 const de: MarketAppLabels = {
   app: {
-    brand: "Markt",
+    brand: "MarketAnalytics",
     tagline: "Kartenpreise von Origins TCG",
     nav: "Bereiche des Markts",
     board: "Übersicht",
@@ -396,7 +396,7 @@ const de: MarketAppLabels = {
 
 const ru: MarketAppLabels = {
   app: {
-    brand: "Рынок",
+    brand: "MarketAnalytics",
     tagline: "Цены карт Origins TCG",
     nav: "Разделы рынка",
     board: "Витрина",
@@ -460,7 +460,7 @@ const ru: MarketAppLabels = {
 
 const zhCn: MarketAppLabels = {
   app: {
-    brand: "市场",
+    brand: "MarketAnalytics",
     tagline: "Origins TCG 卡牌价格",
     nav: "市场栏目",
     board: "行情板",
