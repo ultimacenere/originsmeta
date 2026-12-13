@@ -27,6 +27,7 @@ import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { useMounted } from "@/lib/useMounted";
 import { CurrencySwitch, MarketMoney, ShopMoney, useMarketCurrency } from "./currency";
+import { gradeName, ticketGrades } from "@/lib/market/grades";
 import { Change } from "./Change";
 import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
@@ -107,6 +108,7 @@ export function Showcase({
   wide = false,
   alerts,
   soldLabel,
+  gradeLabels,
 }: {
   items: MarketEntry[];
   /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
@@ -129,6 +131,8 @@ export function Showcase({
   alerts?: { href: string; label: string; aria: string; demo: boolean };
   /** "{n} venduti in 7 giorni" sul cartellino (13/12/2026) */
   soldLabel: string;
+  /** "Grado {g}" sul cartellino delle carte da collezione (13/12/2026) */
+  gradeLabels: { grade: string; none: string };
 }) {
   const l = labels.showcase;
   const fl = labels.app.filters;
@@ -253,6 +257,18 @@ export function Showcase({
                     (listings === 1 ? l.offersOne : fillMarket(l.offers, { n: fmt(listings) })).split(" · ").pop()}
               </span>
             </div>
+            {!stack && used.includes("steam") && ticketGrades(it).length ? (
+              <dl className="mkt-ticket-grades">
+                {ticketGrades(it).map((g) => (
+                  <div key={g.grade}>
+                    <dt>{gradeName(g.grade, gradeLabels)}</dt>
+                    <dd>
+                      <MarketMoney cents={g.price} usdPerEur={usdPerEur} locale={locale} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
             {!stack && it.sold7d ? <div className="mkt-sub">{fillMarket(soldLabel, { n: fmt(it.sold7d) })}</div> : null}
             {!stack && before !== null && used.includes("steam") ? (
               <div className="mkt-sub">

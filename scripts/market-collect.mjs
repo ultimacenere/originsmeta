@@ -10,13 +10,15 @@
 // fino alla fine del tempo e, se Origins non avanza, esce con 1: il lavoro diventa rosso e GitHub avvisa per email.
 // Dopo i prezzi, solo dal PC (13/12/2026): vendite e libro degli ordini di pochi oggetti di Origins, i meno aggiornati per
 // primi, una richiesta ogni 11,5 secondi e stop al primo 429 (Steam blocca l'indirizzo, e con lui i prezzi).
+// Per ultimi i prezzi per grado delle carte da collezione: poche pagine di offerte a giro, oltre il tempo di --budget (circa
+// un minuto in più, dentro gli 8 minuti del PC).
 // Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
 // Dal 25/11/2026 Steam risponde 429 anche ai server di GitHub: ogni 10 minuti lo lancia il PC di Pierluigi
 // (scripts/market-pc-run.mjs, attività pianificata "OriginsMeta Mercato"), GitHub Actions resta la riserva oraria.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, MARKET_SOURCE_IDS, backupPlan, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_PAGES_MAX, GRADE_PAGES_PER_RUN, LISTINGS_PAGE, gradeSummary, listingsUrl, parseListings, MARKET_SOURCE_IDS, backupPlan, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -165,7 +167,7 @@ async function depthPass() {
   const queue = await rest("rpc/market_depth_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: DEPTH_ITEMS_PER_RUN }) });
   if (!queue.ok) {
     console.warn(queue.status === 404 ? "[vendite] funzioni non ancora nel database: salto" : `[vendite] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
-    return;
+    return true;
   }
   let saved = 0;
   let stopped = false;
@@ -199,12 +201,75 @@ async function depthPass() {
     saved += Number(r.body) || 0;
   }
   console.log(`[vendite] ${saved} oggetti letti${stopped ? ", fermato da Steam (429)" : ""}`);
+  return !stopped;
+}
+
+/** Prezzi per grado (13/12/2026): tutte le pagine di offerte di una carta, poi il più basso di ogni grado. */
+async function gradesPass() {
+  const source = MARKET_SOURCES.origins;
+  const queue = await rest("rpc/market_grades_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: 2 * GRADE_PAGES_PER_RUN }) });
+  if (!queue.ok) {
+    console.warn(queue.status === 404 ? "[gradi] funzioni non ancora nel database: salto" : `[gradi] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
+    return;
+  }
+  let left = GRADE_PAGES_PER_RUN;
+  let saved = 0;
+  let first = true;
+  for (const { hash_name, listings } of queue.body ?? []) {
+    if (left <= 0) break;
+    // una carta si legge tutta nello stesso giro: se non ci sta, prima una più corta (tranne la prima della coda)
+    if (!first && Math.ceil(listings / LISTINGS_PAGE) > left) continue;
+    first = false;
+    const rows = [];
+    let page = null;
+    let start = 0;
+    let busy = 0;
+    let total = 0;
+    let currency = "USD";
+    let ok = true;
+    for (let n = 0; n < GRADE_PAGES_MAX; n++) {
+      await sleep(DEPTH_GAP_MS);
+      left -= 1;
+      const json = await steamJson(listingsUrl(source, hash_name, start));
+      if (json === "stop") {
+        console.log(`[gradi] ${saved} carte lette, fermato da Steam (429)`);
+        return;
+      }
+      page = parseListings(json);
+      if (!page) {
+        // Steam occupato (eResult 10): una seconda prova, poi la carta torna in fondo alla coda
+        if (busy++ < 1) continue;
+        ok = false;
+        break;
+      }
+      if (rows.length && page.rows.length && page.currency !== currency) {
+        ok = false;
+        break;
+      }
+      if (page.rows.length) currency = page.currency;
+      rows.push(...page.rows);
+      total = page.total;
+      start += page.seen;
+      if (!page.more || page.seen === 0) break;
+    }
+    const unknown = rows.filter((r) => r.grade === null).length;
+    if (unknown) console.warn(`[gradi] ${hash_name}: ${unknown} offerte con un grado che non so leggere`);
+    if (!page) ok = false;
+    const item = { hash_name, currency, total, read: new Set(rows.map((r) => r.id)).size, grades: ok ? gradeSummary(rows) : null };
+    const r = await rest("rpc/market_ingest_grades", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
+    if (!r.ok) {
+      console.warn(`[gradi] market_ingest_grades: ${r.status} ${JSON.stringify(r.body)}`);
+      break;
+    }
+    if (ok) saved += Number(r.body) || 0;
+  }
+  console.log(`[gradi] ${saved} carte lette`);
 }
 if (!backup && !rateLimited && !failed && originsPages > 0) {
   try {
-    await depthPass();
+    if (await depthPass()) await gradesPass();
   } catch (error) {
-    console.warn(`[vendite] ${error instanceof Error ? error.message : error}`);
+    console.warn(`[vendite e gradi] ${error instanceof Error ? error.message : error}`);
   }
 }
 

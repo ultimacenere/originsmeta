@@ -152,6 +152,71 @@ export function parseBook(json: unknown): BookRead | null {
   return { currency, buys, sells, buy_orders: Math.max(0, intOr(d.cBuyOrders, 0)), sell_orders: Math.max(0, intOr(d.cSellOrders, 0)) };
 }
 
+/**
+ * Prezzi per grado (13/12/2026): le carte da collezione ("…_unique") hanno un grado che sta nella singola copia, quindi il
+ * prezzo più basso di Steam li mescola tutti. Le offerte una per una, 20 a pagina dalla meno cara, dicono il grado.
+ */
+export function listingsUrl(source: MarketSource, hashName: string, start = 0): string {
+  return `https://steamcommunity.com/market/actions?q=QueryListingsForItem&qp=${encodeURIComponent(JSON.stringify([{ appid: source.appid, strItemName: hashName, start }]))}`;
+}
+export const LISTINGS_PAGE = 20;
+/** Pagine di offerte per giro: con 60 carte e circa 120 pagine ognuna si rilegge in quattro-cinque ore. */
+export const GRADE_PAGES_PER_RUN = 5;
+/** Oltre questo numero di pagine una carta si legge a metà (le offerte più care restano fuori e lo diciamo). */
+export const GRADE_PAGES_MAX = 10;
+/** Gradi dal più alto: S (premi dei tornei), 10E = Enhanced 10, poi 10, 9.5 … 1; "-" = offerta senza grado. Uguale all'SQL. */
+export const GRADE_RE = /^(S|10E|10|[1-9](\.5)?|-)$/;
+
+/** "grade: Grade 10 Enhanced" → "10E"; "-" se la copia non ha un grado, null se c'è ma non lo sappiamo leggere. */
+export function gradeOf(descriptions: unknown): string | null {
+  if (!Array.isArray(descriptions)) return "-";
+  for (const d of descriptions as { value?: unknown }[]) {
+    if (typeof d?.value !== "string" || !d.value.includes('title="grade"')) continue;
+    const m = /grade:\s*Grade\s+([0-9.]+|S)(\s+Enhanced)?\s*</i.exec(d.value);
+    const grade = m ? `${m[1].toUpperCase()}${m[2] ? "E" : ""}` : "";
+    return GRADE_RE.test(grade) ? grade : null;
+  }
+  return "-";
+}
+
+/** Una pagina di offerte: prezzo che paga chi compra, commissioni comprese, in centesimi. */
+export type ListingsPage = { currency: MarketCurrency; total: number; more: boolean; seen: number; rows: { id: string; grade: string | null; cents: number }[] };
+
+/** Risposta di `listingsUrl`; null se non è quella attesa (anche eResult 10, Steam occupato) o se le valute sono miste. */
+export function parseListings(json: unknown): ListingsPage | null {
+  const d = (json as { data?: Record<string, unknown> } | null)?.data;
+  if (!d || d.eResult !== 1 || !Array.isArray(d.listings) || typeof d.total_count !== "number") return null;
+  const rows: ListingsPage["rows"] = [];
+  let currency: MarketCurrency | null = null;
+  for (const l of d.listings as Record<string, unknown>[]) {
+    const c = STEAM_CURRENCY[Number(l?.eCurrency)];
+    if (!c || (currency && currency !== c)) return null;
+    currency = c;
+    const cents = Number(l.unPrice) + Number(l.unFee);
+    if (typeof l.listingid !== "string" || !Number.isInteger(cents) || cents <= 0 || cents > PRICE_MAX) continue;
+    rows.push({ id: l.listingid, grade: gradeOf((l.description as { descriptions?: unknown } | undefined)?.descriptions), cents });
+  }
+  return { currency: currency ?? "USD", total: Math.max(0, intOr(d.total_count, 0)), more: d.more === true, seen: d.listings.length, rows };
+}
+
+/** Di ogni grado il prezzo più basso e quante offerte: [grado, centesimi, quante]. La stessa offerta vista due volte conta una. */
+export function gradeSummary(rows: ListingsPage["rows"]): [string, number, number][] {
+  const seen = new Set<string>();
+  const by = new Map<string, [number, number]>();
+  for (const { id, grade, cents } of rows) {
+    if (seen.has(id) || grade === null) continue;
+    seen.add(id);
+    const g = by.get(grade);
+    by.set(grade, g ? [Math.min(g[0], cents), g[1] + 1] : [cents, 1]);
+  }
+  return [...by].map(([g, [min, n]]): [string, number, number] => [g, min, n]).sort((a, b) => gradeRank(b[0]) - gradeRank(a[0]));
+}
+
+/** Per ordinare i gradi: S sopra tutti, poi Enhanced 10, 10 … 1, in fondo le copie senza grado. */
+export function gradeRank(grade: string): number {
+  return grade === "S" ? 12 : grade === "10E" ? 11 : grade === "-" ? 0 : Number(grade);
+}
+
 /** Senza questa intestazione /market/actions risponde con la pagina HTML invece che con il JSON. */
 export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "application/json" };
 

@@ -11,7 +11,9 @@ import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
 import { attachSales, marketSummary } from "@/lib/market/sales";
-import { loadDepthBoard, loadItemSales } from "@/lib/market/salesQueries";
+import { loadDepthBoard, loadGrades, loadItemSales } from "@/lib/market/salesQueries";
+import { attachGrades, hasGrades } from "@/lib/market/grades";
+import { marketGradeLabels } from "@/lib/marketGradeLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
 import { boardFacets } from "@/lib/market/filters";
 import { marketAppLabels } from "@/lib/marketAppLabels";
@@ -25,6 +27,7 @@ import { ItemPrices } from "./ItemPrices";
 import { AlertButton } from "./AlertButton";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
+import { ItemGradesSection } from "./Grades";
 import { ItemSalesSection, SalesStrip } from "./Sales";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
@@ -178,13 +181,13 @@ function MarketLocked({ locale }: { locale: Locale }) {
 export async function MarketBoardPage({ locale, source }: { locale: Locale; source: MarketSourceId }) {
   const l = marketLabels[locale];
   if (!(await marketAccess())) return <MarketLocked locale={locale} />;
-  const [sources, depth] = await Promise.all([loadMarketSources(source), source === "origins" ? loadDepthBoard() : null]);
+  const [sources, depth, grades] = await Promise.all([loadMarketSources(source), source === "origins" ? loadDepthBoard() : null, source === "origins" ? loadGrades() : []]);
   const board = sources.steam;
   const demo = source === "standin";
   const path = href(locale, basePath(source));
   const items = board?.items ?? [];
   // i pezzi con il prezzo dell'OmniMeta Shop, dove c'è (fase 2, 09/12/2026): il confronto in dollari con l'ultimo cambio
-  const entries = attachSales(attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null), depth ?? []);
+  const entries = attachGrades(attachSales(attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null), depth ?? []), grades);
   const summary = depth ? marketSummary(depth, items) : null;
   const facets = boardFacets(entries, locale);
   // le saghe con il loro nome nella lingua della pagina
@@ -234,6 +237,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             cardBase={href(locale, "/cards")}
             wide={demo}
             soldLabel={marketSalesLabels[locale].ticket}
+            gradeLabels={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
             alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />
         </div>
@@ -285,7 +289,9 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const [data, shopPrices] = await Promise.all([loadMarketItem(source, slug), loadShopPrices(source)]);
   if (!data) notFound();
   const { item } = data;
-  const sales = source === "origins" ? await loadItemSales(item.hash_name) : null;
+  const [sales, allGrades] = source === "origins" ? await Promise.all([loadItemSales(item.hash_name), loadGrades()]) : [null, []];
+  // senza offerte adesso, i prezzi per grado letti prima non valgono più
+  const grades = item.price !== null ? allGrades.find((g) => g.hash === item.hash_name && hasGrades(g.grades)) : undefined;
   const demo = source === "standin";
   const app = marketAppLabels[locale];
   const board = href(locale, basePath(source));
@@ -362,6 +368,8 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
           ) : null}
         </div>
       </div>
+
+      {grades ? <ItemGradesSection locale={locale} data={grades} usdPerEur={latestFx(data.fx)} /> : null}
 
       <div className="mt-8">
         <ItemStory

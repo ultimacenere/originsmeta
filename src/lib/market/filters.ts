@@ -134,6 +134,8 @@ export type MarketEntry = {
   shop?: EntryShop | null;
   /** pezzi venduti su Steam negli ultimi 7 giorni (`attachSales` in sales.ts); null o assente se non li abbiamo ancora letti */
   sold7d?: number | null;
+  /** prezzo più basso di ogni grado, dal più alto (`attachGrades` in grades.ts); null o assente se non ne ha o non li abbiamo letti */
+  grades?: { grade: string; price: number; listings: number }[] | null;
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;

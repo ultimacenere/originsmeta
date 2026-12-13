@@ -77,7 +77,7 @@ const ctx = (over: Partial<ApiContext> = {}): ApiContext => ({
 });
 
 const ENTRY_KEYS = ["best", "card", "image", "kind", "hashName", "name", "rarity", "set", "shop", "slug", "steam", "tags", "tier", "title", "url", "variant"].sort();
-const STEAM_KEYS = ["change", "firstSeen", "lastPrice", "lastPriceAt", "lastSeen", "listingUrl", "listings", "price"].sort();
+const STEAM_KEYS = ["change", "firstSeen", "lastPrice", "lastPriceAt", "lastSeen", "listingUrl", "grades", "listings", "price"].sort();
 
 describe("GET /api/market/board", () => {
   const entries = [entry(), entry({ slug: "mulan", hash: "Mulan Alpha Prestige | Prestige III_unique", title: "Mulan", card: "mulan", cardName: "Mulan", legendary: false, price: 1_000, price24h: null, lastSeen: "2026-12-08T00:00:00Z", haystack: "mulan" })];

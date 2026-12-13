@@ -112,7 +112,8 @@ Risposta (`MarketApiBoard`):
         "firstSeen": "2026-11-01T08:10:00Z",
         "lastSeen": "2026-12-09T10:00:00Z",
         "change": { "24h": 2.8, "7d": null, "30d": -8.6 },
-        "listingUrl": "https://steamcommunity.com/market/listings/4429430/…"
+        "listingUrl": "https://steamcommunity.com/market/listings/4429430/…",
+        "grades": [{ "grade": "10E", "price": 120000, "listings": 1 }, { "grade": "9.5", "price": 78184, "listings": 1 }]
       },
       "shop": { "price": 71270, "listings": 1, "inStock": true, "url": "https://omnimeta.shop/card/Dracula%20…", "at": "2026-12-09T09:30:00.000Z" },
       "best": "shop"
@@ -123,6 +124,8 @@ Risposta (`MarketApiBoard`):
 
 `shop` (fase 2): prezzo più basso sullo Shop nella valuta della risposta, annunci attivi sullo Shop, pagina della carta
 sullo Shop, ultimo cambio tra quegli annunci; `null` se il pezzo non è in vendita sullo Shop o la fonte non è in uso.
+`steam.grades` (13/12/2026): prezzo più basso e offerte di ogni grado in vendita, dal più alto (`S`, `10E` = Enhanced 10,
+`10`, `9.5` … `1`, `-` = copie senza grado); `null` se il pezzo non ha gradi o non li abbiamo ancora letti.
 `best`: la fonte più conveniente tra quelle in uso (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte.
 
 `query` è la query string dei filtri applicati (solo quelli diversi dalla partenza): aggiunta a `/<lingua>/market?`

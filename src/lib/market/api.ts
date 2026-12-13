@@ -45,6 +45,8 @@ export type MarketApiEntry = {
     lastSeen: string;
     change: Record<ChangePeriod, number | null>;
     listingUrl: string;
+    /** prezzo più basso di ogni grado (carte da collezione), dal più alto: "S", "10E" (Enhanced 10), "10", "9.5" … "1", "-" senza grado; null se non ne ha o non ancora letti */
+    grades: { grade: string; price: number | null; listings: number }[] | null;
   };
   /**
    * Prezzo dello Shop di OmniMeta (fase 2): il più basso tra gli annunci attivi dello Shop, nella valuta della risposta,
@@ -157,6 +159,7 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
       lastSeen: e.lastSeen,
       change,
       listingUrl: listingUrl(source, e.hash),
+      grades: e.grades ? e.grades.map((g) => ({ grade: g.grade, price: money(g.price), listings: g.listings })) : null,
     },
     shop: q ? { price: shopMoney(q, ctx.currency, ctx.usdPerEur), listings: q.listings, inStock: true, url: q.url, at: q.at } : null,
     best: bestSource(e, used),

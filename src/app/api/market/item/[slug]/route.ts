@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { marketEntries } from "@/lib/market/entries";
+import { attachGrades } from "@/lib/market/grades";
+import { loadGrades } from "@/lib/market/salesQueries";
 import { parseFilters } from "@/lib/market/filters";
 import { itemResponse } from "@/lib/market/api";
 import { apiCommon, apiError, apiHeaders, apiOptions, latestUsdPerEur, updatedAtOf } from "@/lib/market/apiServer";
@@ -29,7 +31,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   if (!data) return apiError(404, "not_found", "No market item with this slug.");
   const usdPerEur = latestUsdPerEur(data.fx);
-  const [entry, ...siblings] = attachShopQuotes(marketEntries([data.item, ...data.siblings.map((s) => s.item)], common.game, common.locale), shop.quotes, usdPerEur);
+  const [entry, ...siblings] = attachGrades(attachShopQuotes(marketEntries([data.item, ...data.siblings.map((s) => s.item)], common.game, common.locale), shop.quotes, usdPerEur), common.game === "origins" ? await loadGrades() : []);
   const history = rangePoints(range, data.hourly, data.daily, data.at);
   const body = itemResponse(entry, { range, ...history }, new Map(data.fx.map((f) => [f.day, f.usdPerEur])), siblings, {
     game: common.game,

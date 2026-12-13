@@ -295,10 +295,12 @@
 }
 .mkt-prices {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
   max-width: 26rem;
 }
 .mkt-prices .mkt-quote {
+  flex-wrap: wrap;
   padding: 0.45rem 0.7rem;
   border: 2px solid rgba(150, 163, 185, 0.25);
   border-radius: 10px;
@@ -626,4 +628,52 @@ a.mkt-twin:focus-visible {
 .mkt-sales-table thead th {
   color: var(--color-pale-muted);
   font-size: 0.8rem;
+}
+
+/* ---------- prezzi per grado (13/12/2026) ---------- */
+.mkt-grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0 1.25rem;
+}
+.mkt-grades > div {
+  padding: 0.6rem 0;
+  border-top: 2px solid var(--color-felt-line);
+  min-width: 0;
+}
+.mkt-grades dt {
+  font: 800 0.95rem/1.35 var(--font-display);
+  color: var(--color-sky);
+}
+.mkt-grades .is-top dt { color: var(--color-gold); }
+.mkt-grades dd {
+  margin: 0;
+  font: 800 1.2rem/1.25 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-chalk);
+}
+.mkt-grades dd span {
+  display: block;
+  font: 500 0.8rem/1.35 var(--font-body);
+  color: var(--color-pale-muted);
+}
+.mkt-ticket-grades {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-chalk-muted);
+}
+.mkt-ticket-grades > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.4rem;
+}
+.mkt-ticket-grades dt,
+.mkt-ticket-grades dd { white-space: nowrap; }
+.mkt-ticket-grades dd {
+  margin: 0 0 0 auto;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-chalk);
 }

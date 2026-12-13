@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { cache } from "react";
 import { supabasePublic } from "@/lib/supabase/public";
+import { gradeRows, type ItemGrades } from "./grades";
 import { bookSide, depthRows, parseOverview, pointsFromRows, type BookSide, type DepthSummary, type SaleLine, type SalesOverview, type SalesPoint } from "./sales";
 
 /**
@@ -23,7 +24,7 @@ const SOURCE = "origins";
 const PAGE = 1000;
 const MISSING = new Set(["42P01", "42883", "PGRST202", "PGRST205"]);
 
-type Fixture = { board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
+type Fixture = { grades?: unknown[]; board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
 function fixture(): Fixture | null {
   const path = process.env.MARKET_SALES_FIXTURE;
   return process.env.NODE_ENV === "development" && path ? (JSON.parse(readFileSync(path, "utf8")) as Fixture) : null;
@@ -59,6 +60,22 @@ export const loadSalesOverview = cache(async (): Promise<SalesOverview | null> =
   if (!db) return null;
   const res = await db.rpc("market_sales_overview", { p_source: SOURCE });
   return missing(res) ? null : parseOverview(rowsOf(res));
+});
+
+/** Prezzi per grado di tutte le carte da collezione (blocco PREZZI PER GRADO DEL MERCATO); [] se non ancora attivi. */
+export const loadGrades = cache(async (): Promise<ItemGrades[]> => {
+  const fx = fixture();
+  if (fx) return gradeRows(fx.grades ?? []);
+  const db = supabasePublic();
+  if (!db) return [];
+  const out: unknown[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const res = await db.from("market_grades").select("hash_name, grades, total, read, read_at").eq("source", SOURCE).not("read_at", "is", null).order("hash_name").range(from, from + PAGE - 1);
+    if (missing(res)) return [];
+    const rows = rowsOf(res) ?? [];
+    out.push(...rows);
+    if (rows.length < PAGE) return gradeRows(out);
+  }
 });
 
 /** Vendite e libro di un pezzo; null se non attive o se il pezzo non è ancora stato letto. */

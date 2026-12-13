@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { marketEntries } from "@/lib/market/entries";
 import { attachSales } from "@/lib/market/sales";
-import { loadDepthBoard } from "@/lib/market/salesQueries";
+import { attachGrades } from "@/lib/market/grades";
+import { loadDepthBoard, loadGrades } from "@/lib/market/salesQueries";
 import { parseFilters } from "@/lib/market/filters";
 import { API_LIMIT_DEFAULT, boardResponse, intParam } from "@/lib/market/api";
 import { apiCommon, apiError, apiHeaders, apiOptions, latestUsdPerEur, updatedAtOf } from "@/lib/market/apiServer";
@@ -26,8 +27,8 @@ export async function GET(request: NextRequest) {
   }
   if (!sources.steam) return apiError(503, "unavailable", "The market tracker is not active.");
   const usdPerEur = latestUsdPerEur(sources.steam.fx);
-  const depth = common.game === "origins" ? await loadDepthBoard() : null;
-  const entries = attachSales(attachShopQuotes(marketEntries(sources.steam.items, common.game, common.locale), sources.shop.quotes, usdPerEur), depth ?? []);
+  const [depth, grades] = common.game === "origins" ? await Promise.all([loadDepthBoard(), loadGrades()]) : [null, []];
+  const entries = attachGrades(attachSales(attachShopQuotes(marketEntries(sources.steam.items, common.game, common.locale), sources.shop.quotes, usdPerEur), depth ?? []), grades);
   const body = boardResponse(
     entries,
     filters,

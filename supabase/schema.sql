@@ -12848,3 +12848,107 @@ returns jsonb language sql stable security invoker set search_path = public, pg_
 $$;
 revoke all on function public.market_sales_overview(text) from public;
 grant execute on function public.market_sales_overview(text) to anon, authenticated;
+
+-- ===== 13/12/2026: PREZZI PER GRADO DEL MERCATO =====
+-- =====================================================================================================
+-- 13/12/2026 — PREZZI PER GRADO DELLE CARTE DA COLLEZIONE (Pierluigi: "dopo parti con i prezzi per voto").
+--   Il grado (1 … 10, Enhanced 10, S) sta nella singola copia, quindi il prezzo più basso di una carta su Steam li mescola
+--   tutti. Il raccoglitore del PC legge le offerte una per una, poche pagine a giro, e salva di ogni grado il prezzo più
+--   basso e quante offerte.
+--   market_grades         una riga per carta, ultima lettura: grades = [[grado, centesimi di dollaro, offerte], …] dal più alto
+--   market_grades_daily   l'ultima lettura di ogni giorno, per lo storico che Steam non dà
+--   Scrive solo market_ingest_grades con il segreto del cron. Idempotente.
+-- =====================================================================================================
+
+create table if not exists public.market_grades (
+  source text not null,
+  hash_name text not null,
+  grades jsonb not null default '[]'::jsonb,
+  total integer not null default 0 check (total >= 0),
+  read integer not null default 0 check (read >= 0),
+  read_at timestamptz,
+  tried_at timestamptz not null default now(),
+  primary key (source, hash_name),
+  foreign key (source, hash_name) references public.market_items (source, hash_name) on delete cascade
+);
+comment on table public.market_grades is 'Prezzo più basso per grado (13/12/2026): grades = [[grado, centesimi di dollaro, offerte], …]; grado S, 10E (Enhanced 10), 10, 9.5 … 1, "-" senza grado. read < total: lettura a metà.';
+
+create table if not exists public.market_grades_daily (
+  source text not null,
+  hash_name text not null,
+  day date not null,
+  grades jsonb not null,
+  primary key (source, hash_name, day),
+  foreign key (source, hash_name) references public.market_items (source, hash_name) on delete cascade
+);
+
+alter table public.market_grades enable row level security;
+alter table public.market_grades_daily enable row level security;
+revoke all on public.market_grades, public.market_grades_daily from anon, authenticated;
+grant select on public.market_grades, public.market_grades_daily to anon, authenticated;
+drop policy if exists market_grades_read on public.market_grades;
+create policy market_grades_read on public.market_grades for select using (true);
+drop policy if exists market_grades_daily_read on public.market_grades_daily;
+create policy market_grades_daily_read on public.market_grades_daily for select using (true);
+
+-- Le carte da leggere a questo giro: solo quelle con un grado (nome che finisce con _unique) in vendita adesso, le meno aggiornate prima.
+create or replace function public.market_grades_queue(p_source text, p_limit integer)
+returns table (hash_name text, listings integer) language sql stable security invoker set search_path = public, pg_temp as $$
+  select i.hash_name, i.listings from market_items i
+    left join market_grades g on g.source = i.source and g.hash_name = i.hash_name
+   where i.source = p_source and i.listings > 0 and right(i.hash_name, 7) = '_unique'
+   order by g.tried_at asc nulls first, i.hash_name
+   limit least(greatest(coalesce(p_limit, 0), 0), 50);
+$$;
+revoke all on function public.market_grades_queue(text, integer) from public;
+grant execute on function public.market_grades_queue(text, integer) to anon, authenticated;
+
+-- Salva poche carte (al massimo 20): {hash_name, currency, total, read, grades}; grades null = Steam non ha risposto, la
+-- carta torna in fondo alla coda e tiene i prezzi di prima. Una carta sporca si salta senza fermare le altre.
+create or replace function public.market_ingest_grades(p_key text, p_source text, p_items jsonb, p_usd_per_eur numeric)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_it jsonb;
+  v_hash text;
+  v_cur text;
+  v_rate numeric;
+  v_grades jsonb;
+  v_saved integer := 0;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 20 then raise exception 'bad_items'; end if;
+
+  for v_it in select value from jsonb_array_elements(p_items) loop
+    begin
+      v_hash := v_it ->> 'hash_name';
+      v_cur := v_it ->> 'currency';
+      if not exists (select 1 from market_items m where m.source = p_source and m.hash_name = v_hash) then raise exception 'unknown_item'; end if;
+      insert into market_grades as g (source, hash_name, tried_at) values (p_source, v_hash, now())
+        on conflict (source, hash_name) do update set tried_at = now();
+      if jsonb_typeof(v_it -> 'grades') = 'array' then
+        if v_cur is null or v_cur not in ('USD', 'EUR') then raise exception 'bad_currency'; end if;
+        v_rate := case when v_cur = 'USD' then 1 else coalesce(p_usd_per_eur, (select f.usd_per_eur from market_fx f order by f.day desc limit 1)) end;
+        if v_rate is null or v_rate not between 0.2 and 5 then raise exception 'bad_rate'; end if;
+        if jsonb_array_length(v_it -> 'grades') > 30 or exists (
+          select 1 from jsonb_array_elements(v_it -> 'grades') as e(v)
+           where coalesce(e.v ->> 0, '') !~ '^(S|10E|10|[1-9](\.5)?|-)$' or (e.v ->> 1)::bigint not between 1 and 100000000 or (e.v ->> 2)::integer not between 1 and 1000000
+        ) then raise exception 'bad_grades'; end if;
+        select coalesce(jsonb_agg(jsonb_build_array(e.v ->> 0, round((e.v ->> 1)::numeric * v_rate)::integer, (e.v ->> 2)::integer) order by e.n), '[]'::jsonb)
+          into v_grades from jsonb_array_elements(v_it -> 'grades') with ordinality as e(v, n);
+        update market_grades set grades = v_grades, total = greatest((v_it ->> 'total')::integer, 0), read = greatest((v_it ->> 'read')::integer, 0), read_at = now()
+         where source = p_source and hash_name = v_hash;
+        insert into market_grades_daily (source, hash_name, day, grades) values (p_source, v_hash, (now() at time zone 'utc')::date, v_grades)
+          on conflict (source, hash_name, day) do update set grades = excluded.grades;
+      end if;
+      v_saved := v_saved + 1;
+    exception when others then
+      insert into market_grades as g (source, hash_name, tried_at)
+        select m.source, m.hash_name, now() from market_items m where m.source = p_source and m.hash_name = v_hash
+        on conflict (source, hash_name) do update set tried_at = now();
+      raise warning 'market_ingest_grades: carta saltata (%): %', left(coalesce(v_hash, '?'), 80), sqlerrm;
+    end;
+  end loop;
+  return v_saved;
+end $$;
+revoke all on function public.market_ingest_grades(text, text, jsonb, numeric) from public;
+grant execute on function public.market_ingest_grades(text, text, jsonb, numeric) to anon, authenticated;
