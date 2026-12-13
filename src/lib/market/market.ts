@@ -105,7 +105,7 @@ export function bookUrl(source: MarketSource, hashName: string): string {
   return `https://steamcommunity.com/market/orderbook?q=Load&qp=${encodeURIComponent(JSON.stringify([source.appid, hashName]))}`;
 }
 /** Oggetti per giro (due richieste l'uno) e pausa fra due richieste: con circa 140 oggetti ognuno si rilegge ogni 2-3 ore. */
-export const DEPTH_ITEMS_PER_RUN = 9;
+export const DEPTH_ITEMS_PER_RUN = 8;
 export const DEPTH_GAP_MS = 11_500;
 /** Vendite mandate al massimo per oggetto (le più recenti), uguale al tetto dell'SQL. */
 export const DEPTH_SALES_MAX = 5000;
@@ -160,10 +160,11 @@ export function listingsUrl(source: MarketSource, hashName: string, start = 0): 
   return `https://steamcommunity.com/market/actions?q=QueryListingsForItem&qp=${encodeURIComponent(JSON.stringify([{ appid: source.appid, strItemName: hashName, start }]))}`;
 }
 export const LISTINGS_PAGE = 20;
-/** Pagine di offerte per giro: con 60 carte e circa 120 pagine ognuna si rilegge in quattro-cinque ore. */
-export const GRADE_PAGES_PER_RUN = 5;
-/** Oltre questo numero di pagine una carta si legge a metà (le offerte più care restano fuori e lo diciamo). */
-export const GRADE_PAGES_MAX = 10;
+/**
+ * Richieste di offerte per giro, tentativi compresi: circa metà delle volte Steam risponde "occupato" (eResult 10, visto il
+ * 13/12/2026), quindi una pagina ne chiede in media due. Con 60 carte e circa 120 pagine ognuna si rilegge in quattro-cinque ore.
+ */
+export const GRADE_REQUESTS_PER_RUN = 10;
 /** Gradi dal più alto: S (premi dei tornei), 10E = Enhanced 10, poi 10, 9.5 … 1; "-" = offerta senza grado. Uguale all'SQL. */
 export const GRADE_RE = /^(S|10E|10|[1-9](\.5)?|-)$/;
 

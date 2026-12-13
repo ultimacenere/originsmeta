@@ -11,14 +11,14 @@
 // Dopo i prezzi, solo dal PC (13/12/2026): vendite e libro degli ordini di pochi oggetti di Origins, i meno aggiornati per
 // primi, una richiesta ogni 11,5 secondi e stop al primo 429 (Steam blocca l'indirizzo, e con lui i prezzi).
 // Per ultimi i prezzi per grado delle carte da collezione: poche pagine di offerte a giro, oltre il tempo di --budget (circa
-// un minuto in più, dentro gli 8 minuti del PC).
+// due minuti in più, dentro gli 8 minuti del PC).
 // Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
 // Dal 25/11/2026 Steam risponde 429 anche ai server di GitHub: ogni 10 minuti lo lancia il PC di Pierluigi
 // (scripts/market-pc-run.mjs, attività pianificata "OriginsMeta Mercato"), GitHub Actions resta la riserva oraria.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_PAGES_MAX, GRADE_PAGES_PER_RUN, LISTINGS_PAGE, gradeSummary, listingsUrl, parseListings, MARKET_SOURCE_IDS, backupPlan, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, gradeSummary, listingsUrl, parseListings, MARKET_SOURCE_IDS, backupPlan, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -204,30 +204,40 @@ async function depthPass() {
   return !stopped;
 }
 
-/** Prezzi per grado (13/12/2026): tutte le pagine di offerte di una carta, poi il più basso di ogni grado. */
+/** Una lettura completa della carta fatta da meno di un giorno: meglio quella di una nuova fermata a metà. */
+async function hasFullGrades(source, hashName) {
+  const r = await rest(`market_grades?select=total,read,read_at&source=eq.${source.id}&hash_name=eq.${encodeURIComponent(hashName)}`);
+  const old = r.ok ? r.body?.[0] : null;
+  return Boolean(old?.read_at && old.read >= old.total && Date.now() - Date.parse(old.read_at) < 86_400_000);
+}
+
+/**
+ * Prezzi per grado (13/12/2026): tutte le pagine di offerte di una carta, poi il più basso di ogni grado. Steam risponde
+ * spesso "occupato" (eResult 10): si richiede la stessa pagina finché ci sono richieste. Una carta fermata a metà si salva
+ * con le sole offerte meno care (la pagina lo dice), a meno che ce ne sia una completa di oggi.
+ */
 async function gradesPass() {
   const source = MARKET_SOURCES.origins;
-  const queue = await rest("rpc/market_grades_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: 2 * GRADE_PAGES_PER_RUN }) });
+  const queue = await rest("rpc/market_grades_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: GRADE_REQUESTS_PER_RUN }) });
   if (!queue.ok) {
     console.warn(queue.status === 404 ? "[gradi] funzioni non ancora nel database: salto" : `[gradi] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
     return;
   }
-  let left = GRADE_PAGES_PER_RUN;
+  let left = GRADE_REQUESTS_PER_RUN;
   let saved = 0;
+  let busy = 0;
   let first = true;
   for (const { hash_name, listings } of queue.body ?? []) {
     if (left <= 0) break;
-    // una carta si legge tutta nello stesso giro: se non ci sta, prima una più corta (tranne la prima della coda)
-    if (!first && Math.ceil(listings / LISTINGS_PAGE) > left) continue;
+    // una carta si legge tutta nello stesso giro, due richieste a pagina in media: se non ci sta, prima una più corta
+    if (!first && Math.ceil(listings / LISTINGS_PAGE) * 2 > left) continue;
     first = false;
     const rows = [];
-    let page = null;
     let start = 0;
-    let busy = 0;
     let total = 0;
-    let currency = "USD";
-    let ok = true;
-    for (let n = 0; n < GRADE_PAGES_MAX; n++) {
+    let currency = null;
+    let complete = false;
+    while (left > 0 && !complete) {
       await sleep(DEPTH_GAP_MS);
       left -= 1;
       const json = await steamJson(listingsUrl(source, hash_name, start));
@@ -235,27 +245,25 @@ async function gradesPass() {
         console.log(`[gradi] ${saved} carte lette, fermato da Steam (429)`);
         return;
       }
-      page = parseListings(json);
+      const page = parseListings(json);
       if (!page) {
-        // Steam occupato (eResult 10): una seconda prova, poi la carta torna in fondo alla coda
-        if (busy++ < 1) continue;
-        ok = false;
-        break;
+        busy += 1;
+        continue;
       }
-      if (rows.length && page.rows.length && page.currency !== currency) {
-        ok = false;
-        break;
+      if (page.rows.length) {
+        if (currency && page.currency !== currency) break;
+        currency = page.currency;
       }
-      if (page.rows.length) currency = page.currency;
       rows.push(...page.rows);
       total = page.total;
       start += page.seen;
-      if (!page.more || page.seen === 0) break;
+      complete = !page.more || page.seen === 0;
     }
     const unknown = rows.filter((r) => r.grade === null).length;
     if (unknown) console.warn(`[gradi] ${hash_name}: ${unknown} offerte con un grado che non so leggere`);
-    if (!page) ok = false;
-    const item = { hash_name, currency, total, read: new Set(rows.map((r) => r.id)).size, grades: ok ? gradeSummary(rows) : null };
+    const ok = complete || (rows.length > 0 && !(await hasFullGrades(source, hash_name)));
+    const read = complete ? total : Math.min(total, new Set(rows.map((r) => r.id)).size);
+    const item = { hash_name, currency: currency ?? "USD", total, read, grades: ok ? gradeSummary(rows) : null };
     const r = await rest("rpc/market_ingest_grades", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
     if (!r.ok) {
       console.warn(`[gradi] market_ingest_grades: ${r.status} ${JSON.stringify(r.body)}`);
@@ -263,7 +271,7 @@ async function gradesPass() {
     }
     if (ok) saved += Number(r.body) || 0;
   }
-  console.log(`[gradi] ${saved} carte lette`);
+  console.log(`[gradi] ${saved} carte lette${busy ? `, Steam occupato ${busy} volte` : ""}`);
 }
 if (!backup && !rateLimited && !failed && originsPages > 0) {
   try {
