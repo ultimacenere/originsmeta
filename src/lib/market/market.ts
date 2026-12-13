@@ -540,21 +540,58 @@ export function familyOf(source: MarketSourceId, item: Pick<BoardItem, "card" | 
 }
 
 /**
- * Collezione, livello e rarità di un pezzo di Origins dal nome di Steam (28/11/2026), con le parole di Steam: il nome è
- * "<Carta> <Collezione> | <Livello>_<rarità>" ("Dracula Crimson Cup Tournament Card | Top 32_unique" → Crimson Cup, Top 32,
- * Unique; "Mulan Alpha Prestige | Prestige III_unique" → Alpha Prestige, Prestige III). Provvisoria come classifyItem:
- * si rifà quando arriveranno buste e carte Alpha. Senza le parti riconosciute restituisce null e la pagina usa la variante.
+ * Collezione, livello e rarità di un pezzo di Origins dal nome di Steam (28/11/2026), con le parole di Steam. Due forme:
+ * - premi e promo: "<Carta> <Collezione> | <Livello>_<rarità>" ("Dracula Crimson Cup Tournament Card | Top 32_unique" →
+ *   Crimson Cup, Top 32, Unique);
+ * - dalla 0.9 (09/12/2026) le carte del set: "<Carta> | <Set> | #<numero> | <Livello>[ | <Edizione>]_<rarità>"
+ *   ("Golden Egg | Myths & Legends | #022 | Prestige I_unique" → Myths & Legends, Prestige I). Se il livello è il premio
+ *   di un torneo ("Harvest Bowl-Top 16") la collezione è il torneo e il livello il piazzamento; l'edizione ("Alpha
+ *   Edition") resta nel livello, perché è un pezzo diverso con un altro prezzo. Fino al 13/12/2026 questa forma non era
+ *   riconosciuta e la pagina scriveva "Myths & Legends" al posto del livello.
+ * Senza le parti riconosciute restituisce null e la pagina usa la variante.
  */
 export function piecePartsOf(hashName: string, cardName: string | null): { set: string | null; tier: string | null; rarity: string | null } {
   const m = /^(.*?)(?:_([a-z]+))?$/.exec(hashName.trim());
   const base = (m?.[1] ?? hashName).trim();
   const rarity = m?.[2] ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : null;
-  const [left, tier] = base.split(" | ").map((x) => x.trim());
+  const parts = base.split(" | ").map((x) => x.trim());
+  if (parts.length >= 3 && /^#\d+$/.test(parts[2])) {
+    const [grade = null, ...edition] = parts.slice(3);
+    const prize = grade ? /^(.+?)\s*-\s*top\s*(\d+)$/i.exec(grade) : null;
+    const tier = [prize ? `Top ${prize[2]}` : grade, ...edition].filter(Boolean).join(" · ");
+    return { set: prize ? prize[1] : parts[1] || null, tier: tier || null, rarity };
+  }
+  const [left, tier] = parts;
   let set: string | null = left ?? null;
   if (set && cardName && set.toLowerCase().startsWith(cardName.toLowerCase() + " ")) set = set.slice(cardName.length).trim();
   else if (set && cardName && set.toLowerCase() === cardName.toLowerCase()) set = null;
   if (set) set = set.replace(/\s+Tournament Card$/i, "").trim() || null;
   return { set, tier: tier || null, rarity };
+}
+
+/** Oltre questi minuti senza letture i prezzi sono in ritardo: tre giri saltati (uno ogni MARKET_CRON_MINUTES) e un margine. */
+export const MARKET_STALE_MINUTES = 35;
+
+export function isStaleRead(readAt: number, now: number): boolean {
+  return now - readAt > MARKET_STALE_MINUTES * 60_000;
+}
+
+/** Il tempo passato per Intl.RelativeTimeFormat: minuti fino a un'ora, ore fino a due giorni, poi giorni (mai nel futuro). */
+export function agoParts(at: number, now: number): { value: number; unit: "minute" | "hour" | "day" } {
+  const min = Math.max(0, Math.floor((now - at) / 60_000));
+  if (min < 60) return { value: -min, unit: "minute" };
+  if (min < 48 * 60) return { value: -Math.floor(min / 60), unit: "hour" };
+  return { value: -Math.floor(min / 1440), unit: "day" };
+}
+
+/**
+ * Che cosa fa il giro di riserva di GitHub (market-collect.mjs --backup, 13/12/2026): con una lettura recente del PC
+ * niente ("skip"), altrimenti legge lui ("run"). Serve perché Steam risponde quasi sempre 429 ai server di GitHub: prima il
+ * lavoro finiva verde lo stesso dopo tre secondi e i buchi del PC (6 ore il 9/12, 4 il 4/12, 2 l'11/12) non li vedeva nessuno.
+ */
+export function backupPlan(lastPageAt: string | null | undefined, now: number): "skip" | "run" {
+  const at = lastPageAt ? Date.parse(lastPageAt) : NaN;
+  return Number.isFinite(at) && !isStaleRead(at, now) ? "skip" : "run";
 }
 
 /** Testo per la ricerca della vetrina (28/11/2026): minuscole, senza accenti né segni (™ ® ©), spazi semplici. */

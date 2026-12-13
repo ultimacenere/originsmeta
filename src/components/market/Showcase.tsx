@@ -54,20 +54,22 @@ export type ShowcaseItem = MarketEntry;
 
 export type ShowcaseNames = { rarities: Record<CardRarity, string>; types: Record<CardTypeFilter, string>; kinds: Record<MarketKind, string> };
 
+const BASE_SET = /^Myths & Legends · /;
+
 /**
  * L'immagine del pezzo (o della pila: il primo davanti, il secondo dietro, storto), intera dentro lo scaffale. Per
- * Origins l'icona originale di Steam (200×200, senza il margine trasparente che Steam aggiunge alle misure più grandi):
- * la custodia sta fra il 21% e il 79% della larghezza, quindi lo scaffale in 3:5 toglie solo il fondo grigio ai lati.
+ * Origins è il ritaglio nitido di public/media/market (dal 13/12/2026, scripts/market-art.mjs: l'immagine grande di Steam
+ * senza il fondo grigio); un oggetto nuovo che non ce l'ha ancora mostra l'icona piccola di Steam, intera.
  */
 function Shelf({ items, open, wide }: { items: MarketEntry[]; open: boolean; wide: boolean }) {
   const front = items[0];
   const back = !open && items.length > 1 ? items[1] : null;
-  const img = (it: MarketEntry) => (it.icon ? iconUrl(it.icon, wide ? 360 : 200) : it.fallback);
-  const sizes = "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw";
+  const img = (it: MarketEntry) => it.art ?? (it.icon ? iconUrl(it.icon, wide ? 360 : 200) : it.fallback);
+  const sizes = wide ? "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw" : "(min-width: 1024px) 180px, (min-width: 640px) 23vw, 45vw";
   return (
     <div className="mkt-shelf">
-      {back && img(back) ? <Image src={img(back)!} alt="" fill sizes={sizes} className={`mkt-back ${back.icon ? "is-icon" : ""}`} /> : null}
-      {img(front) ? <Image src={img(front)!} alt="" fill sizes={sizes} className={`mkt-front ${front.icon ? "is-icon" : ""}`} /> : null}
+      {back && img(back) ? <Image src={img(back)!} alt="" fill sizes={sizes} className="mkt-back" /> : null}
+      {img(front) ? <Image src={img(front)!} alt="" fill sizes={sizes} className="mkt-front" /> : null}
     </div>
   );
 }
@@ -199,7 +201,8 @@ export function Showcase({
     const listings = cheapest ? entryListings(cheapest, used) : 0;
     // in una pila le etichette dei pezzi solo se sono poche (i due Dracula sì, le 11 versioni di una skin no: c'è il numero)
     const stackTags = stack ? [...new Set(stack.flatMap((s) => s.tags))] : [];
-    const tags = stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags;
+    // la collezione base ce l'hanno quasi tutte: sul cartellino resta solo il livello ("Prestige I"), nella scheda c'è tutto
+    const tags = (stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags).map((x) => x.replace(BASE_SET, ""));
     const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
     return (
       <div className="mkt-ticket">
@@ -240,12 +243,11 @@ export function Showcase({
             <div className="mkt-sub">
               <span className="mkt-live">
                 <span className="mkt-dot" aria-hidden="true" />
-                {withShop && !both && best ? `${best === "shop" ? labels.app.source.shopShort : labels.app.source.steam} · ` : null}
+                {withShop && !both && best === "shop" ? `${labels.app.source.shopShort} · ` : null}
                 {stack
                   ? fillMarket(l.stackOnSale, { on: fmt(on.length), n: fmt(stack.length) })
-                  : listings === 1
-                    ? l.offersOne
-                    : fillMarket(l.offers, { n: fmt(listings) })}
+                  : // "In vendita · 33 offerte" va su due righe nelle carte piccole: il pallino verde dice già "in vendita"
+                    (listings === 1 ? l.offersOne : fillMarket(l.offers, { n: fmt(listings) })).split(" · ").pop()}
               </span>
             </div>
             {!stack && before !== null && used.includes("steam") ? (

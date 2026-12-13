@@ -49,6 +49,7 @@ const entry = (over: Partial<MarketEntry> = {}): MarketEntry => ({
   tier: "Top 32",
   rarity: "Unique",
   icon: "B3KZEgcCLTGQoM394qcZ",
+  art: null,
   fallback: "/cards/dracula.webp",
   price: 82_275,
   listings: 2,

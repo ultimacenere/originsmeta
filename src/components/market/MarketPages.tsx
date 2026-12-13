@@ -17,11 +17,11 @@ import { marketAccess } from "@/lib/market/access";
 import { MARKET_PUBLIC } from "@/lib/community/badges";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
-import { LocalTime } from "@/components/LocalTime";
 import { PageNotes } from "@/components/PageNotes";
 import { ItemPrices } from "./ItemPrices";
 import { AlertButton } from "./AlertButton";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
+import { ReadAgo } from "./ReadAgo";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
 /**
@@ -78,7 +78,7 @@ function StatusLine({ locale, status, live }: { locale: Locale; status: MarketSt
       <p className="mt-1 text-pale-muted">
         {status?.lastPageAt ? (
           <>
-            {s.lastCheck} <LocalTime iso={status.lastPageAt} locale={locale} utcLabel={s.utc} />
+            {s.lastCheck} <ReadAgo iso={status.lastPageAt} locale={locale} utcLabel={s.utc} />
           </>
         ) : (
           s.neverChecked
@@ -103,7 +103,7 @@ function ShowcaseStatus({ locale, items, status }: { locale: Locale; items: read
       {first ? <span>{fillMarket(items.length === 1 ? l.showcase.seenOne : l.showcase.seen, { n: fmt(items.length), day: formatDate(locale, first.slice(0, 10)) })}</span> : null}
       {status?.lastPageAt ? (
         <span className="text-pale-muted">
-          {l.showcase.lastRead} <LocalTime iso={status.lastPageAt} locale={locale} utcLabel={l.status.utc} />
+          {l.showcase.lastRead} <ReadAgo iso={status.lastPageAt} locale={locale} utcLabel={l.status.utc} />
         </span>
       ) : null}
     </div>
@@ -283,8 +283,8 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const path = `${board}/${item.slug}`;
   const card = source === "origins" && item.card ? getCard(item.card) : undefined;
   const [self, ...others] = attachShopQuotes(marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale), shopPrices.quotes, latestFx(data.fx));
-  // per Origins l'icona originale di Steam (200×200): le misure più grandi aggiungono solo un margine trasparente
-  const image = self.icon ? iconUrl(self.icon, demo ? 512 : 200) : self.fallback;
+  // il ritaglio nitido, se c'è; se no l'icona originale di Steam (200×200: le misure più grandi aggiungono solo margine)
+  const image = self.art ? self.art : self.icon ? iconUrl(self.icon, demo ? 512 : 200) : self.fallback;
   const twins: StoryTwin[] = [
     { slug: self.slug, href: null, title: self.title, tags: self.tags, price: item.price, lastPrice: item.last_price, daily: data.daily, self: true },
     ...others.map((o, i) => ({ slug: o.slug, href: `${board}/${o.slug}`, title: o.title, tags: o.tags, price: o.price, lastPrice: o.lastPrice, daily: data.siblings[i].daily, self: false })),
@@ -306,7 +306,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
       </Link>
       <div className="mkt-hero mt-4">
         <div className={`mkt-hero-img ${demo ? "is-wide" : ""}`}>
-          {image ? <Image src={image} alt={item.name} fill sizes="(min-width: 768px) 180px, 110px" priority className={self.icon ? "is-icon" : ""} /> : null}
+          {image ? <Image src={image} alt={item.name} fill sizes="(min-width: 768px) 280px, 110px" priority /> : null}
         </div>
         <div className="min-w-0">
           <h1 className="t-page break-words">{self.title}</h1>

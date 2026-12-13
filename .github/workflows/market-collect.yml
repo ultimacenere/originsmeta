@@ -42,4 +42,4 @@ jobs:
       - name: Giro del mercato
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: node scripts/market-collect.mjs --budget 300
+        run: node scripts/market-collect.mjs --budget 300 --backup

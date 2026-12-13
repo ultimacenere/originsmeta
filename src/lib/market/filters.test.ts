@@ -48,6 +48,7 @@ const entry = (over: Partial<MarketEntry> = {}): MarketEntry => ({
   tier: "Top 32",
   rarity: "Unique",
   icon: null,
+  art: null,
   fallback: null,
   price: 10_000,
   listings: 2,

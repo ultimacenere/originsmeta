@@ -70,16 +70,24 @@
   font-size: 0.8rem;
   padding: 0.3rem 0.75rem;
 }
+/* carte più piccole e nitide dal 13/12/2026 (Pierluigi: "forse ridurre la grandezza aiuta?"); le skin larghe della
+   controfigura tengono le colonne di prima */
 .mkt-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem 1rem;
+  gap: 1.4rem 0.85rem;
 }
 @media (min-width: 640px) {
-  .mkt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mkt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mkt-grid.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .mkt-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .mkt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .mkt-grid.is-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+}
+@media (min-width: 1280px) {
+  .mkt-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .mkt-grid.is-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 /* una cella della griglia: la scheda del pezzo e, sotto, il link allo Shop (fuori dalla scheda: niente link nel link) */
 .mkt-cell {
@@ -102,12 +110,11 @@
   padding: 0;
   cursor: pointer;
 }
-/* Le icone di Steam dei pezzi di Origins sono quadrate, con la custodia gradata al centro su un fondo grigio: lo
-   scaffale in 3:5 e `cover` tolgono solo il fondo ai lati, la custodia (con la carta e i suoi crediti) resta intera.
-   Le immagini di riserva (la carta della collezione) e le skin della controfigura restano `contain`. */
+/* I ritagli delle carte hanno tutti la stessa misura (586 × 680, CARD_BOX di scripts/market-art.mjs): lo scaffale ha la
+   loro forma, così la carta lo riempie; dorsi, emote e avatar ci stanno interi al centro. */
 .mkt-shelf {
   position: relative;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 586 / 680;
   max-width: 100%;
 }
 .mkt-grid.is-wide .mkt-shelf {
@@ -117,14 +124,8 @@
   object-fit: contain;
   transition: transform 180ms ease, filter 260ms ease;
 }
-.mkt-shelf img.is-icon {
-  object-fit: cover;
-}
-.mkt-grid.is-wide .mkt-shelf img.is-icon {
-  object-fit: contain;
-}
 .mkt-case.is-off .mkt-front {
-  filter: grayscale(1) brightness(0.55) contrast(0.95);
+  filter: grayscale(0.7) brightness(0.6);
 }
 .mkt-case.is-on .mkt-shelf::after {
   content: "";
@@ -143,11 +144,11 @@
   transform: translateY(-4px) rotate(-0.6deg);
 }
 .mkt-back {
-  transform: translate(10%, -4%) rotate(5deg);
+  transform: translate(4%, -4%) rotate(4deg);
   filter: grayscale(1) brightness(0.42);
 }
 .mkt-case:hover .mkt-back {
-  transform: translate(13%, -6%) rotate(7deg);
+  transform: translate(6%, -5%) rotate(5deg);
 }
 .mkt-count {
   position: absolute;
@@ -171,12 +172,12 @@
   background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night-2) 100%);
   border: 2px solid var(--color-sky);
   border-radius: 10px;
-  padding: 0.55rem 0.7rem 0.6rem 1.3rem;
-  rotate: -1.2deg;
+  padding: 0.4rem 0.5rem 0.5rem 1.15rem;
+  rotate: -1deg;
   transition: rotate 220ms ease;
 }
 .mkt-cell:nth-child(even) .mkt-ticket {
-  rotate: 1deg;
+  rotate: 0.8deg;
 }
 .mkt-case:hover .mkt-ticket {
   rotate: 0deg;
@@ -184,7 +185,7 @@
 .mkt-ticket::before {
   content: "";
   position: absolute;
-  left: 0.45rem;
+  left: 0.35rem;
   top: 50%;
   width: 0.42rem;
   height: 0.42rem;
@@ -225,7 +226,7 @@
 }
 .mkt-price {
   margin-top: 0.35rem;
-  font: 800 1.45rem/1.1 var(--font-mono);
+  font: 800 1.25rem/1.1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--color-chalk);
 }
@@ -235,12 +236,12 @@
 }
 .mkt-sub {
   margin-top: 0.2rem;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--color-pale-muted);
 }
 .mkt-sub .mkt-live {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 /* ---------- due fonti dei prezzi (09/12/2026, fase 2): Steam e OmniMeta Shop ---------- */
@@ -314,11 +315,11 @@
   align-items: start;
 }
 @media (min-width: 768px) {
-  .mkt-hero { grid-template-columns: 180px minmax(0, 1fr); }
+  .mkt-hero { grid-template-columns: 280px minmax(0, 1fr); }
 }
 .mkt-hero-img {
   position: relative;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 586 / 680;
   max-width: 100%;
 }
 .mkt-hero-img.is-wide {
@@ -326,9 +327,6 @@
 }
 .mkt-hero-img img {
   object-fit: contain;
-}
-.mkt-hero-img:not(.is-wide) img.is-icon {
-  object-fit: cover;
 }
 .mkt-big {
   font: 800 2.5rem/1.05 var(--font-mono);

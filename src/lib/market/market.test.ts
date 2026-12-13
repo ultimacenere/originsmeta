@@ -41,6 +41,9 @@ import {
   defaultSortDir,
   familyOf,
   piecePartsOf,
+  agoParts,
+  backupPlan,
+  isStaleRead,
   type BoardItem,
   // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 } from "./market.ts";
@@ -340,7 +343,28 @@ describe("famiglie e parti del nome (vetrina, 28/11/2026)", () => {
     assert.deepEqual(piecePartsOf("Dracula Crimson Cup Tournament Card | Top 32_unique", "Dracula"), { set: "Crimson Cup", tier: "Top 32", rarity: "Unique" });
     assert.deepEqual(piecePartsOf("Lightning Strike GDC 2026 Tournament Card | Top 8_unique", "Lightning Strike"), { set: "GDC 2026", tier: "Top 8", rarity: "Unique" });
     assert.deepEqual(piecePartsOf("Mulan Alpha Prestige | Prestige III_unique", "Mulan"), { set: "Alpha Prestige", tier: "Prestige III", rarity: "Unique" });
+    // nomi della 0.9 (09/12/2026)
+    assert.deepEqual(piecePartsOf("Golden Egg | Myths & Legends | #022 | Prestige I_unique", "Golden Egg"), { set: "Myths & Legends", tier: "Prestige I", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Scarecrow | Myths & Legends | #052 | Harvest Bowl-Top 16_unique", "Scarecrow"), { set: "Harvest Bowl", tier: "Top 16", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Dorothy | Myths & Legends | #203 | Harvest Bowl-top 32 | Alpha Edition_unique", "Dorothy"), { set: "Harvest Bowl", tier: "Top 32 · Alpha Edition", rarity: "Unique" });
+    assert.deepEqual(piecePartsOf("Big Bad Wolf | Myths & Legends | #014 | Alternate Art | Alpha Edition_unique", "Big Bad Wolf"), { set: "Myths & Legends", tier: "Alternate Art · Alpha Edition", rarity: "Unique" });
     assert.deepEqual(piecePartsOf("Merlin", "Merlin"), { set: null, tier: null, rarity: null });
+  });
+});
+
+describe("da quanto sono fermi i prezzi (13/12/2026)", () => {
+  const now = Date.parse("2026-12-13T14:37:00Z");
+  test("minuti, ore e giorni, mai nel futuro", () => {
+    assert.deepEqual(agoParts(now - 4 * 60_000, now), { value: -4, unit: "minute" });
+    assert.deepEqual(agoParts(now - 6 * 3600_000, now), { value: -6, unit: "hour" });
+    assert.deepEqual(agoParts(now - 3 * 86_400_000, now), { value: -3, unit: "day" });
+    assert.equal(Math.abs(agoParts(now + 60_000, now).value), 0);
+  });
+  test("la riserva parte solo con i prezzi in ritardo", () => {
+    assert.equal(isStaleRead(now - 20 * 60_000, now), false);
+    assert.equal(backupPlan("2026-12-13T14:33:41Z", now), "skip");
+    assert.equal(backupPlan("2026-12-13T13:37:00Z", now), "run");
+    assert.equal(backupPlan(null, now), "run");
   });
 });
 
@@ -450,9 +474,10 @@ describe("giro avviato da Vercel su GitHub (18/10/2026)", () => {
   test("il file del lavoro esiste, il cron di Vercel chiama la rotta, GitHub tiene la riserva oraria", () => {
     const wf = fs.readFileSync(new URL("../../../.github/workflows/market-collect.yml", import.meta.url), "utf8");
     assert.match(wf, /workflow_dispatch:/);
-    assert.ok(wf.includes('cron: "17 * * * *"'), "riserva oraria di GitHub");
+    assert.ok(wf.includes('cron: "47 */6 * * *"'), "riserva della riserva");
+    assert.match(wf, /market-collect\.mjs .*--backup/, "la riserva esce rossa se i prezzi sono fermi");
     const vercel = JSON.parse(fs.readFileSync(new URL("../../../vercel.json", import.meta.url), "utf8"));
-    assert.ok(vercel.crons.some((c: { path: string; schedule: string }) => c.path === "/api/cron/market-dispatch" && c.schedule === "*/10 * * * *"));
+    assert.ok(vercel.crons.some((c: { path: string; schedule: string }) => c.path === "/api/cron/market-dispatch" && c.schedule === "17 * * * *"));
     assert.ok(!vercel.crons.some((c: { path: string }) => c.path === "/api/cron/market"), "il giro su Vercel riceve 429 da Steam: non va nel cron");
   });
 });

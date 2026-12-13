@@ -1,8 +1,11 @@
 import type { Locale } from "@/lib/i18n";
 import { getCard, sagas } from "@/lib/data/cards";
+import marketArt from "@/lib/data/market-art.json";
 import { marketLabels } from "@/lib/marketLabels";
 import { MARKET_SOURCES, familyOf, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "./market";
 import type { CardRarity, MarketEntry } from "./filters";
+
+const ART: Record<string, { icon: string | null; w: number; h: number }> = marketArt;
 
 /**
  * I pezzi del tabellone come li usano vetrina, filtri e API (09/12/2026; prima `showcaseItems` di MarketPages.tsx): la
@@ -32,6 +35,16 @@ export function marketEntries(items: readonly BoardItem[], source: MarketSourceI
       group = parts.set ?? kinds[it.kind];
       set = parts.set;
       tier = parts.tier ?? (parts.set ? null : variant);
+      // dorsi, emote, avatar, titoli: "Final Cut | Card Back" → titolo "Final Cut", etichetta "Card Back" (13/12/2026; prima
+      // il titolo ripeteva tutto e il nome di ogni emote finiva fra le collezioni dei filtri)
+      if (it.kind !== "card" && !card) {
+        const [first, ...rest] = it.hash_name.split(" | ").map((x) => x.trim());
+        title = rest.length ? first : it.name;
+        tags = rest.length ? [rest.join(" · ")] : [];
+        set = null;
+        tier = rest.length ? rest[rest.length - 1] : null;
+        group = tier ?? kinds[it.kind];
+      }
     } else {
       title = family.replace(/^[a-z]+:/, "");
       tags = it.kind === "card" && variant ? [variant] : [];
@@ -59,6 +72,7 @@ export function marketEntries(items: readonly BoardItem[], source: MarketSourceI
       tier,
       rarity,
       icon: MARKET_SOURCES[source].icons ? it.icon : null,
+      art: source === "origins" && ART[it.slug] ? `/media/market/${it.slug}.webp` : null,
       fallback: card ? `/cards/${card.slug}.webp` : null,
       price: it.price,
       listings: it.listings,

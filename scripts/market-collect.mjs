@@ -5,18 +5,22 @@
 // dal cursore di market_sources, legge una pagina della ricerca del mercato (/market/actions dal 25/11/2026) ogni 2,5 secondi e la salva con la funzione
 // market_ingest del database, che accetta solo il segreto del cron (CRON_SECRET, lo stesso di Vercel e di
 // scripts/set-cron-key.mjs). Indirizzo e chiave pubblica di Supabase da src/lib/supabase/env.ts.
-// Uso: CRON_SECRET=… node scripts/market-collect.mjs [--budget <secondi>]   (Node 24: importa i .ts direttamente)
-// Esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
+// Uso: CRON_SECRET=… node scripts/market-collect.mjs [--budget <secondi>] [--backup]   (Node 24: importa i .ts direttamente)
+// --backup (GitHub, 13/12/2026): se il PC ha letto da poco non fa niente; se i prezzi sono in ritardo riprova dopo ogni 429
+// fino alla fine del tempo e, se Origins non avanza, esce con 1: il lavoro diventa rosso e GitHub avvisa per email.
+// Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
 // Dal 25/11/2026 Steam risponde 429 anche ai server di GitHub: ogni 10 minuti lo lancia il PC di Pierluigi
 // (scripts/market-pc-run.mjs, attività pianificata "OriginsMeta Mercato"), GitHub Actions resta la riserva oraria.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARKET_SOURCE_IDS, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { MARKET_SOURCE_IDS, backupPlan, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const budgetArg = args.indexOf("--budget");
+const backup = args.includes("--backup");
+const RETRY_429_MS = 45_000;
 const budgetMs = (budgetArg >= 0 ? Number(args[budgetArg + 1]) : 300) * 1000;
 const secret = (process.env.CRON_SECRET ?? "").trim();
 if (secret.length < 32) {
@@ -52,7 +56,18 @@ async function usdPerEur() {
   }
 }
 
+if (backup) {
+  const last = await rest("market_sources?select=last_page_at&id=eq.origins");
+  const at = last.ok ? last.body?.[0]?.last_page_at : null;
+  if (backupPlan(at, Date.now()) === "skip") {
+    console.log(`Riserva non necessaria: ultima lettura ${at}.`);
+    process.exit(0);
+  }
+  console.warn(`Prezzi in ritardo (ultima lettura: ${at ?? "mai"}): provo da qui.`);
+}
+
 const deadline = Date.now() + budgetMs;
+let originsPages = 0;
 const fx = await usdPerEur();
 console.log(`Cambio BCE: ${fx ?? "non disponibile"}`);
 let rateLimited = false;
@@ -75,6 +90,11 @@ for (const id of MARKET_SOURCE_IDS) {
     try {
       const res = await fetch(searchUrl(source, start), { headers: STEAM_SEARCH_HEADERS, signal: AbortSignal.timeout(20_000) });
       if (res.status === 429) {
+        if (backup && Date.now() + RETRY_429_MS < deadline) {
+          console.warn(`[${id}] Steam 429: riprovo fra ${RETRY_429_MS / 1000} secondi`);
+          await sleep(RETRY_429_MS);
+          continue;
+        }
         rateLimited = true;
         console.warn(`[${id}] Steam 429 (troppe richieste) alla pagina da ${start}: riprendo al prossimo giro`);
         break;
@@ -112,6 +132,7 @@ for (const id of MARKET_SOURCE_IDS) {
       break;
     }
     pages += 1;
+    if (id === "origins") originsPages += 1;
     if (page.grouped) console.log(`[${id}] ${page.grouped} righe raggruppate da Steam saltate (pagina da ${start})`);
     saved += Number(r.body) || 0;
     if (done) {
@@ -125,5 +146,9 @@ for (const id of MARKET_SOURCE_IDS) {
   await sleep(STEAM_PAGE_GAP_MS);
 }
 
+if (backup && originsPages === 0) {
+  console.error("::error::Prezzi del Mercato fermi: il PC non legge e Steam blocca anche GitHub.");
+  process.exit(1);
+}
 if (failed) process.exit(1);
 console.log(rateLimited ? "Fermato da Steam (429): nessun errore, il prossimo giro riprende." : "Fatto.");

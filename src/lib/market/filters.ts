@@ -117,6 +117,8 @@ export type MarketEntry = {
   /** rarità scritta da Steam nel nome del pezzo (Unique…) */
   rarity: string | null;
   icon: string | null;
+  /** il ritaglio nitido in public/media/market (scripts/market-art.mjs); null finché non c'è: allora vale `icon` */
+  art: string | null;
   fallback: string | null;
   price: number | null;
   listings: number;
