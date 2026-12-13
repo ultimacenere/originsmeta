@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
@@ -11,11 +10,12 @@ import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
 import { ReadAgo } from "./ReadAgo";
+import { RowThumb, useMarketView } from "./view";
 import "./market.css";
 
 /**
  * L'elenco degli annunci (13/12/2026): una riga ciascuno, fitte, con ricerca, tipo, grado, prezzo massimo e ordine. Tutto è
- * già nella pagina (ISR), il browser non chiama né Steam né il database; a scheda visibile la pagina si rilegge da sola.
+ * già nella pagina (ISR; righe fitte di partenza, o schede con l'interruttore di view.tsx), il browser non chiama né Steam né il database; a scheda visibile la pagina si rilegge da sola.
  */
 
 export type OfferPiece = { slug: string; title: string; tags: string[]; type: string; image: string | null; steam: string; haystack: string };
@@ -29,6 +29,7 @@ const REFRESH_MS = 150_000;
 
 export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string }) {
   const router = useRouter();
+  const view = useMarketView("table");
   const currency = useMarketCurrency(locale);
   const [q, setQ] = useState("");
   const [type, setType] = useState<string | null>(null);
@@ -105,7 +106,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
         </select>
         <CurrencySwitch locale={locale} label={currencyLabel} />
       </div>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={L.type}>
+      <div className="mkt-jump mt-3" role="group" aria-label={L.type}>
         {chip(null, L.all)}
         {types.map((t) => chip(t.id, t.label))}
       </div>
@@ -126,32 +127,34 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       </dl>
 
       {shown.length ? (
-        <ul className="mkt-offers mt-4">
+        <ul className={`mkt-offers mkt-view is-${view} mt-4`}>
           {shown.slice(0, limit).map((r, i) => (
             <li key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${i}`}>
-              <span className="mkt-thumb">{r.piece.image ? <Image src={r.piece.image} alt="" fill sizes="44px" /> : null}</span>
-              <span className="min-w-0 flex-1">
-                <Link href={`${base}/${r.piece.slug}`} prefetch={false} className="mkt-name hover:underline">
-                  {r.title}
-                </Link>
-                {r.piece.tags.length ? <span className="block truncate text-xs text-pale-muted">{r.piece.tags.join(" · ")}</span> : null}
-                {r.grade || r.n > 1 || r.seen ? (
-                  <span className="block text-xs text-pale">
-                    {r.grade ? <span className={r.grade === "S" || r.grade === "10E" ? "font-extrabold text-gold" : "font-extrabold"}>{gradeName(r.grade, grades)}</span> : r.n > 1 ? fillMarket(L.pieces, { n: int(r.n) }) : null}
-                    {r.seen ? (
-                      <span className="text-pale-muted">
-                        {r.grade || r.n > 1 ? " · " : null}
-                        {before}
-                        <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
-                        {after}
-                      </span>
-                    ) : null}
-                  </span>
-                ) : null}
+              <RowThumb src={r.piece.image} />
+              <span className="mkt-row">
+                <span className="min-w-0 flex-1">
+                  <Link href={`${base}/${r.piece.slug}`} prefetch={false} className="mkt-name hover:underline">
+                    {r.title}
+                  </Link>
+                  {r.piece.tags.length ? <span className="block truncate text-xs text-pale-muted">{r.piece.tags.join(" · ")}</span> : null}
+                  {r.grade || r.n > 1 || r.seen ? (
+                    <span className="block text-xs text-pale">
+                      {r.grade ? <span className={r.grade === "S" || r.grade === "10E" ? "font-extrabold text-gold" : "font-extrabold"}>{gradeName(r.grade, grades)}</span> : r.n > 1 ? fillMarket(L.pieces, { n: int(r.n) }) : null}
+                      {r.seen ? (
+                        <span className="text-pale-muted">
+                          {r.grade || r.n > 1 ? " · " : null}
+                          {before}
+                          <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
+                          {after}
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : null}
+                </span>
+                <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
+                  {money(r.cents)}
+                </a>
               </span>
-              <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
-                {money(r.cents)}
-              </a>
             </li>
           ))}
         </ul>

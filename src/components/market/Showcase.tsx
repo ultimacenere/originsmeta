@@ -33,6 +33,8 @@ import { gradeName, ticketGrades } from "@/lib/market/grades";
 import { Change } from "./Change";
 import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
+import { ShowcaseTable } from "./ShowcaseTable";
+import { useMarketView } from "./view";
 import "./market.css";
 
 /**
@@ -55,6 +57,8 @@ import "./market.css";
  * Dal 13/12/2026 i pezzi di Origins stanno in gruppi con il titoletto (carte premio, Prestige IV–I, capsule, dorsi, emote…:
  * `groupEntries`), finché l'ordinamento è quello di partenza; senza filtri ogni gruppo mostra le prime due o tre file e il
  * tasto per vederlo tutto (i pezzi nascosti restano nell'HTML, il taglio è solo in market.css).
+ *
+ * Dal 13/12/2026 chi guarda può scegliere la tabella (view.tsx, ShowcaseTable.tsx): un pezzo per riga, stessi dati e filtri.
  */
 
 export type ShowcaseItem = MarketEntry;
@@ -120,6 +124,7 @@ export function Showcase({
   wide = false,
   alerts,
   soldLabel,
+  soldHead,
   gradeLabels,
   groupLabels,
 }: {
@@ -144,8 +149,10 @@ export function Showcase({
   alerts?: { href: string; label: string; aria: string; demo: boolean };
   /** "{n} venduti in 7 giorni" sul cartellino (13/12/2026) */
   soldLabel: string;
+  /** intestazione dei venduti nella tabella */
+  soldHead: string;
   /** "Grado {g}" sul cartellino delle carte da collezione (13/12/2026) */
-  gradeLabels: { grade: string; none: string };
+  gradeLabels: { title: string; grade: string; none: string };
   /** titoletti dei gruppi (13/12/2026) */
   groupLabels: MarketGroupLabels;
 }) {
@@ -154,6 +161,7 @@ export function Showcase({
   const mounted = useMounted();
   const f = useBoardFilters();
   const currency = useMarketCurrency(locale);
+  const view = useMarketView("cards");
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [full, setFull] = useState<Set<PieceGroup>>(() => new Set());
   const [panel, setPanel] = useState(false);
@@ -485,6 +493,8 @@ export function Showcase({
             <p>{q && active === 1 ? fillMarket(l.noMatch, { q: f.q.trim() }) : fl.none}</p>
           )}
         </div>
+      ) : view === "table" ? (
+        <ShowcaseTable items={shown} f={f} set={set} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} gradeLabels={gradeLabels} soldHead={soldHead} />
       ) : (
         <>
           {groups && active === 0 ? (
@@ -527,7 +537,7 @@ export function Showcase({
         </>
       )}
 
-      {open.size > 0 && active === 0 ? (
+      {open.size > 0 && active === 0 && view === "cards" ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {[...open].map((fam) => {
             const name = items.find((it) => stackKey(it) === fam)?.title ?? fam;

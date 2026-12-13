@@ -97,7 +97,7 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-.mkt-jump > a { flex: none; }
+.mkt-jump > * { flex: none; }
 .mkt-group {
   margin-top: 2.75rem;
   scroll-margin-top: 6rem;
@@ -716,6 +716,95 @@ a.mkt-twin:focus-visible {
 .mkt-offer-price:focus-visible {
   text-decoration: underline;
 }
+
+/* ---------- schede o tabella (13/12/2026, view.tsx) ---------- */
+/* una riga di annunci o vendite: nome a sinistra, prezzo a destra; in schede diventa immagine grande e cartellino */
+.mkt-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.mkt-row-end {
+  flex: none;
+  text-align: right;
+}
+.mkt-view.is-cards:is(ul),
+.mkt-view.is-cards .mkt-sales-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 0.85rem;
+}
+@media (min-width: 640px) {
+  .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mkt-view.is-cards .mkt-sales-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+.mkt-view.is-cards li {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+}
+.mkt-view.is-cards .mkt-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 586 / 680;
+}
+.mkt-view.is-cards .mkt-row {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.15rem;
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night-2) 100%);
+  border: 2px solid var(--color-sky);
+  border-radius: 10px;
+  padding: 0.4rem 0.6rem 0.5rem;
+}
+.mkt-view.is-cards .mkt-row-end { text-align: left; }
+.mkt-view.is-cards .mkt-offer-price { font-size: 1.25rem; }
+/* la vetrina in tabella */
+.mkt-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-chalk);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-table th,
+.mkt-table td {
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border-bottom: 1px solid var(--color-felt-line);
+  text-align: left;
+  vertical-align: middle;
+}
+.mkt-table th:last-child,
+.mkt-table td:last-child { padding-right: 0; }
+.mkt-table .is-num { text-align: right; }
+.mkt-table thead th {
+  color: var(--color-pale-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.mkt-table thead button {
+  min-height: 2rem;
+  text-align: inherit;
+  cursor: pointer;
+}
+.mkt-table thead button:hover,
+.mkt-table thead th[aria-sort] { color: var(--color-sky); }
+.mkt-table-price {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--color-mint);
+}
+.mkt-table .is-off td { color: var(--color-chalk-muted); }
+.mkt-table .is-off .mkt-thumb { filter: grayscale(0.7) brightness(0.6); }
 
 /* ---------- prezzi per grado (13/12/2026) ---------- */
 .mkt-grades {

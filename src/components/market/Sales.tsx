@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page";
@@ -17,6 +16,7 @@ import { PageNotes } from "@/components/PageNotes";
 import { CurrencySwitch, MarketMoney } from "./currency";
 import { ReadAgo } from "./ReadAgo";
 import { SalesChart } from "./SalesChart";
+import { RowThumb, ViewArea } from "./view";
 
 /**
  * Vendite e ordini di acquisto del Mercato (13/12/2026, Pierluigi: "parti con vendite e ordini di acquisto"): il riepilogo
@@ -62,7 +62,7 @@ export function SalesStrip({ locale, summary, usdPerEur, link = false }: { local
 
 function Thumb({ entry }: { entry: MarketEntry | undefined }) {
   const src = entry ? (entry.art ?? (entry.icon ? iconUrl(entry.icon, 200) : entry.fallback)) : null;
-  return <span className="mkt-thumb">{src ? <Image src={src} alt="" fill sizes="44px" /> : null}</span>;
+  return <RowThumb src={src} />;
 }
 
 function SaleName({ entry, hash, locale }: { entry: MarketEntry | undefined; hash: string; locale: Locale }) {
@@ -138,7 +138,7 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
               }
             />
           </section>
-          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
+          <ViewArea start="table" className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <section aria-labelledby="sales-latest" className="min-w-0">
               <h2 id="sales-latest" className="t-section">
                 {L.latest.title}
@@ -147,14 +147,16 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
                 {ready.overview.latest.slice(0, 30).map((s) => (
                   <li key={`${s.hash}-${s.t}`}>
                     <Thumb entry={byHash.get(s.hash)} />
-                    <SaleName entry={byHash.get(s.hash)} hash={s.hash} locale={locale} />
-                    <span className="shrink-0 text-right">
-                      <span className="block font-mono font-extrabold text-chalk">
-                        <MarketMoney cents={s.price} usdPerEur={fxFor(dayOf(s.t), fxMap, usdPerEur)} locale={locale} />
-                      </span>
-                      <span className="block text-xs text-pale-muted">
-                        {s.n > 1 ? `${fillMarket(L.latest.pieces, { n: int(s.n, locale) })} · ` : null}
-                        <ReadAgo iso={new Date(s.t).toISOString()} locale={locale} utcLabel={l.status.utc} plain />
+                    <span className="mkt-row">
+                      <SaleName entry={byHash.get(s.hash)} hash={s.hash} locale={locale} />
+                      <span className="mkt-row-end">
+                        <span className="block font-mono font-extrabold text-chalk">
+                          <MarketMoney cents={s.price} usdPerEur={fxFor(dayOf(s.t), fxMap, usdPerEur)} locale={locale} />
+                        </span>
+                        <span className="block text-xs text-pale-muted">
+                          {s.n > 1 ? `${fillMarket(L.latest.pieces, { n: int(s.n, locale) })} · ` : null}
+                          <ReadAgo iso={new Date(s.t).toISOString()} locale={locale} utcLabel={l.status.utc} plain />
+                        </span>
                       </span>
                     </span>
                   </li>
@@ -169,18 +171,20 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
                 {top.map((e) => (
                   <li key={e.slug}>
                     <Thumb entry={e} />
-                    <SaleName entry={e} hash={e.hash} locale={locale} />
-                    <span className="shrink-0 text-right">
-                      <span className="block font-mono font-extrabold text-chalk">{fillMarket(L.top.row, { n: int(e.sold7d ?? 0, locale) })}</span>
-                      <span className="block text-xs text-pale-muted">
-                        <MarketMoney cents={e.price} usdPerEur={usdPerEur} locale={locale} empty={l.board.noOffers} />
+                    <span className="mkt-row">
+                      <SaleName entry={e} hash={e.hash} locale={locale} />
+                      <span className="mkt-row-end">
+                        <span className="block font-mono font-extrabold text-chalk">{fillMarket(L.top.row, { n: int(e.sold7d ?? 0, locale) })}</span>
+                        <span className="block text-xs text-pale-muted">
+                          <MarketMoney cents={e.price} usdPerEur={usdPerEur} locale={locale} empty={l.board.noOffers} />
+                        </span>
                       </span>
                     </span>
                   </li>
                 ))}
               </ol>
             </section>
-          </div>
+          </ViewArea>
         </>
       ) : (
         <p className="mt-4 max-w-3xl text-pale">{L.soon}</p>

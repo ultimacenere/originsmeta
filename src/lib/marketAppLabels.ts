@@ -17,6 +17,7 @@ const en = {
     alerts: "My alerts",
     demo: "Engine test",
   },
+  view: { label: "View", cards: "Grid", table: "Table" },
   source: {
     label: "Prices",
     steam: "Steam",
@@ -82,6 +83,7 @@ const it: MarketAppLabels = {
     alerts: "I miei avvisi",
     demo: "Prova del motore",
   },
+  view: { label: "Vista", cards: "Schede", table: "Tabella" },
   source: {
     label: "Prezzi",
     steam: "Steam",
@@ -145,6 +147,7 @@ const es: MarketAppLabels = {
     alerts: "Mis alertas",
     demo: "Prueba del motor",
   },
+  view: { label: "Vista", cards: "Tarjetas", table: "Tabla" },
   source: {
     label: "Precios",
     steam: "Steam",
@@ -208,6 +211,7 @@ const fr: MarketAppLabels = {
     alerts: "Mes alertes",
     demo: "Test du moteur",
   },
+  view: { label: "Affichage", cards: "Vignettes", table: "Liste" },
   source: {
     label: "Prix",
     steam: "Steam",
@@ -271,6 +275,7 @@ const pt: MarketAppLabels = {
     alerts: "Meus alertas",
     demo: "Teste do motor",
   },
+  view: { label: "Visualização", cards: "Cartões", table: "Tabela" },
   source: {
     label: "Preços",
     steam: "Steam",
@@ -334,6 +339,7 @@ const de: MarketAppLabels = {
     alerts: "Meine Alarme",
     demo: "Test der Engine",
   },
+  view: { label: "Ansicht", cards: "Kacheln", table: "Tabelle" },
   source: {
     label: "Preise",
     steam: "Steam",
@@ -397,6 +403,7 @@ const ru: MarketAppLabels = {
     alerts: "Мои оповещения",
     demo: "Проверка движка",
   },
+  view: { label: "Вид", cards: "Плитка", table: "Таблица" },
   source: {
     label: "Цены",
     steam: "Steam",
@@ -460,6 +467,7 @@ const zhCn: MarketAppLabels = {
     alerts: "我的提醒",
     demo: "引擎测试",
   },
+  view: { label: "视图", cards: "卡片", table: "表格" },
   source: {
     label: "价格",
     steam: "Steam",

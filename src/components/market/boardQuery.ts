@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { filtersToQuery, parseFilters, type BoardFilters } from "@/lib/market/filters";
+import { viewOf, withView } from "@/lib/market/view";
 
 /**
  * I filtri del tabellone nell'indirizzo (09/12/2026, fase 1): la query string è l'unico posto dove stanno, così un
@@ -32,7 +33,8 @@ export function useBoardFilters(): BoardFilters {
 }
 
 export function setBoardFilters(next: BoardFilters) {
-  const qs = filtersToQuery(next);
+  // la vista (schede o tabella, view.tsx) sta nello stesso indirizzo e non è un filtro: resta com'è
+  const qs = withView(filtersToQuery(next), viewOf(window.location.search));
   window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
   window.dispatchEvent(new Event(EVENT));
 }

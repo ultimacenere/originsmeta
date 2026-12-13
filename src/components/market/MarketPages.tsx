@@ -239,7 +239,8 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             cardBase={href(locale, "/cards")}
             wide={demo}
             soldLabel={marketSalesLabels[locale].ticket}
-            gradeLabels={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
+            soldHead={`${marketSalesLabels[locale].chart.sold}, ${marketAppLabels[locale].filters.periods["7d"]}`}
+            gradeLabels={{ title: marketGradeLabels[locale].title, grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
             alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />
         </div>
