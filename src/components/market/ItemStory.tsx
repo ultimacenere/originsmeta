@@ -2,11 +2,12 @@
 
 import Link from "@/components/IntentLink";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MARKET_RANGES, convertCents, formatMoney, fxFor, niceTicks, type MarketRange, type PricePoint } from "@/lib/market/market";
+import { MARKET_RANGES, convertCents, formatMoney, fxFor, niceTicks, type MarketRange, type PricePoint, type Tick } from "@/lib/market/market";
 import { HOUR_MS, READ_GAP_MS, eventsOf, priceAt, readingsOf, reliabilityOf, stateAt, stepSegments, storyNotes, typicalPrice, type Reading, type StoryNote } from "@/lib/market/story";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
 import { useMounted } from "@/lib/useMounted";
 import { Change } from "./Change";
+import { PriceTick, type TickLabels } from "./PriceTick";
 import { CurrencySwitch, useMarketCurrency } from "./currency";
 import "./market.css";
 
@@ -16,7 +17,9 @@ import "./market.css";
  * affidabilità a parole e commissioni comprese; il grafico a gradini onesto sulle letture (pieno fra letture di seguito,
  * tratteggiato fra letture lontane, puntini prima di una sparizione, fascia "letto, nessuna offerta"), con le patch e le
  * note numerate a penna; la storia in breve scritta dai dati e i pezzi gemelli sulla stessa scala. Regole pure in
- * src/lib/market/story.ts; i giorni e le ore nel fuso di chi guarda solo dopo l'idratazione (prima UTC, come l'HTML).
+ * src/lib/market/story.ts. Dal 14/12/2026 è tutta la pagina (Pierluigi: "a tutta pagina", "più informazioni possibili a
+ * prima vista"): tre colonne, carta e prezzi per grado a sinistra, numeri e i due grafici bassi affiancati in mezzo, ordini
+ * e gemelli a destra; i pezzi del server arrivano da `head`, `grades`, `strip`, `salesChart` e `book`. I giorni e le ore nel fuso di chi guarda solo dopo l'idratazione (prima UTC, come l'HTML).
  */
 
 export type StoryContext = { t: number; label: string; patch: boolean };
@@ -49,6 +52,13 @@ export function ItemStory({
   readAt,
   context,
   twins,
+  tick,
+  tickLabels,
+  head,
+  grades,
+  strip,
+  salesChart,
+  book,
 }: {
   locale: string;
   labels: Labels;
@@ -68,6 +78,13 @@ export function ItemStory({
   readAt: string | null;
   context: StoryContext[];
   twins: StoryTwin[];
+  tick: Tick | null;
+  tickLabels: TickLabels;
+  head: React.ReactNode;
+  grades: React.ReactNode;
+  strip: React.ReactNode;
+  salesChart: React.ReactNode;
+  book: React.ReactNode;
 }) {
   const s = labels.story;
   const currency = useMarketCurrency(locale);
@@ -101,7 +118,7 @@ export function ItemStory({
   const [scrub, setScrub] = useState<{ t: number; reading: Reading | null; unread: boolean } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [width, setWidth] = useState(760);
+  const [width, setWidth] = useState(420);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -119,8 +136,8 @@ export function ItemStory({
   const values = chartReadings.filter((r) => r.listed && r.price !== null).map((r) => toCur(r.price as number, r.t));
 
   const narrow = width < 520;
-  const H = narrow ? 250 : 300;
-  const pad = { top: 40, right: 14, bottom: 46, left: narrow ? 50 : 62 };
+  const H = 200;
+  const pad = { top: 32, right: 10, bottom: 40, left: Math.max(narrow ? 50 : 62, s.offersLane.length * 6.4 + 12) };
   const x = (t: number) => pad.left + ((t - t0) / (t1 - t0)) * (width - pad.left - pad.right);
   let lo = values.length ? Math.min(...values) : 0;
   let hi = values.length ? Math.max(...values) : 100;
@@ -128,14 +145,14 @@ export function ItemStory({
     lo = lo * 0.9;
     hi = hi * 1.1 + 1;
   }
-  const ticks = niceTicks(Math.max(0, lo), hi, 4);
+  const ticks = niceTicks(Math.max(0, lo), hi, 3);
   lo = Math.min(lo, ticks[0]);
   hi = Math.max(hi, ticks[ticks.length - 1]);
   const yTop = pad.top + 6;
   const yBottom = H - pad.bottom - 6;
   const y = (v: number) => yBottom - ((v - lo) / (hi - lo || 1)) * (yBottom - yTop);
   const tickStep = ticks.length > 1 ? ticks[1] - ticks[0] : 100;
-  const tick = (v: number) => new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: tickStep >= 100 ? 0 : 2, maximumFractionDigits: tickStep >= 100 ? 0 : 2 }).format(v / 100);
+  const axis = (v: number) => new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: tickStep >= 100 ? 0 : 2, maximumFractionDigits: tickStep >= 100 ? 0 : 2 }).format(v / 100);
   // tacche dei giorni distanti almeno 56 px (sul telefono "31 ott" e "1 nov" si toccavano); sotto i due giorni, le ore
   const days = (t1 - t0) / DAY_MS;
   const pxPerDay = (width - pad.left - pad.right) / Math.max(days, 1 / 24);
@@ -237,16 +254,25 @@ export function ItemStory({
   const typicalVs = price !== null && typical ? ((price - typical.median) / typical.median) * 100 : null;
 
   return (
-    <div className="grid gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="mkt-item">
+      <div className="mkt-item-col">
+        <div className="mkt-item-head">{head}</div>
+        {grades ? <div className="mkt-item-grades">{grades}</div> : null}
+      </div>
+      <div className="mkt-item-col">
+      <div className="mkt-item-price">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0" aria-live="polite">
-          <div className={bigClass}>{big}</div>
+          <div className={bigClass}>
+            {big}
+            {!scrub && price !== null ? <PriceTick tick={tick} labels={tickLabels} /> : null}
+          </div>
           <p className="mt-1 text-sm text-pale">{sub}</p>
         </div>
         <CurrencySwitch locale={locale} label={labels.currency} />
       </div>
 
-      <div className="mkt-facts">
+      <div className="mkt-facts mt-3">
         {price !== null && before7 !== null ? (
           <span className="mkt-fact">
             {s.change7d} {change(before7)}
@@ -278,10 +304,13 @@ export function ItemStory({
           </details>
         ) : null}
       </div>
+      {strip}
+      </div>
 
-      <section aria-labelledby="mkt-chart-title" className="card-night mkt-chart p-3 sm:p-5">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="mkt-chart-title" className="t-section">
+      <div className={`mkt-item-charts ${salesChart ? "is-two" : ""}`}>
+      <section aria-labelledby="mkt-chart-title" className="mkt-chart min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <h2 id="mkt-chart-title" className="t-panel">
             {s.chartTitle}
           </h2>
           <div role="group" aria-label={s.chartTitle} className="flex flex-wrap gap-1.5">
@@ -292,10 +321,7 @@ export function ItemStory({
             ))}
           </div>
         </div>
-        <p className="pen-note is-quiet mb-1" aria-hidden="true">
-          {s.scrubHint}
-        </p>
-        <div ref={box}>
+        <div ref={box} className="mt-2">
           {values.length ? (
             <svg
               ref={svgRef}
@@ -323,7 +349,7 @@ export function ItemStory({
                 <g key={v}>
                   <line x1={pad.left} x2={width - pad.right} y1={y(v)} y2={y(v)} stroke="var(--color-night-3)" strokeWidth={1} />
                   <text x={pad.left - 8} y={y(v)} textAnchor="end" dominantBaseline="middle" fontSize={11.5} fill="var(--color-chalk-muted)" className="font-mono">
-                    {tick(v)}
+                    {axis(v)}
                   </text>
                 </g>
               ))}
@@ -413,38 +439,39 @@ export function ItemStory({
               ) : null}
             </svg>
           ) : (
-            <p className="rounded-lg border-2 border-dashed border-night-3 p-6 text-center text-sm text-pale-muted">{s.noStory}</p>
+            <p className="py-10 text-center text-sm text-pale-muted">{s.noStory}</p>
           )}
         </div>
-        <div className="mkt-legend mt-2">
-          <span>
-            <i style={{ background: "var(--color-chalk)" }} />
-            {s.legend.solid}
-          </span>
-          <span>
-            <i style={{ background: "repeating-linear-gradient(90deg, var(--color-chalk) 0 4px, transparent 4px 9px)" }} />
-            {s.legend.gap}
-          </span>
-          <span>
-            <i style={{ background: "repeating-linear-gradient(90deg, var(--color-chalk) 0 1.5px, transparent 1.5px 6px)" }} />
-            {s.legend.trail}
-          </span>
-          {readHours ? (
-            <span>
-              <i style={{ background: "repeating-linear-gradient(45deg, rgba(255,61,154,.7) 0 2px, transparent 2px 5px)" }} />
-              {s.legend.none}
-            </span>
-          ) : null}
-          {ctx.length ? (
-            <span>
-              <i style={{ background: "var(--postit-label)", height: 2 }} />
-              {s.legend.context}
-            </span>
-          ) : null}
-        </div>
         {inRange.length ? (
-          <details className="mt-3 text-sm">
-            <summary className="cursor-pointer text-chalk-muted">{labels.table.show}</summary>
+          <details className="mt-1 text-sm">
+            <summary className="cursor-pointer text-pale-muted">{labels.table.show}</summary>
+            <p className="mt-2 text-pale-muted">{s.scrubHint}</p>
+            <div className="mkt-legend mt-2">
+              <span>
+                <i style={{ background: "var(--color-chalk)" }} />
+                {s.legend.solid}
+              </span>
+              <span>
+                <i style={{ background: "repeating-linear-gradient(90deg, var(--color-chalk) 0 4px, transparent 4px 9px)" }} />
+                {s.legend.gap}
+              </span>
+              <span>
+                <i style={{ background: "repeating-linear-gradient(90deg, var(--color-chalk) 0 1.5px, transparent 1.5px 6px)" }} />
+                {s.legend.trail}
+              </span>
+              {readHours ? (
+                <span>
+                  <i style={{ background: "repeating-linear-gradient(45deg, rgba(255,61,154,.7) 0 2px, transparent 2px 5px)" }} />
+                  {s.legend.none}
+                </span>
+              ) : null}
+              {ctx.length ? (
+                <span>
+                  <i style={{ background: "var(--postit-label)", height: 2 }} />
+                  {s.legend.context}
+                </span>
+              ) : null}
+            </div>
             <div className="mt-2 max-h-80 overflow-auto">
               <table className="w-full text-left">
                 <thead className="text-xs text-chalk-muted">
@@ -475,9 +502,11 @@ export function ItemStory({
         ) : null}
       </section>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <section aria-labelledby="mkt-story" className="card-night p-5">
-          <h2 id="mkt-story" className="t-section mb-3">
+      {salesChart}
+      </div>
+
+        <section aria-labelledby="mkt-story" className="mkt-item-story">
+          <h2 id="mkt-story" className="t-panel mb-2">
             {s.storyTitle}
           </h2>
           {notes.length ? (
@@ -490,13 +519,16 @@ export function ItemStory({
             <p className="text-pale-muted">{s.noStory}</p>
           )}
         </section>
+      </div>
+      <div className="mkt-item-col">
+        {book ? <div className="mkt-item-book">{book}</div> : null}
         <Twins twins={twins} family={family} labels={s} toCur={toCur} money={money} now={now} />
       </div>
     </div>
   );
 }
 
-/** I pezzi della stessa famiglia, piccoli grafici gemelli sulla stessa scala (dal giornaliero); ognuno porta alla sua scheda. */
+/** I pezzi della stessa famiglia, una riga l'uno: nome, linea piccola sulla stessa scala (dal giornaliero), prezzo. */
 function Twins({
   twins,
   family,
@@ -514,24 +546,24 @@ function Twins({
 }) {
   if (twins.length < 2) {
     return (
-      <section aria-labelledby="mkt-twins" className="card-night p-5">
-        <h2 id="mkt-twins" className="t-section mb-3">
+      <section aria-labelledby="mkt-twins" className="mkt-item-twins">
+        <h2 id="mkt-twins" className="t-panel mb-2">
           {fillMarket(s.siblingsTitle, { name: family })}
         </h2>
         <p className="text-pale-muted">{fillMarket(s.onlyPiece, { name: family })}</p>
       </section>
     );
   }
-  const W = 200;
-  const H = 70;
+  const W = 90;
+  const H = 28;
   const all = twins.flatMap((t) => t.daily.map((p) => ({ t: Date.parse(p.t), v: toCur(p.close, Date.parse(p.t)) })));
   const tMin = all.length ? Math.min(...all.map((p) => p.t)) : now - 30 * DAY_MS;
   const vMax = all.length ? Math.max(...all.map((p) => p.v)) * 1.08 : 1;
   const xx = (t: number) => 3 + ((t - tMin) / Math.max(1, now - tMin)) * (W - 6);
-  const yy = (v: number) => H - 5 - (v / vMax) * (H - 12);
+  const yy = (v: number) => H - 3 - (v / vMax) * (H - 6);
   return (
-    <section aria-labelledby="mkt-twins" className="card-night p-5">
-      <h2 id="mkt-twins" className="t-section mb-3">
+    <section aria-labelledby="mkt-twins" className="mkt-item-twins">
+      <h2 id="mkt-twins" className="t-panel mb-2">
         {fillMarket(s.siblingsTitle, { name: family })}
       </h2>
       <div className="mkt-twins">
@@ -541,16 +573,16 @@ function Twins({
           const last = pts[pts.length - 1];
           const body = (
             <>
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={[tw.title, ...tw.tags].join(" · ")}>
-                <rect x={0} y={0} width={W} height={H} rx={8} fill="rgba(14,7,31,0.45)" />
-                {pts.length ? <path d={path} fill="none" stroke={tw.self ? "var(--color-mint)" : "var(--color-sky)"} strokeWidth={2.2} /> : null}
-                {last ? <circle cx={xx(last.t)} cy={yy(last.v)} r={3.5} fill={tw.price !== null ? "var(--color-mint)" : "var(--color-felt)"} stroke={tw.self ? "var(--color-mint)" : "var(--color-sky)"} strokeWidth={2} /> : null}
+              <b>{tw.tags.join(" · ") || tw.title}</b>
+              <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+                {pts.length ? <path d={path} fill="none" stroke={tw.self ? "var(--color-mint)" : "var(--color-sky)"} strokeWidth={1.8} /> : null}
+                {last ? <circle cx={xx(last.t)} cy={yy(last.v)} r={2.5} fill={tw.price !== null ? "var(--color-mint)" : "var(--color-felt)"} stroke={tw.self ? "var(--color-mint)" : "var(--color-sky)"} strokeWidth={2} /> : null}
               </svg>
-              <span className="mkt-twin-cap">
-                <b>{tw.tags.join(" · ") || tw.title}</b>
-                {" · "}
-                {tw.price !== null ? money(tw.price, now) : tw.lastPrice !== null ? `${s.noOffers} (${money(tw.lastPrice, now)})` : s.noOffers}
-              </span>
+              {tw.price !== null ? (
+                <span className="mkt-twin-price">{money(tw.price, now)}</span>
+              ) : (
+                <span className="mkt-twin-price is-off">{tw.lastPrice !== null ? `${s.noOffers} (${money(tw.lastPrice, now)})` : s.noOffers}</span>
+              )}
             </>
           );
           return tw.href && !tw.self ? (
@@ -564,7 +596,7 @@ function Twins({
           );
         })}
       </div>
-      <p className="mt-3 text-sm text-pale-muted">{s.siblingsNote}</p>
+      <p className="mt-2 text-xs text-pale-muted">{s.siblingsNote}</p>
     </section>
   );
 }

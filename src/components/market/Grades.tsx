@@ -11,24 +11,23 @@ export function ItemGradesSection({ locale, data, usdPerEur }: { locale: Locale;
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const [before, after = ""] = L.readAt.split("{when}");
   return (
-    <section aria-labelledby="item-grades" className="mt-8">
-      <h2 id="item-grades" className="t-section">
+    <section aria-labelledby="item-grades">
+      <h2 id="item-grades" className="t-panel">
         {L.title}
       </h2>
-      <p className="mt-1 text-sm text-pale">{L.lead}</p>
-      <dl className="mkt-grades mt-4">
+      <dl className="mkt-grades mt-2">
         {data.grades.map((g) => (
           <div key={g.grade} className={g.grade === "S" || g.grade === "10E" ? "is-top" : undefined}>
             <dt>{gradeName(g.grade, L)}</dt>
             <dd>
-              <MarketMoney cents={g.price} usdPerEur={usdPerEur} locale={locale} />
               <span>{g.listings === 1 ? L.offersOne : fillMarket(L.offers, { n: int(g.listings) })}</span>
+              <MarketMoney cents={g.price} usdPerEur={usdPerEur} locale={locale} />
             </dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-sm text-pale-muted">
-        {before}
+      <p className="mt-2 text-xs text-pale-muted">
+        {L.lead} {before}
         <ReadAgo iso={data.readAt} locale={locale} utcLabel={marketLabels[locale].status.utc} plain />
         {after}
         {data.read < data.total ? ` ${fillMarket(L.partial, { read: int(data.read), total: int(data.total) })}` : null}

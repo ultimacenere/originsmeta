@@ -25,7 +25,7 @@ export function SalesChart({
   labels,
   ranges,
   id,
-  first = "7d",
+  compact = false,
 }: {
   hours: SalesPoint[];
   days: SalesPoint[];
@@ -35,17 +35,17 @@ export function SalesChart({
   locale: string;
   labels: MarketSalesLabels["chart"];
   ranges: Record<MarketRange, string>;
-  /** nella pagina Vendite: titolo con questa ancora e niente cornice; senza, il riquadro della scheda di un pezzo */
-  id?: string;
-  first?: MarketRange;
+  id: string;
+  /** nella scheda di un pezzo: titolo piccolo */
+  compact?: boolean;
 }) {
   const currency = useMarketCurrency(locale);
   const mounted = useMounted();
-  const [range, setRange] = useState<MarketRange>(first);
+  const [range, setRange] = useState<MarketRange>("7d");
   const [metric, setMetric] = useState<"value" | "pieces">("value");
   const [at, setAt] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(720);
+  const [width, setWidth] = useState(420);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -70,7 +70,7 @@ export function SalesChart({
   const picked = at !== null ? bars[at] : undefined;
   const readout = picked ? `${when(picked.t)} · ${formatMoney(money[at!], currency, locale)} · ${sold(picked.n)}` : `${ranges[range]} · ${formatMoney(total.v, currency, locale)} · ${sold(total.n)}`;
 
-  const H = width < 520 ? 190 : 230;
+  const H = 190;
   const pad = { top: 8, right: 4, bottom: 24, left: 52 };
   const base = H - pad.bottom;
   const max = Math.max(...values, 0);
@@ -95,16 +95,11 @@ export function SalesChart({
   };
 
   return (
-    <div className={id ? "" : "card-night p-3 sm:p-5"}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {id ? (
-          <h2 id={id} className="t-item">
-            {labels.title}
-          </h2>
-        ) : (
-          <h3 className="t-item">{labels.title}</h3>
-        )}
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
+    <div className="min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h2 id={id} className={compact ? "t-panel" : "t-item"}>
+          {labels.title}
+        </h2>
           <div role="group" aria-label={labels.metric} className="flex gap-1.5">
             {(["value", "pieces"] as const).map((m) => (
               <button key={m} type="button" onClick={() => setMetric(m)} aria-pressed={metric === m} className={`btn btn-choice px-3 py-1 text-xs ${metric === m ? "is-on" : ""}`}>
@@ -112,7 +107,7 @@ export function SalesChart({
               </button>
             ))}
           </div>
-          <div role="group" aria-label={labels.title} className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label={labels.title} className="flex basis-full flex-wrap gap-1.5">
             {MARKET_RANGES.map((r) => (
               <button
                 key={r}
@@ -128,12 +123,11 @@ export function SalesChart({
               </button>
             ))}
           </div>
-        </div>
       </div>
-      <p className="mt-3 font-mono text-sm text-chalk" aria-live="polite">
+      <p className="mt-2 font-mono text-sm text-chalk" aria-live="polite">
         {readout}
       </p>
-      <div ref={box} className="mt-2">
+      <div ref={box} className="mt-1">
         {max > 0 ? (
           <svg
             viewBox={`0 0 ${width} ${H}`}

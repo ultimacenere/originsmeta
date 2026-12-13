@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { OFFERS_MAX, tickOf } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerStats, offerTick, sortOffers } from "./offers.ts";
+import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerBand, offerStats, offerTick, sortOffers } from "./offers.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOfferLabels } from "../marketOfferLabels.ts";
 
@@ -43,10 +43,33 @@ describe("annunci di adesso", () => {
     assert.deepEqual(live([it("a", 102), it("e", 10)]), [["a", "8", 100, 1, null], ["a", "9", 200, 1, null], ["e", null, 10, 3, null]]);
   });
   test("prezzo salito: quello più basso è stato venduto", () => assert.deepEqual(live([it("a", 200)]), [["a", "9", 200, 1, null]]));
-  test("prezzo sceso: in testa quello nuovo, con l'ora del giro", () => assert.deepEqual(live([it("a", 60)])[0], ["a", null, 60, 1, T + 600_000]));
-  test("prezzo fra due annunci letti: via il primo, dentro il nuovo", () => assert.deepEqual(live([it("a", 150)]), [["a", null, 150, 1, T + 600_000], ["a", "9", 200, 1, null]]));
+  test("prezzo sceso: in testa quello nuovo; senza l'ora del cambio, c'era già all'ultimo giro", () => assert.deepEqual(live([it("a", 60)])[0], ["a", null, 60, 1, -T - 600_000]));
+  test("prezzo fra due annunci letti: via il primo, dentro il nuovo", () => assert.deepEqual(live([it("a", 150)]), [["a", null, 150, 1, -T - 600_000], ["a", "9", 200, 1, null]]));
   test("annunci letti dopo il giro dei prezzi: valgono loro", () => assert.equal(live([it("a", 60)], T - 1)[0][2], 100));
-  test("senza offerte niente righe; mai letto: solo il prezzo più basso, senza data", () => assert.deepEqual(live([it("a", null), it("z", 7)]), [["z", null, 7, 1, null]]));
+  test("senza offerte niente righe; mai letto: solo il prezzo più basso, già lì all'ultimo giro", () => assert.deepEqual(live([it("a", null), it("z", 7)]), [["z", null, 7, 1, -T - 600_000]]));
+});
+
+describe("quando è comparso", () => {
+  const H = 3_600_000;
+  test("altri oggetti: l'ora del prezzo; due prezzi uniti tengono la più recente; un'ora negativa = c'era già", () => {
+    const m = bookOffers([{ hash_name: "e", book_at: AT, sells: [[8, 1, -100], [8, 2, 50], [9, 1, -70], [10, 1]] }]).get("e")!;
+    assert.deepEqual(m.offers.map((o) => [o.cents, o.n, o.seen]), [[8, 3, 50_000], [9, 1, -70_000], [10, 1, null]]);
+  });
+  test("prezzo nuovo visto dal giro: l'ora in cui è cambiato, non quella dell'ultimo giro", () => {
+    const book = bookOffers([{ hash_name: "e", book_at: AT, sells: [[10, 3, 1]] }]);
+    const at = new Date(T + 120_000).toISOString();
+    assert.equal(liveOffers([{ ...it("e", 7), price_at: at }], new Map(), book, T + 600_000)[0].seen, T + 120_000);
+  });
+  test("fasce: ultima ora, 6 ore, 24 ore, di più, c'era già", () => {
+    assert.deepEqual([...OFFER_BANDS], [1, 6, 24]);
+    assert.deepEqual([T, T - H + 1, T - H, T - 6 * H, T - 24 * H, -T, null].map((s) => offerBand(s, T)), [0, 0, 1, 2, 3, 4, 4]);
+  });
+  test("dal più recente: prima chi ha un'ora precisa, poi chi c'era già, in fondo chi non si sa", () => {
+    const r = [null, -T, T - H, -(T - H), T].map((seen, i) => ({ title: "x", cents: i, seen, n: 1 }));
+    assert.deepEqual(sortOffers(r, "new", "it").map((x) => x.cents), [4, 2, 1, 3, 0]);
+    const bands = sortOffers(r, "new", "it").map((x) => offerBand(x.seen, T));
+    assert.deepEqual(bands, [...bands].sort());
+  });
 });
 
 describe("ordine e riepilogo", () => {

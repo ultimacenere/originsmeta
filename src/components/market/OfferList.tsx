@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
 import { gradeName } from "@/lib/market/grades";
 import { convertCents, formatMoney, gradeRank, searchText, type Tick } from "@/lib/market/market";
-import { OFFER_SORTS, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
+import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
 import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
@@ -20,7 +20,7 @@ import "./market.css";
  */
 
 export type OfferPiece = { slug: string; title: string; tags: string[]; type: string; image: string | null; steam: string; haystack: string; low: number; tick: Tick | null };
-/** [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto] */
+/** [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto (negativi: c'era già)] */
 export type OfferRow = [number, string | null, number, number, number | null];
 
 const FIRST = 120;
@@ -37,6 +37,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   const [grade, setGrade] = useState("");
   const [max, setMax] = useState("");
   const [sort, setSort] = useState<OfferSort>("new");
+  /** quante fasce di tempo si vedono: 1 = ultima ora, 2 = 6 ore, 3 = 24 ore, 0 = tutte */
+  const [since, setSince] = useState(0);
+  // le fasce si contano dall'ultima lettura, la stessa nel server e nel browser
+  const now = read ? Date.parse(read.at) : 0;
   const [limit, setLimit] = useState(FIRST);
   const text = useDeferredValue(q);
 
@@ -47,23 +51,37 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     return () => window.clearInterval(id);
   }, [router]);
 
-  const all = useMemo(() => rows.map(([i, g, cents, n, seen]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen })), [rows, pieces]);
+  const all = useMemo(() => rows.map(([i, g, cents, n, seen]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
   const gradeList = useMemo(() => [...new Set(all.flatMap((r) => (r.grade ? [r.grade] : [])))].sort((a, b) => gradeRank(b) - gradeRank(a)), [all]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
   const shown = useMemo(() => {
     const words = searchText(text).split(" ").filter(Boolean);
     const top = cap !== null && Number.isFinite(cap) && cap >= 0 ? Math.round(cap * 100) : null;
     return sortOffers(
-      all.filter((r) => (type === null || r.piece.type === type) && (grade === "" || r.grade === grade) && words.every((w) => r.piece.haystack.includes(w)) && (top === null || Math.round(convertCents(r.cents, currency, usdPerEur) ?? Infinity) <= top)),
+      all.filter((r) => (type === null || r.piece.type === type) && (since === 0 || r.band < since) && (grade === "" || r.grade === grade) && words.every((w) => r.piece.haystack.includes(w)) && (top === null || Math.round(convertCents(r.cents, currency, usdPerEur) ?? Infinity) <= top)),
       sort,
       locale,
     );
-  }, [all, text, type, grade, cap, currency, usdPerEur, sort, locale]);
+  }, [all, text, type, grade, since, cap, currency, usdPerEur, sort, locale]);
   const stats = offerStats(shown);
-  const filtered = q !== "" || type !== null || grade !== "" || max !== "";
+  const filtered = since !== 0 || q !== "" || type !== null || grade !== "" || max !== "";
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const money = (cents: number) => formatMoney(convertCents(cents, currency, usdPerEur), currency, locale);
-  const [before, after = ""] = L.found.split("{when}");
+  const heads = useMemo(() => {
+    const n = new Map<number, number>();
+    for (const r of shown) n.set(r.band, (n.get(r.band) ?? 0) + r.n);
+    return n;
+  }, [shown]);
+  const when = (seen: number) => {
+    const [before, after = ""] = (seen > 0 ? L.found : L.time.was).split("{when}");
+    return (
+      <span className="text-xs text-pale-muted">
+        {before}
+        <ReadAgo iso={new Date(Math.abs(seen) * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
+        {after}
+      </span>
+    );
+  };
   // un filtro nuovo riparte dalle prime righe
   const pick = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
@@ -92,6 +110,14 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
             ))}
           </select>
         ) : null}
+        <select className="mkt-select" aria-label={L.time.label} value={since} onChange={(e) => pick(setSince)(Number(e.target.value))}>
+          <option value={0}>{L.time.any}</option>
+          {OFFER_BANDS.map((h, i) => (
+            <option key={h} value={i + 1}>
+              {[L.time.h1, L.time.h6, L.time.h24][i]}
+            </option>
+          ))}
+        </select>
         <label className="flex items-center gap-1.5 text-sm text-pale">
           <span>
             {L.max} {currency === "EUR" ? "€" : "$"}
@@ -138,7 +164,15 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       {shown.length ? (
         <ul className={`mkt-offers mkt-view is-${view} ${view === "cards" ? "mt-5" : ""}`}>
           {shown.slice(0, limit).map((r, i) => (
-            <li key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${i}`}>
+            <Fragment key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${i}`}>
+            {/* dal più recente: un titoletto per fascia, così l'ordine si vede */}
+            {sort === "new" && r.band !== shown[i - 1]?.band ? (
+              <li className="mkt-band">
+                <h2>{L.time.heads[r.band]}</h2>
+                <span>{int(heads.get(r.band) ?? 0)}</span>
+              </li>
+            ) : null}
+            <li>
               <RowThumb src={r.piece.image} />
               <span className="mkt-row">
                 <span className="min-w-0 flex-1">
@@ -156,13 +190,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   </span>
                 </span>
                 <span className="mkt-offer-end">
-                  {r.seen ? (
-                    <span className="text-xs text-pale-muted">
-                      {before}
-                      <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
-                      {after}
-                    </span>
-                  ) : null}
+                  {r.seen ? when(r.seen) : null}
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}
                     <PriceTick tick={offerTick(r.cents, r.piece.low, r.piece.tick)} labels={L.tick} />
@@ -170,6 +198,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                 </span>
               </span>
             </li>
+            </Fragment>
           ))}
         </ul>
       ) : (
@@ -189,6 +218,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
               setQ("");
               setType(null);
               setGrade("");
+              setSince(0);
               pick(setMax)("");
             }}
           >

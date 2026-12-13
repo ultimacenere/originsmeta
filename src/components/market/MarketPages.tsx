@@ -6,7 +6,7 @@ import { formatDate, getDictionary, href, type Locale } from "@/lib/i18n";
 import { pageMeta, pageTitleWith } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { activeCards, getCard, patchLabel, patchOrder, patches, sagas, type SagaId } from "@/lib/data/cards";
-import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, type MarketSourceId } from "@/lib/market/market";
+import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, tickOf, type MarketSourceId } from "@/lib/market/market";
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
@@ -28,10 +28,11 @@ import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { PageNotes } from "@/components/PageNotes";
 import { ItemPrices } from "./ItemPrices";
 import { AlertButton } from "./AlertButton";
+import { SalesChart } from "./SalesChart";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
 import { ItemGradesSection } from "./Grades";
-import { ItemSalesSection, SummaryCells } from "./Sales";
+import { ItemBook, ItemSalesStrip, SummaryCells } from "./Sales";
 import { marketGroupLabels } from "@/lib/marketGroupLabels";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
@@ -313,7 +314,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
     ...others.map((o, i) => ({ slug: o.slug, href: `${board}/${o.slug}`, title: o.title, tags: o.tags, price: o.price, lastPrice: o.lastPrice, daily: data.siblings[i].daily, self: false })),
   ];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="px-4 py-3 sm:px-6 2xl:px-10">
       <JsonLd
         data={[
           breadcrumbs([
@@ -327,59 +328,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
       <Link href={board} className="link-mint text-sm">
         ← {l.story.back}
       </Link>
-      <div className="mkt-hero mt-4">
-        <div className={`mkt-hero-img ${demo ? "is-wide" : ""}`}>
-          {image ? <Image src={image} alt={item.name} fill sizes="(min-width: 768px) 280px, 110px" priority /> : null}
-        </div>
-        <div className="min-w-0">
-          <h1 className="t-page break-words">{self.title}</h1>
-          {self.tags.length || self.rarity ? (
-            <div className="mkt-tags mt-2">
-              {self.tags.map((t) => (
-                <span key={t} className="mkt-tag">
-                  {t}
-                </span>
-              ))}
-              {self.rarity ? <span className="mkt-tag is-rarity">{self.rarity}</span> : null}
-            </div>
-          ) : null}
-          <p className="mt-2 break-words text-xs text-pale-muted">{item.name}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <a href={listingUrl(MARKET_SOURCES[source], item.hash_name)} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-ghost text-xs">
-              {l.item.onSteam}
-            </a>
-            {card ? (
-              <Link href={href(locale, `/cards/${card.slug}`)} className="btn btn-ghost text-xs">
-                {l.story.cardPage}
-              </Link>
-            ) : null}
-            <AlertButton alertsHref={href(locale, "/market/alerts")} slug={item.slug} demo={demo} name={self.title} label={marketAlertLabels[locale].button.label} aria={marketAlertLabels[locale].button.aria} />
-          </div>
-          {shopPrices.quotes.length ? (
-            <ItemPrices
-              steam={{ price: item.price, listings: item.listings }}
-              shop={self.shop ?? null}
-              usdPerEur={latestFx(data.fx)}
-              locale={locale}
-              labels={{
-                pricesNow: app.source.pricesNow,
-                steam: app.source.steam,
-                shop: app.source.shop,
-                lowest: app.source.lowest,
-                shopLink: app.source.shopLink,
-                shopNone: app.source.shopNone,
-                noOffers: l.board.noOffers,
-                offers: l.showcase.offers,
-                offersOne: l.showcase.offersOne,
-              }}
-            />
-          ) : null}
-        </div>
-      </div>
-
-      {grades ? <ItemGradesSection locale={locale} data={grades} usdPerEur={latestFx(data.fx)} /> : null}
-
-      <div className="mt-8">
+      <div className="mt-2">
         <ItemStory
           locale={locale}
           labels={{ story: l.story, ranges: l.item.ranges, table: l.item.table, currency: l.currency.label, noOffers: l.board.noOffers }}
@@ -396,9 +345,81 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
           readAt={data.status?.lastPageAt ?? null}
           context={source === "origins" ? marketContext(locale) : []}
           twins={twins}
+          tick={tickOf(item.price, item.price_prev)}
+          tickLabels={marketOfferLabels[locale].tick}
+          head={
+            <div key="head" className="mkt-hero">
+              <div className={`mkt-hero-img ${demo ? "is-wide" : ""}`}>
+                {image ? <Image src={image} alt={item.name} fill sizes="(min-width: 1024px) 170px, 110px" priority /> : null}
+              </div>
+              <div className="min-w-0">
+                <h1 className="t-page break-words">{self.title}</h1>
+                {self.tags.length || self.rarity ? (
+                  <div className="mkt-tags mt-2">
+                    {self.tags.map((t) => (
+                      <span key={t} className="mkt-tag">
+                        {t}
+                      </span>
+                    ))}
+                    {self.rarity ? <span className="mkt-tag is-rarity">{self.rarity}</span> : null}
+                  </div>
+                ) : null}
+                <p className="mt-2 break-words text-xs text-pale-muted">{item.name}</p>
+                <div className="btn-row flex flex-wrap gap-2 pt-2">
+                  <a href={listingUrl(MARKET_SOURCES[source], item.hash_name)} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-ghost text-xs">
+                    {l.item.onSteam}
+                  </a>
+                  {card ? (
+                    <Link href={href(locale, `/cards/${card.slug}`)} className="btn btn-ghost text-xs">
+                      {l.story.cardPage}
+                    </Link>
+                  ) : null}
+                  <AlertButton alertsHref={href(locale, "/market/alerts")} slug={item.slug} demo={demo} name={self.title} label={marketAlertLabels[locale].button.label} aria={marketAlertLabels[locale].button.aria} />
+                </div>
+                {shopPrices.quotes.length ? (
+                  <ItemPrices
+                    steam={{ price: item.price, listings: item.listings }}
+                    shop={self.shop ?? null}
+                    usdPerEur={latestFx(data.fx)}
+                    locale={locale}
+                    labels={{
+                      pricesNow: app.source.pricesNow,
+                      steam: app.source.steam,
+                      shop: app.source.shop,
+                      lowest: app.source.lowest,
+                      shopLink: app.source.shopLink,
+                      shopNone: app.source.shopNone,
+                      noOffers: l.board.noOffers,
+                      offers: l.showcase.offers,
+                      offersOne: l.showcase.offersOne,
+                    }}
+                  />
+                ) : null}
+              </div>
+            </div>
+          }
+          grades={grades ? <ItemGradesSection key="grades" locale={locale} data={grades} usdPerEur={latestFx(data.fx)} /> : null}
+          strip={sales ? <ItemSalesStrip key="strip" locale={locale} sales={sales} fx={data.fx} now={data.at} /> : null}
+          salesChart={
+            sales?.lines.length ? (
+              <SalesChart
+                hours={sales.hours}
+                days={sales.days}
+                fx={data.fx}
+                usdPerEur={latestFx(data.fx)}
+                now={data.at}
+                locale={locale}
+                labels={marketSalesLabels[locale].chart}
+                ranges={l.item.ranges}
+                id="item-sales"
+                compact
+                key="sales"
+              />
+            ) : null
+          }
+          book={sales?.bookAt ? <ItemBook key="book" locale={locale} sales={sales} fx={data.fx} /> : null}
         />
       </div>
-      {sales ? <ItemSalesSection locale={locale} sales={sales} fx={data.fx} now={data.at} /> : null}
 
       <Notes locale={locale} />
     </div>

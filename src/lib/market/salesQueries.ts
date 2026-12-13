@@ -98,8 +98,8 @@ export const loadOfferReads = cache(async (): Promise<{ graded: Map<string, Item
 export const loadItemSales = cache(async (hash: string): Promise<ItemSales | null> => {
   const build = (rows: unknown[], d: Record<string, unknown>): ItemSales => ({
     ...pointsFromRows(rows),
-    buys: bookSide(d.buys, Number(d.buy_orders) || 0),
-    sells: bookSide(d.sells, Number(d.sell_orders) || 0),
+    buys: bookSide(d.buys, Number(d.buy_orders) || 0, 8),
+    sells: bookSide(d.sells, Number(d.sell_orders) || 0, 8),
     salesAt: (d.sales_at as string | null) ?? null,
     bookAt: (d.book_at as string | null) ?? null,
   });

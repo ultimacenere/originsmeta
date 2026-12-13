@@ -183,7 +183,7 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
 function Book({ title, side, empty, labels, locale, usdPerEur }: { title: string; side: BookSide; empty: string; labels: { price: string; qty: string; more: string }; locale: Locale; usdPerEur: number | null }) {
   return (
     <div>
-      <h3 className="t-item">{title}</h3>
+      <h2 className="t-panel">{title}</h2>
       {side.rows.length ? (
         <table className="mkt-sales-table mt-2">
           <thead>
@@ -211,69 +211,62 @@ function Book({ title, side, empty, labels, locale, usdPerEur }: { title: string
   );
 }
 
-/** Vendite e ordini di acquisto nella scheda di un pezzo. */
-export function ItemSalesSection({ locale, sales, fx, now }: { locale: Locale; sales: ItemSales; fx: Fx; now: number }) {
+/** I numeri delle vendite di un pezzo, su una riga sotto il prezzo. */
+export function ItemSalesStrip({ locale, sales, fx, now }: { locale: Locale; sales: ItemSales; fx: Fx; now: number }) {
   const L = marketSalesLabels[locale];
-  const l = marketLabels[locale];
   const usdPerEur = latestRate(fx);
-  const fxMap = new Map(fx.map((f) => [f.day, f.usdPerEur]));
   const last = sales.lines[sales.lines.length - 1];
+  if (!last) return sales.salesAt ? <p className="mt-3 text-sm text-pale">{L.item.none}</p> : null;
   const d7 = soldSince(sales.lines, now - 7 * 86_400_000);
   const d30 = soldSince(sales.lines, now - 30 * 86_400_000);
-  const [readBefore, readAfter = ""] = L.item.readAt.split("{when}");
   return (
-    <section aria-labelledby="item-sales" className="mt-10">
-      <h2 id="item-sales" className="t-section">
-        {L.item.title}
-      </h2>
-      {last ? (
-        <>
-          <dl className="mkt-strip mt-3">
-            <div>
-              <dt>
-                {L.item.last} · <ReadAgo iso={new Date(last.t).toISOString()} locale={locale} utcLabel={l.status.utc} plain />
-              </dt>
-              <dd>
-                <MarketMoney cents={last.price} usdPerEur={fxFor(dayOf(last.t), fxMap, usdPerEur)} locale={locale} />
-              </dd>
-            </div>
-            {d30.median !== null ? (
-              <div>
-                <dt>{L.item.median}</dt>
-                <dd>
-                  <MarketMoney cents={d30.median} usdPerEur={usdPerEur} locale={locale} />
-                </dd>
-              </div>
-            ) : null}
-            <div>
-              <dt>{L.item.sold7}</dt>
-              <dd>{int(d7.n, locale)}</dd>
-            </div>
-            <div>
-              <dt>{L.item.sold30}</dt>
-              <dd>{int(d30.n, locale)}</dd>
-            </div>
-          </dl>
-          <div className="mt-5">
-            <SalesChart hours={sales.hours} days={sales.days} fx={fx} usdPerEur={usdPerEur} now={now} locale={locale} labels={L.chart} ranges={l.item.ranges} first="30d" />
-          </div>
-        </>
-      ) : sales.salesAt ? (
-        <p className="mt-3 text-pale">{L.item.none}</p>
+    <dl className="mkt-sum mt-3" aria-label={L.item.title}>
+      <div>
+        <dt>
+          {L.item.last} · <ReadAgo iso={new Date(last.t).toISOString()} locale={locale} utcLabel={marketLabels[locale].status.utc} plain />
+        </dt>
+        <dd>
+          <MarketMoney cents={last.price} usdPerEur={fxFor(dayOf(last.t), new Map(fx.map((f) => [f.day, f.usdPerEur])), usdPerEur)} locale={locale} />
+        </dd>
+      </div>
+      {d30.median !== null ? (
+        <div>
+          <dt>{L.item.median}</dt>
+          <dd>
+            <MarketMoney cents={d30.median} usdPerEur={usdPerEur} locale={locale} />
+          </dd>
+        </div>
       ) : null}
+      <div>
+        <dt>{L.item.sold7}</dt>
+        <dd>{int(d7.n, locale)}</dd>
+      </div>
+      <div>
+        <dt>{L.item.sold30}</dt>
+        <dd>{int(d30.n, locale)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+/** Chi vuole comprare e chi vende, accanto. */
+export function ItemBook({ locale, sales, fx }: { locale: Locale; sales: ItemSales; fx: Fx }) {
+  const L = marketSalesLabels[locale].item;
+  const usdPerEur = latestRate(fx);
+  const [before, after = ""] = L.readAt.split("{when}");
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-5">
+        <Book title={L.buys} side={sales.buys} empty={L.noBuys} labels={L} locale={locale} usdPerEur={usdPerEur} />
+        <Book title={L.sells} side={sales.sells} empty={L.noSells} labels={L} locale={locale} usdPerEur={usdPerEur} />
+      </div>
       {sales.bookAt ? (
-        <>
-          <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
-            <Book title={L.item.buys} side={sales.buys} empty={L.item.noBuys} labels={L.item} locale={locale} usdPerEur={usdPerEur} />
-            <Book title={L.item.sells} side={sales.sells} empty={L.item.noSells} labels={L.item} locale={locale} usdPerEur={usdPerEur} />
-          </div>
-          <p className="mt-4 text-sm text-pale-muted">
-            {readBefore}
-            <ReadAgo iso={sales.bookAt} locale={locale} utcLabel={l.status.utc} plain />
-            {readAfter}
-          </p>
-        </>
+        <p className="mt-2 text-xs text-pale-muted">
+          {before}
+          <ReadAgo iso={sales.bookAt} locale={locale} utcLabel={marketLabels[locale].status.utc} plain />
+          {after}
+        </p>
       ) : null}
-    </section>
+    </>
   );
 }

@@ -86,16 +86,16 @@ export async function loadMarketReadAt(source: MarketSourceId): Promise<string |
   return (await readStatus(source))?.lastPageAt ?? null;
 }
 
-/** Il prezzo più basso di ogni pezzo al controllo di prima; vuoto finché il database non ha la colonna (blocco PREZZO DEL CONTROLLO PRECEDENTE). */
-async function readPrev(source: MarketSourceId): Promise<Map<string, number>> {
+/** Il prezzo più basso di ogni pezzo al controllo di prima e quando è cambiato; vuoto finché il database non ha la colonna (blocco PREZZO DEL CONTROLLO PRECEDENTE). */
+async function readPrev(source: MarketSourceId): Promise<Map<string, Pick<BoardItem, "price_prev" | "price_at">>> {
   const db = supabasePublic();
-  const out = new Map<string, number>();
+  const out = new Map<string, Pick<BoardItem, "price_prev" | "price_at">>();
   if (!db) return out;
   for (let from = 0; ; from += PAGE) {
-    const res = await db.from("market_items").select("hash_name, price_prev").eq("source", source).not("price_prev", "is", null).order("hash_name").range(from, from + PAGE - 1);
+    const res = await db.from("market_items").select("hash_name, price_prev, price_at").eq("source", source).order("hash_name").range(from, from + PAGE - 1);
     if (res.error?.code === "42703") return out;
     const rows = check(res) ?? [];
-    for (const r of rows) if (r.price_prev !== null) out.set(r.hash_name, r.price_prev);
+    for (const r of rows) out.set(r.hash_name, { price_prev: r.price_prev, price_at: r.price_at });
     if (rows.length < PAGE) return out;
   }
 }
@@ -129,7 +129,7 @@ export const loadMarketBoard = cache(async (source: MarketSourceId): Promise<Mar
       if (!page || page.length < PAGE) break;
     }
     const [status, fxs, prev] = await Promise.all([readStatus(source), readFx(), readPrev(source)]);
-    return { status, items: boardRows(rows).map((i) => ({ ...i, price_prev: prev.get(i.hash_name) ?? null })), fx: fxs };
+    return { status, items: boardRows(rows).map((i) => ({ ...i, ...prev.get(i.hash_name) })), fx: fxs };
   } catch (error) {
     if (error instanceof MarketMissing) return null;
     throw error;
@@ -193,8 +193,9 @@ export const loadMarketItem = cache(async (source: MarketSourceId, slug: string)
         .eq("slug", slug)
         .maybeSingle(),
     );
-    const base = row ? boardRows([{ ...row, price_24h: null, price_7d: null, price_30d: null }])[0] : undefined;
-    if (!base) return null;
+    const read = row ? boardRows([{ ...row, price_24h: null, price_7d: null, price_30d: null }])[0] : undefined;
+    if (!read) return null;
+    let base = read;
     const since = new Date(Date.now() - 31 * 24 * 3600_000).toISOString();
     const hourly = check(
       await db
@@ -217,6 +218,8 @@ export const loadMarketItem = cache(async (source: MarketSourceId, slug: string)
     const h = pricePoints(hourly, "hour");
     const d = pricePoints(daily, "day");
     const [status, fxs, readHours, board] = await Promise.all([readStatus(source), readFx(), readSourceHours(source, since), loadMarketBoard(source)]);
+    const now = board?.items.find((i) => i.hash_name === base.hash_name);
+    if (now) base = { ...base, price_prev: now.price_prev };
     const fam = familyOf(source, base);
     const sibs = (board?.items ?? [])
       .filter((i) => i.hash_name !== base.hash_name && familyOf(source, i) === fam)

@@ -163,6 +163,8 @@ export type MarketItemRow = {
   last_seen: string;
   /** prezzo del controllo di prima (blocco PREZZO DEL CONTROLLO PRECEDENTE) */
   price_prev: number | null;
+  /** quando il prezzo più basso è cambiato l'ultima volta (stesso blocco) */
+  price_at: string | null;
 };
 /** Vendite e ordini del mercato (blocco VENDITE E ORDINI DEL MERCATO, 13/12/2026): righe pubbliche, le scrive solo market_ingest_depth. */
 export type MarketSalesRow = { source: string; hash_name: string; hour: string; price: number; sold: number };
@@ -1316,7 +1318,7 @@ export type Database = {
       /** il tabellone di una fonte con i prezzi di 24 ore, 7 e 30 giorni fa e l'ultimo prezzo visto (anon) */
       market_board: {
         Args: { p_source: string };
-        Returns: (Omit<MarketItemRow, "source" | "price_prev"> & { price_24h: number | null; price_7d: number | null; price_30d: number | null; last_price: number | null; last_price_at: string | null })[];
+        Returns: (Omit<MarketItemRow, "source" | "price_prev" | "price_at"> & { price_24h: number | null; price_7d: number | null; price_30d: number | null; last_price: number | null; last_price_at: string | null })[];
       };
       /** vendite e ordini di ogni oggetto, riassunti (blocco VENDITE E ORDINI DEL MERCATO, 13/12/2026; anon) */
       market_depth_board: {

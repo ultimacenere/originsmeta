@@ -461,6 +461,8 @@ export type BoardItem = {
   price_30d: number | null;
   /** il prezzo più basso al controllo prima di questo (13/12/2026); null se non era in vendita o se la colonna non c'è ancora */
   price_prev?: number | null;
+  /** quando il prezzo più basso è cambiato l'ultima volta; null se non lo sappiamo */
+  price_at?: string | null;
   /**
    * L'ultimo prezzo più basso visto in vendita e l'ora (o il giorno) in cui l'abbiamo visto (03/11/2026, Pierluigi: la Top
    * 32 di Dracula diceva solo "Nessuna offerta" mentre la scheda aveva lo storico): serve quando oggi non c'è nessuna
@@ -508,6 +510,7 @@ export function boardRows(rows: unknown): BoardItem[] {
       price_7d: num(x.price_7d),
       price_30d: num(x.price_30d),
       price_prev: num(x.price_prev),
+      price_at: str(x.price_at),
       // null finché il database non ha la market_board del 03/11/2026 (le due colonne in più)
       last_price: num(x.last_price),
       last_price_at: str(x.last_price_at),

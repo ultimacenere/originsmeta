@@ -379,8 +379,68 @@
   gap: 1rem 1.25rem;
   align-items: start;
 }
-@media (min-width: 768px) {
-  .mkt-hero { grid-template-columns: 280px minmax(0, 1fr); }
+/* tre colonne a tutta pagina (14/12/2026); sul telefono una sola: carta, prezzo, grafici, gradi, ordini, storia, gemelli */
+.mkt-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.mkt-item-col { display: contents; }
+.mkt-item-grades { order: 2; }
+.mkt-item-charts { order: 1; }
+.mkt-item-book { order: 3; }
+.mkt-item-story { order: 4; }
+.mkt-item-twins { order: 5; }
+.mkt-item-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+}
+@media (min-width: 1024px) {
+  .mkt-item { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem 2rem; }
+  .mkt-item-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .mkt-item-col > * { order: 0; }
+  .mkt-item-col:last-child { grid-column: 2; }
+}
+/* la carta accanto al nome, tasti e prezzi sotto, a tutta colonna */
+.mkt-item .mkt-hero { display: flow-root; }
+.mkt-item .mkt-hero-img {
+  float: left;
+  width: 7rem;
+  margin: 0 1rem 0.5rem 0;
+}
+.mkt-item .mkt-hero-img + div > .btn-row { clear: both; }
+.mkt-item .mkt-hero .btn {
+  min-height: 0;
+  padding: 0.3rem 0.75rem;
+}
+.mkt-item .mkt-prices { display: grid; gap: 0; }
+.mkt-item .mkt-sales-table td { padding-right: 0; }
+.mkt-item .mkt-quote {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-felt-line);
+  border-radius: 0;
+  background: none;
+}
+.mkt-item .mkt-quote-price { font-size: 1.05rem; }
+@media (min-width: 1280px) {
+  .mkt-item { grid-template-columns: 15rem minmax(0, 1fr) 19rem; }
+  .mkt-item-col:last-child { grid-column: auto; }
+  .mkt-item-charts.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1600px) {
+  .mkt-item { grid-template-columns: 17rem minmax(0, 1fr) 24rem; gap: 1.5rem 2.5rem; }
 }
 .mkt-hero-img {
   position: relative;
@@ -434,8 +494,8 @@
 .mkt-rel.is-steady { color: var(--color-mint); }
 .mkt-rel.is-wild { color: var(--postit-label); }
 .mkt-rel.is-thin { color: var(--color-chalk-muted); }
-.mkt-up { color: var(--color-sky); }
-.mkt-down { color: var(--color-pink); }
+.mkt-up { color: var(--color-good); }
+.mkt-down { color: var(--color-bad); }
 .mkt-flat { color: var(--color-pale-muted); }
 .mkt-chart svg {
   display: block;
@@ -475,41 +535,39 @@
   color: var(--postit-label);
   font-weight: 700;
 }
-.mkt-twins {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-}
 .mkt-twin {
   display: grid;
-  gap: 0.25rem;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 90px minmax(4.5rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--color-felt-line);
   color: inherit;
   text-decoration: none;
-  border-radius: 10px;
-  padding: 0.35rem;
-  border: 2px solid transparent;
 }
-a.mkt-twin:hover,
-a.mkt-twin:focus-visible {
-  border-color: var(--color-felt-line);
+.mkt-twin b {
+  font: 800 0.95rem/1.35 var(--font-display);
+  color: var(--color-sky);
 }
-.mkt-twin.is-self {
-  border-color: var(--color-sky);
-}
+a.mkt-twin:hover b,
+a.mkt-twin:focus-visible b { text-decoration: underline; }
+.mkt-twin.is-self b { color: var(--color-mint); }
 .mkt-twin svg {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 90px;
+  height: 28px;
 }
-.mkt-twin-cap {
-  font-size: 0.8rem;
+.mkt-twin-price {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-chalk);
+}
+.mkt-twin-price.is-off {
+  font-weight: 500;
+  font-size: 0.75rem;
   line-height: 1.3;
-  color: var(--color-pale);
-}
-.mkt-twin-cap b {
-  font-family: var(--font-display);
-  color: var(--color-sky);
+  color: var(--color-pale-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -744,6 +802,27 @@ a.mkt-twin:focus-visible {
   padding: 0.2rem 0;
   border-bottom: 1px solid var(--color-felt-line);
 }
+/* titoletto di una fascia di tempo: riga intera, in tabella e in schede */
+.mkt-offers > li.mkt-band {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 0.9rem 0 0.3rem;
+  border-bottom: 1px solid var(--color-felt-line);
+  color: var(--color-chalk-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-offers > li.mkt-band h2 {
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
 .mkt-offers.is-table .mkt-thumb {
   width: 34px;
   height: 40px;
@@ -890,15 +969,13 @@ a.mkt-twin:focus-visible {
 .mkt-tick.is-down { color: var(--color-bad); }
 
 /* ---------- prezzi per grado (13/12/2026) ---------- */
-.mkt-grades {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: 0 1.25rem;
-}
 .mkt-grades > div {
-  padding: 0.6rem 0;
-  border-top: 2px solid var(--color-felt-line);
-  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px solid var(--color-felt-line);
 }
 .mkt-grades dt {
   font: 800 0.95rem/1.35 var(--font-display);
@@ -906,14 +983,17 @@ a.mkt-twin:focus-visible {
 }
 .mkt-grades .is-top dt { color: var(--color-gold); }
 .mkt-grades dd {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
   margin: 0;
-  font: 800 1.2rem/1.25 var(--font-mono);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--color-chalk);
 }
-.mkt-grades dd span {
-  display: block;
-  font: 500 0.8rem/1.35 var(--font-body);
+.mkt-grades dd > span:first-child {
+  font-weight: 500;
+  font-size: 0.8rem;
   color: var(--color-pale-muted);
 }
 .mkt-ticket-grades {

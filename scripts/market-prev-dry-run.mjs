@@ -1,7 +1,7 @@
 // PROVA A SECCO del blocco "13/12/2026: PREZZO DEL CONTROLLO PRECEDENTE" sul database vero: applica SOLO quel blocco di
 // supabase/schema.sql in una transazione, finge un controllo nuovo su un pezzo vero, guarda che il prezzo di prima resti
-// scritto e alla fine fa SEMPRE rollback: sul database non resta nulla. Pochi secondi; fino al rollback aspetta solo chi
-// legge o scrive public.market_items.
+// scritto e che ogni annuncio abbia la sua ora, e alla fine fa SEMPRE rollback: sul database non resta nulla. Pochi secondi; fino al rollback aspetta solo chi
+// legge o scrive public.market_items, market_depth e market_grades.
 // Con --apply, e solo se tutti i controlli passano, dopo il rollback applica davvero quel blocco e basta: pochi secondi,
 // senza rifare tutto lo schema (che terrebbe bloccate le tabelle del sito).
 // Uso, dalla radice del repo: node scripts/market-prev-dry-run.mjs [--apply]
@@ -76,6 +76,18 @@ try {
   await visit(one.price + 5, 20);
   r = await read();
   check("controllo dopo senza novità: uguale", r.price_prev === one.price + 5, r);
+  const when = (await db.query("select price_at is not null as ok from public.market_items where source = 'origins' and hash_name = $1", [one.hash_name])).rows[0];
+  check("prezzo cambiato: resta scritto quando", when.ok);
+  // quando è comparso ogni annuncio
+  const left = (await db.query("select count(*)::int as n from public.market_depth where book_at is not null and jsonb_array_length(sells) > 0 and sells -> 0 -> 2 is null")).rows[0].n;
+  check("ogni prezzo del libro ha la sua ora", left === 0, left);
+  const nulls = (await db.query("select count(*)::int as n from public.market_grades where offers::text like '%null]%'")).rows[0].n;
+  check("ogni annuncio di una carta ha la sua ora", nulls === 0, nulls);
+  const dep = (await db.query("select hash_name, sells from public.market_depth where source = 'origins' and jsonb_array_length(sells) between 1 and 30 order by hash_name limit 1")).rows[0];
+  const book = [...dep.sells.map(([p, n]) => [p, n]), [99999999, 1]];
+  await db.query("update public.market_depth set sells = $2::jsonb, book_at = now() where source = 'origins' and hash_name = $1", [dep.hash_name, JSON.stringify(book)]);
+  const got = (await db.query("select sells from public.market_depth where source = 'origins' and hash_name = $1", [dep.hash_name])).rows[0].sells;
+  check("un prezzo nuovo ha l'ora di adesso, gli altri tengono la loro", got.at(-1)[2] > 0 && dep.sells.every((x, i) => got[i][2] === x[2]), got);
   await db.query("set local role anon");
   const seen = await attempt("select price_prev from public.market_items where source = 'origins' limit 1");
   check("il sito lo legge", seen.rows.length === 1, seen.error);
@@ -95,7 +107,7 @@ if (process.argv.includes("--apply") && !failures) {
   await db.query("notify pgrst, 'reload schema'");
   await db.query("commit");
   const t = await db.query("select exists (select 1 from pg_trigger where tgname = 'market_items_prev' and tgrelid = 'public.market_items'::regclass) as ok");
-  console.log(t.rows[0].ok ? "\nMIGRAZIONE FATTA: il prezzo del controllo precedente si salva dal prossimo giro." : "\nMigrazione non riuscita.");
+  console.log(t.rows[0].ok ? "\nMIGRAZIONE FATTA: il prezzo del controllo precedente e l'ora di ogni annuncio si salvano dal prossimo giro." : "\nMigrazione non riuscita.");
   await db.end();
   process.exit(t.rows[0].ok ? 0 : 1);
 }

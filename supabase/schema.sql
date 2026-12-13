@@ -13090,18 +13090,84 @@ grant execute on function public.market_ingest_offers(text, text, jsonb, numeric
 --   se rimane invariato all'ultimo controllo"). market_items.price_prev è il prezzo più basso al controllo di prima: lo
 --   scrive un trigger quando un giro nuovo rilegge il pezzo, così market_ingest resta com'è. Un pezzo letto due volte nello
 --   stesso giro (le pagine di Steam scorrono mentre si leggono) non conta come controllo nuovo: servono due minuti.
---   Null se prima non era in vendita. Idempotente.
+--   Null se prima non era in vendita.
+-- E QUANDO È COMPARSO OGNI ANNUNCIO (MagicOfHands e Aldry su Discord: "a un certo punto non hanno più il timing"): le emote
+--   non avevano mai un'ora, le carte lette per la prima volta nemmeno, e un prezzo nuovo ripartiva da capo a ogni giro.
+--   market_items.price_at   quando il prezzo più basso è cambiato l'ultima volta
+--   market_depth.sells      [[centesimi, pezzi, vista], …]: la terza voce la mette un trigger confrontando con il libro di prima
+--   market_grades.offers    la quarta voce non è più null
+--   "vista" in secondi: positiva = trovata in quel momento; negativa = in quel momento c'era già (la prima lettura non può
+--   sapere da quanto). Con un prezzo che ha più pezzi è l'ora dell'ultimo aggiunto.
+--   ATTENZIONE: prima va online il codice che conosce i negativi, poi questo blocco. Idempotente.
 -- =====================================================================================================
 
 alter table public.market_items add column if not exists price_prev integer;
+alter table public.market_items add column if not exists price_at timestamptz;
 
 create or replace function public.market_items_prev()
 returns trigger language plpgsql set search_path = public, pg_temp as $$
 begin
   if new.last_seen > old.last_seen + interval '2 minutes' then new.price_prev := old.price; end if;
+  if new.price is distinct from old.price then new.price_at := new.last_seen; end if;
   return new;
 end $$;
 
 drop trigger if exists market_items_prev on public.market_items;
 create trigger market_items_prev before update of last_seen on public.market_items
   for each row execute function public.market_items_prev();
+
+create or replace function public.market_grades_seen()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+begin
+  if jsonb_typeof(new.offers) = 'array' then
+    select coalesce(jsonb_agg(case when e.v ->> 3 is null then jsonb_build_array(e.v -> 0, e.v -> 1, e.v -> 2, -extract(epoch from coalesce(new.read_at, now()))::bigint) else e.v end order by e.n), '[]'::jsonb)
+      into new.offers from jsonb_array_elements(new.offers) with ordinality as e(v, n);
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists market_grades_seen on public.market_grades;
+create trigger market_grades_seen before update of offers on public.market_grades
+  for each row execute function public.market_grades_seen();
+
+create or replace function public.market_depth_seen()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+declare
+  v_now bigint := extract(epoch from coalesce(new.book_at, now()))::bigint;
+  v_old jsonb := case when old.book_at is null or jsonb_typeof(old.sells) <> 'array' then null else old.sells end;
+  -- il cambio della BCE si muove una volta al giorno (fra le 14 e le 17 UTC) e sposta di poco i centesimi: solo fra due
+  -- letture a cavallo di quell'ora un prezzo vicino, che nel libro nuovo non c'è più uguale, è lo stesso annuncio
+  v_fx boolean := (old.book_at - interval '17 hours')::date is distinct from (new.book_at - interval '14 hours')::date;
+  v_top integer;
+begin
+  if jsonb_typeof(new.sells) <> 'array' then return new; end if;
+  -- si tengono i 40 prezzi più bassi: oltre l'ultimo del libro di prima non sappiamo che cosa c'era
+  if jsonb_array_length(v_old) >= 40 then select max((o.v ->> 0)::integer) into v_top from jsonb_array_elements(v_old) as o(v); end if;
+  select coalesce(jsonb_agg(jsonb_build_array(e.v -> 0, e.v -> 1,
+           case
+             when v_old is null then -v_now
+             when p.n is null then case when v_top is not null and (e.v ->> 0)::integer > v_top then -v_now else v_now end
+             when (e.v ->> 1)::integer > p.n then v_now
+             else p.seen
+           end) order by e.n), '[]'::jsonb)
+    into new.sells
+    from jsonb_array_elements(new.sells) with ordinality as e(v, n)
+    left join lateral (
+      select (o.v ->> 1)::integer as n, coalesce((o.v ->> 2)::bigint, -extract(epoch from old.book_at)::bigint) as seen
+        from jsonb_array_elements(coalesce(v_old, '[]'::jsonb)) as o(v)
+       where (o.v ->> 0)::integer = (e.v ->> 0)::integer
+          or (v_fx and abs((o.v ->> 0)::integer - (e.v ->> 0)::integer) <= greatest(1, (e.v ->> 0)::integer * 0.01)
+              and not exists (select 1 from jsonb_array_elements(new.sells) as x(v) where (x.v ->> 0)::integer = (o.v ->> 0)::integer))
+       order by abs((o.v ->> 0)::integer - (e.v ->> 0)::integer) limit 1
+    ) p on true;
+  return new;
+end $$;
+
+-- gli annunci già salvati: c'erano già all'ultima lettura, di più non si sa
+drop trigger if exists market_depth_seen on public.market_depth;
+update public.market_depth d
+   set sells = (select jsonb_agg(jsonb_build_array(e.v -> 0, e.v -> 1, -extract(epoch from d.book_at)::bigint) order by e.n) from jsonb_array_elements(d.sells) with ordinality as e(v, n))
+ where d.book_at is not null and jsonb_typeof(d.sells) = 'array' and jsonb_array_length(d.sells) > 0 and d.sells -> 0 -> 2 is null;
+create trigger market_depth_seen before update of sells on public.market_depth
+  for each row execute function public.market_depth_seen();
+update public.market_grades set offers = offers where offers::text like '%null]%';
