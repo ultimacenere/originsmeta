@@ -197,10 +197,14 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
    * Round e torri del lato del pannello (19/11/2026, Pierluigi: "aggiungi round e torri nei pannelli e su Twitch"): una
    * fascia sotto la linguetta, solo durante la partita. Il round dal registro (o dallo scanner); le torri solo dal
    * registro della v0.9, tre barre con la vita, in scala sulla vita più alta della partita (20 all'inizio, 40 rievocata).
+   * Con le barriere spente (`barriersOn`) la fascia non c'è: il round va accanto al logo (`roundTag`), così il
+   * pannello guadagna tutta la riga.
    */
+  const barriersOn = (v: DeckTrackerView) => v.showBarriers !== false && (!v.custom || v.custom[view].life);
+  const roundTag = (v: DeckTrackerView) => (!barriersOn(v) && v.live?.round ? `<span class="mround">${esc(L.round(v.live.round))}</span>` : "");
   function matchStrip(v: DeckTrackerView) {
     const live = v.live;
-    if (!live) return "";
+    if (!live || !barriersOn(v)) return "";
     const round = live.round ? `<span class="mround">${esc(L.round(live.round))}</span>` : "";
     const list = live.towers ? live.towers[view] : [];
     const max = Math.max(20, ...(live.towers ? [...live.towers.me, ...live.towers.opp] : []));
@@ -224,9 +228,9 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
   }
 
   /** Il contenuto della linguetta di Fasce e Colonne: la × sul lato esterno (solo nella finestra), il logo verso l'interno. */
-  function tabContent() {
+  function tabContent(v: DeckTrackerView) {
     const x = inWindow ? `<button type="button" class="tab-x" id="close" title="${esc(L.close)}" aria-label="${esc(L.close)}">×</button>` : "";
-    return view === "opp" ? `${miniLogo}${x}` : `${x}${miniLogo}`;
+    return view === "opp" ? `${miniLogo}${roundTag(v)}${x}` : `${x}${miniLogo}${roundTag(v)}`;
   }
 
   /** "Fasce": una fila sola, chiusa su tutti i lati, con il logo (e la ×) in una linguetta fuori dalla fascia. */
@@ -236,7 +240,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       view === "opp" ? `${oppCards(v)}${seen ? "" : `<li class="swait">${esc(L.oppWaiting)}</li>`}`
       : v.deck ? myCards(v, zoom)
       : `<li class="swait">${esc(L.choose)}</li>`;
-    return `<div class="tab stab">${tabContent()}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
+    return `<div class="tab stab">${tabContent(v)}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
   }
 
   /** La Leggendaria a fascia, come le righe del deck builder del sito (illustrazione da `--row-art`, vedi `paint`). */
@@ -262,7 +266,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       const total = (v.deck.legendary?.copies ?? 0) + v.deck.cards.reduce((n, c) => n + c.copies, 0);
       body = `${v.deck.legendary ? legBand(v.deck.legendary, true, Boolean(live), zoom) : ""}<ul class="cgrid">${v.deck.cards.map((c) => myCard(c, Boolean(live))).join("")}</ul>${deckLeftStat(live?.deckLeft ?? null, total)}`;
     } else body = `<p class="muted pad">${esc(L.choose)}</p>`;
-    return `<div class="tab ctab">${tabContent()}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
+    return `<div class="tab ctab">${tabContent(v)}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
   }
 
   /** Una carta in riga, "solo nomi" del personalizzato: gemma del mana, nome, copie rimaste (le mie) o viste (dell'avversario). */
@@ -293,7 +297,7 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       if (!seen.length) waiting = `<p class="muted cwait">${esc(L.oppWaiting)}</p>`;
       const left = live?.opponent.deckLeft;
       if (c.opp.deckLeft) stats.push(stat(left !== null && left !== undefined ? String(left) : "–", L.oppLeft, L.oppLeftTip));
-      if (c.opp.life) stats.push(stat(lifePips(live ? live.life.opp : null), L.life));
+      if (c.opp.life && barriersOn(v)) stats.push(stat(lifePips(live ? live.life.opp : null), L.life));
       if (c.opp.mana) stats.push(manaBox(live));
     } else if (v.deck) {
       const leg = v.deck.legendary;
@@ -303,10 +307,10 @@ export function createDeckRenderer(opts: { view: PanelSide; lang: Lang; inWindow
       items.push(...shown.map(([x, cls]) => (names ? nameRow(x, true, Boolean(live), cls) : myCard(x, Boolean(live), cls))));
       const total = (leg?.copies ?? 0) + v.deck.cards.reduce((n, x) => n + x.copies, 0);
       if (c.me.deckLeft) stats.push(deckLeftStat(live?.deckLeft ?? null, total));
-      if (c.me.life) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
+      if (c.me.life && barriersOn(v)) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
     } else waiting = `<p class="muted pad">${esc(L.choose)}</p>`;
     const list = items.length ? `<ul class="${names ? "nlist" : "cgrid"} ccards">${items.join("")}</ul>` : "";
-    return `<div class="chead">${miniLogo}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
+    return `<div class="chead">${miniLogo}${roundTag(v)}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
   }
 
   /**

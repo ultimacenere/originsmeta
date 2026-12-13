@@ -29,6 +29,7 @@ const api: TrackerApi & { rendered(): void } = {
   setPanelsOnlyInMatch: (on) => ipcRenderer.invoke("tracker:panels-in-match", on),
   setPanelsHideFromStream: (on) => ipcRenderer.invoke("tracker:panels-hide-stream", on),
   setPanelsGraveyard: (on) => ipcRenderer.invoke("tracker:panels-graveyard", on),
+  setPanelsBarriers: (on) => ipcRenderer.invoke("tracker:panels-barriers", on),
   setScanner: (on) => ipcRenderer.invoke("tracker:scanner", on),
   // file del gioco della v0.9 e mano nascosta agli spettatori (Tracker V2.0, 19/11/2026)
   setCompanion: (on) => ipcRenderer.invoke("tracker:companion", on),

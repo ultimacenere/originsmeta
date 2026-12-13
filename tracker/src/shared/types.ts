@@ -127,6 +127,8 @@ export type OverlayState = {
   hideFromStream: boolean;
   /** i pannelli mostrano i cimiteri, il mio e quello dell'avversario (05/11/2026, serve lo scanner acceso) */
   graveyard: boolean;
+  /** i pannelli mostrano le barriere, le mie e quelle dell'avversario (13/12/2026; accesa all'inizio) */
+  barriers: boolean;
   /** la finestra sopra il gioco è aperta */
   window: boolean;
   /** la finestra lascia passare i clic al gioco */
@@ -221,6 +223,8 @@ export type TrackerApi = {
   setPanelsHideFromStream(on: boolean): Promise<boolean>;
   /** I pannelli mostrano i cimiteri (true) o no (05/11/2026); restituisce la scelta in uso. */
   setPanelsGraveyard(on: boolean): Promise<boolean>;
+  /** I pannelli mostrano le barriere (true) o no (13/12/2026); restituisce la scelta in uso. */
+  setPanelsBarriers(on: boolean): Promise<boolean>;
   /** File del gioco della v0.9 (CompanionFiles.ini) accesi o spenti dall'app; restituisce la scelta in uso. */
   setCompanion(on: boolean): Promise<boolean>;
   /** Estensione Twitch: nasconde agli spettatori le carte della mia mano (true); restituisce la scelta in uso. */
@@ -316,6 +320,8 @@ export type DeckTrackerView = {
   custom?: PanelCustom | null;
   /** i pannelli mostrano i cimiteri (05/11/2026, opzione di Setup › Overlay) */
   showGraveyard?: boolean;
+  /** false = i pannelli non mostrano le barriere (13/12/2026, opzione di Setup › Overlay); se manca si vedono */
+  showBarriers?: boolean;
   /** fuori partita con "solo durante la partita" acceso: la sorgente per OBS resta vuota (le finestre si nascondono) */
   hidden?: boolean;
   updatedAt: string;

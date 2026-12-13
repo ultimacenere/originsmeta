@@ -282,9 +282,11 @@
       return `<section class="grave" title="${esc(view === "opp" ? L.graveTipOpp : L.graveTip)}"><div class="ghead">${graveIcon}<span>${esc(L.graveyard)}</span><b>${total}</b></div>${list.length ? items : ""}</section>`;
     }
     const miniLogo = `<span class="om-word"><i class="om-mark" aria-hidden="true"></i>OriginsMeta</span>`;
+    const barriersOn = (v) => v.showBarriers !== false && (!v.custom || v.custom[view].life);
+    const roundTag = (v) => !barriersOn(v) && v.live?.round ? `<span class="mround">${esc(L.round(v.live.round))}</span>` : "";
     function matchStrip(v) {
       const live = v.live;
-      if (!live) return "";
+      if (!live || !barriersOn(v)) return "";
       const round = live.round ? `<span class="mround">${esc(L.round(live.round))}</span>` : "";
       const list = live.towers ? live.towers[view] : [];
       const max = Math.max(20, ...live.towers ? [...live.towers.me, ...live.towers.opp] : []);
@@ -300,14 +302,14 @@
       const leg = v.live?.opponent.legendary ?? null;
       return `<li class="gc leg"${keyAttr(leg)}>${leg ? cardImg(leg) : `<span class="cardimg back" aria-hidden="true">?</span>`}</li>${(v.live?.opponent.seen ?? []).map(seenCard).join("")}`;
     }
-    function tabContent() {
+    function tabContent(v) {
       const x = inWindow ? `<button type="button" class="tab-x" id="close" title="${esc(L.close)}" aria-label="${esc(L.close)}">\xD7</button>` : "";
-      return view === "opp" ? `${miniLogo}${x}` : `${x}${miniLogo}`;
+      return view === "opp" ? `${miniLogo}${roundTag(v)}${x}` : `${x}${miniLogo}${roundTag(v)}`;
     }
     function stripPanel(v, zoom, grip, fine) {
       const seen = v.live?.opponent.seen.length ?? 0;
       const row = view === "opp" ? `${oppCards(v)}${seen ? "" : `<li class="swait">${esc(L.oppWaiting)}</li>`}` : v.deck ? myCards(v, zoom) : `<li class="swait">${esc(L.choose)}</li>`;
-      return `<div class="tab stab">${tabContent()}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
+      return `<div class="tab stab">${tabContent(v)}</div>${matchStrip(v)}<ul class="srow">${row}</ul>${graveSection(v)}${fine}${grip}`;
     }
     function legBand(c, mine, live, zoom = "") {
       if (!c) return `<div class="legband unknown"><span class="ngem">?</span><span class="lb-name">${esc(L.legendary)}</span></div>`;
@@ -329,7 +331,7 @@
         const total = (v.deck.legendary?.copies ?? 0) + v.deck.cards.reduce((n, c) => n + c.copies, 0);
         body = `${v.deck.legendary ? legBand(v.deck.legendary, true, Boolean(live), zoom) : ""}<ul class="cgrid">${v.deck.cards.map((c) => myCard(c, Boolean(live))).join("")}</ul>${deckLeftStat(live?.deckLeft ?? null, total)}`;
       } else body = `<p class="muted pad">${esc(L.choose)}</p>`;
-      return `<div class="tab ctab">${tabContent()}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
+      return `<div class="tab ctab">${tabContent(v)}</div>${matchStrip(v)}${body}${graveSection(v)}${fine}${grip}`;
     }
     function nameRow(c, mine, live, cls = "") {
       const left = mine ? live ? Math.max(0, c.copies - c.drawn) : c.copies : c.copies;
@@ -356,7 +358,7 @@
         if (!seen.length) waiting = `<p class="muted cwait">${esc(L.oppWaiting)}</p>`;
         const left = live?.opponent.deckLeft;
         if (c.opp.deckLeft) stats.push(stat(left !== null && left !== void 0 ? String(left) : "\u2013", L.oppLeft, L.oppLeftTip));
-        if (c.opp.life) stats.push(stat(lifePips(live ? live.life.opp : null), L.life));
+        if (c.opp.life && barriersOn(v)) stats.push(stat(lifePips(live ? live.life.opp : null), L.life));
         if (c.opp.mana) stats.push(manaBox(live));
       } else if (v.deck) {
         const leg = v.deck.legendary;
@@ -365,10 +367,10 @@
         items.push(...shown.map(([x, cls]) => names ? nameRow(x, true, Boolean(live), cls) : myCard(x, Boolean(live), cls)));
         const total = (leg?.copies ?? 0) + v.deck.cards.reduce((n, x) => n + x.copies, 0);
         if (c.me.deckLeft) stats.push(deckLeftStat(live?.deckLeft ?? null, total));
-        if (c.me.life) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
+        if (c.me.life && barriersOn(v)) stats.push(stat(lifePips(live ? live.life.me : null), L.life));
       } else waiting = `<p class="muted pad">${esc(L.choose)}</p>`;
       const list = items.length ? `<ul class="${names ? "nlist" : "cgrid"} ccards">${items.join("")}</ul>` : "";
-      return `<div class="chead">${miniLogo}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
+      return `<div class="chead">${miniLogo}${roundTag(v)}${close}</div>${matchStrip(v)}<div class="cust or-${c.orientation === "horizontal" ? "h" : "v"}"><div class="cmain">${list}${waiting}${graveSection(v, names)}</div>${stats.length ? `<div class="cstats">${stats.join("")}</div>` : ""}</div>${fine}${grip}`;
     }
     function paint(root, layout, v, zoom) {
       const shape = shapeOf(layout, view);

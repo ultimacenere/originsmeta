@@ -197,6 +197,8 @@ const LABELS = {
     hideStream: "Hide the panels from the stream",
     hideStreamNote: "OBS and other screen captures don't record the panels: only you see them. Use it with the OriginsMeta Deck tracker extension in “Like the app” mode, which shows the panels to your viewers.",
     inMatchNote: "They show up when the match starts and disappear shortly after it ends, in the OBS source too. With both the game's match files and the screen scanner off, the panels always stay visible.",
+    barriers: "Show the barriers",
+    barriersNote: "The three bars with the health of your barriers and the opponent's. With them off the panels are shorter and the round moves next to the logo, in the OBS source too.",
     graveyard: "Show the graveyards",
     graveyardNote: "Your graveyard at the bottom of your deck panel, the opponent's at the bottom of theirs, in the OBS source too: the characters the screen scanner sees die and, for you, the cards you discard. The opponent's discarded cards don't show, because their hand is face down. It's an estimate and it needs the screen scanner.",
     oppShort: "Opponent",
@@ -418,6 +420,8 @@ const LABELS = {
     hideStream: "Nascondi i pannelli dalla diretta",
     hideStreamNote: "OBS e le altre riprese dello schermo non registrano i pannelli: li vedi solo tu. Usalo con l'estensione OriginsMeta Deck tracker in modalità “Come l'app”, che i pannelli li mostra a chi guarda.",
     inMatchNote: "Compaiono all'inizio della partita e spariscono poco dopo la fine, anche nella sorgente per OBS. Con i file della partita del gioco e lo scanner dello schermo tutti e due spenti, i pannelli restano sempre visibili.",
+    barriers: "Mostra le barriere",
+    barriersNote: "Le tre barre con la salute delle tue barriere e di quelle dell'avversario. Spente, i pannelli sono più bassi e il round passa accanto al logo, anche nella sorgente per OBS.",
     graveyard: "Mostra i cimiteri",
     graveyardNote: "Il tuo cimitero in fondo al pannello del tuo mazzo, quello dell'avversario in fondo al suo, anche nella sorgente per OBS: i personaggi che lo scanner vede morire e, per te, le carte che scarti. Le carte scartate dall'avversario non si vedono, perché la sua mano è coperta. È una stima e serve lo scanner dello schermo.",
     oppShort: "Avversario",
@@ -639,6 +643,8 @@ const LABELS = {
     hideStream: "Ocultar los paneles del directo",
     hideStreamNote: "OBS y las demás capturas de pantalla no graban los paneles: solo los ves tú. Úsalo con la extensión OriginsMeta Deck tracker en modo “Como la app”, que muestra los paneles a tu público.",
     inMatchNote: "Aparecen al empezar la partida y desaparecen poco después del final, también en la fuente para OBS. Con los archivos de partida del juego y el escáner de pantalla apagados, los paneles siempre quedan visibles.",
+    barriers: "Mostrar las barreras",
+    barriersNote: "Las tres barras con la salud de tus barreras y las del rival. Apagadas, los paneles son más bajos y la ronda pasa junto al logo, también en la fuente para OBS.",
     graveyard: "Mostrar los cementerios",
     graveyardNote: "Tu cementerio al final del panel de tu mazo, el del rival al final del suyo, también en la fuente para OBS: los personajes que el escáner ve morir y, en tu caso, las cartas que descartas. Las cartas que descarta el rival no se ven, porque su mano está boca abajo. Es una estimación y necesita el escáner de pantalla.",
     oppShort: "Rival",
@@ -1186,6 +1192,8 @@ function overlayPanel(s: AppState) {
       <div class="row"><label class="switch"><input type="checkbox" id="opp-window"${o.oppWindow ? " checked" : ""} /> ${esc(L.oppWindow)}</label></div>
       <div class="row"><label class="switch"><input type="checkbox" id="panels-in-match"${o.onlyInMatch ? " checked" : ""} /> ${esc(L.inMatch)}</label></div>
       <p class="fine">${esc(L.inMatchNote)}</p>
+      <div class="row"><label class="switch"><input type="checkbox" id="panels-barriers"${o.barriers ? " checked" : ""} /> ${esc(L.barriers)}</label></div>
+      <p class="fine">${esc(L.barriersNote)}</p>
       <div class="row"><label class="switch"><input type="checkbox" id="panels-graveyard"${o.graveyard ? " checked" : ""} /> ${esc(L.graveyard)}</label></div>
       <p class="fine">${esc(L.graveyardNote)}</p>
       <div class="row"><label class="switch"><input type="checkbox" id="panels-hide-stream"${o.hideFromStream ? " checked" : ""} /> ${esc(L.hideStream)}</label></div>
@@ -1503,6 +1511,7 @@ root.addEventListener("change", async (e) => {
   if (t.id === "opp-window") t.checked = await window.tracker.setOppWindow(t.checked);
   if (t.id === "panels-in-match") t.checked = await window.tracker.setPanelsOnlyInMatch(t.checked);
   if (t.id === "panels-hide-stream") t.checked = await window.tracker.setPanelsHideFromStream(t.checked);
+  if (t.id === "panels-barriers") t.checked = await window.tracker.setPanelsBarriers(t.checked);
   if (t.id === "panels-graveyard") t.checked = await window.tracker.setPanelsGraveyard(t.checked);
   if (t.name === "panel-template" && t.checked) await window.tracker.setPanelTemplate(t.value as PanelTemplate);
   if (t.id === "scanner-on") t.checked = await window.tracker.setScanner(t.checked);

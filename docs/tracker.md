@@ -1020,6 +1020,14 @@ dipende.
   l'avviso di Norton può servire ripristinare l'app dalla quarantena o metterla fra le eccezioni, e scaricare la 0.5.1
   a mano se l'aggiornamento automatico non parte.
 
+## Barriere nei pannelli, da spegnere (13/12/2026)
+
+Richiesta di MagicOfHands sul Discord: le tre barre gli occupano solo spazio. Opzione "Mostra le barriere" in Setup ›
+Overlay (`barriers` in panel-template.json, accesa all'inizio; `showBarriers` nella vista), per tutti i template e per
+OBS. Spenta, la fascia sotto la linguetta sparisce e il round passa accanto al logo, così il pannello guadagna la riga
+intera. Nel Personalizzato la spunta "Barriere" di un lato ora toglie anche le tre barre di quel lato: fino alla 2.1.1
+toglieva solo i due segmenti della vita. L'estensione Twitch non riceve l'opzione. Test in `src/overlay/deckRender.test.ts`.
+
 ## Cimiteri nei pannelli e round dopo il nono (0.5.2, 05/11/2026)
 
 - **Richiesta** (Pierluigi, 05/11/2026: "dobbiamo aggiungere l'opzione di mostrare il graveyard del proprio deck e quello

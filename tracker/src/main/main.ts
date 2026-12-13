@@ -376,7 +376,7 @@ function currentDeckView(): DeckTrackerView {
     : base;
   // le opzioni del personalizzato viaggiano con i dati: le leggono la finestra e la sorgente per OBS (0.4.1); come i
   // cimiteri da mostrare (05/11/2026)
-  return { ...view, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), showGraveyard: panelsGraveyard };
+  return { ...view, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), showGraveyard: panelsGraveyard, showBarriers: panelsBarriers };
 }
 
 /* ---------- partite che solo lo schermo vede (11/10/2026) ---------- */
@@ -636,6 +636,7 @@ function state(): AppState {
       onlyInMatch: panelsOnlyInMatch,
       hideFromStream: panelsHideFromStream,
       graveyard: panelsGraveyard,
+      barriers: panelsBarriers,
       deckObsUrl: overlayServer ? `${overlayServer.url}deck?lang=${lang()}${obsLayout()}` : null,
       oppWindow: panelOpen("opp"),
       oppObsUrl: overlayServer ? `${overlayServer.url}deck?view=opp&lang=${lang()}${obsLayout()}` : null,
@@ -794,6 +795,19 @@ function setPanelsGraveyard(on: boolean): boolean {
   push();
   return on;
 }
+/**
+ * Le barriere nei pannelli (13/12/2026, MagicOfHands sul Discord: "possono essere utili ma per me occupano solo spazio"):
+ * accese all'inizio; spente, il pannello perde la fascia delle tre barre e il round passa accanto al logo
+ * (deckRender.ts, `barriersOn`). Vale per le finestre e per la sorgente per OBS, non per l'estensione Twitch.
+ */
+let panelsBarriers = true;
+function setPanelsBarriers(on: boolean): boolean {
+  panelsBarriers = on;
+  savePanelTemplate();
+  pushDeckNow();
+  push();
+  return on;
+}
 const TEMPLATE_FILE = "panel-template.json";
 // `keep`: chiusa dall'app che si blocca (access.ts), non dal giocatore: la preferenza "aperta" resta e si riapre allo sblocco
 // `bottom`: la finestra è partita attaccata al bordo basso dello schermo (fascia in basso, posizione di partenza): alla
@@ -842,19 +856,20 @@ function loadPanelPrefs() {
     }
   }
   try {
-    const saved = JSON.parse(fs.readFileSync(path.join(app.getPath("userData"), TEMPLATE_FILE), "utf8")) as { template?: unknown; custom?: unknown; onlyInMatch?: unknown; hideFromStream?: unknown; graveyard?: unknown };
+    const saved = JSON.parse(fs.readFileSync(path.join(app.getPath("userData"), TEMPLATE_FILE), "utf8")) as { template?: unknown; custom?: unknown; onlyInMatch?: unknown; hideFromStream?: unknown; graveyard?: unknown; barriers?: unknown };
     panelTemplate = readTemplate(saved.template);
     panelCustom = readCustom(saved.custom);
     panelsOnlyInMatch = saved.onlyInMatch === true;
     panelsHideFromStream = saved.hideFromStream === true;
     panelsGraveyard = saved.graveyard === true;
+    panelsBarriers = saved.barriers !== false;
   } catch {
     // prima volta: classico
   }
 }
 function savePanelTemplate() {
   try {
-    fs.writeFileSync(path.join(app.getPath("userData"), TEMPLATE_FILE), JSON.stringify({ template: panelTemplate, custom: panelCustom, onlyInMatch: panelsOnlyInMatch, hideFromStream: panelsHideFromStream, graveyard: panelsGraveyard }));
+    fs.writeFileSync(path.join(app.getPath("userData"), TEMPLATE_FILE), JSON.stringify({ template: panelTemplate, custom: panelCustom, onlyInMatch: panelsOnlyInMatch, hideFromStream: panelsHideFromStream, graveyard: panelsGraveyard, barriers: panelsBarriers }));
   } catch {
     // non essenziale
   }
@@ -1461,6 +1476,7 @@ function registerIpc() {
   ipcMain.handle("tracker:companion", (e, on: unknown) => (fromOpenApp(e) ? setCompanion(on === true) : companionOnPref));
   ipcMain.handle("tracker:stream-hide-hand", (e, on: unknown) => (fromOpenApp(e) ? setStreamHideHand(on === true) : streamHideHand));
   ipcMain.handle("tracker:panels-graveyard", (e, on: unknown) => (fromOpenApp(e) ? setPanelsGraveyard(on === true) : panelsGraveyard));
+  ipcMain.handle("tracker:panels-barriers", (e, on: unknown) => (fromOpenApp(e) ? setPanelsBarriers(on === true) : panelsBarriers));
   ipcMain.handle("deck:view", (e) => (fromDeck(e) && engineOn ? currentDeckView() : null));
   // la finestra del pannello alta come il suo contenuto (11/10/2026, Davdas: niente scorrimento); la larghezza la sceglie il giocatore
   ipcMain.on("deck:close", (e) => {
