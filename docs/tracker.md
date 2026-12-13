@@ -420,6 +420,12 @@ Twitch chiesta dagli streamer (docs/twitch.md).
   vale; (3) la pagina del pannello restava vuota per un attimo nella finestra appena rimostrata (`hidden` arriva con un
   secondo di ritardo): `is-hidden` vale solo per OBS. Simulazione: pannelli nascosti a partita in corso da 9 partite
   (200 s) a 1 volta (1,5 s), partite dal round 2 da 2 a 0, pagina vuota da 8 volte a 0.
+  **Con il registro della 0.9 (13/12/2026, segnalazione di maruk29)**: nella 2.0.0 e nella 2.1.0 l'opzione non faceva
+  niente. Con i file del gioco accesi lo scanner va in pausa, e la regola leggeva "scanner fermo" come "non so se c'è una
+  partita": pannelli sempre visibili, anche in OBS e nell'estensione. Ora (`panelsShown` di panelVisibility.ts) vale
+  anche il registro: compaiono all'inizio della partita e spariscono alla riga `end`. Un registro vecchio senza `end`
+  (gioco chiuso a metà) trovato all'avvio dell'app non conta come partita in corso. Con lo scanner in pausa il pannello
+  non dice più "Accendi lo scanner".
 - **Estensione Twitch** (`src/main/twitchLive.ts`, test): durante la partita l'app manda a `/api/tracker/live` lo stato
   del Deck tracker (`liveStateOf` di src/lib/tracker/live.ts) quando cambia, al massimo ogni 2 secondi; il sito lo tiene
   solo se l'account ha collegato un canale Twitch, altrimenti risponde `linked: false` e l'app aspetta 5 minuti.

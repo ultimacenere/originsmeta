@@ -56,6 +56,18 @@ describe("osservatore del registro", () => {
     assert.equal(w.state?.end, null);
     assert.ok(w.inMatch());
   });
+  test("una partita vecchia senza fine, trovata all'avvio, non è in corso; se il gioco ci riscrive sì", () => {
+    const { root, dir } = setup();
+    const t = Date.parse("2026-11-17T10:00:00Z");
+    const w = new MatchLogWatcher([root], () => t);
+    fs.writeFileSync(path.join(dir, "latest.json"), JSON.stringify({ file: "a.jsonl" }));
+    fs.writeFileSync(path.join(dir, "a.jsonl"), MATCH);
+    w.tick();
+    assert.equal(w.inMatch(), false);
+    fs.appendFileSync(path.join(dir, "a.jsonl"), line({ t: "phase", utc: "2026-11-17T10:00:00Z", round: 2, phase: "placement" }));
+    w.tick();
+    assert.equal(w.inMatch(), true);
+  });
   test("latest.json con un percorso: ignorato", () => {
     const { root, dir } = setup();
     const w = new MatchLogWatcher([root], () => 0);

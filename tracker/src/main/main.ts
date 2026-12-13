@@ -79,7 +79,7 @@ import { matchQueue } from "../../../src/lib/tracker/queue";
 import type { AccessView, AccountState, ActiveDeck, AppState, DeckTrackerView, LinkResult, OverlayView, PanelCustom, PanelTemplate, TrackedMatch } from "../shared/types";
 import { PANEL_TEMPLATES } from "../shared/types";
 import { clampWidth, DEFAULT_CUSTOM, defaultSpot, panelShape, readCustom, readTemplate, WIDTH_LIMITS, type PanelKind } from "./panelLayout";
-import { layerAction } from "./panelVisibility";
+import { layerAction, panelsShown } from "./panelVisibility";
 import { GAME_POLL_MS, initialStartMode, loginItemFix, readStartMode, START_MODES, startArgs, WAIT_GAME_ARG, type StartMode } from "./startup";
 import { findGamePid } from "./gameProcess";
 import type { GameDeck } from "../../../src/lib/tracker/profile";
@@ -350,7 +350,7 @@ function liveSource(): { live: ReturnType<NonNullable<typeof frames>["live"]> | 
     const deck = cards.length ? { name: st.deck?.name ?? activeDeck?.name ?? null, legendary: cards.find((k) => card(k)?.legendary) ?? null, cards } : activeDeck;
     return { live: { scan: scanFromLog(st, Date.now()), inMatch: !st.end }, deck, scanner: true, fromLog: true };
   }
-  return { live: frames?.running ? frames.live() : null, deck: activeDeck, scanner: Boolean(frames?.running), fromLog: false };
+  return { live: frames?.running ? frames.live() : null, deck: activeDeck, scanner: Boolean(frames?.running) || scannerStandby(), fromLog: false };
 }
 
 function currentDeckView(): DeckTrackerView {
@@ -710,15 +710,23 @@ let panelCustom: PanelCustom = DEFAULT_CUSTOM;
  * Pannelli solo durante la partita (0.4.1, Pierluigi: "il tracker appare solo quando sei in partita, quando esci
  * scompare, un'opzione flaggabile"). "In partita" è quello dello scanner (`frames.live().inMatch`: mana del tabellone
  * letto negli ultimi 30 secondi): i pannelli compaiono al primo round e spariscono una trentina di secondi dopo la
- * fine. Senza scanner l'app non lo sa, e i pannelli restano visibili. Le finestre si nascondono (non si chiudono:
+ * fine. Con il registro della 0.9 lo dice il registro, dall'inizio alla fine della partita (13/12/2026, panelsShown in
+ * panelVisibility.ts). Senza scanner né registro l'app non lo sa, e i pannelli restano visibili. Le finestre si nascondono (non si chiudono:
  * restano "accese" e tengono posto e misura); la sorgente per OBS resta vuota (`hidden`).
  */
 let panelsOnlyInMatch = false;
 /** Il tutorial illumina i pannelli: in quel momento si vedono anche fuori partita. */
 let panelsSpotlit = false;
 function panelsWanted(): boolean {
-  if (!panelsOnlyInMatch || panelsSpotlit || !frames?.running) return true;
-  return Boolean(frames.live()?.inMatch);
+  const scanner = Boolean(frames?.running);
+  return panelsShown({
+    onlyInMatch: panelsOnlyInMatch,
+    spotlit: panelsSpotlit,
+    scanner,
+    standby: scannerStandby(),
+    scanInMatch: scanner && Boolean(frames?.live()?.inMatch),
+    logInMatch: Boolean(matchLog?.inMatch()),
+  });
 }
 /**
  * Mostra o nasconde le finestre dei pannelli accese e le tiene sopra il gioco (anche l'overlay): gira ogni secondo e
@@ -1017,7 +1025,7 @@ function liveUi(): LiveUi {
     const spot = defaultSpot(panelTemplate, k, d);
     return { x: Math.round(spot.x - d.x), y: Math.round((spot.fromBottom ? spot.y - h : spot.y) - d.y), w: spot.width, h };
   };
-  return { template: panelTemplate, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), scanner: Boolean(frames?.running), screen: { w: d.width, h: d.height }, panels: { deck: rect("deck"), opp: rect("opp") } };
+  return { template: panelTemplate, custom: panelTemplate === "custom" ? panelCustom : null, hidden: !panelsWanted(), scanner: Boolean(frames?.running) || scannerStandby(), screen: { w: d.width, h: d.height }, panels: { deck: rect("deck"), opp: rect("opp") } };
 }
 setInterval(() => {
   // prima engineOn e `account?.`: con l'avvio "con il gioco" (0.4.7, --wait-game) boot() aspetta il gioco e l'account

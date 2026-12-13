@@ -86,6 +86,7 @@ export class MatchLogWatcher extends EventEmitter {
       this.cur = { dir: l.dir, file: l.file, offset: 0, carry: "", state: emptyLogState(), endedAt: null, sent: false };
     }
     const c = this.cur;
+    const first = c.offset === 0;
     let chunk = "";
     try {
       const fd = fs.openSync(path.join(c.dir, c.file), "r");
@@ -118,7 +119,10 @@ export class MatchLogWatcher extends EventEmitter {
       c.carry = carry;
       if (events.length) {
         for (const e of events) c.state = applyEvent(c.state, e);
-        this.lastWrite = this.now();
+        // un registro trovato già scritto vale dall'ora del suo ultimo evento: una partita interrotta ieri (gioco chiuso
+        // a metà, niente riga `end`) non è "in corso" quando si apre l'app (13/12/2026)
+        const at = first ? Date.parse(String((events[events.length - 1] as { utc?: unknown }).utc)) : NaN;
+        this.lastWrite = Number.isFinite(at) ? Math.min(at, this.now()) : this.now();
         this.emit("state", c.state);
       }
     }

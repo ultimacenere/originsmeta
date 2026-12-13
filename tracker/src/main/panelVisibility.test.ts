@@ -4,7 +4,7 @@
  */
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { layerAction } from "./panelVisibility";
+import { layerAction, panelsShown } from "./panelVisibility";
 
 const shown = { visible: true, minimized: false, focused: false, busy: false };
 
@@ -30,5 +30,24 @@ describe("finestre sopra il gioco", () => {
     assert.equal(layerAction(false, shown), "hide");
     assert.equal(layerAction(false, { ...shown, minimized: true }), "hide");
     assert.equal(layerAction(false, { ...shown, visible: false }), null);
+  });
+});
+
+describe("pannelli solo durante la partita (13/12/2026)", () => {
+  const base = { onlyInMatch: true, spotlit: false, scanner: false, standby: false, scanInMatch: false, logInMatch: false };
+  test("registro della 0.9 e scanner in pausa: si vedono in partita e spariscono fuori", () => {
+    assert.equal(panelsShown({ ...base, standby: true }), false);
+    assert.equal(panelsShown({ ...base, standby: true, logInMatch: true }), true);
+  });
+  test("con lo scanner acceso decide lo scanner, come prima", () => {
+    assert.equal(panelsShown({ ...base, scanner: true }), false);
+    assert.equal(panelsShown({ ...base, scanner: true, scanInMatch: true }), true);
+  });
+  test("né scanner né registro: l'app non lo sa, restano visibili", () => {
+    assert.equal(panelsShown(base), true);
+  });
+  test("opzione spenta o tutorial: sempre visibili", () => {
+    assert.equal(panelsShown({ ...base, standby: true, onlyInMatch: false }), true);
+    assert.equal(panelsShown({ ...base, standby: true, spotlit: true }), true);
   });
 });
