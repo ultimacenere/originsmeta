@@ -1,12 +1,47 @@
 {
+ "after-party-pass-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZLmPJGVO9QpqOwgC-QE1EAO",
+  "w": 680,
+  "h": 570
+ },
  "aladdin-myths-and-legends-028-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV0name-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTBoufNUO",
   "w": 586,
   "h": 680
  },
+ "aux-cord-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJbmPJGVO9QpqOwgC_y9JpPB",
+  "w": 680,
+  "h": 632
+ },
+ "baby-bear-crying-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5DmPJGVO9QpqOwgC_vEspJC",
+  "w": 680,
+  "h": 649
+ },
+ "baby-bear-excited-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5bmPJGVO9QpqOwgC5ZQrvwR",
+  "w": 680,
+  "h": 593
+ },
  "baby-bear-myths-and-legends-172-prestige-i-unique": {
-  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoF8kame-oqXPHZSMXqOnOtlrs6c1HpOUu-9xSmU",
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoF8kame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTAbxFEfa",
   "w": 586,
+  "h": 680
+ },
+ "baby-bear-s-bee-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5fmPJGVO9QpqOwgCwwJy7ny",
+  "w": 680,
+  "h": 641
+ },
+ "baby-bear-sleepy-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5LmPJGVO9QpqOwgC3IqEJLF",
+  "w": 680,
+  "h": 638
+ },
+ "bandersnatch-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZWKMK-ZNtRr8f4nGYHnoSGmCA",
+  "w": 679,
   "h": 680
  },
  "bandersnatch-myths-and-legends-159-prestige-i-unique": {
@@ -17,6 +52,21 @@
  "banshee-myths-and-legends-097-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVkqame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTBsXIMB7",
   "w": 586,
+  "h": 680
+ },
+ "battery-low-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZPmPJGVO9QpqOwgCxY3JNaQ",
+  "w": 680,
+  "h": 496
+ },
+ "bear-with-me-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJfmPJGVO9QpqOwgC2kyQTUv",
+  "w": 680,
+  "h": 195
+ },
+ "bearly-contained-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87NCOtqvuUuVYaBYrvb7rAg1g",
+  "w": 482,
   "h": 680
  },
  "beauty-myths-and-legends-178-prestige-ii-unique": {
@@ -59,10 +109,110 @@
   "w": 586,
   "h": 680
  },
+ "collector-by-choice-title": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G2iZ26A5hal6ViZ-aXovtO8zEZ4oygNovGp2ILrxBGwBgJJ8CUg",
+  "w": 680,
+  "h": 175
+ },
  "dark-omen-myths-and-legends-017-prestige-ii-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVkranm-oqXPHZSMXaOnOtlrs6c1HpOUP70ZTB8_aw0y",
   "w": 586,
   "h": 680
+ },
+ "death-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZaMMK-ZNtRr8f4nGYHMXDiz6A",
+  "w": 679,
+  "h": 680
+ },
+ "death-bad-vibes-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGZXmPJGVO9QpqOwgC1i6YrER",
+  "w": 680,
+  "h": 667
+ },
+ "death-bored-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZfmPJGVO9QpqOwgC_q1070u",
+  "w": 680,
+  "h": 543
+ },
+ "death-capsule": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStn4h5_UFnTuZaeWcz6DoyHItRigNovGp2ILrxBGwCgQAqI7w",
+  "w": 504,
+  "h": 680
+ },
+ "death-cards-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZDmPJGVO9QpqOwgC56RkroL",
+  "w": 680,
+  "h": 627
+ },
+ "death-commander": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G4nonoVlMYxrMzcPPcvfUDpCYec9ivfmxO0yadw",
+  "w": 680,
+  "h": 680
+ },
+ "death-cool-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPHp3mPJGVO9QpqOwgC0UYFj7Q",
+  "w": 669,
+  "h": 680
+ },
+ "death-face-palm-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZ3mPJGVO9QpqOwgC4zV_t1w",
+  "w": 680,
+  "h": 559
+ },
+ "death-golf-clap-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJDmPJGVO9QpqOwgC_zIxrFU",
+  "w": 680,
+  "h": 591
+ },
+ "death-heart-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGZTmPJGVO9QpqOwgC5QoiLcO",
+  "w": 680,
+  "h": 663
+ },
+ "death-jamming-out-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGZfmPJGVO9QpqOwgC7MBkDDp",
+  "w": 667,
+  "h": 680
+ },
+ "death-kill-mode-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJHmPJGVO9QpqOwgC5irCokm",
+  "w": 680,
+  "h": 534
+ },
+ "death-not-today-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJTmPJGVO9QpqOwgC5JHIlFc",
+  "w": 680,
+  "h": 572
+ },
+ "death-rock-n-roll-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGZbmPJGVO9QpqOwgC88bKIpm",
+  "w": 680,
+  "h": 628
+ },
+ "death-s-gaze-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87CCOtqvuUuVYaBYrtliLN5Vw",
+  "w": 586,
+  "h": 680
+ },
+ "death-scythes-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJfmPJGVO9QpqOwgC9CHM26D",
+  "w": 680,
+  "h": 535
+ },
+ "death-thumbs-up-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJXmPJGVO9QpqOwgCy2PuUuc",
+  "w": 680,
+  "h": 623
+ },
+ "dj-deck-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZHmPJGVO9QpqOwgCzciOkzD",
+  "w": 680,
+  "h": 524
+ },
+ "don-t-poke-the-bear-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJHmPJGVO9QpqOwgCyysB0Mv",
+  "w": 680,
+  "h": 196
  },
  "dorothy-myths-and-legends-203-harvest-bowl-top-32-alpha-edition-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV0game_oqXPHZaJX6OnOtlrs6c1HpOU1yogim8",
@@ -76,6 +226,11 @@
  },
  "dorothy-myths-and-legends-203-prestige-iii-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV0game_oqXPHZSMXKOnOtlrs6c1HpOUP70ZTBLURlGV",
+  "w": 586,
+  "h": 680
+ },
+ "dracula-crimson-cup-tournament-card-top-16-unique": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoForame_oqXPHZaJXqOnOtlrs6c1HpOUAgX9BYQ",
   "w": 586,
   "h": 680
  },
@@ -104,6 +259,66 @@
   "w": 586,
   "h": 680
  },
+ "fall-2026-chiroptophobia-grandmaster-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87GCOtqvuUuVYaBYrung7RmWA",
+  "w": 482,
+  "h": 680
+ },
+ "fall-2026-chiroptophobia-legend-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87ACOtqvuUuVYaBYrtl2cMaSw",
+  "w": 482,
+  "h": 680
+ },
+ "fall-2026-dracula-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZKLMK-ZNtRr8f4nGYGjhj29Pw",
+  "w": 680,
+  "h": 679
+ },
+ "fall-2026-dracula-castle-grandmaster-top-100-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX8jGCOtqvuUuVYaBYrtegxmfVQ",
+  "w": 586,
+  "h": 680
+ },
+ "fall-2026-dracula-castle-grandmaster-top-25-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX8jHCOtqvuUuVYaBYruOoDhg_g",
+  "w": 586,
+  "h": 680
+ },
+ "fall-2026-dracula-castle-grandmaster-top-500-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX8jFCOtqvuUuVYaBYrsrXCzFYg",
+  "w": 586,
+  "h": 680
+ },
+ "fall-2026-dracula-judging-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPG5XmPJGVO9QpqOwgC_frPOP3",
+  "w": 680,
+  "h": 650
+ },
+ "fall-2026-dracula-raise-toast-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGJ3mPJGVO9QpqOwgCz0tv0LC",
+  "w": 680,
+  "h": 639
+ },
+ "fall-2026-dracula-too-early-for-this-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPG5TmPJGVO9QpqOwgCwJBVAgy",
+  "w": 680,
+  "h": 642
+ },
+ "fall-2026-that-bites-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGZHmPJGVO9QpqOwgC6w_LO_G",
+  "w": 680,
+  "h": 196
+ },
+ "fall-2026-van-helsing-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZCIMK-ZNtRr8f4nGYGvgi5_9Q",
+  "w": 680,
+  "h": 679
+ },
+ "final-cut-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87DCOtqvuUuVYaBYrvQwQsocw",
+  "w": 481,
+  "h": 680
+ },
  "frog-prince-myths-and-legends-080-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6Xono10name-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTPmH_f4T",
   "w": 586,
@@ -119,10 +334,80 @@
   "w": 586,
   "h": 680
  },
+ "golden-egg-myths-and-legends-022-harvest-bowl-top-4-unique": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV8rame-oqXPHZaJX6OnOtlrs6c1HpOUvsXNVM0",
+  "w": 586,
+  "h": 680
+ },
  "golden-egg-myths-and-legends-022-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV8rame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTCbL_I9t",
   "w": 586,
   "h": 680
+ },
+ "goldi-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZaOMK-ZNtRr8f4nGYE5knquUA",
+  "w": 680,
+  "h": 680
+ },
+ "goldi-batter-up-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpLmPJGVO9QpqOwgC-twbHvc",
+  "w": 680,
+  "h": 605
+ },
+ "goldi-capsule": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStn4h5_UFnTupyTSc36DoyHItRigNovGp2ILrxBGwBR9dmJ4w",
+  "w": 611,
+  "h": 680
+ },
+ "goldi-cards-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGJzmPJGVO9QpqOwgC7IoQ6wy",
+  "w": 680,
+  "h": 680
+ },
+ "goldi-commander": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G4nonoV9MYxrMzcPPcvfUDpCYec9ivfkDfKytWA",
+  "w": 680,
+  "h": 680
+ },
+ "goldi-curious-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGJPmPJGVO9QpqOwgC3rL6HiK",
+  "w": 680,
+  "h": 637
+ },
+ "goldi-fired-up-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGJDmPJGVO9QpqOwgCy6Eeyk6",
+  "w": 680,
+  "h": 638
+ },
+ "goldi-s-bat-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5PmPJGVO9QpqOwgC4OKRDrX",
+  "w": 680,
+  "h": 641
+ },
+ "goldi-s-club-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX8_ECOtqvuUuVYaBYrtr5GblcA",
+  "w": 586,
+  "h": 680
+ },
+ "goldi-sleepy-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPGJLmPJGVO9QpqOwgC2Wi1Twm",
+  "w": 680,
+  "h": 676
+ },
+ "goldi-surprised-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOH5zmPJGVO9QpqOwgC_TBsNCd",
+  "w": 680,
+  "h": 574
+ },
+ "goldi-victory-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpHmPJGVO9QpqOwgC--TekUH",
+  "w": 680,
+  "h": 578
+ },
+ "grave-mistake-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJTmPJGVO9QpqOwgC2nJbTEI",
+  "w": 680,
+  "h": 196
  },
  "humpty-myths-and-legends-034-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVIgame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTDkCZuOO",
@@ -133,6 +418,21 @@
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVokame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTJytDKr8",
   "w": 586,
   "h": 680
+ },
+ "i-m-dyin-here-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGZPmPJGVO9QpqOwgC6Izpa5H",
+  "w": 680,
+  "h": 196
+ },
+ "it-s-a-living-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGZzmPJGVO9QpqOwgCwiWaBT7",
+  "w": 680,
+  "h": 196
+ },
+ "just-right-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJbmPJGVO9QpqOwgC0N-Df7D",
+  "w": 680,
+  "h": 195
  },
  "kanga-myths-and-legends-108-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoFsiame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTHJ_bK1H",
@@ -159,8 +459,23 @@
   "w": 586,
   "h": 680
  },
+ "mama-bear-angry-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpDmPJGVO9QpqOwgCwX5CD3F",
+  "w": 666,
+  "h": 680
+ },
+ "mama-bear-disappointed-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpTmPJGVO9QpqOwgC-3zSiUG",
+  "w": 680,
+  "h": 631
+ },
  "marian-myths-and-legends-030-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoV0rame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTFzrj2sb",
+  "w": 586,
+  "h": 680
+ },
+ "mary-gdc-2026-tournament-card-top-8-unique": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6Xono1srame-oqXPHZaJX6OnOtlrs6c1HpOUUbOPNUk",
   "w": 586,
   "h": 680
  },
@@ -179,8 +494,13 @@
   "w": 586,
   "h": 680
  },
- "mulan-myths-and-legends-207-prestige-iii-unique": {
+ "mulan-alpha-prestige-prestige-iii-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoFomame_oqXPHZSMXKOnOtlrs6c1HpOUYyx387Y",
+  "w": 586,
+  "h": 680
+ },
+ "mulan-myths-and-legends-207-prestige-iii-unique": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoFomame_oqXPHZSMXKOnOtlrs6c1HpOUP70ZTGTay9sA",
   "w": 586,
   "h": 680
  },
@@ -189,10 +509,30 @@
   "w": 586,
   "h": 680
  },
+ "no-regerts-tattoo-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHJLmPJGVO9QpqOwgC3uNMBVd",
+  "w": 680,
+  "h": 603
+ },
+ "not-today-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGZLmPJGVO9QpqOwgCz32fQVY",
+  "w": 680,
+  "h": 196
+ },
  "obliterate-myths-and-legends-180-prestige-iv-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoFIjanm-oqXPHZSMW6OnOtlrs6c1HpOUP70ZTAzqrG_o",
   "w": 586,
   "h": 680
+ },
+ "origins-arcade-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX8zBCOtqvuUuVYaBYrtn2JLo7g",
+  "w": 483,
+  "h": 680
+ },
+ "papa-bear-angry-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpfmPJGVO9QpqOwgC5dUcxue",
+  "w": 680,
+  "h": 640
  },
  "papa-bear-confused-sticker-emote": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHpXmPJGVO9QpqOwgCy4gHuIJ",
@@ -217,6 +557,11 @@
  "rain-of-arrows-myths-and-legends-107-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVIlanm-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTLvzqdnd",
   "w": 586,
+  "h": 680
+ },
+ "reaper-s-reach-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX83BCOtqvuUuVYaBYrtbTOHfHw",
+  "w": 482,
   "h": 680
  },
  "reinforcements-myths-and-legends-009-prestige-i-unique": {
@@ -249,10 +594,40 @@
   "w": 586,
   "h": 680
  },
+ "somebody-needs-a-nap-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJDmPJGVO9QpqOwgC0uY4FUR",
+  "w": 680,
+  "h": 195
+ },
  "stroke-of-midnight-myths-and-legends-069-prestige-ii-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6Xono1smanm-oqXPHZSMXaOnOtlrs6c1HpOUP70ZTAqxX5mF",
   "w": 586,
   "h": 680
+ },
+ "summer-2026-golden-alpha-card-back": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10GyStl9TRxVEmXjty8b5SJX87FCOtqvuUuVYaBYruc0LUF-g",
+  "w": 483,
+  "h": 680
+ },
+ "summer-2026-i-m-gonna-need-a-shower-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPHp3mPJGVO9QpqOwgCwe2ENsl",
+  "w": 680,
+  "h": 195
+ },
+ "summer-2026-origins-tcg-demo-avatar": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gyzx25QphRgW9q8PPHZeOMK-ZNtRr8f4nGYHJVK1jMA",
+  "w": 680,
+  "h": 680
+ },
+ "summer-2026-queen-of-hearts-shush-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPHpXmPJGVO9QpqOwgCxwkID0f",
+  "w": 680,
+  "h": 680
+ },
+ "summer-2026-robin-hood-thumbs-up-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPPH5LmPJGVO9QpqOwgC3O-gKPz",
+  "w": 680,
+  "h": 637
  },
  "three-blind-mice-myths-and-legends-002-prestige-i-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoVshame-oqXPHZSMXqOnOtlrs6c1HpOUP70ZTHD0td3c",
@@ -264,10 +639,20 @@
   "w": 586,
   "h": 680
  },
+ "tombstone-sticker-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGnm5zcPOHZbmPJGVO9QpqOwgC8qVQDrB",
+  "w": 680,
+  "h": 642
+ },
  "trash-for-treasure-myths-and-legends-060-prestige-ii-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6XonoF0qanm-oqXPHZSMXaOnOtlrs6c1HpOUP70ZTCri8jpO",
   "w": 586,
   "h": 680
+ },
+ "un-bear-able-text-emote": {
+  "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10Gzyd45Q5gGn65zcPPGJPmPJGVO9QpqOwgCx7FJEka",
+  "w": 680,
+  "h": 195
  },
  "van-helsing-grandmaster-top-10-unique": {
   "icon": "B3KZEgcCLTGQoM394qcZuax41kcfgphw3j6fl3kML1zcNotjT10G6Xonoloname_oqXPHZaJXqOnOtlrs6c1HpOUAO9yoy0",
