@@ -37,7 +37,7 @@ import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
 import { PriceTick, type TickLabels } from "./PriceTick";
 import { ShowcaseRows } from "./ShowcaseRows";
-import { useMarketView } from "./view";
+import { ViewSwitch, useMarketView } from "./view";
 import "./market.css";
 
 /**
@@ -390,10 +390,11 @@ export function Showcase({
       {shopNote ? <p className="mkt-note mb-4">{labels.app.source.shopEmpty}</p> : null}
 
       <div className="mkt-tools">
-        <label className="mkt-search lg:mr-auto lg:max-w-md">
+        <label className="mkt-search lg:max-w-md">
           <span className="sr-only">{l.search}</span>
           <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={l.searchPlaceholder} aria-label={l.search} />
         </label>
+        <ViewSwitch labels={labels.app.view} />
         <button type="button" className={`btn btn-choice px-3 py-1 text-xs ${panel ? "is-on" : ""}`} aria-expanded={panel} aria-controls="mkt-filters" onClick={() => setPanel((p) => !p)}>
           {fl.toggle}
           {inPanel > 0 ? <span className="mkt-pill ml-1.5">{fillMarket(fl.active, { n: fmt(inPanel) })}</span> : null}
@@ -490,7 +491,7 @@ export function Showcase({
       ) : null}
 
       {/* una riga sola, come in «In vendita»: l'elenco comincia subito */}
-      <dl className="mkt-sum mt-4">
+      <dl className="mkt-sum is-wide mt-4">
         <div>
           {/* "{n} pezzi" senza il numero, che sta nella sua casella; in russo è "Предметов: {n}" */}
           <dt>{(shown.length === 1 ? fl.resultsOne : fl.results).replace(/\{n\}|1|:/g, "").trim()}</dt>

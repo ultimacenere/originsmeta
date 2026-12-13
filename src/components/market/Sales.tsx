@@ -10,6 +10,7 @@ import { loadMarketBoard } from "@/lib/market/queries";
 import { attachSales, marketSummary, soldSince, type BookSide, type MarketSummary } from "@/lib/market/sales";
 import { loadDepthBoard, loadSalesOverview, type ItemSales } from "@/lib/market/salesQueries";
 import { BASE_SET, type MarketEntry } from "@/lib/market/filters";
+import { marketAppLabels } from "@/lib/marketAppLabels";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
 import { marketGroupLabels } from "@/lib/marketGroupLabels";
 import { marketOfferLabels } from "@/lib/marketOfferLabels";
@@ -128,6 +129,7 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
           labels={marketOfferLabels[locale]}
           currencyLabel={l.currency.label}
           utcLabel={l.status.utc}
+          viewLabels={marketAppLabels[locale].view}
           summary={<SummaryCells locale={locale} summary={ready.summary} usdPerEur={usdPerEur} />}
           aside={
             <>

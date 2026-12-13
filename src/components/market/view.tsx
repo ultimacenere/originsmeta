@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { parseView, pickView, viewOf, viewWord, withView, type MarketView } from "@/lib/market/view";
 
@@ -39,8 +40,12 @@ export function useMarketView(start: MarketView): MarketView {
 
 const write = (view: MarketView) => window.history.replaceState(null, "", `${window.location.pathname}?${withView(window.location.search, view)}${window.location.hash}`);
 
-export function ViewSwitch({ start, page, labels, className = "" }: { start: MarketView; page: string; labels: { label: string; cards: string; table: string }; className?: string }) {
-  const view = useMarketView(start);
+export type ViewLabels = { label: string; cards: string; table: string };
+
+/** Accanto alla ricerca e col gradiente dei tasti principali (14/12/2026, Pierluigi: "che siano ben visibili"). Gli elenchi partono in righe. */
+export function ViewSwitch({ labels }: { labels: ViewLabels }) {
+  const page = usePathname();
+  const view = useMarketView("table");
   // chi ha già scelto trova la sua vista anche nell'indirizzo, pronto da condividere
   useEffect(() => {
     const mine = parseView(stored());
@@ -56,9 +61,9 @@ export function ViewSwitch({ start, page, labels, className = "" }: { start: Mar
     window.dispatchEvent(new Event(EVENT));
   };
   return (
-    <div role="group" aria-label={labels.label} className={`flex items-center gap-1.5 ${className}`}>
+    <div role="group" aria-label={labels.label} className="mkt-viewswitch lg:mr-auto">
       {(["cards", "table"] as const).map((v) => (
-        <button key={v} type="button" onClick={() => choose(v)} aria-pressed={view === v} className={`btn btn-choice px-3 py-1 text-xs ${view === v ? "is-on" : ""}`}>
+        <button key={v} type="button" onClick={() => choose(v)} aria-pressed={view === v}>
           {labels[v]}
         </button>
       ))}

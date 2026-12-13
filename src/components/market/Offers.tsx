@@ -10,6 +10,7 @@ import { loadMarketBoard } from "@/lib/market/queries";
 import { loadOfferReads } from "@/lib/market/salesQueries";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
 import { marketGroupLabels } from "@/lib/marketGroupLabels";
+import { marketAppLabels } from "@/lib/marketAppLabels";
 import { marketLabels } from "@/lib/marketLabels";
 import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
@@ -85,6 +86,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           grades={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
           currencyLabel={l.currency.label}
           utcLabel={l.status.utc}
+          viewLabels={marketAppLabels[locale].view}
           read={readAt ? { at: readAt, label: l.showcase.lastRead } : null}
         />
       ) : (

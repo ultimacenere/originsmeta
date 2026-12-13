@@ -57,6 +57,29 @@
   color: var(--color-chalk);
   font-size: 0.95rem;
 }
+/* Schede / Tabella: una pastiglia col gradiente dei tasti principali; il non scelto è scuro col bordo in gradiente */
+.mkt-viewswitch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--grad-ig) 75% 50% / 200% 100%;
+}
+.mkt-viewswitch button {
+  min-height: 2.35rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--color-night);
+  color: #fff;
+  font: 800 0.95rem/1.3 var(--font-display);
+  cursor: pointer;
+}
+.mkt-viewswitch button:hover { background: rgba(14, 7, 31, 0.55); }
+.mkt-viewswitch button[aria-pressed="true"] {
+  background: transparent;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
 .mkt-search input::placeholder {
   color: var(--color-chalk-muted);
 }
@@ -108,6 +131,35 @@
 }
 .mkt-jump > *,
 .mkt-jump button { flex: none; }
+/* sempre una riga sola (14/12/2026, Pierluigi): pastiglie strette; dove non bastano si scorre, con la barra sottile per il
+   mouse e il bordo destro che sfuma finché c'è altro (senza scorrimento la sfumatura non parte) */
+@media (min-width: 640px) {
+  .mkt-jump { gap: 0.3rem; }
+  .mkt-jump button { padding-inline: 0.5rem; }
+}
+@media (min-width: 1536px) and (max-width: 2099.98px) {
+  .mkt-jump { gap: 0.25rem; }
+  .mkt-jump button { font-size: 0.72rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mkt-jump { scrollbar-width: thin; scrollbar-color: var(--color-felt-line) transparent; }
+}
+@supports (animation-timeline: scroll(self inline)) {
+  .mkt-jump {
+    mask: linear-gradient(90deg, #000 calc(100% - var(--mkt-fade)), transparent);
+    animation: mkt-jump-fade linear;
+    animation-timeline: scroll(self inline);
+  }
+}
+@property --mkt-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes mkt-jump-fade {
+  0%, 90% { --mkt-fade: 4rem; }
+  100% { --mkt-fade: 0px; }
+}
 /* due gruppi di filtri nella stessa fila */
 .mkt-jump > [role="group"] { display: contents; }
 .mkt-group {
@@ -124,7 +176,6 @@
   .mkt-group.is-cut .mkt-cell:nth-child(n + 7) { display: none; }
 }
 @media (min-width: 640px) {
-  .mkt-jump { flex-wrap: wrap; }
   .mkt-more.fits-sm { display: none; }
 }
 @media (min-width: 640px) and (max-width: 1023.98px) {
@@ -783,6 +834,45 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
 }
 @media (max-width: 639.98px) {
   .mkt-sum > .is-read { margin-left: 0; }
+}
+/* nelle tre pagine: fascia da bordo a bordo, fondo suo e numeri grandi (14/12/2026, Pierluigi: "piu visibile rispetto ai
+   contenuti sotto di essa, quasi diversa"); nella scheda di un pezzo resta la riga semplice */
+.mkt-sum.is-wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1rem -1rem 0.5rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: color-mix(in srgb, var(--color-sky) 26%, var(--color-night-2));
+  color: var(--color-pale);
+}
+.mkt-sum.is-wide > div {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0;
+  margin: 0;
+  min-width: 0;
+}
+.mkt-sum.is-wide dt { font-size: 0.85rem; line-height: 1.3; }
+.mkt-sum.is-wide dd {
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .mkt-sum.is-wide { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .mkt-sum.is-wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+  .mkt-sum.is-wide dd { font-size: 1.6rem; }
+  .mkt-sum.is-wide > .is-read { align-items: flex-end; }
+}
+@media (min-width: 1536px) {
+  .mkt-sum.is-wide { margin-inline: -2.5rem; padding-inline: 2.5rem; }
 }
 /* le colonne le decide lo spazio: una sul telefono, tre a 1280 px, quattro a 1920, sei a 2560 */
 .mkt-offers {

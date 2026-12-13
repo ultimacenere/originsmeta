@@ -11,7 +11,7 @@ import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
 import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
-import { RowThumb, useMarketView } from "./view";
+import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
 /**
@@ -28,7 +28,7 @@ const STEP = 120;
 /** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
 const REFRESH_MS = 150_000;
 
-export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel, read }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string; read: { at: string; label: string } | null }) {
+export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel, viewLabels, read }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string; viewLabels: ViewLabels; read: { at: string; label: string } | null }) {
   const router = useRouter();
   const view = useMarketView("table");
   const currency = useMarketCurrency(locale);
@@ -96,10 +96,11 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   return (
     <div>
       <div className="mkt-tools">
-        <label className="mkt-search lg:mr-auto lg:max-w-md">
+        <label className="mkt-search lg:max-w-md">
           <span className="sr-only">{L.search}</span>
           <input type="search" value={q} onChange={(e) => pick(setQ)(e.target.value)} placeholder={L.search} />
         </label>
+        <ViewSwitch labels={viewLabels} />
         {gradeList.length ? (
           <select className="mkt-select" aria-label={L.gradeLabel} value={grade} onChange={(e) => pick(setGrade)(e.target.value)}>
             <option value="">{L.anyGrade}</option>
@@ -138,7 +139,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
         {types.map((t) => chip(t.id, t.label))}
       </div>
 
-      <dl className="mkt-sum mt-4" aria-label={L.strip.label} aria-live="polite">
+      <dl className="mkt-sum is-wide mt-4" aria-label={L.strip.label} aria-live="polite">
         {(
           [
             [int(stats.n), L.strip.n],

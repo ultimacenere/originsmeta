@@ -8,7 +8,7 @@ import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney } from "./currency";
 import { ReadAgo } from "./ReadAgo";
-import { RowThumb, useMarketView } from "./view";
+import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
 /**
@@ -33,6 +33,7 @@ export function SalesList({
   labels: L,
   currencyLabel,
   utcLabel,
+  viewLabels,
 }: {
   pieces: SalePiece[];
   rows: SaleRow[];
@@ -46,6 +47,7 @@ export function SalesList({
   labels: MarketOfferLabels;
   currencyLabel: string;
   utcLabel: string;
+  viewLabels: ViewLabels;
 }) {
   const view = useMarketView("table");
   const [q, setQ] = useState("");
@@ -70,10 +72,11 @@ export function SalesList({
   return (
     <div>
       <div className="mkt-tools">
-        <label className="mkt-search lg:mr-auto lg:max-w-md">
+        <label className="mkt-search lg:max-w-md">
           <span className="sr-only">{L.search}</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.search} />
         </label>
+        <ViewSwitch labels={viewLabels} />
         <select className="mkt-select" aria-label={L.sort} value={sort} onChange={(e) => setSort(e.target.value as OfferSort)}>
           {OFFER_SORTS.map((s) => (
             <option key={s} value={s}>
@@ -89,7 +92,7 @@ export function SalesList({
           <Fragment key={t.id}>{chip(t.id, t.label)}</Fragment>
         ))}
       </div>
-      <dl className="mkt-sum mt-4">{summary}</dl>
+      <dl className="mkt-sum is-wide mt-4">{summary}</dl>
       <div className="mkt-sales-body">
         <section aria-labelledby="sales-latest" className="min-w-0">
           <h2 id="sales-latest" className="t-item">

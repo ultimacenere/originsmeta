@@ -5,24 +5,21 @@ import { usePathname } from "next/navigation";
 import { PRICE_SOURCE_CHOICES, type PriceSourceChoice } from "@/lib/market/filters";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
-import { ViewSwitch } from "./view";
 import "./market.css";
 
 /**
  * La barra del Mercato (09/12/2026, fase 1, Pierluigi: il tracker resta su /<lingua>/market ma deve sembrare un'app a
  * sé): marchio, sezioni (Tabellone; In vendita e Vendite, dal 13/12/2026; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3) e,
  * sul tabellone, il selettore delle fonti dei prezzi "Steam / OmniMeta Shop / Entrambi", scritto nell'indirizzo
- * (`source`). In alto a destra, dove c'è un elenco, Schede / Tabella (13/12/2026, view.tsx). Sotto l'header del sito, che resta con il footer e le pagine legali.
+ * (`source`). Schede / Tabella sta accanto alla ricerca di ogni elenco (view.tsx). Sotto l'header del sito, che resta con il footer e le pagine legali.
  */
-export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: { labels: Pick<MarketAppLabels, "app" | "source" | "view">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string } }) {
+export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string } }) {
   const pathname = usePathname() ?? "";
   const filters = useBoardFilters();
   const inDemo = pathname === demo || pathname.startsWith(`${demo}/`);
   const home = inDemo ? demo : board;
   const onBoard = pathname === board || pathname === demo;
   const onAlerts = pathname === alerts;
-  // i tre elenchi partono in righe fitte (13/12/2026, Pierluigi: tabellone e vendite "nello stesso stile del listing")
-  const start = onBoard || pathname === listings.href || pathname === sales.href ? "table" : null;
   const a = labels.app;
   const s = labels.source;
   const boardHref = filters.source !== "all" ? `${home}?source=${filters.source}` : home;
@@ -37,7 +34,6 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: {
           <span>{a.brand}</span>
           {inDemo ? <span className="mkt-pill">{a.demo}</span> : null}
         </Link>
-        {start ? <ViewSwitch start={start} page={pathname} labels={labels.view} className="ml-auto lg:order-last lg:ml-0" /> : null}
         <nav aria-label={a.nav} className={`flex flex-wrap items-center gap-1 max-lg:w-full ${onBoard ? "" : "lg:mr-auto"}`}>
           <Link href={boardHref} className={`mkt-tab ${onBoard ? "is-on" : ""}`} aria-current={onBoard ? "page" : undefined}>
             {a.board}
