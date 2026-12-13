@@ -677,36 +677,99 @@ a.mkt-twin:focus-visible {
 .mkt-max {
   width: 5.5rem;
 }
-@media (min-width: 768px) {
-  .mkt-strip.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* riepilogo su una riga sola: l'elenco deve cominciare subito */
+.mkt-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.75rem;
+  margin-bottom: 0;
+  padding: 0.55rem 0;
+  border-block: 2px solid var(--color-felt-line);
+  font-size: 0.9rem;
+  color: var(--color-pale-muted);
 }
+.mkt-sum > div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.mkt-sum dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-chalk);
+}
+/* le colonne le decide lo spazio: una sul telefono, tre a 1280 px, quattro a 1920, sei a 2560 */
 .mkt-offers {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0 1.75rem;
-  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0 1.5rem;
+  margin-block-end: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 768px) {
-  .mkt-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1100px) {
-  .mkt-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.mkt-offers li {
+.mkt-offers.is-table li {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 4.2rem;
-  padding: 0.4rem 0;
+  min-height: 3.1rem;
+  padding: 0.2rem 0;
   border-bottom: 1px solid var(--color-felt-line);
 }
-.mkt-offer-price {
+.mkt-offers.is-table .mkt-thumb {
+  width: 34px;
+  height: 40px;
+}
+.mkt-offers.is-table .mkt-name {
+  display: block;
+  line-height: 1.3;
+}
+@media (min-width: 640px) {
+  .mkt-offers.is-table .mkt-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.mkt-grade {
+  display: inline-block;
+  min-width: 1.6rem;
+  margin-right: 0.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--color-chalk-muted);
+  border-radius: 4px;
+  color: var(--color-chalk);
+  font-weight: 800;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.mkt-grade.is-top {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.mkt-offer-end {
   flex: none;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+/* colonna larga: quando e prezzo affiancati; stretta: uno sopra l'altro, così il nome resta intero */
+@container (min-width: 26.5rem) {
+  .mkt-offers.is-table .mkt-offer-end {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .mkt-offers.is-table .mkt-offer-price { min-width: 4.6rem; justify-content: flex-end; }
+}
+.mkt-offer-price {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 1.9rem;
   color: var(--color-mint);
   font-weight: 800;
   font-size: 1.05rem;
@@ -737,11 +800,8 @@ a.mkt-twin:focus-visible {
   gap: 1.4rem 0.85rem;
 }
 @media (min-width: 640px) {
-  .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.6rem 1rem; }
   .mkt-view.is-cards .mkt-sales-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 1100px) {
-  .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
 .mkt-view.is-cards li {
   display: flex;
@@ -767,6 +827,7 @@ a.mkt-twin:focus-visible {
   padding: 0.4rem 0.6rem 0.5rem;
 }
 .mkt-view.is-cards .mkt-row-end { text-align: left; }
+.mkt-view.is-cards .mkt-offer-end { align-items: flex-start; }
 .mkt-view.is-cards .mkt-offer-price { font-size: 1.25rem; }
 /* la vetrina in tabella */
 .mkt-table {

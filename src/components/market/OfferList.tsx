@@ -22,7 +22,7 @@ export type OfferPiece = { slug: string; title: string; tags: string[]; type: st
 /** [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto] */
 export type OfferRow = [number, string | null, number, number, number | null];
 
-const FIRST = 60;
+const FIRST = 120;
 const STEP = 120;
 /** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
 const REFRESH_MS = 150_000;
@@ -75,9 +75,9 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   );
 
   return (
-    <div className="mt-5">
+    <div className="mt-4">
       <div className="mkt-tools">
-        <label className="mkt-search">
+        <label className="mkt-search lg:mr-auto lg:max-w-md">
           <span className="sr-only">{L.search}</span>
           <input type="search" value={q} onChange={(e) => pick(setQ)(e.target.value)} placeholder={L.search} />
         </label>
@@ -111,7 +111,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
         {types.map((t) => chip(t.id, t.label))}
       </div>
 
-      <dl className="mkt-strip is-three mt-5" aria-label={L.strip.label} aria-live="polite">
+      <dl className="mkt-sum mt-4" aria-label={L.strip.label} aria-live="polite">
         {(
           [
             [int(stats.n), L.strip.n],
@@ -127,7 +127,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       </dl>
 
       {shown.length ? (
-        <ul className={`mkt-offers mkt-view is-${view} mt-4`}>
+        <ul className={`mkt-offers mkt-view is-${view} ${view === "cards" ? "mt-5" : ""}`}>
           {shown.slice(0, limit).map((r, i) => (
             <li key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${i}`}>
               <RowThumb src={r.piece.image} />
@@ -136,24 +136,28 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   <Link href={`${base}/${r.piece.slug}`} prefetch={false} className="mkt-name hover:underline">
                     {r.title}
                   </Link>
-                  {r.piece.tags.length ? <span className="block truncate text-xs text-pale-muted">{r.piece.tags.join(" · ")}</span> : null}
-                  {r.grade || r.n > 1 || r.seen ? (
-                    <span className="block text-xs text-pale">
-                      {r.grade ? <span className={r.grade === "S" || r.grade === "10E" ? "font-extrabold text-gold" : "font-extrabold"}>{gradeName(r.grade, grades)}</span> : r.n > 1 ? fillMarket(L.pieces, { n: int(r.n) }) : null}
-                      {r.seen ? (
-                        <span className="text-pale-muted">
-                          {r.grade || r.n > 1 ? " · " : null}
-                          {before}
-                          <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
-                          {after}
-                        </span>
-                      ) : null}
+                  <span className="block truncate text-xs text-pale-muted">
+                    {r.grade ? (
+                      <span className={`mkt-grade ${r.grade === "S" || r.grade === "10E" ? "is-top" : ""}`} title={gradeName(r.grade, grades)}>
+                        <span className="sr-only">{gradeName(r.grade, grades)}</span>
+                        <span aria-hidden="true">{r.grade}</span>
+                      </span>
+                    ) : null}
+                    {[...r.piece.tags, ...(r.n > 1 ? [fillMarket(L.pieces, { n: int(r.n) })] : [])].join(" · ")}
+                  </span>
+                </span>
+                <span className="mkt-offer-end">
+                  {r.seen ? (
+                    <span className="text-xs text-pale-muted">
+                      {before}
+                      <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
+                      {after}
                     </span>
                   ) : null}
+                  <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
+                    {money(r.cents)}
+                  </a>
                 </span>
-                <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
-                  {money(r.cents)}
-                </a>
               </span>
             </li>
           ))}

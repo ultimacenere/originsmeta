@@ -15,6 +15,9 @@ import { CARD_GROUPS, PIECE_GROUPS, changePct, searchText, type MarketCurrency, 
  * min, max, cur, period, move, sort, order, source. I valori di partenza non si scrivono (`filtersToQuery`).
  */
 
+/** La collezione base ce l'hanno quasi tutte le carte: negli elenchi si toglie e resta il livello ("Prestige I"). */
+export const BASE_SET = /^Myths & Legends · /;
+
 export type CardRarity = "common" | "rare" | "epic" | "legendary";
 export const CARD_RARITIES: readonly CardRarity[] = ["common", "rare", "epic", "legendary"];
 /** Tipo della carta nel filtro (le carte create, i token, non vanno sul mercato). */

@@ -3,6 +3,7 @@ import { href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
+import { BASE_SET } from "@/lib/market/filters";
 import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl } from "@/lib/market/market";
 import { liveOffers } from "@/lib/market/offers";
 import { loadMarketBoard } from "@/lib/market/queries";
@@ -46,7 +47,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
     pieces.push({
       slug: e.slug,
       title: e.title,
-      tags: e.tags,
+      tags: e.tags.map((t) => t.replace(BASE_SET, "")),
       type: CARD_GROUPS.includes(group) ? "cards" : group,
       image: e.art ?? (e.icon ? iconUrl(e.icon, 200) : e.fallback),
       steam: listingUrl(MARKET_SOURCES.origins, e.hash),
@@ -57,7 +58,8 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
   const present = new Set(pieces.map((p) => p.type));
   const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    // a tutta larghezza dal 13/12/2026 (Pierluigi): più annunci in una schermata, la griglia aggiunge colonne da sola
+    <div className="px-4 py-8 sm:px-6 2xl:px-10">
       <JsonLd
         data={[
           breadcrumbs([
@@ -67,12 +69,14 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           ]),
         ]}
       />
-      <h1 className="t-page">{L.h1}</h1>
-      {readAt && rows.length ? (
-        <p className="mt-3 text-sm text-pale-muted first-letter:uppercase">
-          {l.showcase.lastRead} <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
-        </p>
-      ) : null}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 className="t-page">{L.h1}</h1>
+        {readAt && rows.length ? (
+          <p className="text-sm text-pale-muted first-letter:uppercase">
+            {l.showcase.lastRead} <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
+          </p>
+        ) : null}
+      </div>
       {rows.length ? (
         <OfferList
           pieces={pieces}

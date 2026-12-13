@@ -5,6 +5,7 @@ import Link from "@/components/IntentLink";
 import { useMemo, useState } from "react";
 import { CARD_GROUPS, iconUrl, searchText, type MarketKind, type PieceGroup } from "@/lib/market/market";
 import {
+  BASE_SET,
   BOARD_SORTS,
   CHANGE_PERIODS,
   activeFilterCount,
@@ -64,8 +65,6 @@ import "./market.css";
 export type ShowcaseItem = MarketEntry;
 
 export type ShowcaseNames = { rarities: Record<CardRarity, string>; types: Record<CardTypeFilter, string>; kinds: Record<MarketKind, string> };
-
-const BASE_SET = /^Myths & Legends · /;
 
 type Unit = { key: string; items: MarketEntry[]; stack?: boolean };
 /** Una pila per famiglia e per gruppo: la Dorothy del torneo e la Dorothy Prestige III stanno sotto due titoletti diversi. */
