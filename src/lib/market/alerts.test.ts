@@ -312,7 +312,7 @@ describe("rotte, test e documentazione al loro posto", () => {
       "../../app/api/market/alerts/[id]/route.ts",
       "../../app/api/market/push-subscriptions/route.ts",
       "../../app/api/cron/market-alerts/route.ts",
-      "../../app/[locale]/(site)/market/alerts/page.tsx",
+      "../../app/[locale]/(market)/market/alerts/page.tsx",
       "../../../public/sw-market.js",
     ])
       assert.ok(fs.existsSync(new URL(p, import.meta.url)), p);

@@ -914,3 +914,58 @@ a.mkt-twin:focus-visible {
   font-variant-numeric: tabular-nums;
   color: var(--color-chalk);
 }
+
+/* ---------- listino in cima alle pagine del Mercato (13/12/2026, MarketTape.tsx) ---------- */
+.mkt-tape .ticker-track {
+  gap: 0;
+  padding-block: 0.35rem;
+}
+.mkt-tape-item {
+  /* tiene dentro il nastro il testo per i lettori di schermo (sr-only è assoluto): senza, allarga la pagina */
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  white-space: nowrap;
+}
+.mkt-tape-item:hover .mkt-tape-name,
+.mkt-tape-item:focus-visible .mkt-tape-name {
+  text-decoration: underline;
+}
+.mkt-tape-art {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 34px;
+}
+.mkt-tape-art img {
+  object-fit: contain;
+}
+.mkt-tape-name {
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.mkt-tape-tag {
+  color: var(--color-chalk-muted);
+  font-size: 0.75rem;
+}
+.mkt-tape-price,
+.mkt-tape-move {
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-tape-price {
+  color: var(--color-pale);
+}
+.mkt-tape-move.is-up {
+  color: var(--color-good);
+}
+.mkt-tape-move.is-down {
+  color: var(--color-bad);
+}
