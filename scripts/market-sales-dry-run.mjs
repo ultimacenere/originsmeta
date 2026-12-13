@@ -2,7 +2,9 @@
 // supabase/schema.sql in una transazione, salva le vendite e il libro finti di un oggetto vero, controlla coda, riepilogo e
 // permessi e alla fine fa SEMPRE rollback: sul database non resta nulla. Pochi secondi; il blocco crea tabelle con la chiave
 // esterna verso public.market_items, quindi fino al rollback aspetta solo il raccoglitore dei prezzi.
-// Serve CRON_SECRET in .env.local. Uso, dalla radice del repo: node scripts/market-sales-dry-run.mjs
+// Con --apply, e solo se tutti i controlli passano, dopo il rollback applica davvero quel blocco e basta: pochi secondi,
+// senza rifare tutto lo schema (che terrebbe bloccate le tabelle del sito).
+// Serve CRON_SECRET in .env.local. Uso, dalla radice del repo: node scripts/market-sales-dry-run.mjs [--apply]
 import { existsSync, readFileSync } from "node:fs";
 import pg from "pg";
 import { schemaProblems } from "./schema-guard.mjs";
@@ -90,7 +92,19 @@ try {
   console.error("ERRORE:", e.message);
 } finally {
   await db.query("rollback").catch(() => {});
-  await db.end();
 }
+if (process.argv.includes("--apply") && !failures) {
+  await db.query("begin");
+  await db.query("set local lock_timeout = '10s'");
+  await db.query(block);
+  // l'API di Supabase rilegge lo schema subito: senza, le funzioni nuove risponderebbero 404 per un po'
+  await db.query("notify pgrst, 'reload schema'");
+  await db.query("commit");
+  const t = await db.query("select to_regclass('public.market_sales') is not null as ok");
+  console.log(t.rows[0].ok ? "\nMIGRAZIONE FATTA: tabelle di vendite e ordini create." : "\nMigrazione non riuscita.");
+  await db.end();
+  process.exit(t.rows[0].ok ? 0 : 1);
+}
+await db.end();
 console.log(failures ? `\n${failures} controlli falliti (rollback fatto, database invariato)` : "\nTutto a posto (rollback fatto, database invariato)");
 process.exit(failures ? 1 : 0);
