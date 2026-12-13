@@ -6,7 +6,7 @@
 // impressi sulle carte (ILLUS //, KOIN GAMES INC) restano: si toglie solo il fondo. Nessuna immagine viene da altri siti.
 // Uso: node scripts/market-art.mjs [--force] [--only <slug>] [--from <cartella con <slug>.webp già scaricati>]
 // Legge gli oggetti dal database con la chiave pubblica, salta quelli già fatti con la stessa icona, una richiesta a Steam
-// ogni 10 secondi (dal PC: i server di GitHub e Vercel ricevono 429). Da rilanciare quando arrivano oggetti nuovi; finché
+// ogni 20 secondi (dal PC: i server di GitHub e Vercel ricevono 429). Da rilanciare quando arrivano oggetti nuovi; finché
 // non c'è il ritaglio la pagina usa l'icona piccola di Steam.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -27,7 +27,7 @@ const art = existsSync(listFile) ? JSON.parse(readFileSync(listFile, "utf8")) : 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Pausa fra due richieste: il 13/12/2026, a 2,5 secondi, dopo qualche centinaio di richieste Steam ha risposto 429. */
-const GAP_MS = 10_000;
+const GAP_MS = 20_000;
 /** Altezza massima del ritaglio: la scheda lo mostra fino a 340 px, il doppio sugli schermi fitti. */
 const OUT_H = 680;
 const OUT_W = 680;
