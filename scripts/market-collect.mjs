@@ -184,6 +184,8 @@ async function depthPass() {
     const sales = stopped && salesJson === "stop" ? null : parseSales(salesJson);
     const book = bookJson === "stop" ? null : parseBook(bookJson);
     if (stopped && !sales && !book) break;
+    // mai in silenzio: il 13/12 gli ordini restavano vuoti perché la forma della risposta non era quella attesa
+    if (!stopped && (!sales || !book)) console.warn(`[vendite] ${hash_name}: non letti ${[!sales && "vendite", !book && "ordini"].filter(Boolean).join(" e ")}`);
     if (sales && book && sales.currency !== book.currency) {
       console.warn(`[vendite] ${hash_name}: valute diverse, salto`);
       continue;

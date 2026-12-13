@@ -35,9 +35,9 @@ describe("risposte di Steam", () => {
     for (const bad of [null, {}, { data: {} }, { data: { ecurrency: 2, prices: [] } }, { eResult: 10 }]) assert.equal(parseSales(bad), null);
   });
   test("libro: coppie prezzo-pezzi in centesimi, dal prezzo migliore", () => {
-    const json = { success: 1, data: { eCurrency: 3, cBuyOrders: 10, cSellOrders: 5, rgCompactBuyOrders: [3, 6, 31, 1, 10, 3], rgCompactSellOrders: [318, 1, 315, 2, 464, 1, 9] } };
+    const json = { data: { success: true, data: { amtMaxBuyOrder: 31, eCurrency: 3, cBuyOrders: 10, cSellOrders: 5, rgCompactBuyOrders: [3, 6, 31, 1, 10, 3], rgCompactSellOrders: [318, 1, 315, 2, 464, 1, 9] } } };
     assert.deepEqual(parseBook(json), { currency: "EUR", buys: [[31, 1], [10, 3], [3, 6]], sells: [[315, 2], [318, 1], [464, 1]], buy_orders: 10, sell_orders: 5 });
-    for (const bad of [null, {}, { data: { eCurrency: 3 } }, { data: { eCurrency: 18, rgCompactBuyOrders: [], rgCompactSellOrders: [] } }]) assert.equal(parseBook(bad), null);
+    for (const bad of [null, {}, { data: { success: false } }, { data: { data: { eCurrency: 3 } } }, { data: { data: { eCurrency: 18, rgCompactBuyOrders: [], rgCompactSellOrders: [] } } }]) assert.equal(parseBook(bad), null);
   });
   test("ritmo: il giro sta nei 240 secondi del PC e ogni pezzo si rilegge entro tre ore", () => {
     assert.ok(DEPTH_ITEMS_PER_RUN * 2 * DEPTH_GAP_MS < 215_000);

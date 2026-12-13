@@ -134,10 +134,9 @@ export function parseSales(json: unknown): SalesRead | null {
   return { currency, sales: sales.sort((a, b) => a[0] - b[0]).slice(-DEPTH_SALES_MAX) };
 }
 
-/** Risposta di `bookUrl`: gli elenchi compatti sono [prezzo, pezzi, prezzo, pezzi, …] in centesimi. */
+/** Risposta di `bookUrl`, `{ data: { success, data: { … } } }` (due livelli): gli elenchi compatti sono [prezzo, pezzi, prezzo, pezzi, …] in centesimi. */
 export function parseBook(json: unknown): BookRead | null {
-  const j = json as { success?: unknown; data?: Record<string, unknown> } | null;
-  const d = j?.data;
+  const d = (json as { data?: { data?: Record<string, unknown> } } | null)?.data?.data;
   const currency = STEAM_CURRENCY[Number(d?.eCurrency)];
   if (!d || !currency || !Array.isArray(d.rgCompactBuyOrders) || !Array.isArray(d.rgCompactSellOrders)) return null;
   const pairs = (flat: unknown[]): [number, number][] => {
