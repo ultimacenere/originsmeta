@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { getCard, sagas } from "@/lib/data/cards";
 import marketArt from "@/lib/data/market-art.json";
 import { marketLabels } from "@/lib/marketLabels";
-import { MARKET_SOURCES, familyOf, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "./market";
+import { CARD_GROUPS, MARKET_SOURCES, familyOf, pieceGroupOf, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "./market";
 import type { CardRarity, MarketEntry } from "./filters";
 
 const ART: Record<string, { icon: string | null; w: number; h: number }> = marketArt;
@@ -15,15 +15,15 @@ const ART: Record<string, { icon: string | null; w: number; h: number }> = marke
  */
 export function marketEntries(items: readonly BoardItem[], source: MarketSourceId, locale: Locale): MarketEntry[] {
   const l = marketLabels[locale];
-  const kinds = source === "standin" ? l.board.demoKinds : l.board.kinds;
   return items.map((it) => {
     const card = source === "origins" && it.card ? getCard(it.card) : undefined;
-    const family = familyOf(source, it);
+    let family = familyOf(source, it);
+    let kind = it.kind;
     const variant = it.variant ? (l.board.variants[it.variant] ?? it.variant) : null;
     let title: string;
     let tags: string[];
     let rarity: string | null = null;
-    let group: string;
+    const group = source === "origins" ? pieceGroupOf(it) : null;
     let set: string | null = null;
     let tier: string | null = null;
     if (source === "origins") {
@@ -32,23 +32,23 @@ export function marketEntries(items: readonly BoardItem[], source: MarketSourceI
       const tag = parts.set && parts.tier ? `${parts.set} · ${parts.tier}` : (parts.set ?? parts.tier ?? variant);
       tags = tag ? [tag] : [];
       rarity = parts.rarity;
-      group = parts.set ?? kinds[it.kind];
       set = parts.set;
       tier = parts.tier ?? (parts.set ? null : variant);
       // dorsi, emote, avatar, titoli: "Final Cut | Card Back" → titolo "Final Cut", etichetta "Card Back" (13/12/2026; prima
-      // il titolo ripeteva tutto e il nome di ogni emote finiva fra le collezioni dei filtri)
-      if (it.kind !== "card" && !card) {
+      // il titolo ripeteva tutto e il nome di ogni emote finiva fra le collezioni dei filtri). Anche con una carta nel nome: "Death Cool | Sticker Emote"
+      // resta un'emote, non una carta, e ognuna sta da sola invece che nella pila di Death
+      if (group && !CARD_GROUPS.includes(group)) {
+        if (kind === "card") kind = "other";
+        family = `item:${it.slug}`;
         const [first, ...rest] = it.hash_name.split(" | ").map((x) => x.trim());
         title = rest.length ? first : it.name;
         tags = rest.length ? [rest.join(" · ")] : [];
         set = null;
         tier = rest.length ? rest[rest.length - 1] : null;
-        group = tier ?? kinds[it.kind];
       }
     } else {
       title = family.replace(/^[a-z]+:/, "");
       tags = it.kind === "card" && variant ? [variant] : [];
-      group = kinds[it.kind];
       tier = it.kind === "card" ? variant : null;
     }
     const sagaName = card ? (sagas[card.saga]?.[locale] ?? null) : null;
@@ -59,7 +59,7 @@ export function marketEntries(items: readonly BoardItem[], source: MarketSourceI
       title,
       tags,
       variant: it.variant,
-      kind: it.kind,
+      kind,
       family,
       group,
       card: card?.slug ?? null,

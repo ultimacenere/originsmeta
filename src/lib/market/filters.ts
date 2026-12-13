@@ -1,5 +1,5 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica filters.test.ts)
-import { changePct, searchText, type MarketCurrency, type MarketKind } from "./market.ts";
+import { CARD_GROUPS, PIECE_GROUPS, changePct, searchText, type MarketCurrency, type MarketKind, type PieceGroup } from "./market.ts";
 
 /**
  * Filtri del tabellone del Mercato (09/12/2026, fase 1 del Mercato come app a sé, decisioni di Pierluigi: accesso libero,
@@ -11,7 +11,7 @@ import { changePct, searchText, type MarketCurrency, type MarketKind } from "./m
  * database (tipo, Leggendaria, saga, rarità: src/lib/market/entries.ts) e alle parti del nome di Steam (collezione e
  * livello, `piecePartsOf`). Nessun cambio allo schema del database in questa fase.
  *
- * Parametri dell'indirizzo (gli stessi dell'API): q, card, legendary=1, rarity, type, saga, set, tier, kind, sale=1,
+ * Parametri dell'indirizzo (gli stessi dell'API): q, card, legendary=1, rarity, type, saga, set, tier, group, kind, sale=1,
  * min, max, cur, period, move, sort, order, source. I valori di partenza non si scrivono (`filtersToQuery`).
  */
 
@@ -47,6 +47,8 @@ export type BoardFilters = {
   saga: string | null;
   set: string | null;
   tier: string | null;
+  /** gruppo della vetrina (`pieceGroupOf`), solo per Origins */
+  group: PieceGroup | null;
   kind: MarketKind | null;
   sale: boolean;
   /** prezzo minimo e massimo in unità della valuta `cur` (12.5 = 12,50 €); null = nessun limite */
@@ -71,6 +73,7 @@ export const DEFAULT_FILTERS: Readonly<BoardFilters> = Object.freeze({
   saga: null,
   set: null,
   tier: null,
+  group: null,
   kind: null,
   sale: false,
   min: null,
@@ -104,7 +107,8 @@ export type MarketEntry = {
   kind: MarketKind;
   /** famiglia per le pile della vetrina (`familyOf`) */
   family: string;
-  group: string;
+  /** gruppo della vetrina (13/12/2026); null per la controfigura */
+  group: PieceGroup | null;
   card: string | null;
   cardName: string | null;
   cardType: "unit" | "spell" | "token" | null;
@@ -176,6 +180,7 @@ export function parseFilters(params: Params): BoardFilters {
     saga: label(read(params, "saga")),
     set: label(read(params, "set")),
     tier: label(read(params, "tier")),
+    group: oneOf(PIECE_GROUPS, read(params, "group")),
     kind: oneOf(MARKET_KINDS, read(params, "kind")),
     sale: flag(read(params, "sale")),
     min,
@@ -190,7 +195,7 @@ export function parseFilters(params: Params): BoardFilters {
 }
 
 /** Ordine fisso dei parametri nell'indirizzo: lo stesso tabellone dà sempre lo stesso link. */
-const QUERY_KEYS = ["q", "card", "legendary", "rarity", "type", "saga", "set", "tier", "kind", "sale", "min", "max", "cur", "period", "move", "sort", "order", "source"] as const;
+const QUERY_KEYS = ["q", "card", "legendary", "rarity", "type", "saga", "set", "tier", "group", "kind", "sale", "min", "max", "cur", "period", "move", "sort", "order", "source"] as const;
 
 /** I filtri come query string (senza "?"), solo quelli diversi dalla partenza; "" se non ce n'è nessuno. */
 export function filtersToQuery(f: BoardFilters): string {
@@ -217,6 +222,7 @@ export function activeFilterCount(f: BoardFilters): number {
     f.saga !== null,
     f.set !== null,
     f.tier !== null,
+    f.group !== null,
     f.kind !== null,
     f.sale,
     f.min !== null || f.max !== null,
@@ -296,6 +302,7 @@ export function matchesFilters(e: MarketEntry, f: BoardFilters, ctx: FilterConte
   if (f.saga && e.saga !== f.saga) return false;
   if (f.set && e.set !== f.set) return false;
   if (f.tier && e.tier !== f.tier) return false;
+  if (f.group && e.group !== f.group) return false;
   if (f.kind && e.kind !== f.kind) return false;
   const sources = ctx.sources ?? STEAM_ONLY;
   // "OmniMeta Shop": solo i pezzi che lo Shop ha in vendita
@@ -371,6 +378,17 @@ export function applyFilters(entries: readonly MarketEntry[], f: BoardFilters, c
   );
 }
 
+/**
+ * I pezzi già ordinati divisi nei gruppi della vetrina, nell'ordine di PIECE_GROUPS (13/12/2026). null quando i titoletti
+ * non servono: un gruppo solo, la controfigura, o un ordinamento scelto da chi guarda (il prezzo più alto deve stare in
+ * cima a tutto, non in cima al suo gruppo).
+ */
+export function groupEntries(shown: readonly MarketEntry[], f: Pick<BoardFilters, "sort" | "move">): { id: PieceGroup; items: MarketEntry[] }[] | null {
+  if (effectiveSort(f) !== "sale" || shown.some((e) => e.group === null)) return null;
+  const out = PIECE_GROUPS.map((id) => ({ id, items: shown.filter((e) => e.group === id) })).filter((g) => g.items.length);
+  return out.length > 1 ? out : null;
+}
+
 export type FacetOption = { value: string; label: string; n: number };
 /** Le scelte dei menu dei filtri, dai pezzi che ci sono davvero (un menu con una scelta sola non serve). */
 export type BoardFacets = {
@@ -380,6 +398,7 @@ export type BoardFacets = {
   tiers: FacetOption[];
   rarities: FacetOption[];
   types: FacetOption[];
+  groups: FacetOption[];
   kinds: FacetOption[];
   legendary: number;
 };
@@ -403,9 +422,11 @@ export function boardFacets(entries: readonly MarketEntry[], locale: string): Bo
     cards: byLabel(count(entries, (e) => e.card, (_, e) => e.cardName ?? e.title)),
     sagas: byLabel(count(entries, (e) => e.saga)),
     sets: byLabel(count(entries, (e) => e.set)),
-    tiers: byLabel(count(entries, (e) => e.tier)),
+    // il "livello" di dorsi ed emote è il loro tipo: quello si sceglie nel menu dei gruppi
+    tiers: byLabel(count(entries, (e) => (e.group && !CARD_GROUPS.includes(e.group) ? null : e.tier))),
     rarities: inOrder(count(entries, (e) => e.cardRarity), CARD_RARITIES),
     types: inOrder(count(entries, (e) => (e.cardType === "unit" || e.cardType === "spell" ? e.cardType : null)), CARD_TYPES),
+    groups: inOrder(count(entries, (e) => e.group), PIECE_GROUPS),
     kinds: inOrder(count(entries, (e) => e.kind), MARKET_KINDS),
     legendary: entries.filter((e) => e.legendary).length,
   };

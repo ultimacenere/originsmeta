@@ -38,7 +38,7 @@ const entry = (over: Partial<MarketEntry> = {}): MarketEntry => ({
   variant: null,
   kind: "card",
   family: "card:dracula",
-  group: "Crimson Cup",
+  group: "prize",
   card: "dracula",
   cardName: "Dracula",
   cardType: "unit",
@@ -76,7 +76,7 @@ const ctx = (over: Partial<ApiContext> = {}): ApiContext => ({
   ...over,
 });
 
-const ENTRY_KEYS = ["best", "card", "image", "kind", "hashName", "name", "rarity", "set", "shop", "slug", "steam", "tags", "tier", "title", "url", "variant"].sort();
+const ENTRY_KEYS = ["best", "card", "group", "image", "kind", "hashName", "name", "rarity", "set", "shop", "slug", "steam", "tags", "tier", "title", "url", "variant"].sort();
 const STEAM_KEYS = ["change", "firstSeen", "lastPrice", "lastPriceAt", "lastSeen", "listingUrl", "grades", "listings", "price"].sort();
 
 describe("GET /api/market/board", () => {

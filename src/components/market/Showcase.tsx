@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { useMemo, useState } from "react";
-import { iconUrl, searchText, type MarketKind } from "@/lib/market/market";
+import { CARD_GROUPS, iconUrl, searchText, type MarketKind, type PieceGroup } from "@/lib/market/market";
 import {
   BOARD_SORTS,
   CHANGE_PERIODS,
@@ -14,6 +14,7 @@ import {
   effectiveSort,
   entryListings,
   entryPrice,
+  groupEntries,
   type BoardFacets,
   type BoardFilters,
   type CardRarity,
@@ -25,6 +26,7 @@ import {
 import { resolveSources } from "@/lib/market/sources/types";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
+import type { MarketGroupLabels } from "@/lib/marketGroupLabels";
 import { useMounted } from "@/lib/useMounted";
 import { CurrencySwitch, MarketMoney, ShopMoney, useMarketCurrency } from "./currency";
 import { gradeName, ticketGrades } from "@/lib/market/grades";
@@ -49,6 +51,10 @@ import "./market.css";
  * server con la pagina): con "Entrambi" il cartellino mostra Steam e Shop, il più basso evidenziato, e sotto il pezzo
  * c'è il link alla pagina della carta sullo Shop; "OmniMeta Shop" lascia solo i pezzi in vendita sullo Shop. In vendita,
  * limiti di prezzo e ordinamento per prezzo usano il più basso delle fonti scelte (`entryPrice` in filters.ts).
+ *
+ * Dal 13/12/2026 i pezzi di Origins stanno in gruppi con il titoletto (carte premio, Prestige IV–I, capsule, dorsi, emote…:
+ * `groupEntries`), finché l'ordinamento è quello di partenza; senza filtri ogni gruppo mostra le prime due o tre file e il
+ * tasto per vederlo tutto (i pezzi nascosti restano nell'HTML, il taglio è solo in market.css).
  */
 
 export type ShowcaseItem = MarketEntry;
@@ -56,6 +62,12 @@ export type ShowcaseItem = MarketEntry;
 export type ShowcaseNames = { rarities: Record<CardRarity, string>; types: Record<CardTypeFilter, string>; kinds: Record<MarketKind, string> };
 
 const BASE_SET = /^Myths & Legends · /;
+
+type Unit = { key: string; items: MarketEntry[]; stack?: boolean };
+/** Una pila per famiglia e per gruppo: la Dorothy del torneo e la Dorothy Prestige III stanno sotto due titoletti diversi. */
+const stackKey = (it: MarketEntry) => `${it.group ?? ""}:${it.family}`;
+/** Quanti pezzi si vedono in un gruppo chiuso, per numero di colonne (gli stessi numeri di .mkt-group.is-cut in market.css). */
+const CUT = { base: 6, sm: 8, lg: 12, xl: 14 };
 
 /**
  * L'immagine del pezzo (o della pila: il primo davanti, il secondo dietro, storto), intera dentro lo scaffale. Per
@@ -109,6 +121,7 @@ export function Showcase({
   alerts,
   soldLabel,
   gradeLabels,
+  groupLabels,
 }: {
   items: MarketEntry[];
   /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
@@ -133,6 +146,8 @@ export function Showcase({
   soldLabel: string;
   /** "Grado {g}" sul cartellino delle carte da collezione (13/12/2026) */
   gradeLabels: { grade: string; none: string };
+  /** titoletti dei gruppi (13/12/2026) */
+  groupLabels: MarketGroupLabels;
 }) {
   const l = labels.showcase;
   const fl = labels.app.filters;
@@ -140,6 +155,7 @@ export function Showcase({
   const f = useBoardFilters();
   const currency = useMarketCurrency(locale);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [full, setFull] = useState<Set<PieceGroup>>(() => new Set());
   const [panel, setPanel] = useState(false);
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState<{ min?: string; max?: string }>({});
@@ -154,25 +170,17 @@ export function Showcase({
   const onSale = (it: MarketEntry) => entryPrice(it, used) !== null;
   const shown = useMemo(() => applyFilters(items, f, { usdPerEur, currency, locale, sources: used }), [items, f, usdPerEur, currency, locale, used]);
 
-  // con un filtro i pezzi si vedono uno per uno; senza, i pezzi della stessa famiglia stanno in una pila
-  const units = useMemo((): { key: string; items: MarketEntry[]; stack?: boolean }[] => {
-    if (active > 0) return shown.map((it) => ({ key: it.slug, items: [it] }));
-    const fam = new Map<string, MarketEntry[]>();
-    for (const it of shown) {
-      if (!fam.has(it.family)) fam.set(it.family, []);
-      fam.get(it.family)!.push(it);
-    }
-    const out: { key: string; items: MarketEntry[]; stack?: boolean }[] = [];
-    const seen = new Set<string>();
-    for (const it of shown) {
-      if (seen.has(it.family)) continue;
-      seen.add(it.family);
-      const members = fam.get(it.family)!;
-      if (members.length > 1 && !open.has(it.family)) out.push({ key: `stack:${it.family}`, items: members, stack: true });
-      else for (const m of members) out.push({ key: m.slug, items: [m] });
-    }
-    return out;
-  }, [shown, active, open]);
+  const groups = useMemo(() => groupEntries(shown, f), [shown, f]);
+  // con un filtro i pezzi si vedono uno per uno; senza, i pezzi della stessa famiglia (e dello stesso gruppo) stanno in una pila
+  const sections = useMemo((): { id: PieceGroup | null; n: number; opened: boolean; units: Unit[] }[] => {
+    const unitsOf = (list: MarketEntry[]): Unit[] => {
+      if (active > 0) return list.map((it) => ({ key: it.slug, items: [it] }));
+      const fam = new Map<string, MarketEntry[]>();
+      for (const it of list) fam.set(stackKey(it), [...(fam.get(stackKey(it)) ?? []), it]);
+      return [...fam].flatMap(([key, members]): Unit[] => (members.length > 1 && !open.has(key) ? [{ key, items: members, stack: true }] : members.map((m) => ({ key: m.slug, items: [m] }))));
+    };
+    return (groups ?? [{ id: null, items: shown }]).map((g) => ({ id: g.id, n: g.items.length, opened: g.items.some((it) => open.has(stackKey(it))), units: unitsOf(g.items) }));
+  }, [groups, shown, active, open]);
 
   const day = (iso: string) =>
     new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", ...(mounted ? {} : { timeZone: "UTC" }) }).format(new Date(iso));
@@ -208,8 +216,9 @@ export function Showcase({
     const listings = cheapest ? entryListings(cheapest, used) : 0;
     // in una pila le etichette dei pezzi solo se sono poche (i due Dracula sì, le 11 versioni di una skin no: c'è il numero)
     const stackTags = stack ? [...new Set(stack.flatMap((s) => s.tags))] : [];
-    // la collezione base ce l'hanno quasi tutte: sul cartellino resta solo il livello ("Prestige I"), nella scheda c'è tutto
-    const tags = (stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags).map((x) => x.replace(BASE_SET, ""));
+    // la collezione base ce l'hanno quasi tutte: sul cartellino resta solo il livello ("Prestige I"), nella scheda c'è tutto;
+    // sotto il titoletto del gruppo non si ripete nemmeno quello
+    const tags = (stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags).map((x) => x.replace(BASE_SET, "")).filter((x) => !(groups && it.group && x === it.tier && (it.group.startsWith("prestige") || !CARD_GROUPS.includes(it.group))));
     const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
     return (
       <div className="mkt-ticket">
@@ -296,6 +305,54 @@ export function Showcase({
     );
   };
 
+  const cell = (u: Unit) => {
+    const lead = u.items[0];
+    const lit = u.items.some(onSale);
+    if (u.stack) {
+      return (
+        <div key={u.key} className="mkt-cell">
+          <button
+            type="button"
+            className={`mkt-case ${lit ? "is-on" : "is-off"}`}
+            aria-label={fillMarket(l.openStack, { name: lead.title, n: fmt(u.items.length) })}
+            onClick={() => setOpen((s) => new Set(s).add(u.key))}
+          >
+            <div className="relative">
+              <span className="mkt-count">{fillMarket(l.pieces, { n: fmt(u.items.length) })}</span>
+              <Shelf items={u.items} open={false} wide={wide} />
+            </div>
+            {ticket(lead, u.items)}
+          </button>
+        </div>
+      );
+    }
+    return (
+      <div key={u.key} className="mkt-cell">
+        <Link href={`${base}/${lead.slug}`} className={`mkt-case ${onSale(lead) ? "is-on" : "is-off"}`} aria-label={fillMarket(l.openItem, { name: [lead.title, ...lead.tags].join(" · ") })}>
+          <Shelf items={[lead]} open wide={wide} />
+          {ticket(lead)}
+        </Link>
+        {withShop && lead.shop ? (
+          <a href={lead.shop.url} target="_blank" rel="noopener" className="mkt-shop-link">
+            {labels.app.source.shopLink} <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
+        {alerts ? <AlertButton variant="link" alertsHref={alerts.href} slug={lead.slug} demo={alerts.demo} name={[lead.title, ...lead.tags].join(" · ")} label={alerts.label} aria={alerts.aria} /> : null}
+      </div>
+    );
+  };
+
+  const toggleGroup = (id: PieceGroup, show: boolean) => {
+    setFull((s) => {
+      const next = new Set(s);
+      if (show) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+    // richiuso un gruppo lungo, si torna al suo titoletto invece di ritrovarsi in fondo alla pagina
+    if (!show) document.getElementById(`mkt-${id}`)?.scrollIntoView({ block: "start" });
+  };
+
   const chip = (on: boolean, label: string, onClick: () => void) => (
     <button type="button" onClick={onClick} aria-pressed={on} className={`btn btn-choice px-3 py-1 text-xs ${on ? "is-on" : ""}`}>
       {label}
@@ -351,7 +408,9 @@ export function Showcase({
           <FacetSelect label={fl.saga} any={fl.anySaga} value={f.saga} options={facets.sagas} onChange={(v) => set({ saga: v })} />
           <FacetSelect label={fl.set} any={fl.anySet} value={f.set} options={facets.sets} onChange={(v) => set({ set: v })} />
           <FacetSelect label={fl.tier} any={fl.anyTier} value={f.tier} options={facets.tiers} onChange={(v) => set({ tier: v })} />
-          <FacetSelect label={fl.kind} any={fl.anyKind} value={f.kind} options={opt(names.kinds, facets.kinds)} onChange={(v) => set({ kind: v as MarketKind | null })} />
+          <FacetSelect label={fl.kind} any={fl.anyKind} value={f.group} options={opt(groupLabels.names, facets.groups)} onChange={(v) => set({ group: v as PieceGroup | null })} />
+          {/* i tre tipi larghi restano per la controfigura, che non ha gruppi, e per i link già condivisi */}
+          {facets.groups.length < 2 || f.kind ? <FacetSelect label={fl.kind} any={fl.anyKind} value={f.kind} options={opt(names.kinds, facets.kinds)} onChange={(v) => set({ kind: v as MarketKind | null })} /> : null}
           <fieldset className="mkt-field">
             <legend className="kicker text-chalk-muted">
               {fl.price} ({symbol})
@@ -401,7 +460,7 @@ export function Showcase({
           <button
             type="button"
             className="link-mint"
-            onClick={() => setBoardFilters({ ...f, q: "", card: null, legendary: false, rarity: null, type: null, saga: null, set: null, tier: null, kind: null, sale: false, min: null, max: null, cur: null, move: null })}
+            onClick={() => setBoardFilters({ ...f, q: "", card: null, legendary: false, rarity: null, type: null, saga: null, set: null, tier: null, group: null, kind: null, sale: false, min: null, max: null, cur: null, move: null })}
           >
             {fl.reset}
           </button>
@@ -413,7 +472,7 @@ export function Showcase({
         ) : null}
       </div>
 
-      {units.length === 0 ? (
+      {shown.length === 0 ? (
         <div className="card-night mt-6 p-5 text-pale">
           {cardHint ? (
             <p>
@@ -427,51 +486,51 @@ export function Showcase({
           )}
         </div>
       ) : (
-        <div className={`mkt-grid mt-6 ${wide ? "is-wide" : ""}`}>
-          {units.map((u) => {
-            const lead = u.items[0];
-            const lit = u.items.some(onSale);
-            if (u.stack) {
-              const family = lead.family;
+        <>
+          {groups && active === 0 ? (
+            <nav className="mkt-jump mt-4" aria-label={groupLabels.jump}>
+              {groups.map((g) => (
+                <a key={g.id} href={`#mkt-${g.id}`} className="btn btn-choice px-3 py-1 text-xs">
+                  {groupLabels.names[g.id]}
+                </a>
+              ))}
+            </nav>
+          ) : null}
+          {sections.map(({ id, n, opened, units }) => {
+            if (id === null) {
               return (
-                <div key={u.key} className="mkt-cell">
-                  <button
-                    type="button"
-                    className={`mkt-case ${lit ? "is-on" : "is-off"}`}
-                    aria-label={fillMarket(l.openStack, { name: lead.title, n: fmt(u.items.length) })}
-                    onClick={() => setOpen((s) => new Set(s).add(family))}
-                  >
-                    <div className="relative">
-                      <span className="mkt-count">{fillMarket(l.pieces, { n: fmt(u.items.length) })}</span>
-                      <Shelf items={u.items} open={false} wide={wide} />
-                    </div>
-                    {ticket(lead, u.items)}
-                  </button>
+                <div key="all" className={`mkt-grid mt-6 ${wide ? "is-wide" : ""}`}>
+                  {units.map(cell)}
                 </div>
               );
             }
+            const canCut = active === 0 && !opened && units.length > CUT.base;
+            const cut = canCut && !full.has(id);
+            const fits = units.length <= CUT.sm ? "fits-sm" : units.length <= CUT.lg ? "fits-lg" : units.length <= CUT.xl ? "fits-xl" : "";
             return (
-              <div key={u.key} className="mkt-cell">
-                <Link href={`${base}/${lead.slug}`} className={`mkt-case ${onSale(lead) ? "is-on" : "is-off"}`} aria-label={fillMarket(l.openItem, { name: [lead.title, ...lead.tags].join(" · ") })}>
-                  <Shelf items={[lead]} open wide={wide} />
-                  {ticket(lead)}
-                </Link>
-                {withShop && lead.shop ? (
-                  <a href={lead.shop.url} target="_blank" rel="noopener" className="mkt-shop-link">
-                    {labels.app.source.shopLink} <span aria-hidden="true">↗</span>
-                  </a>
+              <section key={id} id={`mkt-${id}`} aria-labelledby={`mkt-${id}-title`} className={`mkt-group ${cut ? "is-cut" : ""}`}>
+                <div className="mkt-group-head">
+                  <h2 id={`mkt-${id}-title`} className="t-section">
+                    {groupLabels.names[id]}
+                  </h2>
+                  <span className="text-sm text-pale-muted">{n === 1 ? fl.resultsOne : fillMarket(fl.results, { n: fmt(n) })}</span>
+                </div>
+                <div className="mkt-grid mt-4">{units.map(cell)}</div>
+                {canCut ? (
+                  <button type="button" className={`mkt-more btn btn-ghost mt-5 px-4 py-1.5 text-sm ${fits}`} aria-expanded={!cut} onClick={() => toggleGroup(id, cut)}>
+                    {cut ? fillMarket(groupLabels.all, { n: fmt(units.length) }) : groupLabels.less}
+                  </button>
                 ) : null}
-                {alerts ? <AlertButton variant="link" alertsHref={alerts.href} slug={lead.slug} demo={alerts.demo} name={[lead.title, ...lead.tags].join(" · ")} label={alerts.label} aria={alerts.aria} /> : null}
-              </div>
+              </section>
             );
           })}
-        </div>
+        </>
       )}
 
       {open.size > 0 && active === 0 ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {[...open].map((fam) => {
-            const name = items.find((it) => it.family === fam)?.title ?? fam;
+            const name = items.find((it) => stackKey(it) === fam)?.title ?? fam;
             return (
               <button
                 key={fam}

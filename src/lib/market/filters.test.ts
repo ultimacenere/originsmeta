@@ -37,7 +37,7 @@ const entry = (over: Partial<MarketEntry> = {}): MarketEntry => ({
   variant: null,
   kind: "card",
   family: "card:dracula",
-  group: "Crimson Cup",
+  group: "prize",
   card: "dracula",
   cardName: "Dracula",
   cardType: "unit",

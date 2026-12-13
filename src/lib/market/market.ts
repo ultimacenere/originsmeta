@@ -695,6 +695,31 @@ export function piecePartsOf(hashName: string, cardName: string | null): { set: 
   return { set, tier: tier || null, rarity };
 }
 
+/**
+ * I gruppi della vetrina di Origins (13/12/2026), nell'ordine in cui si vedono: carte premio, carte Prestige dal livello più
+ * alto, illustrazioni alternative, altre carte, poi capsule, buste e oggetti. I nomi nelle otto lingue sono in
+ * src/lib/marketGroupLabels.ts.
+ */
+export const PIECE_GROUPS = ["prize", "prestige-4", "prestige-3", "prestige-2", "prestige-1", "alt", "card", "capsule", "pack", "commander", "card-back", "avatar", "sticker", "text", "title", "other"] as const;
+export type PieceGroup = (typeof PIECE_GROUPS)[number];
+/** Gruppi di carte: gli altri sono oggetti (anche quando nel nome c'è una carta: "Fall 2026 Dracula | Avatar"). */
+export const CARD_GROUPS: readonly PieceGroup[] = ["prize", "prestige-4", "prestige-3", "prestige-2", "prestige-1", "alt", "card"];
+
+const TYPE_GROUPS: Record<string, PieceGroup> = { capsule: "capsule", commander: "commander", "card back": "card-back", avatar: "avatar", "sticker emote": "sticker", "text emote": "text", title: "title" };
+
+/** Il gruppo di un pezzo di Origins, dal tipo che scrive Steam ("Card", "Card Back"…) e, per le carte, dal nome. */
+export function pieceGroupOf(item: Pick<BoardItem, "hash_name" | "item_type" | "kind">): PieceGroup {
+  const type = item.item_type.trim().toLowerCase();
+  if (TYPE_GROUPS[type]) return TYPE_GROUPS[type];
+  if (item.kind === "pack") return "pack";
+  if (item.kind !== "card") return "other";
+  const name = item.hash_name.replace(/_[a-z]+$/, "");
+  if (/\btournament card\b|\btop \d+\b/i.test(name)) return "prize";
+  const level = /\| Prestige (IV|III|II|I)(?= \||$)/.exec(name)?.[1];
+  if (level) return `prestige-${{ I: 1, II: 2, III: 3, IV: 4 }[level as "I" | "II" | "III" | "IV"]}` as PieceGroup;
+  return /\| Alternate Art\b/i.test(name) ? "alt" : "card";
+}
+
 /** Oltre questi minuti senza letture i prezzi sono in ritardo: tre giri saltati (uno ogni MARKET_CRON_MINUTES) e un margine. */
 export const MARKET_STALE_MINUTES = 35;
 

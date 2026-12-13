@@ -29,6 +29,7 @@ import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
 import { ItemGradesSection } from "./Grades";
 import { ItemSalesSection, SalesStrip } from "./Sales";
+import { marketGroupLabels } from "@/lib/marketGroupLabels";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
 /**
@@ -232,6 +233,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             shopCount={shopPriceCount(entries)}
             usdPerEur={latestFx(board!.fx)}
             locale={locale}
+            groupLabels={marketGroupLabels[locale]}
             labels={{ showcase: l.showcase, board: l.board, currency: l.currency, app: marketAppLabels[locale] }}
             base={path}
             cardBase={href(locale, "/cards")}

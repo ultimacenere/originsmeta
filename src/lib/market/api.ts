@@ -1,5 +1,5 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
-import { MARKET_SOURCES, fxFor, iconUrl, listingUrl, type MarketCurrency, type MarketKind, type MarketRange, type MarketSourceId, type PricePoint } from "./market.ts";
+import { MARKET_SOURCES, fxFor, iconUrl, listingUrl, type MarketCurrency, type MarketKind, type MarketRange, type MarketSourceId, type PieceGroup, type PricePoint } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
 import { CHANGE_PERIODS, applyFilters, bestSource, entryChange, filtersToQuery, type BoardFilters, type CardRarity, type ChangePeriod, type EntryShop, type MarketEntry, type PriceSourceChoice, type PriceSourceId } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
@@ -27,6 +27,8 @@ export type MarketApiEntry = {
   title: string;
   tags: string[];
   kind: MarketKind;
+  /** gruppo della vetrina ("prize", "prestige-1", "card-back"…); null per la controfigura */
+  group: PieceGroup | null;
   variant: string | null;
   card: MarketApiCard | null;
   set: string | null;
@@ -143,6 +145,7 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
     title: e.title,
     tags: e.tags,
     kind: e.kind,
+    group: e.group,
     variant: e.variant,
     card: e.card ? { slug: e.card, name: e.cardName ?? e.title, type: e.cardType, legendary: e.legendary, saga: e.saga, rarity: e.cardRarity } : null,
     set: e.set,

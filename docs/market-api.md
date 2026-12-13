@@ -60,7 +60,8 @@ Filtri (tutti facoltativi, combinabili):
 | `saga`      | id     | saga della carta (es. `gothic`, `ballad-of-mulan`) |
 | `set`       | testo  | collezione dal nome di Steam (es. `Crimson Cup`, `Alpha Prestige`) |
 | `tier`      | testo  | versione o livello (es. `Top 32`, `Prestige III`; per la controfigura l'usura) |
-| `kind`      | `card`, `pack`, `other` | tipo di oggetto |
+| `group`     | `prize`, `prestige-4` … `prestige-1`, `alt`, `card`, `capsule`, `pack`, `commander`, `card-back`, `avatar`, `sticker`, `text`, `title`, `other` | gruppo della vetrina (dal 13/12/2026, solo Origins) |
+| `kind`      | `card`, `pack`, `other` | tipo di oggetto; dal 13/12/2026 dorsi, emote, avatar e commander sono sempre `other`, anche con una carta nel nome |
 | `sale`      | `1`    | solo i pezzi con almeno un'offerta adesso |
 | `min`, `max`| numero | limiti di prezzo in unità della valuta (`12.5`), solo pezzi in vendita |
 | `cur`       | `USD`, `EUR` | valuta di `min` e `max` (partenza: `currency`) |
@@ -97,6 +98,7 @@ Risposta (`MarketApiBoard`):
       "title": "Dracula",
       "tags": ["Crimson Cup · Top 32"],
       "kind": "card",
+      "group": "prize",
       "variant": null,
       "card": { "slug": "dracula", "name": "Dracula", "type": "unit", "legendary": true, "saga": "gothic", "rarity": "legendary" },
       "set": "Crimson Cup",

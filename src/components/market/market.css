@@ -89,6 +89,45 @@
   .mkt-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .mkt-grid.is-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+/* gruppi per tipo (13/12/2026): un gruppo chiuso mostra tre file sul telefono e due da 640 px (gli stessi numeri di CUT in
+   Showcase.tsx); il tasto sparisce dove il gruppo ci sta già tutto */
+.mkt-jump {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mkt-jump > a { flex: none; }
+.mkt-group {
+  margin-top: 2.75rem;
+  scroll-margin-top: 6rem;
+}
+.mkt-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+@media (max-width: 639.98px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 7) { display: none; }
+}
+@media (min-width: 640px) {
+  .mkt-jump { flex-wrap: wrap; }
+  .mkt-more.fits-sm { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 9) { display: none; }
+}
+@media (min-width: 1024px) {
+  .mkt-more.fits-lg { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 13) { display: none; }
+}
+@media (min-width: 1280px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 15) { display: none; }
+  .mkt-more.fits-xl { display: none; }
+}
 /* una cella della griglia: la scheda del pezzo e, sotto, il link allo Shop (fuori dalla scheda: niente link nel link) */
 .mkt-cell {
   display: grid;
