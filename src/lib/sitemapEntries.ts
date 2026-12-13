@@ -40,9 +40,10 @@ import { HARVEST_BOWL } from "./harvestBowl";
  * le sue versioni nelle altre lingue (hreflang, con x-default) e le immagini del nostro dominio che la pagina mostra.
  * Import relativi, come i moduli di dati: `sitemapEntries.test.ts` lo carica con `node --test`. I dati della
  * community (Supabase) arrivano da fuori (`CommunityData`, letti da `sitemapData.ts`), così qui non c'è rete.
+ * Dal 13/12/2026 la sezione "market": il Mercato, la pagina delle vendite e le schede dei pezzi che si indicizzano.
  */
 
-export const SITEMAP_SECTIONS = ["pages", "news", "guides", "cards", "cards-created", "cards-removed", "decks", "community"] as const;
+export const SITEMAP_SECTIONS = ["pages", "news", "guides", "cards", "cards-created", "cards-removed", "decks", "community", "market"] as const;
 export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
 
 /**
@@ -126,6 +127,15 @@ export type CommunityData = {
   winrateGames?: number | null;
 };
 
+/**
+ * Il Mercato (13/12/2026, `readMarket` in sitemapData.ts): i pezzi con abbastanza vendite da indicizzarne la scheda
+ * (`enoughSales`), con la data dell'ultima vendita registrata, e la più recente di tutte (`latest`), che sposta la vetrina
+ * e la pagina delle vendite. I prezzi cambiano ogni dieci minuti: la data delle vendite è l'unica vera per il pezzo.
+ * Assente: Mercato chiuso o senza vendite, e la sezione resta fuori.
+ */
+export type MarketSitemap = { items: { slug: string; latest: string }[]; latest: string };
+export type SitemapInput = CommunityData & { market?: MarketSitemap | null };
+
 export const EMPTY_COMMUNITY: CommunityData = { decks: [], deckRefs: null, tournaments: [], profiles: [], tierLists: { byUser: [] } };
 
 /** Sezione di una scheda carta: prima le rimosse (anche le Leggendarie e le create), poi le create, poi le attive. */
@@ -166,7 +176,7 @@ function ownImages(paths: readonly (string | undefined)[]): string[] {
 }
 
 /** Tutte le pagine della sitemap, con la loro sezione. */
-export function sitemapPages(data: CommunityData): SitemapPage[] {
+export function sitemapPages(data: SitemapInput): SitemapPage[] {
   const latestNews = latestDay(sortedNews.map(newsDay));
   const latestCommunity = latestDay([data.latestDeck, ...data.decks.map((c) => c.updated_at)]);
   const latestTournament = latestDay(data.tournaments.map((t) => t.updated_at));
@@ -338,6 +348,13 @@ export function sitemapPages(data: CommunityData): SitemapPage[] {
         ...(n.untranslated ? { locales: locales.filter((l) => hasNews(n, l)) } : {}),
       }),
     ),
+    ...(data.market
+      ? [
+          { path: "/market", section: "market", route: "/market", dates: [data.market.latest] } satisfies SitemapPage,
+          { path: "/market/sales", section: "market", route: "/market/sales", dates: [data.market.latest] } satisfies SitemapPage,
+          ...data.market.items.map((m): SitemapPage => ({ path: `/market/${m.slug}`, section: "market", route: "/market/[slug]", dates: [m.latest] })),
+        ]
+      : []),
     // Solo le lingue in cui la guida si legge davvero (originale + traduzioni aggiornate, 25/09/2026): le altre
     // versioni della scheda sono noindex finché la traduzione non c'è.
     ...data.decks.map(

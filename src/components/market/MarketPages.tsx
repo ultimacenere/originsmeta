@@ -12,6 +12,7 @@ import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } f
 import { marketEntries } from "@/lib/market/entries";
 import { attachSales, marketSummary } from "@/lib/market/sales";
 import { loadDepthBoard, loadGrades, loadItemSales } from "@/lib/market/salesQueries";
+import { enoughSales, itemDescription, itemTitle, pieceName } from "@/lib/market/seo";
 import { attachGrades, hasGrades } from "@/lib/market/grades";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
@@ -20,6 +21,7 @@ import { marketAppLabels } from "@/lib/marketAppLabels";
 import { marketAlertLabels } from "@/lib/marketAlertLabels";
 import { marketAccess } from "@/lib/market/access";
 import { MARKET_PUBLIC } from "@/lib/community/badges";
+import { MARKET_MEMBERS_ONLY } from "@/lib/membersOnly";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { PageNotes } from "@/components/PageNotes";
@@ -40,11 +42,9 @@ import { Showcase, type ShowcaseNames } from "./Showcase";
  * principale, con anche una ricerca carta magari, poi cliccando sulla carta si finisce in la scheda che racconta") il
  * tabellone a tabella è diventato la vetrina (Showcase.tsx) e la scheda racconta il pezzo (ItemStory.tsx). ISR
  * (`revalidate` nelle rotte), letture in src/lib/market/queries.ts. Indicizzazione: la vetrina di Origins solo con
- * almeno un oggetto, le schede e tutta la controfigura mai (noindex, fuori da hreflang e sitemap).
+ * almeno un oggetto, le schede di Origins solo con abbastanza vendite (13/12/2026, `enoughSales` di market/seo.ts, la
+ * stessa regola della sitemap), tutta la controfigura mai (noindex, fuori da hreflang e sitemap).
  */
-
-/** Le schede degli oggetti di Origins si indicizzano? (fase 2: si decide con gli oggetti veri) */
-export const MARKET_ITEMS_INDEXABLE = false;
 
 /** Apertura degli scambi con l'Accesso anticipato, 0.8 (post Steam del 27/10/2026 alle 18:08 UTC, news origins-tcg-early-access-0-8). */
 const EARLY_ACCESS_AT = "2026-10-27T18:08:00Z";
@@ -276,11 +276,16 @@ export async function marketItemMeta(locale: Locale, source: MarketSourceId, slu
   if (!(await marketAccess())) notFound();
   const data = await loadMarketItem(source, slug);
   if (!data) notFound();
-  const x = marketLabels[locale].meta;
   const path = `${basePath(source)}/${data.item.slug}`;
-  const indexable = source === "origins" && MARKET_ITEMS_INDEXABLE && MARKET_PUBLIC;
   const image = MARKET_SOURCES[source].icons && data.item.icon ? iconUrl(data.item.icon, 512) : undefined;
-  const meta = pageMeta(locale, path, pageTitleWith(data.item.name, x.itemSuffix), fillMarket(x.itemDescription, { name: data.item.name }), image, { noindex: !indexable, imageAlt: data.item.name });
+  if (source !== "origins") {
+    const x = marketLabels[locale].meta;
+    return dropHreflang(pageMeta(locale, path, pageTitleWith(data.item.name, x.itemSuffix), fillMarket(x.itemDescription, { name: data.item.name }), image, { noindex: true, imageAlt: data.item.name }));
+  }
+  const indexable = MARKET_PUBLIC && !MARKET_MEMBERS_ONLY && enoughSales((await loadItemSales(data.item.hash_name))?.lines);
+  const [self, ...others] = marketEntries([data.item, ...data.siblings.map((s) => s.item)], source, locale);
+  const name = pieceName(self, others);
+  const meta = pageMeta(locale, path, itemTitle(locale, name), itemDescription(locale, name, self), image, { noindex: !indexable, imageAlt: data.item.name });
   return indexable ? meta : dropHreflang(meta);
 }
 
@@ -313,7 +318,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
           breadcrumbs([
             { name: "OriginsMeta", path: href(locale) },
             { name: demo ? l.demoH1 : l.h1, path: board },
-            { name: item.name, path },
+            { name: demo ? item.name : pieceName(self, others), path },
           ]),
         ]}
       />

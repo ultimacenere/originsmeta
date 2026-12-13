@@ -276,6 +276,7 @@ async function lastRead(supabaseUrl, supabaseKey) {
   }
 }
 
+// niente process.exit: su Windows, con una richiesta appena chiusa, Node si fermava con un errore interno
 async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const args = process.argv.slice(2);
@@ -284,33 +285,39 @@ async function main() {
   const secret = (process.env.CRON_SECRET ?? "").trim();
   if (secret.length < 32) {
     console.error("Manca CRON_SECRET (almeno 32 caratteri): lo stesso di Vercel, registrato con scripts/set-cron-key.mjs.");
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   const envTs = readFileSync(path.join(root, "src/lib/supabase/env.ts"), "utf8");
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || envTs.match(/https:\/\/[a-z0-9]+\.supabase\.co/)?.[0];
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || envTs.match(/sb_publishable_[A-Za-z0-9_-]+/)?.[0];
   if (!supabaseUrl || !supabaseKey) {
     console.error("Indirizzo o chiave pubblica di Supabase non trovati in src/lib/supabase/env.ts");
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   const at = args.includes("--force") ? null : await lastRead(supabaseUrl, supabaseKey);
   if (backup) {
     if (backupPlan(at, Date.now()) === "skip") {
       console.log(`Riserva non necessaria: ultima lettura ${at}.`);
-      process.exit(0);
+      return;
     }
     console.warn(`Prezzi in ritardo (ultima lettura: ${at ?? "mai"}): provo da qui.`);
   } else if (readElsewhere(at, Date.now())) {
     console.log(`Legge già Supabase (ultima lettura ${at}): giro non necessario.`);
-    process.exit(0);
+    return;
   }
   const cardRefs = cardRefsOf(JSON.parse(readFileSync(path.join(root, "src/lib/data/woo-cards.json"), "utf8")));
   const { failed, rateLimited, originsPages } = await collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, backup, budgetMs: (budgetArg >= 0 ? Number(args[budgetArg + 1]) : 300) * 1000 });
   if (backup && originsPages === 0) {
     console.error("::error::Prezzi del Mercato fermi: Supabase e il PC non leggono e Steam blocca anche GitHub.");
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
-  if (failed) process.exit(1);
+  if (failed) {
+    process.exitCode = 1;
+    return;
+  }
   console.log(rateLimited ? "Fermato da Steam (429): nessun errore, il prossimo giro riprende." : "Fatto.");
 }
 

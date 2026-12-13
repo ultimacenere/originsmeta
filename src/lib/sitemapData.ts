@@ -11,7 +11,9 @@ import { listGuideIndex } from "@/lib/community/guideQueries";
 import { listComicIndex } from "@/lib/community/comicQueries";
 import { listDeckSetIndex } from "@/lib/community/deckSetQueries";
 import { readWinrateGames } from "@/lib/community/trackerStatsQueries";
-import { ANALYTICS_PUBLIC } from "@/lib/community/badges";
+import { ANALYTICS_PUBLIC, MARKET_PUBLIC } from "@/lib/community/badges";
+import { MARKET_MEMBERS_ONLY } from "@/lib/membersOnly";
+import { ITEM_INDEX_MIN_SOLD } from "@/lib/market/seo";
 import { todayUtc } from "@/lib/lastmod";
 import { sitemapIndexXml, urlsetXml } from "@/lib/seoXml";
 import {
@@ -22,6 +24,7 @@ import {
   sitemapIndexEntries,
   sitemapPages,
   type CommunityData,
+  type MarketSitemap,
   type SitemapSection,
 } from "@/lib/sitemapEntries";
 
@@ -212,6 +215,38 @@ function communityData(): Promise<CommunityData> {
 }
 
 /**
+ * Il Mercato per le sitemap (13/12/2026): vendite registrate per pezzo e ora dell'ultima. Si rileggono tutte le righe di
+ * market_sales (qualche centinaio in più al giorno), quindi una volta al giorno e non ogni `DATA_TTL`: un pezzo che passa la
+ * soglia si indicizza subito e in sitemap entra entro un giorno. Senza etichetta: `revalidateSitemaps()` non la tocca.
+ * Tabelle mancanti = nessun Mercato; ogni altro errore lancia, come le altre letture.
+ */
+const MARKET_TTL = 86_400;
+const MARKET_PAGE = 1000;
+async function readMarket(): Promise<MarketSitemap | null> {
+  const client = supabasePublic();
+  if (!client) return null;
+  const sold = new Map<string, { n: number; latest: string }>();
+  for (let from = 0; ; from += MARKET_PAGE) {
+    const { data, error } = await client.from("market_sales").select("hash_name, hour, sold").eq("source", "origins").order("hash_name").order("hour").range(from, from + MARKET_PAGE - 1);
+    if (error?.code === "42P01" || error?.code === "PGRST205") return null;
+    if (error) throw new SitemapReadError("market_sales", error.message);
+    for (const r of data ?? []) sold.set(r.hash_name, { n: (sold.get(r.hash_name)?.n ?? 0) + r.sold, latest: r.hour });
+    if ((data ?? []).length < MARKET_PAGE) break;
+  }
+  if (!sold.size) return null;
+  const { data, error } = await client.from("market_items").select("hash_name, slug").eq("source", "origins").order("slug").limit(MARKET_PAGE);
+  if (error) throw new SitemapReadError("market_items", error.message);
+  const items = (data ?? []).flatMap((i) => {
+    const s = sold.get(i.hash_name);
+    return s && s.n >= ITEM_INDEX_MIN_SOLD ? [{ slug: i.slug, latest: s.latest }] : [];
+  });
+  return { items, latest: [...sold.values()].map((s) => s.latest).sort().at(-1)! };
+}
+
+const cachedMarket = unstable_cache(readMarket, ["sitemap-market", "v1"], { revalidate: MARKET_TTL });
+const marketData = async () => (MARKET_PUBLIC && !MARKET_MEMBERS_ONLY ? cachedMarket() : null);
+
+/**
  * Da chiamare dopo una pubblicazione che cambia le sitemap (mazzo pubblicato, modificato, nascosto, eliminato o
  * tradotto, torneo creato, tier list salvata). Profilo "max", quello raccomandato dalla guida di Next 16: la richiesta
  * seguente riceve ancora la sitemap vecchia e fa partire la rigenerazione, che rilegge i dati; dalla successiva la
@@ -239,7 +274,7 @@ function xml(body: string): Response {
 export async function sectionSitemapResponse(section: SitemapSection, params: Promise<{ locale: string }>): Promise<Response> {
   const { locale } = await params;
   if (!isLocale(locale)) return new Response("Not Found", { status: 404 });
-  const data = COMMUNITY_SECTIONS.includes(section) ? await communityData() : EMPTY_COMMUNITY;
+  const data = section === "market" ? { ...EMPTY_COMMUNITY, market: await marketData() } : COMMUNITY_SECTIONS.includes(section) ? await communityData() : EMPTY_COMMUNITY;
   return xml(urlsetXml(sectionEntries(sitemapPages(data), section, locale, todayUtc())));
 }
 
@@ -250,5 +285,6 @@ export function homeSitemapResponse(): Response {
 
 /** /sitemap.xml: l'indice di tutte le sitemap, con il giorno dell'ultima modifica di ciascuna. */
 export async function sitemapIndexResponse(): Promise<Response> {
-  return xml(sitemapIndexXml(sitemapIndexEntries(sitemapPages(await communityData()), todayUtc())));
+  const [community, market] = await Promise.all([communityData(), marketData()]);
+  return xml(sitemapIndexXml(sitemapIndexEntries(sitemapPages({ ...community, market }), todayUtc())));
 }

@@ -4,8 +4,8 @@ import { MarketItemPage, marketItemMeta } from "@/components/market/MarketPages"
 
 /*
   Scheda di un oggetto di Origins TCG sul Mercato di Steam (tracker dei prezzi, 17/10/2026): prezzo, variazioni,
-  offerte e grafico dello storico costruito dal sito. ISR, nessuna scheda pregenerata; noindex finché
-  MARKET_ITEMS_INDEXABLE è spento (fase 2).
+  offerte e grafico dello storico costruito dal sito. ISR, nessuna scheda pregenerata; si indicizza con almeno 10
+  vendite registrate (src/lib/market/seo.ts), altrimenti noindex.
 */
 // Niente generateStaticParams (18/10/2026): con il Mercato in prova riservata la pagina legge la sessione (marketAccess)
 // e una rotta pre-generabile che legge i cookie in produzione risponde 500. Così è dinamica, come il tabellone; quando

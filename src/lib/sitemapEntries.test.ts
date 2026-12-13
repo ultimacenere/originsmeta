@@ -55,6 +55,7 @@ const community = {
   tournaments: [{ slug: "crimson-cup-om-ab12", updated_at: "2026-09-25T09:00:00+00:00" }],
   profiles: [{ username: "davdas", updated_at: "2026-09-22T12:00:00+00:00" }],
   tierLists: { latest: "2026-09-25T07:00:00+00:00", byUser: [["davdas", "2026-09-30T07:00:00+00:00"]] as [string, string][] },
+  market: { latest: "2026-10-19T08:00:00+00:00", items: [{ slug: "baby-bear-prestige-i", latest: "2026-10-18T08:00:00+00:00" }] },
 };
 
 const pages = sitemapPages(community);
@@ -160,6 +161,13 @@ describe("date", () => {
     }
     // la tier list di davdas porta una data del 30/09: il profilo si ferma a oggi
     assert.equal(bySection("community", "it").find((e) => e.url.endsWith("/u/davdas"))?.lastmod, TODAY);
+  });
+});
+
+describe("Mercato", () => {
+  test("vetrina, vendite e schede aperte, in ogni lingua; niente senza dati", () => {
+    for (const l of locales) assert.deepEqual(bySection("market", l).map((e) => e.url), ["/market", "/market/sales", "/market/baby-bear-prestige-i"].map((p) => `${SITE}/${l}${p}`));
+    assert.deepEqual(sectionEntries(sitemapPages(EMPTY_COMMUNITY), "market", "it", TODAY), []);
   });
 });
 
