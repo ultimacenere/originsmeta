@@ -6,9 +6,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFERS_MAX } from "./market.ts";
+import { OFFERS_MAX, tickOf } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerStats, sortOffers } from "./offers.ts";
+import { OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerStats, offerTick, sortOffers } from "./offers.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOfferLabels } from "../marketOfferLabels.ts";
 
@@ -87,5 +87,19 @@ describe("testi e SQL", () => {
     assert.match(block, /if not public\.notify_key_ok\(p_key\) then raise exception 'forbidden'/);
     assert.doesNotMatch(block, /grant (insert|update|delete|all)/i);
     assert.equal(block.split("security definer").length, 2);
+  });
+  test("il segno accanto al prezzo: si muove solo l'offerta più bassa del pezzo", () => {
+    assert.deepEqual([tickOf(5, 4), tickOf(4, 5), tickOf(5, 5), tickOf(null, 5), tickOf(5, null), tickOf(5, undefined)], ["up", "down", "same", null, null, null]);
+    assert.deepEqual([offerTick(30, 30, "down"), offerTick(90, 30, "down"), offerTick(30, 30, null), offerTick(90, 30, null)], ["down", "same", null, null]);
+  });
+  test("blocco PREZZO DEL CONTROLLO PRECEDENTE: una volta, dopo la tabella dei pezzi, nessun permesso nuovo", () => {
+    const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8");
+    const title = "-- ===== 13/12/2026: PREZZO DEL CONTROLLO PRECEDENTE =====";
+    assert.equal(sql.split(title).length, 2);
+    const rest = sql.slice(sql.indexOf(title));
+    const next = rest.indexOf("\n-- ===== ", 10);
+    const block = next < 0 ? rest : rest.slice(0, next);
+    assert.doesNotMatch(block, /^\s*(grant|revoke)|security definer/im);
+    assert.match(block, /before update of last_seen on public\.market_items/);
   });
 });

@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET } from "@/lib/market/filters";
-import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl } from "@/lib/market/market";
+import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl, tickOf } from "@/lib/market/market";
 import { liveOffers } from "@/lib/market/offers";
 import { loadMarketBoard } from "@/lib/market/queries";
 import { loadOfferReads } from "@/lib/market/salesQueries";
@@ -38,9 +38,10 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
   // i pezzi una volta sola, gli annunci come righe corte che li indicano: sono migliaia
   const pieces: OfferPiece[] = [];
   const index = new Map<string, number>();
-  const listed = new Set(offers.map((o) => o.hash));
+  const low = new Map<string, number>();
+  for (const o of offers) low.set(o.hash, Math.min(low.get(o.hash) ?? Infinity, o.cents));
   for (const e of marketEntries(board?.items ?? [], "origins", locale)) {
-    if (!listed.has(e.hash)) continue;
+    if (!low.has(e.hash)) continue;
     index.set(e.hash, pieces.length);
     const group = e.group ?? "other";
     pieces.push({
@@ -51,6 +52,8 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
       image: e.art ?? (e.icon ? iconUrl(e.icon, 200) : e.fallback),
       steam: listingUrl(MARKET_SOURCES.origins, e.hash),
       haystack: e.haystack,
+      low: low.get(e.hash)!,
+      tick: tickOf(e.price, e.pricePrev),
     });
   }
   const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, o.grade, o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000)]);
@@ -93,7 +96,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
             {l.notes.title}
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-            {[...L.notes, l.notes.points[1]].map((p) => (
+            {[...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>

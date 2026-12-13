@@ -21,17 +21,15 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: {
   const home = inDemo ? demo : board;
   const onBoard = pathname === board || pathname === demo;
   const onAlerts = pathname === alerts;
-  // la vetrina parte in schede, annunci e vendite in righe
-  const start = onBoard ? "cards" : pathname === listings.href || pathname === sales.href ? "table" : null;
-  // «In vendita» è a tutta larghezza (Offers.tsx): la barra segue gli stessi margini
-  const wide = pathname === listings.href;
+  // i tre elenchi partono in righe fitte (13/12/2026, Pierluigi: tabellone e vendite "nello stesso stile del listing")
+  const start = onBoard || pathname === listings.href || pathname === sales.href ? "table" : null;
   const a = labels.app;
   const s = labels.source;
   const boardHref = filters.source !== "all" ? `${home}?source=${filters.source}` : home;
   const pick = (source: PriceSourceChoice) => setBoardFilters({ ...filters, source });
   return (
     <div className="mkt-appbar">
-      <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 ${wide ? "2xl:px-10" : "mx-auto max-w-7xl"}`}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 2xl:px-10">
         <Link href={home} className="mkt-brand" aria-label={`${a.brand} · ${a.tagline}`}>
           <span className="mkt-brand-mark" aria-hidden="true">
             ◆

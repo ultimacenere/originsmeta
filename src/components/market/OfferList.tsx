@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
 import { gradeName } from "@/lib/market/grades";
-import { convertCents, formatMoney, gradeRank, searchText } from "@/lib/market/market";
-import { OFFER_SORTS, offerStats, sortOffers, type OfferSort } from "@/lib/market/offers";
+import { convertCents, formatMoney, gradeRank, searchText, type Tick } from "@/lib/market/market";
+import { OFFER_SORTS, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
 import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
+import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
 import { RowThumb, useMarketView } from "./view";
 import "./market.css";
@@ -18,7 +19,7 @@ import "./market.css";
  * già nella pagina (ISR; righe fitte di partenza, o schede con l'interruttore di view.tsx), il browser non chiama né Steam né il database; a scheda visibile la pagina si rilegge da sola.
  */
 
-export type OfferPiece = { slug: string; title: string; tags: string[]; type: string; image: string | null; steam: string; haystack: string };
+export type OfferPiece = { slug: string; title: string; tags: string[]; type: string; image: string | null; steam: string; haystack: string; low: number; tick: Tick | null };
 /** [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto] */
 export type OfferRow = [number, string | null, number, number, number | null];
 
@@ -164,6 +165,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   ) : null}
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}
+                    <PriceTick tick={offerTick(r.cents, r.piece.low, r.piece.tick)} labels={L.tick} />
                   </a>
                 </span>
               </span>

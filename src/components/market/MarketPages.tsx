@@ -6,7 +6,7 @@ import { formatDate, getDictionary, href, type Locale } from "@/lib/i18n";
 import { pageMeta, pageTitleWith } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { activeCards, getCard, patchLabel, patchOrder, patches, sagas, type SagaId } from "@/lib/data/cards";
-import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, type BoardItem, type MarketSourceId } from "@/lib/market/market";
+import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, type MarketSourceId } from "@/lib/market/market";
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
@@ -15,6 +15,7 @@ import { loadDepthBoard, loadGrades, loadItemSales } from "@/lib/market/salesQue
 import { enoughSales, itemDescription, itemTitle, pieceName } from "@/lib/market/seo";
 import { attachGrades, hasGrades } from "@/lib/market/grades";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
+import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
 import { boardFacets } from "@/lib/market/filters";
 import { marketAppLabels } from "@/lib/marketAppLabels";
@@ -30,7 +31,7 @@ import { AlertButton } from "./AlertButton";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
 import { ItemGradesSection } from "./Grades";
-import { ItemSalesSection, SalesStrip } from "./Sales";
+import { ItemSalesSection, SummaryCells } from "./Sales";
 import { marketGroupLabels } from "@/lib/marketGroupLabels";
 import { Showcase, type ShowcaseNames } from "./Showcase";
 
@@ -96,26 +97,17 @@ function StatusLine({ locale, status, live }: { locale: Locale; status: MarketSt
   );
 }
 
-/** La riga sotto il titolo della vetrina: quanti pezzi in vendita adesso, quanti visti e da quando, ultima lettura. */
-function ShowcaseStatus({ locale, items, status }: { locale: Locale; items: readonly BoardItem[]; status: MarketStatus | null }) {
+/** "Ultima lettura 3 minuti fa", a destra nel riepilogo. */
+function ReadCell({ locale, at }: { locale: Locale; at: string | null | undefined }) {
   const l = marketLabels[locale];
-  const onSale = items.filter((it) => it.price !== null).length;
-  const first = items.map((it) => it.first_seen).filter(Boolean).sort()[0];
-  const fmt = (n: number) => new Intl.NumberFormat(locale).format(n);
-  return (
-    <div className="mkt-status mt-3">
-      <span className={onSale ? "mkt-live" : "font-display font-extrabold text-chalk-muted"}>
-        {onSale ? <span className="mkt-dot" aria-hidden="true" /> : null}
-        {fillMarket(l.showcase.onSale, { n: fmt(onSale) })}
-      </span>
-      {first ? <span>{fillMarket(items.length === 1 ? l.showcase.seenOne : l.showcase.seen, { n: fmt(items.length), day: formatDate(locale, first.slice(0, 10)) })}</span> : null}
-      {status?.lastPageAt ? (
-        <span className="text-pale-muted">
-          {l.showcase.lastRead} <ReadAgo iso={status.lastPageAt} locale={locale} utcLabel={l.status.utc} />
-        </span>
-      ) : null}
+  return at ? (
+    <div className="is-read">
+      <dt>{l.showcase.lastRead}</dt>
+      <dd>
+        <ReadAgo iso={at} locale={locale} utcLabel={l.status.utc} />
+      </dd>
     </div>
-  );
+  ) : null;
 }
 
 function Notes({ locale }: { locale: Locale }) {
@@ -127,7 +119,7 @@ function Notes({ locale }: { locale: Locale }) {
           {l.notes.title}
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-          {l.notes.points.map((p) => (
+          {[...l.notes.points, marketOfferLabels[locale].tick.note].map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ul>
@@ -200,8 +192,10 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
     kinds: demo ? l.board.demoKinds : l.board.kinds,
   };
   const h1 = demo ? l.demoH1 : l.h1;
+  const first = items.map((it) => it.first_seen).filter(Boolean).sort()[0];
   return (
-    <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${demo ? "py-12" : "py-6"}`}>
+    // a tutta larghezza come «In vendita» (13/12/2026, Pierluigi)
+    <div className="px-4 py-5 sm:px-6 2xl:px-10">
       <JsonLd
         data={[
           breadcrumbs([
@@ -216,16 +210,12 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
       <h1 className={demo ? "t-page" : "sr-only"}>{h1}</h1>
       {!board ? (
         <p className="felt-panel-mint mt-6 max-w-3xl p-6 text-pale">{l.status.unavailable}</p>
-      ) : items.length ? (
-        <ShowcaseStatus locale={locale} items={items} status={board.status} />
-      ) : (
+      ) : items.length ? null : (
         <StatusLine locale={locale} status={board.status} live={false} />
       )}
 
-      {summary ? <SalesStrip locale={locale} summary={summary} usdPerEur={latestFx(board!.fx)} link /> : null}
-
       {items.length ? (
-        <div className="mt-6">
+        <div className={demo ? "mt-6" : ""}>
           <Showcase
             items={entries}
             facets={facets}
@@ -240,7 +230,16 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             cardBase={href(locale, "/cards")}
             wide={demo}
             soldLabel={marketSalesLabels[locale].ticket}
-            soldHead={`${marketSalesLabels[locale].chart.sold}, ${marketAppLabels[locale].filters.periods["7d"]}`}
+            tick={marketOfferLabels[locale].tick}
+            onSaleLabel={marketOfferLabels[locale].strip.n}
+            allLabel={marketOfferLabels[locale].all}
+            summary={
+              <>
+                {summary ? <SummaryCells locale={locale} summary={summary} usdPerEur={latestFx(board!.fx)} /> : null}
+                <ReadCell locale={locale} at={board!.status?.lastPageAt} />
+              </>
+            }
+            seen={first ? fillMarket(items.length === 1 ? l.showcase.seenOne : l.showcase.seen, { n: new Intl.NumberFormat(locale).format(items.length), day: formatDate(locale, first.slice(0, 10)) }) : null}
             gradeLabels={{ title: marketGradeLabels[locale].title, grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
             alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />

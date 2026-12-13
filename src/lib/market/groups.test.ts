@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { PIECE_GROUPS, pieceGroupOf, type MarketKind } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { DEFAULT_FILTERS, activeFilterCount, boardFacets, filtersToQuery, groupEntries, matchesFilters, parseFilters, type MarketEntry } from "./filters.ts";
+import { DEFAULT_FILTERS, activeFilterCount, boardFacets, filtersToQuery, flatGroups, groupEntries, matchesFilters, parseFilters, type MarketEntry } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketGroupLabels } from "../marketGroupLabels.ts";
 
@@ -48,6 +48,9 @@ describe("gruppi nella vetrina", () => {
   });
 
   test("niente titoletti con un ordinamento scelto, un gruppo solo o la controfigura", () => {
+    // in righe: un elenco solo, i pezzi fuori vendita in fondo e il più caro per primo nel suo gruppo
+    const priced = [entry("x", { group: "sticker", price: 900 }), entry("y", { group: "prize", price: 10 }), entry("z", { group: "prize", price: null }), entry("w", { group: "prize", price: 50 })];
+    assert.equal(flatGroups(groupEntries(priced, DEFAULT_FILTERS)!, ["steam"]).map((e) => e.slug).join(""), "wyxz");
     assert.equal(groupEntries(list, { ...DEFAULT_FILTERS, sort: "price" }), null);
     assert.equal(groupEntries(list, { ...DEFAULT_FILTERS, move: "up" }), null);
     assert.equal(groupEntries([list[1], list[3]], DEFAULT_FILTERS), null);

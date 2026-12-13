@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "@/components/IntentLink";
-import { useMemo, useState } from "react";
-import { CARD_GROUPS, iconUrl, searchText, type MarketKind, type PieceGroup } from "@/lib/market/market";
+import { Fragment, useMemo, useState } from "react";
+import { CARD_GROUPS, iconUrl, searchText, tickOf, type MarketKind, type PieceGroup } from "@/lib/market/market";
 import {
   BASE_SET,
   BOARD_SORTS,
@@ -15,6 +15,7 @@ import {
   effectiveSort,
   entryListings,
   entryPrice,
+  flatGroups,
   groupEntries,
   type BoardFacets,
   type BoardFilters,
@@ -34,7 +35,8 @@ import { gradeName, ticketGrades } from "@/lib/market/grades";
 import { Change } from "./Change";
 import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
-import { ShowcaseTable } from "./ShowcaseTable";
+import { PriceTick, type TickLabels } from "./PriceTick";
+import { ShowcaseRows } from "./ShowcaseRows";
 import { useMarketView } from "./view";
 import "./market.css";
 
@@ -59,7 +61,8 @@ import "./market.css";
  * `groupEntries`), finché l'ordinamento è quello di partenza; senza filtri ogni gruppo mostra le prime due o tre file e il
  * tasto per vederlo tutto (i pezzi nascosti restano nell'HTML, il taglio è solo in market.css).
  *
- * Dal 13/12/2026 chi guarda può scegliere la tabella (view.tsx, ShowcaseTable.tsx): un pezzo per riga, stessi dati e filtri.
+ * Dal 13/12/2026 parte in righe fitte, nello stile di «In vendita» (ShowcaseRows.tsx): ricerca, tipi, riepilogo su una riga,
+ * elenco a tutta larghezza. Le schede descritte qui sopra restano con l'interruttore (view.tsx).
  */
 
 export type ShowcaseItem = MarketEntry;
@@ -70,7 +73,7 @@ type Unit = { key: string; items: MarketEntry[]; stack?: boolean };
 /** Una pila per famiglia e per gruppo: la Dorothy del torneo e la Dorothy Prestige III stanno sotto due titoletti diversi. */
 const stackKey = (it: MarketEntry) => `${it.group ?? ""}:${it.family}`;
 /** Quanti pezzi si vedono in un gruppo chiuso, per numero di colonne (gli stessi numeri di .mkt-group.is-cut in market.css). */
-const CUT = { base: 6, sm: 8, lg: 12, xl: 14 };
+const CUT = { base: 6, sm: 8, lg: 12, xl: 14, xxl: 16, max: 20 };
 
 /**
  * L'immagine del pezzo (o della pila: il primo davanti, il secondo dietro, storto), intera dentro lo scaffale. Per
@@ -123,9 +126,13 @@ export function Showcase({
   wide = false,
   alerts,
   soldLabel,
-  soldHead,
   gradeLabels,
   groupLabels,
+  tick,
+  onSaleLabel,
+  allLabel,
+  summary,
+  seen,
 }: {
   items: MarketEntry[];
   /** le scelte dei menu dei filtri, con i nomi già nella lingua della pagina */
@@ -148,19 +155,26 @@ export function Showcase({
   alerts?: { href: string; label: string; aria: string; demo: boolean };
   /** "{n} venduti in 7 giorni" sul cartellino (13/12/2026) */
   soldLabel: string;
-  /** intestazione dei venduti nella tabella */
-  soldHead: string;
   /** "Grado {g}" sul cartellino delle carte da collezione (13/12/2026) */
   gradeLabels: { title: string; grade: string; none: string };
   /** titoletti dei gruppi (13/12/2026) */
   groupLabels: MarketGroupLabels;
+  /** salito, sceso, invariato rispetto al controllo di prima */
+  tick: TickLabels;
+  /** "in vendita" e "Tutti", le parole di «In vendita» */
+  onSaleLabel: string;
+  allLabel: string;
+  /** le altre voci del riepilogo (vendite, ordini, ultima lettura), già disegnate dal server */
+  summary: React.ReactNode;
+  /** "140 pezzi visti dal…", in fondo */
+  seen: string | null;
 }) {
   const l = labels.showcase;
   const fl = labels.app.filters;
   const mounted = useMounted();
   const f = useBoardFilters();
   const currency = useMarketCurrency(locale);
-  const view = useMarketView("cards");
+  const view = useMarketView("table");
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [full, setFull] = useState<Set<PieceGroup>>(() => new Set());
   const [panel, setPanel] = useState(false);
@@ -259,7 +273,10 @@ export function Showcase({
                 {best === "shop" && cheapest.shop ? (
                   <ShopMoney cents={cheapest.shop.price} currency={cheapest.shop.currency} usdPerEur={usdPerEur} locale={locale} />
                 ) : (
-                  <MarketMoney cents={cheapest.price} usdPerEur={usdPerEur} locale={locale} />
+                  <>
+                    <MarketMoney cents={cheapest.price} usdPerEur={usdPerEur} locale={locale} />
+                    <PriceTick tick={tickOf(cheapest.price, cheapest.pricePrev)} labels={tick} />
+                  </>
                 )}
               </div>
             )}
@@ -373,7 +390,7 @@ export function Showcase({
       {shopNote ? <p className="mkt-note mb-4">{labels.app.source.shopEmpty}</p> : null}
 
       <div className="mkt-tools">
-        <label className="mkt-search">
+        <label className="mkt-search lg:mr-auto lg:max-w-md">
           <span className="sr-only">{l.search}</span>
           <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={l.searchPlaceholder} aria-label={l.search} />
         </label>
@@ -400,11 +417,22 @@ export function Showcase({
         <CurrencySwitch locale={locale} label={labels.currency.label} />
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={l.chipsLabel}>
+      <div className="mkt-jump mt-3">
+        <div role="group" aria-label={l.chipsLabel}>
         {chip(f.sale, fl.sale, () => set({ sale: !f.sale }))}
         {facets.legendary > 0 && facets.legendary < items.length ? chip(f.legendary, fl.legendary, () => set({ legendary: !f.legendary })) : null}
         {chip(f.move === "up", `▲ ${fl.up}`, () => set({ move: f.move === "up" ? null : "up" }))}
         {chip(f.move === "down", `▼ ${fl.down}`, () => set({ move: f.move === "down" ? null : "down" }))}
+        </div>
+        {facets.groups.length > 1 ? (
+        <div role="group" aria-label={groupLabels.jump}>
+          {chip(f.group === null, allLabel, () => set({ group: null }))}
+          {facets.groups.map((o) => {
+            const g = o.value as PieceGroup;
+            return <Fragment key={g}>{chip(f.group === g, groupLabels.names[g], () => set({ group: f.group === g ? null : g }))}</Fragment>;
+          })}
+        </div>
+        ) : null}
       </div>
 
       {panel ? (
@@ -461,23 +489,28 @@ export function Showcase({
         </div>
       ) : null}
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-pale">
-        <span className="font-display font-extrabold">{shown.length === 1 ? fl.resultsOne : fillMarket(fl.results, { n: fmt(shown.length) })}</span>
-        {active > 0 ? (
-          <button
-            type="button"
-            className="link-mint"
-            onClick={() => setBoardFilters({ ...f, q: "", card: null, legendary: false, rarity: null, type: null, saga: null, set: null, tier: null, group: null, kind: null, sale: false, min: null, max: null, cur: null, move: null })}
-          >
-            {fl.reset}
-          </button>
-        ) : null}
-        {mounted ? (
-          <button type="button" className="link-mint" onClick={copyLink} aria-live="polite">
-            {copied ? fl.copied : fl.share}
-          </button>
-        ) : null}
-      </div>
+      {/* una riga sola, come in «In vendita»: l'elenco comincia subito */}
+      <dl className="mkt-sum mt-4">
+        <div>
+          {/* "{n} pezzi" senza il numero, che sta nella sua casella; in russo è "Предметов: {n}" */}
+          <dt>{(shown.length === 1 ? fl.resultsOne : fl.results).replace(/\{n\}|1|:/g, "").trim()}</dt>
+          <dd>{fmt(shown.length)}</dd>
+        </div>
+        <div>
+          <dt>{onSaleLabel}</dt>
+          <dd>{fmt(shown.filter(onSale).length)}</dd>
+        </div>
+        {summary}
+      </dl>
+      {active > 0 ? (
+        <button
+          type="button"
+          className="btn btn-ghost mt-3 px-3 py-1 text-xs"
+          onClick={() => setBoardFilters({ ...f, q: "", card: null, legendary: false, rarity: null, type: null, saga: null, set: null, tier: null, group: null, kind: null, sale: false, min: null, max: null, cur: null, move: null })}
+        >
+          {fl.reset}
+        </button>
+      ) : null}
 
       {shown.length === 0 ? (
         <div className="card-night mt-6 p-5 text-pale">
@@ -493,18 +526,9 @@ export function Showcase({
           )}
         </div>
       ) : view === "table" ? (
-        <ShowcaseTable items={shown} f={f} set={set} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} gradeLabels={gradeLabels} soldHead={soldHead} />
+        <ShowcaseRows items={groups ? flatGroups(groups, used) : shown} period={f.period} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} soldLabel={soldLabel} tick={tick} />
       ) : (
         <>
-          {groups && active === 0 ? (
-            <nav className="mkt-jump mt-4" aria-label={groupLabels.jump}>
-              {groups.map((g) => (
-                <a key={g.id} href={`#mkt-${g.id}`} className="btn btn-choice px-3 py-1 text-xs">
-                  {groupLabels.names[g.id]}
-                </a>
-              ))}
-            </nav>
-          ) : null}
           {sections.map(({ id, n, opened, units }) => {
             if (id === null) {
               return (
@@ -515,7 +539,7 @@ export function Showcase({
             }
             const canCut = active === 0 && !opened && units.length > CUT.base;
             const cut = canCut && !full.has(id);
-            const fits = units.length <= CUT.sm ? "fits-sm" : units.length <= CUT.lg ? "fits-lg" : units.length <= CUT.xl ? "fits-xl" : "";
+            const fits = units.length <= CUT.sm ? "fits-sm" : units.length <= CUT.lg ? "fits-lg" : units.length <= CUT.xl ? "fits-xl" : units.length <= CUT.xxl ? "fits-2xl" : units.length <= CUT.max ? "fits-max" : "";
             return (
               <section key={id} id={`mkt-${id}`} aria-labelledby={`mkt-${id}-title`} className={`mkt-group ${cut ? "is-cut" : ""}`}>
                 <div className="mkt-group-head">
@@ -563,6 +587,12 @@ export function Showcase({
       <div className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2">
         <span className="pen-note is-quiet">{l.penNote}</span>
         <span className="text-sm text-pale-muted">{l.footText}</span>
+        {seen ? <span className="text-sm text-pale-muted">{seen}</span> : null}
+        {mounted ? (
+          <button type="button" className="link-mint text-sm" onClick={copyLink} aria-live="polite">
+            {copied ? fl.copied : fl.share}
+          </button>
+        ) : null}
       </div>
     </div>
   );

@@ -99,7 +99,7 @@ test("l'header usa la tendina al posto del link del logo; nella tendina solo i l
   assert.match(analytics, /site_switch: \["site"\],/);
 });
 
-test("la voce Market porta a OmniMeta Shop e il Market tracker sta nel sottomenu", () => {
+test("la voce Market porta a OmniMeta Shop e il MarketAnalytics sta nel sottomenu", () => {
   const header = fs.readFileSync("src/components/Header.tsx", "utf8");
   assert.match(header, /label: dict\.nav\.market,\s+path: "\/shop",\s+external: SHOP_HOME_URL,/);
   assert.match(header, /\{ label: dict\.nav\.marketTracker, path: "\/market", mobile: true,/);

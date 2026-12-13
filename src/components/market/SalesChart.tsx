@@ -24,7 +24,7 @@ export function SalesChart({
   locale,
   labels,
   ranges,
-  title,
+  id,
   first = "7d",
 }: {
   hours: SalesPoint[];
@@ -35,7 +35,8 @@ export function SalesChart({
   locale: string;
   labels: MarketSalesLabels["chart"];
   ranges: Record<MarketRange, string>;
-  title: React.ReactNode;
+  /** nella pagina Vendite: titolo con questa ancora e niente cornice; senza, il riquadro della scheda di un pezzo */
+  id?: string;
   first?: MarketRange;
 }) {
   const currency = useMarketCurrency(locale);
@@ -94,9 +95,15 @@ export function SalesChart({
   };
 
   return (
-    <div className="card-night p-3 sm:p-5">
+    <div className={id ? "" : "card-night p-3 sm:p-5"}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {title}
+        {id ? (
+          <h2 id={id} className="t-item">
+            {labels.title}
+          </h2>
+        ) : (
+          <h3 className="t-item">{labels.title}</h3>
+        )}
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <div role="group" aria-label={labels.metric} className="flex gap-1.5">
             {(["value", "pieces"] as const).map((m) => (

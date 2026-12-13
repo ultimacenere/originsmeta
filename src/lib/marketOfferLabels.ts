@@ -28,6 +28,8 @@ const en = {
   none: "No listing matches these filters.",
   reset: "Clear the filters",
   soon: "The listings are not available right now.",
+  /** il segno accanto al prezzo: rispetto al controllo di prima */
+  tick: { up: "going up", down: "going down", same: "unchanged", note: "The sign next to a price compares the lowest price of the item with the previous check, about 10 minutes earlier: green arrow up, red arrow down, grey = when nothing changed." },
   notes: [
     "The lowest price of every item is checked every 10 minutes. Cards are then read one listing at a time, with their grade, starting from the ones that changed: the more expensive listings can be a few hours old. A listing that just appeared has no grade until we read it.",
     "Steam does not say when a listing was posted: “found” is the first time we saw it. Emotes, card backs and other items have no grade and are grouped by price.",
@@ -61,6 +63,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "Nessuna offerta con questi filtri.",
     reset: "Azzera i filtri",
     soon: "In questo momento le offerte non sono disponibili.",
+    tick: { up: "in salita", down: "in discesa", same: "invariato", note: "Il segno accanto al prezzo confronta il prezzo più basso del pezzo con il controllo di prima, circa 10 minuti fa: freccia verde se sale, rossa se scende, = grigio se è rimasto uguale." },
     notes: [
       "Il prezzo più basso di ogni pezzo si controlla ogni 10 minuti. Le carte si leggono poi un'offerta alla volta, con il loro grado, a partire da quelle cambiate: le offerte più care possono essere vecchie di qualche ora. Un'offerta appena comparsa resta senza grado finché non la leggiamo.",
       "Steam non dice quando un'offerta è stata messa: «trovata» è la prima volta che l'abbiamo vista. Emote, dorsi e altri oggetti non hanno grado e sono raggruppati per prezzo.",
@@ -89,6 +92,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "Ninguna oferta con estos filtros.",
     reset: "Quitar los filtros",
     soon: "En este momento las ofertas no están disponibles.",
+    tick: { up: "sube", down: "baja", same: "sin cambios", note: "El signo junto al precio compara el precio más bajo del objeto con la comprobación anterior, unos 10 minutos antes: flecha verde si sube, roja si baja, = gris si sigue igual." },
     notes: [
       "El precio más bajo de cada pieza se comprueba cada 10 minutos. Las cartas se leen después oferta por oferta, con su grado, empezando por las que han cambiado: las ofertas más caras pueden tener unas horas. Una oferta recién aparecida no tiene grado hasta que la leemos.",
       "Steam no dice cuándo se publicó una oferta: «encontrada» es la primera vez que la vimos. Los emotes, los dorsos y otros objetos no tienen grado y se agrupan por precio.",
@@ -117,6 +121,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "Aucune offre avec ces filtres.",
     reset: "Effacer les filtres",
     soon: "Les offres ne sont pas disponibles pour le moment.",
+    tick: { up: "en hausse", down: "en baisse", same: "inchangé", note: "Le signe à côté du prix compare le prix le plus bas de l'objet avec la vérification précédente, environ 10 minutes plus tôt : flèche verte s'il monte, rouge s'il baisse, = gris s'il n'a pas changé." },
     notes: [
       "Le prix le plus bas de chaque objet est vérifié toutes les 10 minutes. Les cartes sont ensuite lues offre par offre, avec leur grade, en commençant par celles qui ont changé : les offres les plus chères peuvent dater de quelques heures. Une offre qui vient d'apparaître reste sans grade tant que nous ne l'avons pas lue.",
       "Steam ne dit pas quand une offre a été publiée : « trouvée » est la première fois que nous l'avons vue. Les emotes, les dos et les autres objets n'ont pas de grade et sont regroupés par prix.",
@@ -145,6 +150,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "Nenhuma oferta com estes filtros.",
     reset: "Limpar os filtros",
     soon: "As ofertas não estão disponíveis no momento.",
+    tick: { up: "em alta", down: "em queda", same: "sem mudança", note: "O sinal ao lado do preço compara o menor preço do item com a verificação anterior, cerca de 10 minutos antes: seta verde se sobe, vermelha se cai, = cinza se continua igual." },
     notes: [
       "O preço mais baixo de cada item é verificado a cada 10 minutos. Depois as cartas são lidas oferta por oferta, com a sua nota, começando pelas que mudaram: as ofertas mais caras podem ter algumas horas. Uma oferta que acabou de aparecer fica sem nota até a lermos.",
       "A Steam não diz quando uma oferta foi publicada: “encontrada” é a primeira vez que a vimos. Emotes, versos e outros itens não têm nota e ficam agrupados por preço.",
@@ -173,6 +179,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "Kein Angebot mit diesen Filtern.",
     reset: "Filter zurücksetzen",
     soon: "Die Angebote sind gerade nicht verfügbar.",
+    tick: { up: "gestiegen", down: "gefallen", same: "unverändert", note: "Das Zeichen neben dem Preis vergleicht den niedrigsten Preis des Gegenstands mit der vorherigen Prüfung, etwa 10 Minuten früher: grüner Pfeil nach oben, roter Pfeil nach unten, graues = bei gleichem Preis." },
     notes: [
       "Der niedrigste Preis jedes Gegenstands wird alle 10 Minuten geprüft. Karten lesen wir danach Angebot für Angebot mit ihrer Note, zuerst die geänderten: Teurere Angebote können ein paar Stunden alt sein. Ein gerade erschienenes Angebot hat noch keine Note, bis wir es gelesen haben.",
       "Steam sagt nicht, wann ein Angebot eingestellt wurde: „Gefunden“ ist der Zeitpunkt, zu dem wir es zum ersten Mal gesehen haben. Emotes, Kartenrücken und andere Gegenstände haben keine Note und sind nach Preis zusammengefasst.",
@@ -201,6 +208,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "С такими фильтрами предложений нет.",
     reset: "Сбросить фильтры",
     soon: "Сейчас предложения недоступны.",
+    tick: { up: "растёт", down: "падает", same: "без изменений", note: "Знак рядом с ценой сравнивает самую низкую цену предмета с предыдущей проверкой, примерно 10 минут назад: зелёная стрелка — выросла, красная — упала, серый знак = — не изменилась." },
     notes: [
       "Самую низкую цену каждого предмета мы проверяем каждые 10 минут. Затем читаем карты по одному предложению, с грейдом, начиная с изменившихся: более дорогие предложения могли быть прочитаны несколько часов назад. У только что появившегося предложения грейд виден после того, как мы его прочитаем.",
       "Steam не сообщает, когда выставлено предложение: «найдено» — это когда мы увидели его впервые. У эмоций, рубашек и других предметов нет грейда, они сгруппированы по цене.",
@@ -229,6 +237,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     none: "没有符合筛选条件的挂单。",
     reset: "清除筛选",
     soon: "目前无法显示在售挂单。",
+    tick: { up: "上涨", down: "下跌", same: "不变", note: "价格旁的符号把该物品的最低价与上一次检查（约 10 分钟前）相比：绿色箭头表示上涨，红色箭头表示下跌，灰色 = 表示没有变化。" },
     notes: [
       "每个物品的最低价每 10 分钟检查一次。卡牌随后会逐个挂单读取并附上评级，优先读取有变化的卡牌，因此较贵的挂单可能是几小时前的数据。刚出现的挂单在读取之前不显示评级。",
       "Steam 不显示挂单的发布时间：“发现”指我们第一次看到它的时间。表情、卡背和其他物品没有评级，按价格合并显示。",

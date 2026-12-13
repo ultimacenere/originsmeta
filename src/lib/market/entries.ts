@@ -81,6 +81,7 @@ export function marketEntries(items: readonly BoardItem[], source: MarketSourceI
       price24h: it.price_24h,
       price7d: it.price_7d,
       price30d: it.price_30d,
+      pricePrev: it.price_prev,
       firstSeen: it.first_seen,
       lastSeen: it.last_seen,
       haystack: searchText([title, it.name, ...tags, it.variant ?? "", it.item_type, rarity ?? "", sagaName ?? ""].join(" ")),

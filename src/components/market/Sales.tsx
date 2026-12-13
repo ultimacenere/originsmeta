@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
-import { fxFor, iconUrl } from "@/lib/market/market";
+import { CARD_GROUPS, PIECE_GROUPS, fxFor, iconUrl, searchText, tickOf } from "@/lib/market/market";
 import { loadMarketBoard } from "@/lib/market/queries";
 import { attachSales, marketSummary, soldSince, type BookSide, type MarketSummary } from "@/lib/market/sales";
 import { loadDepthBoard, loadSalesOverview, type ItemSales } from "@/lib/market/salesQueries";
-import type { MarketEntry } from "@/lib/market/filters";
+import { BASE_SET, type MarketEntry } from "@/lib/market/filters";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
+import { marketGroupLabels } from "@/lib/marketGroupLabels";
+import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { PageNotes } from "@/components/PageNotes";
-import { CurrencySwitch, MarketMoney } from "./currency";
+import { MarketMoney } from "./currency";
+import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
 import { SalesChart } from "./SalesChart";
-import { RowThumb, ViewArea } from "./view";
+import { SalesList, type SalePiece, type SaleRow } from "./SalesList";
 
 /**
  * Vendite e ordini di acquisto del Mercato (13/12/2026, Pierluigi: "parti con vendite e ordini di acquisto"): il riepilogo
@@ -31,52 +35,29 @@ const int = (n: number, locale: Locale) => new Intl.NumberFormat(locale).format(
 /** L'ora in cui la pagina è stata scritta (ISR): gli intervalli del grafico si contano da qui, uguali nel server e nel browser. */
 const pageNow = () => Date.now();
 
-/** Quattro numeri in fila: venduti e spesi in 24 ore, valore in vendita, valore degli ordini di acquisto. */
-export function SalesStrip({ locale, summary, usdPerEur, link = false }: { locale: Locale; summary: MarketSummary; usdPerEur: number | null; link?: boolean }) {
+/** Le quattro voci del riepilogo del mercato (dentro un `.mkt-sum`): venduti e spesi in 24 ore, valore in vendita, ordini di acquisto. */
+export function SummaryCells({ locale, summary, usdPerEur }: { locale: Locale; summary: MarketSummary; usdPerEur: number | null }) {
   const s = marketSalesLabels[locale].strip;
   const money = (cents: number) => <MarketMoney cents={cents} usdPerEur={usdPerEur} locale={locale} />;
-  const cells: [React.ReactNode, string][] = [
-    [int(summary.sold24, locale), s.sold24],
-    [money(summary.value24), s.value24],
-    [money(summary.sellValue), fillMarket(s.offers, { n: int(summary.listings, locale) })],
-    [money(summary.buyValue), fillMarket(s.orders, { n: int(summary.wanted, locale) })],
-  ];
   return (
-    <section aria-label={s.label} className="mt-6">
-      <dl className="mkt-strip">
-        {cells.map(([value, label]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      {link ? (
-        <Link href={href(locale, "/market/sales")} className="link-mint mt-3 inline-block text-sm">
-          {s.all}
-        </Link>
-      ) : null}
-    </section>
-  );
-}
-
-function Thumb({ entry }: { entry: MarketEntry | undefined }) {
-  const src = entry ? (entry.art ?? (entry.icon ? iconUrl(entry.icon, 200) : entry.fallback)) : null;
-  return <RowThumb src={src} />;
-}
-
-function SaleName({ entry, hash, locale }: { entry: MarketEntry | undefined; hash: string; locale: Locale }) {
-  return (
-    <span className="min-w-0 flex-1">
-      {entry ? (
-        <Link href={href(locale, `/market/${entry.slug}`)} prefetch={false} className="mkt-name hover:underline">
-          {entry.title}
-        </Link>
-      ) : (
-        <span className="mkt-name">{hash}</span>
-      )}
-      {entry?.tags.length ? <span className="block text-xs text-pale-muted">{entry.tags.join(" · ")}</span> : null}
-    </span>
+    <>
+      <div>
+        <dt>{s.sold24}</dt>
+        <dd>{int(summary.sold24, locale)}</dd>
+      </div>
+      <div>
+        <dt>{s.value24}</dt>
+        <dd>{money(summary.value24)}</dd>
+      </div>
+      <div>
+        <dt>{fillMarket(s.offers, { n: int(summary.listings, locale) })}</dt>
+        <dd>{money(summary.sellValue)}</dd>
+      </div>
+      <div>
+        <dt>{fillMarket(s.orders, { n: int(summary.wanted, locale) })}</dt>
+        <dd>{money(summary.buyValue)}</dd>
+      </div>
+    </>
   );
 }
 
@@ -103,8 +84,27 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
     .slice(0, 10);
   // totali e grafico solo a giro completo: con metà dei pezzi letti direbbero meno del vero
   const ready = summary && overview?.latest.length ? { summary, overview } : null;
+  const groups = marketGroupLabels[locale].names;
+  const tick = marketOfferLabels[locale].tick;
+  const image = (e: MarketEntry) => e.art ?? (e.icon ? iconUrl(e.icon, 200) : e.fallback);
+  const tags = (e: MarketEntry) => e.tags.map((t) => t.replace(BASE_SET, ""));
+  // i pezzi una volta sola, le vendite come righe corte che li indicano
+  const pieces: SalePiece[] = [];
+  const index = new Map<string, number>();
+  const rows: SaleRow[] = (ready?.overview.latest ?? []).map((s) => {
+    if (!index.has(s.hash)) {
+      const e = byHash.get(s.hash);
+      const group = e?.group ?? "other";
+      index.set(s.hash, pieces.length);
+      pieces.push({ slug: e?.slug ?? null, title: e?.title ?? s.hash, tags: e ? tags(e) : [], type: CARD_GROUPS.includes(group) ? "cards" : group, image: e ? image(e) : null, haystack: e?.haystack ?? searchText(s.hash) });
+    }
+    return [index.get(s.hash)!, s.price, s.n, Math.round(s.t / 1000), fxFor(dayOf(s.t), fxMap, usdPerEur)];
+  });
+  const present = new Set(pieces.map((p) => p.type));
+  const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    // a tutta larghezza come «In vendita» (13/12/2026, Pierluigi)
+    <div className="px-4 py-5 sm:px-6 2xl:px-10">
       <JsonLd
         data={[
           breadcrumbs([
@@ -117,78 +117,50 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
       {/* al suo posto si vede il listino */}
       <h1 className="sr-only">{L.h1}</h1>
       {ready ? (
-        <div className="flex justify-end">
-          <CurrencySwitch locale={locale} label={l.currency.label} />
-        </div>
-      ) : null}
-      {ready ? (
-        <>
-          <SalesStrip locale={locale} summary={ready.summary} usdPerEur={usdPerEur} />
-          <section aria-labelledby="sales-chart" className="mt-8">
-            <SalesChart
-              hours={ready.overview.hours}
-              days={ready.overview.days}
-              fx={fx}
-              usdPerEur={usdPerEur}
-              now={pageNow()}
-              locale={locale}
-              labels={L.chart}
-              ranges={l.item.ranges}
-              title={
-                <h2 id="sales-chart" className="t-section">
-                  {L.chart.title}
+        <SalesList
+          pieces={pieces}
+          rows={rows}
+          types={types}
+          locale={locale}
+          base={href(locale, "/market")}
+          title={L.latest.title}
+          piecesLabel={L.latest.pieces}
+          labels={marketOfferLabels[locale]}
+          currencyLabel={l.currency.label}
+          utcLabel={l.status.utc}
+          summary={<SummaryCells locale={locale} summary={ready.summary} usdPerEur={usdPerEur} />}
+          aside={
+            <>
+              <section aria-labelledby="sales-chart" className="min-w-0">
+                <SalesChart hours={ready.overview.hours} days={ready.overview.days} fx={fx} usdPerEur={usdPerEur} now={pageNow()} locale={locale} labels={L.chart} ranges={l.item.ranges} id="sales-chart" />
+              </section>
+              <section aria-labelledby="sales-top" className="min-w-0">
+                <h2 id="sales-top" className="t-item">
+                  {L.top.title}
                 </h2>
-              }
-            />
-          </section>
-          <ViewArea start="table" className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
-            <section aria-labelledby="sales-latest" className="min-w-0">
-              <h2 id="sales-latest" className="t-section">
-                {L.latest.title}
-              </h2>
-              <ul className="mkt-sales-list mt-3">
-                {ready.overview.latest.slice(0, 30).map((s) => (
-                  <li key={`${s.hash}-${s.t}`}>
-                    <Thumb entry={byHash.get(s.hash)} />
-                    <span className="mkt-row">
-                      <SaleName entry={byHash.get(s.hash)} hash={s.hash} locale={locale} />
-                      <span className="mkt-row-end">
-                        <span className="block font-mono font-extrabold text-chalk">
-                          <MarketMoney cents={s.price} usdPerEur={fxFor(dayOf(s.t), fxMap, usdPerEur)} locale={locale} />
+                <ol className="mkt-offers is-table mt-2">
+                  {top.map((e) => (
+                    <li key={e.slug}>
+                      <span className="mkt-thumb">{image(e) ? <Image src={image(e)!} alt="" fill sizes="44px" /> : null}</span>
+                      <span className="mkt-row">
+                        <span className="min-w-0 flex-1">
+                          <Link href={href(locale, `/market/${e.slug}`)} prefetch={false} className="mkt-name hover:underline">
+                            {e.title}
+                          </Link>
+                          <span className="block truncate text-xs text-pale-muted">{[...tags(e), fillMarket(L.top.row, { n: int(e.sold7d ?? 0, locale) })].join(" · ")}</span>
                         </span>
-                        <span className="block text-xs text-pale-muted">
-                          {s.n > 1 ? `${fillMarket(L.latest.pieces, { n: int(s.n, locale) })} · ` : null}
-                          <ReadAgo iso={new Date(s.t).toISOString()} locale={locale} utcLabel={l.status.utc} plain />
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby="sales-top" className="min-w-0">
-              <h2 id="sales-top" className="t-section">
-                {L.top.title}
-              </h2>
-              <ol className="mkt-sales-list mt-3">
-                {top.map((e) => (
-                  <li key={e.slug}>
-                    <Thumb entry={e} />
-                    <span className="mkt-row">
-                      <SaleName entry={e} hash={e.hash} locale={locale} />
-                      <span className="mkt-row-end">
-                        <span className="block font-mono font-extrabold text-chalk">{fillMarket(L.top.row, { n: int(e.sold7d ?? 0, locale) })}</span>
-                        <span className="block text-xs text-pale-muted">
+                        <span className="mkt-offer-price">
                           <MarketMoney cents={e.price} usdPerEur={usdPerEur} locale={locale} empty={l.board.noOffers} />
+                          <PriceTick tick={tickOf(e.price, e.pricePrev)} labels={tick} />
                         </span>
                       </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </ViewArea>
-        </>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </>
+          }
+        />
       ) : (
         <p className="mt-4 max-w-3xl text-pale">{L.soon}</p>
       )}
@@ -198,7 +170,7 @@ export async function MarketSalesPage({ locale }: { locale: Locale }) {
             {l.notes.title}
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-            {[...L.notes, l.notes.points[1]].map((p) => (
+            {[...L.notes, tick.note, l.notes.points[1]].map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
@@ -283,7 +255,7 @@ export function ItemSalesSection({ locale, sales, fx, now }: { locale: Locale; s
             </div>
           </dl>
           <div className="mt-5">
-            <SalesChart hours={sales.hours} days={sales.days} fx={fx} usdPerEur={usdPerEur} now={now} locale={locale} labels={L.chart} ranges={l.item.ranges} first="30d" title={<h3 className="t-item">{L.chart.title}</h3>} />
+            <SalesChart hours={sales.hours} days={sales.days} fx={fx} usdPerEur={usdPerEur} now={now} locale={locale} labels={L.chart} ranges={l.item.ranges} first="30d" />
           </div>
         </>
       ) : sales.salesAt ? (

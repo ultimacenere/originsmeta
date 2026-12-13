@@ -71,8 +71,3 @@ export function RowThumb({ src }: { src: string | null }) {
   const cards = useMarketView("table") === "cards";
   return <span className="mkt-thumb">{src ? <Image src={src} alt="" fill sizes={cards ? "(min-width: 640px) 180px, 45vw" : "44px"} /> : null}</span>;
 }
-
-/** Attorno a un elenco disegnato dal server: in schede o in righe cambia solo la classe (market.css, `.mkt-view`). */
-export function ViewArea({ start, className = "", children }: { start: MarketView; className?: string; children: React.ReactNode }) {
-  return <div className={`mkt-view is-${useMarketView(start)} ${className}`}>{children}</div>;
-}

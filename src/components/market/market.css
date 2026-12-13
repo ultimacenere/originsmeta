@@ -89,6 +89,15 @@
   .mkt-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .mkt-grid.is-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+/* tabellone a tutta larghezza (13/12/2026): le carte restano piccole anche sugli schermi grandi */
+@media (min-width: 1536px) {
+  .mkt-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .mkt-grid.is-wide { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 1920px) {
+  .mkt-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mkt-grid.is-wide { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
 /* gruppi per tipo (13/12/2026): un gruppo chiuso mostra tre file sul telefono e due da 640 px (gli stessi numeri di CUT in
    Showcase.tsx); il tasto sparisce dove il gruppo ci sta già tutto */
 .mkt-jump {
@@ -97,7 +106,10 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-.mkt-jump > * { flex: none; }
+.mkt-jump > *,
+.mkt-jump button { flex: none; }
+/* due gruppi di filtri nella stessa fila */
+.mkt-jump > [role="group"] { display: contents; }
 .mkt-group {
   margin-top: 2.75rem;
   scroll-margin-top: 6rem;
@@ -125,8 +137,20 @@
   .mkt-group.is-cut .mkt-cell:nth-child(n + 13) { display: none; }
 }
 @media (min-width: 1280px) {
-  .mkt-group.is-cut .mkt-cell:nth-child(n + 15) { display: none; }
   .mkt-more.fits-xl { display: none; }
+}
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 15) { display: none; }
+}
+@media (min-width: 1536px) {
+  .mkt-more.fits-2xl { display: none; }
+}
+@media (min-width: 1536px) and (max-width: 1919.98px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 17) { display: none; }
+}
+@media (min-width: 1920px) {
+  .mkt-group.is-cut .mkt-cell:nth-child(n + 21) { display: none; }
+  .mkt-more.fits-max { display: none; }
 }
 /* una cella della griglia: la scheda del pezzo e, sotto, il link allo Shop (fuori dalla scheda: niente link nel link) */
 .mkt-cell {
@@ -624,18 +648,6 @@ a.mkt-twin:focus-visible {
   max-width: 100%;
   touch-action: pan-y;
 }
-.mkt-sales-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.mkt-sales-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--color-felt-line);
-}
 .mkt-thumb {
   position: relative;
   flex: none;
@@ -681,7 +693,7 @@ a.mkt-twin:focus-visible {
 .mkt-sum {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1.75rem;
+  gap: 0.2rem 1.4rem;
   margin-bottom: 0;
   padding: 0.55rem 0;
   border-block: 2px solid var(--color-felt-line);
@@ -777,13 +789,14 @@ a.mkt-twin:focus-visible {
     align-items: center;
     gap: 0.85rem;
   }
-  .mkt-offers.is-table .mkt-offer-price { min-width: 4.6rem; justify-content: flex-end; }
+  .mkt-offers.is-table .mkt-offer-price { min-width: 5.6rem; justify-content: flex-end; }
 }
 .mkt-offer-price {
   display: inline-flex;
   align-items: center;
   min-height: 1.9rem;
-  color: var(--color-mint);
+  /* bianco: il colore lo porta il segno accanto (13/12/2026, Pierluigi: "così tutti verdi son poco chiari") */
+  color: var(--color-chalk);
   font-weight: 800;
   font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
@@ -806,15 +819,13 @@ a.mkt-twin:focus-visible {
   flex: none;
   text-align: right;
 }
-.mkt-view.is-cards:is(ul),
-.mkt-view.is-cards .mkt-sales-list {
+.mkt-view.is-cards:is(ul) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem 0.85rem;
 }
 @media (min-width: 640px) {
   .mkt-view.is-cards:is(ul) { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.6rem 1rem; }
-  .mkt-view.is-cards .mkt-sales-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .mkt-view.is-cards li {
   display: flex;
@@ -842,43 +853,41 @@ a.mkt-twin:focus-visible {
 .mkt-view.is-cards .mkt-row-end { text-align: left; }
 .mkt-view.is-cards .mkt-offer-end { align-items: flex-start; }
 .mkt-view.is-cards .mkt-offer-price { font-size: 1.25rem; }
-/* la vetrina in tabella */
-.mkt-table {
-  width: 100%;
-  border-collapse: collapse;
-  color: var(--color-chalk);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
+/* tabellone: pezzi non in vendita spenti, come nelle schede */
+.mkt-offers .is-off .mkt-thumb { filter: grayscale(0.7) brightness(0.6); }
+.mkt-offers .is-off .mkt-name { color: var(--color-chalk-muted); }
+/* vendite: elenco a sinistra, grafico e più venduti a destra; sotto i 1280 px grafico, elenco, più venduti */
+.mkt-sales-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-top: 1.1rem;
 }
-.mkt-table th,
-.mkt-table td {
-  padding: 0.4rem 0.9rem 0.4rem 0;
-  border-bottom: 1px solid var(--color-felt-line);
-  text-align: left;
-  vertical-align: middle;
+@media (max-width: 1279.98px) {
+  .mkt-sales-aside { display: contents; }
+  .mkt-sales-aside > :first-child { order: -1; }
 }
-.mkt-table th:last-child,
-.mkt-table td:last-child { padding-right: 0; }
-.mkt-table .is-num { text-align: right; }
-.mkt-table thead th {
-  color: var(--color-pale-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+@media (min-width: 1280px) {
+  .mkt-sales-body { grid-template-columns: minmax(0, 1fr) 26rem; gap: 2.25rem; }
+  .mkt-sales-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2rem;
+  }
 }
-.mkt-table thead button {
-  min-height: 2rem;
-  text-align: inherit;
-  cursor: pointer;
+/* il segno accanto al prezzo: posto fisso, così i prezzi restano in colonna */
+.mkt-tick {
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  margin-left: 0.3em;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--color-chalk-muted);
 }
-.mkt-table thead button:hover,
-.mkt-table thead th[aria-sort] { color: var(--color-sky); }
-.mkt-table-price {
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: var(--color-mint);
-}
-.mkt-table .is-off td { color: var(--color-chalk-muted); }
-.mkt-table .is-off .mkt-thumb { filter: grayscale(0.7) brightness(0.6); }
+.mkt-tick.is-up { color: var(--color-good); }
+.mkt-tick.is-down { color: var(--color-bad); }
 
 /* ---------- prezzi per grado (13/12/2026) ---------- */
 .mkt-grades {
@@ -929,7 +938,23 @@ a.mkt-twin:focus-visible {
 }
 
 /* ---------- listino sotto la barra del Mercato, al posto dei titoli (13/12/2026, MarketTape.tsx) ---------- */
-.mkt-tape { border-top: 0; }
+/* nero da listino di borsa, staccato di 5 px dalla barra di sopra (13/12/2026, Pierluigi) */
+.mkt-tape {
+  margin-top: 5px;
+  border-color: #2b2b2b;
+  border-width: 1px 0;
+  background: #000;
+}
+.mkt-tape .ticker-arrow {
+  border-color: #4a4a4a;
+  background: #000;
+  color: #e6e6e6;
+}
+.mkt-tape .ticker-arrow:hover { background: #1f1f1f; }
+.mkt-tape .ticker-spacer {
+  border-color: #4a4a4a;
+  color: #a8a8a8;
+}
 .mkt-tape .ticker-track {
   gap: 0;
   padding-block: 0.35rem;

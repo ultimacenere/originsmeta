@@ -134,6 +134,8 @@ export type MarketEntry = {
   price24h: number | null;
   price7d: number | null;
   price30d: number | null;
+  /** prezzo più basso al controllo di prima (`tickOf`) */
+  pricePrev?: number | null;
   firstSeen: string;
   lastSeen: string;
   haystack: string;
@@ -390,6 +392,12 @@ export function groupEntries(shown: readonly MarketEntry[], f: Pick<BoardFilters
   if (effectiveSort(f) !== "sale" || shown.some((e) => e.group === null)) return null;
   const out = PIECE_GROUPS.map((id) => ({ id, items: shown.filter((e) => e.group === id) })).filter((g) => g.items.length);
   return out.length > 1 ? out : null;
+}
+
+/** Gli stessi gruppi in un elenco solo, per le righe: prima i pezzi in vendita, gruppo per gruppo, dal più caro. */
+export function flatGroups(groups: readonly { items: readonly MarketEntry[] }[], sources: readonly PriceSourceId[]): MarketEntry[] {
+  const all = groups.flatMap((g) => [...g.items].sort((a, b) => (entryPrice(b, sources) ?? -1) - (entryPrice(a, sources) ?? -1)));
+  return [...all.filter((e) => entryPrice(e, sources) !== null), ...all.filter((e) => entryPrice(e, sources) === null)];
 }
 
 export type FacetOption = { value: string; label: string; n: number };

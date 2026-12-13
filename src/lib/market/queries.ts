@@ -86,6 +86,20 @@ export async function loadMarketReadAt(source: MarketSourceId): Promise<string |
   return (await readStatus(source))?.lastPageAt ?? null;
 }
 
+/** Il prezzo più basso di ogni pezzo al controllo di prima; vuoto finché il database non ha la colonna (blocco PREZZO DEL CONTROLLO PRECEDENTE). */
+async function readPrev(source: MarketSourceId): Promise<Map<string, number>> {
+  const db = supabasePublic();
+  const out = new Map<string, number>();
+  if (!db) return out;
+  for (let from = 0; ; from += PAGE) {
+    const res = await db.from("market_items").select("hash_name, price_prev").eq("source", source).not("price_prev", "is", null).order("hash_name").range(from, from + PAGE - 1);
+    if (res.error?.code === "42703") return out;
+    const rows = check(res) ?? [];
+    for (const r of rows) if (r.price_prev !== null) out.set(r.hash_name, r.price_prev);
+    if (rows.length < PAGE) return out;
+  }
+}
+
 async function readFx(): Promise<{ day: string; usdPerEur: number }[]> {
   const db = supabasePublic();
   if (!db) return [];
@@ -114,8 +128,8 @@ export const loadMarketBoard = cache(async (source: MarketSourceId): Promise<Mar
       rows.push(...(page ?? []));
       if (!page || page.length < PAGE) break;
     }
-    const [status, fxs] = await Promise.all([readStatus(source), readFx()]);
-    return { status, items: boardRows(rows), fx: fxs };
+    const [status, fxs, prev] = await Promise.all([readStatus(source), readFx(), readPrev(source)]);
+    return { status, items: boardRows(rows).map((i) => ({ ...i, price_prev: prev.get(i.hash_name) ?? null })), fx: fxs };
   } catch (error) {
     if (error instanceof MarketMissing) return null;
     throw error;

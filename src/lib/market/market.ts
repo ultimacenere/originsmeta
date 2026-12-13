@@ -459,6 +459,8 @@ export type BoardItem = {
   price_24h: number | null;
   price_7d: number | null;
   price_30d: number | null;
+  /** il prezzo più basso al controllo prima di questo (13/12/2026); null se non era in vendita o se la colonna non c'è ancora */
+  price_prev?: number | null;
   /**
    * L'ultimo prezzo più basso visto in vendita e l'ora (o il giorno) in cui l'abbiamo visto (03/11/2026, Pierluigi: la Top
    * 32 di Dracula diceva solo "Nessuna offerta" mentre la scheda aveva lo storico): serve quando oggi non c'è nessuna
@@ -473,6 +475,10 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 const str = (v: unknown): string | null => (typeof v === "string" ? v : v instanceof Date && !Number.isNaN(v.getTime()) ? v.toISOString() : null);
 
 /** Righe di market_board ricontrollate (quelle sporche si scartano). */
+/** Com'è andato il prezzo più basso rispetto al controllo di prima; null se uno dei due manca. */
+export type Tick = "up" | "down" | "same";
+export const tickOf = (now: number | null, before: number | null | undefined): Tick | null => (now === null || before === null || before === undefined ? null : now > before ? "up" : now < before ? "down" : "same");
+
 export function boardRows(rows: unknown): BoardItem[] {
   if (!Array.isArray(rows)) return [];
   const out: BoardItem[] = [];
@@ -501,6 +507,7 @@ export function boardRows(rows: unknown): BoardItem[] {
       price_24h: num(x.price_24h),
       price_7d: num(x.price_7d),
       price_30d: num(x.price_30d),
+      price_prev: num(x.price_prev),
       // null finché il database non ha la market_board del 03/11/2026 (le due colonne in più)
       last_price: num(x.last_price),
       last_price_at: str(x.last_price_at),

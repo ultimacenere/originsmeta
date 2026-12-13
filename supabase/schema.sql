@@ -13083,3 +13083,25 @@ begin
 end $$;
 revoke all on function public.market_ingest_offers(text, text, jsonb, numeric) from public;
 grant execute on function public.market_ingest_offers(text, text, jsonb, numeric) to anon, authenticated;
+
+-- ===== 13/12/2026: PREZZO DEL CONTROLLO PRECEDENTE =====
+-- =====================================================================================================
+-- 13/12/2026 — LA FRECCIA ACCANTO AI PREZZI (Pierluigi: "una punta di freccia verde se sale, uno rosso se scende e = grigio
+--   se rimane invariato all'ultimo controllo"). market_items.price_prev è il prezzo più basso al controllo di prima: lo
+--   scrive un trigger quando un giro nuovo rilegge il pezzo, così market_ingest resta com'è. Un pezzo letto due volte nello
+--   stesso giro (le pagine di Steam scorrono mentre si leggono) non conta come controllo nuovo: servono due minuti.
+--   Null se prima non era in vendita. Idempotente.
+-- =====================================================================================================
+
+alter table public.market_items add column if not exists price_prev integer;
+
+create or replace function public.market_items_prev()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+begin
+  if new.last_seen > old.last_seen + interval '2 minutes' then new.price_prev := old.price; end if;
+  return new;
+end $$;
+
+drop trigger if exists market_items_prev on public.market_items;
+create trigger market_items_prev before update of last_seen on public.market_items
+  for each row execute function public.market_items_prev();

@@ -1,5 +1,5 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica offers.test.ts)
-import { GRADE_RE } from "./market.ts";
+import { GRADE_RE, type Tick } from "./market.ts";
 
 /**
  * Tutti gli annunci del Mercato insieme (13/12/2026, richiesta di MagicOfHands: "vedi tutto insieme e si aggiorna
@@ -73,6 +73,12 @@ export function liveOffers(items: readonly { hash_name: string; price: number | 
     return fresh ? [{ hash, grade: null, cents: price, n: 1, seen: all.length ? priceAt : null }, ...kept] : kept;
   });
 }
+
+/**
+ * Il segno di un'offerta: il prezzo di un annuncio su Steam non cambia mai, si muove il più basso del pezzo. Quindi la freccia
+ * sta sull'offerta più bassa e le altre sono uguali a prima.
+ */
+export const offerTick = (cents: number, low: number, tick: Tick | null): Tick | null => (tick === null || cents <= low ? tick : "same");
 
 export const OFFER_SORTS = ["new", "low", "high", "name"] as const;
 export type OfferSort = (typeof OFFER_SORTS)[number];

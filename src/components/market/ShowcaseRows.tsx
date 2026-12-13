@@ -1,0 +1,100 @@
+"use client";
+
+import Link from "@/components/IntentLink";
+import { BASE_SET, bestSource, entryListings, type ChangePeriod, type MarketEntry, type PriceSourceId } from "@/lib/market/filters";
+import { iconUrl, tickOf } from "@/lib/market/market";
+import type { MarketAppLabels } from "@/lib/marketAppLabels";
+import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
+import { Change } from "./Change";
+import { MarketMoney, ShopMoney } from "./currency";
+import { PriceTick, type TickLabels } from "./PriceTick";
+import { RowThumb } from "./view";
+
+/**
+ * Il tabellone in righe fitte (13/12/2026, Pierluigi: "nello stesso stile del listing"): le stesse righe di «In vendita»,
+ * una per pezzo, con quante offerte ha, la variazione del periodo scelto e il segno rispetto al controllo di prima. Le
+ * carte grandi restano con l'interruttore Schede.
+ */
+export function ShowcaseRows({
+  items,
+  period,
+  used,
+  usdPerEur,
+  locale,
+  base,
+  labels,
+  soldLabel,
+  tick,
+}: {
+  items: MarketEntry[];
+  period: ChangePeriod;
+  used: PriceSourceId[];
+  usdPerEur: number | null;
+  locale: string;
+  base: string;
+  labels: Pick<MarketLabels, "board" | "showcase"> & { app: MarketAppLabels };
+  soldLabel: string;
+  tick: TickLabels;
+}) {
+  const int = (n: number) => new Intl.NumberFormat(locale).format(n);
+  const steam = used.includes("steam");
+  return (
+    <ul className="mkt-offers mkt-view is-table">
+      {items.map((it) => {
+        const best = bestSource(it, used);
+        const listings = entryListings(it, used);
+        const before = period === "24h" ? it.price24h : period === "7d" ? it.price7d : it.price30d;
+        const shop = best === "shop" ? it.shop : null;
+        // la rarità di Steam ("Unique") è la stessa per ogni carta di Origins: serve solo alla controfigura
+        const under = [...it.tags.map((t) => t.replace(BASE_SET, "")), it.group ? null : it.rarity, it.sold7d ? fillMarket(soldLabel, { n: int(it.sold7d) }) : null].filter(Boolean).join(" · ");
+        return (
+          <li key={it.slug} className={best ? "" : "is-off"}>
+            <RowThumb src={it.art ?? (it.icon ? iconUrl(it.icon, 200) : it.fallback)} />
+            <span className="mkt-row">
+              <span className="min-w-0 flex-1">
+                <Link href={`${base}/${it.slug}`} prefetch={false} className="mkt-name hover:underline">
+                  {it.title}
+                </Link>
+                <span className="block truncate text-xs text-pale-muted" title={under}>
+                  {under}
+                </span>
+              </span>
+              {best ? (
+                <span className="mkt-offer-end">
+                  <span className="text-right text-xs text-pale-muted">
+                    {steam && before !== null && it.price !== null ? (
+                      <span className="block whitespace-nowrap">
+                        <Change now={it.price} before={before} locale={locale} /> {labels.app.filters.periods[period]}
+                      </span>
+                    ) : null}
+                    <span className="block whitespace-nowrap">{(listings === 1 ? labels.showcase.offersOne : fillMarket(labels.showcase.offers, { n: int(listings) })).split(" · ").pop()}</span>
+                  </span>
+                  {shop ? (
+                    <a href={shop.url} target="_blank" rel="noopener" className="mkt-offer-price" aria-label={`${labels.app.source.shopLink}: ${it.title}`}>
+                      <ShopMoney cents={shop.price} currency={shop.currency} usdPerEur={usdPerEur} locale={locale} />
+                      <PriceTick tick={null} labels={tick} />
+                    </a>
+                  ) : (
+                    <span className="mkt-offer-price">
+                      <MarketMoney cents={it.price} usdPerEur={usdPerEur} locale={locale} />
+                      <PriceTick tick={tickOf(it.price, it.pricePrev)} labels={tick} />
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span className="flex-none text-right text-xs text-pale-muted">
+                  <span className="block">{labels.board.noOffers}</span>
+                  {it.lastPrice !== null ? (
+                    <span className="block">
+                      {labels.board.lastSeen} <MarketMoney cents={it.lastPrice} usdPerEur={usdPerEur} locale={locale} />
+                    </span>
+                  ) : null}
+                </span>
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
