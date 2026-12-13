@@ -745,6 +745,27 @@ export function backupPlan(lastPageAt: string | null | undefined, now: number): 
   return Number.isFinite(at) && !isStaleRead(at, now) ? "skip" : "run";
 }
 
+/**
+ * Il PC si ferma se i prezzi li ha già letti qualcun altro (13/12/2026: la funzione di Supabase, cinque minuti prima di lui).
+ * La sua ultima lettura ha sempre quasi dieci minuti, quella di Supabase cinque: sotto gli otto non è la sua.
+ */
+export function readElsewhere(lastPageAt: string | null | undefined, now: number): boolean {
+  const at = lastPageAt ? Date.parse(lastPageAt) : NaN;
+  return Number.isFinite(at) && now - at < 8 * 60_000;
+}
+
+/** Le due metà del giro che il cron di Vercel chiede alla funzione di Supabase, a cinque minuti l'una dall'altra. */
+export type MarketRunPart = "prices" | "grades";
+
+/** La richiesta alla funzione market-collect di Supabase: risponde 202 e lavora dopo. Il segreto lo controlla il database. */
+export function marketRunRequest(supabaseUrl: string, publishableKey: string, secret: string, part: MarketRunPart): { url: string; init: { method: "POST"; headers: Record<string, string> } } {
+  return {
+    url: `${supabaseUrl}/functions/v1/market-collect?part=${part}`,
+    // sempre da Francoforte: Steam dà i prezzi in euro e un indirizzo solo tiene il conto delle richieste
+    init: { method: "POST", headers: { apikey: publishableKey, authorization: `Bearer ${publishableKey}`, "x-cron-key": secret, "x-region": "eu-central-1" } },
+  };
+}
+
 /** Testo per la ricerca della vetrina (28/11/2026): minuscole, senza accenti né segni (™ ® ©), spazi semplici. */
 export function searchText(s: string): string {
   return s
