@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { OFFERS_MAX, tickOf } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, offerBand, offerStats, offerTick, sortOffers } from "./offers.ts";
+import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, lowGrades, offerBand, offerStats, offerTick, sortOffers } from "./offers.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOfferLabels } from "../marketOfferLabels.ts";
 
@@ -125,4 +125,9 @@ describe("testi e SQL", () => {
     assert.doesNotMatch(block, /^\s*(grant|revoke)|security definer/im);
     assert.match(block, /before update of last_seen on public\.market_items/);
   });
+});
+
+test("grado dell'offerta più bassa, quello del Tabellone: «?» se la carta non è ancora letta, niente per gli altri oggetti", () => {
+  const o = (hash: string, grade: string | null, cents: number) => ({ hash, grade, cents, n: 1, seen: null });
+  assert.deepEqual([...lowGrades([o("a_unique", "9", 200), o("a_unique", "3.5", 100), o("b_unique", null, 50), o("b_unique", "10", 60), o("c_unique", null, 40), o("c_unique", "8", 40), o("Emote", null, 5)])], [["a_unique", "3.5"], ["b_unique", "?"], ["c_unique", "8"]]);
 });

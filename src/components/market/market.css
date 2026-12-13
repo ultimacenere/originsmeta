@@ -945,6 +945,11 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   border-color: var(--color-gold);
   color: var(--color-gold);
 }
+.mkt-grade.is-unread {
+  border-style: dashed;
+  color: var(--color-chalk-muted);
+}
+.mkt-tags .mkt-grade { margin-right: 0; }
 .mkt-offer-end {
   flex: none;
   display: flex;

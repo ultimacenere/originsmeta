@@ -31,10 +31,11 @@ import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import type { MarketGroupLabels } from "@/lib/marketGroupLabels";
 import { useMounted } from "@/lib/useMounted";
 import { CurrencySwitch, MarketMoney, ShopMoney, useMarketCurrency } from "./currency";
-import { gradeName, ticketGrades } from "@/lib/market/grades";
+import { gradeName, ticketGrades, type GradeLabels } from "@/lib/market/grades";
 import { Change } from "./Change";
 import { AlertButton } from "./AlertButton";
 import { setBoardFilters, useBoardFilters } from "./boardQuery";
+import { GradeBadge } from "./GradeBadge";
 import { PriceTick, type TickLabels } from "./PriceTick";
 import { ShowcaseRows } from "./ShowcaseRows";
 import { ViewSwitch, useMarketView } from "./view";
@@ -156,7 +157,7 @@ export function Showcase({
   /** "{n} venduti in 7 giorni" sul cartellino (13/12/2026) */
   soldLabel: string;
   /** "Grado {g}" sul cartellino delle carte da collezione (13/12/2026) */
-  gradeLabels: { title: string; grade: string; none: string };
+  gradeLabels: GradeLabels & { title: string };
   /** titoletti dei gruppi (13/12/2026) */
   groupLabels: MarketGroupLabels;
   /** salito, sceso, invariato rispetto al controllo di prima */
@@ -241,11 +242,14 @@ export function Showcase({
     // sotto il titoletto del gruppo non si ripete nemmeno quello
     const tags = (stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags).map((x) => x.replace(BASE_SET, "")).filter((x) => !(groups && it.group && x === it.tier && (it.group.startsWith("prestige") || !CARD_GROUPS.includes(it.group))));
     const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
+    // il grado della copia che costa quel prezzo (14/12/2026)
+    const grade = cheapest && used.includes("steam") && (best === "steam" || both) ? cheapest.lowGrade : null;
     return (
       <div className="mkt-ticket">
         <div className="mkt-name">{it.title}</div>
-        {tags.length || it.rarity ? (
+        {tags.length || it.rarity || grade ? (
           <div className="mkt-tags">
+            <GradeBadge grade={grade} labels={gradeLabels} />
             {tags.map((t) => (
               <span key={t} className="mkt-tag">
                 {t}
@@ -527,7 +531,7 @@ export function Showcase({
           )}
         </div>
       ) : view === "table" ? (
-        <ShowcaseRows items={groups ? flatGroups(groups, used) : shown} period={f.period} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} soldLabel={soldLabel} tick={tick} />
+        <ShowcaseRows items={groups ? flatGroups(groups, used) : shown} period={f.period} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} soldLabel={soldLabel} gradeLabels={gradeLabels} tick={tick} />
       ) : (
         <>
           {sections.map(({ id, n, opened, units }) => {

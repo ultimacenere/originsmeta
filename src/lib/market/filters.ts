@@ -145,6 +145,8 @@ export type MarketEntry = {
   sold7d?: number | null;
   /** prezzo più basso di ogni grado, dal più alto (`attachGrades` in grades.ts); null o assente se non ne ha o non li abbiamo letti */
   grades?: { grade: string; price: number; listings: number }[] | null;
+  /** grado dell'offerta più bassa di Steam (`lowGrades` in offers.ts), "?" se non l'abbiamo ancora letta */
+  lowGrade?: string | null;
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;

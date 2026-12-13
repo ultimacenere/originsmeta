@@ -11,9 +11,10 @@ import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
 import { attachSales, marketSummary } from "@/lib/market/sales";
-import { loadDepthBoard, loadGrades, loadItemSales } from "@/lib/market/salesQueries";
+import { loadDepthBoard, loadGrades, loadItemSales, loadOfferReads } from "@/lib/market/salesQueries";
 import { enoughSales, itemDescription, itemTitle, pieceName } from "@/lib/market/seo";
 import { attachGrades, hasGrades } from "@/lib/market/grades";
+import { liveOffers, lowGrades } from "@/lib/market/offers";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
 import { marketOfferLabels } from "@/lib/marketOfferLabels";
 import { marketSalesLabels } from "@/lib/marketSalesLabels";
@@ -175,13 +176,16 @@ function MarketLocked({ locale }: { locale: Locale }) {
 export async function MarketBoardPage({ locale, source }: { locale: Locale; source: MarketSourceId }) {
   const l = marketLabels[locale];
   if (!(await marketAccess())) return <MarketLocked locale={locale} />;
-  const [sources, depth, grades] = await Promise.all([loadMarketSources(source), source === "origins" ? loadDepthBoard() : null, source === "origins" ? loadGrades() : []]);
+  const [sources, depth, grades, reads] = await Promise.all([loadMarketSources(source), source === "origins" ? loadDepthBoard() : null, source === "origins" ? loadGrades() : [], source === "origins" ? loadOfferReads() : null]);
   const board = sources.steam;
   const demo = source === "standin";
   const path = href(locale, basePath(source));
   const items = board?.items ?? [];
   // i pezzi con il prezzo dell'OmniMeta Shop, dove c'è (fase 2, 09/12/2026): il confronto in dollari con l'ultimo cambio
-  const entries = attachGrades(attachSales(attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null), depth ?? []), grades);
+  // il grado della copia più economica, quella del prezzo mostrato (14/12/2026, Pierluigi: "perché nel board non c'è la gradazione?")
+  const readAt = board?.status?.lastPageAt;
+  const low = reads ? lowGrades(liveOffers(items, reads.graded, new Map(), readAt ? Date.parse(readAt) : null)) : new Map<string, string>();
+  const entries = attachGrades(attachSales(attachShopQuotes(marketEntries(items, source, locale), sources.shop.quotes, board ? latestFx(board.fx) : null), depth ?? []), grades).map((e) => ({ ...e, lowGrade: e.price === null ? null : (low.get(e.hash) ?? null) }));
   const summary = depth ? marketSummary(depth, items) : null;
   const facets = boardFacets(entries, locale);
   // le saghe con il loro nome nella lingua della pagina
@@ -241,7 +245,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
               </>
             }
             seen={first ? fillMarket(items.length === 1 ? l.showcase.seenOne : l.showcase.seen, { n: new Intl.NumberFormat(locale).format(items.length), day: formatDate(locale, first.slice(0, 10)) }) : null}
-            gradeLabels={{ title: marketGradeLabels[locale].title, grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
+            gradeLabels={{ title: marketGradeLabels[locale].title, grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none, unread: marketGradeLabels[locale].unread }}
             alerts={{ href: href(locale, "/market/alerts"), label: marketAlertLabels[locale].button.label, aria: marketAlertLabels[locale].button.aria, demo }}
           />
         </div>

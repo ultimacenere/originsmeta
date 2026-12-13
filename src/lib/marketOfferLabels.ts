@@ -33,7 +33,7 @@ const en = {
   time: { label: "Found", any: "Any time", h1: "Last hour", h6: "Last 6 hours", h24: "Last 24 hours", heads: ["Found in the last hour", "1 to 6 hours ago", "6 to 24 hours ago", "More than a day ago", "Already for sale when we started reading"], was: "already there {when}", note: "Newest first: the time is when we first saw the listing. “Already there” means it was for sale the first time we read that item, so we cannot say since when; as listings sell and new ones appear, every row gets its exact time. When several pieces share a price, the time is that of the last one added." },
   tick: { up: "going up", down: "going down", same: "unchanged", note: "The sign next to a price compares the lowest price of the item with the previous check, about 10 minutes earlier: green arrow up, red arrow down, grey = when nothing changed." },
   notes: [
-    "The lowest price of every item is checked every 10 minutes. Cards are then read one listing at a time, with their grade, starting from the ones that changed: the more expensive listings can be a few hours old. A listing that just appeared has no grade until we read it.",
+    "The lowest price of every item is checked every 10 minutes. Cards are then read one listing at a time, with their grade, starting from the ones that changed: the more expensive listings can be a few hours old. A card listing that just appeared shows “?” until we read its grade.",
     "Steam does not say when a listing was posted: “found” is the first time we saw it. Emotes, card backs and other items have no grade and are grouped by price.",
   ],
 };
@@ -68,7 +68,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Trovate", any: "In qualsiasi momento", h1: "Ultima ora", h6: "Ultime 6 ore", h24: "Ultime 24 ore", heads: ["Trovate nell'ultima ora", "Da 1 a 6 ore fa", "Da 6 a 24 ore fa", "Più di un giorno fa", "Già in vendita quando abbiamo iniziato a leggerle"], was: "c'era già {when}", note: "L'elenco parte dalla più recente: l'ora è quella in cui abbiamo visto l'offerta per la prima volta. «C'era già» vuol dire che era in vendita la prima volta che abbiamo letto quel pezzo, quindi non possiamo dire da quando; man mano che le offerte si vendono e ne arrivano di nuove, ogni riga ha la sua ora precisa. Se più pezzi hanno lo stesso prezzo, l'ora è quella dell'ultimo aggiunto." },
     tick: { up: "in salita", down: "in discesa", same: "invariato", note: "Il segno accanto al prezzo confronta il prezzo più basso del pezzo con il controllo di prima, circa 10 minuti fa: freccia verde se sale, rossa se scende, = grigio se è rimasto uguale." },
     notes: [
-      "Il prezzo più basso di ogni pezzo si controlla ogni 10 minuti. Le carte si leggono poi un'offerta alla volta, con il loro grado, a partire da quelle cambiate: le offerte più care possono essere vecchie di qualche ora. Un'offerta appena comparsa resta senza grado finché non la leggiamo.",
+      "Il prezzo più basso di ogni pezzo si controlla ogni 10 minuti. Le carte si leggono poi un'offerta alla volta, con il loro grado, a partire da quelle cambiate: le offerte più care possono essere vecchie di qualche ora. Un'offerta appena comparsa mostra «?» finché non ne leggiamo il grado.",
       "Steam non dice quando un'offerta è stata messa: «trovata» è la prima volta che l'abbiamo vista. Emote, dorsi e altri oggetti non hanno grado e sono raggruppati per prezzo.",
     ],
   },
@@ -98,7 +98,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Encontradas", any: "En cualquier momento", h1: "Última hora", h6: "Últimas 6 horas", h24: "Últimas 24 horas", heads: ["Encontradas en la última hora", "Hace entre 1 y 6 horas", "Hace entre 6 y 24 horas", "Hace más de un día", "Ya en venta cuando empezamos a leerlas"], was: "ya estaba {when}", note: "La lista empieza por la más reciente: la hora es cuando vimos la oferta por primera vez. «Ya estaba» significa que estaba en venta la primera vez que leímos ese objeto, así que no podemos decir desde cuándo; a medida que las ofertas se venden y llegan otras, cada fila tiene su hora exacta. Si varios objetos tienen el mismo precio, la hora es la del último añadido." },
     tick: { up: "sube", down: "baja", same: "sin cambios", note: "El signo junto al precio compara el precio más bajo del objeto con la comprobación anterior, unos 10 minutos antes: flecha verde si sube, roja si baja, = gris si sigue igual." },
     notes: [
-      "El precio más bajo de cada pieza se comprueba cada 10 minutos. Las cartas se leen después oferta por oferta, con su grado, empezando por las que han cambiado: las ofertas más caras pueden tener unas horas. Una oferta recién aparecida no tiene grado hasta que la leemos.",
+      "El precio más bajo de cada pieza se comprueba cada 10 minutos. Las cartas se leen después oferta por oferta, con su grado, empezando por las que han cambiado: las ofertas más caras pueden tener unas horas. Una oferta recién aparecida muestra «?» hasta que leemos su grado.",
       "Steam no dice cuándo se publicó una oferta: «encontrada» es la primera vez que la vimos. Los emotes, los dorsos y otros objetos no tienen grado y se agrupan por precio.",
     ],
   },
@@ -128,7 +128,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Trouvées", any: "N'importe quand", h1: "Dernière heure", h6: "6 dernières heures", h24: "24 dernières heures", heads: ["Trouvées dans la dernière heure", "Il y a 1 à 6 heures", "Il y a 6 à 24 heures", "Il y a plus d'un jour", "Déjà en vente quand nous avons commencé à les lire"], was: "déjà là {when}", note: "La liste commence par la plus récente : l'heure est celle où nous avons vu l'offre pour la première fois. « Déjà là » veut dire qu'elle était en vente la première fois que nous avons lu cet objet, nous ne pouvons donc pas dire depuis quand ; au fil des ventes et des nouvelles offres, chaque ligne a son heure précise. Si plusieurs objets ont le même prix, l'heure est celle du dernier ajouté." },
     tick: { up: "en hausse", down: "en baisse", same: "inchangé", note: "Le signe à côté du prix compare le prix le plus bas de l'objet avec la vérification précédente, environ 10 minutes plus tôt : flèche verte s'il monte, rouge s'il baisse, = gris s'il n'a pas changé." },
     notes: [
-      "Le prix le plus bas de chaque objet est vérifié toutes les 10 minutes. Les cartes sont ensuite lues offre par offre, avec leur grade, en commençant par celles qui ont changé : les offres les plus chères peuvent dater de quelques heures. Une offre qui vient d'apparaître reste sans grade tant que nous ne l'avons pas lue.",
+      "Le prix le plus bas de chaque objet est vérifié toutes les 10 minutes. Les cartes sont ensuite lues offre par offre, avec leur grade, en commençant par celles qui ont changé : les offres les plus chères peuvent dater de quelques heures. Une offre qui vient d'apparaître affiche « ? » tant que nous n'avons pas lu son grade.",
       "Steam ne dit pas quand une offre a été publiée : « trouvée » est la première fois que nous l'avons vue. Les emotes, les dos et les autres objets n'ont pas de grade et sont regroupés par prix.",
     ],
   },
@@ -158,7 +158,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Encontradas", any: "Em qualquer momento", h1: "Última hora", h6: "Últimas 6 horas", h24: "Últimas 24 horas", heads: ["Encontradas na última hora", "De 1 a 6 horas atrás", "De 6 a 24 horas atrás", "Há mais de um dia", "Já à venda quando começamos a ler"], was: "já estava {when}", note: "A lista começa pela mais recente: o horário é quando vimos a oferta pela primeira vez. “Já estava” quer dizer que ela estava à venda na primeira vez que lemos aquele item, então não dá para dizer desde quando; conforme as ofertas são vendidas e chegam outras, cada linha ganha seu horário exato. Se vários itens têm o mesmo preço, o horário é o do último adicionado." },
     tick: { up: "em alta", down: "em queda", same: "sem mudança", note: "O sinal ao lado do preço compara o menor preço do item com a verificação anterior, cerca de 10 minutos antes: seta verde se sobe, vermelha se cai, = cinza se continua igual." },
     notes: [
-      "O preço mais baixo de cada item é verificado a cada 10 minutos. Depois as cartas são lidas oferta por oferta, com a sua nota, começando pelas que mudaram: as ofertas mais caras podem ter algumas horas. Uma oferta que acabou de aparecer fica sem nota até a lermos.",
+      "O preço mais baixo de cada item é verificado a cada 10 minutos. Depois as cartas são lidas oferta por oferta, com a sua nota, começando pelas que mudaram: as ofertas mais caras podem ter algumas horas. Uma oferta que acabou de aparecer mostra “?” até lermos a nota.",
       "A Steam não diz quando uma oferta foi publicada: “encontrada” é a primeira vez que a vimos. Emotes, versos e outros itens não têm nota e ficam agrupados por preço.",
     ],
   },
@@ -188,7 +188,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Gefunden", any: "Jederzeit", h1: "Letzte Stunde", h6: "Letzte 6 Stunden", h24: "Letzte 24 Stunden", heads: ["In der letzten Stunde gefunden", "Vor 1 bis 6 Stunden", "Vor 6 bis 24 Stunden", "Vor mehr als einem Tag", "Schon im Angebot, als wir mit dem Lesen begannen"], was: "schon da {when}", note: "Die Liste beginnt mit dem neuesten Angebot: Die Zeit ist der Moment, in dem wir es zum ersten Mal gesehen haben. „Schon da“ heißt, dass es beim ersten Lesen dieses Gegenstands bereits im Angebot war, seit wann, können wir nicht sagen; mit jedem Verkauf und jedem neuen Angebot bekommt jede Zeile ihre genaue Zeit. Haben mehrere Stücke denselben Preis, gilt die Zeit des zuletzt hinzugekommenen." },
     tick: { up: "gestiegen", down: "gefallen", same: "unverändert", note: "Das Zeichen neben dem Preis vergleicht den niedrigsten Preis des Gegenstands mit der vorherigen Prüfung, etwa 10 Minuten früher: grüner Pfeil nach oben, roter Pfeil nach unten, graues = bei gleichem Preis." },
     notes: [
-      "Der niedrigste Preis jedes Gegenstands wird alle 10 Minuten geprüft. Karten lesen wir danach Angebot für Angebot mit ihrer Note, zuerst die geänderten: Teurere Angebote können ein paar Stunden alt sein. Ein gerade erschienenes Angebot hat noch keine Note, bis wir es gelesen haben.",
+      "Der niedrigste Preis jedes Gegenstands wird alle 10 Minuten geprüft. Karten lesen wir danach Angebot für Angebot mit ihrer Note, zuerst die geänderten: Teurere Angebote können ein paar Stunden alt sein. Ein gerade erschienenes Angebot zeigt „?“, bis wir seine Note gelesen haben.",
       "Steam sagt nicht, wann ein Angebot eingestellt wurde: „Gefunden“ ist der Zeitpunkt, zu dem wir es zum ersten Mal gesehen haben. Emotes, Kartenrücken und andere Gegenstände haben keine Note und sind nach Preis zusammengefasst.",
     ],
   },
@@ -218,7 +218,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "Найдены", any: "В любое время", h1: "За последний час", h6: "За 6 часов", h24: "За 24 часа", heads: ["Найдены за последний час", "От 1 до 6 часов назад", "От 6 до 24 часов назад", "Больше суток назад", "Уже продавались, когда мы начали их читать"], was: "уже было {when}", note: "Список начинается с самых новых: время — это когда мы впервые увидели предложение. «Уже было» значит, что оно продавалось, когда мы впервые прочитали этот предмет, поэтому мы не можем сказать, с какого времени; по мере продаж и появления новых предложений у каждой строки будет точное время. Если у нескольких предметов одна цена, время относится к последнему добавленному." },
     tick: { up: "растёт", down: "падает", same: "без изменений", note: "Знак рядом с ценой сравнивает самую низкую цену предмета с предыдущей проверкой, примерно 10 минут назад: зелёная стрелка — выросла, красная — упала, серый знак = — не изменилась." },
     notes: [
-      "Самую низкую цену каждого предмета мы проверяем каждые 10 минут. Затем читаем карты по одному предложению, с грейдом, начиная с изменившихся: более дорогие предложения могли быть прочитаны несколько часов назад. У только что появившегося предложения грейд виден после того, как мы его прочитаем.",
+      "Самую низкую цену каждого предмета мы проверяем каждые 10 минут. Затем читаем карты по одному предложению, с грейдом, начиная с изменившихся: более дорогие предложения могли быть прочитаны несколько часов назад. У только что появившегося предложения стоит «?», пока мы не прочитаем грейд.",
       "Steam не сообщает, когда выставлено предложение: «найдено» — это когда мы увидели его впервые. У эмоций, рубашек и других предметов нет грейда, они сгруппированы по цене.",
     ],
   },
@@ -248,7 +248,7 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     time: { label: "发现时间", any: "不限时间", h1: "最近 1 小时", h6: "最近 6 小时", h24: "最近 24 小时", heads: ["最近 1 小时内发现", "1 到 6 小时前", "6 到 24 小时前", "一天以前", "我们开始读取时已在售"], was: "{when}已在售", note: "列表从最新的开始：时间是我们第一次看到该挂单的时间。“已在售”表示我们第一次读取该物品时它就已经在售，因此无法确定从何时开始；随着挂单售出和新挂单出现，每一行都会有准确的时间。如果多件物品价格相同，则显示最后新增那件的时间。" },
     tick: { up: "上涨", down: "下跌", same: "不变", note: "价格旁的符号把该物品的最低价与上一次检查（约 10 分钟前）相比：绿色箭头表示上涨，红色箭头表示下跌，灰色 = 表示没有变化。" },
     notes: [
-      "每个物品的最低价每 10 分钟检查一次。卡牌随后会逐个挂单读取并附上评级，优先读取有变化的卡牌，因此较贵的挂单可能是几小时前的数据。刚出现的挂单在读取之前不显示评级。",
+      "每个物品的最低价每 10 分钟检查一次。卡牌随后会逐个挂单读取并附上评级，优先读取有变化的卡牌，因此较贵的挂单可能是几小时前的数据。刚出现的挂单在读取评级之前显示“?”。",
       "Steam 不显示挂单的发布时间：“发现”指我们第一次看到它的时间。表情、卡背和其他物品没有评级，按价格合并显示。",
     ],
   },

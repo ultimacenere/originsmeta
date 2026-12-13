@@ -45,6 +45,7 @@ export function ticketGrades(entry: MarketEntry): GradePrice[] {
 }
 
 /** Il nome di un grado nella lingua della pagina. */
-export function gradeName(grade: string, labels: { grade: string; none: string }): string {
-  return grade === "-" ? labels.none : grade === "10E" ? "Enhanced 10" : labels.grade.replace("{g}", grade);
+export type GradeLabels = { grade: string; none: string; unread: string };
+export function gradeName(grade: string, labels: GradeLabels): string {
+  return grade === "?" ? labels.unread : grade === "-" ? labels.none : grade === "10E" ? "Enhanced 10" : labels.grade.replace("{g}", grade);
 }

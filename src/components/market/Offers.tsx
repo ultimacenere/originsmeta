@@ -5,7 +5,7 @@ import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET } from "@/lib/market/filters";
 import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl, tickOf } from "@/lib/market/market";
-import { liveOffers } from "@/lib/market/offers";
+import { liveOffers, shownGrade } from "@/lib/market/offers";
 import { loadMarketBoard } from "@/lib/market/queries";
 import { loadOfferReads } from "@/lib/market/salesQueries";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
@@ -57,7 +57,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
       tick: tickOf(e.price, e.pricePrev),
     });
   }
-  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, o.grade, o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000)]);
+  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, shownGrade(o), o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000)]);
   const present = new Set(pieces.map((p) => p.type));
   const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
@@ -83,7 +83,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           locale={locale}
           base={href(locale, "/market")}
           labels={L}
-          grades={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none }}
+          grades={{ grade: marketGradeLabels[locale].grade, none: marketGradeLabels[locale].none, unread: marketGradeLabels[locale].unread }}
           currencyLabel={l.currency.label}
           utcLabel={l.status.utc}
           viewLabels={marketAppLabels[locale].view}

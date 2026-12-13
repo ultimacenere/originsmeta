@@ -80,6 +80,7 @@ describe("testi e SQL", () => {
     assert.equal(gradeName("10E", marketGradeLabels.it), "Enhanced 10");
     assert.equal(gradeName("9.5", marketGradeLabels.it), "Grado 9.5");
     assert.equal(gradeName("-", marketGradeLabels.it), "Senza grado");
+    assert.equal(gradeName("?", marketGradeLabels.it), marketGradeLabels.it.unread);
   });
   test("blocco PREZZI PER GRADO: una volta, dopo le vendite, stessi gradi del codice, scrive solo la funzione con il segreto", () => {
     const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8");

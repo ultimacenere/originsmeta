@@ -3,12 +3,13 @@
 import { useRouter } from "next/navigation";
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
-import { gradeName } from "@/lib/market/grades";
+import { gradeName, type GradeLabels } from "@/lib/market/grades";
 import { convertCents, formatMoney, gradeRank, searchText, type Tick } from "@/lib/market/market";
 import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
 import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
+import { GradeBadge } from "./GradeBadge";
 import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
 import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
@@ -28,7 +29,7 @@ const STEP = 120;
 /** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
 const REFRESH_MS = 150_000;
 
-export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel, viewLabels, read }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: { grade: string; none: string }; currencyLabel: string; utcLabel: string; viewLabels: ViewLabels; read: { at: string; label: string } | null }) {
+export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels: L, grades, currencyLabel, utcLabel, viewLabels, read }: { pieces: OfferPiece[]; rows: OfferRow[]; types: { id: string; label: string }[]; usdPerEur: number | null; locale: string; base: string; labels: MarketOfferLabels; grades: GradeLabels; currencyLabel: string; utcLabel: string; viewLabels: ViewLabels; read: { at: string; label: string } | null }) {
   const router = useRouter();
   const view = useMarketView("table");
   const currency = useMarketCurrency(locale);
@@ -52,7 +53,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   }, [router]);
 
   const all = useMemo(() => rows.map(([i, g, cents, n, seen]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
-  const gradeList = useMemo(() => [...new Set(all.flatMap((r) => (r.grade ? [r.grade] : [])))].sort((a, b) => gradeRank(b) - gradeRank(a)), [all]);
+  const gradeList = useMemo(() => [...new Set(all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : [])))].sort((a, b) => gradeRank(b) - gradeRank(a)), [all]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
   const shown = useMemo(() => {
     const words = searchText(text).split(" ").filter(Boolean);
@@ -181,12 +182,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                     {r.title}
                   </Link>
                   <span className="block truncate text-xs text-pale-muted">
-                    {r.grade ? (
-                      <span className={`mkt-grade ${r.grade === "S" || r.grade === "10E" ? "is-top" : ""}`} title={gradeName(r.grade, grades)}>
-                        <span className="sr-only">{gradeName(r.grade, grades)}</span>
-                        <span aria-hidden="true">{r.grade}</span>
-                      </span>
-                    ) : null}
+                    <GradeBadge grade={r.grade} labels={grades} />
                     {[...r.piece.tags, ...(r.n > 1 ? [fillMarket(L.pieces, { n: int(r.n) })] : [])].join(" · ")}
                   </span>
                 </span>

@@ -2,11 +2,13 @@
 
 import Link from "@/components/IntentLink";
 import { BASE_SET, bestSource, entryListings, type ChangePeriod, type MarketEntry, type PriceSourceId } from "@/lib/market/filters";
+import type { GradeLabels } from "@/lib/market/grades";
 import { iconUrl, tickOf } from "@/lib/market/market";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
 import { Change } from "./Change";
 import { MarketMoney, ShopMoney } from "./currency";
+import { GradeBadge } from "./GradeBadge";
 import { PriceTick, type TickLabels } from "./PriceTick";
 import { RowThumb } from "./view";
 
@@ -24,6 +26,7 @@ export function ShowcaseRows({
   base,
   labels,
   soldLabel,
+  gradeLabels,
   tick,
 }: {
   items: MarketEntry[];
@@ -34,6 +37,7 @@ export function ShowcaseRows({
   base: string;
   labels: Pick<MarketLabels, "board" | "showcase"> & { app: MarketAppLabels };
   soldLabel: string;
+  gradeLabels: GradeLabels;
   tick: TickLabels;
 }) {
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
@@ -56,6 +60,8 @@ export function ShowcaseRows({
                   {it.title}
                 </Link>
                 <span className="block truncate text-xs text-pale-muted" title={under}>
+                  {/* il grado della copia che costa quel prezzo */}
+                  {best === "steam" ? <GradeBadge grade={it.lowGrade} labels={gradeLabels} /> : null}
                   {under}
                 </span>
               </span>

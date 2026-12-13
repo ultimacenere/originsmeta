@@ -97,6 +97,19 @@ export function liveOffers(items: readonly { hash_name: string; price: number | 
   });
 }
 
+/** Il grado sta nella singola copia e ce l'hanno solo le carte ("…_unique"): "?" se l'offerta non l'abbiamo ancora letta, null per gli altri oggetti. */
+export const shownGrade = (o: Pick<Offer, "hash" | "grade">): string | null => o.grade ?? (o.hash.endsWith("_unique") ? "?" : null);
+
+/** Per ogni carta il grado dell'offerta più bassa, quella del prezzo sul Tabellone; a pari prezzo vince un grado che sappiamo. */
+export function lowGrades(offers: readonly Offer[]): Map<string, string> {
+  const low = new Map<string, Offer>();
+  for (const o of offers) {
+    const was = low.get(o.hash);
+    if (!was || o.cents < was.cents || (o.cents === was.cents && !was.grade)) low.set(o.hash, o);
+  }
+  return new Map([...low].flatMap(([hash, o]) => { const g = shownGrade(o); return g ? [[hash, g] as const] : []; }));
+}
+
 /**
  * Il segno di un'offerta: il prezzo di un annuncio su Steam non cambia mai, si muove il più basso del pezzo. Quindi la freccia
  * sta sull'offerta più bassa e le altre sono uguali a prima.
