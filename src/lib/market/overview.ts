@@ -1,8 +1,8 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica overview.test.ts)
-import { PIECE_GROUPS, changePct, convertCents, type MarketCurrency, type PieceGroup } from "./market.ts";
+import { PIECE_GROUPS, changePct, convertCents, type MarketCurrency, type MarketRange, type PieceGroup } from "./market.ts";
 import type { MarketEntry } from "./filters";
 import type { Offer } from "./offers";
-import type { DepthSummary, SalesPoint } from "./sales";
+import type { DepthSummary, SaleLine, SalesPoint } from "./sales";
 
 /**
  * Panoramica del Mercato (14/12/2026, Pierluigi: "riusciamo a creare un overview dashboard del market? con tutti i dati
@@ -24,8 +24,8 @@ export function median(values: readonly number[]): number | null {
 // ---------- andamento ----------
 
 export type HistoryRow = { hash: string; t: number; close: number; listings: number };
-/** `pct`: di quanto è cambiato il pezzo tipico dal primo punto; `listings`: offerte in vendita in tutto. */
-export type TrendPoint = { t: number; pct: number; listings: number };
+/** `pct`: di quanto è cambiato il pezzo tipico dal primo punto; `listings`: offerte in tutto; `value`: la copia più economica di ogni pezzo in vendita, sommate (centesimi di dollaro). */
+export type TrendPoint = { t: number; pct: number; listings: number; value: number };
 /**
  * Sotto questi pezzi la curva non parla del mercato: fino all'8/12/2026 in vendita ce n'erano meno di trenta, e nelle prime
  * ore del 9 i prezzi chiesti erano a caso (partendo da 50 pezzi il calo sembrava del 76% invece del 53%).
@@ -55,25 +55,108 @@ export function marketTrend(rows: readonly HistoryRow[], minPieces = TREND_MIN_P
     const now = byT.get(t)!;
     if (now.size < size * 0.8) continue;
     const moves: number[] = [];
-    let listings = 0;
+    let [listings, value] = [0, 0];
     for (const [hash, r] of now) {
       listings += r.listings;
+      value += r.close;
       const b = base.get(hash);
       if (b) moves.push((r.close / b.close - 1) * 100);
     }
     if (moves.length < minPieces / 2) continue;
     size = now.size;
-    out.push({ t, pct: median(moves)!, listings });
+    out.push({ t, pct: median(moves)!, listings, value });
   }
   return out;
 }
 
-/** Gli istanti da leggere per gli ultimi 7 giorni: uno ogni quattro ore piene (UTC). */
-export const TREND_STEP_HOURS = 4;
-export function trendHours(now: number, days = 7): number[] {
-  const step = TREND_STEP_HOURS * HOUR;
-  const last = Math.floor(now / step) * step;
-  return Array.from({ length: (days * 24) / TREND_STEP_HOURS + 1 }, (_, i) => last - i * step).reverse();
+// ---------- il riquadro in cima: sei misure nel tempo ----------
+
+/**
+ * Riquadro in cima alla panoramica (14/12/2026, Pierluigi: "a seconda di cosa selezioni ti fa vedere un grafico nel tempo",
+ * "anche più di tre, cerchiamo di renderlo migliore"): sei misure, quattro periodi e, di fianco al grafico, i pezzi che
+ * hanno mosso quella misura.
+ */
+export const PULSE_METRICS = ["value", "typical", "listings", "spent", "sold", "avg"] as const;
+export type PulseMetric = (typeof PULSE_METRICS)[number];
+/** `v`: centesimi di dollaro, percentuale o pezzi, secondo la misura. */
+export type PulseMove = { hash: string; v: number };
+export const PULSE_MOVES = 5;
+
+/** Ogni quante ore si legge un punto: i giorni di "tutto" vengono dalla tabella giornaliera. */
+const STEPS = { "24h": [24, 1], "7d": [7 * 24, 4], "30d": [30 * 24, 12] } as const;
+export function pulseInstants(range: keyof typeof STEPS, now: number): number[] {
+  const [span, every] = STEPS[range];
+  const last = Math.floor(now / (every * HOUR)) * every * HOUR;
+  return Array.from({ length: span / every + 1 }, (_, i) => last - i * every * HOUR).reverse();
+}
+/** Il primo giorno con abbastanza pezzi in vendita (vedi TREND_MIN_PIECES). */
+export const PULSE_SINCE = Date.UTC(2026, 11, 9);
+/** I giorni di "tutto", fino a ieri: al massimo 60, diradati alla stessa distanza. */
+export function pulseDays(now: number, max = 60): string[] {
+  const yesterday = Math.floor(now / DAY) * DAY - DAY;
+  const n = Math.floor((yesterday - PULSE_SINCE) / DAY) + 1;
+  const every = Math.max(1, Math.ceil(n / max));
+  const out: string[] = [];
+  for (let t = yesterday; t >= PULSE_SINCE; t -= every * DAY) out.push(new Date(t).toISOString().slice(0, 10));
+  return out.reverse();
+}
+
+const top = (rows: PulseMove[]): PulseMove[] => rows.filter((r) => r.v !== 0).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, PULSE_MOVES);
+/** Sotto un dollaro il raddoppio di un prezzo non è una notizia: da 0,12 a 0,26 fa +117%. */
+const MOVE_MIN_CENTS = 100;
+/** I pezzi che si sono mossi di più fra due istanti. Un pezzo arrivato conta per intero, uno finito anche (in meno). */
+export function stockMoves(rows: readonly HistoryRow[], t0: number, t1: number): Record<"value" | "typical" | "listings", PulseMove[]> {
+  const at = (t: number) => new Map(rows.filter((r) => r.t === t && r.close > 0).map((r) => [r.hash, r]));
+  const [a, b] = [at(t0), at(t1)];
+  const all = [...new Set([...a.keys(), ...b.keys()])];
+  return {
+    value: top(all.map((hash) => ({ hash, v: (b.get(hash)?.close ?? 0) - (a.get(hash)?.close ?? 0) }))),
+    typical: top(
+      all.flatMap((hash) => {
+        const [x, y] = [a.get(hash), b.get(hash)];
+        return x && y && Math.max(x.close, y.close) >= MOVE_MIN_CENTS ? [{ hash, v: (y.close / x.close - 1) * 100 }] : [];
+      }),
+    ),
+    listings: top(all.map((hash) => ({ hash, v: (b.get(hash)?.listings ?? 0) - (a.get(hash)?.listings ?? 0) }))),
+  };
+}
+
+type SalesKey = "spent" | "sold" | "avg";
+/** I pezzi che pesano di più nelle vendite da `since`; `avg`: venduti al prezzo più alto. */
+export function salesMoves(lines: readonly SaleLine[], since: number): Record<SalesKey, PulseMove[]> {
+  const by = new Map<string, { n: number; v: number; max: number }>();
+  for (const l of lines) {
+    if (l.t < since) continue;
+    const x = by.get(l.hash) ?? { n: 0, v: 0, max: 0 };
+    by.set(l.hash, { n: x.n + l.n, v: x.v + l.n * l.price, max: Math.max(x.max, l.price) });
+  }
+  const pick = (f: (x: { n: number; v: number; max: number }) => number) => top([...by].map(([hash, x]) => ({ hash, v: f(x) })));
+  return { spent: pick((x) => x.v), sold: pick((x) => x.n), avg: pick((x) => x.max) };
+}
+
+/** Sotto queste vendite nel periodo prima il confronto non dice niente. */
+const CHANGE_MIN_SOLD = 100;
+/**
+ * Le vendite contro lo stesso tempo subito prima, in percentuale. Le ultime ore le vediamo in ritardo: i due periodi
+ * finiscono tutti e due quattro ore fa, così si confrontano ore già complete.
+ */
+export function salesChange(lines: readonly SaleLine[], hours: number, now: number): Record<SalesKey, number> | null {
+  const end = Math.floor(now / HOUR) * HOUR - SALES_DAY_LAG_HOURS * HOUR;
+  const sum = (from: number, to: number) => lines.reduce((s, l) => (l.t >= from && l.t < to ? { n: s.n + l.n, v: s.v + l.n * l.price } : s), { n: 0, v: 0 });
+  const [a, b] = [sum(end - 2 * hours * HOUR, end - hours * HOUR), sum(end - hours * HOUR, end)];
+  if (a.n < CHANGE_MIN_SOLD || !b.n) return null;
+  const pct = (x: number, y: number) => (y / x - 1) * 100;
+  return { spent: pct(a.v, b.v), sold: pct(a.n, b.n), avg: pct(a.v / a.n, b.v / b.n) };
+}
+
+export type PulseStock = { points: TrendPoint[]; moves: ReturnType<typeof stockMoves> };
+export type PulseSales = { moves: ReturnType<typeof salesMoves>; change: ReturnType<typeof salesChange> };
+export type MarketPulse = { stock: Record<MarketRange, PulseStock>; sales: Record<"24h" | "7d" | "30d", PulseSales> };
+
+/** Punti e pezzi di un periodo: le righe degli istanti scelti più il prezzo di adesso. */
+export function pulseStock(rows: readonly HistoryRow[], minPieces = TREND_MIN_PIECES): PulseStock {
+  const points = marketTrend(rows, minPieces);
+  return { points, moves: points.length > 1 ? stockMoves(rows, points[0].t, points[points.length - 1].t) : { value: [], typical: [], listings: [] } };
 }
 
 // ---------- 24 ore ----------

@@ -2,7 +2,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { bidShare, breadth, daysOfStock, gradeBand, gradeSpread, groupRows, heatOf, lastSalesDays, marketTrend, median, priceBands, spendShare, squarify, trendHours, type HistoryRow } from "./overview.ts";
+import { bidShare, breadth, daysOfStock, gradeBand, gradeSpread, groupRows, heatOf, lastSalesDays, marketTrend, median, priceBands, pulseDays, pulseInstants, salesChange, salesMoves, spendShare, squarify, stockMoves, type HistoryRow } from "./overview.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOverviewLabels } from "../marketOverviewLabels.ts";
 
@@ -21,18 +21,40 @@ describe("andamento del pezzo tipico", () => {
       row("a", 3, 80, 9), row("b", 3, 160), row("c", 3, 40), row("d", 3, 9_000), row("nuovo", 3, 50_000),
     ];
     const t = marketTrend(rows, 4);
-    assert.deepEqual(t.map((p) => [p.t, Math.round(p.pct), p.listings]), [[2, 0, 8], [3, -20, 13]]);
+    assert.deepEqual(t.map((p) => [p.t, Math.round(p.pct), p.listings, p.value]), [[2, 0, 8, 360], [3, -20, 13, 59_280]]);
     assert.deepEqual(marketTrend(rows, 50), []);
   });
   test("salta un istante letto a metà", () => {
     const full = (t: number, p: number) => ["a", "b", "c", "d"].map((h) => row(h, t, p));
     assert.deepEqual(marketTrend([...full(1, 100), row("a", 2, 10), row("b", 2, 10), ...full(3, 50)], 4).map((p) => p.t), [1, 3]);
   });
-  test("le ore da leggere: una ogni quattro, fino all'ultima piena", () => {
-    const h = trendHours(Date.parse("2026-12-14T01:20:00Z"));
-    assert.equal(h.length, 43);
-    assert.equal(new Date(h[42]).toISOString(), "2026-12-14T00:00:00.000Z");
-    assert.equal(new Date(h[0]).toISOString(), "2026-12-07T00:00:00.000Z");
+  test("gli istanti da leggere: ogni ora, ogni quattro, ogni dodici, fino all'ultimo pieno", () => {
+    const now = Date.parse("2026-12-14T13:20:00Z");
+    const ends = (r: "24h" | "7d" | "30d") => { const h = pulseInstants(r, now); return [h.length, new Date(h[0]).toISOString(), new Date(h[h.length - 1]).toISOString()]; };
+    assert.deepEqual(ends("24h"), [25, "2026-12-13T13:00:00.000Z", "2026-12-14T13:00:00.000Z"]);
+    assert.deepEqual(ends("7d"), [43, "2026-12-07T12:00:00.000Z", "2026-12-14T12:00:00.000Z"]);
+    assert.deepEqual(ends("30d"), [61, "2026-11-14T12:00:00.000Z", "2026-12-14T12:00:00.000Z"]);
+  });
+  test("i giorni di «tutto»: dal 9 dicembre a ieri, mai più di 60", () => {
+    assert.deepEqual(pulseDays(Date.parse("2026-12-12T01:00:00Z")), ["2026-12-09", "2026-12-10", "2026-12-11"]);
+    const year = pulseDays(Date.parse("2027-12-12T01:00:00Z"));
+    assert.ok(year.length <= 60 && year.length > 40 && year[year.length - 1] === "2027-12-11", String(year.length));
+  });
+  test("chi ha mosso il mercato: arrivi e finiti per intero, i centesimi non contano fra i rialzi", () => {
+    const m = stockMoves([row("a", 1, 1000, 2), row("fine", 1, 5000, 1), row("cent", 1, 10, 1), row("a", 2, 1500, 9), row("nuovo", 2, 300, 4), row("cent", 2, 30, 1)], 1, 2);
+    assert.deepEqual(m.value, [{ hash: "fine", v: -5000 }, { hash: "a", v: 500 }, { hash: "nuovo", v: 300 }, { hash: "cent", v: 20 }]);
+    assert.deepEqual(m.typical, [{ hash: "a", v: 50 }]);
+    assert.deepEqual(m.listings, [{ hash: "a", v: 7 }, { hash: "nuovo", v: 4 }, { hash: "fine", v: -1 }]);
+  });
+  test("vendite: chi pesa di più e il confronto con il periodo prima, senza le ultime quattro ore", () => {
+    const H = 3_600_000;
+    const now = Date.parse("2026-12-14T12:30:00Z");
+    const l = (hash: string, ago: number, n: number, price: number) => ({ hash, t: Date.parse("2026-12-14T12:00:00Z") - ago * H, n, price });
+    const lines = [l("a", 1, 999, 10), l("a", 10, 50, 100), l("b", 11, 10, 900), l("a", 30, 120, 100)];
+    assert.deepEqual(salesMoves(lines, now - 24 * H), { spent: [{ hash: "a", v: 14_990 }, { hash: "b", v: 9000 }], sold: [{ hash: "a", v: 1049 }, { hash: "b", v: 10 }], avg: [{ hash: "b", v: 900 }, { hash: "a", v: 100 }] });
+    const c = salesChange(lines, 24, now)!;
+    assert.deepEqual([Math.round(c.spent), Math.round(c.sold)], [17, -50]);
+    assert.equal(salesChange(lines.slice(0, 3), 24, now), null);
   });
 });
 

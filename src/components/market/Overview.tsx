@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page";
+import { patchLabel, patchOrder, patches } from "@/lib/data/cards";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET, type MarketEntry } from "@/lib/market/filters";
 import { iconUrl } from "@/lib/market/market";
 import { liveOffers } from "@/lib/market/offers";
-import { bidShare, breadth, daysOfStock, gradeSpread, groupRows, lastSalesDays, priceBands, spendShare, type TrendPoint } from "@/lib/market/overview";
-import { loadMarketTrends } from "@/lib/market/overviewQueries";
+import { bidShare, breadth, daysOfStock, gradeSpread, groupRows, lastSalesDays, priceBands, spendShare } from "@/lib/market/overview";
+import { loadMarketPulse } from "@/lib/market/overviewQueries";
 import { loadMarketBoard } from "@/lib/market/queries";
 import { marketSummary } from "@/lib/market/sales";
 import { loadDepthBoard, loadOfferReads, loadSalesOverview } from "@/lib/market/salesQueries";
@@ -25,18 +26,16 @@ import { PageNotes } from "@/components/PageNotes";
 import { Change } from "./Change";
 import { GradeBadge } from "./GradeBadge";
 import { MarketMoney } from "./currency";
+import { MarketPulse, type PulsePiece } from "./MarketPulse";
 import { MoneyMap, type MapPiece } from "./MoneyMap";
 import { PriceBands } from "./PriceBands";
 import { ReadAgo } from "./ReadAgo";
-import { SummaryCells } from "./Sales";
-import { SalesChart } from "./SalesChart";
-import { TrendChart, type TrendSeries } from "./TrendChart";
 import "./market.css";
 
 /**
  * La panoramica del Mercato, /market/overview (14/12/2026, Pierluigi: "riusciamo a creare un overview dashboard del market?
- * con tutti i dati possibili e anche i trend principali?"): i numeri di adesso, gli otto trend, prezzo tipico, offerte e
- * vendite nel tempo, dove vanno i soldi, chi sale e chi scende, i totali per tipo, prezzo e grado. Solo dati già raccolti
+ * con tutti i dati possibili e anche i trend principali?"): il riquadro con le sei misure nel tempo (MarketPulse), i trend,
+ * dove vanno i soldi, chi sale e chi scende, i totali per tipo, prezzo e grado. Solo dati già raccolti
  * per le altre pagine; finché il giro è a metà niente totali parziali. I conti stanno in src/lib/market/overview.ts.
  */
 
@@ -45,7 +44,7 @@ const pageNow = () => Date.now();
 
 export async function marketOverviewMeta(locale: Locale): Promise<Metadata> {
   const m = marketOverviewLabels[locale].meta;
-  const indexable = (await loadMarketTrends()).week.length > 1;
+  const indexable = (await loadMarketPulse()).stock["24h"].points.length > 1;
   const meta = pageMeta(locale, "/market/overview", m.title, m.description, undefined, { noindex: !indexable });
   return indexable ? meta : dropHreflang(meta);
 }
@@ -54,7 +53,7 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
   const L = marketOverviewLabels[locale];
   const l = marketLabels[locale];
   const chart = marketSalesLabels[locale].chart;
-  const [board, depth, sales, reads, trends] = await Promise.all([loadMarketBoard("origins"), loadDepthBoard(), loadSalesOverview(), loadOfferReads(), loadMarketTrends()]);
+  const [board, depth, sales, reads, pulse] = await Promise.all([loadMarketBoard("origins"), loadDepthBoard(), loadSalesOverview(), loadOfferReads(), loadMarketPulse()]);
   const now = pageNow();
   const items = board?.items ?? [];
   const fx = board?.fx ?? [];
@@ -74,7 +73,7 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
       <h1 className="sr-only">{L.h1}</h1>
     </>
   );
-  if (!summary || !depth || !sales || trends.week.length < 2)
+  if (!summary || !depth || !sales || pulse.stock["24h"].points.length < 2)
     return (
       <div className="px-4 py-5 sm:px-6 2xl:px-10">
         {head}
@@ -101,7 +100,6 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
   const change = (e: MarketEntry) => (e.listings > 0 && e.price !== null && e.price24h ? (e.price / e.price24h - 1) * 100 : null);
 
   // ---------- trend ----------
-  const [from, to] = [trends.week[0], trends.week[trends.week.length - 1]];
   const day24 = breadth(entries);
   const days = lastSalesDays(sales.days, now);
   const focus = spendShare(depth);
@@ -111,10 +109,8 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
   const best = grades.find((g) => g.times !== null);
   const times = (x: number) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(x)}×`;
   const tone = (n: number) => (n <= -0.5 ? "mkt-down" : n >= 0.5 ? "mkt-up" : undefined);
-  const supply = from.listings > 0 ? (to.listings / from.listings - 1) * 100 : 0;
   const soldMove = days ? (days.day.n / days.before.n - 1) * 100 : 0;
   const facts: { id: string; value: ReactNode; text: string }[] = [
-    { id: "price", value: <span className={tone(to.pct)}>{pct(to.pct)}</span>, text: say(L.facts.price, { day: dayName(from.t) }) },
     ...(day24
       ? [
           {
@@ -128,7 +124,6 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
           },
         ]
       : []),
-    { id: "supply", value: pct(supply), text: say(L.facts.supply, { day: dayName(from.t), a: int(from.listings), b: int(to.listings) }) },
     ...(days ? [{ id: "sales", value: pct(soldMove), text: say(L.facts.sales, { day: dayName(days.day.t), a: int(days.day.n), b: int(days.before.n) }) }] : []),
     ...(focus !== null ? [{ id: "focus", value: pct(focus, false), text: L.facts.focus }] : []),
     ...(bid !== null ? [{ id: "bid", value: pct(bid, false), text: L.facts.bid }] : []),
@@ -136,9 +131,20 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
     ...(best ? [{ id: "grade", value: times(best.times!), text: fillMarket(L.facts.grade, { g: best.grade }) }] : []),
   ];
 
-  // ---------- grafici ----------
-  const series = (label: string, v: (p: TrendPoint) => number): TrendSeries[] =>
-    ([["7d", trends.week, false], ["30d", trends.month, true]] as const).flatMap(([id, points, daily]) => (points.length > 1 ? [{ id, label: l.item.ranges[id], aria: fillMarket(label, { range: l.item.ranges[id] }), daily, points: points.map((p) => ({ t: p.t, v: v(p) })) }] : []));
+  // ---------- il riquadro in cima ----------
+  const moving = new Set([...Object.values(pulse.stock), ...Object.values(pulse.sales)].flatMap((x) => Object.values(x.moves).flatMap((list) => list.map((m) => m.hash))));
+  const pulsePieces: Record<string, PulsePiece> = Object.fromEntries(
+    [...moving].flatMap((hash) => {
+      const e = byHash.get(hash);
+      return e ? [[hash, { href: href(locale, `/market/${e.slug}`), title: e.title, tag: tag(e), image: image(e) ?? null }]] : [];
+    }),
+  );
+  const firstSale = Math.min(...sales.days.map((d) => d.t), now);
+  const patchDays = patchOrder.flatMap((id) => {
+    const t = Date.parse(patches[id].at ?? patches[id].date);
+    return t >= firstSale ? [{ t, label: patches[id].label ? patchLabel(id, locale) : fillMarket(L.pulse.patch, { n: id }) }] : [];
+  });
+  const strip = marketSalesLabels[locale].strip;
 
   // ---------- mappa ----------
   const spent = depth.filter((d) => d.value7 > 0).sort((a, b) => b.value7 - a.value7);
@@ -189,17 +195,34 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
   return (
     <div className="mkt-ov px-4 py-5 sm:px-6 2xl:px-10">
       {head}
-      <dl className="mkt-sum is-wide" aria-label={marketSalesLabels[locale].strip.label}>
-        <SummaryCells locale={locale} summary={summary} usdPerEur={usdPerEur} />
-        {readAt ? (
-          <div className="is-read">
-            <dt>{l.showcase.lastRead}</dt>
-            <dd>
-              <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
-            </dd>
-          </div>
-        ) : null}
-      </dl>
+      <MarketPulse
+        pulse={pulse}
+        hours={sales.hours}
+        days={sales.days}
+        fx={fx}
+        usdPerEur={usdPerEur}
+        now={now}
+        pieces={pulsePieces}
+        patches={patchDays}
+        locale={locale}
+        labels={L.pulse}
+        ranges={l.item.ranges}
+        data={{ table: chart.table, time: chart.time, empty: chart.empty }}
+      >
+        <p className="mkt-pulse-foot">
+          <span>
+            <b>{money(summary.sellValue)}</b> {fillMarket(strip.offers, { n: int(summary.listings) })}
+          </span>
+          <span>
+            <b>{money(summary.buyValue)}</b> {fillMarket(strip.orders, { n: int(summary.wanted) })}
+          </span>
+          {readAt ? (
+            <span className="is-read">
+              {l.showcase.lastRead}: <ReadAgo iso={readAt} locale={locale} utcLabel={l.status.utc} />
+            </span>
+          ) : null}
+        </p>
+      </MarketPulse>
 
       <section aria-labelledby="ov-facts">
         <h2 id="ov-facts" className="t-item">
@@ -214,18 +237,6 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </section>
-
-      <div className="mkt-ov-charts">
-        <section aria-labelledby="ov-price">
-          <TrendChart id="ov-price" title={L.trend.title} series={series(L.trend.aria, (p) => p.pct)} pct locale={locale} labels={{ table: chart.table, time: chart.time, value: L.trend.value }} />
-        </section>
-        <section aria-labelledby="ov-offers">
-          <TrendChart id="ov-offers" title={L.offers.title} series={series(L.offers.aria, (p) => p.listings)} locale={locale} labels={{ table: chart.table, time: chart.time, value: L.offers.value }} />
-        </section>
-        <section aria-labelledby="ov-sales">
-          <SalesChart hours={sales.hours} days={sales.days} fx={fx} usdPerEur={usdPerEur} now={now} locale={locale} labels={chart} ranges={l.item.ranges} id="ov-sales" />
-        </section>
-      </div>
 
       <MoneyMap id="ov-map" title={L.map.title} hint={L.map.hint} legend={L.map} aria={L.map.aria} pieces={pieces} more={L.map.more} usdPerEur={usdPerEur} locale={locale} />
 

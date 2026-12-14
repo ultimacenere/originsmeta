@@ -2,56 +2,77 @@ import { readFileSync } from "node:fs";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { supabasePublic } from "@/lib/supabase/public";
-import { marketTrend, trendHours, type HistoryRow, type TrendPoint } from "./overview";
+import { pulseDays, pulseInstants, pulseStock, salesChange, salesMoves, type HistoryRow, type MarketPulse } from "./overview";
+import type { SaleLine } from "./sales";
 
 /**
- * L'andamento del Mercato per /market/overview (14/12/2026): una lettura ogni dieci minuti per tutte le lingue (la voce
- * della cache è una sola e tiene solo i punti del grafico, non le migliaia di righe lette). Sette giorni a un punto ogni
- * quattro ore più il prezzo di adesso, trenta giorni a un punto al giorno. Gli errori lanciano: l'ISR tiene la pagina di
- * prima. In `next dev` con MARKET_FIXTURE lo storico viene dal file.
+ * Le sei misure del riquadro in cima a /market/overview (14/12/2026): una lettura ogni dieci minuti per tutte le lingue
+ * (la voce della cache è una sola e tiene solo punti e pezzi scelti, non le migliaia di righe lette). Un punto all'ora per
+ * 24 ore, ogni quattro per 7 giorni, ogni dodici per 30, un giorno per "tutto"; in fondo sempre il prezzo di adesso. Gli
+ * errori lanciano: l'ISR tiene la pagina di prima. In `next dev` con MARKET_FIXTURE lo storico viene dal file.
  */
-export type MarketTrends = { week: TrendPoint[]; month: TrendPoint[] };
-
 const PAGE = 1000;
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+/** Istanti per richiesta: l'indirizzo con tutti insieme sarebbe troppo lungo. */
+const CHUNK = 30;
 type Raw = { hash_name: string; close: number | null; listings: number; at: string };
+type Sale = { hash_name: string; hour: string; price: number; sold: number };
 
 const rowsOf = (raw: readonly Raw[]): HistoryRow[] => raw.flatMap((r) => (r.close !== null && r.listings > 0 ? [{ hash: r.hash_name, t: Date.parse(r.at), close: r.close, listings: r.listings }] : []));
-const trends = (week: readonly Raw[], month: readonly Raw[]): MarketTrends => ({ week: marketTrend(rowsOf(week)), month: marketTrend(rowsOf(month)) });
 
-async function readTrends(): Promise<MarketTrends> {
+function build(hourly: readonly HistoryRow[], daily: readonly HistoryRow[], live: readonly HistoryRow[], lines: readonly SaleLine[], now: number): MarketPulse {
+  const of = (range: "24h" | "7d" | "30d") => {
+    const keep = new Set(pulseInstants(range, now));
+    return pulseStock([...hourly.filter((r) => keep.has(r.t)), ...live]);
+  };
+  const today = Math.floor(now / DAY) * DAY;
+  // gli stessi inizi delle barre (salesBars): l'elenco di fianco conta le vendite che si vedono
+  return {
+    stock: { "24h": of("24h"), "7d": of("7d"), "30d": of("30d"), all: pulseStock([...daily, ...live]) },
+    sales: {
+      "24h": { moves: salesMoves(lines, Math.floor(now / HOUR) * HOUR - 23 * HOUR), change: salesChange(lines, 24, now) },
+      "7d": { moves: salesMoves(lines, today - 6 * DAY), change: salesChange(lines, 7 * 24, now) },
+      "30d": { moves: salesMoves(lines, today - 29 * DAY), change: null },
+    },
+  };
+}
+
+async function readPulse(): Promise<MarketPulse> {
   const db = supabasePublic();
-  if (!db) return { week: [], month: [] };
   const now = Date.now();
-  const all = async (page: (from: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<Raw[]> => {
-    const out: Raw[] = [];
+  if (!db) return build([], [], [], [], now);
+  const all = async <T,>(page: (from: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T[]> => {
+    const out: T[] = [];
     for (let from = 0; ; from += PAGE) {
       const { data, error } = await page(from);
       if (error) throw new Error(`[market overview] ${error.message}`);
-      const rows = (data ?? []) as Raw[];
+      const rows = (data ?? []) as T[];
       out.push(...rows);
       if (rows.length < PAGE) return out;
     }
   };
-  const hours = trendHours(now).map((t) => new Date(t).toISOString());
-  const since = new Date(now - 30 * DAY).toISOString().slice(0, 10);
-  const [week, month, live] = await Promise.all([
-    all((from) => db.from("market_prices_hourly").select("hash_name, close, listings, at:hour").eq("source", "origins").in("hour", hours).order("hour").order("hash_name").range(from, from + PAGE - 1)),
-    all((from) => db.from("market_prices_daily").select("hash_name, close, listings, at:day").eq("source", "origins").gte("day", since).order("day").order("hash_name").range(from, from + PAGE - 1)),
-    all((from) => db.from("market_items").select("hash_name, close:price, listings").eq("source", "origins").order("hash_name").range(from, from + PAGE - 1)),
+  const instants = [...new Set((["24h", "7d", "30d"] as const).flatMap((r) => pulseInstants(r, now)))].sort((a, b) => a - b).map((t) => new Date(t).toISOString());
+  const chunks = Array.from({ length: Math.ceil(instants.length / CHUNK) }, (_, i) => instants.slice(i * CHUNK, (i + 1) * CHUNK));
+  const days = pulseDays(now);
+  const [hourly, daily, live, sales] = await Promise.all([
+    Promise.all(chunks.map((c) => all<Raw>((from) => db.from("market_prices_hourly").select("hash_name, close, listings, at:hour").eq("source", "origins").in("hour", c).order("hour").order("hash_name").range(from, from + PAGE - 1)))),
+    all<Raw>((from) => db.from("market_prices_daily").select("hash_name, close, listings, at:day").eq("source", "origins").in("day", days).order("day").order("hash_name").range(from, from + PAGE - 1)),
+    all<Raw>((from) => db.from("market_items").select("hash_name, close:price, listings").eq("source", "origins").order("hash_name").range(from, from + PAGE - 1)),
+    all<Sale>((from) => db.from("market_sales").select("hash_name, hour, price, sold").eq("source", "origins").gte("hour", new Date(now - 30 * DAY).toISOString()).order("hour").order("hash_name").range(from, from + PAGE - 1)),
   ]);
   const at = new Date(now).toISOString();
-  return trends([...week, ...live.map((r) => ({ ...r, at }))], month);
+  const lines = sales.map((s) => ({ hash: s.hash_name, t: Date.parse(s.hour), price: s.price, n: s.sold }));
+  return build(rowsOf(hourly.flat()), rowsOf(daily), rowsOf(live.map((r) => ({ ...r, at }))), lines, now);
 }
 
-const cached = unstable_cache(readTrends, ["market-overview-trends-v1"], { revalidate: 600, tags: ["market-overview"] });
+const cached = unstable_cache(readPulse, ["market-overview-pulse-v1"], { revalidate: 600, tags: ["market-overview"] });
 
-export const loadMarketTrends = cache(async (): Promise<MarketTrends> => {
+export const loadMarketPulse = cache(async (): Promise<MarketPulse> => {
   const path = process.env.MARKET_FIXTURE;
   if (process.env.NODE_ENV !== "development" || !path) return cached();
   type H = { hour?: string; day?: string; close: number; listings: number };
   const history = (JSON.parse(readFileSync(path, "utf8")) as { origins?: { history?: Record<string, { hourly?: H[]; daily?: H[] }> } }).origins?.history ?? {};
-  const flat = (k: "hourly" | "daily", keep: (at: string) => boolean): Raw[] =>
-    Object.entries(history).flatMap(([hash_name, h]) => (h[k] ?? []).map((r) => ({ hash_name, close: r.close, listings: r.listings, at: (r.hour ?? r.day)! })).filter((r) => keep(r.at)));
-  return trends(flat("hourly", (at) => new Date(at).getUTCHours() % 4 === 0), flat("daily", () => true));
+  const flat = (k: "hourly" | "daily"): HistoryRow[] => rowsOf(Object.entries(history).flatMap(([hash_name, h]) => (h[k] ?? []).map((r) => ({ hash_name, close: r.close, listings: r.listings, at: (r.hour ?? r.day)! }))));
+  return build(flat("hourly"), flat("daily"), [], [], Date.now());
 });
