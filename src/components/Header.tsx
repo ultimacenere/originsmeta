@@ -25,7 +25,7 @@ type NavSub = { label: string; path: string; mobile?: boolean; locked?: boolean;
 type NavItem = { label: string; path: string; locked?: boolean; external?: string; sub?: NavSub[] };
 
 /**
- * Dove porta una voce: `external` per un altro sito (01/12/2026: la voce Market porta a OmniMeta Shop), altrimenti la
+ * Dove porta una voce: `external` per un altro sito (la voce Shop porta a OmniMeta Shop), altrimenti la
  * pagina del sito nella lingua. Per le voci esterne `path` è solo la chiave della voce, non un indirizzo.
  */
 export function navHref(locale: Locale, it: { path: string; external?: string }): string {
@@ -50,6 +50,15 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
     { label: dict.nav.theoryCraft, path: THEORY_PATH, mobile: true },
     { label: dict.nav.theoryDecks, path: THEORY_DECKS_PATH, mobile: true },
   ];
+  // le tier list, come le schede di TierListHeader: dal 14/12/2026 sotto Analytics (Pierluigi: "Tierlist finiscono sotto
+  // analytics"), prima erano una voce del menu principale; nella tendina del telefono e nel footer solo la prima, che ha le
+  // schede di tutte
+  const tierLists = [
+    { label: dict.nav.tierList, path: "/tier-list", mobile: true },
+    { label: `${dict.nav.tierList} · ${t.sourceCommunity}`, path: "/tier-list/community" },
+    { label: `${dict.nav.tierList} · ${t.sourceVotes}`, path: "/tier-list/votes" },
+    { label: `${dict.nav.tierList} · ${t.sourcePlayed}`, path: "/tier-list/most-played" },
+  ];
   return [
     {
       label: dict.nav.news,
@@ -58,19 +67,6 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
       sub: [
         { label: dict.nav.news, path: "/news" },
         { label: dict.nav.comics, path: "/news/comics", mobile: true },
-      ],
-    },
-    {
-      label: dict.nav.tierList,
-      path: "/tier-list",
-      // sottomenu del menu desktop (01/10/2026, Pierluigi): le tier list, come le schede di TierListHeader; la voce
-      // "Win rate" (30/09–11/10/2026) non c'è più: le statistiche stanno sotto Analytics (12/10/2026)
-      sub: [
-        { label: t.sourceOfficial, path: "/tier-list" },
-        { label: t.sourceCommunity, path: "/tier-list/community" },
-        // voti alle carte da 1 a 10 (06/10/2026): la tier list costruita dai voti degli iscritti
-        { label: t.sourceVotes, path: "/tier-list/votes" },
-        { label: t.sourcePlayed, path: "/tier-list/most-played" },
       ],
     },
     {
@@ -101,13 +97,14 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
             sub: [
               { label: dict.nav.analytics, path: "/analytics" },
               { label: dict.nav.tracker, path: "/tracker", mobile: true },
+              ...tierLists,
               // la voce "Crimson Cup" (20/10–11/12/2026) non c'è più: torneo concluso, pagina in archivio (Pierluigi,
               // 11/12/2026: "archivia dall analytics le sezioni dedicate alla crimsoncup"); ci porta la scheda dell'evento
               // fra i passati di /tournaments
             ],
           },
         ]
-      : []),
+      : [{ label: dict.nav.tierList, path: "/tier-list", sub: tierLists.map((s) => ({ ...s, mobile: false })) }]),
     {
       label: dict.nav.decks,
       path: "/decks",
@@ -132,23 +129,11 @@ export function navItems(dict: Dictionary, locale: Locale): NavItem[] {
           },
         ]),
     { label: dict.nav.events, path: "/tournaments" },
-    // il tracker dei prezzi del Mercato di Steam fra le voci principali, al posto delle FAQ (18/10/2026, Pierluigi: "sposta
-    // mercato e il suo lucchetto nel main menu, voglio che gli utenti vedano"; il 18/10 era stato per poche ore nel
-    // sottomenu Database): con il lucchetto finché è in prova riservata (MARKET_PUBLIC spento: "solo io e Davdas")
-    // senza lucchetto dal 03/11/2026: aperto agli iscritti (src/lib/membersOnly.ts), chi non lo è trova l'invito a registrarsi
-    // Market porta a OmniMeta Shop e il tracker dei prezzi sta nel sottomenu (01/12/2026, Pierluigi: "rimuovere dalla
-    // tendina il market che verrà collegato solo ad originsmeta attraverso la voce del menu Market, il tool vivrà nella voce
-    // market tracker nel sotto menu di market"): lo shop non è più nella tendina dei siti del logo. La voce principale si
-    // accende sulle pagine del tracker (`also` dalle voci del sottomenu); il lucchetto sta sul tracker
-    {
-      label: dict.nav.market,
-      path: "/shop",
-      external: SHOP_HOME_URL,
-      sub: [
-        { label: "OmniMeta Shop", path: "/shop", external: SHOP_HOME_URL },
-        { label: dict.nav.marketTracker, path: "/market", mobile: true, locked: !MARKET_PUBLIC && !MARKET_MEMBERS_ONLY },
-      ],
-    },
+    // MarketAnalytics, il tracker dei prezzi del Mercato di Steam, e lo Shop sono due voci (14/12/2026, Pierluigi:
+    // "Marketanalytics sul main menu, Shop sul main menu"); dall'01/12/2026 erano una sola, "Mercato", con lo Shop davanti e
+    // il tracker nel sottomenu. Aperto agli iscritti (src/lib/membersOnly.ts); il lucchetto solo se torna in prova riservata
+    { label: dict.nav.marketTracker, path: "/market", locked: !MARKET_PUBLIC && !MARKET_MEMBERS_ONLY },
+    { label: dict.nav.shop, path: "/shop", external: SHOP_HOME_URL },
   ];
 }
 
@@ -192,7 +177,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                   <div className="nav-drop-box" role="group" aria-label={it.label}>
                     {it.sub.map((s) => (
                       // esatta solo la voce uguale a quella principale (/tier-list, /decks…): /cards/<slug> accende "Carte"
-                      <NavLink key={s.path} href={navHref(locale, s)} exact={s.path === it.path} className="nav-link-block">
+                      <NavLink key={s.path} href={navHref(locale, s)} exact={s.path === it.path || s.path === "/tier-list"} className="nav-link-block">
                         {s.label}
                         {s.locked ? <LockMark label={dict.nav.locked} /> : null}
                       </NavLink>

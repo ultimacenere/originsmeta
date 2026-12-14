@@ -29,7 +29,7 @@ test("nella tendina solo gli altri siti: al sito attuale porta la casetta", () =
   );
 });
 
-test("tutti i siti fan online del network, nello stesso ordine su ogni sito (lo shop no: sta nel menu Market)", () => {
+test("tutti i siti fan online del network, nello stesso ordine su ogni sito (lo shop no: ha la sua voce del menu)", () => {
   assert.deepEqual(
     SITES.map((s) => [s.id, s.url]),
     [

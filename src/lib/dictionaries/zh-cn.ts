@@ -23,8 +23,8 @@ export const zhCn: Dictionary = {
     guidesMenu: "数据库",
     guides: "攻略",
     locations: "地点",
-    // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
-    market: "市场",
+    /** OmniMeta Shop, voce del menu principale (14/12/2026) */
+    shop: "商店",
     marketTracker: "MarketAnalytics",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "限定开放",

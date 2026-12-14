@@ -28,7 +28,8 @@ export const ru: Dictionary = {
     guidesMenu: "База данных",
     guides: "Гайды",
     locations: "Локации",
-    market: "Рынок",
+    /** OmniMeta Shop, voce del menu principale (14/12/2026) */
+    shop: "Магазин",
     marketTracker: "MarketAnalytics",
     locked: "доступ ограничен",
     analytics: "Analytics",

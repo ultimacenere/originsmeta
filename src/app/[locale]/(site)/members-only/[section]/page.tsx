@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const section = asSection((await params).section);
   if (!section) notFound();
   if (section === "analytics") return pageMeta(locale, "/analytics", dict.tier.winrate.title, dict.tier.winrate.description);
-  return dropHreflang(pageMeta(locale, membersOnlyPath[section], dict.nav[section], membersOnlyLabels[locale].metaDescription, undefined, { noindex: true }));
+  return dropHreflang(pageMeta(locale, membersOnlyPath[section], dict.nav.marketTracker, membersOnlyLabels[locale].metaDescription, undefined, { noindex: true }));
 }
 
 /** Larghezze fisse delle righe finte: la sagoma è uguale per tutti e non cambia a ogni visita. */
@@ -100,7 +100,7 @@ export default async function MembersOnlyPage({ params }: { params: Params }) {
         />
       ) : null}
       {analytics ? <p className="kicker text-mint">{dict.nav.analytics}</p> : null}
-      <h1 className={analytics ? "t-page mt-2" : "t-page"}>{analytics ? dict.tier.winrate.h1 : dict.nav[section]}</h1>
+      <h1 className={analytics ? "t-page mt-2" : "t-page"}>{analytics ? dict.tier.winrate.h1 : dict.nav.marketTracker}</h1>
       <div className="relative mt-8">
         <Silhouette />
         <div className="absolute inset-0 flex items-start justify-center pt-10 sm:pt-16">

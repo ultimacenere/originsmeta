@@ -17,8 +17,8 @@ export const en = {
     guidesMenu: "Database",
     guides: "Guides",
     locations: "Locations",
-    // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
-    market: "Market",
+    /** OmniMeta Shop, voce del menu principale (14/12/2026) */
+    shop: "Shop",
     marketTracker: "MarketAnalytics",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "reserved",

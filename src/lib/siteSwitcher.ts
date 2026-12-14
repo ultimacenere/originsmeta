@@ -17,7 +17,7 @@ import type { Locale } from "@/lib/i18n";
  * che cliccando riporta alla home del sito, cosi non si deve sempre aprire la tendina, questo vale per tutti i siti").
  *
  * OmniMeta Shop non è nella tendina (01/12/2026, Pierluigi: "rimuovere dalla tendina il market che verrà collegato solo
- * ad originsmeta attraverso la voce del menu Market"): lo shop si raggiunge dalla voce Market del menu di OriginsMeta
+ * ad originsmeta attraverso la voce del menu Market"): lo shop si raggiunge dalla voce Shop del menu di OriginsMeta
  * (Header.tsx), la tendina tiene solo i siti fan. Quando un sito cambia logo si ricopia il file **con un nome nuovo**
  * (per esempio con il commit nel nome): /media/ ha un giorno di cache nel browser, e con lo stesso nome chi è già passato
  * vedrebbe il vecchio (successo con lo shop l'1/12).

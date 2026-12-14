@@ -25,8 +25,8 @@ export const pt: Dictionary = {
     guidesMenu: "Database",
     guides: "Guias",
     locations: "Locais",
-    // tracker dei prezzi del Mercato di Steam (/market), nel sottomenu Database (18/10/2026)
-    market: "Mercado",
+    /** OmniMeta Shop, voce del menu principale (14/12/2026) */
+    shop: "Loja",
     marketTracker: "MarketAnalytics",
     // accanto al lucchetto di una voce in prova riservata, per chi usa un lettore di schermo (18/10/2026)
     locked: "reservado",

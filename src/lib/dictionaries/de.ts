@@ -27,7 +27,8 @@ export const de: Dictionary = {
     guidesMenu: "Database",
     guides: "Guides",
     locations: "Orte",
-    market: "Markt",
+    /** OmniMeta Shop, voce del menu principale (14/12/2026) */
+    shop: "Shop",
     marketTracker: "MarketAnalytics",
     locked: "reserviert",
     analytics: "Analytics",
