@@ -99,14 +99,15 @@ test("l'header usa la tendina al posto del link del logo; nella tendina solo i l
   assert.match(analytics, /site_switch: \["site"\],/);
 });
 
-test("la voce Market porta a OmniMeta Shop e il MarketAnalytics sta nel sottomenu", () => {
+test("MarketAnalytics e Shop sono due voci del menu principale, le tier list stanno sotto Analytics (14/12/2026)", () => {
   const header = fs.readFileSync("src/components/Header.tsx", "utf8");
-  assert.match(header, /label: dict\.nav\.market,\s+path: "\/shop",\s+external: SHOP_HOME_URL,/);
-  assert.match(header, /\{ label: dict\.nav\.marketTracker, path: "\/market", mobile: true,/);
+  assert.match(header, /^    \{ label: dict\.nav\.shop, path: "\/shop", external: SHOP_HOME_URL \},$/m);
+  assert.match(header, /^    \{ label: dict\.nav\.marketTracker, path: "\/market",/m);
+  assert.match(header, /path: "\/tracker", mobile: true \},\s+\.\.\.tierLists,/);
   assert.match(fs.readFileSync("src/lib/shopSlide.ts", "utf8"), /export const SHOP_HOME_URL = "https:\/\/omnimeta\.shop";/);
   for (const l of locales) {
     const d = fs.readFileSync(`src/lib/dictionaries/${l}.ts`, "utf8");
-    assert.match(d, /marketTracker: "[^"]+",/, l);
+    assert.match(d, /shop: "[^"]+",\s+marketTracker: "[^"]+",/, l);
   }
   const footer = fs.readFileSync("src/components/Footer.tsx", "utf8");
   assert.match(footer, /href=\{navHref\(locale, it\)\}/, "anche il footer porta lo shop fuori dal sito");

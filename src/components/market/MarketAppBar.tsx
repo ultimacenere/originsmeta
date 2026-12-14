@@ -9,11 +9,11 @@ import "./market.css";
 
 /**
  * La barra del Mercato (09/12/2026, fase 1, Pierluigi: il tracker resta su /<lingua>/market ma deve sembrare un'app a
- * sé): marchio, sezioni (Tabellone; In vendita e Vendite, dal 13/12/2026; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3) e,
+ * sé): marchio, sezioni (Tabellone; Panoramica, dal 14/12/2026; In vendita e Vendite, dal 13/12/2026; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3) e,
  * sul tabellone, il selettore delle fonti dei prezzi "Steam / OmniMeta Shop / Entrambi", scritto nell'indirizzo
  * (`source`). Schede / Tabella sta accanto alla ricerca di ogni elenco (view.tsx). Sotto l'header del sito, che resta con il footer e le pagine legali.
  */
-export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string } }) {
+export function MarketAppBar({ labels, board, demo, alerts, sales, listings, overview }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string }; overview: { href: string; label: string } }) {
   const pathname = usePathname() ?? "";
   const filters = useBoardFilters();
   const inDemo = pathname === demo || pathname.startsWith(`${demo}/`);
@@ -38,7 +38,7 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings }: {
           <Link href={boardHref} className={`mkt-tab ${onBoard ? "is-on" : ""}`} aria-current={onBoard ? "page" : undefined}>
             {a.board}
           </Link>
-          {[listings, sales].map((x) => (
+          {[overview, listings, sales].map((x) => (
             <Link key={x.href} href={x.href} className={`mkt-tab ${pathname === x.href ? "is-on" : ""}`} aria-current={pathname === x.href ? "page" : undefined}>
               {x.label}
             </Link>

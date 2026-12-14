@@ -166,7 +166,7 @@ describe("date", () => {
 
 describe("Mercato", () => {
   test("vetrina, vendite e schede aperte, in ogni lingua; niente senza dati", () => {
-    for (const l of locales) assert.deepEqual(bySection("market", l).map((e) => e.url), ["/market", "/market/listings", "/market/sales", "/market/baby-bear-prestige-i"].map((p) => `${SITE}/${l}${p}`));
+    for (const l of locales) assert.deepEqual(bySection("market", l).map((e) => e.url), ["/market", "/market/listings", "/market/overview", "/market/sales", "/market/baby-bear-prestige-i"].map((p) => `${SITE}/${l}${p}`));
     assert.deepEqual(sectionEntries(sitemapPages(EMPTY_COMMUNITY), "market", "it", TODAY), []);
   });
 });

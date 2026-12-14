@@ -352,6 +352,7 @@ export function sitemapPages(data: SitemapInput): SitemapPage[] {
       ? [
           { path: "/market", section: "market", route: "/market", dates: [data.market.latest] } satisfies SitemapPage,
           { path: "/market/listings", section: "market", route: "/market/listings", dates: [data.market.latest] } satisfies SitemapPage,
+          { path: "/market/overview", section: "market", route: "/market/overview", dates: [data.market.latest] } satisfies SitemapPage,
           { path: "/market/sales", section: "market", route: "/market/sales", dates: [data.market.latest] } satisfies SitemapPage,
           ...data.market.items.map((m): SitemapPage => ({ path: `/market/${m.slug}`, section: "market", route: "/market/[slug]", dates: [m.latest] })),
         ]
