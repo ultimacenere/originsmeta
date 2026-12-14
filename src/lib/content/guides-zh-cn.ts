@@ -146,7 +146,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 - **传说。** Abraham Van Helsing，带领众人追捕 Dracula 的荷兰教授。
 - **生成的卡牌。** [Van Helsing's Tools](/zh-cn/cards/van-helsings-tools)，让你从四张生成的卡牌中选择一张打出：[Holy Water](/zh-cn/cards/holy-water)、[Silver Bullet](/zh-cn/cards/silver-bullet)、[Garlic](/zh-cn/cards/garlic) 或 [Wooden Stake](/zh-cn/cards/wooden-stake)（生成的卡牌：它们不在游戏收藏中，文本来自游戏文件）。
 - **补丁。** Van Helsing 本身没有变化。0.6.2 补丁中 Van Helsing's Tools 变为免费（1 → 0 法力），它生成的 Silver Bullet 从 3 点伤害降到 1 点（[补丁说明](/zh-cn/news/patch-0-6-2)）；2026年9月21日的试玩版补丁之后，Silver Bullet 也可以指定屏障为目标，Wooden Stake 可以指定生命值全满的角色为目标，但如果目标在揭示时没有受伤，它仍然会失效（[补丁说明](/zh-cn/news/demo-patch-notes-0921)）。
-- **OriginsMeta 上的卡组，2026年9月25日。** 三副：[Healing Healsing](/zh-cn/decks/community/healing-healsing-9411)、[Cure Control](/zh-cn/decks/community/cure-control-b630) 和 [CONTROL](/zh-cn/decks/community/control-2c2b)。
+- **OriginsMeta 上的卡组，2026年9月25日。** 三副：[Healing Healsing](/zh-cn/decks/community/healing-healsing-9411)、[Cure Control](/zh-cn/decks/community/cure-control-b630) 和 CONTROL。
 - **攻略。** [Van Helsing 卡组攻略：Healing Healsing](/zh-cn/guides/healing-healsing-guide) 以及[它的对局分析](/zh-cn/guides/healing-healsing-matchups)。
 - **卡牌页面。** [Van Helsing，传说卡：数据与文本](/zh-cn/cards/van-helsing)。
 
@@ -214,7 +214,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 - **传说。** 复活的亡者大军，死灵法师的最后手段。
 - **生成的卡牌。** [Zombie](/zh-cn/cards/zombie)，2/2 的生成卡牌，数量为填满你的战场所需的张数。
 - **补丁。** 没有改动。
-- **OriginsMeta 上的卡组，2026年9月25日。** 两副：[The Trick-or-Treat Legion](/zh-cn/decks/community/the-trick-or-treat-legion-72c4) 和 [FACE IS THE PLACE](/zh-cn/decks/community/face-is-the-place-b049)。
+- **OriginsMeta 上的卡组，2026年9月25日。** 两副：[The Trick-or-Treat Legion](/zh-cn/decks/community/the-trick-or-treat-legion-72c4) 和 FACE IS THE PLACE。
 - **攻略。** [Legion of the Dead 卡组攻略](/zh-cn/guides/trick-or-treat-legion-guide)。
 - **卡牌页面。** [Legion of the Dead，传说卡：数据与文本](/zh-cn/cards/legion-of-the-dead)。
 
@@ -229,7 +229,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 - **传说。** 用稻草、木棍和砖头盖房子的三只小猪，长大了，可没那么容易被吹倒。
 - **生成的卡牌。** [Not So Little Pig](/zh-cn/cards/not-so-little-pig)，一个具有践踏（Trample）的 3/3，另外两个地点各一只。
 - **补丁。** 0.6.2 补丁：从 4/4 改为 3/3，它召唤的小猪也相应变为 3/3（[补丁说明](/zh-cn/news/patch-0-6-2)）。
-- **OriginsMeta 上的卡组，2026年9月25日。** 四副：[3 Pigs Mid Range](/zh-cn/decks/community/3-pigs-mid-range-6311)、[Value Board](/zh-cn/decks/community/value-board-c44a)、[VALUE MAXXING](/zh-cn/decks/community/value-maxxing-739d) 和 [AGGRO /MIDRANGE PIGS GM](/zh-cn/decks/community/aggro-midrange-pigs-gm-6931)。
+- **OriginsMeta 上的卡组，2026年9月25日。** 四副：[3 Pigs Mid Range](/zh-cn/decks/community/3-pigs-mid-range-6311)、[Value Board](/zh-cn/decks/community/value-board-c44a)、VALUE MAXXING 和 [AGGRO /MIDRANGE PIGS GM](/zh-cn/decks/community/aggro-midrange-pigs-gm-6931)。
 - **攻略。** [Three Not So Little Pigs 卡组攻略](/zh-cn/guides/three-pigs-midrange-guide) 以及[它的对局分析](/zh-cn/guides/three-pigs-midrange-matchups)。
 - **卡牌页面。** [Three Not So Little Pigs，传说卡：数据与文本](/zh-cn/cards/three-not-so-little-pigs)。
 
@@ -395,7 +395,7 @@ Koin Games 在 2026年8月28日的 [Big Bob's Playtest Battle](/zh-cn/news/big-b
 
 **刚好卡在下限的一对。** [3 Pigs Mid Range](/zh-cn/decks/community/3-pigs-mid-range-6311)（Three Not So Little Pigs）和 [On Reveal Mid Range](/zh-cn/decks/community/on-reveal-mid-range-772e)（Mulan）共用五张卡：En Passant、Ali Baba、Bagheera、Frog Prince 和 Ellen Trechend。在对局中，它们占每副卡组 25 张牌中的十张，但只算五张：13 − 5 = **8 张独特卡牌**，正好是下限。再多一张共用的卡，这对组合就无法通过了。
 
-**差一张卡的一对。** [Buff](/zh-cn/decks/community/buff-6f60)（Robin Hood）和 [FACE IS THE PLACE](/zh-cn/decks/community/face-is-the-place-b049)（Legion of the Dead）共用六张卡：Musketeer、Defense Matrix、Bagheera、Three Blind Mice、Glinda 和 Galahad。13 − 6 = **7**：要让它们同时上场，这六张中必须有一张从其中一副卡组里移除。
+**差一张卡的一对。** [Buff](/zh-cn/decks/community/buff-6f60)（Robin Hood）和 FACE IS THE PLACE（Legion of the Dead）共用六张卡：Musketeer、Defense Matrix、Bagheera、Three Blind Mice、Glinda 和 Galahad。13 − 6 = **7**：要让它们同时上场，这六张中必须有一张从其中一副卡组里移除。
 
 如果 Koin 的计算方式不同，比如逐份计算，数字就会改变：规则一旦明确，我们会立即更新本攻略和构筑器。
 
@@ -415,7 +415,7 @@ Crimson Cup 是 Steam Next Fest 期间的锦标赛，而排位在几天前的 10
 
 截至 2026年9月25日 20:00 CEST，OriginsMeta 上共有 20 副已发布的卡组，由 10 张不同的传说卡带领。这构成 190 种可能的组合：
 
-- 14 对共用同一张传说卡：卡组构筑器会提示它们，在 Big Bob's Playtest Battle 中它们也不能进入同一阵容。它们往往是同一份卡表的不同版本，比如 [Healing Healsing](/zh-cn/decks/community/healing-healsing-9411)、[Cure Control](/zh-cn/decks/community/cure-control-b630) 和 [CONTROL](/zh-cn/decks/community/control-2c2b)，这三副 Van Helsing 卡组的 13 张卡中有 12 张相同；
+- 14 对共用同一张传说卡：卡组构筑器会提示它们，在 Big Bob's Playtest Battle 中它们也不能进入同一阵容。它们往往是同一份卡表的不同版本，比如 [Healing Healsing](/zh-cn/decks/community/healing-healsing-9411)、[Cure Control](/zh-cn/decks/community/cure-control-b630) 和 CONTROL，这三副 Van Helsing 卡组的 13 张卡中有 12 张相同；
 - 其余 176 对中，**174 对通过** 8 张卡的规则，其中 30 对完全没有共用的卡；
 - 两对未通过，都是 7 张，都含有 Buff：上面提到的 Buff 和 FACE IS THE PLACE，以及 Buff 和 [AGGRO /MIDRANGE PIGS GM](/zh-cn/decks/community/aggro-midrange-pigs-gm-6931)（Three Not So Little Pigs），它们共用 Bagheera、Mind Palace、Three Blind Mice、Beast、Glinda 和 Galahad。
 
@@ -429,19 +429,19 @@ Crimson Cup 是 Steam Next Fest 期间的锦标赛，而排位在几天前的 10
 | Spellcast + [The Trick-or-Treat Legion](/zh-cn/decks/community/the-trick-or-treat-legion-72c4) | Merlin、Legion of the Dead | 2：Golden Egg、Impundulu | 11 | 是 |
 | [King of Value Trade](/zh-cn/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/zh-cn/decks/community/healing-healsing-9411) | King Arthur、Van Helsing | 4：Shahrazad、Ali Baba、Boitata、Spellbook | 9 | 是 |
 | [Qoh](/zh-cn/decks/community/qoh-f876) + [Value Board](/zh-cn/decks/community/value-board-c44a) | Queen of Hearts、Three Not So Little Pigs | 5：Bagheera、Baby Bear、Mind Palace、Ellen Trechend、Cockatrice | 8 | 是，正好在下限 |
-| [Buff](/zh-cn/decks/community/buff-6f60) + [FACE IS THE PLACE](/zh-cn/decks/community/face-is-the-place-b049) | Robin Hood、Legion of the Dead | 6 | 7 | 否 |
+| [Buff](/zh-cn/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood、Legion of the Dead | 6 | 7 | 否 |
 
 有九对正好是 8 张：
 
 - [3 Pigs Mid Range](/zh-cn/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/zh-cn/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/zh-cn/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/zh-cn/decks/community/face-is-the-place-b049)
-- [CONTROL](/zh-cn/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/zh-cn/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/zh-cn/decks/community/cure-control-b630) + [Glinda Reborn](/zh-cn/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/zh-cn/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/zh-cn/decks/community/face-is-the-place-b049) + [Glinda Reborn](/zh-cn/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/zh-cn/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/zh-cn/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/zh-cn/decks/community/qoh-f876) + [Value Board](/zh-cn/decks/community/value-board-c44a)
-- [Qoh](/zh-cn/decks/community/qoh-f876) + [VALUE MAXXING](/zh-cn/decks/community/value-maxxing-739d)
+- [Qoh](/zh-cn/decks/community/qoh-f876) + VALUE MAXXING
 
 在已发布卡组可能组成的 1,140 种三副组合中，有 867 种拥有三张不同的传说卡，且三对组合都通过规则。
 

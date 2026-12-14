@@ -351,10 +351,10 @@ describe("cardDates", () => {
     const merlin = cardsModule.getCard("merlin");
     assert.ok(merlin);
     // date dopo l'ultimo cambio del modello delle schede carta (PAGE_UPDATED["/cards/[slug]"])
-    const guide = { ...guidesModule.getGuides("en")[0], updated: "2026-11-10", tags: { cards: ["merlin"] } };
-    assert.equal(cardLastmod(merlin, "en", "2026-12-31", [guide]), "2026-11-10");
-    assert.ok(cardLastmod(merlin, "en", "2026-12-31", []) < "2026-11-10");
-    assert.equal(cardLastmod(merlin, "en", "2026-11-01", [guide]), "2026-11-01");
+    const guide = { ...guidesModule.getGuides("en")[0], updated: "2026-12-20", tags: { cards: ["merlin"] } };
+    assert.equal(cardLastmod(merlin, "en", "2026-12-31", [guide]), "2026-12-20");
+    assert.ok(cardLastmod(merlin, "en", "2026-12-31", []) < "2026-12-20");
+    assert.equal(cardLastmod(merlin, "en", "2026-12-15", [guide]), "2026-12-15");
   });
 });
 

@@ -144,8 +144,10 @@
  *                         di una scheda carta (27/10/2026; card dal 02/11/2026;
  *                         le visite alla landing sono le pagine viste
  *                         di /xx/kickstarter)
- *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider)
- *                         home, verso omnimeta.shop/login (28/11/2026)
+ *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider | card)
+ *                         home, verso omnimeta.shop/login (28/11/2026), o
+ *                         sull'offerta dello shop in una scheda carta
+ *                         (14/12/2026)
  *     site_switch         clic su un altro sito del network nella tendina del logo site (id di SITES in siteSwitcher.ts:
  *                         (SiteSwitcher, 01/12/2026)                              forevermeta, guildrunmeta, d5meta)
  *     creator_apply_click clic su "Chiedi il ruolo Creator" della pagina      placement (hero | join | twitch: il passo
@@ -319,7 +321,7 @@ export type EventParams = {
   analytics_download: { placement: "top" | "install" | "twitch" | "tracker2" };
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
-  shop_click: { placement: "slider" };
+  shop_click: { placement: "slider" | "card" };
   site_switch: { site: string };
   creator_apply_click: { placement: string };
   creator_kit_download: { file: string; placement: string };

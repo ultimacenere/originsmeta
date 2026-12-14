@@ -207,8 +207,8 @@ describe("public/llms.txt", () => {
       }
       const rest = m[2] ?? "";
       const [section, slug, extra] = rest.split("/");
-      // le sezioni di Analytics stanno nel gruppo di rotte (sections) (27/11/2026)
-      const pageAt = (r: string) => existsSync(app(`[locale]/(site)/${r}/page.tsx`)) || existsSync(app(`[locale]/(site)/${r.replace(/^analytics(?=\/|$)/, "analytics/(sections)")}/page.tsx`));
+      // le sezioni di Analytics stanno nel gruppo di rotte (sections) (27/11/2026), il Mercato in (market) (14/12/2026)
+      const pageAt = (r: string) => existsSync(app(`[locale]/(site)/${r}/page.tsx`)) || existsSync(app(`[locale]/(site)/${r.replace(/^analytics(?=\/|$)/, "analytics/(sections)")}/page.tsx`)) || existsSync(app(`[locale]/(market)/${r}/page.tsx`));
       // gli elenchi dentro una sezione (/guides/community, /news/comics) sono pagine, non slug di guide o news
       const ok =
         (rest !== "" && !extra && pageAt(rest)) ||

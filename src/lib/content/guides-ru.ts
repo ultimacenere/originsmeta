@@ -148,7 +148,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Абрахам Ван Хельсинг, голландский профессор, который возглавляет охоту на Дракулу.
 - **Какие карты создаёт.** [Van Helsing's Tools](/ru/cards/van-helsings-tools): они позволяют выбрать и разыграть одну из четырёх создаваемых карт — [Holy Water](/ru/cards/holy-water), [Silver Bullet](/ru/cards/silver-bullet), [Garlic](/ru/cards/garlic) или [Wooden Stake](/ru/cards/wooden-stake) (создаваемые карты: их нет в коллекции игры, а их тексты взяты из файлов игры).
 - **Патчи.** Сам Van Helsing не менялся. В патче 0.6.2 Van Helsing's Tools стали бесплатными (1 → 0 маны), а создаваемая ими Silver Bullet стала наносить 1 урон вместо 3 ([патчноуты](/ru/news/patch-0-6-2)); с патчем демо от 21 сентября 2026 Silver Bullet может целиться и в барьеры, а Wooden Stake — в персонажей с полным Здоровьем, хотя она по-прежнему не срабатывает, если цель не ранена в момент раскрытия ([патчноуты](/ru/news/demo-patch-notes-0921)).
-- **Колоды на OriginsMeta, 25 сентября 2026.** Три: [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и [CONTROL](/ru/decks/community/control-2c2b).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Три: [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и CONTROL.
 - **Гайды.** [Гайд по колоде Van Helsing: Healing Healsing](/ru/guides/healing-healsing-guide) и [её матчапы](/ru/guides/healing-healsing-matchups).
 - **Страница карты.** [Van Helsing, Легендарная карта: характеристики и текст](/ru/cards/van-helsing).
 
@@ -216,7 +216,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Армия восставших мертвецов, последний довод некроманта.
 - **Какие карты создаёт.** [Zombie](/ru/cards/zombie), создаваемые карты 2/2 — столько, сколько нужно, чтобы заполнить ваше поле.
 - **Патчи.** Без изменений.
-- **Колоды на OriginsMeta, 25 сентября 2026.** Две: [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) и [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Две: [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) и FACE IS THE PLACE.
 - **Гайд.** [Гайд по колоде Legion of the Dead](/ru/guides/trick-or-treat-legion-guide).
 - **Страница карты.** [Legion of the Dead, Легендарная карта: характеристики и текст](/ru/cards/legion-of-the-dead).
 
@@ -231,7 +231,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Три поросёнка — соломенный, деревянный и кирпичный, — которые выросли, и сдуть их теперь не так просто.
 - **Какие карты создаёт.** [Not So Little Pig](/ru/cards/not-so-little-pig), карта 3/3 с Пробивным ударом, по одной в каждой из двух других локаций.
 - **Патчи.** Патч 0.6.2: с 4/4 до 3/3, и призываемые поросята тоже стали 3/3 ([патчноуты](/ru/news/patch-0-6-2)).
-- **Колоды на OriginsMeta, 25 сентября 2026.** Четыре: [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311), [Value Board](/ru/decks/community/value-board-c44a), [VALUE MAXXING](/ru/decks/community/value-maxxing-739d) и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Четыре: [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311), [Value Board](/ru/decks/community/value-board-c44a), VALUE MAXXING и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931).
 - **Гайды.** [Гайд по колоде Three Not So Little Pigs](/ru/guides/three-pigs-midrange-guide) и [её матчапы](/ru/guides/three-pigs-midrange-matchups).
 - **Страница карты.** [Three Not So Little Pigs, Легендарная карта: характеристики и текст](/ru/cards/three-not-so-little-pigs).
 
@@ -396,7 +396,7 @@ Crimson Cup играли в основной демо, с её списком к
 
 **Пара ровно на границе.** [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311) (Three Not So Little Pigs) и [On Reveal Mid Range](/ru/decks/community/on-reveal-mid-range-772e) (Mulan) делят пять карт: En Passant, Ali Baba, Bagheera, Frog Prince и Ellen Trechend. В игре это десять из 25 карт каждой колоды, но считаются они за пять: 13 − 5 = **8 уникальных карт**, ровно минимум. Ещё одна общая карта — и пара перестала бы проходить.
 
-**Пара, которой не хватает одной карты.** [Buff](/ru/decks/community/buff-6f60) (Robin Hood) и [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) (Legion of the Dead) делят шесть карт: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda и Galahad. 13 − 6 = **7**: чтобы взять их вместе, одна из шести должна уйти из одной из двух колод.
+**Пара, которой не хватает одной карты.** [Buff](/ru/decks/community/buff-6f60) (Robin Hood) и FACE IS THE PLACE (Legion of the Dead) делят шесть карт: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda и Galahad. 13 − 6 = **7**: чтобы взять их вместе, одна из шести должна уйти из одной из двух колод.
 
 Если Koin считает иначе, например покопийно, цифры изменятся: мы обновим этот гайд и конструктор, как только правило объяснят.
 
@@ -416,7 +416,7 @@ Crimson Cup был турниром Steam Next Fest, а рейтинговый �
 
 К 20:00 CEST 25 сентября 2026 на OriginsMeta 20 опубликованных колод, во главе которых 10 разных Легендарных карт. Это 190 возможных пар:
 
-- у 14 пар одна и та же Легендарная карта: конструктор колод их отмечает, и на Big Bob's Playtest Battle они не могли бы оказаться в одном наборе. Часто это версии одного списка, как [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и [CONTROL](/ru/decks/community/control-2c2b) — три колоды Van Helsing, у которых 12 из 13 карт общие;
+- у 14 пар одна и та же Легендарная карта: конструктор колод их отмечает, и на Big Bob's Playtest Battle они не могли бы оказаться в одном наборе. Часто это версии одного списка, как [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и CONTROL — три колоды Van Helsing, у которых 12 из 13 карт общие;
 - из остальных 176 **проходят 174** по правилу 8 карт, и у 30 из них нет ни одной общей карты;
 - две не проходят, обе на 7 и обе с Buff: Buff и FACE IS THE PLACE, о которых говорилось выше, и Buff и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) (Three Not So Little Pigs), у которых общие Bagheera, Mind Palace, Three Blind Mice, Beast, Glinda и Galahad.
 
@@ -430,19 +430,19 @@ Crimson Cup был турниром Steam Next Fest, а рейтинговый �
 | Spellcast + [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) | Merlin, Legion of the Dead | 2: Golden Egg, Impundulu | 11 | да |
 | [King of Value Trade](/ru/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/ru/decks/community/healing-healsing-9411) | King Arthur, Van Helsing | 4: Shahrazad, Ali Baba, Boitata, Spellbook | 9 | да |
 | [Qoh](/ru/decks/community/qoh-f876) + [Value Board](/ru/decks/community/value-board-c44a) | Queen of Hearts, Three Not So Little Pigs | 5: Bagheera, Baby Bear, Mind Palace, Ellen Trechend, Cockatrice | 8 | да, на границе |
-| [Buff](/ru/decks/community/buff-6f60) + [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) | Robin Hood, Legion of the Dead | 6 | 7 | нет |
+| [Buff](/ru/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood, Legion of the Dead | 6 | 7 | нет |
 
 Девять пар стоят ровно на 8:
 
 - [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/ru/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049)
-- [CONTROL](/ru/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/ru/decks/community/cure-control-b630) + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/ru/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/ru/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/ru/decks/community/qoh-f876) + [Value Board](/ru/decks/community/value-board-c44a)
-- [Qoh](/ru/decks/community/qoh-f876) + [VALUE MAXXING](/ru/decks/community/value-maxxing-739d)
+- [Qoh](/ru/decks/community/qoh-f876) + VALUE MAXXING
 
 Из 1140 возможных троек опубликованных колод у 867 три разные Легендарные карты, и они проходят правило во всех трёх парах.
 
@@ -1583,7 +1583,7 @@ Origins TCG доступна в Steam с **27 октября 2026 года** в 
   "origins-tcg-kickstarter": {
     title: "Kickstarter Origins TCG: уровни, промо, цифры и даты Alpha Edition",
     metaTitle: "Kickstarter Origins TCG: уровни и промо Alpha Edition",
-    excerpt: "Kickstarter Alpha Edition для Origins TCG открыт до 2 декабря 2026 года: 1 060 637 долларов от 3 559 спонсоров на 29 ноября, уровни наград, промо и даты.",
+    excerpt: "Kickstarter Alpha Edition для Origins TCG завершился 2 декабря 2026 года: 1 161 310 долларов от 3 932 спонсоров, уровни наград, промо и даты.",
     faq: [
       {
         q: "Когда стартует Kickstarter Origins TCG?",
@@ -1607,7 +1607,7 @@ Origins TCG доступна в Steam с **27 октября 2026 года** в 
       },
       {
         q: "Что такое Alpha Alt-Art Promo Box?",
-        a: "Коробка эксклюзивных карт Kickstarter с альтернативными иллюстрациями для всех, кто поддержал кампанию на уровне Apprentice и выше. Она началась с Van Helsing и росла с целями кампании, а с 27 ноября 2026 года в ней все 21 промо, какую бы сумму ни собрала кампания. Koin пишет, что после кампании эти карты больше не будут распространяться. Кампания закрывается 2 декабря 2026 года.",
+        a: "Коробка эксклюзивных карт Kickstarter с альтернативными иллюстрациями для всех, кто поддержал кампанию на уровне Apprentice и выше. Она началась с Van Helsing и росла с целями кампании, а с 27 ноября 2026 года в ней все 21 промо, какую бы сумму ни собрала кампания. Koin пишет, что после кампании эти карты больше не будут распространяться. Кампания завершилась 2 декабря 2026 года.",
       },
       {
         q: "Когда можно будет открыть бустеры Alpha Edition?",
@@ -1616,7 +1616,9 @@ Origins TCG доступна в Steam с **27 октября 2026 года** в 
     ],
     body: `## Дата: 27 октября, подтверждено Koin Games {#data}
 
-Kickstarter **Myths & Legends Alpha Edition** открывается **27 октября 2026 года**. CEO Koin Games **Tim Jooste** написал «back the Alpha Edition Kickstarter (Oct 27th)» в [посте в X от 17 сентября 2026 года](https://x.com/TimothyJooste/status/2100700207285445011), которым поделился аккаунт студии. Демо говорило то же самое: **25 сентября 2026 года** в его главном меню был блок Kickstarter с надписями **«Coming soon – Oct 27»** и **«Preregister for 15% off»**, а экран загрузки рекламировал Alpha Edition. **27 октября 2026 года кампания открылась**: Koin объявила об этом в Steam постом «The Origins Kickstarter is LIVE». Alpha Set «Myths & Legends» — эксклюзив Kickstarter: 218 карт, которые Koin будет выпускать постепенно в течение раннего доступа, начавшегося в тот же день.
+Kickstarter **Myths & Legends Alpha Edition** открылся **27 октября 2026 года** и завершился 2 декабря. CEO Koin Games **Tim Jooste** написал «back the Alpha Edition Kickstarter (Oct 27th)» в [посте в X от 17 сентября 2026 года](https://x.com/TimothyJooste/status/2100700207285445011), которым поделился аккаунт студии. Демо говорило то же самое: **25 сентября 2026 года** в его главном меню был блок Kickstarter с надписями **«Coming soon – Oct 27»** и **«Preregister for 15% off»**, а экран загрузки рекламировал Alpha Edition. **27 октября 2026 года кампания открылась**: Koin объявила об этом в Steam постом «The Origins Kickstarter is LIVE». Alpha Set «Myths & Legends» — эксклюзив Kickstarter: 218 карт, которые Koin будет выпускать постепенно в течение раннего доступа, начавшегося в тот же день.
+
+*Обновление от 14 декабря 2026 года: кампания завершилась 2 декабря, собрав 1 161 310 долларов от 3 932 спонсоров; [цифры](/ru/guides/origins-tcg-kickstarter#tsifry) — окончательные.*
 
 *Обновление от 29 ноября 2026 года: с 27 ноября [все 21 промо](/ru/guides/origins-tcg-kickstarter#promo-alpha) входят в Promo Box начиная с уровня Apprentice, каждый спонсор получает карту Prestige Points, а уровни Myth снова ограничены 10 местами на персонажа. Также добавлены [цифры](/ru/guides/origins-tcg-kickstarter#tsifry) на 29 ноября и месяц открытия бустеров — февраль 2027 года. Подробности — в [нашей статье](/ru/news/kickstarter-final-week-promo-box-prestige-points).*
 
@@ -1628,15 +1630,15 @@ Kickstarter **Myths & Legends Alpha Edition** открывается **27 окт
 
 ## Кампания в цифрах {#tsifry}
 
-| Показатель | 29 ноября 2026 |
+| Показатель | На момент завершения, 2 декабря 2026 |
 | --- | --- |
-| Собрано | 1 060 637 долларов |
-| Спонсоры | 3 559 |
+| Собрано | 1 161 310 долларов |
+| Спонсоры | 3 932 |
 | Пройденные стретч-цели | все до 1 000 000 долларов (мобильная версия выйдет раньше) |
 | Promo Box | все 21 промо, с 27 ноября |
 | Завершение | 2 декабря 2026, 08:01 UTC |
 
-Это цифры со [страницы кампании](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) на 29 ноября 2026 года, 16:10 по московскому времени (13:10 UTC), и они меняются каждый день. Стретч-цели — в [таблице ниже](/ru/guides/origins-tcg-kickstarter#promo-alpha).
+Это цифры со [страницы кампании](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) после завершения, прочитанные 14 декабря 2026 года. Стретч-цели — в [таблице ниже](/ru/guides/origins-tcg-kickstarter#promo-alpha).
 
 ## Что объявлено
 

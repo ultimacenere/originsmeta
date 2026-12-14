@@ -128,14 +128,14 @@ type Labels = {
 
 const en: Labels = {
   meta: {
-    title: "Origins TCG card prices on the Steam Market",
+    title: "Origins TCG marketplace: card prices on the Steam Market",
     description: "Steam Community Market prices for every Origins TCG card, variant and item: lowest price, listings and price history in euros and dollars.",
     demoTitle: "Steam Market price tracker: engine test",
     demoDescription: "Our Steam Market price tracker at work on a game that is already on the market, until Origins TCG items go on sale: lowest price, listings and price history.",
     itemSuffix: "Steam price",
     itemDescription: "{name}: lowest price on the Steam Community Market, number of listings and price history in euros and dollars, checked every 10 minutes.",
   },
-  h1: "Origins TCG prices on the Steam Market",
+  h1: "Origins TCG marketplace: card prices on the Steam Market",
   demoH1: "Price tracker: engine test",
   locked: { kicker: "Private test", text: "The Steam Community Market price tracker is in a private test with the OriginsMeta team. It opens to everyone when the first Origins TCG items go on sale.", back: "Back to the home page" },
   crumb: "Market",

@@ -47,6 +47,7 @@ import { CardBrief, CardCommunityScore } from "@/components/card/CardBrief";
 import { CardCollectible } from "@/components/card/CardCollectible";
 import { CardCrimson } from "@/components/card/CardCrimson";
 import { CardAltArt } from "@/components/card/CardAltArt";
+import { CardMarket } from "@/components/card/CardMarket";
 import { altArtCount, cardAltArts } from "@/lib/cardVariants";
 import { cardVariantLabels } from "@/lib/cardVariantLabels";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -347,6 +348,9 @@ export default async function CardPage({ params }: { params: Params }) {
 
       {/* Carte create: prima come si ottengono, poi i mazzi con la carta che le genera */}
       {token ? <CardRelations card={card} locale={locale} rel={rel} /> : null}
+
+      {/* Il prezzo della carta (14/12/2026): le sue versioni sul Mercato di Steam e l'offerta di OmniMeta Shop, prezzi dal browser */}
+      <CardMarket slug={card.slug} name={card.name} locale={locale} />
 
       {/* Illustrazioni alternative (02/11/2026, Pierluigi: "le voglio!"): subito sotto la scheda, dopo il "come si ottiene"
           delle carte create; solo sulle carte che ne hanno (src/lib/cardVariants.ts) */}

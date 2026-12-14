@@ -535,7 +535,7 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
   "origins-tcg-kickstarter": {
     title: "Origins TCG Kickstarter：Alpha Edition 回报档位、宣传卡、数据与日期",
     metaTitle: "Origins TCG Kickstarter：Alpha Edition 档位与宣传卡",
-    excerpt: "Origins TCG 的 Alpha Edition Kickstarter 众筹开放至 2026年12月2日：截至 11月29日，3,559 名支持者已筹得 1,060,637 美元。本攻略整理八档回报、Alpha 异画宣传卡、延伸目标、卡牌交易方式与关键日期，并说明支持众筹为什么不会影响排位赛的公平竞技。",
+    excerpt: "Origins TCG 的 Alpha Edition Kickstarter 众筹已于 2026年12月2日结束：3,932 名支持者共筹得 1,161,310 美元。本攻略整理八档回报、Alpha 异画宣传卡、延伸目标、卡牌交易方式与关键日期，并说明支持众筹为什么不会影响排位赛的公平竞技。",
     faq: [
       {
         q: "Origins TCG 的 Kickstarter 是什么时候开始的？",
@@ -568,9 +568,11 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
     ],
     body: `## 日期：众筹于 10月27日开启 {#ri-qi}
 
-**Myths & Legends Alpha Edition** 的 Kickstarter 于 **2026年10月27日**开启：Koin Games 在 17:02 UTC 于 Steam 发布公告 [“The Origins Kickstarter is LIVE”](https://store.steampowered.com/news/app/4429430/view/1847286114049705)，宣布众筹开启，同一天 Origins TCG 转入抢先体验。“Myths & Legends”系列的 Alpha 印量为 Kickstarter 独占，用 Koin 的话说，这个系列共有 218 张卡，“我们将在整个抢先体验期间逐步推出”。八档回报见[我们关于回报档位的文章](/zh-cn/news/kickstarter-alpha-edition-reward-tiers)，众筹链接在本页顶部的方框中。
+**Myths & Legends Alpha Edition** 的 Kickstarter 于 **2026年10月27日**开启：Koin Games 在 17:02 UTC 于 Steam 发布公告 [“The Origins Kickstarter is LIVE”](https://store.steampowered.com/news/app/4429430/view/1847286114049705)，宣布众筹开启，同一天 Origins TCG 转入抢先体验。“Myths & Legends”系列的 Alpha 印量为 Kickstarter 独占，用 Koin 的话说，这个系列共有 218 张卡，“我们将在整个抢先体验期间逐步推出”。八档回报见[我们关于回报档位的文章](/zh-cn/news/kickstarter-alpha-edition-reward-tiers)，众筹页面的链接在[众筹数据](/zh-cn/guides/origins-tcg-kickstarter#shu-ju)一节。
 
 这个日期最早来自 Koin Games 的 CEO **Tim Jooste**：他在 [2026年9月17日的一条 X 帖子](https://x.com/TimothyJooste/status/2100700207285445011)中写道“back the Alpha Edition Kickstarter (Oct 27th)”，工作室的账号转发了这条帖子。**2026年9月25日**，试玩版的主菜单也显示了 Kickstarter 方框，上面写着 **“Coming soon – Oct 27”** 和 **“Preregister for 15% off”**，而加载画面在宣传 Alpha Edition。
+
+*2026年12月14日更新：众筹已于 12月2日结束，3,932 名支持者共筹得 1,161,310 美元；[众筹数据](/zh-cn/guides/origins-tcg-kickstarter#shu-ju)为最终数字。*
 
 *2026年11月29日更新：自 11月27日起，[全部 21 张宣传卡](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)都已放进 Promo Box，Apprentice 档及以上都能获得；每位支持者都会获得一张 Prestige Points 卡，Myth 档再次限量，每个角色 10 个名额。另外新增了 11月29日的[众筹数据](/zh-cn/guides/origins-tcg-kickstarter#shu-ju)和开包的月份：2027年2月。详情见[我们的文章](/zh-cn/news/kickstarter-final-week-promo-box-prestige-points)。*
 
@@ -582,15 +584,15 @@ Origins 把大多数数字卡牌游戏混在一起的两件事分开了：
 
 ## 众筹数据 {#shu-ju}
 
-| 项目 | 2026年11月29日 |
+| 项目 | 结束时，2026年12月2日 |
 | --- | --- |
-| 已筹金额 | 1,060,637 美元 |
-| 支持者 | 3,559 名 |
+| 已筹金额 | 1,161,310 美元 |
+| 支持者 | 3,932 名 |
 | 已达成的延伸目标 | 100 万美元及以下的全部目标（手机版提前上线） |
 | Promo Box | 全部 21 张宣传卡，自 11月27日起 |
 | 结束时间 | 2026年12月2日 08:01 UTC |
 
-以上是北京时间 2026年11月29日 21:10（13:10 UTC）[众筹页面](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition)上的数据，每天都在变化。延伸目标见[下方表格](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
+以上是众筹结束后[众筹页面](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition)上的数据，读取于 2026年12月14日。延伸目标见[下方表格](/zh-cn/guides/origins-tcg-kickstarter#alpha-xuan-chuan-ka)。
 
 ## 已公布的内容
 

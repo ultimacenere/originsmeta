@@ -24,7 +24,7 @@ import { entityLabels } from "@/lib/entityLabels";
 import { eventNode } from "@/lib/jsonld/events";
 import { siteUrl } from "@/lib/i18n";
 import { ctaLabel, kickstarterLabels } from "@/lib/kickstarterLabels";
-import { kickstarterLive } from "@/lib/kickstarter";
+import { kickstarterLive, kickstarterPromoActive } from "@/lib/kickstarter";
 import { KickstarterButton } from "@/components/KickstarterButton";
 import { KickstarterPromos } from "@/components/KickstarterPromos";
 
@@ -149,8 +149,8 @@ export default async function GuidePage({ params }: { params: Params }) {
         </div>
       ) : null}
 
-      {/* Guida al Kickstarter (26/10/2026): la campagna con il link referral e la landing, subito sotto la copertina */}
-      {g.slug === "origins-tcg-kickstarter" ? (
+      {/* Guida al Kickstarter (26/10/2026): la campagna con il link referral e la landing, subito sotto la copertina; sparisce a campagna chiusa (14/12/2026) */}
+      {g.slug === "origins-tcg-kickstarter" && kickstarterPromoActive(new Date()) ? (
         <section className="card-night mt-6 p-5 sm:p-6" aria-labelledby="guide-ks">
           <h2 id="guide-ks" className="t-item">
             {kickstarterLabels[locale].guide.title}

@@ -340,7 +340,7 @@ function PersonLink({ p, locale }: { p: { username: string | null; display_name:
     </>
   );
   return handle ? (
-    <Link href={href(locale, `/u/${handle}`)} prefetch={false} className="inline-flex items-center gap-2 hover:text-mint">
+    <Link href={href(locale, `/u/${p.username}`)} prefetch={false} className="inline-flex items-center gap-2 hover:text-mint">
       {body}
     </Link>
   ) : (

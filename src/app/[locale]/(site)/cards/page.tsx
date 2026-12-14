@@ -13,6 +13,7 @@ import { supabaseEnabled } from "@/lib/supabase/env";
 import { votesWord } from "@/lib/cardVotes";
 import { keywordLabel, keywordLabels } from "@/lib/keywordLabels";
 import { cardFilterLabels } from "@/lib/cardFilterLabels";
+import { cardMarketLabels } from "@/lib/cardMarketLabels";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 
 /*
@@ -90,11 +91,14 @@ export default async function CardsPage({ params }: { params: LocaleParams }) {
       />
       <p className="kicker text-mint">{d.nav.cards}</p>
       <h1 className="t-page mt-2">{d.cards.title}</h1>
-      {/* L'unica cosa sotto il titolo è il tasto verso i Luoghi, l'altra metà del tabellone (Pierluigi, 29/09/2026):
-          introduzione, conteggi e note sui dati stanno in fondo, dopo le carte */}
-      <p className="mt-4">
+      {/* Sotto il titolo solo i tasti verso i Luoghi, l'altra metà del tabellone (Pierluigi, 29/09/2026), e verso i prezzi
+          delle carte (14/12/2026): introduzione, conteggi e note sui dati stanno in fondo, dopo le carte */}
+      <p className="mt-4 flex flex-wrap gap-3">
         <Link href={href(locale, "/locations")} className="btn btn-ghost">
           {d.cards.exploreLocations} →
+        </Link>
+        <Link href={href(locale, "/market")} className="btn btn-ghost">
+          {cardMarketLabels[locale].prices}
         </Link>
       </p>
       <div className="mt-6">

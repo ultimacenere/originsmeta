@@ -150,7 +150,7 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 - **Die Legende.** Abraham Van Helsing, der niederländische Professor, der die Jagd auf Dracula anführt.
 - **Erschaffene Karten.** [Van Helsing's Tools](/de/cards/van-helsings-tools), mit denen du eine von vier erschaffenen Karten wählst und spielst: [Holy Water](/de/cards/holy-water), [Silver Bullet](/de/cards/silver-bullet), [Garlic](/de/cards/garlic) oder [Wooden Stake](/de/cards/wooden-stake) (erschaffene Karten: Sie sind nicht in der Sammlung des Spiels, ihre Texte stammen aus den Dateien des Spiels).
 - **Patches.** Van Helsing selbst hat sich nicht verändert. In Patch 0.6.2 wurden Van Helsing's Tools kostenlos (1 → 0 Mana), und die Silver Bullet, die sie erschaffen, ging von 3 Schaden auf 1 ([Patchnotes](/de/news/patch-0-6-2)); seit dem Demo-Patch vom 21. September 2026 kann Silver Bullet auch Barrieren treffen, und Wooden Stake kann Charaktere mit vollem Leben anvisieren, scheitert aber weiterhin, wenn das Ziel beim Aufdecken nicht beschädigt ist ([Patchnotes](/de/news/demo-patch-notes-0921)).
-- **Decks auf OriginsMeta, 25. September 2026.** Drei: [Healing Healsing](/de/decks/community/healing-healsing-9411), [Cure Control](/de/decks/community/cure-control-b630) und [CONTROL](/de/decks/community/control-2c2b).
+- **Decks auf OriginsMeta, 25. September 2026.** Drei: [Healing Healsing](/de/decks/community/healing-healsing-9411), [Cure Control](/de/decks/community/cure-control-b630) und CONTROL.
 - **Guides.** [Guide zum Van-Helsing-Deck: Healing Healsing](/de/guides/healing-healsing-guide) und [seine Matchups](/de/guides/healing-healsing-matchups).
 - **Kartenseite.** [Van Helsing, Legendäre Karte: Werte und Text](/de/cards/van-helsing).
 
@@ -218,7 +218,7 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 - **Die Legende.** Eine Armee auferstandener Toter, das letzte Argument des Nekromanten.
 - **Erschaffene Karten.** [Zombie](/de/cards/zombie), erschaffene 2/2-Karten, so viele, wie nötig sind, um dein Spielfeld zu füllen.
 - **Patches.** Keine Änderungen.
-- **Decks auf OriginsMeta, 25. September 2026.** Zwei: [The Trick-or-Treat Legion](/de/decks/community/the-trick-or-treat-legion-72c4) und [FACE IS THE PLACE](/de/decks/community/face-is-the-place-b049).
+- **Decks auf OriginsMeta, 25. September 2026.** Zwei: [The Trick-or-Treat Legion](/de/decks/community/the-trick-or-treat-legion-72c4) und FACE IS THE PLACE.
 - **Guide.** [Guide zum Legion-of-the-Dead-Deck](/de/guides/trick-or-treat-legion-guide).
 - **Kartenseite.** [Legion of the Dead, Legendäre Karte: Werte und Text](/de/cards/legion-of-the-dead).
 
@@ -233,7 +233,7 @@ Die zitierten Kartentexte sind die offiziellen des Spiels, im Spiel auf Deutsch 
 - **Die Legende.** Die drei Schweinchen aus Stroh, Holz und Ziegeln, erwachsen geworden und nicht mehr so leicht umzupusten.
 - **Erschaffene Karten.** [Not So Little Pig](/de/cards/not-so-little-pig), eine 3/3 mit Überrennen, je eine an den beiden anderen Orten.
 - **Patches.** Patch 0.6.2: von 4/4 auf 3/3, und die beschworenen Schweine wurden passend dazu ebenfalls 3/3 ([Patchnotes](/de/news/patch-0-6-2)).
-- **Decks auf OriginsMeta, 25. September 2026.** Vier: [3 Pigs Mid Range](/de/decks/community/3-pigs-mid-range-6311), [Value Board](/de/decks/community/value-board-c44a), [VALUE MAXXING](/de/decks/community/value-maxxing-739d) und [AGGRO /MIDRANGE PIGS GM](/de/decks/community/aggro-midrange-pigs-gm-6931).
+- **Decks auf OriginsMeta, 25. September 2026.** Vier: [3 Pigs Mid Range](/de/decks/community/3-pigs-mid-range-6311), [Value Board](/de/decks/community/value-board-c44a), VALUE MAXXING und [AGGRO /MIDRANGE PIGS GM](/de/decks/community/aggro-midrange-pigs-gm-6931).
 - **Guides.** [Guide zum Three-Not-So-Little-Pigs-Deck](/de/guides/three-pigs-midrange-guide) und [seine Matchups](/de/guides/three-pigs-midrange-matchups).
 - **Kartenseite.** [Three Not So Little Pigs, Legendäre Karte: Werte und Text](/de/cards/three-not-so-little-pigs).
 
@@ -400,7 +400,7 @@ Jedes Deck hat **13 verschiedene Karten**: die Legendäre und zwölf Basiskarten
 
 **Ein Paar genau an der Grenze.** [3 Pigs Mid Range](/de/decks/community/3-pigs-mid-range-6311) (Three Not So Little Pigs) und [On Reveal Mid Range](/de/decks/community/on-reveal-mid-range-772e) (Mulan) teilen fünf Karten: En Passant, Ali Baba, Bagheera, Frog Prince und Ellen Trechend. Im Spiel sind das zehn der 25 Karten jedes Decks, aber sie zählen als fünf: 13 − 5 = **8 einzigartige Karten**, genau das Minimum. Eine gemeinsame Karte mehr, und das Paar würde die Regel nicht mehr erfüllen.
 
-**Ein Paar mit einer Karte zu wenig.** [Buff](/de/decks/community/buff-6f60) (Robin Hood) und [FACE IS THE PLACE](/de/decks/community/face-is-the-place-b049) (Legion of the Dead) teilen sechs Karten: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda und Galahad. 13 − 6 = **7**: Um sie zusammen mitzubringen, muss eine der sechs aus einem der beiden Decks raus.
+**Ein Paar mit einer Karte zu wenig.** [Buff](/de/decks/community/buff-6f60) (Robin Hood) und FACE IS THE PLACE (Legion of the Dead) teilen sechs Karten: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda und Galahad. 13 − 6 = **7**: Um sie zusammen mitzubringen, muss eine der sechs aus einem der beiden Decks raus.
 
 Wenn Koin anders zählt, zum Beispiel Kopie für Kopie, ändern sich die Zahlen: Wir aktualisieren diesen Guide und den Deckbuilder, sobald die Regel genau erklärt ist.
 
@@ -420,7 +420,7 @@ Die Crimson Cup war das Turnier des Steam Next Fest: Alles zum Festival steht in
 
 Bis 20:00 Uhr CEST am 25. September 2026 hat OriginsMeta 20 veröffentlichte Decks, angeführt von 10 verschiedenen Legendären. Das ergibt 190 mögliche Paare:
 
-- 14 Paare teilen die Legendäre: Der Deckbuilder markiert sie, und bei Big Bob's Playtest Battle hätten sie nicht ins selbe Line-up gedurft. Oft sind es Versionen derselben Liste, wie [Healing Healsing](/de/decks/community/healing-healsing-9411), [Cure Control](/de/decks/community/cure-control-b630) und [CONTROL](/de/decks/community/control-2c2b), drei Van-Helsing-Decks, die 12 ihrer 13 Karten teilen;
+- 14 Paare teilen die Legendäre: Der Deckbuilder markiert sie, und bei Big Bob's Playtest Battle hätten sie nicht ins selbe Line-up gedurft. Oft sind es Versionen derselben Liste, wie [Healing Healsing](/de/decks/community/healing-healsing-9411), [Cure Control](/de/decks/community/cure-control-b630) und CONTROL, drei Van-Helsing-Decks, die 12 ihrer 13 Karten teilen;
 - von den anderen 176 **erfüllen 174** die 8-Karten-Regel, und 30 davon teilen überhaupt keine Karte;
 - zwei scheitern, beide bei 7 und beide mit Buff: Buff und FACE IS THE PLACE, siehe oben, sowie Buff und [AGGRO /MIDRANGE PIGS GM](/de/decks/community/aggro-midrange-pigs-gm-6931) (Three Not So Little Pigs), die Bagheera, Mind Palace, Three Blind Mice, Beast, Glinda und Galahad teilen.
 
@@ -434,19 +434,19 @@ Einige Paare mit ihren echten Zahlen:
 | Spellcast + [The Trick-or-Treat Legion](/de/decks/community/the-trick-or-treat-legion-72c4) | Merlin, Legion of the Dead | 2: Golden Egg, Impundulu | 11 | ja |
 | [King of Value Trade](/de/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/de/decks/community/healing-healsing-9411) | King Arthur, Van Helsing | 4: Shahrazad, Ali Baba, Boitata, Spellbook | 9 | ja |
 | [Qoh](/de/decks/community/qoh-f876) + [Value Board](/de/decks/community/value-board-c44a) | Queen of Hearts, Three Not So Little Pigs | 5: Bagheera, Baby Bear, Mind Palace, Ellen Trechend, Cockatrice | 8 | ja, an der Grenze |
-| [Buff](/de/decks/community/buff-6f60) + [FACE IS THE PLACE](/de/decks/community/face-is-the-place-b049) | Robin Hood, Legion of the Dead | 6 | 7 | nein |
+| [Buff](/de/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood, Legion of the Dead | 6 | 7 | nein |
 
 Neun Paare liegen genau bei 8:
 
 - [3 Pigs Mid Range](/de/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/de/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/de/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/de/decks/community/face-is-the-place-b049)
-- [CONTROL](/de/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/de/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/de/decks/community/cure-control-b630) + [Glinda Reborn](/de/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/de/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/de/decks/community/face-is-the-place-b049) + [Glinda Reborn](/de/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/de/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/de/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/de/decks/community/qoh-f876) + [Value Board](/de/decks/community/value-board-c44a)
-- [Qoh](/de/decks/community/qoh-f876) + [VALUE MAXXING](/de/decks/community/value-maxxing-739d)
+- [Qoh](/de/decks/community/qoh-f876) + VALUE MAXXING
 
 Von den 1.140 möglichen Trios veröffentlichter Decks haben 867 drei verschiedene Legendäre und erfüllen die Regel bei allen drei Paaren.
 
@@ -1586,7 +1586,7 @@ Quellen: die Steam-Seite von Origins TCG (gelesen am 28. Oktober 2026), der Stea
   "origins-tcg-kickstarter": {
     title: "Kickstarter von Origins TCG: Stufen, Promos, Zahlen und Termine der Alpha Edition",
     metaTitle: "Origins TCG Kickstarter: Stufen und Promos der Alpha",
-    excerpt: "Der Kickstarter zur Alpha Edition von Origins TCG läuft bis 2. Dezember 2026: 1.060.637 US-Dollar von 3.559 Unterstützern am 29. November, Stufen, Promos.",
+    excerpt: "Der Kickstarter zur Alpha Edition von Origins TCG endete am 2. Dezember 2026 mit 1.161.310 US-Dollar von 3.932 Unterstützern: Stufen, Promos und Termine.",
     faq: [
       {
         q: "Wann ist der Kickstarter von Origins TCG gestartet?",
@@ -1610,16 +1610,18 @@ Quellen: die Steam-Seite von Origins TCG (gelesen am 28. Oktober 2026), der Stea
       },
       {
         q: "Was ist die Alpha Alt-Art Promo Box?",
-        a: "Eine Box mit Kickstarter-exklusiven Karten mit alternativer Illustration, für jede Unterstützung ab der Stufe Apprentice. Sie hat mit Van Helsing begonnen und ist mit den Stretch Goals gewachsen; seit dem 27. November 2026 enthält sie alle 21 Promos, egal welche Summe die Kampagne erreicht. Koin schreibt, dass diese Karten nach der Kampagne nicht mehr verteilt werden. Die Kampagne endet am 2. Dezember 2026.",
+        a: "Eine Box mit Kickstarter-exklusiven Karten mit alternativer Illustration, für jede Unterstützung ab der Stufe Apprentice. Sie hat mit Van Helsing begonnen und ist mit den Stretch Goals gewachsen; seit dem 27. November 2026 enthält sie alle 21 Promos, egal welche Summe die Kampagne erreicht. Koin schreibt, dass diese Karten nach der Kampagne nicht mehr verteilt werden. Die Kampagne endete am 2. Dezember 2026.",
       },
       {
         q: "Wann kann man die Packs der Alpha Edition öffnen?",
         a: "Im Februar 2027, an dem Tag, an dem das komplette Set Myths & Legends ins Spiel kommt, laut dem CEO von Koin Games auf dem offiziellen Discord; der genaue Tag ist noch nicht angekündigt. Der Collector Pass startet früher, mit dem Update 0.9 am 8. Dezember 2026.",
       },
     ],
-    body: `## Der Termin: online seit dem 27. Oktober {#datum}
+    body: `## Der Termin: Start am 27. Oktober {#datum}
 
-Der Kickstarter zur **Myths & Legends Alpha Edition** ist seit dem **27. Oktober 2026** online: Koin Games hat den Start am selben Tag auf Steam angekündigt („The Origins Kickstarter is LIVE“). Das Alpha Set „Myths & Legends“ gibt es exklusiv auf Kickstarter; es umfasst 218 Karten, die laut Koin nach und nach im Early Access ins Spiel kommen, und Origins TCG ist seit demselben Tag im Early Access auf Steam. Den Termin hatte der CEO von Koin Games, **Tim Jooste**, schon in einem [Post auf X vom 17. September 2026](https://x.com/TimothyJooste/status/2100700207285445011) genannt („back the Alpha Edition Kickstarter (Oct 27th)“), den der Account des Studios geteilt hat.
+Der Kickstarter zur **Myths & Legends Alpha Edition** lief vom **27. Oktober 2026** bis zum 2. Dezember: Koin Games hat den Start am selben Tag auf Steam angekündigt („The Origins Kickstarter is LIVE“). Das Alpha Set „Myths & Legends“ gibt es exklusiv auf Kickstarter; es umfasst 218 Karten, die laut Koin nach und nach im Early Access ins Spiel kommen, und Origins TCG ist seit demselben Tag im Early Access auf Steam. Den Termin hatte der CEO von Koin Games, **Tim Jooste**, schon in einem [Post auf X vom 17. September 2026](https://x.com/TimothyJooste/status/2100700207285445011) genannt („back the Alpha Edition Kickstarter (Oct 27th)“), den der Account des Studios geteilt hat.
+
+*Update vom 14. Dezember 2026: Die Kampagne endete am 2. Dezember mit 1.161.310 US-Dollar von 3.932 Unterstützern; [die Zahlen](/de/guides/origins-tcg-kickstarter#zahlen) sind die endgültigen.*
 
 *Update vom 29. November 2026: Seit dem 27. November sind [alle 21 Promos](/de/guides/origins-tcg-kickstarter#alpha-promos) ab der Stufe Apprentice in der Promo Box, jeder Unterstützer bekommt eine Prestige-Points-Karte, und die Myth-Stufen sind wieder auf 10 pro Charakter begrenzt. Neu sind außerdem [die Zahlen](/de/guides/origins-tcg-kickstarter#zahlen) vom 29. November und der Monat, in dem sich die Packs öffnen lassen: Februar 2027. Die Details stehen in [unserem Artikel](/de/news/kickstarter-final-week-promo-box-prestige-points).*
 
@@ -1633,15 +1635,15 @@ Der Kickstarter zur **Myths & Legends Alpha Edition** ist seit dem **27. Oktober
 
 ## Die Kampagne in Zahlen {#zahlen}
 
-| Angabe | 29. November 2026 |
+| Angabe | Zum Ende, 2. Dezember 2026 |
 | --- | --- |
-| Gesammelt | 1.060.637 US-Dollar |
-| Unterstützer | 3.559 |
+| Gesammelt | 1.161.310 US-Dollar |
+| Unterstützer | 3.932 |
 | Erreichte Stretch Goals | alle bis 1.000.000 Dollar (die Mobile-Version kommt früher) |
 | Promo Box | alle 21 Promos, seit dem 27. November |
 | Ende | 2. Dezember 2026, 08:01 UTC |
 
-Das sind die Zahlen der [Kampagnenseite](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) am 29. November 2026 um 14:10 Uhr italienischer Zeit (13:10 UTC), und sie ändern sich jeden Tag. Die Stretch Goals stehen in der [Tabelle weiter unten](/de/guides/origins-tcg-kickstarter#alpha-promos).
+Das sind die Zahlen der [Kampagnenseite](https://www.kickstarter.com/projects/koingames/origins-trading-card-game-alpha-edition) nach dem Ende, gelesen am 14. Dezember 2026. Die Stretch Goals stehen in der [Tabelle weiter unten](/de/guides/origins-tcg-kickstarter#alpha-promos).
 
 ## Was angekündigt wurde
 

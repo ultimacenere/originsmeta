@@ -27,9 +27,11 @@ import { MARKET_MEMBERS_ONLY } from "@/lib/membersOnly";
 import { fillMarket, marketLabels } from "@/lib/marketLabels";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { PageNotes } from "@/components/PageNotes";
+import { marketDataset } from "@/lib/marketSource";
 import { ItemPrices } from "./ItemPrices";
 import { AlertButton } from "./AlertButton";
 import { SalesChart } from "./SalesChart";
+import { MarketFacts } from "./MarketFacts";
 import { ItemStory, type StoryContext, type StoryTwin } from "./ItemStory";
 import { ReadAgo } from "./ReadAgo";
 import { ItemGradesSection } from "./Grades";
@@ -208,6 +210,8 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
             ...(demo ? [{ name: l.h1, path: href(locale, "/market") }] : []),
             { name: h1, path },
           ]),
+          // il tabellone come fonte dei prezzi (14/12/2026): solo Origins, e solo quando c'è qualcosa in vendita
+          ...(!demo && items.length ? [marketDataset(locale, readAt ?? null)] : []),
         ]}
       />
       {demo ? <DemoBanner locale={locale} /> : null}
@@ -273,6 +277,9 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
         </div>
       ) : null}
 
+      {!demo && items.length && readAt ? (
+        <MarketFacts locale={locale} entries={entries} offers={items.reduce((s, it) => s + it.listings, 0)} summary={summary} usdPerEur={latestFx(board!.fx)} readAt={readAt} />
+      ) : null}
       <Notes locale={locale} />
     </div>
   );

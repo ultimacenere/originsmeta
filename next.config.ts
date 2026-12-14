@@ -162,6 +162,13 @@ const nextConfig: NextConfig = {
         source: "/cards/:file([a-z0-9-]+\\.webp)",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
+      // Le sottocartelle delle carte (miniature, finestre d'arte, copertine, varianti), 14/12/2026: la regola qui sopra
+      // prende solo i file in /cards, quindi queste erano rimaste con "max-age=0" e ogni pagina le ricontrollava tutte.
+      // Sono le immagini più richieste del sito. Una settimana nel browser: i file non cambiano mai senza cambiare nome.
+      {
+        source: "/cards/:dir(sm|art|cover|alt)/:file([A-Za-z0-9_-]+\\.webp)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
       // Le pagine del sito non si mostrano dentro un iframe di un altro sito (clickjacking): /account ha azioni vere
       // (profilo pubblico, "Scrivi allo staff", nascondi ed elimina mazzo), l'area staff pure. Nessuna pagina del sito
       // viene incorniciata altrove; il sito incornicia altri (YouTube, Twitch, Turnstile), e questo non cambia.

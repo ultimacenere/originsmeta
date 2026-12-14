@@ -185,7 +185,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <GoogleAnalytics id={GA_ID} />
         {/* Vercel Web Analytics senza il traffico interno dello staff (?staff=<codice>): vedi src/lib/analytics.ts */}
         <VercelAnalytics />
-        <SpeedInsights />
+        {/* Una visita su cinque (14/12/2026): con tutte, i 10.000 eventi gratuiti del mese finivano a metà ciclo e la misura si fermava */}
+        <SpeedInsights sampleRate={0.2} />
       </body>
     </html>
   );
