@@ -110,6 +110,7 @@ export function Peek({ root, children }: { root: RefObject<HTMLElement | null>; 
     if (!el) return;
     let timer = 0;
     let held = false;
+    let mouse = false;
     const target = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>("[data-peek]") : null);
     const hide = () => {
       window.clearTimeout(timer);
@@ -117,7 +118,8 @@ export function Peek({ root, children }: { root: RefObject<HTMLElement | null>; 
     };
     const show = (t: HTMLElement) => setAt({ slug: t.dataset.peek ?? "", rect: t.getBoundingClientRect() });
     const over = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      mouse = e.pointerType === "mouse";
+      if (!mouse) return;
       const t = target(e);
       window.clearTimeout(timer);
       if (!t) return setAt(null);
@@ -157,7 +159,16 @@ export function Peek({ root, children }: { root: RefObject<HTMLElement | null>; 
     };
     // solo gli scorrimenti che spostano le carte: la striscia degli eventi in cima al sito scorre da sola di continuo
     const scrolled = (e: Event) => {
-      if (e.target instanceof Node && (e.target.contains(el) || el.contains(e.target))) hide();
+      if (e.target instanceof Node && (e.target.contains(el) || el.contains(e.target))) {
+        hide();
+        // fermo lo scorrimento col mouse immobile non arrivano altri eventi: si guarda che carta c'è sotto
+        if (mouse) {
+          timer = window.setTimeout(() => {
+            const t = el.querySelector<HTMLElement>("[data-peek]:hover");
+            if (t) show(t);
+          }, 320);
+        }
+      }
     };
     el.addEventListener("pointerover", over);
     el.addEventListener("pointerleave", hide);

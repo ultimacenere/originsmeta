@@ -26,6 +26,12 @@
   margin-right: auto;
 }
 
+/* barre di scorrimento, menu a tendina e caselle di Windows sullo scuro */
+.root,
+.dialog {
+  color-scheme: dark;
+}
+
 /* ---------- scelte a pastiglia: formato e valori delle carte ---------- */
 .seg {
   display: flex;
