@@ -423,7 +423,14 @@ export function DeckBuilder({
         params.delete("intent");
         params.delete("draft");
         const qs = params.toString();
-        window.history.replaceState(null, "", `${url.pathname}${qs ? `?${qs}` : ""}${fromHash || linkedSet ? "" : url.hash}`);
+        const clean = `${url.pathname}${qs ? `?${qs}` : ""}${fromHash || linkedSet ? "" : url.hash}`;
+        // Qui Next non ha ancora agganciato la cronologia (gli effetti dei figli partono prima dei suoi): lo stato della
+        // voce si conserva, se no "indietro" non riapre il builder, e subito dopo si ripete il cambio perché lo sappia
+        // anche Next, se no al primo aggiornamento della pagina ("Salva privato") rimette il link nell'indirizzo.
+        window.history.replaceState(window.history.state, "", clean);
+        window.setTimeout(() => {
+          if (window.location.pathname === url.pathname) window.history.replaceState(null, "", clean);
+        }, 0);
       }
     } catch {
       /* indirizzo non leggibile: si prosegue con il salvataggio del browser */
