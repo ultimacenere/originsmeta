@@ -145,6 +145,11 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "community.fastly.steamstatic.com", pathname: "/economy/image/**", search: "" },
     ],
   },
+  // /api/deck-card-image disegna le carte vere (15/12/2026): i file di public/ non sono nelle funzioni, questi sì. Solo le
+  // carte intere (circa 150 file, 9 MB), non le miniature né le varianti.
+  outputFileTracingIncludes: {
+    "/api/deck-card-image/*": ["./public/cards/*.webp", "./src/assets/share/*"],
+  },
   async headers() {
     return [
       // Immagini di public/ (illustrazioni delle carte, icone degli archetipi, key art, loghi), 14/11/2026, piano costi

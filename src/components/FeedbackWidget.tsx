@@ -78,7 +78,7 @@ const SMALL_SCREEN = "(max-width: 1023.98px)";
  * Pagine con una barra fissa in basso sul telefono: deck builder e builder dei mazzi di un torneo (stesso componente,
  * stessa barra) e la landing del Kickstarter (26/10/2026, il tasto verso la campagna: il riquadro non deve coprirlo).
  */
-const BUILDER_PATH = /\/(?:deck-builder|tournaments\/[^/]+\/deck|kickstarter)\/?$/;
+const BUILDER_PATH = /\/(?:deck-builder|theory-craft|tournaments\/[^/]+\/deck|kickstarter)\/?$/;
 
 /** Anche con lo storage bloccato (finestra privata rigida) il pannello non si riapre da solo a ogni pagina. */
 let seenInThisTab = false;

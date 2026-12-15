@@ -49,7 +49,19 @@ export type BuilderCard = {
   theory?: boolean;
   /** nomi delle carte create che il testo della carta genera (`createdChain`), mostrati sotto la riga nel deck builder */
   creates?: string[];
+  /** numero stabile della carta nei link corti /m/<codice> (deckLink.ts, 15/12/2026) */
+  linkId?: number;
+  /** valori con la patch annunciata e non ancora uscita (upcomingPatch.ts); assente se la patch non la tocca */
+  next?: CardValues & { note?: string };
+  /** carta che entra nel gioco con la patch annunciata: il titolo del suo gruppo. Finché non esce non si gioca */
+  arriving?: string;
+  /** valori prima dell'ultima patch, se li ha cambiati ed è uscita da meno di tre settimane */
+  prev?: CardValues;
+  /** entrata nel gioco con l'ultima patch, da meno di tre settimane */
+  fresh?: boolean;
 };
+
+export type CardValues = { mana?: number; power?: number; health?: number };
 
 export type DeckState = {
   name: string;
@@ -58,6 +70,9 @@ export type DeckState = {
   /** carte personalizzate (fuori database) referenziate dagli slug custom:<nome> */
   customCards: BuilderCard[];
 };
+
+/** Ordine del pool e delle carte del mazzo: Leggendarie, poi costo, poi nome (le carte senza costo in fondo). */
+export const byPoolOrder = (a: BuilderCard, b: BuilderCard) => Number(b.legendary) - Number(a.legendary) || (a.mana ?? 99) - (b.mana ?? 99) || a.name.localeCompare(b.name);
 
 export const emptyDeck = (name = ""): DeckState => ({ name, legendary: null, cards: [], customCards: [] });
 

@@ -44,7 +44,8 @@
  *                         al massimo una volta al giorno per browser)
  *     copy_nudge_click    clic nel riquadro; il Discord manda anche discord_click   target (discord | follow | close), placement
  *                         con placement copy_nudge
- *     deck_share          link, lista in testo o "Condividi con…" dal builder      method (link | text | native), placement
+ *     deck_share          link, lista in testo, "Condividi con…" o immagine con    method (link | text | native | image |
+ *                         le carte (copiata o scaricata, 15/12/2026) dal builder   image_download), placement
  *     deck_open_builder   "Apri nel deck builder" dalla scheda di un mazzo (attributi) placement
  *     deck_original_open  dalla guida tradotta di un mazzo all'originale (attributi) guide_lang
  *     video_play          "riproduci" su un video a clic (VideoEmbed, 26/09/2026): provider (youtube | twitch),
@@ -274,7 +275,7 @@ export type EventParams = {
   game_code_copy: { placement: string };
   copy_nudge_view: { placement: string };
   copy_nudge_click: { target: "discord" | "follow" | "close"; placement: string };
-  deck_share: { method: "link" | "text" | "native"; placement: string };
+  deck_share: { method: "link" | "text" | "native" | "image" | "image_download"; placement: string };
   deck_open_builder: { placement: string };
   deck_original_open: { guide_lang: string };
   video_play: { provider: string; placement: string };

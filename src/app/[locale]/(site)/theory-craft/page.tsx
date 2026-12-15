@@ -4,8 +4,8 @@ import { href, siteUrl } from "@/lib/i18n";
 import { pageMeta, resolveLocale, type LocaleParams } from "@/lib/page";
 import { RULES } from "@/lib/deckrules";
 import { builderLabels, builderPool } from "@/lib/builderLabels";
+import { builderExtras } from "@/lib/builderExtras";
 import { DeckBuilder } from "@/components/DeckBuilder";
-import { CardMentionEdges } from "@/components/CardMentionEdges";
 import { PageNotes } from "@/components/PageNotes";
 import { TheoryCraftTabs } from "@/components/TheoryCraftTabs";
 import { contactEmail } from "@/components/Footer";
@@ -35,7 +35,7 @@ export default async function TheoryCraftPage({ params }: { params: LocaleParams
   const path = href(locale, THEORY_PATH);
   const legendaries = theoryCards.filter((c) => c.legendary).length;
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1880px] px-4 pt-6 pb-12 sm:px-6">
       <JsonLd
         data={[
           breadcrumbs([
@@ -47,23 +47,22 @@ export default async function TheoryCraftPage({ params }: { params: LocaleParams
         ]}
       />
       <TheoryCraftTabs locale={locale} active="builder" />
-      <p className="kicker text-mint">{d.nav.builder}</p>
-      <h1 className="t-page mt-2">{t.title}</h1>
-      {/* sotto il titolo solo i tasti, come /deck-builder: introduzione e note sui dati stanno sotto lo strumento */}
-      <p className="mt-4 flex flex-wrap gap-3">
-        <Link href={href(locale, THEORY_DECKS_PATH)} className="btn btn-ghost">
-          {t.toDecks} →
-        </Link>
-        <Link href={href(locale, "/deck-builder")} className="btn btn-ghost">
-          {t.toOfficial} →
-        </Link>
-      </p>
-
-      <div className="mt-6">
-        {/* posiziona l'anteprima della carta, anche sulle righe del mazzo e del pool (pannello in position: fixed) */}
-        <CardMentionEdges />
+      <div className="mt-3">
         <DeckBuilder
+          // accanto al titolo solo i collegamenti, come /deck-builder: introduzione e note sui dati stanno sotto lo strumento
+          heading={
+            <>
+              <h1 className="t-page">{t.title}</h1>
+              <Link href={href(locale, THEORY_DECKS_PATH)} className="link-mint text-sm font-semibold">
+                {t.toDecks}
+              </Link>
+              <Link href={href(locale, "/deck-builder")} className="link-mint text-sm font-semibold">
+                {t.toOfficial}
+              </Link>
+            </>
+          }
           pool={pool}
+          extras={builderExtras(locale)}
           locale={locale}
           contactEmail={contactEmail}
           shareBase={`${siteUrl}${path}`}

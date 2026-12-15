@@ -95,12 +95,12 @@ describe("filtri a pulsanti del deck builder", () => {
     assert.equal(matchesPoolFilters(unit, "spell", []), false);
     for (const c of [legend, unit, spell, big]) assert.ok(matchesPoolFilters(c, "all", []));
   });
-  test("costi: più valori insieme, 8 vale da 8 in su, nessuno = tutti", () => {
+  test("costi: più valori insieme, 10 vale da 10 in su, nessuno = tutti", () => {
     assert.ok(matchesPoolFilters(unit, "all", [1, 2]));
     assert.ok(matchesPoolFilters(spell, "all", [1, 2]));
     assert.equal(matchesPoolFilters(legend, "all", [1, 2]), false);
-    assert.ok(matchesPoolFilters(big, "all", [8]));
-    assert.equal(poolCost(10), 8);
+    assert.ok(matchesPoolFilters(big, "all", [10]));
+    assert.equal(poolCost(12), 10);
     assert.equal(poolCost(undefined), null);
     assert.equal(matchesPoolFilters({ type: "unit", legendary: false }, "all", [0]), false);
   });

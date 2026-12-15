@@ -6,8 +6,9 @@ import { RULES } from "@/lib/deckrules";
 import { cardsVerified, latestPatch, newCards, patches } from "@/lib/data/cards";
 import { fill } from "@/lib/tournament/types";
 import { builderLabels, builderPool } from "@/lib/builderLabels";
+import { builderExtras } from "@/lib/builderExtras";
+import { arrivingGroup } from "@/lib/builderPatch";
 import { DeckBuilder } from "@/components/DeckBuilder";
-import { CardMentionEdges } from "@/components/CardMentionEdges";
 import { PageNotes } from "@/components/PageNotes";
 import { contactEmail } from "@/components/Footer";
 import { JsonLd, breadcrumbs, webApplication } from "@/components/JsonLd";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 
 export default async function DeckBuilderPage({ params }: { params: LocaleParams }) {
   const { locale, dict: d } = await resolveLocale(params);
-  const pool = builderPool(locale, d);
+  const pool = builderPool(locale, d, { announced: true });
   const b = d.builder;
   // carte entrate nel gioco con l'ultima patch e non ancora verificate (cards.ts, `newCards`): la nota sui dati le conta
   const arrivedWithPatch = newCards.filter((c) => c.since === latestPatch).length;
@@ -32,7 +33,7 @@ export default async function DeckBuilderPage({ params }: { params: LocaleParams
   // e di Conquest (RULES, la stessa regola della Crimson Cup) e solo le funzioni che il builder ha davvero.
   const app = deckBuilderApp(locale);
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1880px] px-4 pt-4 pb-12 sm:px-6">
       <JsonLd
         data={[
           breadcrumbs([
@@ -43,32 +44,30 @@ export default async function DeckBuilderPage({ params }: { params: LocaleParams
           webApplication({ locale, path, name: b.title, description: app.description, features: app.features }),
         ]}
       />
-      <p className="kicker text-mint">{d.nav.decks}</p>
-      <h1 className="t-page mt-2">{b.title}</h1>
-      {/* Sotto il titolo solo il tasto verso i mazzi della community (Pierluigi, 29/09/2026: "tranne il tasto mazzi
-          della community, tutto il resto a piè del deck builder"): introduzione, dati delle carte e regole stanno sotto */}
-      <p className="mt-4">
-        <Link href={href(locale, "/decks")} className="btn btn-ghost">
-          {d.decks.title} →
-        </Link>
-      </p>
-
-      <div className="mt-6">
-        {/* posiziona l'anteprima della carta, anche sulle righe del mazzo e del pool (pannello in position: fixed) */}
-        <CardMentionEdges />
-        <DeckBuilder
-          pool={pool}
-          locale={locale}
-          contactEmail={contactEmail}
-          shareBase={`${siteUrl}${path}`}
-          publishHref={href(locale, "/decks/publish")}
-          labels={builderLabels(d)}
-          updateLabels={deckVersionLabels[locale].builder}
-          setPublish={{ href: href(locale, "/decks/tournament/publish"), label: deckSetLabels[locale].builder.publish, hint: deckSetLabels[locale].builder.hint }}
-          // un mazzo con carte non ancora nel gioco (link, ?draft, ?update) si apre nel Theory craft (29/10/2026)
-          theoryRedirect={{ href: href(locale, THEORY_PATH), slugs: theoryCards.map((c) => c.slug) }}
-        />
-      </div>
+      <DeckBuilder
+        // Accanto al titolo solo il collegamento ai mazzi della community (Pierluigi, 29/09/2026: "tranne il tasto mazzi della
+        // community, tutto il resto a piè del deck builder"): introduzione, dati delle carte e regole stanno sotto
+        heading={
+          <>
+            <h1 className="t-page">{b.title}</h1>
+            <Link href={href(locale, "/decks")} className="link-mint text-sm font-semibold">
+              {d.decks.title}
+            </Link>
+          </>
+        }
+        pool={pool}
+        extras={builderExtras(locale, { announced: true, formats: true })}
+        locale={locale}
+        contactEmail={contactEmail}
+        shareBase={`${siteUrl}${path}`}
+        publishHref={href(locale, "/decks/publish")}
+        labels={builderLabels(d)}
+        updateLabels={deckVersionLabels[locale].builder}
+        setPublish={{ href: href(locale, "/decks/tournament/publish"), label: deckSetLabels[locale].builder.publish, hint: deckSetLabels[locale].builder.hint }}
+        // un mazzo con carte non ancora nel gioco (link, ?draft, ?update) si apre nel Theory craft (29/10/2026); quelle in
+        // arrivo con la patch annunciata invece restano qui, con i valori nuovi (15/12/2026)
+        theoryRedirect={{ href: href(locale, THEORY_PATH), slugs: theoryCards.filter((c) => !arrivingGroup(c.slug)).map((c) => c.slug) }}
+      />
 
       {/* I testi della pagina, a piè del deck builder (29/09/2026) */}
       <PageNotes>

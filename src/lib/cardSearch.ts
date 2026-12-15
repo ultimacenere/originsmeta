@@ -40,10 +40,10 @@ export function matchesSearch(haystack: string, terms: readonly string[]): boole
 /**
  * Filtri a pulsanti del pool del deck builder (08/10/2026, feedback di Nicolò in call con Pierluigi: le tendine di tipo
  * e costo erano poco chiare). Tipo: una scelta sola, con le Leggendarie a parte (le "Unità" sono allora le unità base);
- * costo: più valori insieme ("1" e "2"), `POOL_COST_MAX` vale "da 8 in su". Nessun valore scelto = nessun filtro.
+ * costo: più valori insieme ("1" e "2"), `POOL_COST_MAX` vale "da 10 in su" (dal 15/12/2026, prima da 8). Nessun valore scelto = nessun filtro.
  */
 export type PoolType = "all" | "legendary" | "unit" | "spell";
-export const POOL_COST_MAX = 8;
+export const POOL_COST_MAX = 10;
 
 /** Il valore del pulsante di costo di una carta: il costo, fermato a `POOL_COST_MAX`; null senza costo. */
 export function poolCost(mana: number | null | undefined): number | null {

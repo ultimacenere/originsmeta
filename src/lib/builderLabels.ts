@@ -1,27 +1,23 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { cards, sagas } from "@/lib/data/cards";
+import { cards, latestPatch, sagas } from "@/lib/data/cards";
 import type { BuilderCard } from "@/lib/deckrules";
 import type { BuilderLabels } from "@/components/DeckBuilder";
 import type { PoolCard } from "@/components/PublishDeckForm";
 import { isTheoryCard } from "@/lib/theoryCraft";
 import { createdChain } from "@/lib/cardSynergy";
+import { announcedPatch, arrivingGroup, beforeLatest, latestIsRecent, unknownArrivals } from "@/lib/builderPatch";
+import { cardLinkId } from "@/lib/deckLink";
 
 /** Etichette del deck builder dal dizionario (usate da /deck-builder e dal builder dedicato ai tornei). */
 export function builderLabels(d: Dictionary): BuilderLabels {
   const b = d.builder;
   return {
     deckTitle: b.deckTitle,
-    modeSingle: b.modeSingle,
-    modeTournament: b.modeTournament,
     deckName: b.deckName,
     deckNamePlaceholder: b.deckNamePlaceholder,
     legendarySlot: b.legendarySlot,
     // dopo il nome di una Leggendaria, per i lettori di schermo: la stessa parola del titolo della casella
-    legendary: b.legendarySlot,
     pickLegendary: b.pickLegendary,
-    slots: b.slots,
-    slotsHint: b.slotsHint,
-    slotsLeft: b.slotsLeft,
     pool: b.pool,
     poolHint: b.poolHint,
     searchPool: b.searchPool,
@@ -33,7 +29,6 @@ export function builderLabels(d: Dictionary): BuilderLabels {
     poolEmpty: b.poolEmpty,
     clearFilters: d.common.clearFilters,
     all: d.common.all,
-    cost: b.cost,
     remove: b.remove,
     curve: b.curve,
     valid: b.valid,
@@ -45,7 +40,6 @@ export function builderLabels(d: Dictionary): BuilderLabels {
     customCost: b.customCost,
     customLegendary: b.customLegendary,
     customAdd: b.customAdd,
-    actions: b.actions,
     // importazione
     importQuestion: b.importQuestion,
     importPlaceholder: b.importPlaceholder,
@@ -83,28 +77,17 @@ export function builderLabels(d: Dictionary): BuilderLabels {
     close: b.close,
     exportGameMissing: b.exportGameMissing,
     clear: b.clear,
-    clearConfirm: b.clearConfirm,
-    clearYes: b.clearYes,
-    cancel: b.cancel,
     autosaved: b.autosaved,
     // barra in basso sul telefono
-    viewDeck: b.viewDeck,
-    summaryBar: b.summaryBar,
     // Conquest
-    tournamentTitle: b.tournamentTitle,
-    tournamentHint: b.tournamentHint,
-    tournamentHintRules: b.tournamentHintRules,
     minDifferent: b.minDifferent,
     distinctLegendaries: b.distinctLegendaries,
-    diffTable: b.diffTable,
     shared: b.shared,
     deckLabel: b.deckLabel,
-    ok: b.ok,
     typeUnit: b.typeUnit,
     typeSpell: b.typeSpell,
     typeLegendary: b.typeLegendary,
     typeHint: b.typeHint,
-    spell: d.common.spell,
     filterAlignment: d.common.alignment,
     alignGood: d.common.good,
     alignNeutral: d.common.neutral,
@@ -117,13 +100,17 @@ export function builderLabels(d: Dictionary): BuilderLabels {
  * Carte giocabili nel deck builder (attive, non create da altre carte) con l'etichetta della saga nella lingua.
  * `theory` (Theory craft, 29/10/2026): anche le carte che oggi non sono nel gioco, con `theory: true` e senza la chiave del
  * gioco, così il codice del gioco non si genera (il gioco non le ha) e un codice del gioco incollato non le riconosce.
+ * `announced` (15/12/2026): anche le carte e i valori della patch annunciata (upcomingPatch.ts), per l'interruttore del deck
+ * builder. Le carte in arrivo hanno `arriving` e, come quelle del Theory craft, niente chiave del gioco finché non escono.
  */
-export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: { theory?: boolean } = {}): BuilderCard[] {
+export function builderPool(locale: Locale, d?: Dictionary, { theory = false, announced = false }: { theory?: boolean; announced?: boolean } = {}): BuilderCard[] {
   const typeLabel = d ? ({ unit: d.common.unit, spell: d.common.spell, token: d.common.token } as const) : undefined;
   const alignLabel = d ? ({ good: d.common.good, evil: d.common.evil, neutral: d.common.neutral } as const) : undefined;
-  return cards
-    .filter((c) => c.type !== "token" && (c.status === "active" || (theory && isTheoryCard(c.slug))))
-    .map((c) => ({
+  const recent = latestIsRecent();
+  const arrives = (slug: string) => (announced ? arrivingGroup(slug) : undefined);
+  const known = cards
+    .filter((c) => c.type !== "token" && (c.status === "active" || (theory && isTheoryCard(c.slug)) || arrives(c.slug)))
+    .map((c): BuilderCard => ({
       slug: c.slug,
       name: c.name,
       type: c.type,
@@ -132,7 +119,9 @@ export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: 
       power: c.power,
       health: c.health,
       sagaLabel: sagas[c.saga][locale],
-      ...(c.status === "active" ? { key: c.key } : { theory: true }),
+      ...(c.status === "active" ? { key: c.key } : arrives(c.slug) ? { arriving: arrives(c.slug) } : { theory: true }),
+      ...patchValues(c, locale, announced, recent),
+      linkId: cardLinkId(c) ?? undefined,
       thumb: c.thumb,
       image: c.image,
       art: c.art,
@@ -147,6 +136,37 @@ export function builderPool(locale: Locale, d?: Dictionary, { theory = false }: 
       // sezione "Carte che genera" della scheda carta (suggerimento di Trunk, 10/10/2026)
       ...creates(c),
     }));
+  if (!announced) return known;
+  // le carte annunciate che il database non ha ancora: costo, statistiche e testo delle patch notes, niente illustrazione
+  const unknown = unknownArrivals().map(
+    (c): BuilderCard => ({
+      slug: c.slug,
+      name: c.name,
+      type: c.type,
+      legendary: Boolean(c.legendary),
+      mana: c.mana,
+      power: c.power,
+      health: c.health,
+      sagaLabel: arrivingGroup(c.slug) ?? "",
+      arriving: arrivingGroup(c.slug),
+      linkId: cardLinkId(c) ?? undefined,
+      ability: c.ability[locale],
+      abilityEn: locale !== "en" ? c.ability.en : undefined,
+      typeLabel: typeLabel?.[c.type],
+    }),
+  );
+  return [...known, ...unknown];
+}
+
+/** Valori della patch annunciata (solo nel deck builder) e valori prima dell'ultima patch uscita, finché è recente. */
+function patchValues(c: (typeof cards)[number], locale: Locale, announced: boolean, recent: boolean): Pick<BuilderCard, "next" | "prev" | "fresh"> {
+  const to = announced ? announcedPatch?.changes[c.slug] : undefined;
+  const prev = recent ? beforeLatest(c) : null;
+  return {
+    ...(to ? { next: { mana: to.mana, power: to.power, health: to.health, ...(to.note ? { note: to.note[locale] } : {}) } } : {}),
+    ...(prev ? { prev } : {}),
+    ...(recent && c.status === "active" && c.since === latestPatch ? { fresh: true } : {}),
+  };
 }
 
 function creates(c: (typeof cards)[number]): { creates?: string[] } {

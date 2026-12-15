@@ -1,22 +1,38 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
-import { initials } from "@/lib/cardArt";
-import { RULES, emptyDeck, isComplete, manaCurve, maxSharedFor, sharedBaseCards, validateConquest, validateConquestShared, validateDeck, type BuilderCard, type DeckState } from "@/lib/deckrules";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import type { BuilderMeta } from "@/app/api/builder/meta/route";
+import type { BuilderExtras } from "@/lib/builderExtras";
+import type { LegendaryStats } from "@/lib/community/builderMeta";
+import { RULES, byPoolOrder, emptyDeck, isComplete, maxSharedFor, sharedBaseCards, validateConquest, validateConquestShared, validateDeck, type BuilderCard, type DeckState } from "@/lib/deckrules";
 import { OM_PREFIX, baseKey, decodeGameCode, hasGameCode, decodeOmCode, encodeGameCode, encodeOmCode, parseTextList, toTextList } from "@/lib/deckcode";
+import { cleanDeckLinkName, decodeDeckLink, deckLinkPath, encodeDeckLink } from "@/lib/deckLink";
+import { CURVE_MAX, addDraft, deckDiff, deckSlugs, deckSummary, isChanged, isPlayable, parseDrafts, viewCard, type Draft, type ViewCard } from "@/lib/builderTools";
 import { BUILDER_STORAGE_KEY, PENDING_PUBLISH_KEY } from "@/lib/community/types";
 import { saveDeckPrivate, type ActionState } from "@/lib/community/actions";
-import { matchesPoolFilters, matchesSearch, POOL_COST_MAX, poolCost, searchHaystack, searchTerms, type PoolAlignment, type PoolType } from "@/lib/cardSearch";
-import { legendaryParam, trackEvent, trackSearch } from "@/lib/analytics";
+import type { PoolType } from "@/lib/cardSearch";
+import type { GameCardLang } from "@/game-card/model";
+import { legendaryParam, trackEvent } from "@/lib/analytics";
+import { convertCents, formatMoney } from "@/lib/market/market";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { supabaseEnabled } from "@/lib/supabase/env";
-import { useMounted } from "@/lib/useMounted";
-import { CardPeek, hasPeek } from "./CardPeek";
 import { DECK_SLUG_RE, deckSaveCardsHref } from "@/lib/community/deckVersions";
 import { DECK_SET_MIN_DIFFERENT, DECK_SET_PENDING_KEY, joinSetCodes, splitSetCodes } from "@/lib/community/deckSets";
 import type { DeckVersionLabels } from "@/lib/deckVersionLabels";
-import { THEORY_STORAGE_KEY } from "@/lib/theoryCraftPaths";
+import { THEORY_PATH, THEORY_STORAGE_KEY } from "@/lib/theoryCraftPaths";
+import { CompareDialog, DraftsDialog, MarketDialog, ShareDialog, letter } from "./builder/dialogs";
+import { CardFace, Modal, Peek, cardSpeech, changeText, fill } from "./builder/parts";
+import { Pool } from "./builder/Pool";
+import s from "./builder/builder.module.css";
+import { GameCardFace } from "./GameCard";
+import { useMarketCurrency } from "./market/currency";
+
+/*
+  Il deck builder: tutto il mazzo in vista a carte intere e il pool accanto (15/12/2026, richieste di MagicOfHands). Qui
+  stanno lo stato e la logica (ripristino, salvataggio nel browser e nel profilo, pubblicazione, tornei); il pool, le
+  finestre e il disegno delle carte sono in ./builder.
+*/
 
 type Issues = {
   missingLegendary: string;
@@ -30,18 +46,10 @@ type Issues = {
 
 export type BuilderLabels = {
   deckTitle: string;
-  modeSingle: string;
-  modeTournament: string;
   deckName: string;
   deckNamePlaceholder: string;
   legendarySlot: string;
-  /** testo per i lettori di schermo dopo il nome di una Leggendaria (la stella è aria-hidden) */
-  legendary: string;
   pickLegendary: string;
-  slots: string;
-  slotsHint: string;
-  /** riga contatore sul telefono al posto dei segnaposto vuoti: "{n}" */
-  slotsLeft: string;
   pool: string;
   poolHint: string;
   searchPool: string;
@@ -55,7 +63,6 @@ export type BuilderLabels = {
   poolEmpty: string;
   clearFilters: string;
   all: string;
-  cost: string;
   remove: string;
   curve: string;
   valid: string;
@@ -67,8 +74,6 @@ export type BuilderLabels = {
   customCost: string;
   customLegendary: string;
   customAdd: string;
-  /** titolo (solo per lettori di schermo) del blocco dei quattro tasti */
-  actions: string;
   /* importazione */
   importQuestion: string;
   importPlaceholder: string;
@@ -94,7 +99,7 @@ export type BuilderLabels = {
   saved: string;
   viewProfile: string;
   savePrivateErrors: Record<string, string>;
-  /* pannello "Condividi" a tre voci (note del 22/09/2026): link, codice del gioco, lista in testo */
+  /* finestra "Condividi" (note del 22/09/2026): link, codice del gioco, lista in testo */
   share: string;
   shareTitle: string;
   shareLink: string;
@@ -108,30 +113,17 @@ export type BuilderLabels = {
   close: string;
   exportGameMissing: string;
   clear: string;
-  clearConfirm: string;
-  clearYes: string;
-  cancel: string;
   autosaved: string;
-  /* barra in basso sul telefono */
-  viewDeck: string;
-  summaryBar: string;
   /* Conquest */
-  tournamentTitle: string;
-  tournamentHint: string;
-  /** lo stesso senza "Tre mazzi": in un torneo (preset) i mazzi li decide l'organizzatore, e possono essere 2 o 4 */
-  tournamentHintRules: string;
   minDifferent: string;
   distinctLegendaries: string;
-  diffTable: string;
   shared: string;
   deckLabel: string;
-  ok: string;
   typeUnit: string;
   typeSpell: string;
   typeLegendary: string;
   /** didascalia sotto i pulsanti del tipo: che cosa sono unità e magie */
   typeHint: string;
-  spell: string;
   /** filtro per allineamento del pool (suggerimento di Trunk, 10/10/2026) */
   filterAlignment: string;
   alignGood: string;
@@ -141,15 +133,13 @@ export type BuilderLabels = {
   creates: string;
 };
 
-type Persisted = { mode: "single" | "tournament"; active: number; decks: DeckState[]; keyMap: Record<string, string> };
+/** `format` (15/12/2026): "event" = il torneo a due mazzi senza carte in comune; manca nei salvataggi di prima */
+type Persisted = { mode: "single" | "tournament"; format?: "event"; active: number; decks: DeckState[]; keyMap: Record<string, string> };
+/** Scelte di chi guarda, a parte dai mazzi: valori della patch annunciata e carte per riga. */
+type View = { next: boolean; per: number | null };
 
 /** Esito di "Salva privato", legato al codice del mazzo salvato: se il mazzo cambia, il messaggio sparisce. */
 type SaveResult = { code: string; ok: true; href: string } | { code: string; ok: false; error: string };
-
-const fmt = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
-
-/** Ordine del pool e delle carte del mazzo: Leggendarie, poi costo, poi nome (le carte senza costo in fondo). */
-const byPoolOrder = (a: BuilderCard, b: BuilderCard) => Number(b.legendary) - Number(a.legendary) || (a.mana ?? 99) - (b.mana ?? 99) || a.name.localeCompare(b.name);
 
 /**
  * Lucchetto dei tasti che richiedono un account (Pierluigi, 23/09/2026: "chiunque può creare un deck, solo chi è
@@ -188,7 +178,7 @@ export type SubmitLabels = { submit: string; submitting: string; saved: string; 
 export type SetPublish = { href: string; label: string; hint: string };
 /** Theory craft (29/10/2026): pastiglia delle carte non ancora nel gioco e filtro del pool "Nel gioco / Non nel gioco". */
 export type TheoryBuilderLabels = { pill: string; filter: string; filterAll: string; filterGame: string; filterTheory: string };
-type TheoryFilter = "all" | "game" | "theory";
+type Dialog = "share" | "compare" | "drafts" | "market" | "import";
 
 export function DeckBuilder({
   pool,
@@ -204,6 +194,8 @@ export function DeckBuilder({
   setPublish,
   theory,
   theoryRedirect,
+  extras,
+  heading,
 }: {
   pool: BuilderCard[];
   labels: BuilderLabels;
@@ -228,15 +220,25 @@ export function DeckBuilder({
    * stesso hash e la stessa query (?draft, ?update). Così ogni "Apri nel deck builder" di un mazzo theory craft funziona.
    */
   theoryRedirect?: { href: string; slugs: string[] };
+  /** testi nuovi, patch annunciata, torneo a due mazzi (src/lib/builderExtras.ts) */
+  extras: BuilderExtras;
+  /** titolo della pagina, sulla stessa riga delle scelte: così il mazzo comincia più in alto */
+  heading?: ReactNode;
 }) {
+  const ui = extras.ui;
   const count = preset?.deckCount ?? 3;
   const locked = Boolean(preset);
   const storageKey = preset?.storageKey ?? (theory ? THEORY_STORAGE_KEY : BUILDER_STORAGE_KEY);
   /** copia dei mazzi del browser quando un link li sostituisce: "Torna al mazzo di prima" */
   const backupKey = `${storageKey}.prev`;
+  const viewKey = `${storageKey}.view`;
+  const draftsKey = `${storageKey}.drafts`;
   const locale = localeProp ?? (publishHref.split("/")[1] || "en");
   const indices = useMemo(() => Array.from({ length: count }, (_, i) => i), [count]);
   const [mode, setMode] = useState<"single" | "tournament">(preset?.mode ?? "single");
+  const [eventOn, setEventOn] = useState(false);
+  /** il torneo a due mazzi non è ancora finito (si guarda l'orologio solo nel browser) */
+  const [eventOpen, setEventOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [decks, setDecks] = useState<DeckState[]>(() => Array.from({ length: count }, () => emptyDeck()));
   const [keyMap, setKeyMap] = useState<Record<string, string>>({});
@@ -246,15 +248,20 @@ export function DeckBuilder({
   const [distinctLegendaries, setDistinctLegendaries] = useState(true);
   const [submitState, setSubmitState] = useState<"idle" | "saved" | string>("idle");
   const [submitting, startSubmit] = useTransition();
-  const [q, setQ] = useState("");
-  const [typeFilter, setTypeFilter] = useState<PoolType>("all");
-  const [alignFilter, setAlignFilter] = useState<PoolAlignment>("all");
-  /** costi scelti, anche più di uno; vuoto = tutti */
-  const [costFilter, setCostFilter] = useState<number[]>([]);
-  /** Theory craft: tutte le carte, solo quelle del gioco o solo quelle non ancora nel gioco */
-  const [theoryFilter, setTheoryFilter] = useState<TheoryFilter>("all");
+  const [type, setType] = useState<PoolType>("all");
+  /** valori della patch annunciata al posto di quelli di oggi */
+  const [next, setNext] = useState(false);
+  const [per, setPer] = useState<number | null>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [meta, setMeta] = useState<BuilderMeta | null>(null);
+  const [stats, setStats] = useState<Record<string, LegendaryStats>>({});
+  /** sul telefono: il pannello del mazzo aperto per intero */
+  const [open, setOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [toast, setToast] = useState("");
   const [importText, setImportText] = useState("");
-  /** messaggio sotto la casella "Importa": `bad` per gli errori (codice illeggibile, nessuna carta riconosciuta) */
+  /** messaggio nella finestra "Importa": `bad` per gli errori (codice illeggibile, nessuna carta riconosciuta) */
   const [notice, setNotice] = useState<{ text: string; bad: boolean } | null>(null);
   const [unknownKeys, setUnknownKeys] = useState<string[]>([]);
   const [teach, setTeach] = useState<Record<string, string>>({});
@@ -264,9 +271,7 @@ export function DeckBuilder({
   const [hydrated, setHydrated] = useState(false);
   const [hasBackup, setHasBackup] = useState(false);
   const [autoSaved, setAutoSaved] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
   const [gameCode, setGameCode] = useState<{ sig: string; code: string } | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
   const [saveResult, setSaveResult] = useState<SaveResult | null>(null);
   const [saving, startSave] = useTransition();
   const restoredOnce = useRef(false);
@@ -282,9 +287,35 @@ export function DeckBuilder({
    *  lavora. Il tasto principale di quella casella porta alla pagina di modifica con le carte nuove, invece di "Pubblica".
    *  `update` resta nell'indirizzo: dopo un ricaricamento la modalità riparte sulla casella attiva. */
   const [updating, setUpdating] = useState<{ slug: string; slot: number } | null>(null);
-  const shareBtnRef = useRef<HTMLButtonElement>(null);
-  const sharePanelRef = useRef<HTMLDivElement>(null);
-  const mounted = useMounted();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const slotsRef = useRef<HTMLDivElement>(null);
+  /** carta del mazzo che si sta trascinando: lasciata sul pool, esce dal mazzo */
+  const dragged = useRef<string | null>(null);
+  /** il pool mostra le Leggendarie perché si è toccato il loro posto vuoto: scelta una, si torna a tutte le carte */
+  const askedLegendary = useRef(false);
+  const toastTimer = useRef(0);
+  const currency = useMarketCurrency(locale);
+
+  const say = useCallback((text: string) => {
+    window.clearTimeout(toastTimer.current);
+    setToast(text);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2600);
+  }, []);
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+
+  /* Il guscio arriva in fondo alla finestra: serve sapere dove comincia. Sulle pagine con un'introduzione lunga non si
+     sottrae tutto, altrimenti resterebbe una striscia. */
+  useLayoutEffect(() => {
+    const measure = () => {
+      const top = (shellRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      rootRef.current?.style.setProperty("--builder-top", `${Math.round(Math.min(top, window.innerHeight * 0.34))}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   const deck = decks[active];
 
@@ -308,15 +339,16 @@ export function DeckBuilder({
     };
   }, []);
 
-  const lookup = useCallback(
-    (slug: string): BuilderCard | undefined => pool.find((c) => c.slug === slug) ?? decks.flatMap((d) => d.customCards).find((c) => c.slug === slug),
-    [pool, decks],
-  );
+  const showNext = next && Boolean(extras.announced);
+  const views = useMemo(() => pool.map((c) => viewCard(c, showNext)), [pool, showNext]);
+  const bySlug = useMemo(() => new Map<string, ViewCard>([...decks.flatMap((d) => d.customCards), ...views].map((c) => [c.slug, c])), [views, decks]);
+  const lookup = useCallback((slug: string) => bySlug.get(slug), [bySlug]);
 
   const applySaved = useCallback(
     (p: Persisted, activeOverride?: number) => {
       if (Array.isArray(p.decks) && p.decks.length) setDecks(Array.from({ length: count }, (_, i) => ({ ...emptyDeck(), ...(p.decks[i] ?? {}) })));
       if (!locked && (p.mode === "single" || p.mode === "tournament")) setMode(p.mode);
+      if (!locked) setEventOn(p.format === "event");
       const a = activeOverride ?? p.active;
       if (typeof a === "number") setActive(Math.min(count - 1, Math.max(0, a)));
       if (p.keyMap && typeof p.keyMap === "object") setKeyMap(p.keyMap);
@@ -331,6 +363,18 @@ export function DeckBuilder({
     if (restoredOnce.current) return;
     restoredOnce.current = true;
     const saved = readSaved(storageKey);
+    const ev = extras.event;
+    const evOpen = Boolean(ev && Date.now() < Date.parse(`${ev.until}T00:00:00Z`) + 36 * 3_600_000);
+    setEventOpen(evOpen);
+    let wantNext = false;
+    try {
+      const v = JSON.parse(localStorage.getItem(viewKey) ?? "null") as Partial<View> | null;
+      wantNext = v?.next === true;
+      if (typeof v?.per === "number") setPer(v.per);
+      setDrafts(parseDrafts(localStorage.getItem(draftsKey)));
+    } catch {
+      /* scelte illeggibili: si parte da quelle di sempre */
+    }
     // la copia lasciata da un link aperto in una visita precedente resta raggiungibile finché non la si usa o la si scarta
     try {
       if (localStorage.getItem(backupKey)) setHasBackup(true);
@@ -361,6 +405,9 @@ export function DeckBuilder({
         window.location.replace(`${theoryRedirect.href}${url.search}${url.hash}`);
         return;
       }
+      // un link con la patch annunciata (?patch=next) o con le sue carte si apre con i valori nuovi
+      const comes = new Set(pool.filter((c) => c.arriving).map((c) => c.slug));
+      if (params.get("patch") === "next" || [linked, ...(linkedSet ?? [])].some((d) => d && deckSlugs(d).some((x) => comes.has(x)))) wantNext = true;
       if (params.get("intent") === "save") pendingSave.current = true;
       // mazzo privato aperto da /account (?draft=<id>): "Salva privato" aggiorna quello invece di crearne un altro
       const draft = params.get("draft") ?? "";
@@ -369,8 +416,9 @@ export function DeckBuilder({
       if (!locked && updateLabels && DECK_SLUG_RE.test(upd)) updateSlug = upd;
       // Il mazzo del link passa nello stato (e nel salvataggio automatico): lo si toglie dall'indirizzo, così un
       // ricaricamento non rimette la versione del link sopra le modifiche fatte nel frattempo.
-      if (linkedSet || fromHash || params.has("deck") || params.has("intent") || params.has("draft") || params.has("mode")) {
+      if (linkedSet || fromHash || params.has("deck") || params.has("intent") || params.has("draft") || params.has("mode") || params.has("patch")) {
         params.delete("mode");
+        params.delete("patch");
         params.delete("deck");
         params.delete("intent");
         params.delete("draft");
@@ -380,6 +428,7 @@ export function DeckBuilder({
     } catch {
       /* indirizzo non leggibile: si prosegue con il salvataggio del browser */
     }
+    setNext(wantNext);
 
     if (linkedSet) {
       // il trio prende le prime tre caselle; i mazzi che c'erano restano recuperabili con "Torna al mazzo di prima"
@@ -398,7 +447,7 @@ export function DeckBuilder({
       setDecks(base);
       setActive(0);
       setMode("tournament");
-      setNotice({ text: labels.restored, bad: false });
+      say(labels.restored);
       setHydrated(true);
       return;
     }
@@ -436,7 +485,8 @@ export function DeckBuilder({
       setDecks(base);
       setActive(slot);
       if (!locked && (saved?.mode === "single" || saved?.mode === "tournament")) setMode(saved.mode);
-      setNotice({ text: labels.restored, bad: false });
+      if (!locked) setEventOn(saved?.format === "event");
+      say(labels.restored);
       setHydrated(true);
       return;
     }
@@ -447,9 +497,12 @@ export function DeckBuilder({
       if (Array.isArray(saved.decks) && saved.decks.some((d) => !isEmptyDeck(d))) setAutoSaved(true);
     }
     // "Pubblica un mazzo torneo" di /decks/tournament apre il builder già in modalità Torneo
-    if (wantTournament) setMode("tournament");
+    if (wantTournament) {
+      setMode("tournament");
+      setEventOn(false);
+    }
     setHydrated(true);
-  }, [labels.restored, storageKey, backupKey, count, locked, applySaved, updateLabels, theoryRedirect]);
+  }, [labels.restored, storageKey, backupKey, viewKey, draftsKey, count, locked, applySaved, updateLabels, theoryRedirect, extras.event, pool, say]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   /* --- salvataggio automatico nel browser (niente più tasto "Salva nel browser") ---
@@ -461,7 +514,7 @@ export function DeckBuilder({
   const writeNow = useEffectEvent(() => {
     if (!dirty.current) return;
     try {
-      const cur: Persisted = { mode, active, decks, keyMap };
+      const cur: Persisted = { mode, ...(eventOn ? { format: "event" as const } : {}), active, decks, keyMap };
       localStorage.setItem(storageKey, JSON.stringify(cur));
       dirty.current = false;
       setAutoSaved(true);
@@ -480,7 +533,7 @@ export function DeckBuilder({
     }
     const t = window.setTimeout(() => writeNow(), 400);
     return () => window.clearTimeout(t);
-  }, [hydrated, decks, mode, active, keyMap]);
+  }, [hydrated, decks, mode, eventOn, active, keyMap]);
   /* chiusura della scheda o cambio di pagina prima dei 400 ms: si scrive subito, se c'è qualcosa da scrivere */
   useEffect(() => {
     if (!hydrated) return;
@@ -492,37 +545,64 @@ export function DeckBuilder({
     };
   }, [hydrated]);
 
-  const updateDeck = (fn: (d: DeckState) => DeckState) => {
-    setDecks((prev) => prev.map((d, i) => (i === active ? fn(d) : d)));
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(viewKey, JSON.stringify({ next, per } satisfies View));
+    } catch {
+      /* storage non disponibile */
+    }
+  }, [hydrated, viewKey, next, per]);
+
+  /* --- suggerimenti e prezzi: una risposta pubblica per tutti; quota e win rate solo con l'accesso (builderMeta.ts) --- */
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/builder/meta")
+      .then((r) => (r.ok ? (r.json() as Promise<BuilderMeta>) : null))
+      .then((m) => {
+        if (alive && m) setMeta(m);
+      })
+      .catch(() => {
+        /* senza suggerimenti il builder funziona lo stesso */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const canStats = loggedIn === true || extras.statsOpen;
+  const askStats = canStats && deck.legendary && meta?.rank[deck.legendary] && !stats[deck.legendary] ? deck.legendary : "";
+  useEffect(() => {
+    if (!askStats) return;
+    let alive = true;
+    fetch(`/api/builder/stats?l=${encodeURIComponent(askStats)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<LegendaryStats>) : null))
+      .then((r) => {
+        if (alive && r) setStats((all) => ({ ...all, [askStats]: r }));
+      })
+      .catch(() => {
+        /* resta l'ordine senza numeri */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [askStats]);
+
+  /* --- bozze del browser: si rileggono prima di scriverle, un'altra scheda può averne aggiunte --- */
+  const storeDrafts = (fn: (list: Draft[]) => Draft[]) => {
+    try {
+      const list = fn(parseDrafts(localStorage.getItem(draftsKey)));
+      localStorage.setItem(draftsKey, JSON.stringify(list));
+      setDrafts(list);
+    } catch {
+      setDrafts(fn);
+    }
+  };
+  const keepDraft = (d: DeckState) => {
+    if (!isEmptyDeck(d)) storeDrafts((list) => addDraft(list, encodeOmCode(d), Date.now()));
   };
 
-  /* --- pool filtrato ---
-     La ricerca guarda nome, saga e testo della carta, sulle pagine non inglesi anche il testo inglese del gioco
-     (primo feedback dal pop-up, 24/09/2026: "cercare nel testo della carta… inserendo 'Reveal'"). */
-  const haystacks = useMemo(() => new Map(pool.map((c) => [c.slug, searchHaystack([c.name, c.sagaLabel, c.ability, c.abilityEn])])), [pool]);
-  const visiblePool = useMemo(() => {
-    const terms = searchTerms(q);
-    return pool
-      .filter((c) => c.type !== "token")
-      // scelta la Leggendaria, le altre spariscono dalla lista, tranne con il filtro "Leggendarie" acceso: lì si
-      // confrontano e un clic cambia quella del mazzo (suggerimento di Trunk, 10/10/2026)
-      .filter((c) => !c.legendary || !deck.legendary || c.slug === deck.legendary || typeFilter === "legendary")
-      .filter((c) => matchesPoolFilters(c, typeFilter, costFilter, alignFilter))
-      .filter((c) => theoryFilter === "all" || (theoryFilter === "theory") === Boolean(c.theory))
-      .filter((c) => matchesSearch(haystacks.get(c.slug) ?? "", terms))
-      .sort(byPoolOrder);
-  }, [pool, haystacks, q, typeFilter, costFilter, alignFilter, theoryFilter, deck.legendary]);
-  const filtering = q.trim() !== "" || typeFilter !== "all" || costFilter.length > 0 || alignFilter !== "all" || theoryFilter !== "all";
-  /* i pulsanti del costo: solo i costi che le carte del pool hanno davvero (8 = da 8 in su) */
-  const poolCosts = useMemo(() => [...new Set(pool.filter((c) => c.type !== "token").map((c) => poolCost(c.mana)).filter((c): c is number => c !== null))].sort((a, b) => a - b), [pool]);
-  /* misura della ricerca nel pool (view_search_results): parte quando si smette di scrivere, vedi trackSearch */
-  useEffect(() => trackSearch("deck_builder", q, visiblePool.length), [q, visiblePool.length]);
-  const clearFilters = () => {
-    setQ("");
-    setTypeFilter("all");
-    setCostFilter([]);
-    setAlignFilter("all");
-    setTheoryFilter("all");
+  const updateDeck = (fn: (d: DeckState) => DeckState) => {
+    setDecks((prev) => prev.map((d, i) => (i === active ? fn(d) : d)));
   };
 
   const addCard = (c: BuilderCard) => {
@@ -534,6 +614,34 @@ export function DeckBuilder({
   };
   const removeCard = (slug: string) => {
     updateDeck((d) => ({ ...d, legendary: d.legendary === slug ? null : d.legendary, cards: d.cards.filter((s) => s !== slug) }));
+  };
+
+  /** Un clic su una carta del pool o di un suggerimento: la mette nel mazzo, o la toglie se c'è già. */
+  const pick = (slug: string) => {
+    const c = lookup(slug);
+    if (!c) return;
+    if (deckSlugs(deck).includes(slug)) return removeCard(slug);
+    if (!c.legendary && deck.cards.length >= RULES.distinctCards) return say(ui.full);
+    addCard(c);
+    if (c.legendary && askedLegendary.current) setType("all");
+    askedLegendary.current = false;
+  };
+  const askLegendary = () => {
+    askedLegendary.current = true;
+    setType("legendary");
+    setOpen(false);
+    const el = document.getElementById("builder-pool");
+    if (window.matchMedia("(min-width: 1024px)").matches) el?.scrollTo({ top: 0 });
+    else el?.scrollIntoView({ block: "start" });
+  };
+  /** Tolta una carta da tastiera il suo tasto sparisce: il fuoco passa alla carta che prende il suo posto. */
+  const focusSlot = (gone: HTMLElement) => {
+    const at = [...(slotsRef.current?.querySelectorAll("button") ?? [])].indexOf(gone as HTMLButtonElement);
+    if (document.activeElement !== gone) return;
+    window.requestAnimationFrame(() => {
+      const list = slotsRef.current?.querySelectorAll("button");
+      if (list?.length) list[Math.min(at, list.length - 1)].focus();
+    });
   };
 
   const addCustom = () => {
@@ -553,10 +661,29 @@ export function DeckBuilder({
   };
 
   /* --- import --- */
+  const imported = (text: string) => {
+    setNotice(null);
+    setImportText("");
+    setDialog(null);
+    say(text);
+  };
   /** esito dell'importazione: quante carte riconosciute e quali no; senza nessuna carta riconosciuta è un errore */
   const importReport = (matched: number, unknown: string[]) => {
-    const ok = fmt(labels.importOk, { n: matched });
-    setNotice({ text: unknown.length ? `${ok} ${fmt(labels.importUnknown, { list: unknown.join(", ") })}` : ok, bad: matched === 0 });
+    const ok = fill(labels.importOk, { n: matched });
+    if (matched && !unknown.length) return imported(ok);
+    setNotice({ text: unknown.length ? `${ok} ${fill(labels.importUnknown, { list: unknown.join(", ") })}` : ok, bad: matched === 0 });
+  };
+  const fromShortLink = (code: string, name = ""): DeckState | null => {
+    const d = decodeDeckLink(code, (id) => pool.find((c) => c.linkId === id));
+    if (!d) return null;
+    if (d.next) setNext(true);
+    let title = "";
+    try {
+      title = cleanDeckLinkName(decodeURIComponent(name.replace(/\+/g, " ")));
+    } catch {
+      /* nome illeggibile: il mazzo si apre senza */
+    }
+    return { ...emptyDeck(title), legendary: d.legendary, cards: d.cards };
   };
   const doImport = async () => {
     const text = importText.trim();
@@ -591,15 +718,17 @@ export function DeckBuilder({
       importReport(matched.length, unknown);
       return;
     }
-    if (text.includes(OM_PREFIX)) {
-      const d = decodeOmCode(text);
+    // un link corto del sito (/m/<codice>?n=<nome>), quello che si copia da "Condividi"
+    const short = /\/m\/([0-9a-z]+)(?:\?n=([^&\s]+))?/.exec(text);
+    if (short || text.includes(OM_PREFIX)) {
+      const d = short ? fromShortLink(short[1], short[2]) : decodeOmCode(text);
       if (!d) {
         setNotice({ text: labels.importError, bad: true });
         return;
       }
+      keepDraft(deck);
       updateDeck(() => d);
-      setImportText("");
-      setNotice({ text: fmt(labels.importOk, { n: d.cards.length + (d.legendary ? 1 : 0) }), bad: false });
+      imported(fill(labels.importOk, { n: deckSlugs(d).length }));
       return;
     }
     const entries = parseTextList(text);
@@ -617,6 +746,7 @@ export function DeckBuilder({
 
   const applyCards = (cards: BuilderCard[]) => {
     if (cards.length === 0) return; // niente di riconosciuto: il mazzo resta com'è
+    keepDraft(deck);
     updateDeck((d) => {
       const legendary = cards.find((c) => c.legendary)?.slug ?? d.legendary;
       const base = Array.from(new Set(cards.filter((c) => !c.legendary).map((c) => c.slug))).slice(0, RULES.distinctCards);
@@ -634,7 +764,6 @@ export function DeckBuilder({
       /* ignore */
     }
     setHasBackup(false);
-    setNotice(null);
   };
   /** Scarta la copia: il tasto "Torna al mazzo di prima" sparisce anche dalle visite successive. */
   const dropBackup = () => {
@@ -648,32 +777,42 @@ export function DeckBuilder({
 
   /* --- stato del mazzo e codici --- */
   const omCode = encodeOmCode(deck);
-  const shareLink = `${shareBase}#${omCode}`;
-  const textList = toTextList(deck, lookup);
+  const slugs = deckSlugs(deck);
+  const inDeck = new Set(slugs);
+  /** codice del link corto e dell'immagine: null con carte aggiunte a mano, che non hanno un numero */
+  const linkCode = encodeDeckLink(deck, (x) => lookup(x)?.linkId, showNext);
   const issues = validateDeck(deck);
   const complete = isComplete(deck);
-  const deckEmpty = !deck.legendary && deck.cards.length === 0;
+  const deckEmpty = isEmptyDeck(deck);
+  /** torneo a due mazzi senza carte in comune (Christmas Clash, 17–20/12/2026) */
+  const twoDecks = Boolean(extras.event) && eventOpen && eventOn && mode === "tournament" && !locked;
+  const tabs = twoDecks ? [0, 1] : count > 1 && (!locked || mode === "tournament") ? indices : [];
+  const inOther = new Map(twoDecks ? deckSlugs(decks[1 - Math.min(1, active)]).map((x) => [x, letter(1 - Math.min(1, active))] as const) : []);
+  const chooseFormat = (f: "free" | "conquest" | "event") => {
+    setMode(f === "free" ? "single" : "tournament");
+    setEventOn(f === "event");
+    if (f === "event" && active > 1) setActive(0);
+  };
+  /** carte che il gioco non ha ancora: con una di queste il mazzo non si pubblica, non si salva e non ha il codice del gioco */
+  const arrivingHere = slugs.filter((x) => lookup(x)?.arriving);
   /* misura: caselle il cui mazzo è già stato contato come completo (deck_complete, più sotto) */
   const completedSlots = useRef(new Set<number>());
-  /** "Svuota il tuo mazzo" (tasto rosso in cima al pannello): toglie le carte e chiude quel che non ha più senso. */
+  /** "Svuota": niente conferma, perché il mazzo tolto resta fra le bozze. */
   const clearDeck = () => {
+    keepDraft(deck);
     updateDeck((d) => ({ ...emptyDeck(d.name), customCards: [] }));
     completedSlots.current.delete(active); // misura: un mazzo nuovo in questa casella conterà di nuovo
     // il mazzo nuovo che nascerà qui non è il mazzo privato aperto da /account
     if (draftLink.current?.slot === active) draftLink.current = null;
-    setConfirmClear(false);
-    setShareOpen(false); // un mazzo vuoto non ha niente da condividere
+    say(ui.cleared);
   };
   const cardCount = (deck.legendary ? 1 : 0) + deck.cards.length * RULES.copiesPerCard;
-  const freeSlots = Math.max(0, RULES.distinctCards - deck.cards.length);
-  const curve = manaCurve(deck, lookup);
-  const maxCurve = Math.max(1, ...curve);
-  const conquestIssues = mode === "tournament" ? validateConquestShared(decks, { maxShared, distinctLegendaries }) : [];
+  const conquestIssues = mode === "tournament" && !twoDecks ? validateConquestShared(decks, { maxShared, distinctLegendaries }) : [];
   /* consegna al torneo: tutti i mazzi richiesti completi e regole Conquest rispettate */
   const submittable = mode === "tournament" ? decks.slice(0, count).every((d) => isComplete(d)) && conquestIssues.length === 0 : complete;
   /* mazzo torneo (04/10/2026): tre mazzi completi con le regole della Crimson Cup, a prescindere dal minimo scelto qui */
-  const setFlow = Boolean(setPublish && mode === "tournament" && !onSubmit && count >= 3);
-  const setReady = setFlow && decks.slice(0, 3).every((d) => isComplete(d)) && validateConquest(decks.slice(0, 3), DECK_SET_MIN_DIFFERENT).length === 0;
+  const setFlow = Boolean(setPublish && mode === "tournament" && !twoDecks && !onSubmit && count >= 3);
+  const setReady = setFlow && decks.slice(0, 3).every((d) => isComplete(d) && !deckSlugs(d).some((x) => lookup(x)?.arriving)) && validateConquest(decks.slice(0, 3), DECK_SET_MIN_DIFFERENT).length === 0;
   const setCodes = setFlow ? joinSetCodes(decks.slice(0, 3).map((d) => encodeOmCode(d))) : "";
 
   /* --- misura (src/lib/analytics.ts): builder del sito o di un torneo --- */
@@ -693,14 +832,13 @@ export function DeckBuilder({
   }, [hydrated, active, complete, placement]);
 
   /* codice del gioco: servono le chiavi ufficiali di tutte le carte (dal database o insegnate dall'utente) */
-  const deckSlugs = [deck.legendary, ...deck.cards].filter(Boolean) as string[];
-  const gameKeys = deckSlugs.map((s) => lookup(s)?.key ?? Object.entries(keyMap).find(([, v]) => v === s)?.[0]);
+  const gameKeys = slugs.map((s) => lookup(s)?.key ?? Object.entries(keyMap).find(([, v]) => v === s)?.[0]);
   const missingKeys = gameKeys.filter((k) => !k).length;
-  const gameSig = deckSlugs.length && !missingKeys ? (gameKeys as string[]).join("|") : "";
-  /* il codice del gioco ha un checksum asincrono: lo si calcola quando il pannello è aperto, così "Copia" resta
+  const gameSig = slugs.length && !missingKeys ? (gameKeys as string[]).join("|") : "";
+  /* il codice del gioco ha un checksum asincrono: lo si calcola quando la finestra è aperta, così "Copia" resta
      sincrono (Safari rifiuta la scrittura negli appunti dopo un'attesa) */
   useEffect(() => {
-    if (!shareOpen || !gameSig) return;
+    if (dialog !== "share" || !gameSig) return;
     let alive = true;
     encodeGameCode(gameSig.split("|"))
       .then((code) => {
@@ -712,39 +850,8 @@ export function DeckBuilder({
     return () => {
       alive = false;
     };
-  }, [shareOpen, gameSig]);
+  }, [dialog, gameSig]);
   const gameCodeNow = gameCode && gameCode.sig === gameSig ? gameCode.code : null;
-
-  /* pannello "Condividi": si chiude con Esc (il focus torna al tasto) e con un clic fuori */
-  useEffect(() => {
-    if (!shareOpen) return;
-    const onDown = (e: PointerEvent) => {
-      const t = e.target;
-      if (!(t instanceof Node)) return;
-      if (sharePanelRef.current?.contains(t) || shareBtnRef.current?.contains(t)) return;
-      setShareOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setShareOpen(false);
-      shareBtnRef.current?.focus();
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [shareOpen]);
-  const canShare = mounted && typeof navigator !== "undefined" && typeof navigator.share === "function";
-  const nativeShare = async () => {
-    try {
-      await navigator.share({ title: deck.name || "OriginsMeta", url: shareLink });
-      trackEvent("deck_share", { method: "native", placement });
-    } catch {
-      /* condivisione annullata */
-    }
-  };
 
   /* --- accesso, "Pubblica sul sito" e "Salva privato" --- */
   const loginUrl = (next: string) => `/${locale}/login?next=${encodeURIComponent(next)}`;
@@ -764,7 +871,7 @@ export function DeckBuilder({
   /** Salva il mazzo attivo nel profilo, non pubblico (bozza in `community_decks`). Serve un mazzo completo, come per
    *  pubblicarlo; il nome può mancare (lo sceglie il server). `auto`: ripartenza dopo l'accesso, senza nuovi giri di login. */
   const savePrivate = (auto = false) => {
-    if (!complete) return;
+    if (!complete || arrivingHere.length) return;
     const code = omCode;
     const name = deck.name.replace(/\s+/g, " ").trim();
     // Il mazzo sopravvive al giro dell'accesso perché è nell'indirizzo di ritorno (e nel salvataggio del browser).
@@ -837,14 +944,13 @@ export function DeckBuilder({
     }
   };
 
-  /** Tasto primario: consegna al torneo (Tournament Organizer) oppure "Pubblica sul sito". `compact` per la barra del telefono. */
-  const primaryAction = (compact: boolean) => {
-    const size = compact ? "shrink-0 px-4 py-2 text-xs" : "w-full justify-center";
+  /** Consegna al torneo (Tournament Organizer), aggiornamento, mazzo torneo oppure "Pubblica sul sito". */
+  const mainAction = (cls: string) => {
     if (onSubmit && submitLabels) {
       return (
         <button
           type="button"
-          className={`btn btn-primary ${size}`}
+          className={cls}
           disabled={submitting || !submittable}
           title={submittable ? undefined : submitLabels.incomplete}
           onClick={submitDecks}
@@ -857,7 +963,7 @@ export function DeckBuilder({
     if (setPublish && setFlow && !updateHere) {
       if (!setReady) {
         return (
-          <button type="button" disabled aria-describedby={compact ? undefined : "builder-set-hint"} className={`btn btn-primary ${size}`}>
+          <button type="button" disabled aria-describedby="builder-hint" className={cls}>
             {setPublish.label}
           </button>
         );
@@ -865,7 +971,7 @@ export function DeckBuilder({
       if (loggedIn === false) {
         return (
           <a
-            className={`btn btn-primary ${size}`}
+            className={cls}
             href={loginUrl(`${setPublish.href}?decks=${encodeURIComponent(setCodes)}`)}
             onClick={() => {
               try {
@@ -881,7 +987,7 @@ export function DeckBuilder({
         );
       }
       return (
-        <a className={`btn btn-primary ${size}`} href={`${setPublish.href}#${setCodes}`}>
+        <a className={cls} href={`${setPublish.href}#${setCodes}`}>
           {setPublish.label}
         </a>
       );
@@ -889,33 +995,33 @@ export function DeckBuilder({
     // aggiornamento di un mazzo pubblicato: si torna alla sua pagina di modifica (che chiede l'accesso, se serve)
     if (updateHere && updateLabels) {
       return complete ? (
-        <a className={`btn btn-primary ${size}`} href={deckSaveCardsHref(locale, updateHere.slug, omCode)}>
+        <a className={cls} href={deckSaveCardsHref(locale, updateHere.slug, omCode)}>
           {updateLabels.update}
         </a>
       ) : (
-        <button type="button" disabled aria-describedby={compact ? undefined : "builder-complete-hint"} className={`btn btn-primary ${size}`}>
+        <button type="button" disabled aria-describedby="builder-hint" className={cls}>
           {updateLabels.update}
         </button>
       );
     }
-    // mazzo incompleto: stesso bottone, spento (lo stato disabilitato di .btn); sotto, la riga che dice che cosa manca
-    if (!complete) {
+    // mazzo incompleto o con carte che il gioco non ha ancora: stesso bottone, spento; una riga dice che cosa manca
+    if (!complete || arrivingHere.length) {
       return (
-        <button type="button" disabled aria-describedby={compact ? undefined : "builder-complete-hint"} className={`btn btn-primary ${size}`}>
+        <button type="button" disabled aria-describedby="builder-hint" className={cls}>
           {labels.publish}
         </button>
       );
     }
     if (loggedIn === false) {
       return (
-        <a className={`btn btn-primary ${size}`} href={publishLoginHref} onClick={rememberPending}>
+        <a className={cls} href={publishLoginHref} onClick={rememberPending}>
           <Lock label={labels.loginRequired} />
           {labels.publish}
         </a>
       );
     }
     return (
-      <a className={`btn btn-primary ${size}`} href={`${publishHref}#${omCode}`}>
+      <a className={cls} href={`${publishHref}#${omCode}`}>
         {labels.publish}
       </a>
     );
@@ -932,797 +1038,569 @@ export function DeckBuilder({
   };
 
   const issueText = (code: string) => (labels.issues as Record<string, string>)[code] ?? code;
-  const slotCard = (slug: string) => lookup(slug);
+  const nameOf = (slug: string) => lookup(slug)?.name ?? slug;
+  const names = (list: string[]) => list.map(nameOf).join(", ");
+  /** la carta da disegnare; una carta che questo pool non ha resta visibile col suo slug, così la si può togliere */
+  const cardAt = (slug: string): ViewCard => lookup(slug) ?? { slug, name: slug, type: "unit", legendary: false, sagaLabel: "" };
   /* Le carte del mazzo nell'ordine del pool (costo, poi nome), non in quello in cui sono state aggiunte (suggerimento di
      Trunk, 10/10/2026): l'ordine salvato resta quello di sempre, così codici e link non cambiano. */
-  const shownCards = deck.cards
-    .map((s) => ({ s, c: slotCard(s) }))
-    .filter((x): x is { s: string; c: BuilderCard } => Boolean(x.c))
-    .sort((a, b) => byPoolOrder(a.c, b.c));
-  const h3 ="mt-6 text-base font-bold text-chalk";
-  const fieldCls = "rounded-lg border border-felt-line bg-felt-deep px-3 py-2 text-sm text-chalk";
-  /* pastiglie dei filtri del pool, come quelle del costo in /cards */
-  const chipCls = (on: boolean) => `min-h-9 rounded-full border-2 text-sm font-bold ${on ? "border-mint bg-mint text-ink" : "border-felt-line bg-felt-deep text-chalk hover:border-mint"}`;
+  const shownCards = deck.cards.map(cardAt).sort(byPoolOrder);
+  const summary = deckSummary(deck, lookup);
+  const maxCurve = Math.max(4, ...summary.curve);
+  const oneDecimal = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+  const percent = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(n / 100);
+
+  /* ---------- suggerimenti ---------- */
+  const leader = deck.legendary ? lookup(deck.legendary) : undefined;
+  const rank = leader ? meta?.rank[leader.slug] : undefined;
+  const taken = (slug: string) => inDeck.has(slug) || inOther.has(slug);
+  const usable = (slug: string) => {
+    const c = lookup(slug);
+    return Boolean(c && isPlayable(c, showNext) && !taken(slug));
+  };
+  const suggestions = ((): { title: string; list: string[]; note?: string } => {
+    if (!deck.legendary) {
+      const arrivals = showNext ? views.filter((c) => c.legendary && c.arriving).map((c) => c.slug) : [];
+      return { title: ui.suggestPick, list: [...arrivals, ...(meta?.order ?? [])].filter(usable) };
+    }
+    const name = leader?.name ?? "";
+    if (rank?.length) return { title: fill(ui.suggestPlayed, { name }), list: rank.filter(usable), note: ui.suggestNote };
+    const together = leader?.arriving ? views.filter((c) => !c.legendary && c.arriving === leader.arriving).map((c) => c.slug) : [];
+    return { title: fill(ui.suggestTogether, { name }), list: together.filter(usable) };
+  })();
+  const playedLists = leader ? (meta?.lists[leader.slug] ?? []) : [];
+  const loadList = (cards: string[]) => {
+    keepDraft(deck);
+    updateDeck((d) => ({ ...d, cards: [...cards] }));
+    say(ui.listLoaded);
+  };
+  const rates = deck.legendary ? stats[deck.legendary]?.cards : undefined;
+
+  /* ---------- Mercato ---------- */
+  const usdPerEur = meta?.usdPerEur ?? null;
+  const money = (usd: number) => {
+    const cents = convertCents(usd, currency, usdPerEur);
+    return cents === null ? formatMoney(usd, "USD", locale) : formatMoney(cents, currency, locale);
+  };
+  const priced = slugs.flatMap((x) => {
+    const price = meta?.market[x];
+    return price ? [{ card: cardAt(x), price }] : [];
+  });
+
+  /* ---------- righe informative ---------- */
+  const changing = slugs.map(cardAt).filter((c) => isChanged(c) || c.next);
+  const common = twoDecks ? deckDiff(decks[0], decks[1]).common : [];
+  const fact = (key: string, text: ReactNode, action?: ReactNode, tone = "") => (
+    <div key={key} className={`${s.fact} ${tone}`}>
+      <span>{text}</span>
+      {action}
+    </div>
+  );
+  const showNextButton = showNext ? undefined : (
+    <button type="button" className={s.quiet} onClick={() => setNext(true)}>
+      {ui.showNext}
+    </button>
+  );
+
+  /** un posto del mazzo: la carta, che un clic toglie, o il vuoto */
+  const slot = (c: ViewCard | null, i: number) => {
+    const first = i === 0;
+    if (!c)
+      return first ? (
+        <button key="leader" type="button" className={`${s.card} ${s.slot} ${s.leader} ${s.empty}`} onClick={askLegendary} aria-label={labels.pickLegendary}>
+          {labels.legendarySlot}
+        </button>
+      ) : (
+        <span key={`empty-${i}`} className={`${s.card} ${s.slot} ${s.empty}`} role="img" aria-label={ui.emptySlot} />
+      );
+    return (
+      <button
+        key={c.slug}
+        type="button"
+        draggable
+        data-peek={c.slug}
+        data-slot={c.slug}
+        className={`${s.card} ${s.slot} ${first ? s.leader : ""} ${common.includes(c.slug) ? s.wrong : ""} ${isPlayable(c, showNext) ? "" : s.notYet}`}
+        aria-label={`${labels.remove} ${c.name}`}
+        onClick={(e) => {
+          removeCard(c.slug);
+          focusSlot(e.currentTarget);
+        }}
+      >
+        <CardFace card={c} ui={ui} sizes={first ? "(max-width: 1023px) 14vw, 12vw" : "(max-width: 1023px) 14vw, 7vw"} eager art />
+        <span className={s.remove} aria-hidden="true">
+          {labels.remove}
+        </span>
+      </button>
+    );
+  };
+
+  const segment = (key: string, on: boolean, label: string, click: () => void) => (
+    <button key={key} type="button" aria-pressed={on} onClick={click}>
+      {label}
+    </button>
+  );
+  const formatNow = twoDecks ? "event" : mode === "tournament" ? "conquest" : "free";
+  const toastEl = (
+    <p role="status" className={`${s.toast} ${toast ? s.toastOn : ""}`}>
+      {toast}
+    </p>
+  );
+  const closeDialog = () => setDialog(null);
+  const dialogProps = { ui, labels, locale, onClose: closeDialog, toast: toastEl };
+  const hint = onSubmit && submitLabels ? (submittable ? "" : submitLabels.incomplete) : setPublish && setFlow && !updateHere ? (setReady ? "" : setPublish.hint) : complete ? (loggedIn === false ? labels.publishLoginHint : "") : labels.completeHint;
+  const mainIsPrimary = Boolean(onSubmit || updateHere || setFlow);
 
   return (
-    <div className="relative">
+    <div ref={rootRef} className={s.root}>
+      <div className={s.bar}>
+        {heading ? <div className={s.heading}>{heading}</div> : null}
+        {locked ? null : (
+          <div className={s.seg} role="group" aria-label={ui.formatAria}>
+            {segment("free", formatNow === "free", ui.formatFree, () => chooseFormat("free"))}
+            {segment("conquest", formatNow === "conquest", ui.formatConquest, () => chooseFormat("conquest"))}
+            {extras.event && eventOpen ? segment("event", formatNow === "event", fill(ui.formatEvent, { event: extras.event.name }), () => chooseFormat("event")) : null}
+          </div>
+        )}
+        {extras.announced ? (
+          <div className={s.seg} role="group" aria-label={ui.valuesAria}>
+            {segment("now", !showNext, fill(ui.valuesNow, { v: extras.patchName }), () => setNext(false))}
+            {segment("next", showNext, fill(ui.valuesNext, { date: extras.announced.date }), () => setNext(true))}
+          </div>
+        ) : null}
+      </div>
       {/* ---------- aggiornamento di un mazzo pubblicato (30/09/2026): che cosa si sta facendo e come uscirne ---------- */}
       {updateHere && updateLabels ? (
-        <div role="status" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border-2 border-gold bg-gold/10 px-4 py-3 text-sm text-chalk">
+        <div role="status" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border-2 border-gold bg-gold/10 px-4 py-2 text-sm text-chalk">
           <span className="min-w-0 flex-1 basis-64">{deck.name.trim() ? updateLabels.banner.replace("{name}", deck.name.trim()) : updateLabels.bannerNoName}</span>
           <button type="button" onClick={stopUpdating} className="btn btn-ghost px-3 py-1.5 text-xs">
             {updateLabels.cancel}
           </button>
         </div>
       ) : null}
-      {/* ---------- importazione: in cima, su tutta la larghezza (sul telefono prima delle carte) ---------- */}
-      <form
-        className="felt-panel mb-6 p-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void doImport();
-        }}
-      >
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
-          <label htmlFor="deck-import" className="shrink-0 font-display text-sm font-bold text-chalk">
-            {labels.importQuestion}
-          </label>
-          {/* sul telefono casella e tasto uno sotto l'altro: affiancati, il segnaposto andrebbe a capo su tre righe */}
-          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start">
-            <textarea
-              id="deck-import"
-              value={importText}
-              onChange={(e) => setImportText(e.target.value)}
-              onKeyDown={(e) => {
-                // Invio importa, Maiusc+Invio va a capo (per incollare o scrivere una lista testuale)
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  void doImport();
-                }
-              }}
-              rows={1}
-              spellCheck={false}
-              autoComplete="off"
-              placeholder={labels.importPlaceholder}
-              // una riga finché è vuota (field-sizing misurerebbe anche il segnaposto), poi cresce con la lista incollata
-              className={`${importText ? "field-sizing-content" : ""} max-h-40 min-h-10 min-w-0 flex-1 resize-none rounded-lg border border-sky bg-night px-3 py-2 font-mono text-xs text-pale`}
-            />
-            <button type="submit" className="btn btn-ghost justify-center px-4 py-2 text-xs sm:shrink-0">
-              {labels.importTitle}
-            </button>
-          </div>
-        </div>
-        <div aria-live="polite">
-          {notice ? (
-            <div className={`mt-3 ${notice.bad ? "alert-bad" : "rounded-lg bg-night-3/70 px-3 py-2 text-sm text-pale"}`}>
-              <span className="min-w-0 wrap-anywhere">{notice.text}</span>
-            </div>
-          ) : null}
-          {/* fuori dal messaggio: la copia sopravvive ai ricaricamenti, e il tasto resta finché non la si usa o la si scarta */}
-          {hasBackup ? (
-            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <button type="button" onClick={restoreBackup} className="link-mint font-semibold">
-                {labels.undoLink}
-              </button>
-              <button type="button" onClick={dropBackup} aria-label={labels.close} title={labels.close} className="rounded-md px-1.5 text-pale-muted hover:text-chalk">
-                ✕
-              </button>
-            </p>
-          ) : null}
-        </div>
-        {unknownKeys.length ? (
-          <div className="mt-3 rounded-lg border-2 border-gold bg-gold/10 p-3">
-            <p className="font-display text-sm font-bold text-chalk">{labels.teachTitle}</p>
-            <p className="mt-1 text-xs text-pale-muted">{labels.teachHint}</p>
-            <ul className="mt-2 space-y-1">
-              {unknownKeys.map((k) => (
-                <li key={k} className="flex items-center gap-2">
-                  <code className="font-mono text-xs">{k}</code>
-                  <select
-                    value={teach[k] ?? ""}
-                    aria-label={`${labels.teachTitle}: ${k}`}
-                    onChange={(e) => setTeach((t) => ({ ...t, [k]: e.target.value }))}
-                    className="min-w-0 flex-1 rounded border border-sky bg-night px-2 py-1 text-xs"
-                  >
-                    <option value="">—</option>
-                    {pool.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="btn btn-ghost mt-2 text-xs" onClick={sendTeach}>
-              {labels.teachSend}
-            </button>
-          </div>
-        ) : null}
-      </form>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div ref={shellRef} className={s.shell}>
         {/* ---------- mazzo ---------- */}
-        <section id="builder-deck" aria-labelledby="builder-deck-title" className="card-night scroll-mt-24 p-5 sm:p-6">
-          {/* Riga del titolo: a destra, sulla stessa riga, "Svuota il tuo mazzo" (Pierluigi, 23/09/2026: tasto
-              rosso con scritta bianca in alto a destra del titolo; prima era un link grigio in fondo alla colonna,
-              dove nessuno lo trovava). La conferma resta: il mazzo si svuota solo al secondo clic, qui accanto.
-              La scelta Singolo/Torneo scende sotto, così il tasto non viene spinto a capo dal selettore. */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="builder-deck-title" className="t-section">
-              {labels.deckTitle}
-            </h2>
-            {confirmClear ? (
-              <span className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-pale">{labels.clearConfirm}</span>
-                <button type="button" className="btn btn-danger-solid px-3 py-1 text-xs" onClick={clearDeck}>
-                  {labels.clearYes}
-                </button>
-                <button type="button" autoFocus className="rounded-full px-3 py-1 text-xs text-pale-muted hover:text-chalk" onClick={() => setConfirmClear(false)}>
-                  {labels.cancel}
-                </button>
-              </span>
-            ) : (
-              <button type="button" className="btn btn-danger-solid px-3 py-1.5 text-xs" onClick={() => setConfirmClear(true)} disabled={deckEmpty}>
-                {labels.clear}
+        <section
+          id="builder-deck"
+          aria-labelledby="builder-deck-title"
+          className={`${s.deck} ${open ? s.open : ""}`}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            const slug = e.dataTransfer.getData("text/plain");
+            if (lookup(slug) && !inDeck.has(slug)) pick(slug);
+          }}
+          onDragStart={(e) => {
+            const t = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-slot]") : null;
+            if (!t?.dataset.slot) return;
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", t.dataset.slot);
+            dragged.current = t.dataset.slot;
+          }}
+          onDragEnd={() => {
+            dragged.current = null;
+          }}
+        >
+          <h2 id="builder-deck-title" className="sr-only">
+            {labels.deckTitle}
+          </h2>
+          <div className={s.head}>
+            {tabs.map((i) => (
+              <button
+                key={i}
+                type="button"
+                aria-pressed={active === i}
+                aria-label={`${fill(ui.deckX, { x: letter(i) })}${isComplete(decks[i]) ? `, ${labels.valid}` : ""}`}
+                className={`${s.tab} ${isComplete(decks[i]) ? s.done : ""}`}
+                onClick={() => setActive(i)}
+              >
+                {letter(i)}
               </button>
-            )}
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {locked ? (
-              mode === "single" ? <span className="rounded-full border-2 border-sky px-3 py-1 font-display text-xs font-bold text-sky">{labels.modeSingle}</span> : null
-            ) : (
-              <div className="flex gap-1 rounded-full border-2 border-sky p-0.5">
-                {(["single", "tournament"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    aria-pressed={mode === m}
-                    onClick={() => setMode(m)}
-                    className={`rounded-full px-3 py-1 font-display text-xs font-bold ${mode === m ? "bg-night-3 text-sky" : "text-pale-muted hover:text-sky"}`}
-                  >
-                    {m === "single" ? labels.modeSingle : labels.modeTournament}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          {/* Conquest: le regole stanno sopra i mazzi (13/10/2026, Pierluigi), carte base al massimo in comune e
-              Leggendarie diverse come casella a parte; in un torneo (preset) le fissa l'organizzatore */}
-          {mode === "tournament" ? (
-            <div className="mt-3 rounded-lg border-2 border-sky p-4">
-              <h3 className="text-base font-bold text-chalk">{labels.tournamentTitle}</h3>
-              <p className="mt-1 text-xs text-pale-muted">{fmt(locked ? labels.tournamentHintRules : labels.tournamentHint, { max: maxShared })}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-pale-muted">
-                <label className="flex items-center gap-2">
-                  {labels.minDifferent}
-                  <input
-                    id="conquest-max-shared"
-                    type="number"
-                    min={0}
-                    max={RULES.distinctCards}
-                    value={maxShared}
-                    readOnly={locked}
-                    onChange={(e) => setMaxShared(Math.max(0, Math.min(RULES.distinctCards, Math.trunc(Number(e.target.value)) || 0)))}
-                    className="w-16 rounded border border-sky bg-night px-2 py-1 font-mono text-pale"
-                  />
-                </label>
-                <label className="flex items-center gap-2">
-                  <input
-                    id="conquest-distinct-legendaries"
-                    type="checkbox"
-                    checked={distinctLegendaries}
-                    disabled={locked}
-                    onChange={(e) => setDistinctLegendaries(e.target.checked)}
-                    className="accent-mint"
-                  />
-                  {labels.distinctLegendaries}
-                </label>
-              </div>
-              <table className="mt-3 w-full text-xs">
-                <thead>
-                  <tr className="text-left text-pale-muted">
-                    <th className="py-1">{labels.diffTable}</th>
-                    {indices.map((i) => (
-                      <th key={i} className="py-1">
-                        {String.fromCharCode(65 + i)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {indices.map((i) => (
-                    <tr key={i} className="border-t border-sky">
-                      <td className="py-1 font-bold">
-                        {labels.deckLabel} {String.fromCharCode(65 + i)}
-                      </td>
-                      {indices.map((j) => {
-                        if (i === j) return <td key={j} className="py-1 font-mono text-pale-muted">—</td>;
-                        const shared = sharedBaseCards(decks[i], decks[j]);
-                        const ok = shared.length <= maxShared;
-                        // con un mazzo ancora incompleto il ✓ non dice niente (le carte in comune possono crescere), il ✗ sì
-                        if (ok && (!isComplete(decks[i]) || !isComplete(decks[j]))) return <td key={j} className="py-1 font-mono text-pale-muted">…</td>;
-                        return (
-                          <td key={j} className={`py-1 font-mono ${ok ? "text-mint" : "text-error"}`} title={`${labels.shared}: ${shared.map((s) => lookup(s)?.name ?? s).join(", ") || "—"}`}>
-                            {shared.length} {ok ? "✓" : "✗"}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {conquestIssues.length ? (
-                <ul className="mt-2 space-y-1 text-sm text-error">
-                  {conquestIssues.map((c, i) => (
-                    <li key={i}>
-                      • {c.code === "tooSimilar" && c.decks ? fmt(labels.issues.tooSimilar, { a: String.fromCharCode(65 + c.decks[0]), b: String.fromCharCode(65 + c.decks[1]), n: c.value ?? 0, max: maxShared }) : issueText(c.code)}
-                    </li>
-                  ))}
-                </ul>
-              ) : decks.slice(0, count).every((d) => isComplete(d)) ? (
-                <p className="mt-2 text-sm font-bold text-mint">{labels.ok} ✓</p>
-              ) : null}
-            </div>
-          ) : null}
-          {mode === "tournament" ? (
-            <div className="mt-3 flex flex-wrap gap-1">
-              {indices.map((i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-pressed={active === i}
-                  onClick={() => setActive(i)}
-                  className={`rounded-lg px-3 py-1 font-display text-xs font-bold ${active === i ? "border-2 border-mint bg-mint text-ink" : "border-2 border-sky text-pale-muted"}`}
-                >
-                  {labels.deckLabel} {String.fromCharCode(65 + i)} {isComplete(decks[i]) ? "✓" : ""}
-                </button>
-              ))}
-            </div>
-          ) : null}
-
-          <label className="mt-4 block">
-            <span className="kicker text-pale-muted">{labels.deckName}</span>
+            ))}
             <input
               id={`deck-name-${active}`}
+              className={s.name}
               value={deck.name}
               onChange={(e) => updateDeck((d) => ({ ...d, name: e.target.value.slice(0, 60) }))}
               placeholder={labels.deckNamePlaceholder}
-              className="mt-1 w-full rounded-lg border border-sky bg-night px-3 py-2 text-pale"
+              aria-label={labels.deckName}
+              autoComplete="off"
             />
-          </label>
-
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <span className={`stat-pill font-bold ${complete ? "border-2 border-mint bg-mint text-ink" : "border-2 border-pale-muted text-pale"}`}>{complete ? `✓ ${labels.valid}` : labels.invalid}</span>
-            <span className="font-mono text-sm text-pale-muted">
-              {cardCount} / {RULES.deckSize}
+            <span className={`${s.count} ${complete ? s.ok : ""}`}>
+              {cardCount}/{RULES.deckSize}
+              <span className="sr-only">, {complete ? labels.valid : labels.invalid}</span>
             </span>
           </div>
-          {issues.length ? (
-            <ul className="mt-2 space-y-1 text-sm">
-              {issues.map((i) => (
-                <li key={i.code} className={i.level === "error" ? "text-error" : "text-pale-muted"}>
-                  • {issueText(i.code)}
-                </li>
-              ))}
-            </ul>
-          ) : null}
 
-          {/* Leggendaria */}
-          <h3 className={h3}>{labels.legendarySlot}</h3>
-          {deck.legendary && slotCard(deck.legendary) ? (
-            <div className="mt-2">
-              <DeckRow card={slotCard(deck.legendary)!} copies={1} onRemove={() => removeCard(deck.legendary!)} labels={labels} theoryPill={theory?.pill} />
-            </div>
-          ) : (
-            <a href="#builder-pool" className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-sky px-3 py-3 text-sm text-pale-muted hover:text-pale">
-              {labels.pickLegendary}
-              <span aria-hidden="true" className="lg:hidden">
-                ↑
-              </span>
-            </a>
-          )}
-
-          {/* Carte base */}
-          <h3 className={h3}>
-            {labels.slots}{" "}
-            <span className="font-mono text-sm font-normal text-pale-muted">
-              {deck.cards.length}/{RULES.distinctCards} · {labels.slotsHint}
-            </span>
-          </h3>
-          <ul className="mt-2 space-y-1.5">
-            {shownCards.map(({ s, c }) => (
-              <li key={s}>
-                <DeckRow card={c} copies={RULES.copiesPerCard} onRemove={() => removeCard(s)} labels={labels} theoryPill={theory?.pill} />
-              </li>
-            ))}
-            {/* sul computer i segnaposto vuoti; sul telefono una riga sola con il contatore, che porta alle carte */}
-            {Array.from({ length: freeSlots }).map((_, i) => (
-              <li key={`empty-${i}`} className="hidden h-9 rounded-lg border border-dashed border-sky lg:block" aria-hidden="true" />
-            ))}
-            {freeSlots ? (
-              <li className="lg:hidden">
-                <a href="#builder-pool" className="flex items-center justify-between gap-2 rounded-lg border border-dashed border-sky px-3 py-3 text-sm text-pale-muted hover:text-pale">
-                  {fmt(labels.slotsLeft, { n: freeSlots })}
-                  <span aria-hidden="true">↑</span>
-                </a>
-              </li>
-            ) : null}
-          </ul>
-
-          {/* Curva */}
-          <h3 className={h3}>{labels.curve}</h3>
-          <div className="mt-2 flex h-24 items-end gap-1" aria-hidden="true">
-            {curve.map((n, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                <span className="font-mono text-[10px] text-pale-muted">{n || ""}</span>
-                <div className="w-full rounded-t bg-mint-deep" style={{ height: `${(n / maxCurve) * 64}px` }} />
-                <span className="font-mono text-[10px] text-pale-muted">{i === 8 ? "8+" : i}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* I quattro tasti (decisione di Pierluigi del 21/09/2026): Pubblica sul sito, Salva privato, Condividi, Svuota mazzo */}
-          <div className="mt-6 border-t border-felt-line pt-5">
-            <h3 className="sr-only">{labels.actions}</h3>
-            {submitLabels && submitState !== "idle" ? (
-              <p role="status" className={`mb-3 ${submitState === "saved" ? "alert-good" : "alert-bad"}`}>
-                {submitState === "saved" ? submitLabels.saved : submitState}
-              </p>
-            ) : null}
-            {primaryAction(false)}
-            {onSubmit && submitLabels ? (
-              !submittable ? <p className="mt-2 text-xs text-pale-muted">{submitLabels.incomplete}</p> : null
-            ) : (
-              <>
-                {setPublish && setFlow && !updateHere ? (
-                  !setReady ? (
-                    <p id="builder-set-hint" className="mt-2 text-xs text-pale-muted">
-                      {setPublish.hint}
-                    </p>
-                  ) : null
-                ) : !complete ? (
-                  <p id="builder-complete-hint" className="mt-2 text-xs text-pale-muted">
-                    {labels.completeHint}
-                  </p>
-                ) : null}
-                {loggedIn === false ? <p className="mt-2 text-xs text-pale">{labels.publishLoginHint}</p> : null}
-              </>
-            )}
-
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {/* lo stato disabilitato lo disegna .btn (opacità e saturazione ridotte) */}
-              <button
-                type="button"
-                className="btn btn-ghost justify-center px-3 text-xs"
-                onClick={() => savePrivate()}
-                disabled={!complete || saving || savedNow}
-                aria-describedby={!complete && !onSubmit ? "builder-complete-hint" : undefined}
-              >
-                {/* Chi non è registrato costruisce il mazzo come tutti, ma per salvarlo serve un account
-                    (Pierluigi, 23/09/2026): il lucchetto lo dice prima del clic, come su "Pubblica". */}
-                {loggedIn === false ? <Lock label={labels.loginRequired} /> : null}
-                {saving ? labels.savingPrivate : savedNow ? `${labels.saved} ✓` : labels.savePrivate}
-              </button>
-              <button
-                ref={shareBtnRef}
-                type="button"
-                className="btn btn-ghost justify-center px-3 text-xs"
-                aria-expanded={shareOpen}
-                aria-controls="builder-share"
-                onClick={() => setShareOpen((o) => !o)}
-                disabled={deckEmpty}
-              >
-                {labels.share}
-              </button>
-            </div>
-
-            <div aria-live="polite">
-              {saveShown ? (
-                saveShown.ok ? (
-                  <p className="alert-good mt-3">
-                    {labels.savedPrivate}{" "}
-                    <Link href={saveShown.href} className="link-mint whitespace-nowrap">
-                      {labels.viewProfile} →
-                    </Link>
-                  </p>
-                ) : (
-                  <p className="alert-bad mt-3">{labels.savePrivateErrors[saveShown.error] ?? labels.savePrivateErrors.db}</p>
-                )
-              ) : null}
-            </div>
-
-            {/* Pannello "Condividi" a tre voci (note del 22/09/2026): link, codice del gioco, lista in testo, più
-                "Condividi con…" dove il browser lo offre. Il codice OriginsMeta (OM1) non si mostra più ("nessuna
-                utilità identificata"): resta solo dentro il link (#OM1…), che il builder e la pubblicazione leggono. */}
-            <div
-              id="builder-share"
-              ref={sharePanelRef}
-              role="region"
-              aria-labelledby="builder-share-title"
-              hidden={!shareOpen}
-              className="mt-3 rounded-xl border-2 border-sky bg-night-2 p-4"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <p id="builder-share-title" className="font-display text-sm font-bold text-chalk">
-                  {labels.shareTitle}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShareOpen(false);
-                    shareBtnRef.current?.focus();
-                  }}
-                  className="rounded-md px-2 py-0.5 text-pale-muted hover:text-chalk"
-                  aria-label={labels.close}
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="mt-3 space-y-3">
-                {canShare ? (
-                  <button type="button" onClick={nativeShare} className="btn btn-ghost w-full justify-center text-xs">
-                    {labels.shareNative}
-                  </button>
-                ) : null}
-                <ShareField
-                  id="share-link"
-                  label={labels.shareLink}
-                  value={shareLink}
-                  copy={labels.copyLink}
-                  copied={labels.copied}
-                  onCopied={() => trackEvent("deck_share", { method: "link", placement })}
-                />
-                <ShareField
-                  id="share-game"
-                  label={labels.shareGame}
-                  value={gameCodeNow}
-                  copy={labels.copyGame}
-                  copied={labels.copied}
-                  note={missingKeys ? fmt(labels.exportGameMissing, { n: missingKeys }) : undefined}
-                  onCopied={() => trackEvent("game_code_copy", { placement })}
-                />
-                <ShareField
-                  id="share-text"
-                  label={labels.shareText}
-                  value={textList}
-                  copy={labels.copyText}
-                  copied={labels.copied}
-                  multiline
-                  onCopied={() => trackEvent("deck_share", { method: "text", placement })}
-                />
-              </div>
-            </div>
-
-            {/* "Svuota il tuo mazzo" è salito in cima al pannello, accanto al titolo: qui resta il solo
-                salvataggio automatico nel browser. */}
-            <div className="mt-4 text-xs">
-              <span className="text-pale-muted" aria-live="polite">
-                {autoSaved ? `✓ ${labels.autosaved}` : ""}
-              </span>
-            </div>
-          </div>
-
-        </section>
-
-        {/* ---------- pool: sul telefono viene prima del mazzo e scorre con la pagina (niente scorrimento interno) ---------- */}
-        <section id="builder-pool" aria-labelledby="builder-pool-title" className="felt-panel order-first scroll-mt-24 p-5 lg:order-none">
-          <h2 id="builder-pool-title" className="t-section">
-            {labels.pool}
-          </h2>
-          <p className="mt-1 text-xs text-chalk-muted">{labels.poolHint}</p>
-          {/* Nome in un campo a sé, sotto tipo e costo come pulsanti sempre in vista (08/10/2026, feedback di Nicolò: le
-              tendine erano poco chiare). Tipo: una scelta sola; costo: più valori insieme, di nuovo sullo stesso per toglierlo. */}
-          <input id="pool-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.searchPoolHint} aria-label={labels.searchPool} className={`${fieldCls} mt-3 w-full`} />
-          <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterType}>
-            {(
-              [
-                ["all", labels.all],
-                ["legendary", labels.typeLegendary],
-                ["unit", labels.typeUnit],
-                ["spell", labels.typeSpell],
-              ] as const
-            ).map(([t, label]) => (
-              <button key={t} type="button" aria-pressed={typeFilter === t} onClick={() => setTypeFilter(t)} className={`${chipCls(typeFilter === t)} px-3`}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <p className="mt-1 text-xs text-chalk-muted">{labels.typeHint}</p>
-          {theory ? (
-            <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label={theory.filter}>
-              <span className="kicker text-chalk-muted">{theory.filter}</span>
-              {(
-                [
-                  ["all", theory.filterAll],
-                  ["game", theory.filterGame],
-                  ["theory", theory.filterTheory],
-                ] as const
-              ).map(([t, label]) => (
-                <button key={t} type="button" aria-pressed={theoryFilter === t} onClick={() => setTheoryFilter(t)} className={`${chipCls(theoryFilter === t)} px-3`}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterCost}>
-            <span className="kicker text-chalk-muted">{labels.cost}</span>
-            {poolCosts.map((c) => {
-              const on = costFilter.includes(c);
-              return (
-                <button key={c} type="button" aria-pressed={on} onClick={() => setCostFilter((x) => (on ? x.filter((v) => v !== c) : [...x, c]))} className={`${chipCls(on)} min-w-9 px-2 font-mono`}>
-                  {c === POOL_COST_MAX ? `${c}+` : c}
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterAlignment}>
-            <span className="kicker text-chalk-muted">{labels.filterAlignment}</span>
-            {(
-              [
-                ["all", labels.all],
-                ["good", labels.alignGood],
-                ["neutral", labels.alignNeutral],
-                ["evil", labels.alignEvil],
-              ] as const
-            ).map(([a, label]) => (
-              <button key={a} type="button" aria-pressed={alignFilter === a} onClick={() => setAlignFilter(a)} className={`${chipCls(alignFilter === a)} px-3`}>
-                {label}
-              </button>
-            ))}
-          </div>
-          {/* Quante carte restano e "Azzera i filtri", solo mentre si filtra. Il conteggio sta in una regione che resta
-              montata, così il lettore di schermo annuncia anche il primo cambio. */}
-          <div className={filtering ? "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" : undefined}>
-            <span aria-live="polite" className="text-chalk-muted">
-              {filtering ? (visiblePool.length === 1 ? labels.poolCountOne : fmt(labels.poolCount, { n: visiblePool.length })) : null}
-            </span>
-            {filtering ? (
-              <button type="button" onClick={clearFilters} className="link-mint font-semibold">
-                {labels.clearFilters}
-              </button>
-            ) : null}
-          </div>
-          {visiblePool.length === 0 ? <p className="mt-3 rounded-lg bg-night-3/70 px-3 py-2 text-sm text-pale">{labels.poolEmpty}</p> : null}
-          <ul aria-labelledby="builder-pool-title" className={`mt-3 space-y-1 lg:max-h-[640px] lg:overflow-y-auto lg:pr-1 ${visiblePool.length ? "" : "hidden"}`}>
-            {visiblePool.map((c) => {
-              const inDeck = deck.legendary === c.slug || deck.cards.includes(c.slug);
-              const full = !c.legendary && deck.cards.length >= RULES.distinctCards;
-              const blocked = full && !inDeck;
-              const peek = hasPeek(c);
-              return (
-                <li key={c.slug}>
-                  {/* Niente tasti: si clicca la riga intera, che è un <button> (annunciato come tale, con lo stato in aria-pressed). */}
-                  <button
-                    type="button"
-                    aria-pressed={inDeck}
-                    aria-disabled={blocked || undefined}
-                    onClick={() => (inDeck ? removeCard(c.slug) : blocked ? undefined : addCard(c))}
-                    className={`builder-row deck-card-wrap text-left ${rowClasses(c, peek)} ${inDeck ? "is-in-deck" : ""} ${blocked ? "is-full" : ""}`}
-                    title={peek ? undefined : c.name}
-                    style={c.art ?? c.image ?? c.thumb ? ({ ["--row-art" as string]: `url(${c.art ?? c.image ?? c.thumb})` } as React.CSSProperties) : undefined}
-                  >
-                    <ManaGem mana={c.mana} label={labels.cost} />
-                    <BuilderArt card={c} />
-                    <span className="builder-row-text">
-                      <RowName card={c} legendaryLabel={labels.legendary} theoryPill={theory?.pill} />
-                      <span className="builder-row-stats">
-                        {c.type === "unit" ? `${c.power ?? "?"}/${c.health ?? "?"}` : labels.spell} · {c.sagaLabel}
-                      </span>
-                      <RowCreates card={c} label={labels.creates} />
-                    </span>
-                    {/* Resta un segno dello stato, uguale su ogni riga. */}
-                    <span className="builder-row-state" aria-hidden="true">
-                      {inDeck ? "✓" : blocked ? "–" : "+"}
-                    </span>
-                    <CardPeek card={c} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="mt-4 rounded-lg border border-felt-line p-3">
-            <p className="font-display text-sm font-bold text-chalk">{labels.customTitle}</p>
-            <p className="mt-1 text-xs text-chalk-muted">{labels.customHint}</p>
-            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-[1.6fr_0.6fr_auto]">
-              <input id="custom-name" value={customName} onChange={(e) => setCustomName(e.target.value)} placeholder={labels.customName} aria-label={labels.customName} className={fieldCls} />
-              <input
-                id="custom-cost"
-                type="number"
-                min={0}
-                max={12}
-                value={customCost}
-                onChange={(e) => setCustomCost(e.target.value)}
-                placeholder={labels.customCost}
-                aria-label={labels.customCost}
-                className={fieldCls}
-              />
-              <label className="flex items-center gap-2 text-xs text-chalk-muted">
-                <input id="custom-legendary" type="checkbox" checked={customLegendary} onChange={(e) => setCustomLegendary(e.target.checked)} />
-                {labels.customLegendary}
-              </label>
-            </div>
-            <button type="button" className="btn btn-ghost mt-2 text-xs" onClick={addCustom}>
-              {labels.customAdd}
+          <div ref={slotsRef} className={`${s.slots} ${dragging ? s.over : ""}`}>
+            {slot(deck.legendary ? cardAt(deck.legendary) : null, 0)}
+            {Array.from({ length: Math.max(RULES.distinctCards, shownCards.length) }, (_, i) => slot(shownCards[i] ?? null, i + 1))}
+            <button type="button" className={s.toggle} aria-expanded={open} aria-controls="builder-deck" onClick={() => setOpen((o) => !o)}>
+              {open ? ui.less : ui.more}
             </button>
           </div>
+
+          <div className={`${s.mid} ${s.more}`}>
+            <div>
+              <h3 className={s.label}>
+                {labels.curve} <span>{fill(ui.curveInfo, { avg: oneDecimal(summary.average), u: summary.units, s: summary.spells })}</span>
+              </h3>
+              <div className={s.curve} aria-hidden="true">
+                {summary.curve.map((n, i) => (
+                  <div key={i}>
+                    {n || ""}
+                    <i style={{ height: `${Math.round((n / maxCurve) * 58)}%` }} />
+                    {i === CURVE_MAX ? `${i}+` : i}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {suggestions.list.length ? (
+              <div>
+                <h3 className={s.label}>{suggestions.title}</h3>
+                <ul className={s.suggest}>
+                  {suggestions.list.slice(0, 8).map((x) => {
+                    const c = cardAt(x);
+                    const r = rates?.[x];
+                    return (
+                      <li key={x}>
+                        <button type="button" data-peek={x} onClick={() => pick(x)} aria-label={[cardSpeech(c, ui), r ? fill(ui.shareOf, { n: percent(r.share) }) : ""].filter(Boolean).join(" ")}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- miniatura già pronta */}
+                          {c.art ? <img src={c.art} alt="" loading="lazy" /> : null}
+                          <span>
+                            {r ? <small>{percent(r.share)}</small> : null}
+                            {c.name}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {playedLists.length ? (
+                  <p className={s.played}>
+                    {ui.playedLists}
+                    {playedLists.map((cards, i) => (
+                      <button key={i} type="button" className={s.pill} onClick={() => loadList(cards)}>
+                        {fill(ui.playedList, { n: i + 1 })}
+                      </button>
+                    ))}
+                  </p>
+                ) : null}
+                {suggestions.note ? (
+                  <p className={s.small}>
+                    {suggestions.note}{" "}
+                    {loggedIn === false && !extras.statsOpen && supabaseEnabled && !onSubmit ? (
+                      <a className="link-mint" href={loginUrl(`/${locale}${theory ? THEORY_PATH : "/deck-builder"}`)}>
+                        {ui.suggestSignIn}
+                      </a>
+                    ) : null}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
+          <div className={`${s.facts} ${s.more}`} aria-live="polite">
+            {submitLabels && submitState !== "idle" ? fact("submit", submitState === "saved" ? submitLabels.saved : submitState, undefined, submitState === "saved" ? s.good : s.warn) : null}
+            {saveShown
+              ? saveShown.ok
+                ? fact(
+                    "saved",
+                    labels.savedPrivate,
+                    <Link href={saveShown.href} className={s.quiet}>
+                      {labels.viewProfile}
+                    </Link>,
+                    s.good,
+                  )
+                : fact("saved", labels.savePrivateErrors[saveShown.error] ?? labels.savePrivateErrors.db, undefined, s.warn)
+              : null}
+            {twoDecks && extras.event
+              ? common.length
+                ? fact("event", fill(ui.eventShared, { event: extras.event.name, list: names(common) }), undefined, s.warn)
+                : fact("event", fill(isComplete(decks[0]) && isComplete(decks[1]) ? ui.eventReady : ui.eventClear, { event: extras.event.name }), undefined, s.good)
+              : null}
+            {/* Conquest: carte base al massimo in comune e Leggendarie diverse come casella a parte (13/10/2026); in un
+                torneo (preset) le fissa l'organizzatore. Con un mazzo incompleto il conto può solo crescere: niente esito. */}
+            {mode === "tournament" && !twoDecks ? (
+              <div className={`${s.fact} ${conquestIssues.length ? s.warn : ""}`}>
+                <div className={s.rules}>
+                  <label>
+                    {labels.minDifferent}
+                    <input
+                      id="conquest-max-shared"
+                      type="number"
+                      min={0}
+                      max={RULES.distinctCards}
+                      value={maxShared}
+                      readOnly={locked}
+                      onChange={(e) => setMaxShared(Math.max(0, Math.min(RULES.distinctCards, Math.trunc(Number(e.target.value)) || 0)))}
+                    />
+                  </label>
+                  <label>
+                    <input id="conquest-distinct-legendaries" type="checkbox" checked={distinctLegendaries} disabled={locked} onChange={(e) => setDistinctLegendaries(e.target.checked)} />
+                    {labels.distinctLegendaries}
+                  </label>
+                  <span>
+                    {labels.shared}:{" "}
+                    {indices
+                      .flatMap((i) => indices.filter((j) => j > i).map((j) => `${letter(i)}–${letter(j)} ${sharedBaseCards(decks[i], decks[j]).length}`))
+                      .join(", ")}
+                  </span>
+                </div>
+                {conquestIssues.map((c, i) => (
+                  <span key={i}>{c.code === "tooSimilar" && c.decks ? fill(labels.issues.tooSimilar, { a: letter(c.decks[0]), b: letter(c.decks[1]), n: c.value ?? 0, max: maxShared }) : issueText(c.code)}</span>
+                ))}
+              </div>
+            ) : null}
+            {arrivingHere.length ? fact("arriving", `${fill(ui.factArriving, { date: extras.announced?.date ?? "", list: names(arrivingHere) })} ${showNext ? ui.arrivingBlocked : ""}`, showNextButton) : null}
+            {extras.announced && changing.length
+              ? fact("changing", fill(ui.factChanging, { list: changing.map((c) => [c.name, changeText(c, ui)].filter(Boolean).join(" ")).join("; ") }), arrivingHere.length ? undefined : showNextButton)
+              : null}
+            {issues.filter((i) => i.code !== "missingLegendary" && i.code !== "tooFewCards").map((i) => fact(i.code, issueText(i.code), undefined, i.level === "error" ? s.warn : ""))}
+            {priced.length
+              ? fact(
+                  "market",
+                  fill(ui.marketFact, { price: money(Math.min(...priced.map((x) => x.price.p))) }),
+                  <button type="button" className={s.quiet} onClick={() => setDialog("market")}>
+                    {ui.marketCta}
+                  </button>,
+                )
+              : null}
+            {/* la copia dei mazzi sostituiti da un link sopravvive ai ricaricamenti finché non la si usa o la si scarta */}
+            {hasBackup
+              ? fact(
+                  "backup",
+                  labels.restored,
+                  <>
+                    <button type="button" onClick={restoreBackup} className={s.quiet}>
+                      {labels.undoLink}
+                    </button>
+                    <button type="button" onClick={dropBackup} className={s.quiet}>
+                      {labels.close}
+                    </button>
+                  </>,
+                )
+              : null}
+          </div>
+
+          <div className={`${s.actions} ${s.more}`}>
+            {mainIsPrimary ? mainAction("btn btn-primary") : null}
+            <button type="button" className={`btn ${mainIsPrimary ? "btn-ghost" : "btn-primary"}`} onClick={() => setDialog("share")} disabled={deckEmpty}>
+              {labels.share}
+            </button>
+            {mainIsPrimary ? null : mainAction("btn btn-ghost")}
+            <button type="button" className="btn btn-ghost" onClick={() => savePrivate()} disabled={!complete || saving || savedNow || arrivingHere.length > 0} aria-describedby="builder-hint">
+              {/* Chi non è registrato costruisce il mazzo come tutti, ma per salvarlo serve un account (Pierluigi, 23/09/2026) */}
+              {loggedIn === false ? <Lock label={labels.loginRequired} /> : null}
+              {saving ? labels.savingPrivate : savedNow ? labels.saved : labels.savePrivate}
+            </button>
+            {tabs.length > 1 ? (
+              <button type="button" className="btn btn-ghost" onClick={() => setDialog("compare")}>
+                {ui.compare}
+              </button>
+            ) : null}
+            <button type="button" className="btn btn-ghost" onClick={() => setDialog("drafts")}>
+              {ui.drafts}
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setDialog("import")}>
+              {labels.importTitle}
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={clearDeck} disabled={deckEmpty}>
+              {labels.clear}
+            </button>
+            <p id="builder-hint" className={`${s.small} w-full`}>
+              {hint || (autoSaved ? labels.autosaved : "")}
+            </p>
+          </div>
         </section>
+
+        {/* ---------- carte ---------- */}
+        <Pool
+          cards={views}
+          next={showNext}
+          grouped={showNext}
+          labels={labels}
+          ui={ui}
+          theory={theory}
+          type={type}
+          onType={setType}
+          legendary={deck.legendary}
+          inDeck={inDeck}
+          inOther={inOther}
+          full={deck.cards.length >= RULES.distinctCards}
+          rank={rank}
+          per={per}
+          onPer={setPer}
+          date={extras.announced?.date ?? ""}
+          onPick={pick}
+          onDragCard={(slug) => setDragging(Boolean(slug))}
+          onDropOut={() => {
+            if (dragged.current) removeCard(dragged.current);
+            dragged.current = null;
+          }}
+          footer={
+            <div className={s.foot}>
+              <p>{labels.poolHint}</p>
+              <p>{labels.typeHint}</p>
+              <details className="mt-3">
+                <summary>{labels.customTitle}</summary>
+                <p className="mt-1">{labels.customHint}</p>
+                <div className={s.custom}>
+                  <input id="custom-name" value={customName} onChange={(e) => setCustomName(e.target.value)} placeholder={labels.customName} aria-label={labels.customName} />
+                  <input id="custom-cost" type="number" min={0} max={12} value={customCost} onChange={(e) => setCustomCost(e.target.value)} placeholder={labels.customCost} aria-label={labels.customCost} />
+                  <label>
+                    <input id="custom-legendary" type="checkbox" checked={customLegendary} onChange={(e) => setCustomLegendary(e.target.checked)} />
+                    {labels.customLegendary}
+                  </label>
+                  <button type="button" className={s.pill} onClick={addCustom}>
+                    {labels.customAdd}
+                  </button>
+                </div>
+              </details>
+            </div>
+          }
+        />
       </div>
 
-      {/* ---------- barra in basso sul telefono: resta visibile mentre si scorre il builder, poi si ferma alla sua fine ---------- */}
-      <div
-        role="region"
-        aria-label={labels.summaryBar}
-        className="sticky bottom-0 z-30 mt-6 rounded-t-2xl border-[3px] border-b-0 border-sky bg-night-2/95 px-4 pt-3 shadow-lift backdrop-blur lg:hidden"
-        style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
-      >
-        <div className="flex items-center gap-3">
-          <a href="#builder-deck" className="min-w-0 flex-1" aria-label={`${labels.viewDeck}: ${cardCount}/${RULES.deckSize}, ${complete ? labels.valid : labels.invalid}`}>
-            <span className="block font-mono text-base font-bold leading-tight text-chalk">
-              {cardCount}/{RULES.deckSize} <span aria-hidden="true">↓</span>
-            </span>
-            <span className={`block truncate text-xs font-semibold ${complete ? "text-mint" : "text-pale-muted"}`}>{complete ? `✓ ${labels.valid}` : labels.invalid}</span>
-          </a>
-          {primaryAction(true)}
-        </div>
-      </div>
-    </div>
-  );
-}
+      {dialog ? null : toastEl}
 
-/** Una voce del pannello "Condividi": campo in sola lettura (si seleziona al tocco, se gli appunti non vanno) e il tasto
- *  che dice che cosa copia ("Copia link", "Copia codice del gioco", "Copia lista in testo"). Sul telefono il tasto va
- *  sotto il campo quando non c'è posto per entrambi. `onCopied` (misura) scatta solo quando la copia negli appunti riesce. */
-function ShareField({
-  id,
-  label,
-  value,
-  copy,
-  copied,
-  note,
-  multiline = false,
-  onCopied,
-}: {
-  id: string;
-  label: string;
-  value: string | null;
-  copy: string;
-  copied: string;
-  note?: string;
-  multiline?: boolean;
-  onCopied?: () => void;
-}) {
-  const [done, setDone] = useState(false);
-  const doCopy = async () => {
-    if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      onCopied?.();
-      setDone(true);
-      window.setTimeout(() => setDone(false), 2000);
-    } catch {
-      // appunti non disponibili: si seleziona il testo, basta Ctrl+C (o "Copia" dal menu del telefono)
-      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
-      el?.focus();
-      el?.select();
-    }
-  };
-  const fieldCls = "min-w-48 flex-1 rounded-lg border border-felt-line bg-felt-deep px-3 py-2 font-mono text-xs text-pale";
-  return (
-    <div>
-      <label htmlFor={id} className="text-xs font-bold text-pale">
-        {label}
-      </label>
-      {value !== null || !note ? (
-        <div className={`mt-1 flex flex-wrap gap-2 ${multiline ? "items-start" : "items-center"}`}>
-          {multiline ? (
-            <textarea id={id} readOnly value={value ?? ""} rows={Math.min(8, Math.max(2, (value ?? "").split("\n").length))} onFocus={(e) => e.currentTarget.select()} className={`${fieldCls} resize-none`} />
-          ) : (
-            <input id={id} readOnly value={value ?? "…"} onFocus={(e) => e.currentTarget.select()} className={fieldCls} />
-          )}
-          <button type="button" onClick={doCopy} disabled={!value} className="btn btn-ghost shrink-0 px-3 py-1.5 text-xs">
-            {done ? `${copied} ✓` : copy}
-          </button>
-        </div>
+      {dialog === "share" ? (
+        <ShareDialog
+          {...dialogProps}
+          say={say}
+          name={deck.name.trim()}
+          code={linkCode}
+          imageData={extras.imageData}
+          link={linkCode ? `${window.location.origin}${deckLinkPath(linkCode, deck.name.trim())}` : `${shareBase}#${omCode}`}
+          gameCode={gameCodeNow}
+          gameNote={arrivingHere.length ? ui.arrivingBlocked : missingKeys ? fill(labels.exportGameMissing, { n: missingKeys }) : undefined}
+          textList={toTextList(deck, lookup)}
+          placement={placement}
+        />
       ) : null}
-      {note ? <p className="mt-1 text-xs text-pale-muted">{note}</p> : null}
-      <span className="sr-only" role="status">
-        {done ? copied : ""}
-      </span>
-    </div>
-  );
-}
-
-/** Riquadro della carta nel builder: si usa la finestra d'illustrazione, non la carta intera, perché in un
- *  riquadro così piccolo la carta rimpicciolita è illeggibile mentre il volto del personaggio si riconosce.
- *  Iniziali sulle carte che il materiale non copre e su quelle inserite a mano. Lazy: nel pool sono decine. */
-function BuilderArt({ card }: { card: BuilderCard }) {
-  const src = card.art ?? card.thumb;
-  return (
-    <span className={`card-chip-art !h-11 !w-9 shrink-0 text-[10px] ${card.legendary ? "is-legendary" : ""}`}>
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" loading="lazy" decoding="async" />
-      ) : (
-        initials(card.name)
-      )}
-    </span>
-  );
-}
-
-/** Classi comuni alle righe del pool e del mazzo. `row-spell` (note del 22/09/2026): le magie su fondo rosa tenue,
- *  per distinguerle a colpo d'occhio, solo nel deck builder (le schede dei mazzi non lo usano). */
-function rowClasses(card: BuilderCard, peek: boolean): string {
-  return [peek ? "has-peek" : "", card.legendary ? "is-legendary" : "", card.type === "spell" ? "row-spell" : ""].filter(Boolean).join(" ");
-}
-
-/** Costo in mana, in pastiglia menta come sulle carte (note del 22/09/2026: "costo mana sempre visibile"). È il primo
- *  elemento della riga, all'estremo sinistro: l'anteprima al passaggio del mouse (330 px) si apre centrata sulla riga e
- *  ne lascia libero il bordo sinistro, quindi anche quando finisce sopra la riga il costo resta scoperto. Prima il costo
- *  era un numero nella riga delle statistiche, dopo l'illustrazione, dove il pannello poteva coprirlo. Il nome del
- *  costo lo sente solo il lettore di schermo. */
-function ManaGem({ mana, label }: { mana?: number; label: string }) {
-  return (
-    <span className="builder-row-mana grid h-7 min-w-7 shrink-0 place-items-center rounded-full bg-mint px-1 font-mono text-sm leading-none font-bold text-ink">
-      <span className="sr-only">{label} </span>
-      {mana ?? "?"}
-    </span>
-  );
-}
-
-/** Nome nella riga: la Leggendaria ha lo stesso colore e la stessa misura delle altre carte, con la stella gialla
- *  davanti (`.legendary-star`, nascosta ai lettori di schermo) e la parola "Leggendaria" solo per loro. */
-function RowName({ card, legendaryLabel, theoryPill }: { card: BuilderCard; legendaryLabel: string; theoryPill?: string }) {
-  return (
-    <span className="builder-row-name">
-      {card.legendary ? (
-        <span className="legendary-star" aria-hidden="true">
-          ★
-        </span>
+      {dialog === "compare" ? (
+        <CompareDialog
+          {...dialogProps}
+          decks={tabs.map((i) => decks[i])}
+          first={active}
+          cardOf={lookup}
+          linkCode={(d) => encodeDeckLink(d, (x) => lookup(x)?.linkId)}
+          stats={canStats}
+          onDuplicate={(from, to) => {
+            keepDraft(decks[to]);
+            const copy: DeckState = { ...decks[from], name: decks[from].name ? `${decks[from].name} 2`.slice(0, 60) : "" };
+            if (draftLink.current?.slot === to) draftLink.current = null;
+            setDecks((all) => all.map((d, i) => (i === to ? copy : d)));
+            setActive(to);
+            setDialog(null);
+            say(fill(ui.duplicated, { b: letter(to) }));
+          }}
+        />
       ) : null}
-      {card.name}
-      {card.custom ? " *" : ""}
-      {card.legendary ? <span className="sr-only">, {legendaryLabel}</span> : null}
-      {/* carta non ancora nel gioco (Theory craft, 29/10/2026): la pastiglia la legge anche il lettore di schermo */}
-      {card.theory && theoryPill ? <span className="theory-pill ml-1.5 align-middle">{theoryPill}</span> : null}
-    </span>
-  );
-}
+      {dialog === "drafts" ? (
+        <DraftsDialog
+          {...dialogProps}
+          drafts={drafts}
+          cardOf={lookup}
+          slot={letter(active)}
+          canKeep={!deckEmpty}
+          loggedIn={loggedIn === true}
+          onKeep={() => {
+            keepDraft(deck);
+            say(ui.draftKept);
+          }}
+          onOpen={(d, draftId) => {
+            if (!sameDeck(deck, d)) keepDraft(deck);
+            updateDeck(() => d);
+            completedSlots.current.delete(active);
+            if (draftId) draftLink.current = { id: draftId, slot: active };
+            else if (draftLink.current?.slot === active) draftLink.current = null;
+            setDialog(null);
+          }}
+          onDelete={(code) => storeDrafts((list) => list.filter((d) => d.code !== code))}
+        />
+      ) : null}
+      {dialog === "market" ? <MarketDialog {...dialogProps} cards={priced} money={money} /> : null}
+      {dialog === "import" ? (
+        <Modal title={labels.importTitle} close={labels.close} onClose={closeDialog} toast={toastEl}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void doImport();
+            }}
+          >
+            <label htmlFor="deck-import" className="text-sm text-pale">
+              {labels.importQuestion}
+            </label>
+            <textarea id="deck-import" className={s.text} value={importText} onChange={(e) => setImportText(e.target.value)} rows={5} spellCheck={false} autoComplete="off" placeholder={labels.importPlaceholder} />
+            <div aria-live="polite">{notice ? <p className={`mt-3 ${notice.bad ? "alert-bad" : "rounded-lg bg-night-3/70 px-3 py-2 text-sm text-pale"}`}>{notice.text}</p> : null}</div>
+            <div className={s.buttons}>
+              <button type="submit" className="btn btn-primary">
+                {labels.importTitle}
+              </button>
+            </div>
+          </form>
+          {unknownKeys.length ? (
+            <div className="mt-4">
+              <h3 className="text-sm font-bold text-chalk">{labels.teachTitle}</h3>
+              <p className={s.small}>{labels.teachHint}</p>
+              <ul className="mt-2 space-y-1">
+                {unknownKeys.map((k) => (
+                  <li key={k} className="flex items-center gap-2">
+                    <code className="font-mono text-xs">{k}</code>
+                    <select
+                      value={teach[k] ?? ""}
+                      aria-label={`${labels.teachTitle}: ${k}`}
+                      onChange={(e) => setTeach((t) => ({ ...t, [k]: e.target.value }))}
+                      className="min-w-0 flex-1 rounded border border-sky bg-night px-2 py-1 text-xs"
+                    >
+                      <option value="">—</option>
+                      {pool.map((c) => (
+                        <option key={c.slug} value={c.slug}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="btn btn-ghost mt-2" onClick={sendTeach}>
+                {labels.teachSend}
+              </button>
+            </div>
+          ) : null}
+        </Modal>
+      ) : null}
 
-/** Riga di una carta nel mazzo. L'anteprima al passaggio (`CardPeek`) è in `position: fixed` (vedi `.builder-row > .deck-peek`
- *  in globals.css, coordinate da `CardMentionEdges`): nessun contenitore con overflow la taglia. Costo in mana per primo,
- *  poi le copie: così il costo sta all'estremo sinistro, come nelle righe del pool. */
-/** Le carte create che la carta genera, sotto le statistiche: "Genera: Pumpkin" (suggerimento di Trunk, 10/10/2026). */
-function RowCreates({ card, label }: { card: BuilderCard; label: string }) {
-  if (!card.creates?.length) return null;
-  return (
-    <span className="builder-row-creates">
-      {label}: {card.creates.join(", ")}
-    </span>
-  );
-}
-
-function DeckRow({ card, copies, onRemove, labels, theoryPill }: { card: BuilderCard; copies: number; onRemove: () => void; labels: BuilderLabels; theoryPill?: string }) {
-  const peek = hasPeek(card);
-  return (
-    <div
-      className={`builder-row is-in-deck deck-card-wrap ${rowClasses(card, peek)}`}
-      title={peek ? undefined : card.name}
-      style={card.art ?? card.image ?? card.thumb ? ({ ["--row-art" as string]: `url(${card.art ?? card.image ?? card.thumb})` } as React.CSSProperties) : undefined}
-    >
-      <ManaGem mana={card.mana} label={labels.cost} />
-      <span className="builder-row-copies">{copies}×</span>
-      <BuilderArt card={card} />
-      <span className="builder-row-text">
-        <RowName card={card} legendaryLabel={labels.legendary} theoryPill={theoryPill} />
-        <span className="builder-row-stats">{card.type === "unit" ? `${card.power ?? "?"}/${card.health ?? "?"}` : labels.spell}</span>
-        <RowCreates card={card} label={labels.creates} />
-      </span>
-      <button type="button" onClick={onRemove} className="builder-row-x" aria-label={`${labels.remove} ${card.name}`}>
-        ✕
-      </button>
-      <CardPeek card={card} />
+      <Peek root={rootRef}>
+        {(slug) => {
+          const c = cardAt(slug);
+          const r = rates?.[slug];
+          const price = meta?.market[slug];
+          const change = changeText(c, ui);
+          return (
+            <>
+              {/* la carta come la mostra il gioco, col testo, come in tutte le anteprime del sito (25/11/2026) */}
+              <div className={s.peekCard}>
+                <GameCardFace
+                  input={{ slug: c.slug, name: c.name, type: c.type, cost: c.mana ?? null, power: c.power ?? null, health: c.health ?? null, legendary: c.legendary, alignment: c.alignment ?? null, text: c.ability ?? "", art: c.art ?? null }}
+                  lang={locale as GameCardLang}
+                />
+              </div>
+              {change ? <p className={s.peekChange}>{change}</p> : null}
+              {c.creates?.length ? (
+                <p className={s.peekNote}>
+                  {labels.creates}: {c.creates.join(", ")}
+                </p>
+              ) : null}
+              {c.sagaLabel ? <p className={s.peekNote}>{c.sagaLabel}</p> : null}
+              {r ? <p className={s.peekNote}>{[fill(ui.shareOf, { n: percent(r.share) }), r.win === null ? "" : fill(ui.winRate, { n: percent(r.win) })].filter(Boolean).join(", ")}</p> : null}
+              {price ? <p className={s.peekNote}>{fill(ui.marketFromPrice, { price: money(price.p) })}</p> : null}
+            </>
+          );
+        }}
+      </Peek>
     </div>
   );
 }
