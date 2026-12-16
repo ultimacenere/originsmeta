@@ -35,7 +35,7 @@ import { creatorVideoLabels } from "@/lib/creatorVideoLabels";
 import { videoLabels } from "@/lib/videoLabels";
 import { CreatorVideoRail, type RailVideo } from "@/components/CreatorVideoRail";
 import { kickstarterPromoActive, kickstarterSliderPinned } from "@/lib/kickstarter";
-import { SHOP_URL, shopSlideLabels } from "@/lib/shopSlide";
+import { SHOP_HOME_URL, shopSlideLabels } from "@/lib/shopSlide";
 import { TRACKER2_PATH, TRACKER2_SLIDE_IMAGE, tracker2SlideLabels } from "@/lib/tracker2Slide";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
@@ -286,9 +286,9 @@ export default async function Home({ params }: { params: LocaleParams }) {
   // Dal 27/10/2026 lo slider stava fermo sulla slide del Kickstarter (KICKSTARTER_SLIDER_PINNED_UNTIL); dal 28/11/2026 gira,
   // ma solo fra la Alpha e OmniMeta Shop, in quest'ordine (Pierluigi: "facciamo girare quello e quello dell'alpha").
   const sliderPinned = kickstarterSliderPinned(now);
-  // OmniMeta Shop (28/11/2026): sito a parte, acquisti non ancora aperti (testi e immagine in src/lib/shopSlide.ts)
+  // OmniMeta Shop (28/11/2026): sito a parte, aperto agli acquisti dal 15/12/2026 (testi e immagine in src/lib/shopSlide.ts)
   const shop = shopSlideLabels[locale];
-  const shopSlide: Slide = { src: "/media/omnimeta-shop-slide.webp", ...shop, href: SHOP_URL, outbound: true, ownImage: true, event: "shop_click" };
+  const shopSlide: Slide = { src: "/media/omnimeta-shop-slide.webp", ...shop, href: SHOP_HOME_URL, outbound: true, ownImage: true, event: "shop_click" };
   // OriginsMeta Tracker 2.0 (03/12/2026, esce con la versione 0.9 del gioco): prima slide, anche con lo slider ridotto qui
   // sotto; verso la pagina dedicata. Immagine e testi in src/lib/tracker2Slide.ts, composizione nostra con le illustrazioni delle carte di Koin: resta il credito "Immagini ufficiali © Koin Games".
   const tracker2Slide: Slide = { src: TRACKER2_SLIDE_IMAGE, ...tracker2SlideLabels[locale], href: href(locale, TRACKER2_PATH) };

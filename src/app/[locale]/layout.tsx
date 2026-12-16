@@ -20,6 +20,9 @@ import { kickstarterPromoActive } from "@/lib/kickstarter";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { TournamentPromoDialog } from "@/components/TournamentPromo";
 import { SupportPopup } from "@/components/SupportPopup";
+import { ShopPromoDialog } from "@/components/ShopPromo";
+import { SHOP_PROMO, shopPromoText } from "@/lib/shopPromo";
+import { SHOP_HOME_URL } from "@/lib/shopSlide";
 
 /** Popup "Sostieni OriginsMeta": spento dal 28/11/2026, da riaccendere il 29/11 (Pierluigi). */
 const SUPPORT_POPUP_ON = false;
@@ -166,6 +169,8 @@ export default async function LocaleLayout({ children, params }: Props) {
             labels={tournamentPromoText(l, d.tournaments, promo)}
           />
         ) : null}
+        {/* Popup "Il Market è aperto!!" verso omnimeta.shop (16/12/2026), una volta per browser: src/lib/shopPromo.ts */}
+        {SHOP_PROMO ? <ShopPromoDialog id={SHOP_PROMO} href={SHOP_HOME_URL} text={shopPromoText[l]} /> : null}
         {/* Popup "Sostieni OriginsMeta" col tasto PayPal (25/11/2026): a ogni visita, anche a chi l'ha già visto */}
         {/* Spento il 28/11/2026 durante l'Harvest Bowl (Pierluigi: "lo riattiviamo domani"): per riaccenderlo
             rimettere SUPPORT_POPUP_ON a true. Con la pubblicità di Nitro accesa non c'è comunque (Pierluigi, 26/11/2026:
