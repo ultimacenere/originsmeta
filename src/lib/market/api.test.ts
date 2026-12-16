@@ -160,6 +160,10 @@ describe("GET /api/market/board", () => {
     const shopOnly = run("source=shop");
     assert.deepEqual(shopOnly.source, { requested: "shop", used: ["shop"], fallback: false, shopEnabled: true });
     assert.deepEqual(shopOnly.items.map((i) => i.title), ["Dracula"]);
+    // il migliore si sceglie fra tutti e due i prezzi anche con la sola fonte Shop: qui vince lo Shop, sotto Steam
+    assert.equal(shopOnly.items[0].best, "shop");
+    const dear = boardResponse(attachShopQuotes(entries, [{ ...quote, priceCents: 900_000 }], 1.25), parseFilters(new URLSearchParams("source=shop")), ctx({ choice: "shop", shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
+    assert.equal(dear.items[0].best, "steam");
     assert.deepEqual(run("sort=price").items.map((i) => i.title), ["Dracula", "Mulan"]);
     assert.deepEqual(run("sort=price&source=steam").items.map((i) => i.title), ["Dracula", "Mulan"]);
     assert.deepEqual(run("sort=price&order=asc").items.map((i) => i.title), ["Mulan", "Dracula"]);
