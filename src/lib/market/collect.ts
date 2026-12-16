@@ -11,6 +11,7 @@ import {
   searchUrl,
   STEAM_SEARCH_HEADERS,
   groupedOnly,
+  emptyAnswer,
   type MarketCardRef,
   type MarketSourceId,
 } from "./market";
@@ -98,6 +99,10 @@ export async function collectMarket(secret: string, budgetMs = 100_000): Promise
       }
       if (groupedOnly(page)) {
         run.error = "steam: righe tutte raggruppate, giro saltato";
+        break;
+      }
+      if (emptyAnswer(start, page)) {
+        run.error = `steam: pagina vuota da ${start}, prezzi di prima lasciati`;
         break;
       }
       const rows = ingestRows(id, page.items, id === "origins" ? cardRefs : []);

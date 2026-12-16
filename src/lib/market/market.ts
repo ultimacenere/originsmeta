@@ -282,6 +282,16 @@ export function groupedOnly(page: SearchPage): boolean {
   return page.items.length === 0 && page.grouped > 0;
 }
 
+/**
+ * Una pagina vuota che non è la fine del giro (16/12/2026): alle 00:18 Steam ha risposto "0 oggetti" alla pagina da 90, il
+ * giro si è chiuso lì e i 49 pezzi non ancora letti sono rimasti senza prezzo fino al giro dopo. Con un totale a zero, o con
+ * righe che mancano prima del totale, non si salva niente: il cursore resta dov'è e i prezzi sono quelli dell'ultimo giro
+ * riuscito. Vuota e oltre il totale, invece, è davvero la fine (il mercato si è accorciato mentre si leggeva).
+ */
+export function emptyAnswer(start: number, page: SearchPage): boolean {
+  return page.seen === 0 && (page.total === 0 || start < page.total);
+}
+
 export function parseSearchPage(json: unknown): SearchPage | null {
   if (!json || typeof json !== "object") return null;
   const data = (json as { data?: unknown }).data;

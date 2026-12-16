@@ -21,7 +21,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, emptyAnswer, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const RETRY_429_MS = 45_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -102,6 +102,10 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
       }
       if (groupedOnly(page)) {
         console.warn(`[${id}] Steam raggruppa tutte le righe (${page.grouped}): niente da salvare, giro saltato e dati di prima lasciati com'erano`);
+        break;
+      }
+      if (emptyAnswer(start, page)) {
+        console.warn(`[${id}] Steam dà una pagina vuota (da ${start}, totale ${page.total}): niente da salvare, riprendo da lì al prossimo giro`);
         break;
       }
       const rows = ingestRows(id, page.items, id === "origins" ? cardRefs : []);

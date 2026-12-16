@@ -31,6 +31,7 @@ import {
   parseSearchPage,
   parseUsdCents,
   groupedOnly,
+  emptyAnswer,
   pastPrices,
   pricePoints,
   rangePoints,
@@ -114,7 +115,7 @@ describe("pagina di Steam", () => {
     assert.equal(groupedOnly(page!), false);
     const all = parseSearchPage(steamPage([steamRow({}, { market_bucket_group_id: "G18D2253004" })], 18))!;
     assert.equal(groupedOnly(all), true, "solo righe raggruppate: giro saltato, dati di prima lasciati");
-    assert.equal(groupedOnly(parseSearchPage(steamPage([], 0))!), false, "una fonte vuota chiude il giro");
+    assert.equal(groupedOnly(parseSearchPage(steamPage([], 0))!), false, "una fonte vuota non è raggruppata: ci pensa emptyAnswer");
   });
   test("icona con caratteri strani scartata, testo ripulito dai caratteri invisibili", () => {
     const page = parseSearchPage(steamPage([steamRow({}, { market_name: "Lord​  Hades‮", icon_url: "../x" })]));
@@ -190,6 +191,14 @@ describe("giro, cambio e prezzi", () => {
     assert.deepEqual(nextCursor(30, 36, 6), { next: 0, done: true });
     assert.deepEqual(nextCursor(40, 36, 0), { next: 0, done: true }, "pagina vuota = giro finito");
     assert.deepEqual(nextCursor(0, 0, 0), { next: 0, done: true }, "mercato chiuso");
+  });
+  test("pagina vuota di Steam: il giro non si chiude e i prezzi restano (16/12/2026)", () => {
+    const page = (rows: number, total: number) => parseSearchPage(steamPage(Array.from({ length: rows }, () => steamRow()), total))!;
+    assert.equal(emptyAnswer(90, page(0, 0)), true, "il caso vero: totale 0 alla pagina da 90");
+    assert.equal(emptyAnswer(0, page(0, 0)), true, "totale 0 già alla prima pagina");
+    assert.equal(emptyAnswer(60, page(0, 139)), true, "righe che mancano a metà giro");
+    assert.equal(emptyAnswer(140, page(0, 139)), false, "oltre il totale è la fine vera");
+    assert.equal(emptyAnswer(120, page(19, 139)), false);
   });
   test("cambio BCE dal file del giorno", () => {
     const xml = "<Cube time='2026-10-16'><Cube currency='USD' rate='1.1253'/><Cube currency='JPY' rate='170.1'/></Cube>";
