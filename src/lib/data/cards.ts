@@ -192,12 +192,12 @@ export const patches: Record<PatchId, { date: string; at?: string; url: string; 
   // La 0.9.1: post Steam "Phantom of the Opera & Cinderella are joining the stage" del 16/12/2026 alle 18:10:08 UTC (gid letto
   // con ISteamNews), stesse 19 modifiche delle note corrette del Discord ufficiale (12/12), due mazzi nuovi da sbloccare contro i
   // boss Chaos e Bounce (`enteredGame` qui sotto), cinque luoghi (locations.ts) e la rimozione delle abilità che diventa
-  // permanente (regola di gioco, solo nella news). `at` PROVVISORIO: è l'ora del post, con i server già giù per installarla
-  // ("should be back up in a few hours"); va messa l'ora vera della riapertura. Non si toglie: senza `at` le partite e i mazzi
+  // permanente (regola di gioco, solo nella news). `at` è l'ora della riapertura dei server: "Patch is live!" di apix
+  // sul Discord ufficiale, #game-announcements, 16/12 alle 20:30 UTC. Non si toglie: senza `at` le partite e i mazzi
   // del 16/12 di prima dell'aggiornamento finirebbero nella 0.9.1.
   "0.9.1": {
     date: "2026-12-16",
-    at: "2026-12-16T18:10:08Z",
+    at: "2026-12-16T20:30:00Z",
     url: "https://store.steampowered.com/news/app/4429430/view/1852363463725900",
     title: "Phantom of the Opera & Cinderella are joining the stage",
     news: "patch-notes-1216-phantom-cinderella",

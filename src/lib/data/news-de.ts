@@ -15,10 +15,10 @@ export const deText: Record<string, NewsCopy> = {
     description:
       "Die Patchnotes zu Origins TCG 0.9.1: die Decks von Phantom of the Opera und Cinderella, 19 geänderte Karten, fünf neue Orte und eine neue Regel.",
     summary:
-      "Koin Games hat am 16. Dezember 2026 die Patchnotes zu Origins TCG 0.9.1 veröffentlicht und die Server für die Installation abgeschaltet. Es kommen zwei Decks, angeführt von Phantom of the Opera und Cinderella, die du mit einem Sieg über zwei neue Bosse freischaltest; 19 Karten ändern sich, und es gibt fünf neue Orte. Auch eine Regel ist neu: Fähigkeiten, die eine Karte verliert, sind jetzt endgültig weg. Der Christmas Clash läuft ab dem 17. Dezember auf diesem Patch.",
+      "Koin Games hat am 16. Dezember 2026 die Patchnotes zu Origins TCG 0.9.1 veröffentlicht, und der Patch ist jetzt live. Es kommen zwei Decks, angeführt von Phantom of the Opera und Cinderella, die du mit einem Sieg über zwei neue Bosse freischaltest; 19 Karten ändern sich, und es gibt fünf neue Orte. Auch eine Regel ist neu: Fähigkeiten, die eine Karte verliert, sind jetzt endgültig weg. Der Christmas Clash läuft ab dem 17. Dezember auf diesem Patch.",
     body: `## 0.9.1 ist da {#erschienen}
 
-Koin Games hat die [Patchnotes zu 0.9.1 auf Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) am **16. Dezember 2026 um 19:10 Uhr MEZ** (18:10 UTC) veröffentlicht. Die Server wurden für die Installation abgeschaltet und „should be back up in a few hours“, heißt es im Beitrag: Sie sollen in ein paar Stunden zurück sein.
+Koin Games hat die [Patchnotes zu 0.9.1 auf Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) am **16. Dezember 2026 um 19:10 Uhr MEZ** (18:10 UTC) veröffentlicht. Die Server wurden für die Installation abgeschaltet und waren noch am selben Abend zurück: Um **21:30 Uhr MEZ** (20:30 UTC) meldete Koin, dass der Patch live ist.
 
 Die beiden neuen Decks gehören zu zwei neuen Bossen, **Chaos** und **Bounce**: Besiege sie, um ihre Karten freizuschalten. Koin spricht von 24 neuen Karten. Die Liste, die am 12. Dezember auf Discord erschien und die du unten findest, hat 22.
 

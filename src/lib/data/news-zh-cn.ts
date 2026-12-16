@@ -20,10 +20,10 @@ export const zhCnText: Record<string, NewsCopy> = {
     description:
       "Origins TCG 0.9.1 补丁说明：Phantom of the Opera 和 Cinderella 两副新卡组的全部卡牌与官方文本、19 张卡牌的费用与数值改动、五个新地点，以及角色失去的能力即使回到手牌、牌库或墓地也不再恢复的新规则，另附 Christmas Clash 赛事须知。",
     summary:
-      "Koin Games 于 2026年12月16日发布了 Origins TCG 0.9.1 的补丁说明，并关闭服务器进行更新。两套新卡组分别由 Phantom of the Opera 和 Cinderella 领衔，击败两位新 Boss 即可解锁；另有 19 张卡牌改动和五个新地点。规则也有变化：卡牌失去的能力不会再恢复。Christmas Clash 从 12月17日起在这个补丁上进行。",
+      "Koin Games 于 2026年12月16日发布了 Origins TCG 0.9.1 的补丁说明，补丁现已上线。两套新卡组分别由 Phantom of the Opera 和 Cinderella 领衔，击败两位新 Boss 即可解锁；另有 19 张卡牌改动和五个新地点。规则也有变化：卡牌失去的能力不会再恢复。Christmas Clash 从 12月17日起在这个补丁上进行。",
     body: `## 0.9.1 来了 {#yi-shang-xian}
 
-Koin Games 在**北京时间 2026年12月17日 02:10**（UTC 时间 12月16日 18:10）于 Steam 发布了 [0.9.1 补丁说明](https://store.steampowered.com/news/app/4429430/view/1852363463725900)。服务器已关闭以安装更新，帖子中写道“should be back up in a few hours”，即预计几小时后恢复。
+Koin Games 在**北京时间 2026年12月17日 02:10**（UTC 时间 12月16日 18:10）于 Steam 发布了 [0.9.1 补丁说明](https://store.steampowered.com/news/app/4429430/view/1852363463725900)。服务器为安装更新而关闭，Koin 于**北京时间 12月17日 04:30**（UTC 时间 12月16日 20:30）宣布补丁已上线。
 
 两套新卡组属于两位新 Boss：**Chaos** 和 **Bounce**。击败他们即可解锁对应的卡牌。Koin 说有 24 张新卡，而 12月12日在 Discord 公布的列表（见下文）共有 22 张。
 

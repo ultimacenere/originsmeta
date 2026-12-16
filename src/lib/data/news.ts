@@ -207,7 +207,7 @@ const raw: RawNews[] = [
     // dice "24 new cards" e non nomina le altre. Regole e orari del Christmas Clash: post Steam del 07/12 (gid 1851095567589368).
     // I testi delle carte nelle tabelle sono quelli ufficiali delle otto lingue, letti nei file del gioco della 0.9 (carte allora
     // nascoste, stessi numeri delle note): da riconfrontare con la build nuova. Le battute ("The sauce") non sono copiate.
-    // I server erano giù all'ora del post: quando riaprono si aggiorna la sezione "out" e `at` della patch in cards.ts.
+    // I server erano giù all'ora del post; riaperti alle 20:30 UTC ("Patch is live!" di apix su #game-announcements), come `at` in cards.ts.
     // Copertina: scripts/patch-1216-image.mjs (tre carte ufficiali intere, crediti leggibili).
     slug: "patch-notes-1216-phantom-cinderella",
     image: "/media/news-patch-1216.webp",
@@ -233,9 +233,9 @@ const raw: RawNews[] = [
       "Notas del parche 0.9.1 de Origins TCG: los mazos de Phantom of the Opera y Cinderella, 19 cartas cambiadas, cinco ubicaciones y una regla nueva.",
     ),
     summary: n(
-      "Koin Games released the 0.9.1 notes for Origins TCG on 16 December 2026 and took the servers down to install it. Two decks arrive, led by Phantom of the Opera and Cinderella and unlocked by beating two new Bosses; 19 cards change, and there are five new locations. One rule changes too: abilities removed from a card are now gone for good. The Christmas Clash is played on this patch from 17 December.",
-      "Koin Games ha pubblicato il 16 dicembre 2026 le note della 0.9.1 di Origins TCG e ha spento i server per installarla. Arrivano due mazzi, guidati da Phantom of the Opera e Cinderella, che si sbloccano battendo due nuovi Boss; cambiano 19 carte e ci sono cinque luoghi nuovi. Cambia anche una regola: le abilità tolte a una carta ora sono perse per sempre. Il Christmas Clash si gioca con questa patch dal 17 dicembre.",
-      "Koin Games publicó el 16 de diciembre de 2026 las notas de la 0.9.1 de Origins TCG y apagó los servidores para instalarla. Llegan dos mazos, liderados por Phantom of the Opera y Cinderella, que se desbloquean venciendo a dos nuevos Bosses; cambian 19 cartas y hay cinco ubicaciones nuevas. También cambia una regla: las habilidades que pierde una carta ya no vuelven. El Christmas Clash se juega con este parche desde el 17 de diciembre.",
+      "Koin Games released the 0.9.1 notes for Origins TCG on 16 December 2026 and the patch is now live. Two decks arrive, led by Phantom of the Opera and Cinderella and unlocked by beating two new Bosses; 19 cards change, and there are five new locations. One rule changes too: abilities removed from a card are now gone for good. The Christmas Clash is played on this patch from 17 December.",
+      "Koin Games ha pubblicato il 16 dicembre 2026 le note della 0.9.1 di Origins TCG e la patch è già online. Arrivano due mazzi, guidati da Phantom of the Opera e Cinderella, che si sbloccano battendo due nuovi Boss; cambiano 19 carte e ci sono cinque luoghi nuovi. Cambia anche una regola: le abilità tolte a una carta ora sono perse per sempre. Il Christmas Clash si gioca con questa patch dal 17 dicembre.",
+      "Koin Games publicó el 16 de diciembre de 2026 las notas de la 0.9.1 de Origins TCG y el parche ya está activo. Llegan dos mazos, liderados por Phantom of the Opera y Cinderella, que se desbloquean venciendo a dos nuevos Bosses; cambian 19 cartas y hay cinco ubicaciones nuevas. También cambia una regla: las habilidades que pierde una carta ya no vuelven. El Christmas Clash se juega con este parche desde el 17 de diciembre.",
     ),
     highlights: {
       en: [
@@ -295,7 +295,7 @@ const raw: RawNews[] = [
     body: n(
       `## Patch 0.9.1 is here {#out}
 
-Koin Games published the [0.9.1 notes on Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) on **16 December 2026 at 18:10 UTC** (19:10 CET). The servers went down to install the build and, the post says, "should be back up in a few hours".
+Koin Games published the [0.9.1 notes on Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) on **16 December 2026 at 18:10 UTC** (19:10 CET). The servers went down to install the build and came back the same evening: Koin announced that the patch was live at **20:30 UTC** (21:30 CET).
 
 The two new decks belong to two new Bosses, **Chaos** and **Bounce**: beat them and you unlock their cards. Koin speaks of 24 new cards. The list it published on Discord on 12 December, the one you find below, has 22.
 
@@ -440,7 +440,7 @@ Sources: Koin's [0.9.1 post on Steam](https://store.steampowered.com/news/app/44
 Update, 16 December: the patch has a number, 0.9.1, and Koin's final notes are on Steam. We rewrote the article on them, with the five new locations, the permanent loss of abilities and the grading categories.`,
       `## È uscita la 0.9.1 {#uscita}
 
-Koin Games ha pubblicato le [note della 0.9.1 su Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) il **16 dicembre 2026 alle 19:10 italiane**. I server sono stati spenti per installarla e, dice il post, "should be back up in a few hours": dovrebbero tornare entro qualche ora.
+Koin Games ha pubblicato le [note della 0.9.1 su Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) il **16 dicembre 2026 alle 19:10 italiane**. I server sono stati spenti per installarla e hanno riaperto la sera stessa: Koin ha annunciato la patch online alle **21:30 italiane**.
 
 I due mazzi nuovi sono di due nuovi Boss, **Chaos** e **Bounce**: battendoli sblocchi le loro carte. Koin parla di 24 carte nuove. L'elenco che ha pubblicato su Discord il 12 dicembre, quello che trovi qui sotto, ne ha 22.
 
@@ -585,7 +585,7 @@ Fonti: il [post di Koin su Steam sulla 0.9.1](https://store.steampowered.com/new
 Aggiornamento del 16 dicembre: la patch ha un numero, 0.9.1, e le note definitive di Koin sono su Steam. Abbiamo riscritto l'articolo su quelle, con i cinque luoghi nuovi, le abilità perse per sempre e le categorie del grading.`,
       `## Ya está aquí la 0.9.1 {#salida}
 
-Koin Games publicó las [notas de la 0.9.1 en Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) el **16 de diciembre de 2026 a las 18:10 UTC** (19:10 en España). Los servidores se apagaron para instalarla y, según la publicación, "should be back up in a few hours": deberían volver en unas horas.
+Koin Games publicó las [notas de la 0.9.1 en Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) el **16 de diciembre de 2026 a las 18:10 UTC** (19:10 en España). Los servidores se apagaron para instalarla y volvieron esa misma noche: Koin anunció que el parche estaba activo a las **20:30 UTC** (21:30 en España).
 
 Los dos mazos nuevos son de dos nuevos Bosses, **Chaos** y **Bounce**: si los vences, desbloqueas sus cartas. Koin habla de 24 cartas nuevas. La lista que publicó en Discord el 12 de diciembre, la que tienes aquí abajo, tiene 22.
 

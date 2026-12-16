@@ -26,10 +26,10 @@ export const frText: Record<string, NewsCopy> = {
     description:
       "Les notes du patch 0.9.1 d'Origins TCG : decks Phantom of the Opera et Cinderella, 19 cartes modifiées, cinq lieux et une nouvelle règle.",
     summary:
-      "Koin Games a publié le 16 décembre 2026 les notes de la 0.9.1 d'Origins TCG et a coupé les serveurs pour l'installer. Deux decks arrivent, menés par Phantom of the Opera et Cinderella, à débloquer en battant deux nouveaux Boss ; 19 cartes changent et il y a cinq nouveaux lieux. Une règle change aussi : les capacités retirées à une carte sont désormais perdues pour de bon. Le Christmas Clash se joue avec ce patch dès le 17 décembre.",
+      "Koin Games a publié le 16 décembre 2026 les notes de la 0.9.1 d'Origins TCG et le patch est maintenant en ligne. Deux decks arrivent, menés par Phantom of the Opera et Cinderella, à débloquer en battant deux nouveaux Boss ; 19 cartes changent et il y a cinq nouveaux lieux. Une règle change aussi : les capacités retirées à une carte sont désormais perdues pour de bon. Le Christmas Clash se joue avec ce patch dès le 17 décembre.",
     body: `## La 0.9.1 est là {#sortie}
 
-Koin Games a publié les [notes de la 0.9.1 sur Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) le **16 décembre 2026 à 19:10, heure de Paris** (18:10 UTC). Les serveurs ont été coupés pour l'installer et, dit le post, « should be back up in a few hours » : ils devraient revenir en quelques heures.
+Koin Games a publié les [notes de la 0.9.1 sur Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) le **16 décembre 2026 à 19:10, heure de Paris** (18:10 UTC). Les serveurs ont été coupés pour l'installer et ont rouvert le soir même : Koin a annoncé la mise en ligne du patch à **21:30, heure de Paris** (20:30 UTC).
 
 Les deux nouveaux decks sont ceux de deux nouveaux Boss, **Chaos** et **Bounce** : battez-les pour débloquer leurs cartes. Koin parle de 24 nouvelles cartes. La liste publiée sur Discord le 12 décembre, celle que vous trouvez ci-dessous, en compte 22.
 

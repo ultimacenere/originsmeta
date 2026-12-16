@@ -16,10 +16,10 @@ export const ptText: Record<string, NewsCopy> = {
     description:
       "As notas do patch 0.9.1 de Origins TCG: os decks de Phantom of the Opera e Cinderella, 19 cartas alteradas, cinco locais e uma regra nova.",
     summary:
-      "A Koin Games publicou em 16 de dezembro de 2026 as notas da 0.9.1 de Origins TCG e desligou os servidores para instalá-la. Chegam dois decks, liderados por Phantom of the Opera e Cinderella, que se desbloqueiam vencendo dois novos Bosses; 19 cartas mudam e há cinco locais novos. Uma regra também muda: as habilidades que uma carta perde não voltam mais. O Christmas Clash é jogado com este patch a partir de 17 de dezembro.",
+      "A Koin Games publicou em 16 de dezembro de 2026 as notas da 0.9.1 de Origins TCG e o patch já está no ar. Chegam dois decks, liderados por Phantom of the Opera e Cinderella, que se desbloqueiam vencendo dois novos Bosses; 19 cartas mudam e há cinco locais novos. Uma regra também muda: as habilidades que uma carta perde não voltam mais. O Christmas Clash é jogado com este patch a partir de 17 de dezembro.",
     body: `## A 0.9.1 chegou {#lancamento}
 
-A Koin Games publicou as [notas da 0.9.1 no Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) em **16 de dezembro de 2026, às 18:10 UTC** (15:10 em Brasília). Os servidores foram desligados para instalá-la e, diz o post, "should be back up in a few hours": devem voltar em algumas horas.
+A Koin Games publicou as [notas da 0.9.1 no Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) em **16 de dezembro de 2026, às 18:10 UTC** (15:10 em Brasília). Os servidores foram desligados para instalá-la e voltaram no mesmo dia: a Koin anunciou que o patch estava no ar às **20:30 UTC** (17:30 em Brasília).
 
 Os dois decks novos são de dois novos Bosses, **Chaos** e **Bounce**: vença-os para desbloquear as cartas deles. A Koin fala em 24 cartas novas. A lista publicada no Discord em 12 de dezembro, a que você encontra abaixo, tem 22.
 
