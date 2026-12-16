@@ -62,6 +62,13 @@ export const cardHistory: Record<string, Change[]> = {
       to: { mana: 5, power: 5, health: 5 },
       note: { en: "+2 Power.", it: "+2 Potenza.", es: "+2 de Poder.", fr: "+2 Puissance.", pt: "+2 de Poder.", de: "+2 Kraft.", ru: "+2 к Силе.", "zh-cn": "+2 力量。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 5, power: 5, health: 5 },
+      to: { mana: 5, power: 5, health: 5 },
+      note: { en: "Stats unchanged; Merlin's Prophecy from the Legendary Power costs 1 less.", it: "Statistiche invariate; Merlin's Prophecy del potere leggendario costa 1 in meno.", es: "Estadísticas sin cambios; Merlin's Prophecy del poder legendario cuesta 1 menos.", fr: "Statistiques inchangées ; Merlin's Prophecy du pouvoir légendaire coûte 1 de moins.", pt: "Estatísticas inalteradas; Merlin's Prophecy do poder lendário custa 1 a menos.", de: "Werte unverändert; Merlin's Prophecy aus der Legendären Kraft kostet 1 weniger.", ru: "Характеристики без изменений; Merlin's Prophecy от Легендарной силы стоит на 1 меньше.", "zh-cn": "数值不变；传奇之力给予的Merlin's Prophecy费用减少 1。" },
+    },
   ],
   "merlins-prophecy": [
     {
@@ -114,6 +121,13 @@ export const cardHistory: Record<string, Change[]> = {
       from: { mana: 8, power: 8, health: 8 },
       to: { mana: 8, power: 7, health: 7 },
       note: { en: "-1/-1 again.", it: "Ancora -1/-1.", es: "Otra vez -1/-1.", fr: "Encore -1/-1.", pt: "-1/-1 de novo.", de: "Erneut -1/-1.", ru: "Снова -1/-1.", "zh-cn": "再次 -1/-1。" },
+    },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 8, power: 7, health: 7 },
+      to: { mana: 7, power: 7, health: 7 },
+      note: { en: "Costs 1 less.", it: "Costa 1 in meno.", es: "Cuesta 1 menos.", fr: "Coûte 1 de moins.", pt: "Custa 1 a menos.", de: "Kostet 1 weniger.", ru: "Стоит на 1 меньше.", "zh-cn": "费用减少 1。" },
     },
   ],
   "white-queen": [
@@ -361,6 +375,13 @@ export const cardHistory: Record<string, Change[]> = {
       fix: true,
       note: { en: "The random card it adds to your hand can no longer be Humpty.", it: "La carta casuale che aggiunge alla tua mano non può più essere Humpty.", es: "La carta aleatoria que añade a tu mano ya no puede ser Humpty.", fr: "La carte aléatoire qu'il ajoute à votre main ne peut plus être Humpty.", pt: "A carta aleatória que adiciona à sua mão não pode mais ser Humpty.", de: "Die zufällige Karte, die er deiner Hand hinzufügt, kann nicht mehr Humpty sein.", ru: "Случайной картой, которую она добавляет в вашу руку, больше не может быть Humpty.", "zh-cn": "它加入你手牌的随机牌不会再是 Humpty。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "rework",
+      from: { mana: 3, power: 4, health: 1 },
+      to: { mana: 2, power: 2, health: 1 },
+      note: { en: "Costs 1 less, -2 Power.", it: "Costa 1 in meno, -2 Potenza.", es: "Cuesta 1 menos, -2 de Poder.", fr: "Coûte 1 de moins, -2 Puissance.", pt: "Custa 1 a menos, -2 de Poder.", de: "Kostet 1 weniger, -2 Kraft.", ru: "Стоит на 1 меньше, -2 к Силе.", "zh-cn": "费用减少 1，力量 -2。" },
+    },
   ],
   "old-macdonald": [
     {
@@ -403,6 +424,13 @@ export const cardHistory: Record<string, Change[]> = {
       from: { mana: 2, power: 1, health: 3 },
       to: { mana: 2, power: 1, health: 2 },
       note: { en: "-1 Health.", it: "-1 Salute.", es: "-1 de Salud.", fr: "-1 Santé.", pt: "-1 de Vida.", de: "-1 Leben.", ru: "-1 к Здоровью.", "zh-cn": "生命 -1。" },
+    },
+    {
+      patch: "0.9.1",
+      kind: "rework",
+      from: { mana: 2, power: 1, health: 2 },
+      to: { mana: 2, power: 1, health: 3 },
+      note: { en: "+1 Health; spells can't be reduced below 1 mana.", it: "+1 Salute; le magie non scendono sotto 1 mana.", es: "+1 de Salud; los hechizos no bajan de 1 de maná.", fr: "+1 Santé ; les sorts ne descendent pas sous 1 mana.", pt: "+1 de Vida; os feitiços não ficam abaixo de 1 de mana.", de: "+1 Leben; Zauber sinken nicht unter 1 Mana.", ru: "+1 к Здоровью; заклинания не дешевле 1 маны.", "zh-cn": "生命 +1；法术费用最低为 1 法力。" },
     },
   ],
   basilisk: [
@@ -565,6 +593,13 @@ export const cardHistory: Record<string, Change[]> = {
       to: { mana: 2, power: 2, health: 4 },
       note: { en: "+1 Health.", it: "+1 Salute.", es: "+1 de Salud.", fr: "+1 Santé.", pt: "+1 de Vida.", de: "+1 Leben.", ru: "+1 к Здоровью.", "zh-cn": "+1 生命值。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "nerf",
+      from: { mana: 2, power: 2, health: 4 },
+      to: { mana: 2, power: 2, health: 3 },
+      note: { en: "-1 Health.", it: "-1 Salute.", es: "-1 de Salud.", fr: "-1 Santé.", pt: "-1 de Vida.", de: "-1 Leben.", ru: "-1 к Здоровью.", "zh-cn": "生命 -1。" },
+    },
   ],
   dorothy: [
     {
@@ -581,6 +616,13 @@ export const cardHistory: Record<string, Change[]> = {
       to: { mana: 4, power: 3, health: 3 },
       note: { en: "+2 Power, +2 Health.", it: "+2 Potenza, +2 Salute.", es: "+2 de Poder, +2 de Salud.", fr: "+2 Puissance, +2 Santé.", pt: "+2 de Poder, +2 de Vida.", de: "+2 Kraft, +2 Leben.", ru: "+2 к Силе, +2 к Здоровью.", "zh-cn": "力量 +2，生命值 +2。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 4, power: 3, health: 3 },
+      to: { mana: 4, power: 3, health: 3 },
+      note: { en: "Stats unchanged; Twister Toss from the Legendary Power costs 1 less.", it: "Statistiche invariate; Twister Toss del potere leggendario costa 1 in meno.", es: "Estadísticas sin cambios; Twister Toss del poder legendario cuesta 1 menos.", fr: "Statistiques inchangées ; Twister Toss du pouvoir légendaire coûte 1 de moins.", pt: "Estatísticas inalteradas; Twister Toss do poder lendário custa 1 a menos.", de: "Werte unverändert; Twister Toss aus der Legendären Kraft kostet 1 weniger.", ru: "Характеристики без изменений; Twister Toss от Легендарной силы стоит на 1 меньше.", "zh-cn": "数值不变；传奇之力给予的Twister Toss费用减少 1。" },
+    },
   ],
   "itsy-bitsy-spider": [
     {
@@ -595,6 +637,13 @@ export const cardHistory: Record<string, Change[]> = {
       patch: "demo-0921",
       kind: "rework",
       note: { en: "Gained Defender.", it: "Ha ottenuto Difensore.", es: "Obtiene Defensor.", fr: "Gagne Défenseur.", pt: "Ganhou Defensor.", de: "Hat Verteidiger erhalten.", ru: "Получает Защитника.", "zh-cn": "获得守卫。" },
+    },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 2, power: 2, health: 3 },
+      to: { mana: 2, power: 3, health: 3 },
+      note: { en: "+1 Power.", it: "+1 Potenza.", es: "+1 de Poder.", fr: "+1 Puissance.", pt: "+1 de Poder.", de: "+1 Kraft.", ru: "+1 к Силе.", "zh-cn": "力量 +1。" },
     },
   ],
   "heroic-charge": [
@@ -721,6 +770,13 @@ export const cardHistory: Record<string, Change[]> = {
       to: { mana: 10 },
       note: { en: "Costs 1 more.", it: "Costa 1 in più.", es: "Cuesta 1 más.", fr: "Coûte 1 de plus.", pt: "Custa 1 a mais.", de: "Kostet 1 mehr.", ru: "Стоит на 1 больше.", "zh-cn": "费用增加 1。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "nerf",
+      from: { mana: 10 },
+      to: { mana: 10 },
+      note: { en: "Cost unchanged; deals 9 damage instead of 10.", it: "Costo invariato; infligge 9 danni invece di 10.", es: "Coste sin cambios; inflige 9 de daño en vez de 10.", fr: "Coût inchangé ; inflige 9 dégâts au lieu de 10.", pt: "Custo inalterado; causa 9 de dano em vez de 10.", de: "Kosten unverändert; verursacht 9 statt 10 Schaden.", ru: "Стоимость без изменений; наносит 9 урона вместо 10.", "zh-cn": "费用不变；伤害从 10 点变为 9 点。" },
+    },
   ],
   "papa-bear": [
     {
@@ -760,6 +816,13 @@ export const cardHistory: Record<string, Change[]> = {
       from: { mana: 6, power: 2, health: 2 },
       to: { mana: 5, power: 2, health: 2 },
       note: { en: "Costs 1 less.", it: "Costa 1 in meno.", es: "Cuesta 1 menos.", fr: "Coûte 1 de moins.", pt: "Custa 1 a menos.", de: "Kostet 1 weniger.", ru: "Стоит на 1 меньше.", "zh-cn": "费用减少 1。" },
+    },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 5, power: 2, health: 2 },
+      to: { mana: 5, power: 2, health: 2 },
+      note: { en: "Stats unchanged; gains Rebirth.", it: "Statistiche invariate; ottiene Rinascita.", es: "Estadísticas sin cambios; obtiene Renacer.", fr: "Statistiques inchangées ; gagne Renaissance.", pt: "Estatísticas inalteradas; recebe Renascimento.", de: "Werte unverändert; erhält Wiedergeburt.", ru: "Характеристики без изменений; получает Возрождение.", "zh-cn": "数值不变；获得重生。" },
     },
   ],
   "sorcerers-apprentice": [
@@ -813,6 +876,13 @@ export const cardHistory: Record<string, Change[]> = {
       to: { mana: 2, power: 1, health: 1 },
       note: { en: "-2 Health.", it: "-2 Salute.", es: "-2 de Salud.", fr: "-2 Santé.", pt: "-2 de Vida.", de: "-2 Leben.", ru: "-2 к Здоровью.", "zh-cn": "生命 -2。" },
     },
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 2, power: 1, health: 1 },
+      to: { mana: 2, power: 1, health: 2 },
+      note: { en: "+1 Health.", it: "+1 Salute.", es: "+1 de Salud.", fr: "+1 Santé.", pt: "+1 de Vida.", de: "+1 Leben.", ru: "+1 к Здоровью.", "zh-cn": "生命 +1。" },
+    },
   ],
   // Patch del 23/11/2026 (ea-1123), post Steam "Balance Update... Update": Glinda non aveva ancora modifiche.
   glinda: [
@@ -822,6 +892,88 @@ export const cardHistory: Record<string, Change[]> = {
       from: { mana: 4, power: 2, health: 4 },
       to: { mana: 4, power: 2, health: 3 },
       note: { en: "-1 Health.", it: "-1 Salute.", es: "-1 de Salud.", fr: "-1 Santé.", pt: "-1 de Vida.", de: "-1 Leben.", ru: "-1 к Здоровью.", "zh-cn": "生命 -1。" },
+    },
+  ],
+  // Patch 0.9.1 del 16/12/2026, post Steam "Phantom of the Opera & Cinderella are joining the stage": carte senza modifiche prima.
+  "ali-baba": [
+    {
+      patch: "0.9.1",
+      kind: "nerf",
+      from: { mana: 3, power: 2, health: 3 },
+      to: { mana: 3, power: 2, health: 2 },
+      note: { en: "-1 Health.", it: "-1 Salute.", es: "-1 de Salud.", fr: "-1 Santé.", pt: "-1 de Vida.", de: "-1 Leben.", ru: "-1 к Здоровью.", "zh-cn": "生命 -1。" },
+    },
+  ],
+  hare: [
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 5, power: 4, health: 1 },
+      to: { mana: 4, power: 4, health: 1 },
+      note: { en: "Costs 1 less.", it: "Costa 1 in meno.", es: "Cuesta 1 menos.", fr: "Coûte 1 de moins.", pt: "Custa 1 a menos.", de: "Kostet 1 weniger.", ru: "Стоит на 1 меньше.", "zh-cn": "费用减少 1。" },
+    },
+  ],
+  "jack-in-the-box": [
+    {
+      patch: "0.9.1",
+      kind: "rework",
+      from: { mana: 2, power: 2, health: 1 },
+      to: { mana: 3, power: 3, health: 1 },
+      note: { en: "Costs 1 more, +1 Power.", it: "Costa 1 in più, +1 Potenza.", es: "Cuesta 1 más, +1 de Poder.", fr: "Coûte 1 de plus, +1 Puissance.", pt: "Custa 1 a mais, +1 de Poder.", de: "Kostet 1 mehr, +1 Kraft.", ru: "Стоит на 1 больше, +1 к Силе.", "zh-cn": "费用增加 1，力量 +1。" },
+    },
+  ],
+  "lady-of-the-lake": [
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 2, power: 2, health: 2 },
+      to: { mana: 2, power: 2, health: 3 },
+      note: { en: "+1 Health.", it: "+1 Salute.", es: "+1 de Salud.", fr: "+1 Santé.", pt: "+1 de Vida.", de: "+1 Leben.", ru: "+1 к Здоровью.", "zh-cn": "生命 +1。" },
+    },
+  ],
+  "paul-bunyan": [
+    {
+      patch: "0.9.1",
+      kind: "nerf",
+      from: { mana: 7, power: 10, health: 10 },
+      to: { mana: 8, power: 10, health: 10 },
+      note: { en: "Costs 1 more.", it: "Costa 1 in più.", es: "Cuesta 1 más.", fr: "Coûte 1 de plus.", pt: "Custa 1 a mais.", de: "Kostet 1 mehr.", ru: "Стоит на 1 больше.", "zh-cn": "费用增加 1。" },
+    },
+  ],
+  "phuong-hoang": [
+    {
+      patch: "0.9.1",
+      kind: "rework",
+      from: { mana: 4, power: 2, health: 3 },
+      to: { mana: 3, power: 2, health: 2 },
+      note: { en: "Costs 1 less, -1 Health.", it: "Costa 1 in meno, -1 Salute.", es: "Cuesta 1 menos, -1 de Salud.", fr: "Coûte 1 de moins, -1 Santé.", pt: "Custa 1 a menos, -1 de Vida.", de: "Kostet 1 weniger, -1 Leben.", ru: "Стоит на 1 меньше, -1 к Здоровью.", "zh-cn": "费用减少 1，生命 -1。" },
+    },
+  ],
+  "queen-of-the-night": [
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 3, power: 2, health: 3 },
+      to: { mana: 3, power: 3, health: 3 },
+      note: { en: "+1 Power.", it: "+1 Potenza.", es: "+1 de Poder.", fr: "+1 Puissance.", pt: "+1 de Poder.", de: "+1 Kraft.", ru: "+1 к Силе.", "zh-cn": "力量 +1。" },
+    },
+  ],
+  shahrazad: [
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 2, power: 1, health: 4 },
+      to: { mana: 2, power: 1, health: 5 },
+      note: { en: "+1 Health.", it: "+1 Salute.", es: "+1 de Salud.", fr: "+1 Santé.", pt: "+1 de Vida.", de: "+1 Leben.", ru: "+1 к Здоровью.", "zh-cn": "生命 +1。" },
+    },
+  ],
+  toto: [
+    {
+      patch: "0.9.1",
+      kind: "buff",
+      from: { mana: 1, power: 1, health: 1 },
+      to: { mana: 1, power: 2, health: 1 },
+      note: { en: "+1 Power.", it: "+1 Potenza.", es: "+1 de Poder.", fr: "+1 Puissance.", pt: "+1 de Poder.", de: "+1 Kraft.", ru: "+1 к Силе.", "zh-cn": "力量 +1。" },
     },
   ],
 };

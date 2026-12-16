@@ -133,7 +133,7 @@ export const it: Dictionary = {
     updated: "Aggiornato",
     stats: "Statistiche",
     unknownStats: "statistiche non ancora pubblicate",
-    asOf: "Statistiche all'aggiornamento 0.9 dell'8 dicembre 2026: le 142 carte della collezione del gioco sono state verificate nel gioco quel giorno, sulla versione 0.9 dell'Accesso anticipato, e i bilanciamenti vengono dalle patch notes ufficiali.",
+    asOf: "Statistiche alla patch 0.9.1 del 16 dicembre 2026: 142 carte sono state verificate nella collezione del gioco l'8 dicembre, sulla versione 0.9 dell'Accesso anticipato; le 21 carte nuove e le modifiche della 0.9.1 vengono dalle patch notes ufficiali e non sono ancora verificate nel gioco.",
     alignment: "Allineamento",
     good: "Good",
     evil: "Evil",
@@ -287,7 +287,7 @@ export const it: Dictionary = {
     countRemoved: "rimosse nelle build precedenti",
     legendNote: "Le carte Leggendarie guidano il mazzo: una per mazzo, segnate con la stella. Le saghe sono una classificazione di OriginsMeta per leggenda d'origine; il gioco non le espone.",
     sourceNote:
-      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco l'8 dicembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
+      "Costi, statistiche, rarità, allineamenti e testi delle carte giocabili sono stati verificati nel gioco l'8 dicembre 2026, in inglese, italiano, spagnolo, francese, portoghese, tedesco, russo e cinese semplificato; i bilanciamenti vengono dalle patch notes ufficiali. Le 21 carte arrivate con la patch 0.9.1 del 16 dicembre 2026 e le sue modifiche seguono le note di Koin e non sono ancora verificate nel gioco. Le carte generate e le carte rimosse non sono nella collezione del gioco, quindi non sono state verificate nel gioco; il testo delle carte generate è quello dei file del gioco. Testi delle carte © Koin Games. Saghe, note sulle origini e testi delle carte rimosse nelle lingue diverse dall'inglese sono di OriginsMeta.",
     detailKicker: "Carta",
     collectible: "Carta da collezione",
     changesTitle: "Storico bilanciamenti",
@@ -843,6 +843,7 @@ export const it: Dictionary = {
     notVerified: "Non li abbiamo ancora confrontati uno per uno con il gioco: lo faremo come per le carte, e da quel momento questa riga lo dirà.",
     /* filtro dei luoghi entrati con l'ultima patch */
     fresh: "Nuovi della {patch}",
+    update091: "La patch 0.9.1 del 16 dicembre 2026 aggiunge cinque luoghi: Enchanted Forest, Midnight Belltower, Nottingham Battlements, Royal Rose Garden e Wolf's Doorstep. Da questa patch le abilità perse in Anti-Magic Vault non tornano più, nemmeno se il personaggio torna in mano, nel mazzo o nel cimitero.",
     update09: "L'aggiornamento 0.9 dell'8 dicembre 2026 ha cambiato cinque di questi luoghi: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill e Wonderland hanno il testo nuovo, letto nei file del gioco. Training Dojo è fuori dai pool di classificata e tornei. Nell'elenco ci sono anche i luoghi nuovi e London Bridge (prima Tectonic Decay), con il testo ufficiale del gioco.",
     rarity: "Dalla patch 0.7 del 29 settembre 2026 ogni luogo ha una rarità, comune, rara, molto rara o ultra rara, che decide quanto spesso compare. Le patch notes non dicono quale luogo ha quale rarità.",
     verified: "Confrontati uno per uno nel gioco: {n} luoghi.",

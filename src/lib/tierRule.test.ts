@@ -74,6 +74,8 @@ describe("la prima tier list delle Leggendarie (09/11/2026)", () => {
       "wicked-stepmother": "unranked",
       // entrata con la 0.9, dopo la lettura
       beowulf: "unranked",
+      // entrate con la 0.9.1
+      cinderella: "unranked", "phantom-of-the-opera": "unranked",
     });
     assert.equal(tierList.updated, legendaryEvidence.read);
   });

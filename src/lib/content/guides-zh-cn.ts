@@ -6,13 +6,13 @@ import type { GuideCopy, GuideSlug } from "./guides";
  */
 export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
   "origins-tcg-legendaries": {
-    title: "Origins TCG 的 13 张传说卡：卡牌、数据、补丁与卡组",
-    metaTitle: "Origins TCG 传说卡：全部 13 张及其卡组",
-    excerpt: "Origins TCG 全部 13 张可用传说卡一览：每张卡的费用、力量与生命值、卡牌文本、它们会生成的卡牌、历次平衡补丁的改动，以及在 OriginsMeta 上使用它们的卡组。每张卡都附有卡牌页面和卡组攻略的链接，方便你在构筑前逐一查看和比较。",
+    title: "Origins TCG 的 15 张传说卡：卡牌、数据、补丁与卡组",
+    metaTitle: "Origins TCG 传说卡：全部 15 张及其卡组",
+    excerpt: "Origins TCG 全部 15 张可用传说卡一览：每张卡的费用、力量与生命值、卡牌文本、它们会生成的卡牌、历次平衡补丁的改动，以及在 OriginsMeta 上使用它们的卡组。每张卡都附有卡牌页面和卡组攻略的链接，方便你在构筑前逐一查看和比较。",
     faq: [
       {
         q: "Origins TCG 有多少张传说卡？",
-        a: "可用的有十三张：Beowulf、Dorothy、Dracula、Mulan、Queen of Hearts、Van Helsing、Wicked Stepmother、Dr. Frank、Merlin、King Arthur、Legion of the Dead、Three Not So Little Pigs 和 Robin Hood，全部于 2026年12月8日在游戏中核对过。Dr. Frank 随 2026年11月4日的补丁进入游戏，Beowulf 随 2026年12月8日的 0.9 更新进入游戏。OriginsMeta 数据库里还保留着另外七张已经不在游戏中的传说卡。",
+        a: "可用的有十五张：Cinderella、Beowulf、Dorothy、Dracula、Mulan、Phantom of the Opera、Queen of Hearts、Van Helsing、Wicked Stepmother、Dr. Frank、Merlin、King Arthur、Legion of the Dead、Three Not So Little Pigs 和 Robin Hood。Dr. Frank 随 2026年11月4日的补丁进入游戏，Beowulf 随 2026年12月8日的 0.9 更新进入游戏，Cinderella 和 Phantom of the Opera 随 2026年12月16日的 0.9.1 补丁进入游戏。OriginsMeta 数据库里还保留着另外六张已经不在游戏中的传说卡。",
       },
       {
         q: "一副卡组可以放几张传说卡？",
@@ -30,22 +30,24 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
     body: `
 ## 简而言之 {#jian-er-yan-zhi}
 
-- Origins TCG 自 2026年10月27日起在 Steam 抢先体验中免费游玩，目前共有**十三张可用传说卡**：七张费用为 4 法力，两张为 5，三张为 7，一张为 8。第十二张是 Dr. Frank，随 [2026年11月4日的补丁](/zh-cn/news/balance-patch-1104-cyber-queen)进入游戏，自 [2026年11月17日的补丁](/zh-cn/news/balance-patch-1117-sherwood-forest)起费用为 5。第十三张是 Beowulf，随 2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)到来。
-- 其中十二张是单位，一张是法术，即 Legion of the Dead。六张属于 Good，四张属于 Evil，三张属于 Neutral。
-- 有四张会通过卡牌文本生成其他卡牌：Dracula、Van Helsing、Legion of the Dead 和 Three Not So Little Pigs。
-- 在 11月之前就已在游戏中的十一张里，有七张在 2026年8月至 9月21日之间的平衡补丁中被改动过；Dracula、Van Helsing、Legion of the Dead 和 Robin Hood 没有变化。2026年9月29日的 [0.7 补丁](/zh-cn/news/patch-0-7)没有调整其中任何一张，2026年11月4日的补丁则让 Dorothy 变为 3/3。
+- Origins TCG 自 2026年10月27日起在 Steam 抢先体验中免费游玩，目前共有**十五张可用传说卡**：一张费用为 3 法力，八张为 4，两张为 5，三张为 7，一张为 8。第十二张是 Dr. Frank，随 [2026年11月4日的补丁](/zh-cn/news/balance-patch-1104-cyber-queen)进入游戏，自 [2026年11月17日的补丁](/zh-cn/news/balance-patch-1117-sherwood-forest)起费用为 5。第十三张是 Beowulf，随 2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)到来。最后两张 Cinderella 和 Phantom of the Opera 随 2026年12月16日的 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)到来。
+- 其中十四张是单位，一张是法术，即 Legion of the Dead。七张属于 Good，五张属于 Evil，三张属于 Neutral。
+- 有五张会通过卡牌文本生成其他卡牌：Cinderella、Dracula、Van Helsing、Legion of the Dead 和 Three Not So Little Pigs。
+- 在 11月之前就已在游戏中的十一张里，有七张在 2026年8月至 9月21日之间的平衡补丁中被改动过；Dracula、Van Helsing、Legion of the Dead 和 Robin Hood 没有变化。2026年9月29日的 [0.7 补丁](/zh-cn/news/patch-0-7)没有调整其中任何一张，2026年11月4日的补丁则让 Dorothy 变为 3/3。0.9.1 补丁让 Dr. Frank 获得重生，并让 Dorothy 和 Merlin 的传说之力所给的法术费用减少 1。
 - 截至 2026年9月25日 20:00 CEST 在 OriginsMeta 上发布的 20 副卡组，用到了当时游戏中十一张传说卡里的十张：Three Not So Little Pigs 带领四副，Van Helsing 三副，Wicked Stepmother 一副也没有。有六张传说卡拥有 OriginsMeta 为其某副卡组撰写的攻略。
 
 下面的传说卡按费用排序，费用相同时按字母顺序排列。本攻略介绍每张卡的作用，而不是它有多强：想看强弱，请看我们的 [Origins TCG 强度榜](/zh-cn/tier-list)。它于 2026年11月9日依据 [Analytics 胜率](/zh-cn/analytics)和 Crimson Cup 为传说卡分档，方法见[强度榜文章](/zh-cn/news/origins-tcg-tier-list-legendaries-november-2026)。胜率会随[排位天梯](/zh-cn/guides/origins-tcg-ranked)和每次补丁而变化。
 
-## 13 张传说卡一览 {#yi-lan}
+## 15 张传说卡一览 {#yi-lan}
 
 | 传说卡 | 费用 | 力量/生命值 | 阵营 | 卡组 |
 | --- | --- | --- | --- | --- |
+| [Cinderella](/zh-cn/cards/cinderella) | 3 | 2/2 | Good | 0 |
 | [Beowulf](/zh-cn/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/zh-cn/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/zh-cn/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/zh-cn/cards/mulan) | 4 | 2/4 | Good | 1 |
+| [Phantom of the Opera](/zh-cn/cards/phantom-of-the-opera) | 4 | 1/7 | Evil | 0 |
 | [Queen of Hearts](/zh-cn/cards/queen-of-hearts) | 4 | 3/3 | Evil | 2 |
 | [Van Helsing](/zh-cn/cards/van-helsing) | 4 | 3/4 | Good | 3 |
 | [Wicked Stepmother](/zh-cn/cards/wicked-stepmother) | 4 | 4/6 | Evil | 0 |
@@ -56,7 +58,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 | [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/zh-cn/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-最后一列统计的是，在 2026年9月15日至 9月25日 20:00 CEST 期间于 OriginsMeta 发布的 20 副卡组中，每张传说卡带领了几副；那时 Dr. Frank 和 Beowulf 还没有进入游戏。它衡量的是在本站的人气，而不是强度或胜率；实时统计见[最常用](/zh-cn/tier-list/most-played)。
+最后一列统计的是，在 2026年9月15日至 9月25日 20:00 CEST 期间于 OriginsMeta 发布的 20 副卡组中，每张传说卡带领了几副；那时 Dr. Frank、Beowulf、Cinderella 和 Phantom of the Opera 还没有进入游戏。它衡量的是在本站的人气，而不是强度或胜率；实时统计见[最常用](/zh-cn/tier-list/most-played)。
 
 ## 传说卡在卡组中的作用 {#zai-ka-zu-zhong}
 
@@ -64,7 +66,23 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 - **对手看得到它。** 封闭测试的 0.6.1 补丁（2026年8月14日）加入了在调度（mulligan）阶段预览对手传说卡的功能，见[官方补丁说明](https://store.steampowered.com/news/app/4429430/view/1840944183780414)。
 - **在 Conquest 中它就是卡组的名字。** 在 Crimson Cup 中每位玩家带三副卡组，当你禁用对手的一副卡组时，你只能看到它的传说卡（[Crimson Cup 规则](/zh-cn/news/crimson-cup-format-check-in)）。公告没有说明三张传说卡是否必须不同；在 Big Bob's Playtest Battle 中是必须的。如何组合三副卡组：见我们的 [Conquest 攻略](/zh-cn/guides/origins-tcg-conquest)。
 
-下面引用的卡牌文本都是游戏的官方简体中文文本，于 2026年12月8日从游戏文件中读取。费用和数据于 2026年12月8日逐张核对，之后的改动来自补丁说明。传说出处和每个传说的介绍由 OriginsMeta 撰写。补丁为 [MetaShifting](/zh-cn/metashifting) 中追踪的那些：试玩测试更新 0.6.1、0.6.2 和 0.6.3（2026年8月）、2026年9月21日的试玩版补丁、2026年9月29日没有调整任何传说卡的 0.7 补丁、2026年11月4日的补丁（它让 Dorothy 变为 3/3，并带来了 Dr. Frank）、2026年11月17日的补丁（它让 Dr. Frank 的费用减少 1），以及 2026年12月8日带来 Beowulf 的 0.9 更新；2026年10月27日的 0.8 补丁说明是抢先体验的第一份补丁说明，没有提到卡牌改动。每张传说卡的传说之力以游戏中的显示为准，见各自的卡牌页面。
+下面引用的卡牌文本都是游戏的官方简体中文文本，于 2026年12月8日从游戏文件中读取。费用和数据于 2026年12月8日逐张核对，之后的改动来自补丁说明。传说出处和每个传说的介绍由 OriginsMeta 撰写。补丁为 [MetaShifting](/zh-cn/metashifting) 中追踪的那些：试玩测试更新 0.6.1、0.6.2 和 0.6.3（2026年8月）、2026年9月21日的试玩版补丁、2026年9月29日没有调整任何传说卡的 0.7 补丁、2026年11月4日的补丁（它让 Dorothy 变为 3/3，并带来了 Dr. Frank）、2026年11月17日的补丁（它让 Dr. Frank 的费用减少 1）、2026年12月8日带来 Beowulf 的 0.9 更新，以及 2026年12月16日带来 Cinderella 和 Phantom of the Opera 的 0.9.1 补丁；2026年10月27日的 0.8 补丁说明是抢先体验的第一份补丁说明，没有提到卡牌改动。每张传说卡的传说之力以游戏中的显示为准，见各自的卡牌页面。Cinderella 和 Phantom of the Opera 的文本以及 Dr. Frank 新获得的重生，我们尚未在更新后的游戏中核对。
+
+## Cinderella {#cinderella}
+
+**3 法力 · 2/2 · 单位 · Good** · 出处：童话
+
+> 展示时：将一只 Glass Slipper 加入你的手牌。
+
+> 本局中每有一个角色从场上返回手牌，我就获得 +1⚔️/+1❤️。
+
+- **随 0.9.1 补丁回归。** 她随 2026年12月16日的 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)进入游戏，是两副新卡组之一的传说卡。
+- **传说。** 灰姑娘，坐南瓜马车去舞会、在台阶上丢了一只鞋，出自佩罗（1697）。
+- **她的传说之力。** 在对局开始时把 [Glass Slipper](/zh-cn/cards/glass-slipper) 加入你的手牌：一张 1 法力的法术，将一个友方角色及其正对面的敌方角色返回各自拥有者的手牌。
+- **补丁。** 进入游戏后没有改动。
+- **OriginsMeta 上的卡组，2026年9月25日。** 一副也没有：那时这张卡还不在游戏中。现在有多少卡组使用它，见[最常用](/zh-cn/tier-list/most-played)。
+- **攻略。** 暂无：[把你的攻略发给我们](/zh-cn/guides/submit)。
+- **卡牌页面。** [Cinderella，传说卡：数据与文本](/zh-cn/cards/cinderella)。
 
 ## Beowulf {#beowulf}
 
@@ -72,7 +90,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 
 > 我在承受伤害后存活时，我获得 +2⚔️，并对此处对手的屏障造成 2 点伤害。
 
-- **最新的传说卡。** 他随 2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)进入游戏，同时到来的还有另外十一张卡。
+- **12月起在游戏中。** 他随 2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)进入游戏，同时到来的还有另外十一张卡。
 - **传说。** 古英语史诗中徒手杀死 Grendel 的耶阿特英雄。
 - **他的传说之力。** 在对局开始时把 [Dragon's Breath](/zh-cn/cards/dragons-breath) 加入你的手牌：一张 1 法力的法术，对一个友方角色造成 1 点伤害，然后该角色对其正对面的敌方角色造成等同于其 ⚔️ 的伤害。
 - **补丁。** 进入游戏后没有改动。
@@ -89,7 +107,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 > 本局中友方角色每移动一次，我就获得 +1⚔️/+1❤️。
 
 - **传说。** L. Frank Baum 1900 年的小说中，被龙卷风带到奥兹国的堪萨斯女孩。
-- **补丁。** 2026年9月21日的试玩版补丁：法力 5 → 4（[补丁说明](/zh-cn/news/demo-patch-notes-0921)）；2026年11月4日的补丁：从 1/1 变为 3/3（[补丁说明](/zh-cn/news/balance-patch-1104-cyber-queen)）。
+- **补丁。** 2026年9月21日的试玩版补丁：法力 5 → 4（[补丁说明](/zh-cn/news/demo-patch-notes-0921)）；2026年11月4日的补丁：从 1/1 变为 3/3（[补丁说明](/zh-cn/news/balance-patch-1104-cyber-queen)）；0.9.1 补丁：她的传说之力给出的 [Twister Toss](/zh-cn/cards/twister-toss) 费用减少 1（[补丁说明](/zh-cn/news/patch-notes-1216-phantom-cinderella)）。
 - **OriginsMeta 上的卡组，2026年9月25日。** 两副：[Dorothy Combo](/zh-cn/decks/community/dorothy-combo-7503) 和 [Move/Combo](/zh-cn/decks/community/move-combo-075a)。
 - **攻略。** [Dorothy 卡组攻略：Dorothy Combo](/zh-cn/guides/dorothy-combo-guide)。
 - **卡牌页面。** [Dorothy，传说卡：数据与文本](/zh-cn/cards/dorothy)。
@@ -122,6 +140,22 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 - **OriginsMeta 上的卡组，2026年9月25日。** 一副：[On Reveal Mid Range](/zh-cn/decks/community/on-reveal-mid-range-772e)。
 - **攻略。** [Mulan 卡组攻略：On Reveal Mid Range](/zh-cn/guides/on-reveal-midrange-guide)。
 - **卡牌页面。** [Mulan，传说卡：数据与文本](/zh-cn/cards/mulan)。
+
+## Phantom of the Opera {#phantom-of-the-opera}
+
+**4 法力 · 1/7 · 单位 · Evil** · 出处：哥特恐怖
+
+> 死触
+
+> 我在承受伤害后存活时，向右移动一个格子。
+
+- **随 0.9.1 补丁到来。** 他随 2026年12月16日的 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)进入游戏，是两副新卡组之一的传说卡。
+- **传说。** 加斯东·勒鲁 1910 年的小说中，出没于巴黎歌剧院的毁容天才。
+- **他的传说之力。** 在对局开始时把 [Phantom's Mask](/zh-cn/cards/phantoms-mask) 加入你的手牌：一张 1 法力的法术，将任意一个角色移动到一个随机格子上。
+- **补丁。** 进入游戏后没有改动。
+- **OriginsMeta 上的卡组，2026年9月25日。** 一副也没有：那时这张卡还不在游戏中。现在有多少卡组使用它，见[最常用](/zh-cn/tier-list/most-played)。
+- **攻略。** 暂无：[把你的攻略发给我们](/zh-cn/guides/submit)。
+- **卡牌页面。** [Phantom of the Opera，传说卡：数据与文本](/zh-cn/cards/phantom-of-the-opera)。
 
 ## Queen of Hearts {#queen-of-hearts}
 
@@ -168,12 +202,14 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 
 **5 法力 · 2/2 · 单位 · Evil** · 出处：哥特恐怖
 
+> 重生
+
 > 战斗前，从你的墓地召唤一个随机角色到一个随机格子上。
 
 - **11月起在游戏中。** 他随 [2026年11月4日的补丁](/zh-cn/news/balance-patch-1104-cyber-queen)进入游戏，是第 11 位首领 Cyber Queen 所用 Relentless 卡组中的传说卡，同时到来的还有另外七张卡（[Dr. Frank 的八张新卡](/zh-cn/news/dr-frank-boss-new-cards)）。上面的文本是 2026年12月8日从游戏中读取的官方文本。
 - **传说。** 维克多·弗兰肯斯坦，在玛丽·雪莱 1818 年的小说中拼造出活物的学生。
 - **围绕他的卡牌。** [It's Alive](/zh-cn/cards/its-alive)，一张 3 法力的法术，效果与他相同，但只生效一次；还有两张具有重生（Rebirth）的卡，[Frank's Monster](/zh-cn/cards/franks-monster) 和 [Franken Bride](/zh-cn/cards/franken-bride)。他的传说之力会在对局开始时把 It's Alive! 加入你的手牌。
-- **补丁。** 2026年11月17日的补丁：法力 6 → 5（[补丁说明](/zh-cn/news/balance-patch-1117-sherwood-forest)）。
+- **补丁。** 2026年11月17日的补丁：法力 6 → 5（[补丁说明](/zh-cn/news/balance-patch-1117-sherwood-forest)）；0.9.1 补丁：获得重生（[补丁说明](/zh-cn/news/patch-notes-1216-phantom-cinderella)）。
 - **OriginsMeta 上的卡组，2026年9月25日。** 一副也没有：那时他还不在游戏中。现在有多少卡组使用他，见[最常用](/zh-cn/tier-list/most-played)。
 - **攻略。** 暂无：[把你的攻略发给我们](/zh-cn/guides/submit)。
 - **卡牌页面。** [Dr. Frank，传说卡：数据与文本](/zh-cn/cards/dr-frank)。
@@ -185,7 +221,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 > 重复你每回合打出的第一个法术。
 
 - **传说。** 从蒙茅斯的杰弗里到马洛礼的笔下，促成亚瑟出生并辅佐他登上王位的巫师。
-- **补丁。** 0.6.3 补丁：从 3/5 改为 5/5，+2 力量（[补丁说明](/zh-cn/news/patch-0-6-3)）。
+- **补丁。** 0.6.3 补丁：从 3/5 改为 5/5，+2 力量（[补丁说明](/zh-cn/news/patch-0-6-3)）；0.9.1 补丁：他的传说之力给出的 [Merlin's Prophecy](/zh-cn/cards/merlins-prophecy) 费用减少 1（[补丁说明](/zh-cn/news/patch-notes-1216-phantom-cinderella)）。
 - **OriginsMeta 上的卡组，2026年9月25日。** 一副：Spellcast。
 - **攻略。** 暂无：[把你的攻略发给我们](/zh-cn/guides/submit)。
 - **卡牌页面。** [Merlin，传说卡：数据与文本](/zh-cn/cards/merlin)。
@@ -250,11 +286,11 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 
 ## 已不在游戏中的传说卡 {#bu-zai-you-xi-zhong}
 
-我们的数据库还保留着七张已经不在游戏中的传说卡：[Alice](/zh-cn/cards/alice)、[Cinderella](/zh-cn/cards/cinderella)、[Death](/zh-cn/cards/death)、[Mirror Mirror](/zh-cn/cards/mirror-mirror)、[Red](/zh-cn/cards/red)、[Winnie-the-Pooh](/zh-cn/cards/winnie-the-pooh) 和 [Wizard of Oz](/zh-cn/cards/wizard-of-oz)。它们的页面保留着最后已知的数据，这些数据未在游戏中核实。Dr. Frank 在 2026年11月4日的补丁之前、Beowulf 在 2026年12月8日的 0.9 更新之前，也都在其中。团队在 AMA 中描述过一次包含完整传说卡阵容的正式发布：我们已知的日期都在[路线图](/zh-cn/guides/roadmap-and-dates)中。
+我们的数据库还保留着六张已经不在游戏中的传说卡：[Alice](/zh-cn/cards/alice)、[Death](/zh-cn/cards/death)、[Mirror Mirror](/zh-cn/cards/mirror-mirror)、[Red](/zh-cn/cards/red)、[Winnie-the-Pooh](/zh-cn/cards/winnie-the-pooh) 和 [Wizard of Oz](/zh-cn/cards/wizard-of-oz)。它们的页面保留着最后已知的数据，这些数据未在游戏中核实。Dr. Frank 在 2026年11月4日的补丁之前、Beowulf 在 2026年12月8日的 0.9 更新之前、Cinderella 在 2026年12月16日的 0.9.1 补丁之前，也都在其中。团队在 AMA 中描述过一次包含完整传说卡阵容的正式发布：我们已知的日期都在[路线图](/zh-cn/guides/roadmap-and-dates)中。
 
 ## 数据来源 {#shu-ju-lai-yuan}
 
-- **卡牌：** OriginsMeta [卡牌数据库](/zh-cn/cards)：可用卡牌的费用、数据和文本于 2026年12月8日在游戏中逐张核对，包括本站所有语言的文本。数据为 2026年11月17日补丁的版本。
+- **卡牌：** OriginsMeta [卡牌数据库](/zh-cn/cards)：可用卡牌的费用、数据和文本于 2026年12月8日在游戏中逐张核对，包括本站所有语言的文本。数据为 2026年12月16日 0.9.1 补丁的版本；该补丁的改动和两张新传说卡来自 Koin 的补丁说明，尚未在游戏中核对。
 - **补丁：** Steam 上的官方补丁说明，在 [MetaShifting](/zh-cn/metashifting) 中逐卡整理。
 - **卡组：** 2026年9月15日至 9月25日 20:00 CEST 在 OriginsMeta 发布的 20 副卡组（[所有 Origins TCG 卡组](/zh-cn/decks)）；之后的统计见[最常用](/zh-cn/tier-list/most-played)。
 
@@ -319,7 +355,7 @@ export const zhCnTextA: Partial<Record<GuideSlug, GuideCopy>> = {
 
 - **Origins TCG** 自 2026年10月27日起在 [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/) 抢先体验中免费游玩，排位就在其中。试玩版已经结束，其进度已转移到抢先体验：Koin 的工作室负责人在官方 Discord 上写道，试玩版可以卸载了。
 - **封闭测试**从 8月起就有排位，已于 2026年10月15日关闭。
-- 准备卡组：[卡组构筑器](/zh-cn/deck-builder)和社区发布的[所有 Origins TCG 卡组](/zh-cn/decks)，每副都附有可粘贴到 Origins 中的游戏代码（OTCG2…）。带领这些卡组的 [13 张传说卡](/zh-cn/guides/origins-tcg-legendaries)在我们的攻略中逐一介绍。
+- 准备卡组：[卡组构筑器](/zh-cn/deck-builder)和社区发布的[所有 Origins TCG 卡组](/zh-cn/decks)，每副都附有可粘贴到 Origins 中的游戏代码（OTCG2…）。带领这些卡组的 [15 张传说卡](/zh-cn/guides/origins-tcg-legendaries)在我们的攻略中逐一介绍。
 - 对于用三副卡组以 Conquest 赛制进行的锦标赛，比如 CoachCrono 于 2026年10月25日夺冠的 Crimson Cup：见[如何构筑三副卡组](/zh-cn/guides/origins-tcg-conquest)。
 
 ## OriginsMeta 将如何利用排位 {#originsmeta}
@@ -407,7 +443,7 @@ Koin Games 在 2026年8月28日的 [Big Bob's Playtest Battle](/zh-cn/news/big-b
 4. **“Conquest 检查”**框会显示每一对卡组相差多少张独特卡牌：达到下限及以上为绿色并带 ✓，低于下限为红色并带 ✗。鼠标悬停在数字上会列出共用的卡牌。下限为 8，即 Crimson Cup 的数值，你可以修改它（Big Bob's Playtest Battle 要求 9）。该检查还会提示两副卡组用了同一张传说卡。
 5. 当三副卡组都合法且差异足够大时，框中会显示 **OK ✓**。用“复制游戏代码”复制每副卡组，然后粘贴到 Origins 中。
 
-构筑器会在你的浏览器中随时保存这三副卡组。在 OriginsMeta 上创建的[锦标赛](/zh-cn/tournaments)也可以使用 Conquest，每位玩家 2 到 4 副卡组，下限由组织者选择，每个锦标赛的构筑器都会应用这些规则。可供选择的传说卡全部收录在[我们的 13 张传说卡攻略](/zh-cn/guides/origins-tcg-legendaries)中。
+构筑器会在你的浏览器中随时保存这三副卡组。在 OriginsMeta 上创建的[锦标赛](/zh-cn/tournaments)也可以使用 Conquest，每位玩家 2 到 4 副卡组，下限由组织者选择，每个锦标赛的构筑器都会应用这些规则。可供选择的传说卡全部收录在[我们的 15 张传说卡攻略](/zh-cn/guides/origins-tcg-legendaries)中。
 
 Crimson Cup 是 Steam Next Fest 期间的锦标赛，而排位在几天前的 10月15日刚刚开放：关于新品节的一切都在我们的 [Steam Next Fest 攻略](/zh-cn/guides/steam-next-fest-2026)中，[排位如今如何运作](/zh-cn/guides/origins-tcg-ranked)（自 2026年10月27日起处于抢先体验）则有专门的攻略。
 
@@ -485,7 +521,7 @@ Koin Games 在 Steam 上的公告：[8月25日](https://store.steampowered.com/n
 
 Origins TCG 在**三个地点**上进行，每个地点都带有一条规则，整局对局中都作用于那条战线。这是卡表无法控制的部分：两位玩家可以带着同样的二十五张牌坐下，却打出完全不同的两局，因为一个战场让伤害翻倍，另一个让所有卡牌的费用减一。
 
-OriginsMeta 目前记录了 **66 个地点**。2026年10月28日阅读的 [Steam 官方页面](https://store.steampowered.com/app/4429430/Origins_TCG/)提到“一个超过 100 个地点的轮换池”。包含所有效果的完整列表在[地点页面](/zh-cn/locations)上，可以搜索和筛选；本攻略讲的是如何利用它们。
+OriginsMeta 目前记录了 **71 个地点**。2026年10月28日阅读的 [Steam 官方页面](https://store.steampowered.com/app/4429430/Origins_TCG/)提到“一个超过 100 个地点的轮换池”。包含所有效果的完整列表在[地点页面](/zh-cn/locations)上，可以搜索和筛选；本攻略讲的是如何利用它们。
 
 ## 它们如何出现
 
@@ -532,9 +568,9 @@ OriginsMeta 目前记录了 **66 个地点**。2026年10月28日阅读的 [Steam
 
 ## 我们还想核实的内容
 
-2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)改动的效果在本攻略中已更新；它的 20 个新地点尚未收录在我们的列表中。自 0.9 起，Training Dojo 不在排位和锦标赛的地点池中。
+2026年12月8日的 [0.9 更新](/zh-cn/news/patch-notes-0-9)改动的效果在本攻略中已更新；它的新地点已收录在我们的列表中，2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)新增的五个地点也已收录：Enchanted Forest、Midnight Belltower、Nottingham Battlements、Royal Rose Garden 和 Wolf's Doorstep。自 0.9.1 起，在 Anti-Magic Vault 失去的能力将永久失去。自 0.9 起，Training Dojo 不在排位和锦标赛的地点池中。
 
-这份列表包含目前记录的 66 个地点。我们还没有像 2026年9月22日核对 122 张卡牌那样，在游戏中逐一核对这些地点：核对之后，[地点页面](/zh-cn/locations)会注明，并附上日期和数量。
+这份列表包含目前记录的 71 个地点。我们还没有像 2026年9月22日核对 122 张卡牌那样，在游戏中逐一核对这些地点：核对之后，[地点页面](/zh-cn/locations)会注明，并附上日期和数量。
 `,
   },
   "on-reveal-midrange-guide": {
@@ -578,7 +614,7 @@ OriginsMeta 目前记录了 **66 个地点**。2026年10月28日阅读的 [Steam
 | [Mary](/zh-cn/cards/mary) | 3 | 1/1；揭示时将一只 Little Lamb 加入手牌，死亡时你的 Lamb 永久获得 +3⚔️/+3❤️ |
 | [Black Knight](/zh-cn/cards/black-knight) | 3 | 2/2；揭示时对其对面的敌人造成 2 点伤害 |
 | [Frog Prince](/zh-cn/cards/frog-prince) | 3 | 2/2；揭示时，+3⚔️ 或 +3❤️，任你选择 |
-| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/3；每当它伤害对手的屏障时抽一张牌 |
+| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/2；每当它伤害对手的屏障时抽一张牌 |
 | [White Queen](/zh-cn/cards/white-queen) | 4 | 3/3；揭示时将**任意**角色移回其拥有者的手牌 |
 | [Fairy Godmother](/zh-cn/cards/fairy-godmother) | 5 | 3/3；揭示时给予另一个友方 +3⚔️/+3❤️ |
 | [Mowgli](/zh-cn/cards/mowgli) | 6 | 2/2；揭示时在另一个随机地点召唤 Baloo（6/6） |
@@ -628,7 +664,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 ## 接下来去哪里
 
 - [卡组页面](/zh-cn/decks/community/on-reveal-mid-range-772e)上有卡表及法力曲线和出处图表、作者的笔记、“在卡组构筑器中打开”按钮，以及可粘贴到 Origins 中的游戏代码。
-- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 从一费改为两费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动；每张卡的页面都有自己的平衡历史。
+- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 从一费改为两费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动；每张卡的页面都有自己的平衡历史。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "king-of-value-trade-guide": {
@@ -645,8 +681,8 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
         a: "按曲线打出很稳的 Bagheera 和 Roo，以及用于前几回合的 Musketeer 和 Shield Maiden。对阵快攻卡组时留 Cowardly Lion；对阵控制卡组时留 Ali Baba。",
       },
       {
-        q: "为什么 9月21日补丁之后 Roo 很好用？",
-        a: "2026年9月21日的试玩版补丁把 Roo 从 2/3 改为 2/4（+1 生命值），仍然是两费并保留移动关键词，所以它能在大多数早期交换中存活，而不是亏本交换。",
+        q: "0.9.1 补丁之后 Roo 还好用吗？",
+        a: "好用，但更容易被解掉：2026年12月16日的 0.9.1 补丁把它从 2/4 改回 2/3，也就是 9月21日试玩版补丁之前的数值。它仍然是两费，并保留移动关键词。",
       },
       {
         q: "Spellbook 是必需的吗？",
@@ -669,12 +705,12 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 | [King Arthur](/zh-cn/cards/king-arthur) ★ | 7 | 7/7，具有护盾；揭示时给予你的善良角色护盾 |
 | [Bagheera](/zh-cn/cards/bagheera) | 2 | 1/1；在中间格位揭示时获得 +2⚔️/+2❤️ |
 | [Musketeer](/zh-cn/cards/musketeer) | 2 | 2/1，具有先攻 |
-| [Roo](/zh-cn/cards/roo) | 2 | 2/4，具有移动 |
-| [Shahrazad](/zh-cn/cards/shahrazad) | 2 | 1/4；每当一张牌进入你的手牌时，为你在此处的屏障治疗 1 点伤害 |
+| [Roo](/zh-cn/cards/roo) | 2 | 2/3，具有移动 |
+| [Shahrazad](/zh-cn/cards/shahrazad) | 2 | 1/5；每当一张牌进入你的手牌时，为你在此处的屏障治疗 1 点伤害 |
 | [Shield Maiden](/zh-cn/cards/shield-maiden) | 3 | 3/1，具有护盾 |
 | [Dark Omen](/zh-cn/cards/dark-omen) | 3 | 法术：消灭**任意**角色 |
 | [Cowardly Lion](/zh-cn/cards/cowardly-lion) | 3 | 2/5，具有守卫 |
-| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/3；每当它伤害对手的屏障时抽一张牌 |
+| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/2；每当它伤害对手的屏障时抽一张牌 |
 | [Spellbook](/zh-cn/cards/spellbook) | 4 | 法术：从此以后，每回合手牌中获得一张随机法术，在战斗前弃掉 |
 | [Lancelot](/zh-cn/cards/lancelot) | 4 | 4/4；在其所在地点进入战场的每个善良友方角色获得 +2⚔️/+2❤️ |
 | [Fairy Godmother](/zh-cn/cards/fairy-godmother) | 5 | 3/3；揭示时给予另一个友方 +3⚔️/+3❤️ |
@@ -694,7 +730,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 
 ## 调度
 
-**Bagheera 必留**，而 **Roo** 现在也值得在每手牌中保留：[9月21日的试玩版补丁](/zh-cn/news/demo-patch-notes-0921)把它改为 2/4，所以它能在早期交换中存活。**Musketeer** 和 **Shield Maiden** 让你在第二和第三回合取得领先。对阵快攻卡组时留下 **Cowardly Lion**，它的守卫（Defender）能守住战线；对阵控制卡组时留下 **Ali Baba**，它能把一次没人阻拦的屏障攻击变成手牌。如果预计对局会打得很长，留下 **Spellbook** 也是合理的选择。
+**Bagheera 必留**，而 **Roo** 仍是不错的前期打法，不过 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)把它从 2/4 改回 2/3，它能撑过的早期交换变少了。**Musketeer** 和 **Shield Maiden** 让你在第二和第三回合取得领先。对阵快攻卡组时留下 **Cowardly Lion**，它的守卫（Defender）能守住战线；对阵控制卡组时留下 **Ali Baba**，它能把一次没人阻拦的屏障攻击变成手牌。如果预计对局会打得很长，留下 **Spellbook** 也是合理的选择。
 
 ## 逐回合打法
 
@@ -723,7 +759,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 ## 接下来去哪里
 
 - [卡组页面](/zh-cn/decks/community/king-of-value-trade-fd14)上有完整卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（OTCG2…）。
-- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 提高到两费、Spellbook 提高到四费（Spellbook 加入的法术不能再是 Spellbook）；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。
+- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 提高到两费、Spellbook 提高到四费（Spellbook 加入的法术不能再是 Spellbook）；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "dorothy-combo-guide": {
@@ -764,7 +800,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 | [Dorothy](/zh-cn/cards/dorothy) ★ | 4 | 3/3；每回合都可以移动，本局对局中友方每移动一次获得 +1⚔️/+1❤️ |
 | [Twister Toss](/zh-cn/cards/twister-toss) | 1 | 法术：将一个友方移动到任意格位；如果那里已有另一张卡，两者交换位置 |
 | [Card Soldier](/zh-cn/cards/card-soldier) | 2 | 3/1；移动后，在原来的格位召唤一个自己的复制 |
-| [Roo](/zh-cn/cards/roo) | 2 | 2/4，具有移动 |
+| [Roo](/zh-cn/cards/roo) | 2 | 2/3，具有移动 |
 | [Basilisk](/zh-cn/cards/basilisk) | 2 | 1/2，具有死触 |
 | [Pegasus](/zh-cn/cards/pegasus) | 3 | 2/4；移动后力量翻倍 |
 | [Flying Monkey](/zh-cn/cards/flying-monkey) | 3 | 4/1；揭示时将**任意**其他角色移动到此处的一个随机格位 |
@@ -773,7 +809,7 @@ Mulan 还拥有**连击**（Double Attack），所以她自己的 2/4 身材在�
 | [En Passant](/zh-cn/cards/en-passant) | 3 | 法术：移动一个友方，并对其对面的角色造成等同于其力量的伤害 |
 | [Spellbook](/zh-cn/cards/spellbook) | 4 | 法术：从此以后，每回合手牌中获得一张随机法术，在战斗前弃掉 |
 | [Magic Carpet](/zh-cn/cards/magic-carpet) | 4 | 4/4；揭示时将你的其他友方向左移动一格，或向右移动一格 |
-| [Hare](/zh-cn/cards/hare) | 5 | 4/1，具有先攻和移动 |
+| [Hare](/zh-cn/cards/hare) | 4 | 4/1，具有先攻和移动 |
 
 九个单位和三张法术，几乎每张牌要么会移动，要么奖励移动。
 
@@ -814,7 +850,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 
 - [卡组页面](/zh-cn/decks/community/dorothy-combo-7503)上有完整卡表、图表、作者的笔记、“在卡组构筑器中打开”按钮和游戏代码。
 - 这份卡表背后的增强见 [9月21日补丁说明](/zh-cn/news/demo-patch-notes-0921)；MetaShifting 在[它自己的页面](/zh-cn/metashifting)上追踪每一次改动。
-- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Spellbook 从三费提高到四费，并重做了 Twister Toss；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。表格中对 Twister Toss 的描述来自补丁说明：我们还没有在游戏中读到它的新文本。
+- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Spellbook 从三费提高到四费，并重做了 Twister Toss；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。表格中对 Twister Toss 的描述来自补丁说明：我们还没有在游戏中读到它的新文本。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "trick-or-treat-legion-guide": {
@@ -915,7 +951,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 ## 接下来去哪里
 
 - [卡组页面](/zh-cn/decks/community/the-trick-or-treat-legion-72c4)上有卡表和图表、作者的笔记、“在卡组构筑器中打开”按钮，以及游戏代码（OTCG2…）。
-- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 从一费提高到两费、Mind Palace 从两费提高到三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。
+- 卡牌数据为 [2026年9月29日 0.7 补丁](/zh-cn/news/patch-0-7)的版本，该补丁把 Bagheera 从一费提高到两费、Mind Palace 从两费提高到三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "three-pigs-midrange-guide": {
@@ -962,7 +998,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 | [Big Bad Wolf](/zh-cn/cards/big-bad-wolf) | 3 | 3/3，每次战斗后获得 +1/+1 |
 | [Wicked Witch of the West](/zh-cn/cards/wicked-witch-of-the-west) | 3 | 1/5：在伤害中存活时，将一只 Flying Monkey 加入你的手牌，并向左移动一格 |
 | [En Passant](/zh-cn/cards/en-passant) | 3 | 移动一个友方，并对其对面的角色造成等同于其力量的伤害 |
-| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/3，伤害对手的屏障时抽一张牌 |
+| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/2，伤害对手的屏障时抽一张牌 |
 | [Frog Prince](/zh-cn/cards/frog-prince) | 3 | 揭示时选择 +3 力量或 +3 生命值 |
 | [Impundulu](/zh-cn/cards/impundulu) | 5 | 3/6：每次攻击时将一张 Lightning Strike 加入你的手牌 |
 | [Ellen Trechend](/zh-cn/cards/ellen-trechend) | 8 | 践踏；揭示时其所在地点每有一张敌方卡牌就会成长 |
@@ -997,7 +1033,7 @@ Dorothy 是一个会计数的 3/3：**本局对局中友方每移动一次，+1�
 
 - [卡组页面](/zh-cn/decks/community/3-pigs-mid-range-6311)上有卡表及法力曲线、出处和关键词图表、作者的笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可粘贴到 Origins 中的游戏代码（OTCG2…）。
 - [对局分析、关键互动与 Conquest](/zh-cn/guides/three-pigs-midrange-matchups) 是本攻略的第二部分。
-- 卡牌数据为 2026年9月21日试玩版补丁的版本，于 9月22日在游戏中核对，并加入了 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Bagheera 现在为两费，Mind Palace 为三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。这份卡表中有几张卡在 0.6.2 和 0.6.3 中被改动过，而且自 9月21日起 Frog Prince 不再清除已有的增益：请查看每张卡页面上的平衡历史。
+- 卡牌数据为 2026年9月21日试玩版补丁的版本，于 9月22日在游戏中核对，并加入了 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Bagheera 现在为两费，Mind Palace 为三费；2026年10月27日的 0.8 补丁说明（抢先体验）没有提到卡牌改动。这份卡表中有几张卡在 0.6.2 和 0.6.3 中被改动过，而且自 9月21日起 Frog Prince 不再清除已有的增益：请查看每张卡页面上的平衡历史。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "origins-tcg-explained": {
@@ -1034,7 +1070,7 @@ Origins TCG 是一款由 **Koin Games** 开发的数字集换式卡牌游戏，K
 - **同时行动的回合。** 双方玩家同时行动，所以不用等待。一局对局大约七分钟。
 - **卡牌会攻击。** 与单纯“比战线点数”的游戏不同，单位之间会互相战斗：力量（Power）是你造成的伤害，生命值（Health）是你能承受的伤害。
 - **关键词。** 游戏使用揭示时（On Reveal，卡牌打出时触发）、死亡时（On Death）、先攻（First Strike）、连击（Double Attack）和死触（Deathtouch）等关键词。
-- **一张传说卡带领整副卡组。** 卡组为 25 张牌，每副卡组都围绕一张拥有标志性能力的传说卡构筑：Mulan 会重复你友方的揭示时能力，Queen of Hearts 会重复它们的死亡时能力。目前有十三张可用的传说卡：[全部 13 张传说卡，逐张介绍](/zh-cn/guides/origins-tcg-legendaries)。
+- **一张传说卡带领整副卡组。** 卡组为 25 张牌，每副卡组都围绕一张拥有标志性能力的传说卡构筑：Mulan 会重复你友方的揭示时能力，Queen of Hearts 会重复它们的死亡时能力。目前有十五张可用的传说卡：[全部 15 张传说卡，逐张介绍](/zh-cn/guides/origins-tcg-legendaries)。
 
 ## 游戏模式
 

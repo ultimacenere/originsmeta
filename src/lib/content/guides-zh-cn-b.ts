@@ -98,11 +98,11 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 | [Van Helsing](/zh-cn/cards/van-helsing) ★ | 4 | 传说卡：战斗前，如果你手中没有 Van Helsing's Tools，就将其加入你的手牌 |
 | [Baby Bear](/zh-cn/cards/baby-bear) | 3 | 对伤害你屏障的敌人造成伤害；死亡时将 Papa Bear 加入你的手牌 |
 | [Scarecrow](/zh-cn/cards/scarecrow) | 2 | 揭示时：抽一张牌 |
-| [Shahrazad](/zh-cn/cards/shahrazad) | 2 | 1/4：每当有一张牌进入你的手牌，为你的屏障治疗 1 点伤害 |
-| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/3，对对手的屏障造成伤害时抽一张牌 |
+| [Shahrazad](/zh-cn/cards/shahrazad) | 2 | 1/5：每当有一张牌进入你的手牌，为你的屏障治疗 1 点伤害 |
+| [Ali Baba](/zh-cn/cards/ali-baba) | 3 | 2/2，对对手的屏障造成伤害时抽一张牌 |
 | [Jill](/zh-cn/cards/jill) | 3 | 2/4：每当她受到伤害，为你的屏障治疗 2 点伤害 |
 | [Spellbook](/zh-cn/cards/spellbook) | 4 | 本局剩余时间里，每回合开始时获得一张随机法术 |
-| [Phuong Hoang](/zh-cn/cards/phuong-hoang) | 4 | 重生、移动；每当一个友方角色或屏障被治疗，获得 +1/+1 |
+| [Phuong Hoang](/zh-cn/cards/phuong-hoang) | 3 | 重生、移动；每当一个友方角色或屏障被治疗，获得 +1/+1 |
 | [Jekyll](/zh-cn/cards/jekyll) | 4 | 揭示时治疗 3 点伤害；如果战斗后仍在手牌中，变为 Hyde，一个带践踏的 5/3 |
 | [Searing Light](/zh-cn/cards/searing-light) | 3 | 对一个敌人造成 4 点伤害，并为你在该地点的屏障治疗 4 点伤害 |
 | [Boitata](/zh-cn/cards/boitata) | 5 | 5/5：法术和能力对你的屏障造成的伤害，改为对对手的屏障造成 |
@@ -148,7 +148,7 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 
 - [卡组页面](/zh-cn/decks/community/healing-healsing-9411)有带法力曲线和关键词图表的卡表、作者笔记、通往[卡组构筑器](/zh-cn/deck-builder)的“在卡组构筑器中打开”按钮，以及可以粘贴到 Origins 中的卡组代码（OTCG2……）。
 - [对局、关键互动和需要避免的失误](/zh-cn/guides/healing-healsing-matchups)是本攻略的第二部分。
-- 卡牌数值为 2026年9月21日试玩版补丁的数值，于 9月22日在游戏中核对，并包含 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Spellbook 现在费用为 4，且它加入的法术不会再是 Spellbook；2026年10月27日（抢先体验）的 0.8 补丁说明没有提到任何卡牌改动。这份卡表中的 Scarecrow、Van Helsing's Tools 和其他卡牌在 0.6.2 和 0.6.3 中有过改动，且自 9月21日起 Wooden Stake 也可以选择满生命值的角色为目标：平衡历史见各卡牌页面。
+- 卡牌数值为 2026年9月21日试玩版补丁的数值，于 9月22日在游戏中核对，并包含 2026年9月29日 [0.7 补丁](/zh-cn/news/patch-0-7)的改动：Spellbook 现在费用为 4，且它加入的法术不会再是 Spellbook；2026年10月27日（抢先体验）的 0.8 补丁说明没有提到任何卡牌改动。这份卡表中的 Scarecrow、Van Helsing's Tools 和其他卡牌在 0.6.2 和 0.6.3 中有过改动，且自 9月21日起 Wooden Stake 也可以选择满生命值的角色为目标：平衡历史见各卡牌页面。之后的补丁还改动了其他卡牌：本攻略表格中的数值为 2026年12月16日 [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)的版本。
 `,
   },
   "healing-healsing-matchups": {
@@ -198,7 +198,7 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 
 - **过早打出 Forbidden Knowledge。** 卡组页面的建议是等到对手先揭示的回合，让法术结算时对手的牌都在场上。对着空荡荡的一路清场，就是白白浪费 8 点法力。
 - **让 Tools 留在手里。** 只有当你手中没有 Tools 时，Van Helsing 才会加入它们。每次战斗都用掉，哪怕目标很小。
-- **在治疗之前下 Phuong Hoang。** 一个无从成长的 4 费 2/3 是张弱牌；同一张牌在 Shahrazad 和 Spellbook 就位后，就是你的胜利手段。调度笔记把她和 Shahrazad 一起列为起手不该保留的牌。
+- **在治疗之前下 Phuong Hoang。** 一个无从成长的 3 费 2/2 是张弱牌；同一张牌在 Shahrazad 和 Spellbook 就位后，就是你的胜利手段。调度笔记把她和 Shahrazad 一起列为起手不该保留的牌。
 - **把过牌当成奢侈品。** 卡组页面提醒：“需要 Forbidden Knowledge 的时候却找不到它，会非常痛苦。”Scarecrow、Ali Baba 和 Spellbook 就是你找到它的途径，所以即使场面不需要，也要尽早打出它们。
 
 ## Conquest
@@ -275,6 +275,7 @@ export const zhCnTextB: Partial<Record<GuideSlug, GuideCopy>> = {
 - **2026年11月28–29日。** Harvest Bowl，Koin Games 为抢先体验举办的 11 月锦标赛：周六进行两场各 512 人的双败淘汰资格赛，周日由最强的 128 人进行决赛日，使用一套卡组加 3 张备牌，在 OriginsMeta 上进行。赛程、规则和报名见[我们的 Harvest Bowl 页面](/zh-cn/events/harvest-bowl)。
 - **2026年12月2日。** Season 2 开始：根据 [Koin 的收藏指南](/zh-cn/news/origins-tcg-collecting-guide-season-2)，试玩版和任务奖励将被移除，排位奖励将无法再获得，Van Helsing 轮换出局。Kickstarter 也在同一天结束。
 - **2026年12月8日。** [0.9 更新](/zh-cn/news/patch-notes-0-9)，也是第一次大型更新：12 张新卡（包括传说卡 Beowulf）、20 个新地点、Collector Pass、Prestige 和 Marketplace。Koin 把它从 12月3日推迟，好让每位 Kickstarter 支持者都从第一天开始（[State of Origins](/zh-cn/news/state-of-origins-november-2026)）。从 12 月起，Koin 的锦标赛在其官网上进行，不设人数上限。之后一个赛季持续到 1 月中旬，另一个从 1 月中旬到 2 月。
+- **2026年12月16日。** [0.9.1 补丁](/zh-cn/news/patch-notes-1216-phantom-cinderella)：两套新卡组，分别由 Cinderella 和 Phantom of the Opera 带领，改动 19 张卡牌，新增五个地点。12月17日至20日的 Christmas Clash 使用该补丁。
 - **2027年2月。** 完整的 Myths and Legends 系列，约 218 张卡，同时发放所有 Kickstarter 奖励；标准版进入实体店。
 - **抢先体验结束时。** Myths and Legends Open，面向通过月度锦标赛晋级的玩家。
 - **2027年3月17日前后。** 1.0 版本：Steam 页面写道，Koin 的目标是“大约在 2027年3月17日”结束抢先体验，这个日期可能会变。

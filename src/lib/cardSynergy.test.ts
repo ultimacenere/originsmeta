@@ -257,7 +257,7 @@ describe("carte generate: chi le genera", () => {
     }
     // Una carta creata nuova senza chi la genera va guardata: la sua scheda dirà "nessun testo di carta dice quale carta
     // la genera" e "non si può dire con certezza" se è nella demo.
-    assert.deepEqual(orphans.sort(), ["little-pig", "off-with-your-head", "reflection"]);
+    assert.deepEqual(orphans.sort(), ["little-pig", "off-with-your-head", "phantoms-mask", "reflection"]);
   });
 
   test("le carte da cui passano i mazzi di una carta creata sono quelle della demo che si mettono nel mazzo", () => {

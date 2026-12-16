@@ -128,7 +128,7 @@ export const de: Dictionary = {
     updated: "Aktualisiert",
     stats: "Werte",
     unknownStats: "Werte noch nicht veröffentlicht",
-    asOf: "Werte von Update 0.9 vom 8. Dezember 2026: Die 142 Karten der Sammlung wurden an diesem Tag im Spiel geprüft, auf Version 0.9 des Early Access, und die Balance-Hinweise stammen aus den offiziellen Patchnotes.",
+    asOf: "Werte von Patch 0.9.1 vom 16. Dezember 2026: 142 Karten wurden am 8. Dezember in der Sammlung des Spiels geprüft, auf Version 0.9 des Early Access; die 21 neuen Karten und die Änderungen von 0.9.1 stammen aus den offiziellen Patchnotes und sind noch nicht im Spiel geprüft.",
     alignment: "Gesinnung",
     good: "Good",
     evil: "Evil",
@@ -268,7 +268,7 @@ export const de: Dictionary = {
     countRemoved: "in früheren Builds entfernt",
     legendNote: "Legendäre Karten führen ein Deck an: eine pro Deck, markiert mit dem Stern. Die Sagas sind eine eigene Einteilung von OriginsMeta nach der Ursprungslegende; das Spiel zeigt sie nicht.",
     sourceNote:
-      "Kosten, Werte, Seltenheiten, Gesinnungen und Texte der spielbaren Karten wurden am 8. Dezember 2026 im Spiel geprüft, auf Englisch, Italienisch, Spanisch, Französisch, Portugiesisch, Deutsch, Russisch und vereinfachtem Chinesisch; die Balance-Änderungen stammen aus den offiziellen Patchnotes. Erschaffene und entfernte Karten sind nicht in der Sammlung des Spiels und wurden daher nicht im Spiel geprüft; der Text der erschaffenen Karten ist der aus den Dateien des Spiels. Kartentext © Koin Games. Die Sagas, die Hinweise zum Ursprung und der Text der entfernten Karten in anderen Sprachen als Englisch stammen von OriginsMeta.",
+      "Kosten, Werte, Seltenheiten, Gesinnungen und Texte der spielbaren Karten wurden am 8. Dezember 2026 im Spiel geprüft, auf Englisch, Italienisch, Spanisch, Französisch, Portugiesisch, Deutsch, Russisch und vereinfachtem Chinesisch; die Balance-Änderungen stammen aus den offiziellen Patchnotes. Die 21 Karten aus Patch 0.9.1 vom 16. Dezember 2026 und seine Änderungen folgen Koins Patchnotes und sind noch nicht im Spiel geprüft. Erschaffene und entfernte Karten sind nicht in der Sammlung des Spiels und wurden daher nicht im Spiel geprüft; der Text der erschaffenen Karten ist der aus den Dateien des Spiels. Kartentext © Koin Games. Die Sagas, die Hinweise zum Ursprung und der Text der entfernten Karten in anderen Sprachen als Englisch stammen von OriginsMeta.",
     detailKicker: "Karte",
     collectible: "Sammelkarte",
     changesTitle: "Balance-Historie",
@@ -789,6 +789,7 @@ export const de: Dictionary = {
     notVerified: "Wir haben sie noch nicht einzeln im Spiel geprüft: Das holen wir nach, wie bei den Karten, und diese Zeile wird es sagen. Die deutschen Effekte sind unsere Übersetzung, mit dem Glossar des Spiels.",
     /* filtro dei luoghi entrati con l'ultima patch */
     fresh: "Neu in {patch}",
+    update091: "Patch 0.9.1 vom 16. Dezember 2026 bringt fünf neue Orte: Enchanted Forest, Midnight Belltower, Nottingham Battlements, Royal Rose Garden und Wolf's Doorstep. Ab diesem Patch kommen Fähigkeiten, die in Anti-Magic Vault verloren gehen, nicht mehr zurück, auch wenn der Charakter auf die Hand, ins Deck oder auf den Friedhof geht.",
     update09: "Update 0.9 vom 8. Dezember 2026 hat fünf dieser Orte geändert: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill und Wonderland haben den neuen Text, gelesen in den Dateien des Spiels. Training Dojo gehört nicht mehr zu den Orten in Ranglistenspielen und Turnieren. Auch die neuen Orte und London Bridge (früher Tectonic Decay) stehen in der Liste, mit dem offiziellen Text des Spiels.",
     rarity: "Seit Patch 0.7 vom 29. September 2026 hat jeder Ort eine Seltenheit, gewöhnlich, selten, sehr selten oder ultraselten, die bestimmt, wie oft er auftaucht. Die Patchnotes sagen nicht, welcher Ort welche Seltenheit hat.",
     verified: "Einzeln im Spiel geprüft: {n} Orte.",

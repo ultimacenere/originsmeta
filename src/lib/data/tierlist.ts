@@ -53,6 +53,9 @@ export const legendaryEvidence: { read: string; patch: string; games: number; ro
     { slug: "wicked-stepmother", games: 23, wins: 5, crimson: { banned: 5, seen: 44, finalists: 0 } },
     // nel gioco dalla 0.9 (08/12/2026): alla lettura del 9/11 non c'era, quindi zero partite e nessuna fascia
     { slug: "beowulf", games: 0, wins: 0, crimson: null },
+    // nel gioco dalla 0.9.1 (16/12/2026): come Beowulf, nessuna partita alla lettura e nessuna fascia
+    { slug: "cinderella", games: 0, wins: 0, crimson: null },
+    { slug: "phantom-of-the-opera", games: 0, wins: 0, crimson: null },
   ],
 };
 

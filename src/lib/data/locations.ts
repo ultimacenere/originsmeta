@@ -6,7 +6,8 @@ import type { PatchId } from "./cards";
  *
  * Ogni partita si gioca su tre luoghi, estratti da un mazzo di luoghi che cambia il tabellone: la pagina Steam
  * ufficiale parla di "100+ rotating locations that reshape the board and demand a unique strategy". Quelli registrati
- * finora sono quelli qui sotto: i 44 della demo dopo la patch del 21/09/2026 e, dall'11/12/2026, i 22 della 0.9.
+ * finora sono quelli qui sotto: i 44 della demo dopo la patch del 21/09/2026,
+ * dall'11/12/2026 i 22 della 0.9 e dal 16/12/2026 i 5 della 0.9.1.
  *
  * DA DOVE VENGONO I DATI. Nome ed effetto sono trascritti dal database della community World of Origins
  * (worldoforigins.fun/locations, sezione "Demo v2 2026"), l'eccezione autorizzata da Pierluigi il 15/09/2026 per i
@@ -23,6 +24,12 @@ import type { PatchId } from "./cards";
  * nuovi (Pierluigi: "perché loro hanno tutte le nuove locations e noi no"), `since: "0.9"`, e London Bridge (prima Tectonic
  * Decay), con i testi ufficiali delle otto lingue (`node scripts/game-texts.mjs --luoghi <chiavi>`). I file del gioco ne hanno
  * altri che non si vedono ancora in partita: quelli non si aggiungono. Lo dice la riga `locations.update09` dei dizionari.
+ *
+ * LA 0.9.1 (16/12/2026). Cinque luoghi nuovi dalle patch notes (post Steam), `since: "0.9.1"`. Nei file della 0.9 c'erano già
+ * (LN0276, LN0287, LN0297, LN0318, LN0327) con i testi nelle otto lingue: si usano quelli. Dove il post dice altro vince il
+ * post: "After a character is summoned" per Royal Rose Garden (nei file "When") e l'elenco delle parole chiave di Enchanted
+ * Forest (nei file si chiama "The Enchanted Forest"); lì le altre lingue seguono con le parole del gioco. Da riconfrontare con
+ * i file della 0.9.1. Anti-Magic Vault ha lo stesso testo, ma le abilità tolte ora sono perse per sempre.
  *
  * COME È FATTA UNA VOCE
  * - `slug`: chiave stabile, usata nell'indirizzo della pagina e nelle ancore.
@@ -83,7 +90,7 @@ export type GameLocation = {
 export const locationsVerified: { date: string; count: number } | null = null;
 
 /** Versione del gioco a cui si riferisce questo elenco (etichetta `patchLabel` della patch corrispondente). */
-export const locationsPatch: PatchId = "0.9";
+export const locationsPatch: PatchId = "0.9.1";
 
 export const locations: GameLocation[] = [
   {
@@ -95,6 +102,8 @@ export const locations: GameLocation[] = [
   {
     slug: "anti-magic-vault",
     name: "Anti-Magic Vault",
+    // testo uguale, ma dalla 0.9.1 le abilità perse non tornano più (patch notes, "Ability Removal Is Now Permanent")
+    changed: "0.9.1",
     effect: { en: "Characters here lose all abilities.", it: "I personaggi qui perdono tutte le abilità.", es: "Los personajes de aquí pierden todas sus habilidades.", fr: "Les personnages ici perdent toutes leurs capacités.", pt: "Os personagens aqui perdem todas as habilidades.", de: "Charaktere hier verlieren alle Fähigkeiten.", ru: "Персонажи здесь теряют все способности.", "zh-cn": "此处的角色失去所有能力。" },
     tags: ["ability"],
   },
@@ -246,6 +255,13 @@ export const locations: GameLocation[] = [
     since: "0.9",
   },
   {
+    slug: "enchanted-forest",
+    name: "Enchanted Forest",
+    effect: { en: "After a character is played here, it gains a random keyword (Shield, Rebirth, Trample, Deathtouch, Defender, Snipe, First Strike, Double Attack, or Move).", it: "Dopo che un personaggio viene giocato qui, ottiene una parola chiave a caso (Scudo, Rinascita, Travolgere, Tocco letale, Difensore, Tiro di precisione, Primo colpo, Doppio attacco o Muovere).", es: "Después de que se juega un personaje aquí, obtiene una palabra clave al azar (Escudo, Renacer, Arrollar, Toque mortal, Defensor, Disparo certero, Primer golpe, Ataque doble o Mover).", fr: "Après qu'un personnage est joué ici, il gagne un mot-clé au hasard (Bouclier, Renaissance, Piétinement, Contact mortel, Défenseur, Tir de précision, Première frappe, Double attaque ou Déplacer).", pt: "Depois que um personagem é jogado aqui, ele recebe uma palavra-chave aleatória (Escudo, Renascimento, Atropelar, Toque mortífero, Defensor, Tiro certeiro, Primeiro golpe, Ataque duplo ou Mover).", de: "Nachdem hier ein Charakter gespielt wurde, erhält er ein zufälliges Schlüsselwort (Schild, Wiedergeburt, Überrennen, Todesberührung, Verteidiger, Präzisionsschuss, Erstschlag, Doppelangriff oder Bewegen).", ru: "После того как персонаж сыгран здесь, он получает случайное ключевое слово (Щит, Возрождение, Пробивной удар, Смертельное касание, Защитник, Меткий выстрел, Первый удар, Двойная атака или Перемещение).", "zh-cn": "在角色于此处被打出后，它获得一个随机关键字（护盾、重生、践踏、死触、守护者、狙击、先攻、双重攻击或移动）。" },
+    tags: ["keyword"],
+    since: "0.9.1",
+  },
+  {
     slug: "field-of-mice",
     name: "Field of Mice",
     effect: { en: "After a character enters play here, stun it.", it: "Dopo che un personaggio entra in gioco qui, stordiscilo.", es: "Después de que un personaje entra en juego aquí, atúrdelo.", fr: "Après qu'un personnage entre en jeu ici, étourdissez-le.", pt: "Depois de um personagem entrar em jogo aqui, atordoa-o.", de: "Nachdem ein Charakter hier ins Spiel gekommen ist, betäube ihn.", ru: "После того как персонаж входит в игру здесь, оглушает его.", "zh-cn": "当一个角色在此处进场后，眩晕它。" },
@@ -353,6 +369,13 @@ export const locations: GameLocation[] = [
     tags: ["mana"],
   },
   {
+    slug: "midnight-belltower",
+    name: "Midnight Belltower",
+    effect: { en: "At the start of Round 5, return all characters here to their owners' hands.", it: "All'inizio del turno 5, riporta tutti i personaggi qui nelle mani dei loro proprietari.", es: "Al inicio del turno 5, devuelve todos los personajes de aquí a las manos de sus dueños.", fr: "Au début du tour 5, renvoyez tous les personnages d'ici dans les mains de leurs propriétaires.", pt: "No início da rodada 5, devolve todos os personagens daqui às mãos dos seus donos.", de: "Gib am Anfang von Runde 5 alle Charaktere hier auf die Hände ihrer Besitzer zurück.", ru: "В начале раунда 5 возвращает всех персонажей здесь в руки их владельцев.", "zh-cn": "第 5 回合开始时，将此处所有角色送回各自拥有者的手牌。" },
+    tags: ["cards", "move"],
+    since: "0.9.1",
+  },
+  {
     slug: "mirror-dimension",
     name: "Mirror Dimension",
     effect: { en: "On Reveal abilities happen twice here.", it: "Le abilità Alla Rivelazione avvengono due volte qui.", es: "Las habilidades Al revelar ocurren dos veces aquí.", fr: "Les capacités À la révélation se produisent deux fois ici.", pt: "As habilidades Ao revelar acontecem duas vezes aqui.", de: "Fähigkeiten Beim Aufdecken werden hier zweimal ausgelöst.", ru: "Способности При раскрытии здесь срабатывают дважды.", "zh-cn": "揭示时能力在此处触发两次。" },
@@ -370,6 +393,13 @@ export const locations: GameLocation[] = [
     name: "Nostradamus' Call",
     effect: { en: "At the start of round 6, destroy both players' decks.", it: "All'inizio del round 6, distruggi i mazzi di entrambi i giocatori.", es: "Al comienzo de la ronda 6, destruye los mazos de ambos jugadores.", fr: "Au début de la manche 6, détruisez les decks des deux joueurs.", pt: "No início da rodada 6, destrói os decks dos dois jogadores.", de: "Zu Beginn von Runde 6: Zerstöre die Decks beider Spieler.", ru: "В начале 6-го раунда уничтожает колоды обоих игроков.", "zh-cn": "第 6 回合开始时，消灭双方玩家的卡组。" },
     tags: ["cards", "destroy"],
+  },
+  {
+    slug: "nottingham-battlements",
+    name: "Nottingham Battlements",
+    effect: { en: "The first character you play here gets Snipe 2.", it: "Il primo personaggio che giochi qui ottiene Tiro di precisione 2.", es: "El primer personaje que juegues aquí obtiene Disparo certero 2.", fr: "Le premier personnage que vous jouez ici gagne Tir de précision 2.", pt: "O primeiro personagem que você jogar aqui recebe Tiro certeiro 2.", de: "Der erste Charakter, den du hier spielst, erhält Präzisionsschuss 2.", ru: "Первый персонаж, которого вы играете здесь, получает Меткий выстрел 2.", "zh-cn": "你在此处打出的第一个角色获得狙击 2。" },
+    tags: ["keyword", "barrier"],
+    since: "0.9.1",
   },
   {
     slug: "open-meadow",
@@ -409,6 +439,13 @@ export const locations: GameLocation[] = [
     name: "Reflecting Pool",
     effect: { en: "After you play a character here, copy it in another location.", it: "Dopo che giochi un personaggio qui, copialo in un altro luogo.", es: "Después de jugar un personaje aquí, cópialo en otra ubicación.", fr: "Après que vous avez joué un personnage ici, copiez-le dans un autre lieu.", pt: "Depois de você jogar um personagem aqui, copia-o em outro local.", de: "Nachdem du hier einen Charakter gespielt hast, kopiere ihn an einen anderen Ort.", ru: "После того как вы сыграете здесь персонажа, копирует его в другую локацию.", "zh-cn": "当你在此处打出一个角色后，在另一个地点复制它。" },
     tags: ["summon"],
+  },
+  {
+    slug: "royal-rose-garden",
+    name: "Royal Rose Garden",
+    effect: { en: "After a character is summoned here, it gets +2/+2.", it: "Dopo che un personaggio viene evocato qui, ottiene +2/+2.", es: "Después de que se invoca un personaje aquí, obtiene +2/+2.", fr: "Après qu'un personnage est invoqué ici, il gagne +2/+2.", pt: "Depois que um personagem é invocado aqui, ele recebe +2/+2.", de: "Nachdem hier ein Charakter beschworen wurde, erhält er +2/+2.", ru: "После того как персонаж призван здесь, он получает +2/+2.", "zh-cn": "在角色于此处被召唤后，它获得 +2/+2。" },
+    tags: ["buff", "summon"],
+    since: "0.9.1",
   },
   {
     slug: "sherwood-forest",
@@ -555,6 +592,13 @@ export const locations: GameLocation[] = [
     name: "Windmill Ridge",
     effect: { en: "Characters here have Defender.", it: "I personaggi qui hanno Difensore.", es: "Los personajes de aquí tienen Defensor.", fr: "Les personnages ici ont Défenseur.", pt: "Os personagens aqui têm Defensor.", de: "Charaktere hier haben Verteidiger.", ru: "У персонажей здесь есть Защитник.", "zh-cn": "此处的角色拥有守卫。" },
     tags: ["keyword"],
+  },
+  {
+    slug: "wolfs-doorstep",
+    name: "Wolf's Doorstep",
+    effect: { en: "After combat, deal 1 damage to your barrier here if you didn't play a character here this round.", it: "Dopo il combattimento, infliggi 1 danno alla tua barriera qui se non hai giocato un personaggio qui in questo round.", es: "Después del combate, inflige 1 de daño a tu barrera aquí si no has jugado un personaje aquí esta ronda.", fr: "Après le combat, infligez 1 dégât à votre barrière ici si vous n'avez pas joué de personnage ici cette manche.", pt: "Depois do combate, causa 1 de dano à sua barreira aqui se você não jogou um personagem aqui nesta rodada.", de: "Füge nach dem Kampf deiner Barriere hier 1 Schaden zu, wenn du diese Runde hier keinen Charakter gespielt hast.", ru: "После боя наносит 1 урон вашему барьеру здесь, если в этом раунде вы не сыграли здесь персонажа.", "zh-cn": "战斗后，若本回合你未在此处打出角色，对你在此处的屏障造成 1 点伤害。" },
+    tags: ["damage", "barrier"],
+    since: "0.9.1",
   },
   {
     slug: "wonderland",

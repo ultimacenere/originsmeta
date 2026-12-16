@@ -21,27 +21,25 @@ export type NewsCopy = {
 
 export const frText: Record<string, NewsCopy> = {
   "patch-notes-1216-phantom-cinderella": {
-    title: "Patch d'Origins TCG du 16 décembre : decks Phantom of the Opera et Cinderella, 19 cartes modifiées",
-    metaTitle: "Patch Origins TCG du 16/12 : 22 cartes, 19 changements",
+    title: "Patch 0.9.1 d'Origins TCG : decks Phantom of the Opera et Cinderella, 19 cartes modifiées, cinq nouveaux lieux",
+    metaTitle: "Patch 0.9.1 d'Origins TCG : 2 decks, 19 changements",
     description:
-      "Les notes de patch d'Origins TCG du 16 décembre : les decks Phantom of the Opera et Cinderella, 22 cartes, et des changements pour Roo, Obliterate et Sandman.",
+      "Les notes du patch 0.9.1 d'Origins TCG : decks Phantom of the Opera et Cinderella, 19 cartes modifiées, cinq lieux et une nouvelle règle.",
     summary:
-      "Koin Games a publié les notes du prochain patch d'Origins TCG, prévu pour le mercredi 16 décembre 2026. Deux decks arrivent, menés par Phantom of the Opera et Cinderella, soit 22 cartes en tout, et 19 cartes déjà en jeu changent : Roo, Obliterate et Paul Bunyan s'affaiblissent, Sandman, Dorothy et Merlin se renforcent. C'est avec ce patch que se jouera le Christmas Clash. Article corrigé le 12 décembre avec la nouvelle liste de cartes de Koin.",
-    body: `## Correction du 12 décembre {#correction}
+      "Koin Games a publié le 16 décembre 2026 les notes de la 0.9.1 d'Origins TCG et a coupé les serveurs pour l'installer. Deux decks arrivent, menés par Phantom of the Opera et Cinderella, à débloquer en battant deux nouveaux Boss ; 19 cartes changent et il y a cinq nouveaux lieux. Une règle change aussi : les capacités retirées à une carte sont désormais perdues pour de bon. Le Christmas Clash se joue avec ce patch dès le 17 décembre.",
+    body: `## La 0.9.1 est là {#sortie}
 
-La liste des nouvelles cartes dans la première version des notes était fausse, et cet article aussi. Le **12 décembre à 02:12, heure de Paris** (01:12 UTC), Sylvermyst, de l'équipe de Koin Games, a retiré le message d'apix, puis publié à 03:47 la bonne liste, celle que vous trouvez ci-dessous. Les 19 changements d'équilibrage restent les mêmes : Koin les a republiés comme « for sure correct ». Ce qui change par rapport à la première version :
+Koin Games a publié les [notes de la 0.9.1 sur Steam](https://store.steampowered.com/news/app/4429430/view/1852363463725900) le **16 décembre 2026 à 19:10, heure de Paris** (18:10 UTC). Les serveurs ont été coupés pour l'installer et, dit le post, « should be back up in a few hours » : ils devraient revenir en quelques heures.
 
-- **Phantom of the Opera** a Contact mortel et, quand il survit à des dégâts, se déplace d'une case vers la droite. Il n'attire pas les autres personnages vers lui.
-- **Phantom's Mask** déplace un personnage vers une case aléatoire, au lieu d'en rapprocher deux.
-- **Gargoyle** est 1/4, pas 0/5, et **Sherlock** est 2/2, pas 2/3.
-- **Bass Reeves** n'augmente que le coût des sorts de l'adversaire.
-- **Buffalo Bill** coûte 5 mana et est 4/5, pas 3 mana 3/2, et inflige toujours 1 dégât à la barrière.
-- **Moriarty** compte toute carte qui s'est déplacée, pas seulement les personnages.
-- **[Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff)** rejoint le deck Cinderella : cela fait 22 nouvelles cartes, pas 21.
+Les deux nouveaux decks sont ceux de deux nouveaux Boss, **Chaos** et **Bounce** : battez-les pour débloquer leurs cartes. Koin parle de 24 nouvelles cartes. La liste publiée sur Discord le 12 décembre, celle que vous trouvez ci-dessous, en compte 22.
 
-## Quand il arrive {#quand}
+## Les capacités retirées ne reviennent plus {#capacites-perdues}
 
-apix, de l'équipe de Koin Games, a publié les notes en trois parties sur le Discord officiel d'Origins TCG le **12 décembre 2026 à 00:20, heure de Paris** (23:20 UTC le 11 décembre). « The plan is to drop these on Wednesday Dec 16 », dit le message : le patch est donc prévu pour le **mercredi 16 décembre**, et d'ici là le jeu reste en [0.9](/fr/news/patch-notes-0-9). Les notes de la 0.9 indiquaient le 15 décembre. Le message d'apix n'est plus sur le salon et le message corrigé dit seulement « coming next week », la semaine prochaine : le 16 reste donc la seule date donnée par Koin.
+C'est le changement de règle que Koin signale en premier, surtout à ceux qui jouent le Christmas Clash. **Une carte qui perd toutes ses capacités les a perdues pour de bon**, même si elle retourne en main, dans le deck ou au cimetière.
+
+- Cela vaut pour [Holy Water](/fr/cards/holy-water), de Van Helsing's Tools, et pour le lieu [Anti-Magic Vault](/fr/locations#anti-magic-vault), les deux exemples des notes.
+- Renvoyer un personnage en main ne lui rend plus son texte : à retenir si vous jouez le deck de Cinderella.
+- Parmi les nouvelles cartes, [Prince Charming](/fr/cards/prince-charming) retire lui aussi les capacités.
 
 ## Le deck Phantom of the Opera : 10 cartes {#phantom}
 
@@ -49,11 +47,11 @@ Le premier des deux nouveaux decks repose sur les déplacements, les vôtres et 
 
 | Carte | Mana | ⚔️/❤️ | Texte |
 | --- | --- | --- | --- |
-| Phantom of the Opera | 4 | 1/7 | Contact mortel. Quand je survis à des dégâts, je me déplace d'une case vers la droite. |
-| Phantom's Mask | 1 | sort | Déplacez N'IMPORTE QUEL personnage vers une case aléatoire. |
-| [Gargoyle](/fr/cards/gargoyle) | 2 | 1/4 | Déplacer. Quand un autre personnage entre ici, infligez-lui 1 dégât. |
+| [Phantom of the Opera](/fr/cards/phantom-of-the-opera) | 4 | 1/7 | Contact mortel. Quand je survis à des dégâts, je me déplace d'une case vers la droite. |
+| [Phantom's Mask](/fr/cards/phantoms-mask) | 1 | sort | Déplacez N'IMPORTE QUEL personnage vers une case aléatoire. |
+| [Gargoyle](/fr/cards/gargoyle) | 2 | 1/4 | Déplacer. Quand un autre personnage entre en jeu ici, infligez-lui 1 dégât. |
 | [Balor](/fr/cards/balor) | 4 | 3/6 | Quand un ennemi se déplace, infligez-lui des dégâts égaux à ma ⚔️. |
-| Blue Knight | 5 | 4/4 | Avant le combat, si vous êtes en train de perdre ici, je gagne +2⚔️/+2❤️. |
+| [Blue Knight](/fr/cards/blue-knight) | 5 | 4/4 | Avant le combat, si vous êtes en train de perdre ici, je gagne +2⚔️/+2❤️. |
 | [Moriarty](/fr/cards/moriarty) | 3 | 2/2 | Avant le combat, si N'IMPORTE QUELLE carte s'est déplacée cette manche, je gagne +2⚔️/+2❤️. |
 | [Sherlock](/fr/cards/sherlock) | 4 | 2/2 | À la révélation : Si un ennemi a été joué ici cette manche, piochez 2 cartes. Quand une carte entre dans votre main, je gagne +1⚔️/+1❤️. |
 | [Watson](/fr/cards/watson) | 3 | 3/3 | Après le combat, si aucun ennemi n'a été joué ici cette manche, piochez une carte. |
@@ -66,22 +64,18 @@ Le deuxième deck renvoie des personnages en main et en tire profit. Cinderella 
 
 | Carte | Mana | ⚔️/❤️ | Texte |
 | --- | --- | --- | --- |
-| [Cinderella](/fr/cards/cinderella) | 3 | 2/2 | À la révélation : Ajoutez une Glass Slipper à votre main. J'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu dans une main au cours de cette partie. |
-| [Glass Slipper](/fr/cards/glass-slipper) | 1 | sort | Renvoyez un allié et l'ennemi en face de lui dans les mains de leurs propriétaires respectifs. |
-| [El Charro Negro](/fr/cards/el-charro-negro) | 5 | 5/3 | À la révélation : Vous obtenez +2 mana de façon permanente. À la mort : Vous obtenez -2 mana de façon permanente. |
-| [Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff) | 3 | 4/1 | Les ennemis avec Défenseur ne peuvent pas m'infliger de dégâts. À la révélation : Ajoutez &#66;illy Goat Gruff [6⚔️/2❤️] à votre main. |
+| [Cinderella](/fr/cards/cinderella) | 3 | 2/2 | À la révélation : Ajoutez un Glass Slipper à votre main. J'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu vers une main cette partie. |
+| [Glass Slipper](/fr/cards/glass-slipper) | 1 | sort | Renvoyez un allié et l'ennemi en face de lui dans les mains de leurs propriétaires. |
+| [El Charro Negro](/fr/cards/el-charro-negro) | 5 | 5/3 | À la révélation : Vous gagnez +2 mana de façon permanente. À la mort : Vous gagnez -2 mana de façon permanente. |
+| [Li'l Billy Goat Gruff](/fr/cards/lil-billy-goat-gruff) | 3 | 4/1 | Je ne peux pas subir de dégâts des ennemis avec Défenseur. À la révélation : Ajoutez &#66;illy Goat Gruff [6⚔️/2❤️] à votre main. |
 | [Queen Guinevere](/fr/cards/queen-guinevere) | 5 | 2/3 | À la révélation : Donnez Bouclier à toutes vos barrières. |
 | [Prince Charming](/fr/cards/prince-charming) | 3 | 3/1 | À la révélation : Retirez les capacités de N'IMPORTE QUEL autre personnage. |
-| [Tigger](/fr/cards/tigger) | 3 | 1/3 | Après le combat, je retourne dans votre main et je double ma ⚔️. |
-| [Little Miss Muffet](/fr/cards/little-miss-muffet) | 2 | 1/4 | Quand un allié est renvoyé dans votre main, invoquez une Itsy Bitsy Spider [1⚔️/1❤️] sur sa case. |
+| [Tigger](/fr/cards/tigger) | 3 | 1/3 | Après le combat, je reviens dans votre main et je double ma ⚔️. |
+| [Little Miss Muffet](/fr/cards/little-miss-muffet) | 2 | 1/4 | Quand un allié revient dans votre main, invoquez une Itsy Bitsy Spider [1⚔️/1❤️] sur sa case. |
 | [Barry](/fr/cards/barry) | 3 | 2/3 | Quand N'IMPORTE QUEL autre personnage survit à des dégâts ici, renvoyez-le dans la main de son propriétaire. |
 | [Butch Cassidy](/fr/cards/butch-cassidy) | 3 | 4/4 | Quand vous jouez un allié ici, renvoyez-moi dans votre main. |
-| [Buffalo Bill](/fr/cards/buffalo-bill) | 5 | 4/5 | Tir de précision 1. Quand vous jouez un allié, j'inflige 1 dégât à la barrière ennemie à cet endroit. |
-| [Pied Piper](/fr/cards/pied-piper) | 5 | 2/2 | À la révélation : Invoquez ici un personnage aléatoire du deck de l'adversaire, mais de votre côté. |
-
-## Celles que nous connaissions déjà {#retours}
-
-19 des 22 cartes étaient déjà dans notre [base de données des cartes](/fr/cards), parmi celles qui ne sont pas dans le jeu. Celles que nous n'avions jamais vues sont Phantom of the Opera, Phantom's Mask et Blue Knight. Dans la liste corrigée de Koin, les 19 reviennent avec le même mana, les mêmes statistiques et les mêmes effets que la dernière version que nous avons en archive.
+| [Buffalo Bill](/fr/cards/buffalo-bill) | 5 | 4/5 | Tir de précision 1. Quand vous jouez un allié, j'inflige 1 dégât à la barrière ennemie là-bas. |
+| [Pied Piper](/fr/cards/pied-piper) | 5 | 2/2 | À la révélation : Invoquez ici un personnage aléatoire du deck adverse, mais de votre côté. |
 
 ## Tous les changements d'équilibrage {#changements}
 
@@ -124,39 +118,76 @@ Format : mana · Puissance/Santé.
 - **Légendaires.** Les pouvoirs de Dorothy et de Merlin coûtent 1 mana de moins à utiliser, et Dr. Frank gagne Renaissance, car il était trop fragile pour remplir son rôle.
 - **Sorts et soins.** Queen of the Night passe à 3/3, plutôt que de revenir sur le [changement de Glinda](/fr/news/balance-patch-1123-harvest-bowl). Phuong Hoang coûte 3, pour donner aux decks de soin une réponse à Obliterate.
 - **Hare et Bandersnatch** coûtent 1 de moins, et **Toto** gagne 1 Puissance.
-- **Jack-in-the-Box** passe à 3 mana et 3/1 : un ajustement de la courbe de mana, écrit Koin.
+- **Jack-in-the-Box** passe à 3 mana et 3/1 : un ajustement de la courbe de mana, écrit Koin. Après les doutes des joueurs, Koin ajoute qu'il surveille les données sur ce changement.
+
+## Cinq nouveaux lieux {#lieux}
+
+| Lieu | Effet |
+| --- | --- |
+| [Royal Rose Garden](/fr/locations#royal-rose-garden) | Après qu'un personnage est invoqué ici, il gagne +2⚔️/+2❤️. |
+| [Midnight Belltower](/fr/locations#midnight-belltower) | Au début du tour 5, renvoyez tous les personnages d'ici dans les mains de leurs propriétaires. |
+| [Wolf's Doorstep](/fr/locations#wolfs-doorstep) | Après le combat, infligez 1 dégât à votre barrière ici si vous n'avez pas joué de personnage ici cette manche. |
+| [Enchanted Forest](/fr/locations#enchanted-forest) | Après qu'un personnage est joué ici, il gagne un mot-clé au hasard (Bouclier, Renaissance, Piétinement, Contact mortel, Défenseur, Tir de précision, Première frappe, Double attaque ou Déplacer). |
+| [Nottingham Battlements](/fr/locations#nottingham-battlements) | Le premier personnage que vous jouez ici gagne Tir de précision 2. |
+
+Ils rejoignent les autres sur la [page des lieux](/fr/locations).
 
 ## Le Christmas Clash se joue avec ce patch {#christmas-clash}
 
 La première qualification du Christmas Clash commence le **jeudi 17 décembre à 18:00, heure de Paris** (17:00 UTC), le lendemain du patch. Deux autres suivent le 18 décembre, à 02:00 et à 12:00, et la phase suisse et le top 8 ont lieu les 19 et 20 décembre. Chacun apporte deux decks sans aucune carte en commun, sans ban, et doit gagner avec les deux. Toutes les cartes du jeu sont autorisées, les nouvelles comprises : Koin l'avait déjà écrit dans son post Steam sur le tournoi. L'inscription se fait sur [compete.origins-tcg.com](https://compete.origins-tcg.com/).
 
+## Grading : cinq catégories, mêmes probabilités {#grading}
+
+Les catégories des cartes gradées passent à cinq. Les probabilités de les obtenir ne changent pas, écrit Koin.
+
+- **Error**: 1
+- **Glitched**: 1,5–6,5
+- **Clean**: 7–9,5
+- **Perfect**: 10
+- **Enhanced**: 10 avec l'étiquette noire
+
+Quand vous révélez une carte gradée, le jeu affiche maintenant aussi la probabilité d'obtenir cette carte avec cette note.
+
+## Les autres améliorations {#ameliorations}
+
+- **Boutique.** Les objets à durée limitée affichent un compte à rebours, « Gone forever in » ; dans les dernières 24 heures, les offres payées avec la monnaie du jeu portent un avertissement rouge, « Last chance ».
+- **Marketplace.** Les prix sont dans la devise de votre portefeuille Steam.
+- **Classé.** On peut voir le classement final de la saison précédente, les Grandmasters voient leur rang mondial sur Home et un bouton mène en bas du classement.
+- **Prestige.** Les niveaux, les Curio Chests et les Prestige Point Cards s'expliquent au survol, et le solde de points apparaît dans les récompenses de fin de partie.
+- **Collection et partie.** Vos cartes passent en premier, les boîtiers de grading ne cachent plus les cartes en main ni dans la liste du deck, et la main de l'adversaire s'illumine quand un effet y renvoie une carte.
+- **Honor Crests** en 3D, avec cinq niveaux de rareté, de Common à Mythic.
+- **Performances.** Le jeu utilise moins de mémoire pendant les longues sessions.
+
 ## Sur OriginsMeta {#originsmeta}
 
-- La [base de données des cartes](/fr/cards), le [deck builder](/fr/deck-builder) et [MetaShifting](/fr/metashifting) gardent les valeurs de la 0.9 tant que le patch n'est pas dans le jeu.
-- Les 19 cartes que nous connaissons peuvent déjà s'essayer dans [Theory craft](/fr/theory-craft) : leurs valeurs sont celles de la liste corrigée de Koin.
+- La [base de données des cartes](/fr/cards), le [deck builder](/fr/deck-builder), les [lieux](/fr/locations) et [MetaShifting](/fr/metashifting) sont en 0.9.1. Chaque carte modifiée montre ses valeurs d'avant et d'aujourd'hui.
+- Il nous reste à vérifier dans le jeu les nouvelles cartes et les textes modifiés : d'ici là, leurs fiches le signalent.
 
 ## Ce que nous ne savons pas encore {#a-savoir}
 
-- À quelle heure le patch arrive le 16, et si la date tient : Koin parle d'un plan.
+- Quelles sont les deux cartes qui portent le total à 24 : les notes ne les nomment pas, et nous les ajouterons quand nous pourrons les lire dans le jeu.
 - Si la réduction de Twister Toss et de Merlin's Prophecy ne vaut que pour la copie donnée par le pouvoir légendaire, comme c'est déjà le cas avec King Arthur, ou aussi pour les copies du deck.
-- La rareté et l'alignement de Phantom of the Opera, Phantom's Mask et Blue Knight.
+- Les dates précises des cartes qui manquent : Koin dit seulement qu'elles arrivent d'ici à la fin janvier.
 
-Sources : sur le Discord officiel d'Origins TCG, #game-announcements, les messages de Sylvermyst avec les changements d'équilibrage et la liste corrigée des nouvelles cartes (12 décembre 2026, 01:12 et 02:47 UTC) et le message « Patch notes for the next update » d'apix (11 décembre, 23:20 UTC), retiré depuis ; pour le tournoi, le [post Steam de Koin sur le Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). À la parution de cet article, les notes n'étaient pas encore sur Steam.`,
+Sources : le [post de Koin sur Steam sur la 0.9.1](https://store.steampowered.com/news/app/4429430/view/1852363463725900) (16 décembre 2026, 18:10 UTC) ; sur le Discord officiel d'Origins TCG, #game-announcements, la liste des nouvelles cartes de Sylvermyst (12 décembre, 02:47 UTC) ; pour le tournoi, le [post Steam sur le Christmas Clash](https://store.steampowered.com/news/app/4429430/view/1851095567589368). Cet article est paru le 12 décembre avec la première version des notes ; nous l'avons corrigé le jour même, quand Koin a rectifié sa liste de cartes.
+
+Mise à jour du 16 décembre : le patch a un numéro, 0.9.1, et les notes définitives de Koin sont sur Steam. Nous avons réécrit l'article à partir d'elles, avec les cinq nouveaux lieux, les capacités perdues pour de bon et les catégories du grading.`,
     highlights: [
-      { label: "Corrigé le 12 décembre", text: "Koin a refait la liste des nouvelles cartes : ce qui change", anchor: "correction" },
-      { label: "Quand", text: "mercredi 16 décembre, dans les plans de Koin", anchor: "quand" },
+      { label: "Sorti le 16 décembre", text: "deux nouveaux Boss à battre, Chaos et Bounce", anchor: "sortie" },
+      { label: "Nouvelle règle", text: "les capacités retirées ne reviennent plus", anchor: "capacites-perdues" },
       { label: "Phantom of the Opera", text: "une nouvelle Légendaire et neuf cartes fondées sur les déplacements", anchor: "phantom" },
       { label: "Cinderella", text: "une Légendaire et onze cartes autour des personnages qui reviennent en main", anchor: "cinderella" },
       { label: "19 cartes changent", text: "le tableau complet, avant et après", anchor: "changements" },
-      { label: "Plus faibles", text: "Roo 2/3, Obliterate 9 dégâts, Paul Bunyan 8 mana, Ali Baba 2/2", anchor: "nerfs" },
-      { label: "Plus fortes", text: "Sandman 1/3, Dr. Frank avec Renaissance, pouvoirs moins chers pour Dorothy et Merlin", anchor: "buffs" },
+      { label: "Cinq lieux", text: "Royal Rose Garden, Midnight Belltower et trois autres", anchor: "lieux" },
+      { label: "Grading", text: "cinq catégories, avec les mêmes probabilités", anchor: "grading" },
       { label: "Christmas Clash", text: "joué avec ce patch dès le 17 décembre, nouvelles cartes comprises", anchor: "christmas-clash" },
     ],
     faq: [
-      { q: "Quand sort le prochain patch d'Origins TCG ?", a: "Koin Games prévoit de le publier le mercredi 16 décembre 2026, la veille de la première qualification du Christmas Clash. L'heure n'a pas été annoncée." },
-      { q: "Quelles nouvelles cartes arrivent dans Origins TCG le 16 décembre ?", a: "22 cartes en deux decks. Celui de Phantom of the Opera contient Phantom of the Opera, Phantom's Mask, Gargoyle, Balor, Blue Knight, Moriarty, Sherlock, Watson, Jabberwock et Bass Reeves. Celui de Cinderella contient Cinderella, Glass Slipper, El Charro Negro, Queen Guinevere, Prince Charming, Tigger, Little Miss Muffet, Barry, Butch Cassidy, Buffalo Bill, Pied Piper et Li'l Billy Goat Gruff." },
-      { q: "Quelles cartes d'Origins TCG sont affaiblies le 16 décembre ?", a: "Roo passe de 2/4 à 2/3, Obliterate de 10 à 9 dégâts, Paul Bunyan de 7 à 8 mana et Ali Baba de 2/3 à 2/2. Humpty perd 2 Puissance, mais coûte 2 mana au lieu de 3." },
-      { q: "Peut-on jouer les nouvelles cartes au Christmas Clash ?", a: "Oui. Koin Games autorise toutes les cartes du jeu, y compris celles qui arrivent avec le patch du 16 décembre. Les qualifications ont lieu les 17 et 18 décembre 2026." },
+      { q: "Que contient le patch 0.9.1 d'Origins TCG ?", a: "Deux nouveaux decks, menés par Phantom of the Opera et Cinderella, 19 changements d'équilibrage, cinq lieux, cinq catégories pour les cartes gradées et une nouvelle règle : les capacités retirées à une carte ne reviennent plus. Koin Games a publié les notes le 16 décembre 2026." },
+      { q: "Comment obtenir les cartes de Phantom of the Opera et de Cinderella ?", a: "En battant les deux nouveaux Boss, Chaos et Bounce : chacun débloque son deck. Les cartes listées par Koin Games sont 22 ; le post Steam parle de 24." },
+      { q: "Quelles cartes d'Origins TCG sont affaiblies par la 0.9.1 ?", a: "Roo passe de 2/4 à 2/3, Obliterate de 10 à 9 dégâts, Paul Bunyan de 7 à 8 mana et Ali Baba de 2/3 à 2/2. Humpty perd 2 Puissance mais coûte 2 mana au lieu de 3." },
+      { q: "Les capacités retirées par Holy Water ou Anti-Magic Vault reviennent-elles ?", a: "Non. Depuis le patch 0.9.1, une carte qui perd toutes ses capacités les a perdues pour de bon, même si elle retourne en main, dans le deck ou au cimetière." },
+      { q: "Peut-on jouer les nouvelles cartes au Christmas Clash ?", a: "Oui. Koin Games autorise toutes les cartes du jeu, y compris celles de la 0.9.1. Les qualifications ont lieu les 17 et 18 décembre 2026." },
     ],
   },
   "originsmeta-tracker-2-0": {

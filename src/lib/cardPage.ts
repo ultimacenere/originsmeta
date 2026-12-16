@@ -1147,6 +1147,9 @@ function changeWhat(ch: Change, locale: Locale): string {
     const [what, from, to] = { en: ["its alignment", "from", "to"], it: ["l'allineamento", "da", "a"], es: ["su alineamiento", "de", "a"], fr: ["son alignement", "de", "à"], pt: ["o alinhamento", "de", "para"], de: ["die Gesinnung", "von", "auf"], ru: ["мировоззрение", "с", "на"], "zh-cn": ["阵营", "从", "改为"] }[locale];
     bits.push(locale === "zh-cn" ? `${what}${from} ${alignWord[ch.alignment.from]} ${to} ${alignWord[ch.alignment.to]}` : `${what} ${from} ${alignWord[ch.alignment.from]} ${to} ${alignWord[ch.alignment.to]}`);
   }
+  // Numeri uguali e nota sul potere leggendario (Dorothy e Merlin, 0.9.1 del 16/12/2026): il testo della carta non è cambiato
+  if (!bits.length && /Legendary Power/.test(ch.note?.en ?? ""))
+    return { en: "its Legendary Power", it: "il potere leggendario", es: "su poder legendario", fr: "son pouvoir légendaire", pt: "o poder lendário", de: "die Legendäre Kraft", ru: "Легендарную силу", "zh-cn": "传奇之力" }[locale];
   if (!bits.length) return { en: "its text", it: "il testo", es: "su texto", fr: "son texte", pt: "o texto", de: "den Text", ru: "текст", "zh-cn": "卡牌文本" }[locale];
   if (locale === "zh-cn") return bits.join("，");
   const and = { en: " and ", it: " e ", es: " y ", fr: " et ", pt: " e ", de: " und ", ru: " и ", "zh-cn": "，" }[locale];
@@ -1566,6 +1569,18 @@ export const legendaryPowers: Readonly<Partial<Record<string, Record<Locale, str
     ru: "Начало партии: Добавляет Dragon's Breath в вашу руку.",
     "zh-cn": "对战开始：将一张Dragon's Breath加入你的手牌。",
   },
+  // della 0.9.1 (16/12/2026): poteri annunciati da Koin sul Discord ufficiale (12/12), testo nelle otto lingue dalle tabelle delle
+  // traduzioni della 0.9; da rileggere nel gioco aggiornato
+  cinderella: {
+    en: "Game Start: Add a Glass Slipper to your hand.",
+    it: "Inizio partita: Aggiungi Glass Slipper alla tua mano.",
+    es: "Inicio de partida: Añade Glass Slipper a tu mano.",
+    fr: "Début de partie : Ajoute Glass Slipper à ta main.",
+    pt: "Início de partida: Adiciona Glass Slipper à sua mão.",
+    de: "Spielbeginn: Füge deiner Hand Glass Slipper hinzu.",
+    ru: "Начало партии: Добавляет Glass Slipper в вашу руку.",
+    "zh-cn": "对战开始：将一张Glass Slipper加入你的手牌。",
+  },
   dorothy: {
     en: "Game Start: Add a Twister Toss to your hand.",
     it: "Inizio partita: Aggiungi Twister Toss alla tua mano.",
@@ -1635,6 +1650,17 @@ export const legendaryPowers: Readonly<Partial<Record<string, Record<Locale, str
     de: "Spielbeginn: Füge deiner Hand Reflection hinzu.",
     ru: "Начало партии: Добавляет Reflection в вашу руку.",
     "zh-cn": "对战开始：将一张Reflection加入你的手牌。",
+  },
+  // della 0.9.1, come Cinderella
+  "phantom-of-the-opera": {
+    en: "Game Start: Add Phantom's Mask to your hand.",
+    it: "Inizio partita: Aggiungi Phantom's Mask alla tua mano.",
+    es: "Inicio de partida: Añade Phantom's Mask a tu mano.",
+    fr: "Début de partie : Ajoute Phantom's Mask à ta main.",
+    pt: "Início de partida: Adiciona Phantom's Mask à sua mão.",
+    de: "Spielbeginn: Füge deiner Hand Phantom's Mask hinzu.",
+    ru: "Начало партии: Добавляет Phantom's Mask в вашу руку.",
+    "zh-cn": "对战开始：将Phantom's Mask加入你的手牌。",
   },
   "queen-of-hearts": {
     en: "Game Start: Add Off With Your Head! to your hand.",

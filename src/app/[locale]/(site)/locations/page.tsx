@@ -38,7 +38,7 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
     effect: l.effect[locale],
     effectEn: locale !== "en" && l.effect.en !== l.effect[locale] ? l.effect.en : undefined,
     news: locationNews(l, locale, now),
-    tags: l.since ? [FRESH, ...l.tags] : l.tags,
+    tags: l.since === locationsPatch ? [FRESH, ...l.tags] : l.tags,
     cards: (l.cards ?? []).flatMap((slug) => {
       const card = getCard(slug);
       return card ? [{ slug, name: card.name, href: href(locale, `/cards/${slug}`) }] : [];
@@ -106,6 +106,8 @@ export default async function LocationsPage({ params }: { params: LocaleParams }
           {t.source.replace("{patch}", patchLabel(locationsPatch, locale))}{" "}
           {locationsVerified ? t.verified.replace("{n}", String(locationsVerified.count)) : t.notVerified}
         </p>
+        {/* 0.9.1 del 16/12/2026: cinque luoghi nuovi e Anti-Magic Vault, dove le abilità ora si perdono per sempre */}
+        <p className="mt-3">{t.update091}</p>
         {/* 0.9 dell'08/12/2026: cinque effetti nuovi, Training Dojo fuori dai pool, i luoghi nuovi */}
         <p className="mt-3">{t.update09}</p>
         {/* Patch 0.7 del 29/09/2026: i luoghi hanno una rarità, ma le patch notes non dicono quale; va qui e non fra i fatti (griglia a tre) */}

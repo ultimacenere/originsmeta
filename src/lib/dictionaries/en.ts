@@ -135,7 +135,7 @@ export const en = {
     stats: "Stats",
     unknownStats: "stats not yet published",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "Stats as of update 0.9 of 8 December 2026: the 142 cards of the game's collection were checked in the game that day, on Early Access version 0.9, and balance changes come from the official patch notes.",
+    asOf: "Stats as of patch 0.9.1 of 16 December 2026: 142 cards were checked in the game's collection on 8 December, on Early Access version 0.9; the 21 new cards and the changes of 0.9.1 come from the official patch notes and have not been checked in the game yet.",
     alignment: "Alignment",
     good: "Good",
     evil: "Evil",
@@ -291,7 +291,7 @@ export const en = {
     legendNote: "Legendary cards lead a deck: one per deck, marked with the star. Sagas are OriginsMeta's own grouping by source legend; the game does not expose them.",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "Costs, stats, rarities, alignments and texts of the playable cards were checked in the game on 8 December 2026, in English, Italian, Spanish, French, Portuguese, German, Russian and Simplified Chinese; balance changes come from the official patch notes. Created and removed cards are not in the game's collection, so they have not been checked in the game; the text of created cards is the one in the game's files. Card text © Koin Games. Sagas, origin notes and the text of removed cards in languages other than English are by OriginsMeta.",
+      "Costs, stats, rarities, alignments and texts of the playable cards were checked in the game on 8 December 2026, in English, Italian, Spanish, French, Portuguese, German, Russian and Simplified Chinese; balance changes come from the official patch notes. The 21 cards added by patch 0.9.1 of 16 December 2026 and its changes follow Koin's notes and have not been checked in the game yet. Created and removed cards are not in the game's collection, so they have not been checked in the game; the text of created cards is the one in the game's files. Card text © Koin Games. Sagas, origin notes and the text of removed cards in languages other than English are by OriginsMeta.",
     detailKicker: "Card",
     collectible: "Collectible card",
     changesTitle: "Balance history",
@@ -858,6 +858,7 @@ export const en = {
     notVerified: "We have not checked them one by one in the game yet: we will, as we did for the cards, and this line will say so.",
     /* filtro dei luoghi entrati con l'ultima patch */
     fresh: "New in {patch}",
+    update091: "Patch 0.9.1 of 16 December 2026 adds five locations: Enchanted Forest, Midnight Belltower, Nottingham Battlements, Royal Rose Garden and Wolf's Doorstep. From this patch, abilities lost in Anti-Magic Vault are gone for good, even if the character goes back to a hand, a deck or the graveyard.",
     update09: "Update 0.9 of 8 December 2026 changed five of these locations: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill and Wonderland have the new text, read in the game's files. Training Dojo is out of the ranked and tournament pools. The new locations and London Bridge (formerly Tectonic Decay) are in the list too, with the game's own text.",
     rarity: "Since patch 0.7 of 29 September 2026 every location has a rarity, common, rare, very rare or ultra rare, which decides how often it shows up. The patch notes don't say which location has which rarity.",
     verified: "Checked one by one in the game: {n} locations.",

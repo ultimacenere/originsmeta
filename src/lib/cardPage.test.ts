@@ -287,22 +287,27 @@ describe("deckSentence", () => {
 
 describe("In breve", () => {
   test("Merlin: gioco e patch con il link alla news; senza carte in comune fra due mazzi, niente terza domanda", () => {
-    const items = cardBrief(card("merlin"), facts("merlin", { n: 1, total: 16 }), "en");
+    // Merlin con la sola patch 0.6.3: dalla 0.9.1 (16/12/2026) le sue patch sono due, controllate in fondo
+    const merlin = { ...card("merlin"), history: card("merlin").history.slice(0, 1) };
+    const items = cardBrief(merlin, facts("merlin", { n: 1, total: 16 }), "en");
     assert.deepEqual(
       items.map((i) => i.q),
       ["Is Merlin playable in Origins TCG?", "Has a patch changed Merlin?"],
     );
     // una patch sola: la si dice direttamente, senza "in 1 patch. The latest is…"
     assert.equal(partsText(items[1].a), "Yes: patch 0.6.3 (August 27, 2026) changed its Power from 3 to 5.");
-    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "it")[1].a), "Sì: la patch 0.6.3 del 27 agosto 2026 ha cambiato la Potenza da 3 a 5.");
-    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "es")[1].a), "Sí: el parche 0.6.3 del 27 de agosto de 2026 cambió su Poder de 3 a 5.");
-    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "pt")[1].a), "Sim: o patch 0.6.3 de 27 de agosto de 2026 mudou o Poder de 3 para 5.");
-    assert.equal(cardBrief(card("merlin"), facts("merlin"), "pt")[0].q, "Dá para jogar com Merlin em Origins TCG?");
-    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "de")[1].a), "Ja: Patch 0.6.3 vom 27. August 2026 änderte die Kraft von 3 auf 5.");
-    assert.equal(cardBrief(card("merlin"), facts("merlin"), "de")[0].q, "Ist Merlin in Origins TCG spielbar?");
-    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "ru")[1].a), "Да: патч 0.6.3 от 27 августа 2026 г. изменил Силу с 3 до 5.");
-    assert.equal(cardBrief(card("merlin"), facts("merlin"), "ru")[0].q, "Можно ли играть картой Merlin в Origins TCG?");
+    assert.equal(partsText(cardBrief(merlin, facts("merlin"), "it")[1].a), "Sì: la patch 0.6.3 del 27 agosto 2026 ha cambiato la Potenza da 3 a 5.");
+    assert.equal(partsText(cardBrief(merlin, facts("merlin"), "es")[1].a), "Sí: el parche 0.6.3 del 27 de agosto de 2026 cambió su Poder de 3 a 5.");
+    assert.equal(partsText(cardBrief(merlin, facts("merlin"), "pt")[1].a), "Sim: o patch 0.6.3 de 27 de agosto de 2026 mudou o Poder de 3 para 5.");
+    assert.equal(cardBrief(merlin, facts("merlin"), "pt")[0].q, "Dá para jogar com Merlin em Origins TCG?");
+    assert.equal(partsText(cardBrief(merlin, facts("merlin"), "de")[1].a), "Ja: Patch 0.6.3 vom 27. August 2026 änderte die Kraft von 3 auf 5.");
+    assert.equal(cardBrief(merlin, facts("merlin"), "de")[0].q, "Ist Merlin in Origins TCG spielbar?");
+    assert.equal(partsText(cardBrief(merlin, facts("merlin"), "ru")[1].a), "Да: патч 0.6.3 от 27 августа 2026 г. изменил Силу с 3 до 5.");
+    assert.equal(cardBrief(merlin, facts("merlin"), "ru")[0].q, "Можно ли играть картой Merlin в Origins TCG?");
     assert.ok(items[1].a.some((p) => typeof p !== "string" && "path" in p && p.path === "/news/patch-0-6-3"));
+    // numeri uguali e nota sul potere leggendario: non "il testo"
+    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "en")[1].a), "Yes, in 2 patches. The latest is patch 0.9.1 (December 16, 2026), which changed its Legendary Power.");
+    assert.equal(partsText(cardBrief(card("merlin"), facts("merlin"), "it")[1].a), "Sì, in 2 patch. L'ultima è la patch 0.9.1 del 16 dicembre 2026, che ha cambiato il potere leggendario.");
   });
 
   test("il conto dei mazzi sta nella frase d'attacco e non si ripete: la terza domanda sono le carte più spesso insieme", () => {
@@ -617,8 +622,11 @@ describe("carte entrate nel gioco dopo la verifica (05/11/2026), verificate l'11
   // Le otto di Dr. Frank, nel gioco dalla patch del 04/11/2026 (cards.ts, `enteredGame`): dalla verifica dell'11/11/2026
   // sono lette nel gioco come le altre; `newCards` torna a riempirsi solo con carte entrate con una patch successiva.
   const frank = ["doppelganger", "dr-frank", "franken-bride", "franks-monster", "its-alive", "morgan-le-fay", "necromancer", "red-knight"];
-  test("nessuna carta attende la verifica: le otto di Dr. Frank sono nel gioco e verificate", () => {
-    assert.deepEqual(newCards.map((c) => c.slug), []);
+  // Le ventuno della 0.9.1 (16/12/2026): nel gioco dalle note di Koin, da leggere nel gioco (cardsVerified resta all'08/12)
+  const v091 = ["balor", "barry", "bass-reeves", "blue-knight", "buffalo-bill", "butch-cassidy", "cinderella", "el-charro-negro", "gargoyle", "glass-slipper", "jabberwock", "lil-billy-goat-gruff", "little-miss-muffet", "moriarty", "phantom-of-the-opera", "pied-piper", "prince-charming", "queen-guinevere", "sherlock", "tigger", "watson"];
+  test("attendono la verifica solo le ventuno della 0.9.1: le otto di Dr. Frank sono nel gioco e verificate", () => {
+    assert.deepEqual(newCards.map((c) => c.slug).sort(), v091);
+    for (const slug of v091) assert.equal(checkedInGame(card(slug)), false, slug);
     for (const slug of frank) {
       const c = card(slug);
       assert.equal(c.status, "active", slug);
@@ -635,7 +643,7 @@ describe("carte entrate nel gioco dopo la verifica (05/11/2026), verificate l'11
     for (const slug of frank) assert.equal(asOfLine(card(slug), "en", cardSource), undefined, slug);
     assert.equal(
       partsText(cardBrief(card("merlin"), facts("merlin"), "en")[0].a),
-      "Yes: it is one of the 13 Legendaries in the game and was checked in the game's collection on December 8, 2026, so it can lead a deck in the deck builder.",
+      "Yes: it is one of the 15 Legendaries in the game and was checked in the game's collection on December 8, 2026, so it can lead a deck in the deck builder.",
     );
   });
   test("nel JSON-LD i testi del gioco in tutte le lingue, come le altre carte della collezione", () => {

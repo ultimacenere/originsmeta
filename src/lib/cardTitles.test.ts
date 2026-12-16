@@ -171,7 +171,7 @@ describe("creatorsOf", () => {
   test("se nessun testo la nomina, nessuno: le sole carte create senza chi le crea sono queste", () => {
     // Se il database cambia e questo elenco con lui, va ricontrollato a mano che cosa dicono i testi.
     const orphans = cards.filter((c) => c.type === "token" && !creatorsOf(c, cards).length).map((c) => c.slug);
-    assert.deepEqual(orphans.sort(), ["little-pig", "off-with-your-head", "reflection"]);
+    assert.deepEqual(orphans.sort(), ["little-pig", "off-with-your-head", "phantoms-mask", "reflection"]);
     for (const c of cards) if (c.type !== "token") assert.equal(creatorsOf(c, cards).length, 0, c.slug);
   });
 });
@@ -350,10 +350,11 @@ describe("cardDates", () => {
   test("una guida che cita la carta, più recente delle sue patch, sposta il giorno; mai oltre oggi", () => {
     const merlin = cardsModule.getCard("merlin");
     assert.ok(merlin);
+    // Merlin è nella 0.9.1 del 16/12/2026: la guida di prova deve essere più recente
     // date dopo l'ultimo cambio del modello delle schede carta (PAGE_UPDATED["/cards/[slug]"])
-    const guide = { ...guidesModule.getGuides("en")[0], updated: "2026-11-10", tags: { cards: ["merlin"] } };
-    assert.equal(cardLastmod(merlin, "en", "2026-12-31", [guide]), "2026-11-10");
-    assert.ok(cardLastmod(merlin, "en", "2026-12-31", []) < "2026-11-10");
+    const guide = { ...guidesModule.getGuides("en")[0], updated: "2026-12-20", tags: { cards: ["merlin"] } };
+    assert.equal(cardLastmod(merlin, "en", "2026-12-31", [guide]), "2026-12-20");
+    assert.ok(cardLastmod(merlin, "en", "2026-12-31", []) < "2026-12-20");
     assert.equal(cardLastmod(merlin, "en", "2026-11-01", [guide]), "2026-11-01");
   });
 });

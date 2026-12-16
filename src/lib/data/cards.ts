@@ -45,7 +45,7 @@ export type ChangeKind = "buff" | "nerf" | "rework" | "deck";
  * seconda, del 17/11/2026, neanche: "ea-1117". La terza, del 23/11/2026 (il "Balance Update... Update" prima dell'Harvest
  * Bowl), neppure: "ea-1123".
  */
-export const patchOrder = ["0.6.1", "0.6.2", "0.6.3", "demo-0921", "0.7", "ea-1104", "ea-1117", "ea-1123", "0.9"] as const;
+export const patchOrder = ["0.6.1", "0.6.2", "0.6.3", "demo-0921", "0.7", "ea-1104", "ea-1117", "ea-1123", "0.9", "0.9.1"] as const;
 export type PatchId = (typeof patchOrder)[number];
 export type Alignment = "good" | "evil" | "neutral";
 export type Rarity = "common" | "rare" | "epic" | "legendary";
@@ -189,6 +189,19 @@ export const patches: Record<PatchId, { date: string; at?: string; url: string; 
     title: "Our biggest update ever is here!",
     news: "patch-notes-0-9",
   },
+  // La 0.9.1: post Steam "Phantom of the Opera & Cinderella are joining the stage" del 16/12/2026 alle 18:10:08 UTC (gid letto
+  // con ISteamNews), stesse 19 modifiche delle note corrette del Discord ufficiale (12/12), due mazzi nuovi da sbloccare contro i
+  // boss Chaos e Bounce (`enteredGame` qui sotto), cinque luoghi (locations.ts) e la rimozione delle abilità che diventa
+  // permanente (regola di gioco, solo nella news). `at` PROVVISORIO: è l'ora del post, con i server già giù per installarla
+  // ("should be back up in a few hours"); va messa l'ora vera della riapertura. Non si toglie: senza `at` le partite e i mazzi
+  // del 16/12 di prima dell'aggiornamento finirebbero nella 0.9.1.
+  "0.9.1": {
+    date: "2026-12-16",
+    at: "2026-12-16T18:10:08Z",
+    url: "https://store.steampowered.com/news/app/4429430/view/1852363463725900",
+    title: "Phantom of the Opera & Cinderella are joining the stage",
+    news: "patch-notes-1216-phantom-cinderella",
+  },
 };
 
 /** Nome della patch da mostrare: l'etichetta quando c'è (patch senza numero), altrimenti il numero di versione. */
@@ -251,6 +264,12 @@ export const cardsVerified = { date: "2026-12-08", count: 142 };
  * Le dodici della 0.9 (08/12/2026, "12 new cards" nelle patch notes, che non ne danno i nomi) sono quelle passate da "Hidden"
  * ad "Active" nei file del gioco della build 27229551. Beowulf è la tredicesima Leggendaria. Le altre "Hidden" restano fuori.
  *
+ * Le ventuno della 0.9.1 (16/12/2026) sono quelle dell'elenco di Koin del 12/12 (Discord ufficiale, #game-announcements), con
+ * Phantom of the Opera e Cinderella quattordicesima e quindicesima Leggendaria. L'elenco ne conta 22 perché c'è anche Phantom's
+ * Mask, che nei file del gioco è una carta creata dal potere di Phantom of the Opera (`IsCollectible` falso, nessuna rarità, come
+ * Reflection di Mulan): è fra i token di woo-cards.json. Il post Steam dice "24 new cards" senza elencarle: le mancanti si
+ * aggiungono solo quando si leggono nella build nuova. Dati e testi dai file della 0.9, dove erano "Hidden": da riconfrontare.
+ *
  * Diversamente dalle statistiche delle patch (`isAfterImport` qui sotto), lo stato non torna ai dati importati dopo un
  * import nuovo: che una carta sia nel gioco lo dice la patch, non l'import. Se un giorno una di queste carte esce di
  * nuovo dal gioco, si toglie da qui. Il campo `since` della carta ne tiene la patch: finché la verifica nella collezione
@@ -277,6 +296,27 @@ export const enteredGame: Readonly<Partial<Record<string, PatchId>>> = {
   "magic-lamp": "0.9",
   sinbad: "0.9",
   slime: "0.9",
+  balor: "0.9.1",
+  barry: "0.9.1",
+  "bass-reeves": "0.9.1",
+  "blue-knight": "0.9.1",
+  "buffalo-bill": "0.9.1",
+  "butch-cassidy": "0.9.1",
+  cinderella: "0.9.1",
+  "el-charro-negro": "0.9.1",
+  gargoyle: "0.9.1",
+  "glass-slipper": "0.9.1",
+  jabberwock: "0.9.1",
+  "lil-billy-goat-gruff": "0.9.1",
+  "little-miss-muffet": "0.9.1",
+  moriarty: "0.9.1",
+  "phantom-of-the-opera": "0.9.1",
+  "pied-piper": "0.9.1",
+  "prince-charming": "0.9.1",
+  "queen-guinevere": "0.9.1",
+  sherlock: "0.9.1",
+  tigger: "0.9.1",
+  watson: "0.9.1",
 };
 
 export type Stats = { mana?: number; power?: number; health?: number };

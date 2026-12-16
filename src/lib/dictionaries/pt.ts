@@ -137,7 +137,7 @@ export const pt: Dictionary = {
     stats: "Stats",
     unknownStats: "stats ainda não publicadas",
     /* Dal 25/09/2026 (decisione di Pierluigi) le righe sui dati dicono solo che cosa è verificato nel gioco e che cosa viene dalle patch notes: nessuna fonte nominata */
-    asOf: "Stats da atualização 0.9 de 8 de dezembro de 2026: as 142 cartas da coleção do jogo foram verificadas no jogo nesse dia, na versão 0.9 do Acesso Antecipado, e as notas de balanceamento vêm das notas oficiais dos patches.",
+    asOf: "Stats do patch 0.9.1 de 16 de dezembro de 2026: 142 cartas foram verificadas na coleção do jogo em 8 de dezembro, na versão 0.9 do Acesso Antecipado; as 21 cartas novas e as mudanças da 0.9.1 vêm das notas oficiais do patch e ainda não foram verificadas no jogo.",
     alignment: "Alinhamento",
     good: "Good",
     evil: "Evil",
@@ -293,7 +293,7 @@ export const pt: Dictionary = {
     legendNote: "As cartas Lendárias lideram um deck: uma por deck, marcadas com a estrela. As sagas são um agrupamento do OriginsMeta pela lenda de origem; o jogo não as mostra.",
     /* riga dei dati in fondo a /cards e a ogni scheda carta (25/09/2026: al posto della fonte nominata e linkata) */
     sourceNote:
-      "Custos, stats, raridades, alinhamentos e textos das cartas jogáveis foram verificados no jogo em 8 de dezembro de 2026, em inglês, italiano, espanhol, francês, português, alemão, russo e chinês simplificado; as mudanças de balanceamento vêm das notas oficiais dos patches. As cartas criadas e removidas não estão na coleção do jogo, então não foram verificadas no jogo; o texto das cartas criadas é o dos arquivos do jogo. Texto das cartas © Koin Games. As sagas, as notas de origem e o texto das cartas removidas nos idiomas além do inglês são do OriginsMeta.",
+      "Custos, stats, raridades, alinhamentos e textos das cartas jogáveis foram verificados no jogo em 8 de dezembro de 2026, em inglês, italiano, espanhol, francês, português, alemão, russo e chinês simplificado; as mudanças de balanceamento vêm das notas oficiais dos patches. As 21 cartas que o patch 0.9.1 de 16 de dezembro de 2026 adicionou e as mudanças dele seguem as notas da Koin e ainda não foram verificadas no jogo. As cartas criadas e removidas não estão na coleção do jogo, então não foram verificadas no jogo; o texto das cartas criadas é o dos arquivos do jogo. Texto das cartas © Koin Games. As sagas, as notas de origem e o texto das cartas removidas nos idiomas além do inglês são do OriginsMeta.",
     detailKicker: "Carta",
     collectible: "Carta colecionável",
     changesTitle: "Histórico de balanceamento",
@@ -852,6 +852,7 @@ export const pt: Dictionary = {
     notVerified: "Ainda não os verificamos um por um no jogo: vamos fazer isso, como fizemos com as cartas, e esta linha vai dizer.",
     /* filtro dei luoghi entrati con l'ultima patch */
     fresh: "Novos da {patch}",
+    update091: "O patch 0.9.1 de 16 de dezembro de 2026 adiciona cinco locais: Enchanted Forest, Midnight Belltower, Nottingham Battlements, Royal Rose Garden e Wolf's Doorstep. A partir deste patch, as habilidades perdidas em Anti-Magic Vault não voltam mais, mesmo que o personagem volte para a mão, o deck ou o cemitério.",
     update09: "A atualização 0.9 de 8 de dezembro de 2026 mudou cinco destes locais: Giant's Beacon, Gold Spinning Wheel, The Gallows, The Hill e Wonderland têm o texto novo, lido nos arquivos do jogo. Training Dojo está fora dos locais da ranqueada e dos torneios. A lista também traz os locais novos e London Bridge (antes Tectonic Decay), com o texto oficial do jogo.",
     rarity: "Desde o patch 0.7 de 29 de setembro de 2026, cada local tem uma raridade, comum, rara, muito rara ou ultrarrara, que decide com que frequência ele aparece. As notas do patch não dizem qual local tem qual raridade.",
     verified: "Verificados um por um no jogo: {n} locais.",

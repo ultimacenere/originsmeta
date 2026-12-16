@@ -202,7 +202,9 @@ describe("carte entrate nel gioco con una patch (05/11/2026)", () => {
   const frank = ["its-alive", "franks-monster", "franken-bride", "morgan-le-fay", "doppelganger", "necromancer", "red-knight"];
   // Le dodici della 0.9 (08/12/2026), con Beowulf
   const v09 = ["baba-yaga", "bell-witch", "beowulf", "burning-oil", "count-orlok", "dragons-breath", "eeyore", "eeyores-tail", "grendel", "magic-lamp", "sinbad", "slime"];
-  const since = new Map([...["dr-frank", ...frank].map((s) => [s, "ea-1104"] as const), ...v09.map((s) => [s, "0.9"] as const)]);
+  // Le ventuno della 0.9.1 (16/12/2026), con Cinderella e Phantom of the Opera
+  const v091 = ["balor", "barry", "bass-reeves", "blue-knight", "buffalo-bill", "butch-cassidy", "cinderella", "el-charro-negro", "gargoyle", "glass-slipper", "jabberwock", "lil-billy-goat-gruff", "little-miss-muffet", "moriarty", "phantom-of-the-opera", "pied-piper", "prince-charming", "queen-guinevere", "sherlock", "tigger", "watson"];
+  const since = new Map([...["dr-frank", ...frank].map((s) => [s, "ea-1104"] as const), ...v09.map((s) => [s, "0.9"] as const), ...v091.map((s) => [s, "0.9.1"] as const)]);
   test("sono carte del gioco, con la chiave del gioco, e non più del Theory craft", () => {
     assert.deepEqual(Object.keys(C.enteredGame).sort(), [...since.keys()].sort());
     for (const [slug, patch] of since) {
@@ -213,8 +215,8 @@ describe("carte entrate nel gioco con una patch (05/11/2026)", () => {
       assert.ok(activeCards.includes(c), slug);
       assert.ok(c.key, slug);
     }
-    for (const slug of ["dr-frank", "beowulf"]) assert.ok(activeCards.some((c) => c.slug === slug && c.legendary), slug);
-    assert.equal(T.theoryCards.length, 66);
+    for (const slug of ["dr-frank", "beowulf", "cinderella", "phantom-of-the-opera"]) assert.ok(activeCards.some((c) => c.slug === slug && c.legendary), slug);
+    assert.equal(T.theoryCards.length, 47);
   });
   test("un mazzo theory craft con le carte di Dr. Frank e carte del gioco diventa un mazzo del gioco, con il suo codice", async () => {
     const rest = active.filter((c) => c.key && !frank.includes(c.slug)).slice(0, 5).map((c) => c.slug);

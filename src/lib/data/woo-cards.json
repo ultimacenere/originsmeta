@@ -587,6 +587,24 @@
       "ability": "Choose an ally. It deals damage equal to its ⚔️ to ALL enemies there."
     },
     {
+      "id": "blue_knight",
+      "slug": "blue-knight",
+      "key": "C00347_MB",
+      "name": "Blue Knight",
+      "type": "unit",
+      "legendary": false,
+      "status": "removed",
+      "mana": 5,
+      "power": 4,
+      "health": 4,
+      "alignment": "neutral",
+      "rarity": "rare",
+      "keywords": [
+        "Self Buff"
+      ],
+      "ability": "Before combat, if you are losing here, I get +2⚔️/+2❤️."
+    },
+    {
       "id": "boitata",
       "slug": "boitata",
       "key": "C00180_MB",
@@ -624,6 +642,42 @@
         "Destroy"
       ],
       "ability": "On Reveal: Destroy the ally here with the lowest ⚔️, even if it's me."
+    },
+    {
+      "id": "phantom_of_the_opera",
+      "slug": "phantom-of-the-opera",
+      "key": "C00326_MC",
+      "name": "Phantom of the Opera",
+      "type": "unit",
+      "legendary": true,
+      "status": "removed",
+      "mana": 4,
+      "power": 1,
+      "health": 7,
+      "alignment": "evil",
+      "rarity": "legendary",
+      "keywords": [
+        "Deathtouch",
+        "Move"
+      ],
+      "ability": "Deathtouch\nWhen I survive damage, I move one space to the right."
+    },
+    {
+      "id": "phantoms_mask",
+      "slug": "phantoms-mask",
+      "key": "C00327_SB",
+      "name": "Phantom's Mask",
+      "type": "token",
+      "tokenOnly": true,
+      "legendary": false,
+      "status": "active",
+      "mana": 1,
+      "alignment": "neutral",
+      "keywords": [
+        "Move",
+        "Spell"
+      ],
+      "ability": "Move ANY character to a random space."
     },
     {
       "id": "puss_in_boots",

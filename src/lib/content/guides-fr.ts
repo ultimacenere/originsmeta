@@ -10,13 +10,13 @@ import type { GuideCopy, GuideSlug } from "./guides";
  */
 export const frText: Record<GuideSlug, GuideCopy> = {
   "origins-tcg-legendaries": {
-    title: "Les 13 Légendaires d'Origins TCG : cartes, statistiques, patchs et decks",
-    metaTitle: "Légendaires d'Origins TCG : les 13 et leurs decks",
-    excerpt: "Les 13 cartes Légendaires jouables d'Origins TCG : coût, statistiques, texte officiel, cartes créées, changements de patch et decks qui les utilisent.",
+    title: "Les 15 Légendaires d'Origins TCG : cartes, statistiques, patchs et decks",
+    metaTitle: "Légendaires d'Origins TCG : les 15 et leurs decks",
+    excerpt: "Les 15 cartes Légendaires jouables d'Origins TCG : coût, statistiques, texte officiel, cartes créées, changements de patch et decks qui les utilisent.",
     faq: [
       {
         q: "Combien de Légendaires y a-t-il dans Origins TCG ?",
-        a: "Treize jouables : Beowulf, Dorothy, Dracula, Mulan, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs et Robin Hood, toutes vérifiées dans le jeu le 8 décembre 2026. Dr. Frank est entré dans le jeu avec le patch du 4 novembre 2026, Beowulf avec la mise à jour 0.9 du 8 décembre 2026. La base de données d'OriginsMeta en conserve sept autres qui ne sont plus dans le jeu.",
+        a: "Quinze jouables : Cinderella, Beowulf, Dorothy, Dracula, Mulan, Phantom of the Opera, Queen of Hearts, Van Helsing, Wicked Stepmother, Dr. Frank, Merlin, King Arthur, Legion of the Dead, Three Not So Little Pigs et Robin Hood. Dr. Frank est entré dans le jeu avec le patch du 4 novembre 2026, Beowulf avec la mise à jour 0.9 du 8 décembre 2026, Cinderella et Phantom of the Opera avec le patch 0.9.1 du 16 décembre 2026. La base de données d'OriginsMeta en conserve six autres qui ne sont plus dans le jeu.",
       },
       {
         q: "Combien de Légendaires un deck peut-il avoir ?",
@@ -34,22 +34,24 @@ export const frText: Record<GuideSlug, GuideCopy> = {
     body: `
 ## En bref {#en-bref}
 
-- **Treize Légendaires** sont jouables dans Origins TCG, gratuit sur Steam en Accès anticipé depuis le 27 octobre 2026 : sept coûtent 4 mana, deux 5, trois 7 et une 8. La douzième, Dr. Frank, est entrée dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) et coûte 5 depuis le [patch du 17 novembre 2026](/fr/news/balance-patch-1117-sherwood-forest). La treizième, Beowulf, est arrivée avec la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026.
-- Douze sont des unités et une est un sort, Legion of the Dead. Six sont Good, quatre Evil et trois Neutral.
-- Quatre d'entre elles créent d'autres cartes par leur texte : Dracula, Van Helsing, Legion of the Dead et Three Not So Little Pigs.
-- Sur les onze qui étaient dans le jeu avant novembre, sept ont changé dans les patchs d'équilibrage entre août et le 21 septembre 2026 ; Dracula, Van Helsing, Legion of the Dead et Robin Hood non. Le [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 n'en a rééquilibré aucune, les patch notes de la 0.8 (27 octobre 2026, Accès anticipé) ne citent aucun changement de carte, et le patch du 4 novembre 2026 a fait de Dorothy une 3/3.
+- **Quinze Légendaires** sont jouables dans Origins TCG, gratuit sur Steam en Accès anticipé depuis le 27 octobre 2026 : une coûte 3 mana, huit 4, deux 5, trois 7 et une 8. La douzième, Dr. Frank, est entrée dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) et coûte 5 depuis le [patch du 17 novembre 2026](/fr/news/balance-patch-1117-sherwood-forest). La treizième, Beowulf, est arrivée avec la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026. Les deux dernières, Cinderella et Phantom of the Opera, sont arrivées avec le [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
+- Quatorze sont des unités et une est un sort, Legion of the Dead. Sept sont Good, cinq Evil et trois Neutral.
+- Cinq d'entre elles créent d'autres cartes par leur texte : Cinderella, Dracula, Van Helsing, Legion of the Dead et Three Not So Little Pigs.
+- Sur les onze qui étaient dans le jeu avant novembre, sept ont changé dans les patchs d'équilibrage entre août et le 21 septembre 2026 ; Dracula, Van Helsing, Legion of the Dead et Robin Hood non. Le [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 n'en a rééquilibré aucune, les patch notes de la 0.8 (27 octobre 2026, Accès anticipé) ne citent aucun changement de carte, et le patch du 4 novembre 2026 a fait de Dorothy une 3/3. Le patch 0.9.1 a donné Renaissance à Dr. Frank, et les sorts des pouvoirs légendaires de Dorothy et Merlin coûtent depuis 1 de moins.
 - Les 20 decks publiés sur OriginsMeta à 20:00 CEST le 25 septembre 2026 utilisent dix des onze Légendaires alors dans le jeu : Three Not So Little Pigs en mène quatre, Van Helsing trois, Wicked Stepmother aucun. Six Légendaires ont un guide OriginsMeta consacré à l'un de leurs decks.
 
 Les Légendaires ci-dessous sont classées par coût et, à coût égal, par ordre alphabétique. Le guide décrit ce que fait chaque carte, pas sa force : pour cela, il y a notre [tier list d'Origins TCG](/fr/tier-list), qui a classé les Légendaires le 9 novembre 2026 d'après le [win rate d'Analytics](/fr/analytics) et la Crimson Cup, comme l'explique [l'article sur la tier list](/fr/news/origins-tcg-tier-list-legendaries-november-2026). Le win rate évolue avec le [mode classé](/fr/guides/origins-tcg-ranked) et à chaque patch.
 
-## Les 13 Légendaires en un tableau {#tableau}
+## Les 15 Légendaires en un tableau {#tableau}
 
 | Légendaire | Coût | Puissance/Santé | Alignement | Decks |
 | --- | --- | --- | --- | --- |
+| [Cinderella](/fr/cards/cinderella) | 3 | 2/2 | Good | 0 |
 | [Beowulf](/fr/cards/beowulf) | 4 | 2/5 | Good | 0 |
 | [Dorothy](/fr/cards/dorothy) | 4 | 3/3 | Good | 2 |
 | [Dracula](/fr/cards/dracula) | 4 | 3/2 | Evil | 2 |
 | [Mulan](/fr/cards/mulan) | 4 | 2/4 | Good | 1 |
+| [Phantom of the Opera](/fr/cards/phantom-of-the-opera) | 4 | 1/7 | Evil | 0 |
 | [Queen of Hearts](/fr/cards/queen-of-hearts) | 4 | 3/3 | Evil | 2 |
 | [Van Helsing](/fr/cards/van-helsing) | 4 | 3/4 | Good | 3 |
 | [Wicked Stepmother](/fr/cards/wicked-stepmother) | 4 | 4/6 | Evil | 0 |
@@ -60,7 +62,7 @@ Les Légendaires ci-dessous sont classées par coût et, à coût égal, par ord
 | [Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs) | 7 | 3/3 | Neutral | 4 |
 | [Robin Hood](/fr/cards/robin-hood) | 8 | 4/4 | Good | 1 |
 
-La dernière colonne compte les decks que chaque Légendaire mène parmi les 20 publiés sur OriginsMeta du 15 septembre à 20:00 CEST le 25 septembre 2026, quand Dr. Frank et Beowulf n'étaient pas encore dans le jeu. Elle mesure la popularité sur le site, pas la force ni le win rate ; le décompte à jour est sur [Les plus jouées](/fr/tier-list/most-played).
+La dernière colonne compte les decks que chaque Légendaire mène parmi les 20 publiés sur OriginsMeta du 15 septembre à 20:00 CEST le 25 septembre 2026, quand Dr. Frank, Beowulf, Cinderella et Phantom of the Opera n'étaient pas encore dans le jeu. Elle mesure la popularité sur le site, pas la force ni le win rate ; le décompte à jour est sur [Les plus jouées](/fr/tier-list/most-played).
 
 ## Ce que fait la Légendaire dans un deck {#dans-un-deck}
 
@@ -68,7 +70,23 @@ La dernière colonne compte les decks que chaque Légendaire mène parmi les 20 
 - **Votre adversaire la voit.** Le patch 0.6.1 du playtest fermé (14 août 2026) a ajouté un aperçu de la Légendaire adverse pendant le mulligan, d'après les [notes de patch officielles](https://store.steampowered.com/news/app/4429430/view/1840944183780414).
 - **En Conquest, elle donne son nom au deck.** À la Crimson Cup, chaque joueur apporte trois decks, et quand vous bannissez un deck de votre adversaire, vous n'en voyez que la Légendaire ([règles de la Crimson Cup](/fr/news/crimson-cup-format-check-in)). Les annonces ne disent pas si les trois Légendaires doivent être différentes ; à Big Bob's Playtest Battle, elles devaient l'être. Comment assembler les trois decks : notre [guide du Conquest](/fr/guides/origins-tcg-conquest).
 
-Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dans le jeu en français. Coûts et statistiques ont été vérifiés carte par carte le 8 décembre 2026 ; les changements suivants viennent des notes de patch. Les sagas et les notes sur chaque légende sont d'OriginsMeta. Les patchs sont ceux suivis dans [MetaShifting](/fr/metashifting) : les mises à jour 0.6.1, 0.6.2 et 0.6.3 du playtest (août 2026), le patch de la démo du 21 septembre 2026, le patch 0.7 du 29 septembre 2026, qui n'a rééquilibré aucune Légendaire, le patch du 4 novembre 2026, qui a fait de Dorothy une 3/3 et a introduit Dr. Frank, le patch du 17 novembre 2026, qui a baissé de 1 le coût de Dr. Frank, et la mise à jour 0.9 du 8 décembre 2026, qui a introduit Beowulf. Le pouvoir légendaire de chacune, tel que le jeu le montre, est sur sa fiche.
+Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dans le jeu en français. Coûts et statistiques ont été vérifiés carte par carte le 8 décembre 2026 ; les changements suivants viennent des notes de patch. Les sagas et les notes sur chaque légende sont d'OriginsMeta. Les patchs sont ceux suivis dans [MetaShifting](/fr/metashifting) : les mises à jour 0.6.1, 0.6.2 et 0.6.3 du playtest (août 2026), le patch de la démo du 21 septembre 2026, le patch 0.7 du 29 septembre 2026, qui n'a rééquilibré aucune Légendaire, le patch du 4 novembre 2026, qui a fait de Dorothy une 3/3 et a introduit Dr. Frank, le patch du 17 novembre 2026, qui a baissé de 1 le coût de Dr. Frank, la mise à jour 0.9 du 8 décembre 2026, qui a introduit Beowulf, et le patch 0.9.1 du 16 décembre 2026, qui a introduit Cinderella et Phantom of the Opera. Le pouvoir légendaire de chacune, tel que le jeu le montre, est sur sa fiche. Nous n'avons pas encore vérifié dans le jeu mis à jour les textes de Cinderella et de Phantom of the Opera ni la nouvelle Renaissance de Dr. Frank.
+
+## Cinderella {#cinderella}
+
+**3 mana · 2/2 · unité · Good** · Saga : Contes de fées
+
+> À la révélation : Ajoutez un Glass Slipper à votre main.
+
+> J'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu vers une main cette partie.
+
+- **De retour avec le patch 0.9.1.** Elle est entrée dans le jeu avec le [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026, comme Légendaire d'un des deux nouveaux decks.
+- **La légende.** La fille des cendres qui va au bal dans un carrosse-citrouille et perd une pantoufle dans l'escalier, chez Perrault (1697).
+- **Son pouvoir légendaire.** Il vous met [Glass Slipper](/fr/cards/glass-slipper) en main en début de partie : un sort à 1 mana qui renvoie un allié et l'ennemi en face de lui dans la main de leurs propriétaires.
+- **Patchs.** Aucun changement depuis son arrivée dans le jeu.
+- **Decks sur OriginsMeta au 25 septembre 2026.** Aucun : la carte n'était pas encore dans le jeu. Les decks qui l'utilisent aujourd'hui sont comptés sur [Les plus jouées](/fr/tier-list/most-played).
+- **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
+- **Fiche.** [Cinderella, carte Légendaire : statistiques et texte](/fr/cards/cinderella).
 
 ## Beowulf {#beowulf}
 
@@ -76,7 +94,7 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 
 > Quand je survis à des dégâts, je gagne +2⚔️ et j'inflige 2 dégâts à la barrière adverse ici.
 
-- **La Légendaire la plus récente.** Il est entré dans le jeu avec la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026, avec onze autres cartes.
+- **Dans le jeu depuis décembre.** Il est entré dans le jeu avec la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026, avec onze autres cartes.
 - **La légende.** Le héros geat de l'épopée en vieil anglais qui tue Grendel à mains nues.
 - **Son pouvoir légendaire.** Il vous met [Dragon's Breath](/fr/cards/dragons-breath) en main en début de partie : un sort à 1 mana qui inflige 1 dégât à un allié, et cet allié inflige des dégâts égaux à sa ⚔️ à l'ennemi en face de lui.
 - **Patchs.** Aucun changement depuis qu'il est dans le jeu.
@@ -93,7 +111,7 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 > J'ai +1⚔️/+1❤️ pour chaque déplacement d'un allié cette partie.
 
 - **La légende.** La fillette du Kansas emportée à Oz par une tornade dans le roman de L. Frank Baum de 1900.
-- **Patchs.** Patch de la démo du 21 septembre 2026 : mana 5 → 4 ([notes de patch](/fr/news/demo-patch-notes-0921)) ; patch du 4 novembre 2026 : de 1/1 à 3/3 ([notes de patch](/fr/news/balance-patch-1104-cyber-queen)).
+- **Patchs.** Patch de la démo du 21 septembre 2026 : mana 5 → 4 ([notes de patch](/fr/news/demo-patch-notes-0921)) ; patch du 4 novembre 2026 : de 1/1 à 3/3 ([notes de patch](/fr/news/balance-patch-1104-cyber-queen)) ; patch 0.9.1 : le [Twister Toss](/fr/cards/twister-toss) de son pouvoir légendaire coûte 1 de moins ([notes de patch](/fr/news/patch-notes-1216-phantom-cinderella)).
 - **Decks sur OriginsMeta au 25 septembre 2026.** Deux : [Dorothy Combo](/fr/decks/community/dorothy-combo-7503) et [Move/Combo](/fr/decks/community/move-combo-075a).
 - **Guide.** [Guide du deck de Dorothy : Dorothy Combo](/fr/guides/dorothy-combo-guide).
 - **Fiche.** [Dorothy, carte Légendaire : statistiques et texte](/fr/cards/dorothy).
@@ -126,6 +144,22 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 - **Decks sur OriginsMeta au 25 septembre 2026.** Un : [On Reveal Mid Range](/fr/decks/community/on-reveal-mid-range-772e).
 - **Guide.** [Guide du deck de Mulan : On Reveal Mid Range](/fr/guides/on-reveal-midrange-guide).
 - **Fiche.** [Mulan, carte Légendaire : statistiques et texte](/fr/cards/mulan).
+
+## Phantom of the Opera {#phantom-of-the-opera}
+
+**4 mana · 1/7 · unité · Evil** · Saga : Horreur gothique
+
+> Contact mortel
+
+> Quand je survis à des dégâts, je me déplace d'une case vers la droite.
+
+- **Arrivé avec le patch 0.9.1.** Il est entré dans le jeu avec le [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026, comme Légendaire d'un des deux nouveaux decks.
+- **La légende.** Le génie défiguré qui hante l'Opéra de Paris dans le roman de Gaston Leroux de 1910.
+- **Son pouvoir légendaire.** Il vous met [Phantom's Mask](/fr/cards/phantoms-mask) en main en début de partie : un sort à 1 mana qui déplace n'importe quel personnage vers une case aléatoire.
+- **Patchs.** Aucun changement depuis son arrivée dans le jeu.
+- **Decks sur OriginsMeta au 25 septembre 2026.** Aucun : la carte n'était pas encore dans le jeu. Les decks qui l'utilisent aujourd'hui sont comptés sur [Les plus jouées](/fr/tier-list/most-played).
+- **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
+- **Fiche.** [Phantom of the Opera, carte Légendaire : statistiques et texte](/fr/cards/phantom-of-the-opera).
 
 ## Queen of Hearts {#queen-of-hearts}
 
@@ -172,12 +206,14 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 
 **5 mana · 2/2 · unité · Evil** · Saga : Horreur gothique
 
+> Renaissance
+
 > Avant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
 
 - **Dans le jeu depuis novembre.** Il est entré dans le jeu avec le [patch du 4 novembre 2026](/fr/news/balance-patch-1104-cyber-queen) comme Légendaire du deck Relentless que pilote Cyber Queen, le boss n° 11, avec sept autres cartes ([les huit cartes de Dr. Frank](/fr/news/dr-frank-boss-new-cards)). Le texte ci-dessus est celui lu dans le jeu le 8 décembre 2026.
 - **La légende.** Victor Frankenstein, l'étudiant qui assembla une créature vivante dans le roman de Mary Shelley de 1818.
 - **Les cartes qui l'accompagnent.** [It's Alive](/fr/cards/its-alive), un sort à 3 mana qui fait la même chose une fois, et les deux cartes avec Renaissance, [Frank's Monster](/fr/cards/franks-monster) et [Franken Bride](/fr/cards/franken-bride). Son pouvoir légendaire vous met It's Alive! en main en début de partie.
-- **Patchs.** Patch du 17 novembre 2026 : mana 6 → 5 ([notes de patch](/fr/news/balance-patch-1117-sherwood-forest)).
+- **Patchs.** Patch du 17 novembre 2026 : mana 6 → 5 ([notes de patch](/fr/news/balance-patch-1117-sherwood-forest)) ; patch 0.9.1 : gagne Renaissance ([notes de patch](/fr/news/patch-notes-1216-phantom-cinderella)).
 - **Decks sur OriginsMeta au 25 septembre 2026.** Aucun : il n'était pas encore dans le jeu. Les decks qui l'utilisent aujourd'hui sont comptés sur [Les plus jouées](/fr/tier-list/most-played).
 - **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
 - **Fiche.** [Dr. Frank, carte Légendaire : statistiques et texte](/fr/cards/dr-frank).
@@ -189,7 +225,7 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 > Répétez le premier sort que vous jouez chaque manche.
 
 - **La légende.** Le magicien derrière la naissance d'Arthur et son accession au trône, de Geoffroy de Monmouth à Malory.
-- **Patchs.** Patch 0.6.3 : de 3/5 à 5/5, +2 Puissance ([notes de patch](/fr/news/patch-0-6-3)).
+- **Patchs.** Patch 0.6.3 : de 3/5 à 5/5, +2 Puissance ([notes de patch](/fr/news/patch-0-6-3)) ; patch 0.9.1 : le [Merlin's Prophecy](/fr/cards/merlins-prophecy) de son pouvoir légendaire coûte 1 de moins ([notes de patch](/fr/news/patch-notes-1216-phantom-cinderella)).
 - **Decks sur OriginsMeta au 25 septembre 2026.** Un : Spellcast.
 - **Guide.** Pas encore : [envoyez-nous le vôtre](/fr/guides/submit).
 - **Fiche.** [Merlin, carte Légendaire : statistiques et texte](/fr/cards/merlin).
@@ -254,11 +290,11 @@ Les textes de cartes cités ci-dessous sont les textes officiels du jeu, lus dan
 
 ## Les Légendaires qui ne sont plus dans le jeu {#hors-de-la-demo}
 
-Notre base de données conserve aussi sept Légendaires qui ne sont plus dans le jeu : [Alice](/fr/cards/alice), [Cinderella](/fr/cards/cinderella), [Death](/fr/cards/death), [Mirror Mirror](/fr/cards/mirror-mirror), [Red](/fr/cards/red), [Winnie-the-Pooh](/fr/cards/winnie-the-pooh) et [Wizard of Oz](/fr/cards/wizard-of-oz). Leurs fiches gardent les dernières données connues, non vérifiées dans le jeu. Dr. Frank en faisait partie jusqu'au patch du 4 novembre 2026, Beowulf jusqu'à la mise à jour 0.9 du 8 décembre 2026. Dans ses AMA, l'équipe a décrit un lancement complet avec la liste entière des cartes Légendaires : les dates que nous connaissons sont dans la [roadmap](/fr/guides/roadmap-and-dates).
+Notre base de données conserve aussi six Légendaires qui ne sont plus dans le jeu : [Alice](/fr/cards/alice), [Death](/fr/cards/death), [Mirror Mirror](/fr/cards/mirror-mirror), [Red](/fr/cards/red), [Winnie-the-Pooh](/fr/cards/winnie-the-pooh) et [Wizard of Oz](/fr/cards/wizard-of-oz). Leurs fiches gardent les dernières données connues, non vérifiées dans le jeu. Dr. Frank en faisait partie jusqu'au patch du 4 novembre 2026, Beowulf jusqu'à la mise à jour 0.9 du 8 décembre 2026, Cinderella jusqu'au patch 0.9.1 du 16 décembre 2026. Dans ses AMA, l'équipe a décrit un lancement complet avec la liste entière des cartes Légendaires : les dates que nous connaissons sont dans la [roadmap](/fr/guides/roadmap-and-dates).
 
 ## D'où viennent les chiffres {#sources}
 
-- **Cartes :** la [base de données des cartes](/fr/cards) d'OriginsMeta : coûts, statistiques et textes des cartes jouables vérifiés un par un dans le jeu le 8 décembre 2026, dans toutes les langues du site. Les statistiques sont celles du patch du 17 novembre 2026.
+- **Cartes :** la [base de données des cartes](/fr/cards) d'OriginsMeta : coûts, statistiques et textes des cartes jouables vérifiés un par un dans le jeu le 8 décembre 2026, dans toutes les langues du site. Les statistiques sont celles du patch 0.9.1 du 16 décembre 2026 ; ses changements et ses deux Légendaires viennent des notes de Koin et ne sont pas encore vérifiés dans le jeu.
 - **Patchs :** les notes de patch officielles sur Steam, carte par carte dans [MetaShifting](/fr/metashifting).
 - **Decks :** les 20 decks publiés sur OriginsMeta du 15 septembre à 20:00 CEST le 25 septembre 2026 ([tous les decks d'Origins TCG](/fr/decks)) ; le décompte suivant est sur [Les plus jouées](/fr/tier-list/most-played).
 
@@ -322,7 +358,7 @@ Dans le playtest fermé, d'après des joueurs sur le forum Steam le 14 septembre
 
 - **Origins TCG** est gratuit (free-to-play) sur [Steam](https://store.steampowered.com/app/4429430/Origins_TCG/), en Accès anticipé depuis le 27 octobre 2026 : le mode classé y est, avec la division Grandmaster. La démo n'existe plus et peut être désinstallée.
 - Les annonces de Koin, les tournois et les questions à l'équipe passent par le [Discord officiel](https://discord.gg/originstcg).
-- Pour préparer des decks : le [deck builder](/fr/deck-builder) et [tous les decks d'Origins TCG](/fr/decks) publiés par la communauté, chacun avec le code du jeu (OTCG2…) à coller dans Origins. Les [13 Légendaires](/fr/guides/origins-tcg-legendaries) qui les mènent sont décrites une par une dans notre guide.
+- Pour préparer des decks : le [deck builder](/fr/deck-builder) et [tous les decks d'Origins TCG](/fr/decks) publiés par la communauté, chacun avec le code du jeu (OTCG2…) à coller dans Origins. Les [15 Légendaires](/fr/guides/origins-tcg-legendaries) qui les mènent sont décrites une par une dans notre guide.
 - Pour les tournois en Conquest, à trois decks comme la Crimson Cup : [comment construire les trois decks](/fr/guides/origins-tcg-conquest).
 
 ## Ce qu'OriginsMeta fera du mode classé {#originsmeta}
@@ -410,7 +446,7 @@ Si Koin compte autrement, par exemple exemplaire par exemplaire, les chiffres ch
 4. L'encadré **« Contrôle Conquest »** montre, pour chaque paire, combien de cartes uniques diffèrent : en vert avec ✓ à partir du minimum, en rouge avec ✗ en dessous. Survoler un chiffre liste les cartes en commun. Le minimum est 8, la valeur de la Crimson Cup, et vous pouvez le changer (Big Bob's Playtest Battle en demandait 9). Le contrôle signale aussi deux decks avec la même Légendaire.
 5. Quand les trois decks sont légaux et assez éloignés, l'encadré dit **OK ✓**. Copiez chaque deck avec « Copier le code du jeu » et collez-le dans Origins.
 
-Le deck builder enregistre les trois decks dans votre navigateur au fil du travail. Les [tournois](/fr/tournaments) créés sur OriginsMeta peuvent aussi utiliser le Conquest, avec 2 à 4 decks par joueur et un minimum choisi par l'organisateur, et le deck builder de chaque tournoi applique ces règles. Les Légendaires parmi lesquelles choisir sont toutes dans [notre guide des 13 Légendaires](/fr/guides/origins-tcg-legendaries).
+Le deck builder enregistre les trois decks dans votre navigateur au fil du travail. Les [tournois](/fr/tournaments) créés sur OriginsMeta peuvent aussi utiliser le Conquest, avec 2 à 4 decks par joueur et un minimum choisi par l'organisateur, et le deck builder de chaque tournoi applique ces règles. Les Légendaires parmi lesquelles choisir sont toutes dans [notre guide des 15 Légendaires](/fr/guides/origins-tcg-legendaries).
 
 La Crimson Cup a été le tournoi du Steam Next Fest (19–26 octobre 2026) : tout sur le festival est dans notre [guide du Steam Next Fest](/fr/guides/steam-next-fest-2026), et [ce qu'il faut savoir sur le mode classé](/fr/guides/origins-tcg-ranked), aujourd'hui dans l'Accès anticipé, dans son propre guide.
 
@@ -488,7 +524,7 @@ Les posts de Koin Games sur Steam du [25 août](https://store.steampowered.com/n
 
 Origins TCG se joue sur **trois lieux**, et chacun porte une règle qui s'applique à cette ligne pendant toute la partie. C'est la partie du jeu qu'une liste de deck ne peut pas contrôler : deux joueurs peuvent s'asseoir avec les mêmes vingt-cinq cartes et vivre deux parties complètement différentes, parce qu'un plateau double les dégâts et que l'autre fait tout coûter un de moins.
 
-Nous avons enregistré **66 lieux** jusqu'ici. La [page Steam officielle](https://store.steampowered.com/app/4429430/Origins_TCG/) dit que le jeu puise « from a pool of 100+ rotating locations that reshape the board and demand a unique strategy ». La liste complète avec chaque effet est sur la [page des lieux](/fr/locations), avec recherche et filtres ; ce guide explique quoi en faire.
+Nous avons enregistré **71 lieux** jusqu'ici. La [page Steam officielle](https://store.steampowered.com/app/4429430/Origins_TCG/) dit que le jeu puise « from a pool of 100+ rotating locations that reshape the board and demand a unique strategy ». La liste complète avec chaque effet est sur la [page des lieux](/fr/locations), avec recherche et filtres ; ce guide explique quoi en faire.
 
 ## Comment ils arrivent
 
@@ -535,9 +571,9 @@ Vous ne pouvez pas choisir le plateau, mais vous pouvez construire un deck qui y
 
 ## Ce qu'il nous reste à vérifier
 
-Les effets changés par la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026 sont à jour dans ce guide ; ses 20 nouveaux lieux ne sont pas encore dans notre liste. Depuis la 0.9, Training Dojo ne fait plus partie des lieux du mode classé et des tournois.
+Les effets changés par la [mise à jour 0.9](/fr/news/patch-notes-0-9) du 8 décembre 2026 sont à jour dans ce guide ; ses nouveaux lieux sont dans notre liste, avec les cinq ajoutés par le [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026 : Enchanted Forest, Midnight Belltower, Nottingham Battlements, Royal Rose Garden et Wolf's Doorstep. Depuis la 0.9.1, les capacités perdues dans Anti-Magic Vault le sont pour de bon. Depuis la 0.9, Training Dojo ne fait plus partie des lieux du mode classé et des tournois.
 
-Cette liste rassemble les 66 lieux enregistrés jusqu'ici. Nous n'avons pas encore passé les lieux un par un dans le jeu, comme nous l'avons fait avec les 122 cartes le 22 septembre 2026 : quand ce sera fait, la [page des lieux](/fr/locations) le dira, avec la date et le décompte.
+Cette liste rassemble les 71 lieux enregistrés jusqu'ici. Nous n'avons pas encore passé les lieux un par un dans le jeu, comme nous l'avons fait avec les 122 cartes le 22 septembre 2026 : quand ce sera fait, la [page des lieux](/fr/locations) le dira, avec la date et le décompte.
 `,
   },
   "origins-tcg-explained": {
@@ -574,7 +610,7 @@ La promesse, c'est le **free-to-compete** : chaque carte nécessaire pour jouer
 - **Tours simultanés.** Les deux joueurs agissent en même temps, donc pas d'attente. Une partie dure environ sept minutes.
 - **Les cartes attaquent.** Contrairement aux jeux de pur « comptage de lignes », les unités se battent entre elles : la Puissance est ce que vous infligez, la Santé ce que vous encaissez.
 - **Mots-clés.** Le jeu utilise, entre autres, À la révélation (On Reveal), qui se produit quand la carte est jouée, À la mort (On Death), Première frappe (First Strike), Double attaque (Double Attack) et Contact mortel (Deathtouch).
-- **Une Légendaire mène le deck.** Les decks font 25 cartes et chacun est construit autour d'une carte Légendaire dotée d'une capacité signature : Mulan répète les capacités À la révélation de vos alliés, la Queen of Hearts répète leurs capacités À la mort. Le jeu en compte treize : [les 13 Légendaires, carte par carte](/fr/guides/origins-tcg-legendaries).
+- **Une Légendaire mène le deck.** Les decks font 25 cartes et chacun est construit autour d'une carte Légendaire dotée d'une capacité signature : Mulan répète les capacités À la révélation de vos alliés, la Queen of Hearts répète leurs capacités À la mort. Le jeu en compte quinze : [les 15 Légendaires, carte par carte](/fr/guides/origins-tcg-legendaries).
 
 ## Modes
 
@@ -632,7 +668,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Mary](/fr/cards/mary) | 3 | 1/1 ; À la révélation ajoute un Little Lamb à votre main, À la mort vos Lambs gagnent +3⚔️/+3❤️ de façon permanente |
 | [Black Knight](/fr/cards/black-knight) | 3 | 2/2 ; À la révélation inflige 2 dégâts à l'ennemi en face |
 | [Frog Prince](/fr/cards/frog-prince) | 3 | 2/2 ; À la révélation, +3⚔️ ou +3❤️, à votre choix |
-| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/3 ; pioche une carte chaque fois qu'il endommage une barrière adverse |
+| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/2 ; pioche une carte chaque fois qu'il endommage une barrière adverse |
 | [White Queen](/fr/cards/white-queen) | 4 | 3/3 ; À la révélation renvoie N'IMPORTE QUEL personnage dans la main de son propriétaire |
 | [Fairy Godmother](/fr/cards/fairy-godmother) | 5 | 3/3 ; À la révélation donne +3⚔️/+3❤️ à un autre allié |
 | [Mowgli](/fr/cards/mowgli) | 6 | 2/2 ; À la révélation invoque Baloo (6/6) dans un autre lieu aléatoire |
@@ -682,7 +718,7 @@ La page du deck en liste deux : **une bonne courbe est souvent essentielle** et
 ## Pour aller plus loin
 
 - La [page du deck](/fr/decks/community/on-reveal-mid-range-772e) a la liste avec les graphiques de courbe de mana et de sagas, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu à coller dans Origins.
-- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera d'un à deux mana ; chaque page de carte a son propre historique d'équilibrage.
+- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera d'un à deux mana ; chaque page de carte a son propre historique d'équilibrage. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "king-of-value-trade-guide": {
@@ -699,8 +735,8 @@ La page du deck en liste deux : **une bonne courbe est souvent essentielle** et
         a: "Bagheera et Roo, solides sur la courbe, Musketeer et Shield Maiden pour les premières manches. Contre les decks agressifs, gardez Cowardly Lion ; contre le contrôle, Ali Baba.",
       },
       {
-        q: "Pourquoi Roo est-il bon après le patch du 21 septembre ?",
-        a: "Le patch de la démo du 21 septembre 2026 a fait passer Roo de 2/3 à 2/4 (+1 Santé) pour deux mana en gardant le mot-clé Déplacer, donc il survit à la plupart des échanges des premières manches au lieu de perdre à l'échange.",
+        q: "Roo est-il toujours bon après le patch 0.9.1 ?",
+        a: "Oui, mais il est plus facile à éliminer : le patch 0.9.1 du 16 décembre 2026 l'a ramené de 2/4 à 2/3, les statistiques qu'il avait avant le patch de la démo du 21 septembre. Il coûte toujours deux mana et garde le mot-clé Déplacer.",
       },
       {
         q: "Spellbook est-il indispensable ?",
@@ -723,12 +759,12 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [King Arthur](/fr/cards/king-arthur) ★ | 7 | 7/7 avec Bouclier ; À la révélation il donne Bouclier à vos personnages Good |
 | [Bagheera](/fr/cards/bagheera) | 2 | 1/1 ; À la révélation sur une case centrale, il gagne +2⚔️/+2❤️ |
 | [Musketeer](/fr/cards/musketeer) | 2 | 2/1 avec Première frappe |
-| [Roo](/fr/cards/roo) | 2 | 2/4 avec Déplacer |
-| [Shahrazad](/fr/cards/shahrazad) | 2 | 1/4 ; soigne 1 dégât à votre barrière ici chaque fois qu'une carte entre dans votre main |
+| [Roo](/fr/cards/roo) | 2 | 2/3 avec Déplacer |
+| [Shahrazad](/fr/cards/shahrazad) | 2 | 1/5 ; soigne 1 dégât à votre barrière ici chaque fois qu'une carte entre dans votre main |
 | [Shield Maiden](/fr/cards/shield-maiden) | 3 | 3/1 avec Bouclier |
 | [Dark Omen](/fr/cards/dark-omen) | 3 | Sort : détruisez N'IMPORTE QUEL personnage |
 | [Cowardly Lion](/fr/cards/cowardly-lion) | 3 | 2/5 avec Défenseur |
-| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/3 ; pioche une carte chaque fois qu'il endommage une barrière adverse |
+| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/2 ; pioche une carte chaque fois qu'il endommage une barrière adverse |
 | [Spellbook](/fr/cards/spellbook) | 4 | Sort : désormais, un sort aléatoire en main à chaque manche, défaussé avant le combat |
 | [Lancelot](/fr/cards/lancelot) | 4 | 4/4 ; chaque allié Good qui entre en jeu dans son lieu gagne +2⚔️/+2❤️ |
 | [Fairy Godmother](/fr/cards/fairy-godmother) | 5 | 3/3 ; À la révélation donne +3⚔️/+3❤️ à un autre allié |
@@ -748,7 +784,7 @@ Trois mots-clés font le travail.
 
 ## Mulligan
 
-**Bagheera est indispensable**, et **Roo** vaut désormais la peine d'être gardé dans chaque main : le [patch de la démo du 21 septembre](/fr/news/demo-patch-notes-0921) en a fait un 2/4, donc il survit aux échanges des premières manches. **Musketeer** et **Shield Maiden** vous mettent devant aux manches deux et trois. Contre un deck agressif, gardez **Cowardly Lion**, dont le Défenseur tient la ligne ; contre un deck contrôle, gardez **Ali Baba**, qui transforme un coup gratuit sur une barrière en cartes. Si vous attendez une partie longue, garder **Spellbook** est un choix raisonnable.
+**Bagheera est indispensable**, et **Roo** reste une bonne carte de début de partie, même si le [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) l'a ramené de 2/4 à 2/3 et qu'il survit donc à moins d'échanges. **Musketeer** et **Shield Maiden** vous mettent devant aux manches deux et trois. Contre un deck agressif, gardez **Cowardly Lion**, dont le Défenseur tient la ligne ; contre un deck contrôle, gardez **Ali Baba**, qui transforme un coup gratuit sur une barrière en cartes. Si vous attendez une partie longue, garder **Spellbook** est un choix raisonnable.
 
 ## Manche par manche
 
@@ -777,7 +813,7 @@ La page du deck en liste trois : **aucune élimination de zone**, **Dark Omen d
 ## Pour aller plus loin
 
 - La [page du deck](/fr/decks/community/king-of-value-trade-fd14) a la liste complète avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (OTCG2…).
-- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera à deux mana et Spellbook à quatre ; les sorts que Spellbook ajoute ne peuvent plus être Spellbook.
+- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera à deux mana et Spellbook à quatre ; les sorts que Spellbook ajoute ne peuvent plus être Spellbook. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "dorothy-combo-guide": {
@@ -818,7 +854,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Dorothy](/fr/cards/dorothy) ★ | 4 | 3/3 ; peut se Déplacer à chaque manche et gagne +1⚔️/+1❤️ pour chaque fois qu'un allié s'est déplacé dans cette partie |
 | [Twister Toss](/fr/cards/twister-toss) | 1 | Sort : déplacez un allié vers n'importe quelle case ; si une autre carte s'y trouve déjà, les deux échangent leur place |
 | [Card Soldier](/fr/cards/card-soldier) | 2 | 3/1 ; après s'être déplacé, il invoque une copie de lui-même sur sa case précédent |
-| [Roo](/fr/cards/roo) | 2 | 2/4 avec Déplacer |
+| [Roo](/fr/cards/roo) | 2 | 2/3 avec Déplacer |
 | [Basilisk](/fr/cards/basilisk) | 2 | 1/2 avec Contact mortel |
 | [Pegasus](/fr/cards/pegasus) | 3 | 2/4 ; après s'être déplacé, il double sa Puissance |
 | [Flying Monkey](/fr/cards/flying-monkey) | 3 | 4/1 ; À la révélation déplace N'IMPORTE QUEL autre personnage vers un emplacement aléatoire ici |
@@ -827,7 +863,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [En Passant](/fr/cards/en-passant) | 3 | Sort : déplacez un allié et infligez sa Puissance au personnage en face |
 | [Spellbook](/fr/cards/spellbook) | 4 | Sort : désormais, un sort aléatoire en main à chaque manche, défaussé avant le combat |
 | [Magic Carpet](/fr/cards/magic-carpet) | 4 | 4/4 ; À la révélation déplace vos autres alliés d'une case vers la gauche, ou d'une case vers la droite |
-| [Hare](/fr/cards/hare) | 5 | 4/1 avec Première frappe et Déplacer |
+| [Hare](/fr/cards/hare) | 4 | 4/1 avec Première frappe et Déplacer |
 
 Neuf unités et trois sorts, et presque tout se déplace ou récompense un déplacement.
 
@@ -868,7 +904,7 @@ Les données du mode classé ne sont pas publiques : ceci est une lecture des l
 
 - La [page du deck](/fr/decks/community/dorothy-combo-7503) a la liste complète, les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu.
 - Les buffs derrière cette liste sont dans les [notes de patch du 21 septembre](/fr/news/demo-patch-notes-0921) ; MetaShifting suit chaque changement sur [sa propre page](/fr/metashifting).
-- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Spellbook de trois à quatre mana et a retravaillé Twister Toss. Le tableau décrit Twister Toss d'après les notes de patch : nous n'avons pas encore lu son nouveau texte dans le jeu.
+- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Spellbook de trois à quatre mana et a retravaillé Twister Toss. Le tableau décrit Twister Toss d'après les notes de patch : nous n'avons pas encore lu son nouveau texte dans le jeu. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "trick-or-treat-legion-guide": {
@@ -969,7 +1005,7 @@ Deux, d'après la page du deck : **Mind Palace est très important, pour ne pas
 ## Pour aller plus loin
 
 - La [page du deck](/fr/decks/community/the-trick-or-treat-legion-72c4) a la liste avec les graphiques, les notes de l'auteur, « Ouvrir dans le Deck builder » et le code du jeu (OTCG2…).
-- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera d'un à deux mana et Mind Palace de deux à trois.
+- Les statistiques des cartes sont celles du [patch 0.7 du 29 septembre 2026](/fr/news/patch-0-7), qui a fait passer Bagheera d'un à deux mana et Mind Palace de deux à trois. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "three-pigs-midrange-guide": {
@@ -1016,7 +1052,7 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Big Bad Wolf](/fr/cards/big-bad-wolf) | 3 | 3/3 qui gagne +1/+1 après chaque combat |
 | [Wicked Witch of the West](/fr/cards/wicked-witch-of-the-west) | 3 | 1/5 : quand elle survit à des dégâts, elle ajoute un Flying Monkey à votre main et se déplace d'une case vers la gauche |
 | [En Passant](/fr/cards/en-passant) | 3 | Déplacez un allié et infligez des dégâts égaux à sa Puissance au personnage en face |
-| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/3 qui pioche une carte quand il endommage la barrière adverse |
+| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/2 qui pioche une carte quand il endommage la barrière adverse |
 | [Frog Prince](/fr/cards/frog-prince) | 3 | Choisissez +3 Puissance ou +3 Santé à la révélation |
 | [Impundulu](/fr/cards/impundulu) | 5 | 3/6 : chaque fois qu'il attaque, il ajoute un Lightning Strike à votre main |
 | [Ellen Trechend](/fr/cards/ellen-trechend) | 8 | Piétinement ; À la révélation elle grandit pour chaque carte ennemie dans son lieu |
@@ -1051,7 +1087,7 @@ La page du deck est claire sur la principale faiblesse : « sortir de la courb
 
 - La [page du deck](/fr/decks/community/3-pigs-mid-range-6311) a la liste avec les graphiques de courbe de mana, de sagas et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (OTCG2…) à coller dans Origins.
 - [Matchups, interactions clés et Conquest](/fr/guides/three-pigs-midrange-matchups) est la seconde partie de ce guide.
-- Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Bagheera coûte désormais deux mana et Mind Palace trois. Plusieurs cartes de cette liste ont été retouchées dans les patchs 0.6.2 et 0.6.3, et le 21 septembre Frog Prince a cessé d'effacer les buffs déjà présents : consultez l'historique d'équilibrage sur la page de chaque carte.
+- Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Bagheera coûte désormais deux mana et Mind Palace trois. Plusieurs cartes de cette liste ont été retouchées dans les patchs 0.6.2 et 0.6.3, et le 21 septembre Frog Prince a cessé d'effacer les buffs déjà présents : consultez l'historique d'équilibrage sur la page de chaque carte. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "three-pigs-midrange-matchups": {
@@ -1147,11 +1183,11 @@ Vingt-cinq cartes : la Légendaire plus douze cartes jouées en deux exemplaire
 | [Van Helsing](/fr/cards/van-helsing) ★ | 4 | Légendaire : avant le combat, il ajoute Van Helsing's Tools à votre main si vous ne l'avez pas |
 | [Baby Bear](/fr/cards/baby-bear) | 3 | Frappe les ennemis qui endommagent votre barrière ; À la mort, ajoute Papa Bear à votre main |
 | [Scarecrow](/fr/cards/scarecrow) | 2 | À la révélation : piochez une carte |
-| [Shahrazad](/fr/cards/shahrazad) | 2 | 1/4 : soigne 1 dégât à votre barrière chaque fois qu'une carte entre dans votre main |
-| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/3 qui pioche une carte quand il endommage la barrière de l'adversaire |
+| [Shahrazad](/fr/cards/shahrazad) | 2 | 1/5 : soigne 1 dégât à votre barrière chaque fois qu'une carte entre dans votre main |
+| [Ali Baba](/fr/cards/ali-baba) | 3 | 2/2 qui pioche une carte quand il endommage la barrière de l'adversaire |
 | [Jill](/fr/cards/jill) | 3 | 2/4 : soigne 2 dégâts à votre barrière chaque fois qu'elle subit des dégâts |
 | [Spellbook](/fr/cards/spellbook) | 4 | Pour le reste de la partie, un sort aléatoire en main au début de chaque manche |
-| [Phuong Hoang](/fr/cards/phuong-hoang) | 4 | Renaissance, Déplacer ; gagne +1/+1 chaque fois qu'un allié ou une barrière est soigné |
+| [Phuong Hoang](/fr/cards/phuong-hoang) | 3 | Renaissance, Déplacer ; gagne +1/+1 chaque fois qu'un allié ou une barrière est soigné |
 | [Jekyll](/fr/cards/jekyll) | 4 | À la révélation, soigne 3 ; s'il est encore en main après le combat, il devient Hyde, un 5/3 avec Piétinement |
 | [Searing Light](/fr/cards/searing-light) | 3 | 4 dégâts à un ennemi et 4 soins à votre barrière dans ce lieu |
 | [Boitata](/fr/cards/boitata) | 5 | 5/5 : les dégâts des sorts et des capacités à vos barrières sont infligés à la place à la barrière de l'adversaire |
@@ -1197,7 +1233,7 @@ Gardez **Ali Baba, Baby Bear, Scarecrow, Van Helsing et Spellbook**. Contre les 
 
 - La [page du deck](/fr/decks/community/healing-healsing-9411) a la liste avec les graphiques de courbe de mana et de mots-clés, les notes de l'auteur, le bouton « Ouvrir dans le Deck builder » vers le [Deck builder](/fr/deck-builder) et le code du jeu (OTCG2…) à coller dans Origins.
 - [Matchups, interactions clés et erreurs à éviter](/fr/guides/healing-healsing-matchups) est la seconde partie de ce guide.
-- Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Spellbook coûte désormais quatre mana, et les sorts qu'il ajoute ne peuvent plus être Spellbook. Scarecrow, Van Helsing's Tools et d'autres cartes de cette liste ont changé dans les patchs 0.6.2 et 0.6.3, et depuis le 21 septembre Wooden Stake peut aussi cibler des personnages à pleine Santé : voir l'historique d'équilibrage sur la page de chaque carte.
+- Les statistiques des cartes ont été vérifiées dans le jeu le 22 septembre 2026, avec par-dessus les changements du [patch 0.7](/fr/news/patch-0-7) du 29 septembre 2026 : Spellbook coûte désormais quatre mana, et les sorts qu'il ajoute ne peuvent plus être Spellbook. Scarecrow, Van Helsing's Tools et d'autres cartes de cette liste ont changé dans les patchs 0.6.2 et 0.6.3, et depuis le 21 septembre Wooden Stake peut aussi cibler des personnages à pleine Santé : voir l'historique d'équilibrage sur la page de chaque carte. Les patchs suivants ont changé d'autres cartes : le tableau de ce guide montre les valeurs du [patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) du 16 décembre 2026.
 `,
   },
   "healing-healsing-matchups": {
@@ -1247,7 +1283,7 @@ Les données du mode classé ne sont pas encore publiques : ce qui suit est une
 
 - **Lancer Forbidden Knowledge trop tôt.** Le conseil de la page du deck est d'attendre une manche où l'adversaire révèle en premier, pour que ses cartes soient sur le plateau quand il se résout. Un nettoyage sur une ligne vide, ce sont huit mana gaspillés.
 - **Laisser les Tools en main.** Van Helsing ne les ajoute que si vous ne les avez pas. Utilisez-les à chaque combat, même sur une petite cible.
-- **Phuong Hoang avant les soins.** Un 2/3 pour quatre mana sans rien pour grandir est une carte faible ; la même carte, une fois Shahrazad et Spellbook en place, est la condition de victoire. La note sur le mulligan la range, avec Shahrazad, parmi les cartes à ne pas garder dans la main de départ.
+- **Phuong Hoang avant les soins.** Un 2/2 pour trois mana sans rien pour grandir est une carte faible ; la même carte, une fois Shahrazad et Spellbook en place, est la condition de victoire. La note sur le mulligan la range, avec Shahrazad, parmi les cartes à ne pas garder dans la main de départ.
 - **Traiter la pioche comme un luxe.** La page du deck prévient que « ne pas trouver Forbidden Knowledge quand vous en avez besoin peut être très douloureux » : Scarecrow, Ali Baba et Spellbook sont le moyen de le trouver, alors jouez-les tôt même quand le plateau ne l'exige pas.
 
 ## Conquest
@@ -1324,6 +1360,7 @@ Le deck n'est étiqueté que pour le ladder, mais il s'intègre dans une sélect
 - **28–29 novembre 2026.** La Harvest Bowl, le tournoi de novembre de Koin Games pour l'Accès anticipé : le samedi, deux qualifications en double élimination de 512 joueurs, le dimanche, la journée finale avec les 128 meilleurs, avec un deck plus une réserve de 3 cartes, jouée sur OriginsMeta. Horaires, règles et inscription sur [notre page de la Harvest Bowl](/fr/events/harvest-bowl).
 - **2 décembre 2026.** Début de la Season 2 : les récompenses de la démo et des missions sont retirées, celles du mode classé ne peuvent plus être obtenues et Van Helsing sort de la rotation, d'après le [guide de Koin sur la collection](/fr/news/origins-tcg-collecting-guide-season-2). Le Kickstarter se termine le même jour.
 - **8 décembre 2026.** [Mise à jour 0.9](/fr/news/patch-notes-0-9), la première grande mise à jour : 12 nouvelles cartes avec la Légendaire Beowulf, 20 nouveaux lieux, Collector Pass, Prestige et Marketplace. Koin l'a décalée du 3 décembre pour que tous les contributeurs du Kickstarter commencent dès le premier jour ([State of Origins](/fr/news/state-of-origins-november-2026)). À partir de décembre, les tournois de Koin se jouent sur son propre site, sans limite de joueurs. Suivent une saison jusqu'à la mi-janvier et une de la mi-janvier à février. Voir notre [guide du mode classé](/fr/guides/origins-tcg-ranked).
+- **16 décembre 2026.** [Patch 0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) : deux nouveaux decks menés par Cinderella et Phantom of the Opera, 19 cartes modifiées, cinq nouveaux lieux. Le Christmas Clash du 17 au 20 décembre se joue sur ce patch.
 - **Février 2027.** Le set complet Myths and Legends, environ 218 cartes, avec toutes les récompenses du Kickstarter ; l'édition standard arrive en boutique.
 - **Fin de l'Accès anticipé.** Le Myths and Legends Open, pour ceux qui se qualifient par les tournois mensuels.
 - **Pendant l'Accès anticipé.** Koin publiera progressivement les 218 cartes de l'Alpha Set « Myths & Legends », l'exclusivité du Kickstarter, d'après le post Steam du 27 octobre 2026.
