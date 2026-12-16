@@ -27,9 +27,9 @@ import type { PatchId } from "./cards";
  *
  * LA 0.9.1 (16/12/2026). Cinque luoghi nuovi dalle patch notes (post Steam), `since: "0.9.1"`. Nei file della 0.9 c'erano già
  * (LN0276, LN0287, LN0297, LN0318, LN0327) con i testi nelle otto lingue: si usano quelli. Dove il post dice altro vince il
- * post: "After a character is summoned" per Royal Rose Garden (nei file "When") e l'elenco delle parole chiave di Enchanted
- * Forest (nei file si chiama "The Enchanted Forest"); lì le altre lingue seguono con le parole del gioco. Da riconfrontare con
- * i file della 0.9.1. Anti-Magic Vault ha lo stesso testo, ma le abilità tolte ora sono perse per sempre.
+ * post: l'elenco delle parole chiave di Enchanted
+ * Forest (nei file si chiama "The Enchanted Forest"); lì le altre lingue seguono con le parole del gioco. Riconfrontati con
+ * i file della 0.9.1 il 16/12 (Royal Rose Garden: "When" come nel gioco). Anti-Magic Vault ha lo stesso testo, ma le abilità tolte ora sono perse per sempre.
  *
  * COME È FATTA UNA VOCE
  * - `slug`: chiave stabile, usata nell'indirizzo della pagina e nelle ancore.
@@ -371,7 +371,7 @@ export const locations: GameLocation[] = [
   {
     slug: "midnight-belltower",
     name: "Midnight Belltower",
-    effect: { en: "At the start of Round 5, return all characters here to their owners' hands.", it: "All'inizio del turno 5, riporta tutti i personaggi qui nelle mani dei loro proprietari.", es: "Al inicio del turno 5, devuelve todos los personajes de aquí a las manos de sus dueños.", fr: "Au début du tour 5, renvoyez tous les personnages d'ici dans les mains de leurs propriétaires.", pt: "No início da rodada 5, devolve todos os personagens daqui às mãos dos seus donos.", de: "Gib am Anfang von Runde 5 alle Charaktere hier auf die Hände ihrer Besitzer zurück.", ru: "В начале раунда 5 возвращает всех персонажей здесь в руки их владельцев.", "zh-cn": "第 5 回合开始时，将此处所有角色送回各自拥有者的手牌。" },
+    effect: { en: "At the start of round 5, return all characters here to their owners' hands.", it: "All'inizio del turno 5, riporta tutti i personaggi qui nelle mani dei loro proprietari.", es: "Al inicio del turno 5, devuelve todos los personajes de aquí a las manos de sus dueños.", fr: "Au début du tour 5, renvoyez tous les personnages d'ici dans les mains de leurs propriétaires.", pt: "No início da rodada 5, devolve todos os personagens daqui às mãos dos seus donos.", de: "Gib am Anfang von Runde 5 alle Charaktere hier auf die Hände ihrer Besitzer zurück.", ru: "В начале раунда 5 возвращает всех персонажей здесь в руки их владельцев.", "zh-cn": "第 5 回合开始时，将此处所有角色送回各自拥有者的手牌。" },
     tags: ["cards", "move"],
     since: "0.9.1",
   },
@@ -443,7 +443,7 @@ export const locations: GameLocation[] = [
   {
     slug: "royal-rose-garden",
     name: "Royal Rose Garden",
-    effect: { en: "After a character is summoned here, it gets +2/+2.", it: "Dopo che un personaggio viene evocato qui, ottiene +2/+2.", es: "Después de que se invoca un personaje aquí, obtiene +2/+2.", fr: "Après qu'un personnage est invoqué ici, il gagne +2/+2.", pt: "Depois que um personagem é invocado aqui, ele recebe +2/+2.", de: "Nachdem hier ein Charakter beschworen wurde, erhält er +2/+2.", ru: "После того как персонаж призван здесь, он получает +2/+2.", "zh-cn": "在角色于此处被召唤后，它获得 +2/+2。" },
+    effect: { en: "When a character is summoned here, it gets +2/+2.", it: "Quando un personaggio viene evocato qui, ottiene +2/+2.", es: "Cuando se invoca un personaje aquí, obtiene +2/+2.", fr: "Quand un personnage est invoqué ici, il gagne +2/+2.", pt: "Quando um personagem é invocado aqui, ele recebe +2/+2.", de: "Wenn hier ein Charakter beschworen wird, erhält er +2/+2.", ru: "Когда здесь призывается персонаж, он получает +2/+2.", "zh-cn": "当角色被召唤到此处时，它获得 +2/+2。" },
     tags: ["buff", "summon"],
     since: "0.9.1",
   },

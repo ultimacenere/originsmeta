@@ -206,7 +206,7 @@ const raw: RawNews[] = [
     // stata riscritta all'uscita: le 19 modifiche del post sono identiche. L'elenco nominativo delle 22 carte è solo su Discord; il post
     // dice "24 new cards" e non nomina le altre. Regole e orari del Christmas Clash: post Steam del 07/12 (gid 1851095567589368).
     // I testi delle carte nelle tabelle sono quelli ufficiali delle otto lingue, letti nei file del gioco della 0.9 (carte allora
-    // nascoste, stessi numeri delle note): da riconfrontare con la build nuova. Le battute ("The sauce") non sono copiate.
+    // nascoste, stessi numeri delle note) e riconfrontati con la build 0.9.1 il 16/12: uguali. Le battute ("The sauce") non sono copiate.
     // I server erano giù all'ora del post; riaperti alle 20:30 UTC ("Patch is live!" di apix su #game-announcements), come `at` in cards.ts.
     // Copertina: scripts/patch-1216-image.mjs (tre carte ufficiali intere, crediti leggibili).
     slug: "patch-notes-1216-phantom-cinderella",

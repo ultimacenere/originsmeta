@@ -177,7 +177,7 @@ function render(lang, text, args) {
   if (text == null) return undefined;
   return text
     .replace(/\{kw_([A-Za-z]+)\}/g, (m, k) => raw(lang, `StringKey_Keyword_${k}_Name`) ?? m)
-    .replace(/\{(Description[A-Za-z0-9]*)\}/g, (m, k) => (args[k] !== undefined ? String(args[k]) : m))
+    .replace(/\{(Description[A-Za-z0-9]*)\}/g, (m, k) => (args[k] !== undefined ? String(args[k]?.DefaultValue ?? args[k]) : m)) // oggetto { DefaultValue } dalla 0.9.1
     .replace(/<sprite name=power>/g, "⚔️")
     .replace(/<sprite name=health>/g, "❤️")
     .replace(/<sprite name="?[A-Za-z]+"?>\s*/g, "")

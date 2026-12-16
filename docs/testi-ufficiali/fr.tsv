@@ -1,4 +1,4 @@
-# Testi ufficiali delle carte in FRANCESE, dati del gioco v0-9-0, letti in data 08/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 142 carte della collezione.
+# Testi ufficiali delle carte in FRANCESE, dati del gioco v0-9-1, letti in data 16/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 163 carte della collezione.
 # Formato: Nome carta<TAB>testo, \n = a capo nella carta; statistiche nella notazione del sito (⚔️ ❤️); le carte senza testo hanno solo il nome.
 # Il testo è trascritto com'è, anche dove il gioco non è coerente. Si rigenera dai file del gioco (procedura in docs/testi-di-gioco.md).
 Itsy Bitsy Spider
@@ -7,6 +7,7 @@ Defense Matrix	Donnez Bouclier à N'IMPORTE QUEL personnage.
 Dragon's Breath	Infligez 1 dégâts à un allié. Il inflige des dégâts égaux à sa ⚔️ à l'ennemi en face de lui.
 Eeyore's Tail	Infligez 1 dégât à un personnage. Si cela ne le tue pas, cette carte revient dans votre main.
 Freeze!	Étourdissez N'IMPORTE QUEL personnage.
+Glass Slipper	Renvoyez un allié et l'ennemi en face de lui dans les mains de leurs propriétaires.
 Mummy	Renaissance
 Poison Apple	Donnez Contact mortel à N'IMPORTE QUEL personnage.
 Reinforcements	Invoquez un Merry Man [1⚔️/1❤️] sur deux cases aléatoires.
@@ -25,10 +26,12 @@ Card Soldier	Après mon déplacement, invoquez une copie de moi sur ma case pré
 Don Quixote	Défenseur\nLes ennemis ici ont Défenseur.
 Esmeralda	Quand je suis défaussé, donnez Bouclier à un allié aléatoire.
 First Aid	Soignez 6 dégâts de N'IMPORTE QUEL personnage ou barrière.
+Gargoyle	Déplacer\nQuand un autre personnage entre en jeu ici, infligez-lui 1 dégât.
 Huck Finn
-Jack-in-the-Box	À la mort : Infligez 2 dégâts à la barrière adverse ici.
+Humpty	À la mort : Ajoutez une carte aléatoire à votre main.
 Lady of the Lake	Quand vous jouez un personnage Bon, donnez-lui Défenseur.
 Lightning Strike	Infligez 3 dégâts à N'IMPORTE QUEL personnage ou barrière.
+Little Miss Muffet	Quand un allié revient dans votre main, invoquez une Itsy Bitsy Spider [1⚔️/1❤️] sur sa case.
 Magic Lamp	Quand je subis des dégâts, ajoutez un sort aléatoire à votre main.
 Merlin's Prophecy	Répétez le prochain sort que vous jouez cette manche.
 Morgan le Fay	À la révélation : Défaussez votre carte la plus à droite. Ajoutez un sort aléatoire à votre main et réduisez son coût de 2.
@@ -38,7 +41,7 @@ Piglet	À la révélation : Donnez +1⚔️ aux autres alliés ici.
 Red Knight	Piétinement\nLe personnage en face de moi a Piétinement.
 Roo	Déplacer
 Rumple	À la révélation : Vous gagnez +1 mana à la manche suivante.
-Sandman	Vos sorts coûtent 1 de moins à jouer.
+Sandman	Vos sorts coûtent 1 de moins à jouer (minimum 1).
 Scarecrow	À la révélation : Piochez une carte.
 Shahrazad	Quand une carte entre dans votre main, soignez 1 dégât de votre barrière ici.
 Three Blind Mice	À la mort : Invoque une Mouse [1⚔️/1❤️] sur deux cases au hasard.
@@ -48,9 +51,12 @@ Aladdin	Quand je suis défaussé, invoquez-moi sur une case aléatoire.
 Ali Baba	Quand j'endommage une barrière adverse, piochez une carte.
 Asanbosam	À la révélation : Défaussez une carte aléatoire de coût pair.
 Baby Bear	Quand un ennemi endommage votre barrière ici, infligez 1 dégât à cet ennemi.\nÀ la mort : Ajoutez Papa Bear [4⚔️/4❤️] à votre main.
+Barry	Quand N'IMPORTE QUEL autre personnage survit à des dégâts ici, renvoyez-le dans la main de son propriétaire.
 Beast	Quand vous jouez un allié, je gagne +1⚔️/+1❤️.
 Big Bad Wolf	Après le combat, je gagne +1⚔️/+1❤️.
 Black Knight	À la révélation : Inflige 2 dégâts à l'ennemi en face de moi.
+Butch Cassidy	Quand vous jouez un allié ici, renvoyez-moi dans votre main.
+Cinderella	À la révélation : Ajoutez un Glass Slipper à votre main.\nJ'ai +1⚔️/+1❤️ pour chaque personnage renvoyé du jeu vers une main cette partie.
 Cowardly Lion	Défenseur
 Dark Omen	Détruisez N'IMPORTE QUEL personnage.
 Davy Crockett	Défenseur\nÀ la mort : Le personnage du dessus de votre deck gagne +2⚔️/+2❤️.
@@ -58,25 +64,33 @@ En Passant	Déplacez un allié. Il inflige des dégâts égaux à sa ⚔️ au p
 Flying Monkey	À la révélation : Déplacez N'IMPORTE QUEL autre personnage vers une case aléatoire ici.
 Frog Prince	Au choix : À la révélation : Je gagne +3⚔️ OU À la révélation : Je gagne +3❤️.
 Golden Egg	À la mort : Invoque un Golden Goose [5⚔️/5❤️] sur cette case.
-Humpty	À la mort : Ajoutez une carte aléatoire à votre main.
 Imhotep	À la mort : Infligez 2 dégâts à tous les ennemis ici.
 It's Alive	Invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
 Jack	À la révélation : Détruisez un ennemi aléatoire ayant 7 ⚔️ ou plus.
+Jack-in-the-Box	À la mort : Infligez 2 dégâts à la barrière adverse ici.
 Jill	Quand je subis des dégâts, soignez 2 dégâts de votre barrière ici.
 Kanga	Avant le combat, donnez +1⚔️/+1❤️ aux alliés qui se sont déplacés cette manche.
 King Shahryar	Au début de la manche, piochez une carte. Défaussez-la avant le combat.
+Li'l Billy Goat Gruff	Je ne peux pas subir de dégâts des ennemis avec Défenseur.\nÀ la révélation : Ajoutez Billy Goat Gruff [6⚔️/2❤️] à votre main.
 Mary	À la révélation : Ajoutez un Little Lamb [1⚔️/1❤️] à votre main.\nÀ la mort : Vos Little Lambs partout gagnent +3⚔️/+3❤️ de façon permanente.
 Mind Palace	Piochez 2 cartes.
+Moriarty	Avant le combat, si N'IMPORTE QUELLE carte s'est déplacée cette manche, je gagne +2⚔️/+2❤️.
 Pegasus	Après mon déplacement, je double ma ⚔️.
+Phuong Hoang	Renaissance, Déplacer\nQuand un allié ou une barrière est soigné, je gagne +1⚔️/+1❤️.
 Piggy Bank	Vous gagnez +1 mana de façon permanente.
+Prince Charming	À la révélation : Retirez les capacités de N'IMPORTE QUEL autre personnage.
 Quasimodo	À la révélation : Défaussez votre carte au coût le plus bas. Piochez une carte.
 Queen of the Night	Quand vous jouez un sort, infligez 2 dégâts à la barrière adverse ici.
 Searing Light	Infligez 4 dégâts à un ennemi. Soignez 4 dégâts de votre barrière là-bas.
 Shield Maiden	Bouclier
 Slime	Quand je survis à des dégâts, invoquez un Slime [2⚔️/2❤️] sur une case aléatoire.
+Tigger	Après le combat, je reviens dans votre main et je double ma ⚔️.
+Watson	Après le combat, si aucun ennemi n'a été joué ici cette manche, piochez une carte.
 Wicked Stepsisters
 Wicked Witch of the West	Quand je survis à des dégâts, ajoutez un Flying Monkey [4⚔️/1❤️] à votre main et je me déplace d'une case vers la gauche.
 Baba Yaga	À la révélation : Infligez 1 dégât à N'IMPORTE QUEL autre personnage et donnez-lui +3⚔️.
+Balor	Quand un ennemi se déplace, infligez-lui des dégâts égaux à ma ⚔️.
+Bass Reeves	Les sorts de votre adversaire coûtent 2 de plus.
 Beauty	Quand vous jouez un allié, piochez une carte.
 Beowulf	Quand je survis à des dégâts, je gagne +2⚔️ et j'inflige 2 dégâts à la barrière adverse ici.
 Blow the House Down	Choisissez un allié. Il inflige des dégâts égaux à sa ⚔️ à TOUS les ennemis là-bas.
@@ -87,6 +101,7 @@ Doppelganger	Quand vous défaussez un personnage, je me transforme en une copie 
 Dorothy	Je peux me Déplacer chaque manche.\nJ'ai +1⚔️/+1❤️ pour chaque déplacement d'un allié cette partie.
 Dracula	Quand vous défaussez, je reviens de votre cimetière dans votre main.\nÀ la révélation : Invoquez Brides of Dracula [2⚔️/2❤️] sur une case aléatoire ici.
 Glinda	Quand vous jouez un sort, donnez +1⚔️ aux alliés.
+Hare	Première frappe, Déplacer
 Huntsman	À l'élimination : Je gagne +1⚔️/+1❤️.
 Jekyll	À la révélation : Soignez 3 dégâts de N'IMPORTE QUEL autre personnage ou barrière ici.\nSi je suis en main après le combat, je me transforme en Hyde [5⚔️/3❤️].
 Lancelot	Après l'entrée en jeu d'un allié Bon ici, il gagne +2⚔️/+2❤️.
@@ -97,9 +112,10 @@ Mothman	À la révélation : Ruinez ce lieu.
 Mulan	Double attaque\nQuand une capacité À la révélation d'un allié se produit, répétez-la.
 Necromancer	À la révélation : Défaussez une carte aléatoire pour ajouter 2 Zombies [2⚔️/2❤️] à votre main. Si vous avez défaussé une carte Mauvaise, invoquez ces Zombies à la place.
 Old MacDonald	La première fois que N'IMPORTE QUEL joueur défausse chaque manche, mélangez trois Pumpkins dans le deck adverse.
-Phuong Hoang	Renaissance, Déplacer\nQuand un allié ou une barrière est soigné, je gagne +1⚔️/+1❤️.
+Phantom of the Opera	Contact mortel\nQuand je survis à des dégâts, je me déplace d'une case vers la droite.
 Puck	Quand un ennemi ou la barrière de l'adversaire reçoit des soins, infligez-lui autant de dégâts à la place.
 Queen of Hearts	Première frappe\nQuand une capacité À la mort d'un allié se produit, répétez-la.
+Sherlock	À la révélation : Si un ennemi a été joué ici cette manche, piochez 2 cartes.\nQuand une carte entre dans votre main, je gagne +1⚔️/+1❤️.
 Spellbook	Pour le reste de la partie, ajoutez un sort aléatoire à votre main au début de la manche. Défaussez-le avant le combat.
 Tweedledum	À la révélation : Invoquez Tweedledee, qui est une copie de moi, à un autre lieu aléatoire.
 Underworld Flare	Infligez 6 dégâts à un ennemi. Quand cette carte est défaussée, infligez 6 dégâts à un ennemi aléatoire.
@@ -109,19 +125,23 @@ Wicked Stepmother	Contact mortel\nÀ la révélation : Donne Contact mortel à 
 Baloo
 Bell Witch	Doublez tous vos dégâts ici.
 Bigfoot	Piétinement
+Blue Knight	Avant le combat, si vous êtes en train de perdre ici, je gagne +2⚔️/+2❤️.
 Boitata	Si un sort ou une capacité devait endommager l'une de vos barrières, infligez ces dégâts à la barrière adverse là-bas à la place.
 Bridge Troll	Défenseur
+Buffalo Bill	Tir de précision 1\nQuand vous jouez un allié, j'inflige 1 dégât à la barrière ennemie là-bas.
 Captain Ahab	À la révélation : Défaussez votre carte au coût le plus élevé pour infliger son coût en dégâts à un ennemi.
-Dr. Frank	Avant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
+Dr. Frank	Renaissance\nAvant le combat, invoquez un personnage aléatoire de votre cimetière sur une case aléatoire.
 Eeyore	Piétinement\nQuand je subis des dégâts, je gagne +3⚔️.
+El Charro Negro	À la révélation : Vous gagnez +2 mana de façon permanente.\nÀ la mort : Vous gagnez -2 mana de façon permanente.
 Fairy Godmother	À la révélation : Accorde +3⚔️/+3❤️ à un autre allié.
 Franken Bride	Renaissance\nQuand j'entre en jeu depuis le cimetière, soignez 4 dégâts de votre barrière ici.
 Galahad	À la révélation : Accorde +1⚔️/+1❤️ aux autres alliés.
 Genie	À la révélation : Défaussez votre main. Ajoutez 3 sorts aléatoires à votre main.
 Grendel	Quand j'attaque, infligez 1 dégât à TOUS les autres personnages et barrières ici.
-Hare	Première frappe, Déplacer
 Impundulu	Quand j'attaque, ajoutez un Lightning Strike à votre main. Défaussez-le avant le combat de la manche suivante.
 Merlin	Répétez le premier sort que vous jouez chaque manche.
+Pied Piper	À la révélation : Invoquez ici un personnage aléatoire du deck adverse, mais de votre côté.
+Queen Guinevere	À la révélation : Donnez Bouclier à toutes vos barrières.
 Rain of Arrows	Infligez 2 dégâts à tous les ennemis.
 Sinbad	Quand je subis des dégâts, vous gagnez +1 mana à la manche suivante.
 The Green Knight	Après le combat, je soigne tous les dégâts sur moi-même.
@@ -130,16 +150,17 @@ Cockatrice	Contact mortel\nÀ la mort : Détruisez un ennemi au hasard.
 Frank's Monster	Renaissance\nQuand j'entre en jeu depuis le cimetière, je double ma ⚔️.
 Guy of Gisborne	Double attaque, Tir de précision 1
 Heroic Charge	Les alliés ont +2⚔️ et Piétinement cette manche.
+Jabberwock	À la révélation : Les ennemis joués cette manche se déplacent ici.
 Koschei	À la mort ou quand je suis défaussé : je reviens dans votre main et je gagne +2⚔️/+2❤️ de façon permanente.
 Mowgli	À la révélation : Invoquez Baloo [6⚔️/6❤️] à un autre lieu aléatoire.
 Sorcerer's Apprentice	Quand vous jouez un sort, invoquez un Broomstick [1⚔️/1❤️] sur une case aléatoire.
 Tin Woodman	À la révélation : Soignez 8 dégâts de N'IMPORTE QUEL autre personnage ou barrière ici.
+Bandersnatch	Piétinement
 King Arthur	Bouclier\nÀ la révélation : Donne Bouclier à vos personnages Bons.
 Legion of the Dead	Remplissez votre plateau de Zombies [2⚔️/2❤️].
-Paul Bunyan
 Three Not So Little Pigs	Piétinement\nÀ la révélation : Invoquez un Not So Little Pig [3⚔️/3❤️] avec Piétinement sur une case aléatoire de chaque autre lieu.
-Bandersnatch	Piétinement
 Ellen Trechend	Piétinement\nÀ la révélation : Je gagne +3⚔️/+3❤️ pour chaque carte ennemie ici.
 Forbidden Knowledge	Détruisez TOUS les personnages.
+Paul Bunyan
 Robin Hood	Tir de précision 3\nÀ la révélation : Inflige 2 dégâts à tous les ennemis.
-Obliterate	Infligez 10 dégâts à N'IMPORTE QUEL personnage ou barrière.
+Obliterate	Infligez 9 dégâts à N'IMPORTE QUEL personnage ou barrière.

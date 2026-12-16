@@ -214,7 +214,7 @@ export const zhCnLore: Record<string, ZhCnLore> = {
   roo: { origin: "Kanga 蹦蹦跳跳的小袋鼠，Tigger 最喜欢的玩伴。", text: "移动" },
   rumple: { origin: "侏儒怪，以可怕的代价把稻草纺成金子的小矮人。", text: "展示时：你在下个回合获得 +1 法力。" },
   "run-over": { origin: "多一点冲劲。", text: "给予任意角色 +1⚔️/+1❤️ 和践踏。" },
-  sandman: { origin: "北欧传说中往孩子眼里撒沙子、带来睡眠与梦境的人物。", text: "你的法术费用减少 1 点。" },
+  sandman: { origin: "北欧传说中往孩子眼里撒沙子、带来睡眠与梦境的人物。", text: "你的法术费用减少 1 点（最低1点）。" },
   scarecrow: { origin: "想要一个大脑、结果却是同伴中最聪明的稻草人。", text: "展示时：抽一张牌。" },
   "searing-light": { origin: "灼烧敌人、修补你城墙的光。", text: "对一个敌方角色造成 4 点伤害。治疗 4 点你在该处屏障的伤害。" },
   shahrazad: { origin: "山鲁佐德，靠从不讲完故事熬过一千零一夜的说书人。", text: "当有卡牌进入你的手牌时，治疗 1 点此处你屏障的伤害。" },

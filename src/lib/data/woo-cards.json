@@ -3648,7 +3648,7 @@
       "keywords": [
         "Spell"
       ],
-      "ability": "Your spells cost 1 less to play."
+      "ability": "Your spells cost 1 less to play (minimum 1)."
     },
     {
       "id": "scarecrow",

@@ -1,6 +1,6 @@
 {
  "source": "Materiale ufficiale Koin Games (canale creator, 19/09/2026). Uso autorizzato per i contenuti, non per il design del sito.",
- "generated": "2026-09-19",
+ "generated": "2026-12-16",
  "sizes": {
   "sm": 160,
   "full": 480,
@@ -1653,6 +1653,63 @@
    "h": 690,
    "aw": 560,
    "ah": 437
+  },
+  "C00354_MB": {
+   "slug": "bass-reeves",
+   "w": 480,
+   "h": 690,
+   "aw": 560,
+   "ah": 437
+  },
+  "C00347_MB": {
+   "slug": "blue-knight",
+   "w": 480,
+   "h": 690,
+   "aw": 560,
+   "ah": 437
+  },
+  "C00344_MB": {
+   "slug": "barry",
+   "w": 480,
+   "h": 690,
+   "aw": 560,
+   "ah": 437
+  },
+  "C00345_MB": {
+   "slug": "bell-witch",
+   "w": 480,
+   "h": 690,
+   "aw": 560,
+   "ah": 437
+  },
+  "C00225_SB": {
+   "slug": "eeyores-tail",
+   "w": 480,
+   "h": 691,
+   "aw": 560,
+   "ah": 423
+  },
+  "C00326_MC": {
+   "slug": "phantom-of-the-opera",
+   "w": 480,
+   "h": 690,
+   "aw": 560,
+   "ah": 438,
+   "cover": true
+  },
+  "C00327_SB": {
+   "slug": "phantoms-mask",
+   "w": 480,
+   "h": 691,
+   "aw": 560,
+   "ah": 438
+  },
+  "C00342_MB": {
+   "slug": "little-miss-muffet",
+   "w": 480,
+   "h": 691,
+   "aw": 560,
+   "ah": 438
   }
  }
 }

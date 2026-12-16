@@ -1,4 +1,4 @@
-# Testi ufficiali delle carte in SPAGNOLO, dati del gioco v0-9-0, letti in data 08/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 142 carte della collezione.
+# Testi ufficiali delle carte in SPAGNOLO, dati del gioco v0-9-1, letti in data 16/12/2026 dalle tabelle delle traduzioni del gioco (cartella d'installazione, sola lettura) con scripts/game-texts.mjs: tutte le 163 carte della collezione.
 # Formato: Nome carta<TAB>testo, \n = a capo nella carta; statistiche nella notazione del sito (⚔️ ❤️); le carte senza testo hanno solo il nome.
 # Il testo è trascritto com'è, anche dove il gioco non è coerente. Si rigenera dai file del gioco (procedura in docs/testi-di-gioco.md).
 Itsy Bitsy Spider
@@ -7,6 +7,7 @@ Defense Matrix	Da Escudo a CUALQUIER personaje.
 Dragon's Breath	Inflige 1 de daño a un aliado. Este inflige daño igual a su ⚔️ al enemigo frente a él.
 Eeyore's Tail	Inflige 1 de daño a un personaje. Si esto no lo mata, esta carta vuelve a tu mano.
 Freeze!	Aturde a CUALQUIER personaje.
+Glass Slipper	Devuelve a un aliado y al enemigo frente a él a las manos de sus dueños.
 Mummy	Renacer
 Poison Apple	Da Toque mortal a CUALQUIER personaje.
 Reinforcements	Invoca un Merry Man [1⚔️/1❤️] en dos espacios al azar.
@@ -25,10 +26,12 @@ Card Soldier	Después de moverme, invoca una copia de mí en mi espacio anterior
 Don Quixote	Defensor\nLos enemigos aquí tienen Defensor.
 Esmeralda	Cuando soy descartado, da Escudo a un aliado aleatorio.
 First Aid	Cura 6 de daño de CUALQUIER personaje o barrera.
+Gargoyle	Mover\nCuando otro personaje entra en juego aquí, inflígele 1 de daño.
 Huck Finn
-Jack-in-the-Box	Al morir: Inflige 2 de daño a la barrera del oponente aquí.
+Humpty	Al morir: Añade una carta aleatoria a tu mano.
 Lady of the Lake	Cuando juegas un personaje Bueno, dale Defensor.
 Lightning Strike	Inflige 3 de daño a CUALQUIER personaje o barrera.
+Little Miss Muffet	Cuando un aliado vuelve a tu mano, invoca una Itsy Bitsy Spider [1⚔️/1❤️] en su espacio.
 Magic Lamp	Cuando recibo daño, añade un hechizo aleatorio a tu mano.
 Merlin's Prophecy	Repite el próximo hechizo que juegues esta ronda.
 Morgan le Fay	Al revelar: Descarta tu carta más a la derecha. Añade un hechizo aleatorio a tu mano y reduce su coste en 2.
@@ -38,7 +41,7 @@ Piglet	Al revelar: Da +1⚔️ a los demás aliados aquí.
 Red Knight	Arrollar\nEl personaje frente a mí tiene Arrollar.
 Roo	Mover
 Rumple	Al revelar: Obtienes +1 maná la próxima ronda.
-Sandman	Tus hechizos cuestan 1 menos al jugarlos.
+Sandman	Tus hechizos cuestan 1 menos al jugarlos (mínimo 1).
 Scarecrow	Al revelar: Roba una carta.
 Shahrazad	Cuando una carta entra en tu mano, cura 1 de daño de tu barrera aquí.
 Three Blind Mice	Al morir: Invoca un Mouse [1⚔️/1❤️] en dos espacios al azar.
@@ -48,9 +51,12 @@ Aladdin	Cuando soy descartado, invócame en un espacio aleatorio.
 Ali Baba	Cuando daño la barrera de un oponente, roba una carta.
 Asanbosam	Al revelar: Descarta una carta aleatoria de coste par.
 Baby Bear	Cuando un enemigo daña tu barrera aquí, inflige 1 de daño a ese enemigo.\nAl morir: Añade Papa Bear [4⚔️/4❤️] a tu mano.
+Barry	Cuando CUALQUIER otro personaje sobrevive a un daño aquí, devuélvelo a la mano de su dueño.
 Beast	Cuando juegas un aliado, obtengo +1⚔️/+1❤️.
 Big Bad Wolf	Después del combate, obtengo +1⚔️/+1❤️.
 Black Knight	Al revelar: Inflige 2 de daño al enemigo frente a mí.
+Butch Cassidy	Cuando juegas un aliado aquí, devuélveme a tu mano.
+Cinderella	Al revelar: Añade un Glass Slipper a tu mano.\nTengo +1⚔️/+1❤️ por cada personaje devuelto del juego a una mano esta partida.
 Cowardly Lion	Defensor
 Dark Omen	Destruye a CUALQUIER personaje.
 Davy Crockett	Defensor\nAl morir: El personaje superior de tu mazo obtiene +2⚔️/+2❤️.
@@ -58,25 +64,33 @@ En Passant	Mueve a un aliado. Este inflige daño igual a su ⚔️ al personaje 
 Flying Monkey	Al revelar: Mueve CUALQUIER otro personaje a un espacio aleatorio aquí.
 Frog Prince	Elige una: Al revelar: Obtengo +3⚔️ O Al revelar: Obtengo +3❤️.
 Golden Egg	Al morir: Invoca un Golden Goose [5⚔️/5❤️] en este espacio.
-Humpty	Al morir: Añade una carta aleatoria a tu mano.
 Imhotep	Al morir: Inflige 2 de daño a todos los enemigos aquí.
 It's Alive	Invoca un personaje aleatorio de tu cementerio en un espacio aleatorio.
 Jack	Al revelar: Destruye a un enemigo aleatorio que tenga 7 o más ⚔️.
+Jack-in-the-Box	Al morir: Inflige 2 de daño a la barrera del oponente aquí.
 Jill	Cuando recibo daño, cura 2 de daño de tu barrera aquí.
 Kanga	Antes del combate, da +1⚔️/+1❤️ a los aliados que se movieron esta ronda.
 King Shahryar	Al comienzo de la ronda, roba una carta. Descártala antes del combate.
+Li'l Billy Goat Gruff	No puedo recibir daño de enemigos con Defensor.\nAl revelar: Añade Billy Goat Gruff [6⚔️/2❤️] a tu mano.
 Mary	Al revelar: Añade un Little Lamb [1⚔️/1❤️] a tu mano.\nAl morir: Tus Little Lambs en todas partes obtienen +3⚔️/+3❤️ permanentemente.
 Mind Palace	Roba 2 cartas.
+Moriarty	Antes del combate, si CUALQUIER carta se movió esta ronda, obtengo +2⚔️/+2❤️.
 Pegasus	Después de moverme, duplico mi ⚔️.
+Phuong Hoang	Renacer, Mover\nCuando un aliado o una barrera es curado, obtengo +1⚔️/+1❤️.
 Piggy Bank	Obtienes +1 maná permanentemente.
+Prince Charming	Al revelar: Elimina las habilidades de CUALQUIER otro personaje.
 Quasimodo	Al revelar: Descarta tu carta de menor coste. Roba una carta.
 Queen of the Night	Cuando juegas un hechizo, inflige 2 de daño a la barrera del oponente aquí.
 Searing Light	Inflige 4 de daño a un enemigo. Cura 4 de daño de tu barrera allí.
 Shield Maiden	Escudo
 Slime	Cuando sobrevivo a un daño, invoca un Slime [2⚔️/2❤️] en un espacio aleatorio.
+Tigger	Después del combate, vuelvo a tu mano y duplico mi ⚔️.
+Watson	Después del combate, si ningún enemigo fue jugado aquí esta ronda, roba una carta.
 Wicked Stepsisters
 Wicked Witch of the West	Cuando sobrevivo a un daño, añade un Flying Monkey [4⚔️/1❤️] a tu mano y me muevo un espacio a la izquierda.
 Baba Yaga	Al revelar: Inflige 1 de daño a CUALQUIER otro personaje y dale +3⚔️.
+Balor	Cuando un enemigo se mueve, inflígele daño igual a mi ⚔️.
+Bass Reeves	Los hechizos de tu oponente cuestan 2 más.
 Beauty	Cuando juegas un aliado, roba una carta.
 Beowulf	Cuando sobrevivo a un daño, obtengo +2⚔️ e inflijo 2 de daño a la barrera del oponente aquí.
 Blow the House Down	Elige un aliado. Inflige daño igual a su ⚔️ a TODOS los enemigos allí.
@@ -87,6 +101,7 @@ Doppelganger	Cuando descartas un personaje, me transformo en una copia de ese pe
 Dorothy	Puedo Moverme cada ronda.\nTengo +1⚔️/+1❤️ por cada vez que un aliado se movió esta partida.
 Dracula	Cuando descartas, vuelvo de tu cementerio a la mano.\nAl revelar: Invoca Brides of Dracula [2⚔️/2❤️] en un espacio aleatorio aquí.
 Glinda	Cuando juegas un hechizo, da +1⚔️ a los aliados.
+Hare	Primer golpe, Mover
 Huntsman	Al matar: Obtengo +1⚔️/+1❤️.
 Jekyll	Al revelar: Cura 3 de daño de CUALQUIER otro personaje o barrera aquí.\nSi estoy en la mano después del combate, me transformo en Hyde [5⚔️/3❤️].
 Lancelot	Después de que un aliado Bueno entre en juego aquí, obtiene +2⚔️/+2❤️.
@@ -97,9 +112,10 @@ Mothman	Al revelar: Arruina esta ubicación.
 Mulan	Ataque doble\nCuando ocurre una habilidad Al revelar de un aliado, repítela.
 Necromancer	Al revelar: Descarta una carta aleatoria para añadir 2 Zombies [2⚔️/2❤️] a tu mano. Si descartaste una carta Malvada, invoca esos Zombies en su lugar.
 Old MacDonald	La primera vez que CUALQUIER jugador descarta cada ronda, baraja tres Pumpkins en el mazo de tu oponente.
-Phuong Hoang	Renacer, Mover\nCuando un aliado o una barrera es curado, obtengo +1⚔️/+1❤️.
+Phantom of the Opera	Toque mortal\nCuando sobrevivo a un daño, me muevo un espacio a la derecha.
 Puck	Cuando un enemigo o la barrera del oponente recibe curación, inflige esa cantidad de daño en su lugar.
 Queen of Hearts	Primer golpe\nCuando ocurre una habilidad Al morir de un aliado, repítela.
+Sherlock	Al revelar: Si un enemigo fue jugado aquí esta ronda, roba 2 cartas.\nCuando una carta entra en tu mano, obtengo +1⚔️/+1❤️.
 Spellbook	Durante el resto de la partida, añade un hechizo aleatorio a tu mano al comienzo de la ronda. Descártalo antes del combate.
 Tweedledum	Al revelar: Invoca a Tweedledee, que es una copia de mí, en otra ubicación aleatoria.
 Underworld Flare	Inflige 6 de daño a un enemigo. Cuando esta carta es descartada, inflige 6 de daño a un enemigo aleatorio.
@@ -109,19 +125,23 @@ Wicked Stepmother	Toque mortal\nAl revelar: Da Toque mortal a tus personajes Mal
 Baloo
 Bell Witch	Duplica todo tu daño aquí.
 Bigfoot	Arrollar
+Blue Knight	Antes del combate, si estás perdiendo aquí, obtengo +2⚔️/+2❤️.
 Boitata	Si un hechizo o habilidad fuera a dañar alguna de tus barreras, inflige ese daño a la barrera del oponente allí en su lugar.
 Bridge Troll	Defensor
+Buffalo Bill	Disparo certero 1\nCuando juegas un aliado, inflijo 1 de daño a la barrera enemiga allí.
 Captain Ahab	Al revelar: Descarta tu carta de mayor coste para infligir su coste como daño a un enemigo.
-Dr. Frank	Antes del combate, invoca un personaje aleatorio de tu cementerio en un espacio aleatorio.
+Dr. Frank	Renacer\nAntes del combate, invoca un personaje aleatorio de tu cementerio en un espacio aleatorio.
 Eeyore	Arrollar\nCuando recibo daño, obtengo +3⚔️.
+El Charro Negro	Al revelar: Obtienes +2 de maná permanentemente.\nAl morir: Obtienes -2 de maná permanentemente.
 Fairy Godmother	Al revelar: Da a otro aliado +3⚔️/+3❤️.
 Franken Bride	Renacer\nCuando entro en juego desde el cementerio, cura 4 de daño de tu barrera aquí.
 Galahad	Al revelar: Da a los otros aliados +1⚔️/+1❤️.
 Genie	Al revelar: Descarta tu mano. Añade 3 hechizos aleatorios a tu mano.
 Grendel	Cuando ataco, inflige 1 de daño a TODOS los demás personajes y barreras aquí.
-Hare	Primer golpe, Mover
 Impundulu	Cuando ataco, añade un Lightning Strike a tu mano. Descártalo antes del combate de la próxima ronda.
 Merlin	Repite el primer hechizo que juegues cada ronda.
+Pied Piper	Al revelar: Invoca aquí un personaje aleatorio del mazo del oponente, pero de tu lado.
+Queen Guinevere	Al revelar: Da Escudo a todas tus barreras.
 Rain of Arrows	Inflige 2 de daño a todos los enemigos.
 Sinbad	Cuando recibo daño, obtienes +1 maná la próxima ronda.
 The Green Knight	Después del combate, curo todo el daño de mí mismo.
@@ -130,16 +150,17 @@ Cockatrice	Toque mortal\nAl morir: Destruye un enemigo al azar.
 Frank's Monster	Renacer\nCuando entro en juego desde el cementerio, duplico mi ⚔️.
 Guy of Gisborne	Ataque doble, Disparo certero 1
 Heroic Charge	Los aliados tienen +2⚔️ y Arrollar esta ronda.
+Jabberwock	Al revelar: Los enemigos jugados esta ronda se mueven aquí.
 Koschei	Al morir o al ser descartado: vuelvo a tu mano y obtengo +2⚔️/+2❤️ permanentemente.
 Mowgli	Al revelar: Invoca a Baloo [6⚔️/6❤️] en otra ubicación aleatoria.
 Sorcerer's Apprentice	Cuando juegas un hechizo, invoca una Broomstick [1⚔️/1❤️] en un espacio aleatorio.
 Tin Woodman	Al revelar: Cura 8 de daño de CUALQUIER otro personaje o barrera aquí.
+Bandersnatch	Arrollar
 King Arthur	Escudo\nAl revelar: Da Escudo a tus personajes Buenos.
 Legion of the Dead	Llena tu tablero de Zombies [2⚔️/2❤️].
-Paul Bunyan
 Three Not So Little Pigs	Arrollar\nAl revelar: Invoca un Not So Little Pig [3⚔️/3❤️] con Arrollar en un espacio aleatorio de cada otra ubicación.
-Bandersnatch	Arrollar
 Ellen Trechend	Arrollar\nAl revelar: Obtengo +3⚔️/+3❤️ por cada carta enemiga aquí.
 Forbidden Knowledge	Destruye a TODOS los personajes.
+Paul Bunyan
 Robin Hood	Disparo certero 3\nAl revelar: Inflige 2 de daño a todos los enemigos.
-Obliterate	Inflige 10 de daño a CUALQUIER personaje o barrera.
+Obliterate	Inflige 9 de daño a CUALQUIER personaje o barrera.
