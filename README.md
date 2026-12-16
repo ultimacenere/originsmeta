@@ -579,7 +579,7 @@ Richiesta di Pierluigi: "mi fai un popup per chi entra nel sito che promuova que
 
 ## Popup "Il Market è aperto!!" (dal 16/12/2026)
 
-Richiesta di Pierluigi: "vorrei un popup per chiunque entri nel sito 'il market è aperto!!' e link a omnimeta.shop". Testi e interruttore in `src/lib/shopPromo.ts` (`SHOP_PROMO`: `null` lo spegne, un id nuovo lo fa ricomparire a tutti), componente `src/components/ShopPromo.tsx`. Si apre una volta per browser (chiave `originsmeta.shopPromo.v1`), 2 secondi dopo la scelta sui cookie, con le stesse regole di convivenza e le stesse pagine escluse del popup di un torneo. Misura: `shop_promo_view`, `shop_click` con `placement=popup`, `shop_promo_close`.
+Richiesta di Pierluigi: "vorrei un popup per chiunque entri nel sito 'il market è aperto!!' e link a omnimeta.shop". Testi e interruttore in `src/lib/shopPromo.ts` (`SHOP_PROMO`: `null` lo spegne, un id nuovo lo fa ricomparire a tutti), componente `src/components/ShopPromo.tsx`. Si apre una volta per browser (chiave `originsmeta.shopPromo.v1`), 2 secondi dopo la scelta sui cookie (se nessuna finestra la chiede, dopo circa 8), con le stesse regole di convivenza e le stesse pagine escluse del popup di un torneo. Misura: `shop_promo_view`, `shop_click` con `placement=popup`, `shop_promo_close`.
 
 ## Pop-up dei feedback (dal 22/09/2026)
 

@@ -4,7 +4,7 @@ import type { Locale } from "./i18n";
  * Popup "Il Market è aperto!!" (16/12/2026, Pierluigi: "vorrei un popup per chiunque entri nel sito 'il market è aperto!!' e
  * link a omnimeta.shop"). Lo shop è aperto agli acquisti dalla sera del 15/12/2026. Componente ShopPromo.tsx, montato nel
  * layout della lingua: si apre da solo una volta per browser, con le stesse regole del popup di un torneo
- * (tournamentPromo.ts): dopo la scelta sui cookie, mai mentre si scrive, mai insieme a un altro riquadro, non in accesso,
+ * (tournamentPromo.ts): dopo la scelta sui cookie (o dopo 6 secondi se nessuna finestra la chiede), mai mentre si scrive, mai insieme a un altro riquadro, non in accesso,
  * account, strumenti e moduli (`promoQuietPath`: lì aspetta la pagina successiva).
  *
  * `SHOP_PROMO` = null lo spegne; un id nuovo lo fa ricomparire anche a chi l'ha già chiuso.
@@ -16,6 +16,9 @@ export const SHOP_PROMO_SEEN_KEY = "originsmeta.shopPromo.v1";
 
 /** Attesa dopo il banner dei cookie, e fra un tentativo e l'altro. */
 export const SHOP_PROMO_DELAY_MS = 2000;
+
+/** Senza una scelta sui cookie: dopo quanto si guarda se qualcuno la sta davvero chiedendo (il nostro banner arriva entro 3,5 s). */
+export const SHOP_PROMO_NO_CONSENT_MS = 6000;
 
 export type ShopPromoText = { title: string; pitch: string; cta: string; later: string; close: string };
 

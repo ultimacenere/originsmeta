@@ -7,7 +7,7 @@ import { CONSENT_EVENT, PREFERENCES_EVENT, getConsent, type Consent } from "@/li
 import { trackEvent } from "@/lib/analytics";
 import { isBusy, otherPanelOpen, setPanelOpen } from "@/lib/autoOpen";
 import { promoQuietPath } from "@/lib/tournamentPromo";
-import { SHOP_PROMO_DELAY_MS, SHOP_PROMO_SEEN_KEY, type ShopPromoText } from "@/lib/shopPromo";
+import { SHOP_PROMO_DELAY_MS, SHOP_PROMO_NO_CONSENT_MS, SHOP_PROMO_SEEN_KEY, type ShopPromoText } from "@/lib/shopPromo";
 
 /** Nome del popup fra i riquadri che si aprono da soli (src/lib/autoOpen.ts). */
 const PANEL_ID = "shop-promo";
@@ -58,7 +58,9 @@ export function ShopPromoDialog({ id, href, text }: { id: string; href: string; 
   const consent = useSyncExternalStore<Consent | null | typeof UNKNOWN>(subscribeConsent, getConsent, consentOnServer);
   const [bannerReopened, setBannerReopened] = useState(false);
   const [decidedInTab, setDecidedInTab] = useState(false);
-  const bannerOpen = consent === UNKNOWN || bannerReopened || (consent === null && !decidedInTab);
+  // nessuna richiesta di consenso a schermo, pur senza una scelta salvata: vedi l'effetto qui sotto
+  const [noConsentUi, setNoConsentUi] = useState(false);
+  const bannerOpen = consent === UNKNOWN || bannerReopened || (consent === null && !decidedInTab && !noConsentUi);
 
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -80,6 +82,36 @@ export function ShopPromoDialog({ id, href, text }: { id: string; href: string; 
       window.removeEventListener(CONSENT_EVENT, decided);
     };
   }, []);
+
+  // Senza una scelta sui cookie si aspetta, ma solo se qualcuno la sta chiedendo: con Nitro il nostro banner può non
+  // comparire e la loro finestra nemmeno, e il popup non si aprirebbe mai ("chiunque entri nel sito"). Dopo
+  // SHOP_PROMO_NO_CONSENT_MS si guarda se c'è a schermo il nostro banner o la finestra di Nitro (`cmpuishown`); se non c'è
+  // nessuna delle due si va avanti, altrimenti si ricontrolla.
+  useEffect(() => {
+    if (consent !== null || decidedInTab || noConsentUi) return;
+    let nitroShown = false;
+    let listening = false;
+    const listen = () => {
+      const tcf = window.__tcfapi;
+      if (listening || typeof tcf !== "function") return;
+      listening = true;
+      tcf("addEventListener", 2, (data, success) => {
+        if (success && data) nitroShown = data.eventStatus === "cmpuishown";
+      });
+    };
+    let timer = 0;
+    const check = () => {
+      listen();
+      if (nitroShown || document.querySelector('[aria-labelledby="cookie-title"]')) timer = window.setTimeout(check, SHOP_PROMO_DELAY_MS);
+      else setNoConsentUi(true);
+    };
+    const early = window.setTimeout(listen, SHOP_PROMO_NO_CONSENT_MS / 2);
+    timer = window.setTimeout(check, SHOP_PROMO_NO_CONSENT_MS);
+    return () => {
+      window.clearTimeout(early);
+      window.clearTimeout(timer);
+    };
+  }, [consent, decidedInTab, noConsentUi]);
 
   useEffect(() => {
     if (open || quiet || bannerOpen || seen(id)) return;
