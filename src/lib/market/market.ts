@@ -292,6 +292,38 @@ export function emptyAnswer(start: number, page: SearchPage): boolean {
   return page.seen === 0 && (page.total === 0 || start < page.total);
 }
 
+/**
+ * Un giro con molti meno pezzi del precedente non toglie prezzi (16/12/2026). `emptyAnswer` ferma le pagine vuote; queste due
+ * fermano le risposte piene a metà: un totale sceso di colpo di oltre un quinto, o un giro finito che non ha visto oltre un
+ * quinto dei pezzi con un prezzo. Se nessun giro finisce da `SWEEP_PATIENCE_MS` il mercato si è ristretto davvero e si accetta.
+ */
+export const SWEEP_MIN_SHARE = 0.8;
+export const SWEEP_PATIENCE_MS = 6 * 3600_000;
+/** Quante volte si richiede una pagina che non torna, e dopo quanto. */
+export const PAGE_RETRIES = 2;
+export const PAGE_RETRY_MS = 10_000;
+
+/** Lo stato del giro com'è in market_sources (`total` = quanti pezzi diceva Steam nell'ultima pagina salvata). */
+export type SweepState = { total: number | null; sweep_started_at: string | null; last_sweep_at: string | null };
+
+const patienceOver = (state: SweepState | null, now: number) => !state?.last_sweep_at || now - Date.parse(state.last_sweep_at) > SWEEP_PATIENCE_MS;
+
+/** Il mercato si è ristretto troppo in una volta per crederci? */
+export function shrunkAnswer(page: Pick<SearchPage, "total">, state: SweepState | null, now: number): boolean {
+  return page.total < (state?.total ?? 0) * SWEEP_MIN_SHARE && !patienceOver(state, now);
+}
+
+/**
+ * Il giro è finito: i pezzi non visti si possono segnare senza offerte? `priced` = i pezzi con un prezzo nel database,
+ * `lastPage` = i nomi della pagina ancora da salvare, `start` = da dove comincia quella pagina (0 = tutto il giro è lei).
+ */
+export function sweepTrusted(priced: readonly { hash_name: string; last_seen: string }[], lastPage: readonly string[], start: number, state: SweepState | null, now: number): boolean {
+  const started = start > 0 && state?.sweep_started_at ? Date.parse(state.sweep_started_at) : Infinity;
+  const fresh = new Set(lastPage);
+  const missing = priced.filter((it) => !fresh.has(it.hash_name) && Date.parse(it.last_seen) < started).length;
+  return missing <= priced.length * (1 - SWEEP_MIN_SHARE) || patienceOver(state, now);
+}
+
 export function parseSearchPage(json: unknown): SearchPage | null {
   if (!json || typeof json !== "object") return null;
   const data = (json as { data?: unknown }).data;
