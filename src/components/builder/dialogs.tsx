@@ -137,7 +137,8 @@ export function CompareDialog({
   linkCode: (d: DeckState) => string | null;
   /** può chiedere quota e win rate (con l'accesso) */
   stats: boolean;
-  onDuplicate: (from: number, to: number) => void;
+  /** copia un mazzo in un'altra casella; assente con un mazzo solo */
+  onDuplicate?: (from: number, to: number) => void;
 }) {
   const [a, setA] = useState(first);
   const [b, setB] = useState(() => {
@@ -208,7 +209,7 @@ export function CompareDialog({
     <select value={value} onChange={(e) => set(Number(e.target.value))} aria-label={labels.deckLabel}>
       {decks.map((d, i) => (
         <option key={i} value={i} disabled={i === other}>
-          {letter(i)}: {d.name.trim() || ui.untitled}
+          {letter(i)}: {d.name.trim() || (d.legendary && cardOf(d.legendary)?.name) || ui.untitled}
         </option>
       ))}
     </select>
@@ -253,11 +254,13 @@ export function CompareDialog({
           {rate.some((r) => typeof r === "number") ? row(ui.listWinRate, pct(rate[0]), pct(rate[1])) : null}
         </tbody>
       </table>
-      <div className={s.buttons}>
-        <button type="button" className="btn btn-ghost" disabled={!deckSlugs(A).length} onClick={() => onDuplicate(a, b)}>
-          {fill(ui.duplicate, { a: letter(a), b: letter(b) })}
-        </button>
-      </div>
+      {onDuplicate ? (
+        <div className={s.buttons}>
+          <button type="button" className="btn btn-ghost" disabled={!deckSlugs(A).length} onClick={() => onDuplicate(a, b)}>
+            {fill(ui.duplicate, { a: letter(a), b: letter(b) })}
+          </button>
+        </div>
+      ) : null}
     </Modal>
   );
 }
@@ -282,7 +285,8 @@ export function DraftsDialog({
 }: Common & {
   drafts: Draft[];
   cardOf: CardOf;
-  slot: string;
+  /** la casella in cui si apre una bozza; null con un mazzo solo */
+  slot: string | null;
   canKeep: boolean;
   loggedIn: boolean;
   onKeep: () => void;
@@ -329,7 +333,7 @@ export function DraftsDialog({
       </li>
     );
   };
-  const openLabel = fill(ui.draftOpen, { x: slot });
+  const openLabel = slot ? fill(ui.draftOpen, { x: slot }) : ui.draftOpenOne;
   return (
     <Modal title={ui.drafts} close={labels.close} onClose={onClose} toast={toast}>
       <p className={s.small}>{ui.draftsNote}</p>

@@ -793,10 +793,21 @@ export function DeckBuilder({
   const deckEmpty = isEmptyDeck(deck);
   /** torneo a due mazzi senza carte in comune (Christmas Clash, 17–20/12/2026) */
   const twoDecks = Boolean(extras.event) && eventOpen && eventOn && mode === "tournament" && !locked;
-  const tabs = twoDecks ? [0, 1] : count > 1 && (!locked || mode === "tournament") ? indices : [];
+  // "Singolo" (16/12/2026, Pierluigi): un mazzo solo, senza caselle. Quelli delle altre caselle restano per Conquest.
+  const tabs = twoDecks ? [0, 1] : count > 1 && mode === "tournament" ? indices : [];
+  /** "Confronta": le caselle in vista; con un mazzo solo, quello in vista con i mazzi delle altre caselle e con le bozze */
+  const alone = tabs.length === 0;
+  const others = useMemo(() => {
+    if (!alone || locked) return [];
+    const byCode = new Map<string, DeckState>();
+    for (const d of [...decks.filter((_, j) => j !== active), ...drafts.flatMap((x) => decodeOmCode(x.code) ?? [])]) if (!isEmptyDeck(d)) byCode.set(encodeOmCode(d), d);
+    byCode.delete(encodeOmCode({ ...emptyDeck(), ...decks[active] }));
+    return [...byCode.values()];
+  }, [alone, locked, decks, active, drafts]);
+  const compareDecks = alone ? [deck, ...others] : tabs.map((j) => decks[j]);
   const inOther = new Map(twoDecks ? deckSlugs(decks[1 - Math.min(1, active)]).map((x) => [x, letter(1 - Math.min(1, active))] as const) : []);
-  const chooseFormat = (f: "free" | "conquest" | "event") => {
-    setMode(f === "free" ? "single" : "tournament");
+  const chooseFormat = (f: "single" | "conquest" | "event") => {
+    setMode(f === "single" ? "single" : "tournament");
     setEventOn(f === "event");
     if (f === "event" && active > 1) setActive(0);
   };
@@ -1147,7 +1158,7 @@ export function DeckBuilder({
       {label}
     </button>
   );
-  const formatNow = twoDecks ? "event" : mode === "tournament" ? "conquest" : "free";
+  const formatNow = twoDecks ? "event" : mode === "tournament" ? "conquest" : "single";
   const toastEl = (
     <p role="status" className={`${s.toast} ${toast ? s.toastOn : ""}`}>
       {toast}
@@ -1164,7 +1175,7 @@ export function DeckBuilder({
         {heading ? <div className={s.heading}>{heading}</div> : null}
         {locked ? null : (
           <div className={s.seg} role="group" aria-label={ui.formatAria}>
-            {segment("free", formatNow === "free", ui.formatFree, () => chooseFormat("free"))}
+            {segment("single", formatNow === "single", ui.formatSingle, () => chooseFormat("single"))}
             {segment("conquest", formatNow === "conquest", ui.formatConquest, () => chooseFormat("conquest"))}
             {extras.event && eventOpen ? segment("event", formatNow === "event", fill(ui.formatEvent, { event: extras.event.name }), () => chooseFormat("event")) : null}
           </div>
@@ -1402,7 +1413,7 @@ export function DeckBuilder({
               {loggedIn === false ? <Lock label={labels.loginRequired} /> : null}
               {saving ? labels.savingPrivate : savedNow ? labels.saved : labels.savePrivate}
             </button>
-            {tabs.length > 1 ? (
+            {compareDecks.length > 1 ? (
               <button type="button" className="btn btn-ghost" onClick={() => setDialog("compare")}>
                 {ui.compare}
               </button>
@@ -1489,12 +1500,12 @@ export function DeckBuilder({
       {dialog === "compare" ? (
         <CompareDialog
           {...dialogProps}
-          decks={tabs.map((i) => decks[i])}
-          first={active}
+          decks={compareDecks}
+          first={alone ? 0 : active}
           cardOf={lookup}
           linkCode={(d) => encodeDeckLink(d, (x) => lookup(x)?.linkId)}
           stats={canStats}
-          onDuplicate={(from, to) => {
+          onDuplicate={alone ? undefined : (from, to) => {
             keepDraft(decks[to]);
             const copy: DeckState = { ...decks[from], name: decks[from].name ? `${decks[from].name} 2`.slice(0, 60) : "" };
             if (draftLink.current?.slot === to) draftLink.current = null;
@@ -1510,7 +1521,7 @@ export function DeckBuilder({
           {...dialogProps}
           drafts={drafts}
           cardOf={lookup}
-          slot={letter(active)}
+          slot={alone ? null : letter(active)}
           canKeep={!deckEmpty}
           loggedIn={loggedIn === true}
           onKeep={() => {
