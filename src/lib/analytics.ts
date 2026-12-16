@@ -145,8 +145,11 @@
  *                         di una scheda carta (27/10/2026; card dal 02/11/2026;
  *                         le visite alla landing sono le pagine viste
  *                         di /xx/kickstarter)
- *     shop_click          clic su "Registrati a OmniMeta Shop" della slide della placement (slider)
- *                         home, verso omnimeta.shop/login (28/11/2026)
+ *     shop_click          clic verso omnimeta.shop dalla slide della home         placement (slider | popup)
+ *                         (28/11/2026) o dal popup "Il Market è aperto!!" (16/12/2026)
+ *     shop_promo_view     il popup "Il Market è aperto!!" si apre da solo         promo (id in shopPromo.ts)
+ *                         (16/12/2026, ShopPromo.tsx): una volta per browser
+ *     shop_promo_close    popup chiuso senza andare allo shop                     promo, method (come tournament_promo_close)
  *     site_switch         clic su un altro sito del network nella tendina del logo site (id di SITES in siteSwitcher.ts:
  *                         (SiteSwitcher, 01/12/2026)                              forevermeta, guildrunmeta, d5meta)
  *     creator_apply_click clic su "Chiedi il ruolo Creator" della pagina      placement (hero | join | twitch: il passo
@@ -320,7 +323,9 @@ export type EventParams = {
   analytics_download: { placement: "top" | "install" | "twitch" | "tracker2" };
   kickstarter_click: { placement: string };
   kickstarter_landing_open: { placement: "slider" | "site_bar" | "home_bar" | "guide" | "card" };
-  shop_click: { placement: "slider" };
+  shop_click: { placement: "slider" | "popup" };
+  shop_promo_view: { promo: string };
+  shop_promo_close: { promo: string; method: "close" | "later" | "esc" | "backdrop" };
   site_switch: { site: string };
   creator_apply_click: { placement: string };
   creator_kit_download: { file: string; placement: string };
@@ -394,6 +399,8 @@ export const VERCEL_PROPS = {
   kickstarter_click: ["placement"],
   kickstarter_landing_open: ["placement"],
   shop_click: ["placement"],
+  shop_promo_view: ["promo"],
+  shop_promo_close: ["method", "promo"],
   site_switch: ["site"],
   creator_apply_click: ["placement"],
   creator_kit_download: ["file", "placement"],

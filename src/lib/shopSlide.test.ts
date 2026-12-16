@@ -1,13 +1,13 @@
 /**
  * Test della slide di OmniMeta Shop nella home (28/11/2026): `node --test src/lib/shopSlide.test.ts`.
  * Tutte e otto le lingue, nessun campo vuoto, l'immagine c'è, il francese ha lo spazio insecabile prima dei due punti, e il
- * testo dice nelle prime due righe che gli acquisti non sono aperti (sul telefono il testo si ferma a due righe).
+ * testo dice nelle prime due righe che il Market è aperto (sul telefono il testo si ferma a due righe).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { SHOP_URL, shopSlideLabels } from "./shopSlide.ts";
+import { SHOP_HOME_URL, shopSlideLabels } from "./shopSlide.ts";
 
 // le lingue del sito (i18n.ts non si importa: carica i dizionari)
 const locales = ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"] as const;
@@ -20,16 +20,16 @@ test("otto lingue, campi pieni", () => {
   }
 });
 
-test("che gli acquisti non sono aperti sta nelle prime 95 lettere (due righe sul telefono)", () => {
+test("che il Market è aperto sta nelle prime 95 lettere (due righe sul telefono)", () => {
   const mark: Record<string, RegExp> = {
-    en: /buying isn't open yet/,
-    it: /gli acquisti non sono ancora aperti/,
-    es: /las compras aún no están abiertas/,
-    fr: /pas encore les achats/,
-    pt: /as compras ainda não abriram/,
-    de: /Kaufen noch nicht/,
-    ru: /покупать пока нельзя/,
-    "zh-cn": /还不能购买/,
+    en: /the Market is open/,
+    it: /il Market è aperto/,
+    es: /el Market está abierto/,
+    fr: /le Market est ouvert/,
+    pt: /o Market está aberto/,
+    de: /Der Market ist offen/,
+    ru: /Маркет открыт/,
+    "zh-cn": /市场已开放/,
   };
   for (const l of locales) {
     const text = shopSlideLabels[l as keyof typeof shopSlideLabels].text;
@@ -45,6 +45,6 @@ test("francese con lo spazio insecabile prima dei due punti", () => {
 });
 
 test("indirizzo e immagine", () => {
-  assert.equal(SHOP_URL, "https://omnimeta.shop/login");
+  assert.equal(SHOP_HOME_URL, "https://omnimeta.shop");
   assert.ok(fs.existsSync(new URL("../../public/media/omnimeta-shop-slide.webp", import.meta.url)));
 });

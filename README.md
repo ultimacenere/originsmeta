@@ -577,6 +577,10 @@ Richiesta di Pierluigi: "mi fai un popup per chi entra nel sito che promuova que
 - **Misura**: `tournament_promo_view`, `tournament_promo_click`, `tournament_promo_close` (tabella qui sotto).
 - **Per il prossimo torneo** si cambia `TOURNAMENT_PROMO` (uno slug nuovo lo fa ricomparire anche a chi ha chiuso il precedente); `null` lo spegne. Il torneo deve essere in calendario (`listed`).
 
+## Popup "Il Market è aperto!!" (dal 16/12/2026)
+
+Richiesta di Pierluigi: "vorrei un popup per chiunque entri nel sito 'il market è aperto!!' e link a omnimeta.shop". Testi e interruttore in `src/lib/shopPromo.ts` (`SHOP_PROMO`: `null` lo spegne, un id nuovo lo fa ricomparire a tutti), componente `src/components/ShopPromo.tsx`. Si apre una volta per browser (chiave `originsmeta.shopPromo.v1`), 2 secondi dopo la scelta sui cookie (se nessuna finestra la chiede, dopo circa 8), con le stesse regole di convivenza e le stesse pagine escluse del popup di un torneo. Misura: `shop_promo_view`, `shop_click` con `placement=popup`, `shop_promo_close`.
+
 ## Pop-up dei feedback (dal 22/09/2026)
 
 Richiesta di Pierluigi e Davdas dopo la demo: nei primi giorni dopo il lancio chi arriva sul sito è motivato, quindi un pannello chiede "che cosa ti piace, che cosa manca, che cosa non funziona?". È una misura del rodaggio: **va spenta dopo**.
@@ -1007,6 +1011,8 @@ I primi quattro (online con a9400e8) hanno tenuto nome e parametri quando è arr
 | `kickstarter_landing_open` | clic verso la landing /kickstarter dalla slide della home, dalla barra in cima al sito o dal riquadro della guida (27/10/2026); le visite alla landing sono le pagine viste di `/xx/kickstarter` in Vercel. Clic, visite e clic verso Kickstarter stanno nella dashboard privata "OriginsMeta in numbers" | `placement` (slider \| site_bar \| guide) |
 | `for_creators_open` | clic verso la pagina per i creator `/for-creators` (12/11/2026, attributi sul link, `forCreatorsTrack`): la voce del menu dell'account e il riquadro di `/account` li vede solo chi ha un ruolo con vetrina, `/creators` e il footer tutti. Le visite alla pagina sono le pagine viste di `/xx/for-creators` | `placement` (account_menu \| account \| creators \| footer) |
 | `twitch_setup_click` | clic su un link della pagina `/twitch`, il layout di Twitch in una schermata (12/11/2026, attributi sul link, `twitchSetupTrack`); il download del passo 1 è `analytics_download` con `placement=twitch`, la richiesta del ruolo del passo zero `creator_apply_click` con `placement=twitch`, le visite sono le pagine viste di `/xx/twitch` | `target` (extension \| code \| twitch_code \| guides \| login: l'accesso del passo zero) |
+| `shop_promo_view` | il popup "Il Market è aperto!!" si apre da solo (16/12/2026, `ShopPromo`), una volta per browser | `promo` (l'id in `shopPromo.ts`) |
+| `shop_promo_close` | popup chiuso senza andare allo shop (il clic è `shop_click` con `placement=popup`) | `promo`, `method` (close \| later \| esc \| backdrop) |
 | `tournament_promo_view` | il popup di un torneo si apre da solo (05/11/2026, `TournamentPromo`), una volta per browser | `tournament` (il tag, OM-XXXX) |
 | `tournament_promo_click` | clic su "Iscriviti al torneo" del popup, verso la scheda del torneo (l'iscrizione vera è `tournament_join`) | `tournament` |
 | `tournament_promo_close` | popup chiuso senza andare al torneo | `tournament`, `method` (close \| later \| esc \| backdrop) |
