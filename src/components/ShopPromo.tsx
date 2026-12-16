@@ -202,7 +202,7 @@ export function ShopPromoDialog({ id, href, text }: { id: string; href: string; 
             >
               {text.cta} →
             </a>
-            <button type="button" className="btn btn-ghost flex-none max-sm:w-full" onClick={() => finish("later")}>
+            <button type="button" className="btn btn-ghost flex-none justify-center text-center max-sm:w-full" onClick={() => finish("later")}>
               {text.later}
             </button>
           </div>
