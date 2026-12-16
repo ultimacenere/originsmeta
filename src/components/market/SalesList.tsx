@@ -116,7 +116,7 @@ export function SalesList({
                       )}
                       <span className="block truncate text-xs text-pale-muted">{[...r.piece.tags, ...(r.n > 1 ? [fillMarket(piecesLabel, { n: int(r.n) })] : [])].join(" · ")}</span>
                     </span>
-                    <span className="mkt-offer-end">
+                    <span className="mkt-offer-end is-stack">
                       <span className="text-xs text-pale-muted">
                         <ReadAgo iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
                       </span>

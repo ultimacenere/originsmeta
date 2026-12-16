@@ -923,14 +923,20 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   list-style: none;
 }
 .mkt-offers + .mkt-offers.is-table { margin-top: 1.25rem; }
+/* righe in linea fra una colonna e l'altra (16/12/2026, Pierluigi: "rimetti in linea la tabella"): tutte la stessa altezza,
+   titoletti e annunci sotto la media compresi, e gli stessi margini; un segno in più si disegna dentro la riga */
 .mkt-offers.is-table li {
+  --mkt-line: 4rem;
+  position: relative;
+  isolation: isolate;
   break-inside: avoid;
   container-type: inline-size;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 3.1rem;
-  padding: 0.2rem 0;
+  box-sizing: border-box;
+  min-height: var(--mkt-line);
+  padding: 0.15rem 0.6rem;
   border-bottom: 1px solid var(--color-felt-line);
 }
 /* titoletto di una fascia di tempo: nella colonna, sopra la prima riga della fascia; in schede riga intera */
@@ -948,6 +954,11 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
+.mkt-offers.is-table > li.mkt-band {
+  align-items: flex-end;
+  min-height: var(--mkt-line);
+  padding: 0 0.6rem 0.45rem;
+}
 .mkt-offers > li.mkt-band h2 {
   color: var(--color-chalk);
   font-family: var(--font-display);
@@ -960,11 +971,16 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   height: 40px;
 }
 .mkt-offers.is-table .mkt-name {
-  display: block;
-  line-height: 1.3;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.25;
 }
 @media (min-width: 640px) {
   .mkt-offers.is-table .mkt-name {
+    display: block;
+    line-height: 1.3;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1010,14 +1026,40 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   flex-direction: column;
   align-items: flex-end;
 }
-/* annuncio sotto la media (16/12/2026, deals.ts): bordo col gradiente dei tasti principali. La riga sporge di quanto è
-   spesso il bordo, così testi e prezzi restano incolonnati con le altre */
-.mkt-offers.is-table li.is-deal {
-  margin: 3px -0.5rem;
-  padding: 0.2rem calc(0.5rem - 2px);
+/* annuncio sotto la media (16/12/2026, deals.ts): bordo col gradiente dei tasti principali, disegnato dietro la riga senza
+   cambiarne le misure */
+.mkt-offers.is-table li.is-deal { border-bottom-color: transparent; }
+.mkt-offers.is-table li.is-deal::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0 1px;
+  z-index: -1;
   border: 2px solid transparent;
   border-radius: 8px;
   background: linear-gradient(var(--color-night), var(--color-night)) padding-box, var(--grad-ig) border-box;
+}
+/* prezzo e, sotto, il tempo in una colonna larga uguale in ogni riga; a sinistra lo scarto, se c'è */
+.mkt-offers.is-table .mkt-offer-end.is-stack {
+  display: grid;
+  grid-template-columns: auto minmax(5.9rem, auto);
+  align-items: center;
+  justify-items: end;
+  column-gap: 0.6rem;
+}
+.mkt-offers.is-table .is-stack .mkt-offer-cost { display: contents; }
+.mkt-offers.is-table .is-stack > :not(.mkt-offer-cost, .mkt-offer-price) { grid-area: 2 / 2; white-space: nowrap; }
+.mkt-offers.is-table .is-stack .mkt-offer-price { grid-area: 1 / 2; }
+.mkt-offers.is-table .is-stack .mkt-deal { grid-area: 2 / 1; padding: 0; }
+.mkt-offers.is-table .mkt-offer-price { min-height: 1.5rem; }
+/* il segno Shop va sotto il nome quando non ci sta accanto: più basso, perché la riga non cresca */
+.mkt-offers.is-table .mkt-shop-mark { min-height: 1.1rem; line-height: 1.2; }
+.mkt-offers.is-table .mkt-name-line { row-gap: 0; }
+/* telefono: prezzo, tempo e scarto uno sotto l'altro, sempre alla stessa altezza */
+@container (max-width: 22rem) {
+  .mkt-offers.is-table .mkt-offer-end.is-stack { grid-template-columns: 5.4rem; grid-template-rows: 1.3rem 1rem 1.05rem; }
+  .mkt-offers.is-table .is-stack .mkt-offer-price { grid-area: 1 / 1; min-height: 1.3rem; }
+  .mkt-offers.is-table .is-stack > :not(.mkt-offer-cost, .mkt-offer-price) { grid-area: 2 / 1; }
+  .mkt-offers.is-table .is-stack .mkt-deal { grid-area: 3 / 1; }
 }
 .mkt-view.is-cards li.is-deal .mkt-row {
   border-color: transparent;
@@ -1057,14 +1099,19 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
 .mkt-bell:hover,
 .mkt-bell:focus-visible { color: var(--color-mint); }
 .mkt-view.is-cards .mkt-bell { width: auto; margin: 0; justify-content: flex-start; }
-/* colonna larga: quando e prezzo affiancati; stretta: uno sopra l'altro, così il nome resta intero */
-@container (min-width: 26.5rem) {
-  .mkt-offers.is-table .mkt-offer-end {
+/* colonna stretta: dello scarto resta la percentuale, così il nome resta intero */
+.mkt-offers.is-table .mkt-deal { font-size: 0; }
+.mkt-offers.is-table .mkt-deal b { font-size: 0.72rem; }
+/* colonna larga: scarto con la sua parola su due righe, accanto al prezzo */
+@container (min-width: 25.5rem) {
+  .mkt-offers.is-table .is-stack .mkt-deal { grid-area: 1 / 1 / 3 / 2; flex-direction: column; gap: 0.1rem; }
+  .mkt-offers.is-table .mkt-deal { font-size: 0.72rem; }
+  .mkt-offers.is-table .mkt-offer-end:not(.is-stack) {
     flex-direction: row;
     align-items: center;
     gap: 0.85rem;
   }
-  .mkt-offers.is-table .mkt-offer-price { min-width: 5.6rem; justify-content: flex-end; }
+  .mkt-offers.is-table .mkt-offer-price { min-width: 6.1rem; justify-content: flex-end; }
 }
 .mkt-offer-price {
   display: inline-flex;

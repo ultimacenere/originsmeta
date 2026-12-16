@@ -213,7 +213,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                     {[...r.piece.tags, ...(r.n > 1 ? [fillMarket(L.pieces, { n: int(r.n) })] : [])].join(" · ")}
                   </span>
                 </span>
-                <span className="mkt-offer-end">
+                <span className="mkt-offer-end is-stack">
                   {r.seen ? when(r.seen) : null}
                   <span className="mkt-offer-cost">
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
