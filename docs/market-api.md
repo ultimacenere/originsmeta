@@ -128,7 +128,9 @@ Risposta (`MarketApiBoard`):
 sullo Shop, ultimo cambio tra quegli annunci; `null` se il pezzo non è in vendita sullo Shop o la fonte non è in uso.
 `steam.grades` (13/12/2026): prezzo più basso e offerte di ogni grado in vendita, dal più alto (`S`, `10E` = Enhanced 10,
 `10`, `9.5` … `1`, `-` = copie senza grado); `null` se il pezzo non ha gradi o non li abbiamo ancora letti.
-`best`: la fonte più conveniente tra quelle in uso (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte.
+`best`: la fonte più conveniente fra i prezzi della risposta (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte.
+Con `source=shop` il confronto comprende anche Steam (dal 16/12/2026; prima era sempre `shop`). I due prezzi sono i più
+bassi di ogni fonte per lo stesso nome di Steam: possono essere copie di grado diverso.
 
 `query` è la query string dei filtri applicati (solo quelli diversi dalla partenza): aggiunta a `/<lingua>/market?`
 apre lo stesso tabellone sul sito.

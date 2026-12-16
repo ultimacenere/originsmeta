@@ -12,6 +12,10 @@ import {
   STEAM_SEARCH_HEADERS,
   groupedOnly,
   emptyAnswer,
+  PAGE_RETRIES,
+  PAGE_RETRY_MS,
+  shrunkAnswer,
+  sweepTrusted,
   type MarketCardRef,
   type MarketSourceId,
 } from "./market";
@@ -68,13 +72,15 @@ export async function collectMarket(secret: string, budgetMs = 100_000): Promise
     const source = MARKET_SOURCES[id];
     const run: SourceRun = { source: id, pages: 0, items: 0, done: false };
     runs.push(run);
-    const cursor = await db.from("market_sources").select("cursor_start").eq("id", id).maybeSingle();
+    const readState = () => db.from("market_sources").select("cursor_start, total, sweep_started_at, last_sweep_at").eq("id", id).maybeSingle();
+    const cursor = await readState();
     if (cursor.error) {
       if (MISSING.has(cursor.error.code ?? "")) return { ok: false, unavailable: true, fx, runs };
       run.error = cursor.error.message;
       continue;
     }
     let start = cursor.data?.cursor_start ?? 0;
+    let retries = 0;
     while (Date.now() < deadline) {
       let json: unknown;
       try {
@@ -101,12 +107,23 @@ export async function collectMarket(secret: string, budgetMs = 100_000): Promise
         run.error = "steam: righe tutte raggruppate, giro saltato";
         break;
       }
-      if (emptyAnswer(start, page)) {
-        run.error = `steam: pagina vuota da ${start}, prezzi di prima lasciati`;
+      if (emptyAnswer(start, page) || shrunkAnswer(page, cursor.data, Date.now())) {
+        if (retries < PAGE_RETRIES && Date.now() + PAGE_RETRY_MS < deadline) {
+          retries += 1;
+          await sleep(PAGE_RETRY_MS);
+          continue;
+        }
+        run.error = `steam: pagina vuota o a metà da ${start} (totale ${page.total}), prezzi di prima lasciati`;
         break;
       }
+      retries = 0;
       const rows = ingestRows(id, page.items, id === "origins" ? cardRefs : []);
-      const { next, done } = nextCursor(start, page.total, page.seen);
+      const { next, done: last } = nextCursor(start, page.total, page.seen);
+      let done = last;
+      if (last) {
+        const [now, priced] = await Promise.all([readState(), db.from("market_items").select("hash_name, last_seen").eq("source", id).not("price", "is", null).limit(1000)]);
+        done = !now.error && !priced.error && sweepTrusted(priced.data ?? [], rows.map((r) => r.hash_name), start, now.data, Date.now());
+      }
       const saved = await db.rpc("market_ingest", {
         p_key: secret,
         p_source: id,
@@ -124,8 +141,8 @@ export async function collectMarket(secret: string, budgetMs = 100_000): Promise
       }
       run.pages += 1;
       run.items += saved.data ?? 0;
-      if (done) {
-        run.done = true;
+      if (last) {
+        run.done = done;
         break;
       }
       start = next;

@@ -21,7 +21,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, emptyAnswer, groupedOnly, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, emptyAnswer, groupedOnly, PAGE_RETRIES, PAGE_RETRY_MS, shrunkAnswer, sweepTrusted, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const RETRY_429_MS = 45_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,13 +60,16 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
   for (const id of parts.includes("prices") ? MARKET_SOURCE_IDS : []) {
     if (rateLimited || Date.now() > deadline) break;
     const source = MARKET_SOURCES[id];
-    const cur = await rest(`market_sources?select=cursor_start&id=eq.${id}`);
+    const readState = () => rest(`market_sources?select=cursor_start,total,sweep_started_at,last_sweep_at&id=eq.${id}`);
+    const cur = await readState();
     if (!cur.ok) {
       console.error(`[${id}] lettura del cursore: ${cur.status} ${JSON.stringify(cur.body)}`);
       failed = true;
       continue;
     }
-    let start = cur.body?.[0]?.cursor_start ?? 0;
+    const state = cur.body?.[0] ?? null;
+    let start = state?.cursor_start ?? 0;
+    let retries = 0;
     let pages = 0;
     let saved = 0;
     while (Date.now() < deadline) {
@@ -104,12 +107,27 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
         console.warn(`[${id}] Steam raggruppa tutte le righe (${page.grouped}): niente da salvare, giro saltato e dati di prima lasciati com'erano`);
         break;
       }
-      if (emptyAnswer(start, page)) {
-        console.warn(`[${id}] Steam dà una pagina vuota (da ${start}, totale ${page.total}): niente da salvare, riprendo da lì al prossimo giro`);
+      if (emptyAnswer(start, page) || shrunkAnswer(page, state, Date.now())) {
+        const what = `[${id}] Steam dà ${page.seen} righe alla pagina da ${start} e un totale di ${page.total} (era ${state?.total ?? "?"})`;
+        if (retries < PAGE_RETRIES && Date.now() + PAGE_RETRY_MS < deadline) {
+          retries += 1;
+          console.warn(`${what}: la richiedo`);
+          await sleep(PAGE_RETRY_MS);
+          continue;
+        }
+        console.warn(`${what}: niente da salvare, riprendo da lì al prossimo giro`);
         break;
       }
+      retries = 0;
       const rows = ingestRows(id, page.items, id === "origins" ? cardRefs : []);
-      const { next, done } = nextCursor(start, page.total, page.seen);
+      const { next, done: last } = nextCursor(start, page.total, page.seen);
+      let done = last;
+      if (last) {
+        // prima di togliere il prezzo ai pezzi non visti: il giro li ha letti quasi tutti?
+        const [now, priced] = await Promise.all([readState(), rest(`market_items?select=hash_name,last_seen&source=eq.${id}&price=not.is.null&limit=1000`)]);
+        done = now.ok && priced.ok && sweepTrusted(priced.body ?? [], rows.map((r) => r.hash_name), start, now.body?.[0] ?? null, Date.now());
+        if (!done) console.warn(`[${id}] giro incompleto: salvo la pagina e lascio i prezzi dei pezzi non visti`);
+      }
       const r = await rest("rpc/market_ingest", {
         method: "POST",
         body: JSON.stringify({ p_key: secret, p_source: id, p_appid: source.appid, p_items: rows, p_next: next, p_total: page.total, p_done: done, p_usd_per_eur: fx }),
@@ -123,7 +141,7 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
       if (id === "origins") originsPages += 1;
       if (page.grouped) console.log(`[${id}] ${page.grouped} righe raggruppate da Steam saltate (pagina da ${start})`);
       saved += Number(r.body) || 0;
-      if (done) {
+      if (last) {
         console.log(`[${id}] giro finito: ${pages} pagine, ${saved} oggetti salvati, ${page.total} sul mercato`);
         break;
       }

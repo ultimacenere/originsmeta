@@ -23,6 +23,7 @@ import {
   type CardTypeFilter,
   type FacetOption,
   type MarketEntry,
+  PRICE_SOURCE_CHOICES,
   type PriceSourceId,
 } from "@/lib/market/filters";
 import { resolveSources } from "@/lib/market/sources/types";
@@ -64,6 +65,9 @@ import "./market.css";
  *
  * Dal 13/12/2026 parte in righe fitte, nello stile di «In vendita» (ShowcaseRows.tsx): ricerca, tipi, riepilogo su una riga,
  * elenco a tutta larghezza. Le schede descritte qui sopra restano con l'interruttore (view.tsx).
+ *
+ * Dal 16/12/2026 (Pierluigi) il segno «Shop» sta su ogni pezzo in vendita anche sull'OmniMeta Shop, il selettore delle fonti
+ * è fra questi strumenti e, con la sola fonte Shop, riepilogo e nota parlano dello Shop: i numeri di Steam non si vedono.
  */
 
 export type ShowcaseItem = MarketEntry;
@@ -189,6 +193,7 @@ export function Showcase({
 
   const used: PriceSourceId[] = useMemo(() => resolveSources(f.source, shopCount).used, [f.source, shopCount]);
   const withShop = used.includes("shop");
+  const withSteam = used.includes("steam");
   const onSale = (it: MarketEntry) => entryPrice(it, used) !== null;
   const shown = useMemo(() => applyFilters(items, f, { usdPerEur, currency, locale, sources: used }), [items, f, usdPerEur, currency, locale, used]);
 
@@ -212,6 +217,8 @@ export function Showcase({
   const sort = effectiveSort(f);
   const order = f.order ?? defaultOrder({ sort, move: f.move });
   const shopNote = f.source !== "steam" && shopCount === 0;
+
+  const shopLowest = withSteam ? null : (shown.flatMap((it) => (it.shop ? [it.shop] : [])).sort((a, b) => (a.usd ?? Infinity) - (b.usd ?? Infinity))[0] ?? null);
 
   const commitPrice = (key: "min" | "max", raw: string) => {
     const v = raw.trim() === "" ? null : Number(raw.replace(",", "."));
@@ -244,6 +251,8 @@ export function Showcase({
     const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
     // il grado della copia che costa quel prezzo (14/12/2026)
     const grade = cheapest && used.includes("steam") && (best === "steam" || both) ? cheapest.lowGrade : null;
+    // una pila nasconde i pezzi che contiene: se uno è anche sullo Shop lo dice il cartellino
+    const stackShop = stack && withShop && withSteam ? (stack.flatMap((s) => (s.shop ? [s.shop] : [])).sort((a, b) => (a.usd ?? Infinity) - (b.usd ?? Infinity))[0] ?? null) : null;
     return (
       <div className="mkt-ticket">
         <div className="mkt-name">{it.title}</div>
@@ -256,6 +265,13 @@ export function Showcase({
               </span>
             ))}
             {it.rarity ? <span className="mkt-tag is-rarity">{it.rarity}</span> : null}
+          </div>
+        ) : null}
+        {stackShop ? (
+          <div className="mkt-tags">
+            <span className="mkt-shop-mark">
+              {labels.app.source.shopShort} <ShopMoney cents={stackShop.price} currency={stackShop.currency} usdPerEur={usdPerEur} locale={locale} />
+            </span>
           </div>
         ) : null}
         {cheapest ? (
@@ -306,7 +322,7 @@ export function Showcase({
                 ))}
               </dl>
             ) : null}
-            {!stack && it.sold7d ? <div className="mkt-sub">{fillMarket(soldLabel, { n: fmt(it.sold7d) })}</div> : null}
+            {!stack && withSteam && it.sold7d ? <div className="mkt-sub">{fillMarket(soldLabel, { n: fmt(it.sold7d) })}</div> : null}
             {!stack && before !== null && used.includes("steam") ? (
               <div className="mkt-sub">
                 <Change now={it.price} before={before} locale={locale} /> <span className="text-pale-muted">{fl.periods[f.period]}</span>
@@ -399,6 +415,17 @@ export function Showcase({
           <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={l.searchPlaceholder} aria-label={l.search} />
         </label>
         <ViewSwitch labels={labels.app.view} />
+        {wide ? null : (
+          <div role="group" aria-label={labels.app.source.label} className="mkt-sources">
+            <span className="kicker text-chalk-muted">{labels.app.source.label}</span>
+            {PRICE_SOURCE_CHOICES.map((c) => (
+              <button key={c} type="button" onClick={() => set({ source: c })} aria-pressed={f.source === c} className={`btn btn-choice px-3 py-1 text-xs ${f.source === c ? "is-on" : ""}`}>
+                {labels.app.source[c]}
+                {c === "shop" && shopCount > 0 ? ` (${fmt(shopCount)})` : null}
+              </button>
+            ))}
+          </div>
+        )}
         <button type="button" className={`btn btn-choice px-3 py-1 text-xs ${panel ? "is-on" : ""}`} aria-expanded={panel} aria-controls="mkt-filters" onClick={() => setPanel((p) => !p)}>
           {fl.toggle}
           {inPanel > 0 ? <span className="mkt-pill ml-1.5">{fillMarket(fl.active, { n: fmt(inPanel) })}</span> : null}
@@ -505,7 +532,24 @@ export function Showcase({
           <dt>{onSaleLabel}</dt>
           <dd>{fmt(shown.filter(onSale).length)}</dd>
         </div>
-        {summary}
+        {withSteam ? (
+          summary
+        ) : (
+          <>
+            <div>
+              <dt>{labels.app.source.shopOffers}</dt>
+              <dd>{fmt(shown.reduce((n, it) => n + (it.shop?.listings ?? 0), 0))}</dd>
+            </div>
+            {shopLowest ? (
+              <div>
+                <dt>{labels.app.source.shopLowest}</dt>
+                <dd>
+                  <ShopMoney cents={shopLowest.price} currency={shopLowest.currency} usdPerEur={usdPerEur} locale={locale} />
+                </dd>
+              </div>
+            ) : null}
+          </>
+        )}
       </dl>
       {active > 0 ? (
         <button
@@ -590,9 +634,10 @@ export function Showcase({
       ) : null}
 
       <div className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-        <span className="pen-note is-quiet">{l.penNote}</span>
-        <span className="text-sm text-pale-muted">{l.footText}</span>
-        {seen ? <span className="text-sm text-pale-muted">{seen}</span> : null}
+        <span className="pen-note is-quiet">{withSteam ? l.penNote : labels.app.source.shopPen}</span>
+        {withSteam ? <span className="text-sm text-pale-muted">{l.footText}</span> : null}
+        {withShop ? <span className="text-sm text-pale-muted">{[withSteam ? labels.app.source.shopMark : null, labels.app.source.shopGrade].filter(Boolean).join(" ")}</span> : null}
+        {withSteam && seen ? <span className="text-sm text-pale-muted">{seen}</span> : null}
         {mounted ? (
           <button type="button" className="link-mint text-sm" onClick={copyLink} aria-live="polite">
             {copied ? fl.copied : fl.share}

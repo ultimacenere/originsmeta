@@ -2,18 +2,16 @@
 
 import Link from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
-import { PRICE_SOURCE_CHOICES, type PriceSourceChoice } from "@/lib/market/filters";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
-import { setBoardFilters, useBoardFilters } from "./boardQuery";
+import { useBoardFilters } from "./boardQuery";
 import "./market.css";
 
 /**
  * La barra del Mercato (09/12/2026, fase 1, Pierluigi: il tracker resta su /<lingua>/market ma deve sembrare un'app a
- * sé): marchio, sezioni (Panoramica per prima, dal 14/12/2026, Pierluigi; Tabellone; In vendita e Vendite, dal 13/12/2026; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3) e,
- * sul tabellone, il selettore delle fonti dei prezzi "Steam / OmniMeta Shop / Entrambi", scritto nell'indirizzo
- * (`source`). Schede / Tabella sta accanto alla ricerca di ogni elenco (view.tsx). Sotto l'header del sito, che resta con il footer e le pagine legali.
+ * sé): marchio, sezioni (Panoramica per prima, dal 14/12/2026, Pierluigi; Tabellone; In vendita e Vendite, dal 13/12/2026; I miei avvisi, dal 09/12/2026 con l'accesso a OriginsMeta, fase 3).
+ * Il selettore delle fonti dei prezzi sta dal 16/12/2026 accanto alla ricerca del tabellone (Showcase.tsx): qui, piccolo a destra, non si notava. Schede / Tabella sta accanto alla ricerca di ogni elenco (view.tsx). Sotto l'header del sito, che resta con il footer e le pagine legali.
  */
-export function MarketAppBar({ labels, board, demo, alerts, sales, listings, overview }: { labels: Pick<MarketAppLabels, "app" | "source">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string }; overview: { href: string; label: string } }) {
+export function MarketAppBar({ labels, board, demo, alerts, sales, listings, overview }: { labels: Pick<MarketAppLabels, "app">; board: string; demo: string; alerts: string; sales: { href: string; label: string }; listings: { href: string; label: string }; overview: { href: string; label: string } }) {
   const pathname = usePathname() ?? "";
   const filters = useBoardFilters();
   const inDemo = pathname === demo || pathname.startsWith(`${demo}/`);
@@ -21,9 +19,7 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings, ove
   const onBoard = pathname === board || pathname === demo;
   const onAlerts = pathname === alerts;
   const a = labels.app;
-  const s = labels.source;
   const boardHref = filters.source !== "all" ? `${home}?source=${filters.source}` : home;
-  const pick = (source: PriceSourceChoice) => setBoardFilters({ ...filters, source });
   const tab = (x: { href: string; label: string }) => (
     <Link key={x.href} href={x.href} className={`mkt-tab ${pathname === x.href ? "is-on" : ""}`} aria-current={pathname === x.href ? "page" : undefined}>
       {x.label}
@@ -39,7 +35,7 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings, ove
           <span>{a.brand}</span>
           {inDemo ? <span className="mkt-pill">{a.demo}</span> : null}
         </Link>
-        <nav aria-label={a.nav} className={`flex flex-wrap items-center gap-1 max-lg:w-full ${onBoard ? "" : "lg:mr-auto"}`}>
+        <nav aria-label={a.nav} className="flex flex-wrap items-center gap-1 max-lg:w-full lg:mr-auto">
           {tab(overview)}
           <Link href={boardHref} className={`mkt-tab ${onBoard ? "is-on" : ""}`} aria-current={onBoard ? "page" : undefined}>
             {a.board}
@@ -49,16 +45,6 @@ export function MarketAppBar({ labels, board, demo, alerts, sales, listings, ove
             {a.alerts}
           </Link>
         </nav>
-        {onBoard ? (
-          <div role="group" aria-label={s.label} className="flex items-center gap-1.5 lg:ml-auto">
-            <span className="kicker text-chalk-muted">{s.label}</span>
-            {PRICE_SOURCE_CHOICES.map((c) => (
-              <button key={c} type="button" onClick={() => pick(c)} aria-pressed={filters.source === c} className={`btn btn-choice px-3 py-1 text-xs ${filters.source === c ? "is-on" : ""}`}>
-                {s[c]}
-              </button>
-            ))}
-          </div>
-        ) : null}
       </div>
     </div>
   );

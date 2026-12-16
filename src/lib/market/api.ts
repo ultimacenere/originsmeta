@@ -3,7 +3,7 @@ import { MARKET_SOURCES, fxFor, iconUrl, listingUrl, type MarketCurrency, type M
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
 import { CHANGE_PERIODS, applyFilters, bestSource, entryChange, filtersToQuery, type BoardFilters, type CardRarity, type ChangePeriod, type EntryShop, type MarketEntry, type PriceSourceChoice, type PriceSourceId } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
-import { resolveSources } from "./sources/types.ts";
+import { PRICE_SOURCE_IDS, resolveSources } from "./sources/types.ts";
 
 /**
  * Le risposte JSON dell'API pubblica del Mercato (09/12/2026, fase 1, per la futura app Android in Kotlin): forme
@@ -56,7 +56,7 @@ export type MarketApiEntry = {
    * fonte "shop" non è in uso (`source=steam`, o Shop che non risponde).
    */
   shop: { price: number | null; listings: number; inStock: boolean; url: string; at: string } | null;
-  /** la fonte più conveniente tra quelle in uso (a pari prezzo Steam); null senza offerte */
+  /** la fonte più conveniente tra i prezzi della risposta, Steam compreso anche con `source=shop` (a pari prezzo Steam); null senza offerte */
   best: PriceSourceId | null;
 };
 
@@ -165,7 +165,8 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
       grades: e.grades ? e.grades.map((g) => ({ grade: g.grade, price: money(g.price), listings: g.listings })) : null,
     },
     shop: q ? { price: shopMoney(q, ctx.currency, ctx.usdPerEur), listings: q.listings, inStock: true, url: q.url, at: q.at } : null,
-    best: bestSource(e, used),
+    // con `source=shop` la risposta porta anche il prezzo di Steam: il confronto è fra tutti e due (16/12/2026)
+    best: bestSource(e, used.includes("shop") ? PRICE_SOURCE_IDS : used),
   };
 }
 
