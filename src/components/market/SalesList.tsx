@@ -4,6 +4,7 @@ import { Fragment, useDeferredValue, useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
 import { searchText } from "@/lib/market/market";
 import { OFFER_SORTS, sortOffers, type OfferSort } from "@/lib/market/offers";
+import { columnBlocks } from "@/lib/market/view";
 import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney } from "./currency";
@@ -99,8 +100,9 @@ export function SalesList({
             {title}
           </h2>
           {shown.length ? (
-            <ul className={`mkt-offers mkt-view is-${view} mt-2`}>
-              {shown.map((r) => (
+            (view === "cards" ? [shown] : columnBlocks(shown)).map((block, b) => (
+            <ul key={b} className={`mkt-offers mkt-view is-${view} mt-2`}>
+              {block.map((r) => (
                 <li key={`${r.i}-${r.seen}`}>
                   <RowThumb src={r.piece.image} />
                   <span className="mkt-row">
@@ -126,6 +128,7 @@ export function SalesList({
                 </li>
               ))}
             </ul>
+            ))
           ) : (
             <p className="mt-3 text-pale">{L.none}</p>
           )}

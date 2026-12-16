@@ -219,8 +219,8 @@ riferimento.
 | `slug`, `hashName`, `name` | string | il pezzo (per `card`, quello da cui è stato creato) |
 | `card` | string \| null | slug della carta |
 | `source` | `"steam"` \| `"shop"` \| `"any"` | |
-| `kind` | `"pct"` \| `"abs"` | |
-| `threshold` | number | percento (0,5–1000, due decimali) o centesimi interi (1–100000000) |
+| `kind` | `"pct"` \| `"abs"` \| `"avg"` | `avg` = in vendita sotto la media (vedi sotto) |
+| `threshold` | number | percento (0,5–1000, due decimali), centesimi interi (1–100000000) o, per `avg`, percento intero (5–90) |
 | `direction` | `"down"` \| `"up"` \| `"both"` | |
 | `currency` | `"EUR"` \| `"USD"` | valuta di soglia, riferimento e prezzi |
 | `cooldownMinutes` | number | 60–10080 (il sito offre 60, 360, 1440, 10080) |
@@ -245,6 +245,12 @@ Valori di partenza: `game: "origins"`, `scope: "item"`, `source: "any"`, `kind: 
 `cooldownMinutes: 360`, `lang: "en"`, `currency` quella della lingua (USD per en, pt, ru, zh-cn; EUR per le altre).
 Risposta `201` `{ "version": 1, "alert": ApiAlert }`.
 
+**Sotto la media** (`kind: "avg"`, dal 16/12/2026): l'avviso scatta quando compare su Steam un annuncio sotto la media degli
+ultimi 7 giorni di almeno `threshold` percento (parte da 5). Solo `game: "origins"`; `source` è sempre `steam` e `direction`
+sempre `down`, qualunque cosa si mandi; `cooldownMinutes` parte da 60. Con `scope: "card"` contano tutte le versioni della
+carta. Non c'è un riferimento: `baseline` è il prezzo dell'ultimo annuncio segnalato e `change` è sempre null. Regola della
+media in `src/lib/market/deals.ts`. `503 unavailable` finché il database non è migrato.
+
 ## PATCH /api/market/alerts/{id}
 
 Solo i campi da cambiare: `source`, `kind` (con `threshold`), `threshold`, `direction`, `currency`,
@@ -264,7 +270,7 @@ Risposta `{ "version": 1, "deleted": <id> }`; `404` se l'avviso non c'è o è di
   `{ "endpoint": "https://fcm.googleapis.com/fcm/send/…", "keys": { "p256dh": "…", "auth": "…" } }`. Risposta `201`
   `{ "version": 1, "id": <id> }`. Solo i servizi push dei browser (Firebase, Mozilla, Windows, Apple) in https; al
   massimo 10 indirizzi per account (i più vecchi si tolgono); un indirizzo già usato da un altro account passa a chi lo
-  registra adesso. `503 push_off` se il sito non ha le chiavi VAPID.
+  registra adesso. `503 push_off` se le push sono spente (né chiavi VAPID né `CRON_SECRET`).
 - `DELETE` (con accesso): `{ "endpoint": "…" }`, risposta `{ "version": 1, "deleted": <quanti> }`.
 
 Il contenuto delle push (cifrato, RFC 8291) è JSON `{ "title", "body", "url", "tag" }` nella lingua dell'avviso; sul
@@ -280,10 +286,13 @@ Push). Lo stesso per l'email (Resend), quando ci sarà l'account.
 
 - `/api/cron/market-alerts` (vercel.json, `*/10 * * * *`): `Authorization: Bearer <CRON_SECRET>`, come
   `/api/cron/live`; le funzioni del database partono solo con il segreto giusto (`notify_key_ok`). Risponde
-  `{ ok, checked, fired, rebased, failed, push, pushed, gone }`; `skipped: "no_schema"` prima della migrazione.
-- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (solo server, su Vercel): chiavi P-256 in base64url (65
-  byte la pubblica, 32 la privata) e un contatto `mailto:` o `https:`. Senza, gli avvisi arrivano solo nella busta del
-  sito (`push: "off"`) e la pagina dice che le notifiche del browser non sono ancora attive. Si generano una volta con:
+  `{ ok, checked, deals, fired, rebased, failed, push, pushed, gone }` (`deals` = scatti «sotto la media»); `skipped: "no_schema"` prima della migrazione.
+- **Chiavi delle push**: dal 16/12/2026 non c'è niente da impostare, si ricavano da `CRON_SECRET` (`vapidFromSecret` in
+  `webPush.ts`). Cambiare `CRON_SECRET` invalida le iscrizioni dei browser: ognuno le riattiva dalla pagina "I miei avvisi".
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (facoltative, solo server, su Vercel; se ce n'è anche una sola
+  valgono loro): chiavi P-256 in base64url (65
+  byte la pubblica, 32 la privata) e un contatto `mailto:` o `https:`. Scritte male, le push
+  sono spente (`push: "off"`): gli avvisi arrivano solo nella busta del sito e la pagina lo dice. Si generano una volta con:
 
   ```sh
   node -e "const c=require('crypto');const k=c.generateKeyPairSync('ec',{namedCurve:'prime256v1'});const j=k.privateKey.export({format:'jwk'});console.log('VAPID_PUBLIC_KEY='+Buffer.from(k.publicKey.export({format:'der',type:'spki'})).subarray(-65).toString('base64url'));console.log('VAPID_PRIVATE_KEY='+j.d)"

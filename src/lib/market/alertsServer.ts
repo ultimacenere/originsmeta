@@ -5,10 +5,15 @@ import type { Database } from "@/lib/supabase/database";
 import type { Db } from "@/lib/supabase/public";
 import { supabaseEnabled, supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
+import type { Locale } from "@/lib/i18n";
+import { pieceLabel } from "./entries";
 import { loadMarketBoard } from "./queries";
 import { loadShopPrices } from "./sources";
 import { buildPriceIndex, type PriceIndex } from "./alerts";
-import type { MarketSourceId } from "./market";
+import { dealsOf, type Deal } from "./deals";
+import { liveOffers, type Offer } from "./offers";
+import { loadAverages, loadOfferReads } from "./salesQueries";
+import { CARD_GROUPS, pieceGroupOf, type BoardItem, type MarketSourceId } from "./market";
 
 /**
  * Parti comuni delle rotte degli avvisi di prezzo (09/12/2026): /api/market/alerts, /api/market/alerts/<id>,
@@ -82,12 +87,37 @@ export function missingSchema(error: { code?: string | null } | null | undefined
 
 export const unavailable = () => jsonError(503, "unavailable", "Price alerts are not active yet.");
 
+export type DealBoard = { offers: Offer[]; deals: Map<Offer, Deal>; items: Map<string, BoardItem>; usdPerEur: number | null };
+
+/** I pezzi che segue un avviso «sotto la media»: quello scelto o, con scope card, tutte le versioni della carta (non le emote e i dorsi che la ritraggono). */
+export function dealHashes(alert: { scope: string; card: string | null; hashName: string }, items: ReadonlyMap<string, BoardItem>): Set<string> {
+  const out = new Set([alert.hashName]);
+  if (alert.scope === "card" && alert.card) for (const [hash, it] of items) if (it.card === alert.card && CARD_GROUPS.includes(pieceGroupOf(it))) out.add(hash);
+  return out;
+}
+
+/** Gli annunci di Steam di adesso con quelli sotto la media, come in «In vendita» (Offers.tsx), per gli avvisi. null se il tabellone non si legge. */
+export async function loadDealBoard(): Promise<DealBoard | null> {
+  const [board, reads] = await Promise.all([loadMarketBoard("origins"), loadOfferReads()]);
+  if (!board) return null;
+  const readAt = board.status?.lastPageAt ?? null;
+  const offers = liveOffers(board.items, reads.graded, reads.book, readAt ? Date.parse(readAt) : null);
+  return {
+    offers,
+    deals: dealsOf(offers, await loadAverages(readAt)),
+    items: new Map(board.items.map((it) => [it.hash_name, it])),
+    usdPerEur: board.fx.length ? board.fx[board.fx.length - 1].usdPerEur : null,
+  };
+}
+
+type AlertItem = { hash: string; card: string | null; slug: string; name: (locale: Locale) => string };
+
 /** I prezzi di adesso di una fonte (tabellone di Steam più quote dello Shop), per gli avvisi. null se il tabellone non si legge. */
-export async function loadPriceIndex(game: MarketSourceId): Promise<{ index: PriceIndex; items: Map<string, { hash: string; name: string; card: string | null; slug: string }> } | null> {
+export async function loadPriceIndex(game: MarketSourceId): Promise<{ index: PriceIndex; items: Map<string, AlertItem> } | null> {
   const [board, shop] = await Promise.all([loadMarketBoard(game), loadShopPrices(game)]);
   if (!board) return null;
   const usdPerEur = board.fx.length ? board.fx[board.fx.length - 1].usdPerEur : null;
   const index = buildPriceIndex(board.items, shop.quotes, usdPerEur);
-  const items = new Map(board.items.map((it) => [it.slug, { hash: it.hash_name, name: it.name, card: it.card, slug: it.slug }]));
+  const items = new Map(board.items.map((it) => [it.slug, { hash: it.hash_name, name: (locale: Locale) => pieceLabel(it, game, locale), card: it.card, slug: it.slug }]));
   return { index, items };
 }

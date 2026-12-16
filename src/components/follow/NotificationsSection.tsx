@@ -1,5 +1,5 @@
 import Link from "@/components/IntentLink";
-import { href, type Locale } from "@/lib/i18n";
+import { href, isLocale, type Locale } from "@/lib/i18n";
 import type { Db } from "@/lib/supabase/public";
 import { authorName } from "@/lib/community/util";
 import { NOTIFICATIONS_ANCHOR, goneUnreadIds, notificationHref } from "@/lib/community/notifications";
@@ -10,6 +10,8 @@ import { InboxTime } from "@/components/inbox/InboxTime";
 import { MarkAllRead, MarkGoneRead, NotificationLink } from "./NotificationControls";
 import { formatMoney } from "@/lib/market/market";
 import { changeFrom, formatPct } from "@/lib/market/alerts";
+import { gradeName } from "@/lib/market/grades";
+import { marketGradeLabels } from "@/lib/marketGradeLabels";
 
 /**
  * Sezione "Notifiche" di /account/messages (pacchetto SEGUI, 27/09/2026): gli avvisi dei profili seguiti (mazzo
@@ -92,6 +94,11 @@ function priceAlertText(n: NotificationItem, L: FollowLabels["notifications"], l
   const item = p?.name ?? n.target.split("/").pop() ?? "";
   if (!p || p.price === null || p.baseline === null || !p.currency) return fillFollowLabel(L.priceAlertGone, { item });
   const pct = changeFrom(p.baseline, p.price);
+  if (p.belowAverage && pct !== null) {
+    const name = p.grade ? `${item} · ${gradeName(p.grade, marketGradeLabels[isLocale(locale) ? locale : "en"])}` : item;
+    const below = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(-Math.round(pct) / 100);
+    return fillFollowLabel(L.priceAlertDeal, { item: name, pct: below, price: formatMoney(p.price, p.currency, locale), before: formatMoney(p.baseline, p.currency, locale) });
+  }
   const values = { item, pct: pct === null ? "" : formatPct(pct, locale), price: formatMoney(p.price, p.currency, locale), before: formatMoney(p.baseline, p.currency, locale) };
   return fillFollowLabel(p.price >= p.baseline ? L.priceAlertUp : L.priceAlertDown, values);
 }

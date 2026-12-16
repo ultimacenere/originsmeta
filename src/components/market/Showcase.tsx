@@ -575,7 +575,7 @@ export function Showcase({
           )}
         </div>
       ) : view === "table" ? (
-        <ShowcaseRows items={groups ? flatGroups(groups, used) : shown} period={f.period} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} soldLabel={soldLabel} gradeLabels={gradeLabels} tick={tick} />
+        <ShowcaseRows items={groups ? flatGroups(groups, used) : shown} period={f.period} used={used} usdPerEur={usdPerEur} locale={locale} base={base} labels={labels} soldLabel={soldLabel} gradeLabels={gradeLabels} tick={tick} alerts={alerts} />
       ) : (
         <>
           {sections.map(({ id, n, opened, units }) => {

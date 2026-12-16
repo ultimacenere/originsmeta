@@ -89,8 +89,8 @@ export const PAGE_UPDATED = {
   "/tracker-2": "2026-12-09", // 09/12: online con il Tracker 2.0; 08/12: nascita della pagina di OriginsMeta Tracker 2.0 (novità, per chi trasmette, aggiornamento, domande)
   "/twitch": "2026-11-12", // 12/11: nascita della pagina: Tracker più estensione Twitch in una schermata, il passo zero sul sito (accesso e richiesta del ruolo Creator), sette passi e i contatti
   "/for-creators": "2026-11-12", // 12/11: sotto i tasti della testata la riga verso /twitch (Tracker ed estensione in una schermata); 10/11: sezioni e guide degli strumenti a tendina (ac32960); 30/10: nascita della pagina per i creator (strumenti con le guide passo passo, media kit, ruolo Creator)
-  "/market": "2026-12-13", // 13/12: pezzi in gruppi per tipo, totali di vendite e ordini, prezzi per grado; nasce la sua sitemap
-  "/market/listings": "2026-12-13", // 13/12: nascita della pagina con tutti gli annunci
+  "/market": "2026-12-16", // 16/12: colonne dall'alto in basso; 13/12: pezzi in gruppi per tipo, totali di vendite e ordini, prezzi per grado; nasce la sua sitemap
+  "/market/listings": "2026-12-16", // 16/12: annunci sotto la media e colonne dall'alto in basso
   "/market/overview": "2026-12-14", // 14/12: nascita della panoramica
   "/market/sales": "2026-12-13", // 13/12: nascita della pagina delle vendite
   "/market/[slug]": "2026-12-13", // 13/12: vendite, ordini e prezzi per grado; title e description sul prezzo, indicizzabile da 10 vendite

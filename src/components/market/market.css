@@ -912,16 +912,19 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
 @media (min-width: 1536px) {
   .mkt-sum.is-wide { margin-inline: -2.5rem; padding-inline: 2.5rem; }
 }
-/* le colonne le decide lo spazio: una sul telefono, tre a 1280 px, quattro a 1920, sei a 2560 */
+/* le colonne le decide lo spazio: una sul telefono, tre a 1280 px, quattro a 1920, sei a 2560. Dal 16/12/2026 (Pierluigi)
+   si riempiono dall'alto in basso e poi da sinistra a destra; i blocchi di righe li fa columnBlocks (view.ts) */
 .mkt-offers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  gap: 0 1.5rem;
+  columns: 24rem;
+  column-gap: 1.75rem;
+  column-rule: 1px solid var(--color-felt-line);
   margin-block-end: 0;
   padding: 0;
   list-style: none;
 }
+.mkt-offers + .mkt-offers.is-table { margin-top: 1.25rem; }
 .mkt-offers.is-table li {
+  break-inside: avoid;
   container-type: inline-size;
   display: flex;
   align-items: center;
@@ -930,9 +933,10 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   padding: 0.2rem 0;
   border-bottom: 1px solid var(--color-felt-line);
 }
-/* titoletto di una fascia di tempo: riga intera, in tabella e in schede */
+/* titoletto di una fascia di tempo: nella colonna, sopra la prima riga della fascia; in schede riga intera */
 .mkt-offers > li.mkt-band {
   grid-column: 1 / -1;
+  break-after: avoid;
   display: flex;
   flex-direction: row;
   align-items: baseline;
@@ -994,6 +998,65 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   flex-direction: column-reverse;
   align-items: flex-end;
 }
+.mkt-offers.is-table .mkt-when-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mkt-offer-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+/* annuncio sotto la media (16/12/2026, deals.ts): bordo col gradiente dei tasti principali. La riga sporge di quanto è
+   spesso il bordo, così testi e prezzi restano incolonnati con le altre */
+.mkt-offers.is-table li.is-deal {
+  margin: 3px -0.5rem;
+  padding: 0.2rem calc(0.5rem - 2px);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: linear-gradient(var(--color-night), var(--color-night)) padding-box, var(--grad-ig) border-box;
+}
+.mkt-view.is-cards li.is-deal .mkt-row {
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night-2) 100%) padding-box, var(--grad-ig) border-box;
+}
+.mkt-deal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 0.15rem;
+  color: var(--color-chalk);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* il magenta del gradiente, pieno: il bianco sull'arancio non si leggerebbe */
+.mkt-deal b {
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: #cc2366;
+  color: #fff;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-view.is-cards .mkt-offer-cost { align-items: flex-start; }
+.mkt-bell {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2.5rem;
+  margin-right: -0.4rem;
+  border-radius: 6px;
+  color: var(--color-chalk-muted);
+}
+.mkt-bell:hover,
+.mkt-bell:focus-visible { color: var(--color-mint); }
+.mkt-view.is-cards .mkt-bell { width: auto; margin: 0; justify-content: flex-start; }
 /* colonna larga: quando e prezzo affiancati; stretta: uno sopra l'altro, così il nome resta intero */
 @container (min-width: 26.5rem) {
   .mkt-offers.is-table .mkt-offer-end {
@@ -1033,6 +1096,7 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
 }
 .mkt-view.is-cards:is(ul) {
   display: grid;
+  column-rule: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem 0.85rem;
 }
@@ -1065,6 +1129,7 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
 .mkt-view.is-cards .mkt-row-end { text-align: left; }
 .mkt-view.is-cards .mkt-offer-end { align-items: flex-start; }
 .mkt-view.is-cards .mkt-offer-price { font-size: 1.25rem; }
+.mkt-view.is-cards > li.mkt-band { flex-direction: row; align-items: baseline; gap: 0.6rem; padding: 0 0 0.3rem; border-bottom: 1px solid var(--color-felt-line); }
 /* tabellone: pezzi non in vendita spenti, come nelle schede */
 .mkt-offers .is-off .mkt-thumb { filter: grayscale(0.7) brightness(0.6); }
 .mkt-offers .is-off .mkt-name { color: var(--color-chalk-muted); }
@@ -1341,7 +1406,7 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
-.mkt-ov-lists .mkt-offers { grid-template-columns: minmax(0, 1fr); }
+.mkt-ov-lists .mkt-offers { columns: auto; }
 @media (min-width: 768px) {
   .mkt-ov-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.75rem; }
   .mkt-ov-facts b { font-size: 1.9rem; }

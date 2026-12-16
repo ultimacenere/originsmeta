@@ -16,7 +16,8 @@ import { AlertsApp } from "@/components/market/AlertsApp";
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale } = await resolveLocale(params);
   const m = marketAlertLabels[locale].meta;
-  return dropHreflang(pageMeta(locale, "/market/alerts", m.title, m.description, undefined, { noindex: true }));
+  // il manifest serve su iPhone e iPad: lì le notifiche push arrivano solo a un sito aggiunto alla schermata Home
+  return { ...dropHreflang(pageMeta(locale, "/market/alerts", m.title, m.description, undefined, { noindex: true })), manifest: href(locale, "/market/alerts/app.webmanifest") };
 }
 
 export default async function MarketAlertsPage({ params }: { params: LocaleParams }) {

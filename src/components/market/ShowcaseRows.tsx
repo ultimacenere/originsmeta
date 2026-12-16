@@ -6,6 +6,8 @@ import type { GradeLabels } from "@/lib/market/grades";
 import { iconUrl, tickOf } from "@/lib/market/market";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
+import { columnBlocks } from "@/lib/market/view";
+import { AlertButton } from "./AlertButton";
 import { Change } from "./Change";
 import { MarketMoney, ShopMoney } from "./currency";
 import { GradeBadge } from "./GradeBadge";
@@ -31,6 +33,7 @@ export function ShowcaseRows({
   soldLabel,
   gradeLabels,
   tick,
+  alerts,
 }: {
   items: MarketEntry[];
   period: ChangePeriod;
@@ -42,13 +45,14 @@ export function ShowcaseRows({
   soldLabel: string;
   gradeLabels: GradeLabels;
   tick: TickLabels;
+  alerts?: { href: string; label: string; aria: string; demo: boolean };
 }) {
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const steam = used.includes("steam");
   const both = steam && used.includes("shop");
-  return (
-    <ul className="mkt-offers mkt-view is-table">
-      {items.map((it) => {
+  return columnBlocks(items).map((block, b) => (
+    <ul key={b} className="mkt-offers mkt-view is-table">
+      {block.map((it) => {
         const best = bestSource(it, used);
         const listings = entryListings(it, used);
         const before = period === "24h" ? it.price24h : period === "7d" ? it.price7d : it.price30d;
@@ -113,10 +117,11 @@ export function ShowcaseRows({
                   ) : null}
                 </span>
               )}
+              {alerts ? <AlertButton variant="icon" alertsHref={alerts.href} slug={it.slug} demo={alerts.demo} name={[it.title, ...it.tags].join(" · ")} label={alerts.label} aria={alerts.aria} /> : null}
             </span>
           </li>
         );
       })}
     </ul>
-  );
+  ));
 }

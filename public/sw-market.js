@@ -26,6 +26,7 @@ self.addEventListener("push", (event) => {
   const options = {
     body: typeof data.body === "string" ? data.body : "",
     data: { url: safeUrl(data.url) },
+    icon: "/media/originsmeta-icon.png",
     lang: typeof data.lang === "string" ? data.lang : undefined,
   };
   if (typeof data.tag === "string" && data.tag) {

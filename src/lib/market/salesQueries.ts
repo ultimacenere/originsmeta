@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { cache } from "react";
 import { supabasePublic } from "@/lib/supabase/public";
+import { averageFrom, averagesOf, type Averages } from "./deals";
 import { gradeRows, type ItemGrades } from "./grades";
 import { bookOffers, gradedOffers, type ItemOffers } from "./offers";
 import { bookSide, depthRows, parseOverview, pointsFromRows, type BookSide, type DepthSummary, type SaleLine, type SalesOverview, type SalesPoint } from "./sales";
@@ -25,7 +26,7 @@ const SOURCE = "origins";
 const PAGE = 1000;
 const MISSING = new Set(["42P01", "42883", "PGRST202", "PGRST205"]);
 
-type Fixture = { grades?: unknown[]; books?: unknown[]; board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
+type Fixture = { daily?: unknown[]; gradesDaily?: unknown[]; grades?: unknown[]; books?: unknown[]; board: unknown[]; overview: unknown; items: Record<string, { sales: unknown[]; depth: Record<string, unknown> }> };
 function fixture(): Fixture | null {
   const path = process.env.MARKET_SALES_FIXTURE;
   return process.env.NODE_ENV === "development" && path ? (JSON.parse(readFileSync(path, "utf8")) as Fixture) : null;
@@ -92,6 +93,35 @@ export const loadOfferReads = cache(async (): Promise<{ graded: Map<string, Item
   // 42703: la colonna degli annunci non c'è ancora (migrazione da fare): anche le carte dal libro degli ordini, senza grado
   const noColumn = graded.error?.code === "42703";
   return { graded: gradedOffers(noColumn || missing(graded) ? [] : rowsOf(graded)), book: bookOffers(missing(book) ? [] : rowsOf(book)) };
+});
+
+/**
+ * Le medie per segnalare gli annunci sotto la media (16/12/2026, deals.ts), dallo storico che c'è già: il prezzo più basso di
+ * ogni giorno per pezzo e, per le carte, per grado. `readAt` = ultima lettura del mercato. Nessuna migrazione: senza
+ * storico la mappa è vuota e nessun annuncio è segnalato.
+ */
+export const loadAverages = cache(async (readAt: string | null): Promise<Averages> => {
+  const now = readAt ? Date.parse(readAt) : Date.now();
+  const fx = fixture();
+  if (fx) return averagesOf(fx.daily ?? [], fx.gradesDaily ?? [], now);
+  const db = supabasePublic();
+  if (!db) return new Map();
+  const from = averageFrom(now);
+  const pages = async (read: (from: number) => PromiseLike<Res<unknown[] | null>>): Promise<unknown[]> => {
+    const out: unknown[] = [];
+    for (let at = 0; ; at += PAGE) {
+      const res = await read(at);
+      if (missing(res)) return [];
+      const rows = rowsOf(res) ?? [];
+      out.push(...rows);
+      if (rows.length < PAGE) return out;
+    }
+  };
+  const [daily, grades] = await Promise.all([
+    pages((at) => db.from("market_prices_daily").select("hash_name, day, close").eq("source", SOURCE).gte("day", from).order("hash_name").order("day").range(at, at + PAGE - 1)),
+    pages((at) => db.from("market_grades_daily").select("hash_name, day, grades").eq("source", SOURCE).gte("day", from).order("hash_name").order("day").range(at, at + PAGE - 1)),
+  ]);
+  return averagesOf(daily, grades, now);
 });
 
 /** Vendite e libro di un pezzo; null se non attive o se il pezzo non è ancora stato letto. */

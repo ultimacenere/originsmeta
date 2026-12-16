@@ -11,6 +11,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   ABS_MAX,
+  AVG_MAX,
+  AVG_MIN,
   ALERT_COOLDOWN_MAX,
   ALERT_COOLDOWN_MIN,
   ALERT_COOLDOWNS,
@@ -24,12 +26,14 @@ import {
   apiAlert,
   buildPriceIndex,
   currentAlertPrice,
+  dealPushMessage,
   evaluateAlert,
   isPushEndpoint,
   lowestPrice,
   parseAlertInput,
   parseAlertPatch,
   parsePushSubscription,
+  patchClearsBaseline,
   patchNeedsRebase,
   piecePrice,
   pushMessage,
@@ -190,6 +194,45 @@ describe("che cosa si può salvare", () => {
     assert.equal(api.change, -10);
     assert.equal(api.path, "/market/a-unique");
     assert.equal(alertPath("standin", "x"), "/market/demo/x");
+  });
+});
+
+describe("avvisi «sotto la media» (kind avg, 16/12/2026)", () => {
+  const defaults = { currency: "EUR" as const, lang: "it" as const };
+  test("creazione: Steam, in discesa, da 5%, un'ora di pausa; solo Origins", () => {
+    const r = parseAlertInput({ slug: "x", kind: "avg", source: "any", direction: "both" }, defaults);
+    assert.deepEqual(r, { ok: true, value: { game: "origins", slug: "x", scope: "item", source: "steam", kind: "avg", threshold: 5, direction: "down", currency: "EUR", cooldownMinutes: 60, lang: "it" } });
+    for (const t of [4, 91, 7.5]) assert.deepEqual(parseAlertInput({ slug: "x", kind: "avg", threshold: t }, defaults), { ok: false, error: "threshold" }, String(t));
+    assert.deepEqual(parseAlertInput({ slug: "x", kind: "avg", game: "standin" }, defaults), { ok: false, error: "game" });
+  });
+  test("modifica: fonte e verso non si cambiano, il riferimento si azzera quando lo diventa", () => {
+    const avg = { kind: "avg" as const, threshold: 5, game: "origins" as const, source: "steam" as const, currency: "EUR" as const };
+    const pct = { kind: "pct" as const, threshold: 10, game: "origins" as const, source: "any" as const, currency: "EUR" as const };
+    assert.deepEqual(parseAlertPatch({ source: "shop", direction: "up", rebase: true, threshold: 20 }, avg), { ok: true, value: { threshold: 20 } });
+    const to = parseAlertPatch({ kind: "avg", threshold: 5 }, pct);
+    assert.deepEqual(to, { ok: true, value: { kind: "avg", threshold: 5, source: "steam", direction: "down" } });
+    assert.ok(to.ok && patchClearsBaseline(to.value, pct) && !patchNeedsRebase(to.value, pct));
+    assert.ok(patchNeedsRebase({ kind: "pct", threshold: 10 }, avg) && !patchClearsBaseline({ kind: "pct", threshold: 10 }, avg));
+    assert.ok(patchClearsBaseline({ currency: "USD" }, avg) && !patchClearsBaseline({ threshold: 9 }, avg));
+    assert.deepEqual(parseAlertPatch({ kind: "avg", threshold: 5 }, { ...pct, game: "standin" }), { ok: false, error: "game" });
+  });
+  test("il giro sul movimento del prezzo non li tocca", () => {
+    assert.deepEqual(evaluateAlert(alert({ kind: "avg", threshold: 5, baseline: 1000 }), { price: 100, source: "steam" }, Date.now()), { action: "skip", reason: "average" });
+  });
+  test("la notifica: pezzo in vendita, prezzo, scarto e media", () => {
+    const m = dealPushMessage(marketAlertLabels.it.pushMsg, alert({ currency: "EUR", kind: "avg" }), { name: "Dracula · Prestige III · Grado 9.5", slug: "dracula-iii", price: 600, average: 1582, pct: 62.07 }, "https://originsmeta.com");
+    assert.equal(m.title, "Avviso di prezzo: Dracula · Prestige III · Grado 9.5");
+    assert.match(m.body, /^In vendita a 6,00\s€, 62% sotto la media \(15,82\s€\)$/);
+    assert.equal(m.url, "https://originsmeta.com/it/market/dracula-iii");
+  });
+  test("le stesse regole nel database, e funzioni solo con il segreto", () => {
+    const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8");
+    const stmts: string[] = sqlStatements(sql.slice(sql.indexOf("-- ===== 16/12/2026: OFFERTE SOTTO LA MEDIA =====")));
+    assert.ok(stmts.some((s) => s.includes("market_alerts_threshold_check") && s.includes(`kind = 'avg' and threshold between ${AVG_MIN} and ${AVG_MAX}`)));
+    for (const f of ["market_deals_due", "market_deal_fire"]) {
+      const body = stmts.find((s) => s.startsWith(`create or replace function public.${f}(`)) ?? "";
+      assert.ok(body.includes("if not public.notify_key_ok(p_key) then raise exception 'forbidden'") && body.includes("security definer set search_path = public, pg_temp"), f);
+    }
   });
 });
 

@@ -8,9 +8,11 @@ import { createCipheriv, createECDH, createPrivateKey, hkdfSync, randomBytes, si
  *
  * Chiavi VAPID nelle variabili del server (Vercel, mai NEXT_PUBLIC_): VAPID_PUBLIC_KEY (punto P-256 non compresso, 65
  * byte in base64url: è anche la `applicationServerKey` del browser, che la riceve da GET /api/market/push-subscriptions),
- * VAPID_PRIVATE_KEY (32 byte in base64url) e VAPID_SUBJECT (mailto: o https:, il contatto per i servizi push). Senza le
- * tre variabili le push sono spente e gli avvisi restano nella busta del sito. Si creano una volta con
- * `npx web-push generate-vapid-keys` o con lo script di docs/market-api.md.
+ * VAPID_PRIVATE_KEY (32 byte in base64url) e VAPID_SUBJECT (mailto: o https:, il contatto per i servizi push).
+ *
+ * Dal 16/12/2026 non servono: se nessuna delle tre è scritta, le chiavi si ricavano da CRON_SECRET (HKDF, sempre le stesse
+ * finché il segreto non cambia), che su Vercel c'è già. Cambiando CRON_SECRET le iscrizioni dei browser non valgono più e
+ * vanno rifatte (la pagina degli avvisi se ne accorge e ripropone il tasto). Senza segreto le push sono spente.
  */
 
 export type VapidConfig = { publicKey: string; privateKey: string; subject: string };
@@ -21,8 +23,25 @@ const b64u = (buf: Uint8Array) => Buffer.from(buf).toString("base64url");
 const fromB64u = (s: string) => Buffer.from(s, "base64url");
 const B64URL = /^[A-Za-z0-9_-]+$/;
 
-/** Le chiavi VAPID dalle variabili d'ambiente; null se ne manca una o sono scritte male (push spente). */
+/** La coppia P-256 ricavata da un segreto del server: stesso segreto, stessa coppia. null se il segreto è corto. */
+export function vapidFromSecret(secret: string): VapidConfig | null {
+  if (secret.length < 32) return null;
+  for (let i = 0; i < 8; i++) {
+    const d = Buffer.from(hkdfSync("sha256", Buffer.from(secret, "utf8"), Buffer.alloc(0), Buffer.from(`originsmeta vapid v1 ${i}`, "utf8"), 32));
+    try {
+      const ecdh = createECDH("prime256v1");
+      ecdh.setPrivateKey(d);
+      return { publicKey: b64u(ecdh.getPublicKey()), privateKey: b64u(d), subject: "mailto:staff@originsmeta.com" };
+    } catch {
+      // numero fuori dalla curva (uno su quattro miliardi): si prova il prossimo
+    }
+  }
+  return null;
+}
+
+/** Le chiavi VAPID: dalle variabili d'ambiente (null se scritte male) o, se non ce n'è nessuna, dal segreto del cron. */
 export function vapidFromEnv(env: Record<string, string | undefined> = process.env): VapidConfig | null {
+  if (![env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY, env.VAPID_SUBJECT].some((v) => v?.trim())) return vapidFromSecret(env.CRON_SECRET?.trim() ?? "");
   const publicKey = env.VAPID_PUBLIC_KEY?.trim() ?? "";
   const privateKey = env.VAPID_PRIVATE_KEY?.trim() ?? "";
   const subject = env.VAPID_SUBJECT?.trim() ?? "";

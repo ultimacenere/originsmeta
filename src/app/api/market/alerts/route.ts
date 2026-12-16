@@ -38,7 +38,9 @@ export async function GET(request: NextRequest) {
   );
   const items = alerts.map((a) => {
     const idx = indexes.get(a.game);
-    return apiAlert(a, idx ? currentAlertPrice(a, idx.index) : null);
+    // il nome corto anche per gli avvisi salvati con quello lungo di Steam (prima del 16/12/2026)
+    const name = idx?.items.get(a.slug)?.name(a.lang) ?? a.name;
+    return apiAlert({ ...a, name }, idx ? currentAlertPrice(a, idx.index) : null);
   });
   return NextResponse.json({ version: ALERTS_API_VERSION, max: MARKET_ALERT_MAX, count: items.length, alerts: items }, { headers: privateHeaders });
 }
@@ -75,21 +77,22 @@ export async function POST(request: NextRequest) {
       hash_name: item.hash,
       slug: item.slug,
       card: item.card,
-      name: item.name.slice(0, 300),
+      name: item.name(input.lang).slice(0, 300),
       source: input.source,
       kind: input.kind,
       threshold: input.threshold,
       direction: input.direction,
       currency: input.currency,
-      baseline: now?.price ?? null,
-      baseline_at: now ? new Date().toISOString() : null,
+      baseline: input.kind === "avg" ? null : (now?.price ?? null),
+      baseline_at: now && input.kind !== "avg" ? new Date().toISOString() : null,
       cooldown_minutes: input.cooldownMinutes,
       lang: input.lang,
     })
     .select(ALERT_COLUMNS)
     .single();
   if (res.error) {
-    if (missingSchema(res.error)) return unavailable();
+    // 23514: il database non conosce ancora gli avvisi «sotto la media» (migrazione del 16/12/2026)
+    if (missingSchema(res.error) || (input.kind === "avg" && res.error.code === "23514")) return unavailable();
     if ((res.error.message ?? "").includes("too_many")) return jsonError(409, "too_many", `At most ${MARKET_ALERT_MAX} alerts per account.`);
     console.error("[api/market/alerts] crea", res.error.code ?? "", res.error.message);
     return jsonError(502, "db", "The alert could not be saved, try again shortly.");

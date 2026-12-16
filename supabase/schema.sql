@@ -13171,3 +13171,84 @@ update public.market_depth d
 create trigger market_depth_seen before update of sells on public.market_depth
   for each row execute function public.market_depth_seen();
 update public.market_grades set offers = offers where offers::text like '%null]%';
+
+-- =====================================================================================================
+-- ===== 16/12/2026: OFFERTE SOTTO LA MEDIA =====
+-- =====================================================================================================
+-- Avvisi «sotto la media» (16/12/2026, richiesta di Pierluigi: chi tiene d'occhio una carta riceve una notifica sul telefono
+-- quando entra in vendita a meno della media, da 5% in su). Il tipo nuovo `avg` di market_alerts vale solo per Origins, su
+-- Steam e in discesa; la media e gli annunci da segnalare li calcola il server (src/lib/market/deals.ts) e il cron
+-- /api/cron/market-alerts chiama queste due funzioni, che partono solo con il segreto giusto (notify_key_ok). `baseline` di
+-- un avviso `avg` è il prezzo dell'ultimo annuncio segnalato (vuoto finché non scatta). Idempotente; le funzioni di prima
+-- non cambiano.
+alter table public.market_alerts drop constraint if exists market_alerts_kind_check;
+alter table public.market_alerts add constraint market_alerts_kind_check check (kind in ('abs', 'pct', 'avg'));
+alter table public.market_alerts drop constraint if exists market_alerts_threshold_check;
+alter table public.market_alerts add constraint market_alerts_threshold_check check (
+  (kind = 'pct' and threshold between 0.5 and 1000)
+  or (kind = 'abs' and threshold between 1 and 100000000 and threshold = trunc(threshold))
+  or (kind = 'avg' and threshold between 5 and 90 and threshold = trunc(threshold) and game = 'origins' and source = 'steam' and direction = 'down')
+);
+
+-- Lo scatto di un avviso «sotto la media»: `baseline` è la media, `grade` il grado della carta in vendita (null se non letto).
+alter table public.market_alert_events add column if not exists below_average boolean not null default false;
+alter table public.market_alert_events add column if not exists grade text;
+alter table public.market_alert_events drop constraint if exists market_alert_events_grade_check;
+alter table public.market_alert_events add constraint market_alert_events_grade_check check (grade is null or grade ~ '^[0-9A-Z.]{1,4}$');
+grant select (below_average, grade) on public.market_alert_events to authenticated;
+
+-- Gli avvisi «sotto la media» da controllare adesso (attivi e fuori dalla pausa), con la data di creazione: contano solo gli
+-- annunci comparsi dopo quella o dopo l'ultimo scatto.
+create or replace function public.market_deals_due(p_key text)
+returns table (id bigint, user_id uuid, game text, scope text, hash_name text, slug text, card text, name text, source text,
+               kind text, threshold numeric, direction text, currency text, baseline integer, cooldown_minutes integer,
+               lang text, last_fired_at timestamptz, created_at timestamptz)
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  return query
+    select a.id, a.user_id, a.game, a.scope, a.hash_name, a.slug, a.card, a.name, a.source, a.kind, a.threshold, a.direction,
+           a.currency, a.baseline, a.cooldown_minutes, a.lang, a.last_fired_at, a.created_at
+      from public.market_alerts a
+     where a.active and a.kind = 'avg' and (a.last_fired_at is null or a.last_fired_at <= now() - make_interval(mins => a.cooldown_minutes))
+     order by a.id
+     limit 5000;
+end $$;
+revoke all on function public.market_deals_due(text) from public;
+grant execute on function public.market_deals_due(text) to anon, authenticated;
+
+-- Uno scatto «sotto la media»: ricontrolla attivo e pausa (lock della riga), che il pezzo in vendita sia quello dell'avviso (o,
+-- con scope card, uno della stessa carta) e la soglia; scrive l'avviso nella busta, che porta alla scheda di quel pezzo, e lo
+-- scatto. Prezzo e media in centesimi della valuta dell'avviso. Restituisce {notification, event, user, lang} o null.
+create or replace function public.market_deal_fire(p_key text, p_alert bigint, p_hash text, p_price integer, p_average integer, p_grade text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  a public.market_alerts%rowtype;
+  v_now timestamptz := now();
+  v_slug text;
+  v_nid bigint;
+  v_eid bigint;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_hash is null or p_price is null or p_average is null or p_price < 0 or p_average > 100000000 or p_price >= p_average then raise exception 'invalid'; end if;
+  select * into a from public.market_alerts where id = p_alert for update;
+  if not found or not a.active or a.kind <> 'avg' then return null; end if;
+  if a.last_fired_at is not null and a.last_fired_at > v_now - make_interval(mins => a.cooldown_minutes) then return null; end if;
+  select i.slug into v_slug from public.market_items i
+   where i.source = a.game and i.hash_name = p_hash and (i.hash_name = a.hash_name or (a.scope = 'card' and i.card = a.card));
+  if v_slug is null then return null; end if;
+  insert into public.notifications (user_id, kind, actor_id, target, event_key)
+  values (a.user_id, 'price_alert', a.user_id, '/market/' || v_slug, 'price:' || a.id || ':' || floor(extract(epoch from v_now))::bigint)
+  on conflict (user_id, kind, event_key) do nothing
+  returning id into v_nid;
+  insert into public.market_alert_events (alert_id, user_id, notification_id, source, price, baseline, currency, below_average, grade)
+  values (a.id, a.user_id, v_nid, 'steam', p_price, p_average, a.currency, true, p_grade)
+  returning id into v_eid;
+  update public.market_alerts set baseline = p_price, baseline_at = v_now, last_fired_at = v_now where id = a.id;
+  delete from public.market_alert_events where created_at < now() - interval '90 days';
+  perform public.notifications_prune();
+  return jsonb_build_object('notification', v_nid, 'event', v_eid, 'user', a.user_id, 'lang', a.lang);
+end $$;
+revoke all on function public.market_deal_fire(text, bigint, text, integer, integer, text) from public;
+grant execute on function public.market_deal_fire(text, bigint, text, integer, integer, text) to anon, authenticated;

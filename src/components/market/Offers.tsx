@@ -5,11 +5,13 @@ import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET } from "@/lib/market/filters";
 import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl, tickOf } from "@/lib/market/market";
+import { dealsOf } from "@/lib/market/deals";
 import { liveOffers, shownGrade } from "@/lib/market/offers";
 import { loadMarketBoard } from "@/lib/market/queries";
-import { loadOfferReads } from "@/lib/market/salesQueries";
+import { loadAverages, loadOfferReads } from "@/lib/market/salesQueries";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
 import { marketGroupLabels } from "@/lib/marketGroupLabels";
+import { marketAlertLabels } from "@/lib/marketAlertLabels";
 import { marketAppLabels } from "@/lib/marketAppLabels";
 import { marketLabels } from "@/lib/marketLabels";
 import { marketOfferLabels } from "@/lib/marketOfferLabels";
@@ -36,6 +38,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
   const [board, reads] = await Promise.all([loadMarketBoard("origins"), loadOfferReads()]);
   const readAt = board?.status?.lastPageAt ?? null;
   const offers = liveOffers(board?.items ?? [], reads.graded, reads.book, readAt ? Date.parse(readAt) : null);
+  const deals = dealsOf(offers, await loadAverages(readAt));
   // i pezzi una volta sola, gli annunci come righe corte che li indicano: sono migliaia
   const pieces: OfferPiece[] = [];
   const index = new Map<string, number>();
@@ -57,7 +60,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
       tick: tickOf(e.price, e.pricePrev),
     });
   }
-  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, shownGrade(o), o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000)]);
+  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, shownGrade(o), o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000), Math.round((deals.get(o)?.average ?? 0) * 10) / 10]);
   const present = new Set(pieces.map((p) => p.type));
   const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
@@ -87,6 +90,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
           currencyLabel={l.currency.label}
           utcLabel={l.status.utc}
           viewLabels={marketAppLabels[locale].view}
+          alert={{ href: href(locale, "/market/alerts"), ...marketAlertLabels[locale].button }}
           read={readAt ? { at: readAt, label: l.showcase.lastRead } : null}
         />
       ) : (
@@ -98,7 +102,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
             {l.notes.title}
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-            {[L.time.note, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
+            {[L.deal.note, L.time.note, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>

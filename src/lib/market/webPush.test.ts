@@ -98,4 +98,16 @@ describe("VAPID (RFC 8292)", () => {
     assert.equal(vapidFromEnv({ ...env, VAPID_PUBLIC_KEY: b64u(randomBytes(32)) }), null, "chiave pubblica di 65 byte");
     assert.equal(vapidFromEnv({}), null);
   });
+  test("senza le tre variabili la coppia si ricava da CRON_SECRET: sempre la stessa, e firma davvero", () => {
+    const secret = "s".repeat(40);
+    const cfg = vapidFromEnv({ CRON_SECRET: secret })!;
+    assert.deepEqual(vapidFromEnv({ CRON_SECRET: `${secret}\n` }), cfg);
+    assert.notEqual(vapidFromEnv({ CRON_SECRET: "t".repeat(40) })?.publicKey, cfg.publicKey);
+    assert.equal(vapidFromEnv({ CRON_SECRET: "corto" }), null);
+    assert.equal(vapidFromEnv({ CRON_SECRET: secret, VAPID_SUBJECT: "mailto:a@b.it" }), null, "variabili scritte a metà: push spente, non chiavi diverse");
+    const pub = Buffer.from(cfg.publicKey, "base64url");
+    const key = createPublicKey({ key: { kty: "EC", crv: "P-256", x: b64u(pub.subarray(1, 33)), y: b64u(pub.subarray(33)) }, format: "jwk" });
+    const [h, p, sig] = vapidJwt("https://fcm.googleapis.com/fcm/send/x", cfg).split(".");
+    assert.ok(verify("sha256", Buffer.from(`${h}.${p}`), { key, dsaEncoding: "ieee-p1363" }, Buffer.from(sig, "base64url")));
+  });
 });

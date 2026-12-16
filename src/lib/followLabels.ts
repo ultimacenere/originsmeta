@@ -58,6 +58,8 @@ const en = {
     /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
     priceAlertUp: "{item} is up {pct}: now {price} (was {before})",
     priceAlertDown: "{item} is down {pct}: now {price} (was {before})",
+    /** avviso «sotto la media» (16/12/2026): {before} = la media */
+    priceAlertDeal: "{item}: listed at {price}, {pct} below average ({before})",
     priceAlertGone: "Your price alert for {item} went off",
     /** commenti (22/10/2026): {name} = chi ha scritto, {deck} = nome del mazzo */
     deckComment: "{name} commented on your deck {deck}",
@@ -123,6 +125,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} è salito del {pct}: ora {price} (era {before})",
       priceAlertDown: "{item} è sceso del {pct}: ora {price} (era {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}: in vendita a {price}, {pct} sotto la media ({before})",
       priceAlertGone: "È scattato il tuo avviso di prezzo per {item}",
       deckComment: "{name} ha commentato il tuo mazzo {deck}",
       deckCommentGone: "{name} ha commentato un tuo mazzo che non è più online",
@@ -180,6 +184,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} sube un {pct}: ahora {price} (antes {before})",
       priceAlertDown: "{item} baja un {pct}: ahora {price} (antes {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}: en venta por {price}, {pct} por debajo de la media ({before})",
       priceAlertGone: "Ha saltado tu alerta de precio de {item}",
       deckComment: "{name} comentó tu mazo {deck}",
       deckCommentGone: "{name} comentó uno de tus mazos que ya no está en línea",
@@ -237,6 +243,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} est en hausse de {pct} : maintenant {price} (avant {before})",
       priceAlertDown: "{item} est en baisse de {pct} : maintenant {price} (avant {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item} : en vente à {price}, {pct} sous la moyenne ({before})",
       priceAlertGone: "Votre alerte de prix pour {item} s'est déclenchée",
       deckComment: "{name} a commenté votre deck {deck}",
       deckCommentGone: "{name} a commenté l’un de vos decks qui n’est plus en ligne",
@@ -294,6 +302,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} subiu {pct}: agora {price} (era {before})",
       priceAlertDown: "{item} caiu {pct}: agora {price} (era {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}: à venda por {price}, {pct} abaixo da média ({before})",
       priceAlertGone: "Seu alerta de preço de {item} disparou",
       deckComment: "{name} comentou o seu deck {deck}",
       deckCommentGone: "{name} comentou um deck seu que não está mais online",
@@ -351,6 +361,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} ist um {pct} gestiegen: jetzt {price} (vorher {before})",
       priceAlertDown: "{item} ist um {pct} gefallen: jetzt {price} (vorher {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}: für {price} angeboten, {pct} unter dem Durchschnitt ({before})",
       priceAlertGone: "Dein Preisalarm für {item} wurde ausgelöst",
       deckComment: "{name} hat dein Deck {deck} kommentiert",
       deckCommentGone: "{name} hat eines deiner Decks kommentiert, das nicht mehr online ist",
@@ -408,6 +420,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item}: рост на {pct}, сейчас {price} (было {before})",
       priceAlertDown: "{item}: падение на {pct}, сейчас {price} (было {before})",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}: в продаже за {price}, на {pct} ниже средней ({before})",
       priceAlertGone: "Сработало ваше оповещение о цене для {item}",
       deckComment: "{name} прокомментировал(а) вашу колоду {deck}",
       deckCommentGone: "{name} прокомментировал(а) одну из ваших колод, которой больше нет на сайте",
@@ -465,6 +479,8 @@ export const followLabels: Record<Locale, FollowLabels> = {
       /** avviso di prezzo del Mercato (09/12/2026): {item} = il pezzo, {pct} = variazione, {price} = prezzo di adesso, {before} = riferimento */
       priceAlertUp: "{item} 上涨 {pct}：现价 {price}（之前 {before}）",
       priceAlertDown: "{item} 下跌 {pct}：现价 {price}（之前 {before}）",
+      /** avviso «sotto la media» (16/12/2026): {before} = la media */
+      priceAlertDeal: "{item}：以 {price} 上架，低于均价 {pct}（{before}）",
       priceAlertGone: "你为 {item} 设置的价格提醒已触发",
       deckComment: "{name} 评论了你的卡组 {deck}",
       deckCommentGone: "{name} 评论了你的一个已下线的卡组",

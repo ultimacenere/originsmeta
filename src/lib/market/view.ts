@@ -4,6 +4,19 @@
  * manda; l'indirizzo vince. Il server disegna sempre la vista di partenza della pagina e il canonical resta l'indirizzo pulito.
  */
 export type MarketView = "cards" | "table";
+
+/**
+ * Le righe fitte si leggono a colonne (16/12/2026, Pierluigi: "tutti uno sotto l'altro a sinistra, poi finito di compilare
+ * sinistra popola destra"): la prima colonna si riempie dall'alto, poi quella alla sua destra. Un blocco è alto più o meno
+ * una schermata (72 righe: 18 con quattro colonne), così non si torna in cima a una colonna lunga metri, e «Mostra altre»
+ * aggiunge un blocco sotto senza rimescolare quelli già letti.
+ */
+export const COLUMN_BLOCK = 72;
+export function columnBlocks<T>(rows: readonly T[], size: number = COLUMN_BLOCK): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < rows.length; i += size) out.push(rows.slice(i, i + size));
+  return out;
+}
 export const VIEW_PARAM = "vista";
 const WORDS: Record<MarketView, string> = { cards: "schede", table: "tabella" };
 

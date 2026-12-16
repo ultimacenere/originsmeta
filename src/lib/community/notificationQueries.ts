@@ -36,8 +36,9 @@ export type NotificationActor = Profile & { id: string };
  */
 export type NotificationItem = NotificationRow & { actor: NotificationActor | null; deckName: string | null; guideTitle: string | null; comicTitle: string | null; setName?: string | null; tournamentName?: string | null; priceAlert?: PriceAlertDetail | null; gone: boolean };
 
-/** Avviso di prezzo del Mercato (09/12/2026): nome del pezzo e scatto (prezzo e riferimento in centesimi della valuta). */
-export type PriceAlertDetail = { name: string | null; price: number | null; baseline: number | null; currency: "EUR" | "USD" | null };
+/** Avviso di prezzo del Mercato (09/12/2026): nome del pezzo e scatto (prezzo e riferimento in centesimi della valuta; con `belowAverage` il riferimento è la media dei 7 giorni). */
+export type PriceAlertDetail = { name: string | null; price: number | null; baseline: number | null; currency: "EUR" | "USD" | null; belowAverage: boolean; grade: string | null };
+type PriceEvent = { notification_id: number | null; price: number; baseline: number; currency: "EUR" | "USD"; below_average?: boolean; grade?: string | null };
 
 export type NotificationsResult = { ok: true; data: { items: NotificationItem[]; unread: number } } | { ok: false; error: NotificationErrorCode };
 
@@ -51,8 +52,15 @@ function missing(error: { message?: string; code?: string } | null): boolean {
   return true;
 }
 
-function priceDetail(e: { price: number; baseline: number; currency: "EUR" | "USD" } | undefined, name: string | undefined): PriceAlertDetail {
-  return { name: name ?? null, price: e?.price ?? null, baseline: e?.baseline ?? null, currency: e?.currency ?? null };
+function priceDetail(e: PriceEvent | undefined, name: string | undefined): PriceAlertDetail {
+  return { name: name ?? null, price: e?.price ?? null, baseline: e?.baseline ?? null, currency: e?.currency ?? null, belowAverage: e?.below_average === true, grade: e?.grade ?? null };
+}
+
+/** Gli scatti degli avvisi di prezzo; prima della migrazione del 16/12/2026 (42703) senza le colonne «sotto la media». */
+async function priceEventsOf(client: Db, ids: number[]): Promise<PriceEvent[]> {
+  const res = await client.from("market_alert_events").select("notification_id, price, baseline, currency, below_average, grade").in("notification_id", ids);
+  if (res.error?.code !== "42703") return res.data ?? [];
+  return (await client.from("market_alert_events").select("notification_id, price, baseline, currency").in("notification_id", ids)).data ?? [];
 }
 
 /**
@@ -123,11 +131,13 @@ export async function listNotifications(client: Db, userId: string): Promise<Not
     setSlugs.length ? client.from("community_deck_sets").select("slug, name").in("slug", setSlugs).eq("status", "published") : none,
     tournamentSlugs.length ? client.from("tournaments").select("slug, name").in("slug", tournamentSlugs) : none,
     unreadNotificationCount(client, userId),
-    priceRows.length ? client.from("market_alert_events").select("notification_id, price, baseline, currency").in("notification_id", priceRows.map((r) => r.id)) : none,
-    marketSlugs.length ? client.from("market_items").select("slug, name").in("slug", marketSlugs) : none,
+    priceRows.length ? priceEventsOf(client, priceRows.map((r) => r.id)) : [],
+    marketSlugs.length ? client.from("market_items").select("source, hash_name, slug, name, item_type, kind, card, variant").in("slug", marketSlugs) : none,
   ]);
-  const priceByNotification = new Map(((priceEvents.data ?? []) as { notification_id: number | null; price: number; baseline: number; currency: "EUR" | "USD" }[]).map((e) => [e.notification_id, e]));
-  const marketNameBySlug = new Map(((marketNames.data ?? []) as { slug: string; name: string }[]).map((m) => [m.slug, m.name]));
+  const priceByNotification = new Map(priceEvents.map((e) => [e.notification_id, e]));
+  // solo qui: la rotta della busta usa questo file a ogni pagina e il database delle carte pesa
+  const { pieceLabel } = await (marketSlugs.length ? import("@/lib/market/entries") : Promise.resolve({ pieceLabel: () => "" }));
+  const marketNameBySlug = new Map((marketNames.data ?? []).map((m) => [m.slug, pieceLabel(m, m.source === "standin" ? "standin" : "origins", "en")]));
   // profili, nomi dei mazzi e titoli delle guide sono un di più: con un errore (anche la tabella delle guide che non c'è
   // ancora) l'avviso resta, con "un profilo che segui" e senza nome
   if (actors.error) console.error("[follows] profili degli avvisi:", actors.error.message);

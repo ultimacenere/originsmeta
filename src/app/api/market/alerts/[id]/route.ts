@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ALERTS_API_VERSION, ALERT_COLUMNS, alertFromRow, apiAlert, currentAlertPrice, parseAlertPatch, patchNeedsRebase, type AlertPrice } from "@/lib/market/alerts";
+import { ALERTS_API_VERSION, ALERT_COLUMNS, alertFromRow, apiAlert, currentAlertPrice, parseAlertPatch, patchClearsBaseline, patchNeedsRebase, type AlertPrice } from "@/lib/market/alerts";
 import { alertsAuth, jsonBody, jsonError, loadPriceIndex, missingSchema, privateHeaders, unavailable } from "@/lib/market/alertsServer";
 import type { MarketAlertUpdate } from "@/lib/supabase/database";
 
@@ -62,11 +62,12 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     update.baseline = now?.price ?? null;
     update.baseline_at = now ? new Date().toISOString() : null;
   }
+  if (patchClearsBaseline(patch, alert)) Object.assign(update, { baseline: null, baseline_at: null });
   if (!Object.keys(update).length) return NextResponse.json({ version: ALERTS_API_VERSION, alert: apiAlert(alert, null) }, { headers: privateHeaders });
 
   const res = await auth.db.from("market_alerts").update(update).eq("id", id).select(ALERT_COLUMNS).maybeSingle();
   if (res.error) {
-    if (missingSchema(res.error)) return unavailable();
+    if (missingSchema(res.error) || (update.kind === "avg" && res.error.code === "23514")) return unavailable();
     console.error("[api/market/alerts/id] modifica", res.error.code ?? "", res.error.message);
     return jsonError(502, "db", "The alert could not be saved, try again shortly.");
   }

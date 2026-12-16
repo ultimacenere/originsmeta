@@ -9,6 +9,8 @@ import {
   ALERT_COOLDOWN_DEFAULT,
   ALERT_DIRECTIONS,
   ALERT_SOURCES,
+  AVG_COOLDOWN_DEFAULT,
+  AVG_MIN,
   MARKET_ALERT_MAX,
   fillAlert,
   piecePrice,
@@ -28,7 +30,9 @@ import "./market.css";
  * prezzo, più l'attivazione delle notifiche push in questo browser. Parla con /api/market/alerts (sessione del sito nei
  * cookie: chi non ha fatto l'accesso riceve 401 e vede l'invito ad accedere, che poi riporta qui con il modulo aperto)
  * e /api/market/push-subscriptions. `?new=<slug>` (con `&game=standin` per la controfigura) apre il modulo su quel
- * pezzo: ci arrivano i tasti "Crea avviso" della scheda e del tabellone (AlertButton.tsx).
+ * pezzo: ci arrivano i tasti "Crea avviso" della scheda e del tabellone (AlertButton.tsx). Dal 16/12/2026 il modulo parte
+ * da «viene messo in vendita sotto la media» (`kind: "avg"`, solo Origins e solo Steam): nel modulo è una voce del verso, e
+ * con quella fonte, tipo di soglia e riferimento non servono.
  */
 
 type Props = { locale: string; labels: MarketAlertLabels; board: string; demo: string; self: string };
@@ -55,8 +59,12 @@ function thresholdValue(kind: AlertKind, raw: string): number | null {
   return kind === "abs" ? Math.round(n * 100) : Math.round(n * 100) / 100;
 }
 
-function draftFrom(a: ApiAlert | null, currency: MarketCurrency): Draft {
-  if (!a) return { scope: "item", source: "any", direction: "both", kind: "pct", threshold: "10", currency, cooldownMinutes: ALERT_COOLDOWN_DEFAULT, rebase: false };
+/** Le parti del modulo che cambiano fra un avviso «sotto la media» e uno sul movimento del prezzo. */
+const AVG_DRAFT = { source: "steam", direction: "down", kind: "avg", threshold: String(AVG_MIN), cooldownMinutes: AVG_COOLDOWN_DEFAULT } as const;
+const MOVE_DRAFT = { source: "any", direction: "both", kind: "pct", threshold: "10", cooldownMinutes: ALERT_COOLDOWN_DEFAULT } as const;
+
+function draftFrom(a: ApiAlert | null, currency: MarketCurrency, avg = false): Draft {
+  if (!a) return { scope: "item", ...(avg ? AVG_DRAFT : MOVE_DRAFT), currency, rebase: false };
   return { scope: a.scope, source: a.source, direction: a.direction, kind: a.kind, threshold: String(a.kind === "abs" ? a.threshold / 100 : a.threshold), currency: a.currency, cooldownMinutes: a.cooldownMinutes, rebase: false };
 }
 
@@ -151,7 +159,7 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
       if (!res.ok || !out.alert) return setMessage(errorText(L, res.status, out.error));
       const saved = out.alert;
       // senza ricalcolo del riferimento l'API non rilegge i prezzi: si tiene il prezzo di adesso già in pagina
-      const merged = saved.current === null && !("rebase" in body) && body.source === undefined && body.currency === undefined ? { ...saved, current: a.current, currentSource: a.currentSource, change: a.change } : saved;
+      const merged = { ...(saved.current === null && !("rebase" in body) && body.source === undefined && body.currency === undefined ? { ...saved, current: a.current, currentSource: a.currentSource, change: a.change } : saved), name: a.name };
       setState((s) => (s.phase === "ready" ? { phase: "ready", alerts: s.alerts.map((x) => (x.id === a.id ? merged : x)) } : s));
       setEditing(null);
     } catch {
@@ -217,13 +225,15 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
             {L.form.newTitle}
           </h2>
           <p className="mt-1 font-bold text-chalk">{target.name}</p>
-          <AlertForm L={L} locale={locale} initial={draftFrom(null, currency)} canCard={Boolean(target.card)} target={target} busy={busy} onSubmit={create} onCancel={closeNew} submit={L.actions.create} />
+          <AlertForm L={L} locale={locale} initial={draftFrom(null, currency, target.game === "origins")} canAvg={target.game === "origins"} canCard={Boolean(target.card)} target={target} busy={busy} onSubmit={create} onCancel={closeNew} submit={L.actions.create} />
         </section>
       ) : targetError ? (
         <p className="mt-6 text-sm text-pale" role="status">
           {targetError}
         </p>
       ) : null}
+
+      <PushPanel L={L} />
 
       <section className="mt-10" aria-labelledby="mkt-alerts-list">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -250,6 +260,7 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
                     locale={locale}
                     initial={draftFrom(a, a.currency)}
                     canCard={false}
+                    canAvg={a.game === "origins"}
                     edit
                     busy={busy}
                     submit={L.actions.save}
@@ -258,8 +269,8 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
                       const threshold = thresholdValue(d.kind, d.threshold);
                       if (threshold === null) return setMessage(L.errors.invalid);
                       const body: Record<string, unknown> = {};
-                      if (d.source !== a.source) body.source = d.source;
-                      if (d.direction !== a.direction) body.direction = d.direction;
+                      if (d.kind !== "avg" && d.source !== a.source) body.source = d.source;
+                      if (d.kind !== "avg" && d.direction !== a.direction) body.direction = d.direction;
                       if (d.kind !== a.kind || threshold !== a.threshold) Object.assign(body, { kind: d.kind, threshold });
                       if (d.currency !== a.currency) body.currency = d.currency;
                       if (d.cooldownMinutes !== a.cooldownMinutes) body.cooldownMinutes = d.cooldownMinutes;
@@ -288,7 +299,6 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
         )}
       </section>
 
-      <PushPanel L={L} />
       <p className="mt-10 max-w-3xl text-xs text-pale-muted">{L.privacy}</p>
     </>
   );
@@ -306,21 +316,22 @@ function AlertRow({ a, L, locale, base }: { a: ApiAlert; L: MarketAlertLabels; l
         </Link>
         {a.active ? null : <span className="mkt-pill ml-2">{L.row.paused}</span>}
         <p className="mt-1 text-sm text-pale">
-          {fillAlert(L.directionShort[a.direction], { threshold: thresholdText(a, locale) })} · {L.form.sources[a.source]}
-          {a.scope === "card" ? ` · ${L.row.card}` : ""}
+          {fillAlert(L.directionShort[a.kind === "avg" ? "avg" : a.direction], { threshold: thresholdText(a, locale) })} · {L.form.sources[a.source]}
+          {a.scope === "card" ? ` · ${a.kind === "avg" ? L.row.cardAll : L.row.card}` : ""}
         </p>
         <p className="mt-1 text-xs text-pale-muted">
           {when} · {fillAlert(L.row.every, { cooldown })}
         </p>
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 text-right text-sm">
+      {/* «sotto la media» su tutta la carta: non c'è un prezzo solo da mostrare */}
+      <dl className={`gap-x-4 text-right text-sm ${a.kind !== "avg" ? "grid grid-cols-2" : a.scope === "card" ? "hidden" : "grid"}`}>
         <dt className="kicker text-chalk-muted">{L.row.now}</dt>
-        <dt className="kicker text-chalk-muted">{L.row.reference}</dt>
+        {a.kind === "avg" ? null : <dt className="kicker text-chalk-muted">{L.row.reference}</dt>}
         <dd className="font-bold text-chalk tabular-nums">
           {money(a.current)}
           {a.change !== null && a.change !== 0 ? <span className={`ml-1 text-xs ${a.change > 0 ? "text-mint" : "text-crimson"}`}>{`${a.change > 0 ? "+" : ""}${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(a.change)}%`}</span> : null}
         </dd>
-        <dd className="text-pale tabular-nums">{money(a.baseline)}</dd>
+        {a.kind === "avg" ? null : <dd className="text-pale tabular-nums">{money(a.baseline)}</dd>}
       </dl>
     </div>
   );
@@ -331,6 +342,7 @@ function AlertForm({
   locale,
   initial,
   canCard,
+  canAvg,
   target,
   edit = false,
   busy,
@@ -342,6 +354,7 @@ function AlertForm({
   locale: string;
   initial: Draft;
   canCard: boolean;
+  canAvg: boolean;
   target?: Target;
   edit?: boolean;
   busy: boolean;
@@ -351,6 +364,7 @@ function AlertForm({
 }) {
   const [d, setD] = useState<Draft>(initial);
   const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  const avg = d.kind === "avg";
   const sym = new Intl.NumberFormat(locale, { style: "currency", currency: d.currency }).formatToParts(0).find((p) => p.type === "currency")?.value ?? d.currency;
   const go = (e: FormEvent) => {
     e.preventDefault();
@@ -363,23 +377,33 @@ function AlertForm({
           <span className="kicker text-chalk-muted">{L.form.scope}</span>
           <select className="mkt-select" value={d.scope} onChange={(e) => set({ scope: e.target.value as AlertScope })}>
             <option value="item">{L.form.scopes.item}</option>
-            <option value="card">{L.form.scopes.card}</option>
+            <option value="card">{avg ? L.form.scopes.all : L.form.scopes.card}</option>
           </select>
         </label>
       ) : null}
-      <label className="mkt-field">
-        <span className="kicker text-chalk-muted">{L.form.source}</span>
-        <select className="mkt-select" value={d.source} onChange={(e) => set({ source: e.target.value as AlertSource })}>
-          {ALERT_SOURCES.map((s) => (
-            <option key={s} value={s}>
-              {L.form.sources[s]}
-            </option>
-          ))}
-        </select>
-      </label>
+      {avg ? null : (
+        <label className="mkt-field">
+          <span className="kicker text-chalk-muted">{L.form.source}</span>
+          <select className="mkt-select" value={d.source} onChange={(e) => set({ source: e.target.value as AlertSource })}>
+            {ALERT_SOURCES.map((s) => (
+              <option key={s} value={s}>
+                {L.form.sources[s]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className="mkt-field">
         <span className="kicker text-chalk-muted">{L.form.direction}</span>
-        <select className="mkt-select" value={d.direction} onChange={(e) => set({ direction: e.target.value as AlertDirection })}>
+        <select
+          className="mkt-select"
+          value={avg ? "avg" : d.direction}
+          onChange={(e) => {
+            const v = e.target.value as AlertDirection | "avg";
+            set(v === "avg" ? AVG_DRAFT : { ...(avg ? MOVE_DRAFT : {}), direction: v });
+          }}
+        >
+          {canAvg ? <option value="avg">{L.form.directions.avg}</option> : null}
           {ALERT_DIRECTIONS.map((x) => (
             <option key={x} value={x}>
               {L.form.directions[x]}
@@ -398,10 +422,14 @@ function AlertForm({
             value={d.threshold}
             onChange={(e) => set({ threshold: e.target.value })}
           />
-          <select className="mkt-select" value={d.kind} aria-label={L.form.threshold} onChange={(e) => set({ kind: e.target.value as AlertKind })}>
-            <option value="pct">%</option>
-            <option value="abs">{sym}</option>
-          </select>
+          {avg ? (
+            <span className="text-pale">%</span>
+          ) : (
+            <select className="mkt-select" value={d.kind} aria-label={L.form.threshold} onChange={(e) => set({ kind: e.target.value as AlertKind })}>
+              <option value="pct">%</option>
+              <option value="abs">{sym}</option>
+            </select>
+          )}
         </div>
       </fieldset>
       <label className="mkt-field">
@@ -421,7 +449,9 @@ function AlertForm({
           ))}
         </select>
       </label>
-      {edit ? (
+      {avg ? (
+        <p className="text-xs text-pale-muted sm:col-span-2">{L.form.averageNote}</p>
+      ) : edit ? (
         <label className="flex items-center gap-2 text-sm text-pale sm:col-span-2">
           <input type="checkbox" checked={d.rebase} onChange={(e) => set({ rebase: e.target.checked })} />
           {L.form.rebase}
@@ -462,6 +492,18 @@ function base64UrlToBytes(s: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
+/** L'iscrizione di questo browser, se è fatta con la chiave di adesso del sito (cambia se cambia CRON_SECRET: webPush.ts). */
+async function currentSubscription(reg: ServiceWorkerRegistration, key: string): Promise<PushSubscription | null> {
+  const sub = await reg.pushManager.getSubscription();
+  const used = sub?.options.applicationServerKey;
+  if (!sub || !used) return sub;
+  const mine = base64UrlToBytes(key);
+  const theirs = new Uint8Array(used);
+  if (theirs.length === mine.length && theirs.every((b, i) => b === mine[i])) return sub;
+  await sub.unsubscribe().catch(() => false);
+  return null;
+}
+
 /** Il service worker attivo: `navigator.serviceWorker.ready` non basta, perché questa pagina è fuori dal suo scope. */
 function activeWorker(reg: ServiceWorkerRegistration): Promise<ServiceWorkerRegistration> {
   if (reg.active) return Promise.resolve(reg);
@@ -497,7 +539,7 @@ function PushPanel({ L }: { L: MarketAlertLabels }) {
       if (!gone) setKey(body.webPush.publicKey);
       if (Notification.permission === "denied") return "denied";
       const reg = await navigator.serviceWorker.getRegistration(SW_SCOPE);
-      const sub = reg ? await reg.pushManager.getSubscription() : null;
+      const sub = reg ? await currentSubscription(reg, body.webPush.publicKey) : null;
       return sub ? "on" : "ready";
     })()
       .then((s: PushState) => !gone && setState(s))
@@ -514,7 +556,7 @@ function PushPanel({ L }: { L: MarketAlertLabels }) {
       const permission = await Notification.requestPermission();
       if (permission !== "granted") return setState(permission === "denied" ? "denied" : "ready");
       const reg = await activeWorker(await navigator.serviceWorker.register(SW_URL, { scope: SW_SCOPE }));
-      const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64UrlToBytes(key) }));
+      const sub = (await currentSubscription(reg, key)) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64UrlToBytes(key) }));
       const res = await fetch("/api/market/push-subscriptions", { method: "POST", headers: json, body: JSON.stringify({ ...sub.toJSON(), kind: "web", userAgent: navigator.userAgent.slice(0, 300) }) });
       if (!res.ok) {
         await sub.unsubscribe().catch(() => false);

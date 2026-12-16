@@ -3,9 +3,15 @@ import { getCard, sagas } from "@/lib/data/cards";
 import marketArt from "@/lib/data/market-art.json";
 import { marketLabels } from "@/lib/marketLabels";
 import { CARD_GROUPS, MARKET_SOURCES, familyOf, pieceGroupOf, piecePartsOf, searchText, type BoardItem, type MarketSourceId } from "./market";
-import type { CardRarity, MarketEntry } from "./filters";
+import { BASE_SET, type CardRarity, type MarketEntry } from "./filters";
 
 const ART: Record<string, { icon: string | null; w: number; h: number }> = marketArt;
+
+/** Il nome corto di un pezzo, come nelle righe del Mercato: "Dracula · Prestige III" invece di "Unique Dracula | Myths & Legends | #209 | Prestige III". */
+export function pieceLabel(item: Pick<BoardItem, "hash_name" | "slug" | "name" | "item_type" | "kind" | "card" | "variant">, source: MarketSourceId, locale: Locale): string {
+  const [e] = marketEntries([{ icon: null, name_color: null, price: null, listings: 0, first_seen: "", last_seen: "", price_24h: null, price_7d: null, price_30d: null, last_price: null, last_price_at: null, ...item }], source, locale);
+  return [e.title, ...e.tags.map((t) => t.replace(BASE_SET, ""))].join(" · ");
+}
 
 /**
  * I pezzi del tabellone come li usano vetrina, filtri e API (09/12/2026; prima `showcaseItems` di MarketPages.tsx): la

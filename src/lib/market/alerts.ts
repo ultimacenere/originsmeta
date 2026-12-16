@@ -17,12 +17,16 @@ import { shopQuoteFor, type ShopQuote } from "./sources/types.ts";
  * adesso. Tutti i prezzi sono interi in centesimi della valuta dell'avviso (EUR o USD; Steam è in dollari e si converte
  * con l'ultimo cambio BCE, lo Shop vende in euro). Il database (blocco AVVISI DI PREZZO di supabase/schema.sql)
  * ricontrolla attivo e pausa a ogni scatto.
+ *
+ * Dal 16/12/2026 (Pierluigi) c'è un terzo tipo, `avg`: scatta quando entra un annuncio di Steam sotto la media degli ultimi
+ * 7 giorni di almeno la soglia (da 5%). Non ha un prezzo di riferimento: la media e gli annunci da segnalare li dà deals.ts,
+ * e `baseline` è il prezzo dell'ultimo annuncio segnalato. Solo Steam e solo in discesa.
  */
 
 export const MARKET_ALERT_MAX = 50;
 export const PUSH_SUBSCRIPTION_MAX = 10;
 export const ALERT_SOURCES = ["steam", "shop", "any"] as const;
-export const ALERT_KINDS = ["pct", "abs"] as const;
+export const ALERT_KINDS = ["pct", "abs", "avg"] as const;
 export const ALERT_DIRECTIONS = ["down", "up", "both"] as const;
 export const ALERT_SCOPES = ["item", "card"] as const;
 /** Le pause fra due scatti che la pagina propone (minuti): 1 ora, 6 ore, 1 giorno, 1 settimana. */
@@ -30,6 +34,10 @@ export const ALERT_COOLDOWNS = [60, 360, 1440, 10080] as const;
 export const ALERT_COOLDOWN_DEFAULT = 360;
 export const ALERT_COOLDOWN_MIN = 60;
 export const ALERT_COOLDOWN_MAX = 10080;
+/** Pausa proposta per «sotto la media»: un'offerta buona dura poco. */
+export const AVG_COOLDOWN_DEFAULT = 60;
+export const AVG_MIN = 5;
+export const AVG_MAX = 90;
 export const PCT_MIN = 0.5;
 export const PCT_MAX = 1000;
 export const ABS_MIN = 1;
@@ -55,7 +63,7 @@ export type MarketAlert = {
   name: string;
   source: AlertSource;
   kind: AlertKind;
-  /** centesimi della valuta (abs) o percento (pct) */
+  /** centesimi della valuta (abs) o percento (pct, avg) */
   threshold: number;
   direction: AlertDirection;
   currency: MarketCurrency;
@@ -124,9 +132,10 @@ export type Parsed<T> = { ok: true; value: T } | { ok: false; error: AlertInputE
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** La soglia è valida per il suo tipo? Percento fra 0,5 e 1000 (con due decimali al massimo), centesimi interi da 1. */
+/** La soglia è valida per il suo tipo? Percento fra 0,5 e 1000 (con due decimali al massimo), centesimi interi da 1, sotto la media un percento intero fra 5 e 90. */
 export function thresholdOk(kind: AlertKind, threshold: number): boolean {
   if (!Number.isFinite(threshold)) return false;
+  if (kind === "avg") return Number.isInteger(threshold) && threshold >= AVG_MIN && threshold <= AVG_MAX;
   if (kind === "pct") return threshold >= PCT_MIN && threshold <= PCT_MAX && Math.abs(Math.round(threshold * 100) - threshold * 100) < 1e-6;
   return Number.isInteger(threshold) && threshold >= ABS_MIN && threshold <= ABS_MAX;
 }
@@ -139,7 +148,8 @@ function rulePart(b: Record<string, unknown>, key: string, error: AlertInputErro
 /**
  * Il corpo di POST /api/market/alerts: `slug` del pezzo (obbligatorio), `game` (origins), `scope` (item), `source`
  * (any), `kind` (pct), `threshold` (obbligatoria: percento o centesimi interi), `direction` (both), `currency` (quella
- * passata da chi chiama, di solito quella della lingua), `cooldownMinutes` (360), `lang` (quella passata).
+ * passata da chi chiama, di solito quella della lingua), `cooldownMinutes` (360), `lang` (quella passata). Con `kind: "avg"`
+ * (solo origins) fonte e verso sono sempre steam e down, la soglia parte da 5 e la pausa da 60.
  */
 export function parseAlertInput(json: unknown, defaults: { currency: MarketCurrency; lang: AlertLang }): Parsed<AlertInput> {
   if (!json || typeof json !== "object" || Array.isArray(json)) return { ok: false, error: "invalid_body" };
@@ -149,17 +159,20 @@ export function parseAlertInput(json: unknown, defaults: { currency: MarketCurre
   if (!has(ALERT_GAMES, game)) return { ok: false, error: "game" };
   const scope = b.scope ?? "item";
   if (!has(ALERT_SCOPES, scope)) return { ok: false, error: "scope" };
-  const source = b.source ?? "any";
-  if (!has(ALERT_SOURCES, source)) return { ok: false, error: "source" };
   const kind = b.kind ?? "pct";
   if (!has(ALERT_KINDS, kind)) return { ok: false, error: "kind" };
-  const threshold = num(b.threshold);
+  const avg = kind === "avg";
+  // la controfigura non ha lo storico per grado né l'elenco degli annunci
+  if (avg && game !== "origins") return { ok: false, error: "game" };
+  const source = avg ? "steam" : (b.source ?? "any");
+  if (!has(ALERT_SOURCES, source)) return { ok: false, error: "source" };
+  const threshold = num(b.threshold ?? (avg ? AVG_MIN : null));
   if (threshold === null || !thresholdOk(kind, threshold)) return { ok: false, error: "threshold" };
-  const direction = b.direction ?? "both";
+  const direction = avg ? "down" : (b.direction ?? "both");
   if (!has(ALERT_DIRECTIONS, direction)) return { ok: false, error: "direction" };
   const currency = b.currency ?? defaults.currency;
   if (currency !== "EUR" && currency !== "USD") return { ok: false, error: "currency" };
-  const cooldown = b.cooldownMinutes ?? ALERT_COOLDOWN_DEFAULT;
+  const cooldown = b.cooldownMinutes ?? (avg ? AVG_COOLDOWN_DEFAULT : ALERT_COOLDOWN_DEFAULT);
   if (typeof cooldown !== "number" || !Number.isInteger(cooldown) || cooldown < ALERT_COOLDOWN_MIN || cooldown > ALERT_COOLDOWN_MAX) return { ok: false, error: "cooldown" };
   const lang = b.lang ?? defaults.lang;
   if (!has(ALERT_LANGS, lang)) return { ok: false, error: "lang" };
@@ -171,7 +184,7 @@ export function parseAlertInput(json: unknown, defaults: { currency: MarketCurre
  * cooldownMinutes, active, lang) più `rebase: true` per ripartire dal prezzo di adesso. Tipo e soglia si controllano
  * insieme a quelli che l'avviso ha già (`current`).
  */
-export function parseAlertPatch(json: unknown, current: Pick<MarketAlert, "kind" | "threshold">): Parsed<AlertPatch> {
+export function parseAlertPatch(json: unknown, current: Pick<MarketAlert, "kind" | "threshold"> & { game?: MarketSourceId }): Parsed<AlertPatch> {
   if (!json || typeof json !== "object" || Array.isArray(json)) return { ok: false, error: "invalid_body" };
   const b = json as Record<string, unknown>;
   const out: AlertPatch = {};
@@ -202,11 +215,26 @@ export function parseAlertPatch(json: unknown, current: Pick<MarketAlert, "kind"
     if (out.kind !== undefined && out.kind !== current.kind && out.threshold === undefined) return { ok: false, error: "threshold" };
     if (!thresholdOk(kind, out.threshold ?? current.threshold)) return { ok: false, error: "threshold" };
   }
+  if ((out.kind ?? current.kind) === "avg") {
+    if (current.game === "standin") return { ok: false, error: "game" };
+    // fonte e verso non si scelgono: si scrivono solo quando l'avviso diventa «sotto la media»
+    delete out.source;
+    delete out.direction;
+    delete out.rebase;
+    if (current.kind !== "avg") Object.assign(out, { source: "steam", direction: "down" });
+  }
   return { ok: true, value: out };
 }
 
+/** L'avviso è «sotto la media» e va azzerato l'ultimo prezzo segnalato? (Lo diventa adesso, o cambia la valuta.) */
+export function patchClearsBaseline(patch: AlertPatch, current: Pick<MarketAlert, "kind" | "currency">): boolean {
+  return (patch.kind ?? current.kind) === "avg" && (current.kind !== "avg" || (patch.currency !== undefined && patch.currency !== current.currency));
+}
+
 /** Il riferimento va rifatto con il prezzo di adesso? (Chiesto, o cambiano fonte o valuta: il vecchio non vale più.) */
-export function patchNeedsRebase(patch: AlertPatch, current: Pick<MarketAlert, "source" | "currency">): boolean {
+export function patchNeedsRebase(patch: AlertPatch, current: Pick<MarketAlert, "source" | "currency"> & { kind?: AlertKind }): boolean {
+  if ((patch.kind ?? current.kind) === "avg") return false;
+  if (current.kind === "avg" && patch.kind !== undefined) return true;
   return patch.rebase === true || (patch.source !== undefined && patch.source !== current.source) || (patch.currency !== undefined && patch.currency !== current.currency);
 }
 
@@ -274,7 +302,7 @@ export function currentAlertPrice(alert: Pick<MarketAlert, "scope" | "hashName" 
 export type AlertDecision =
   | { action: "fire"; price: number; source: PriceSource; delta: number; pct: number | null; direction: "up" | "down" }
   | { action: "rebase"; price: number; source: PriceSource }
-  | { action: "skip"; reason: "inactive" | "no_price" | "cooldown" | "unchanged" | "direction" | "below" };
+  | { action: "skip"; reason: "inactive" | "average" | "no_price" | "cooldown" | "unchanged" | "direction" | "below" };
 
 /** Variazione in percento dal riferimento (null con riferimento a zero). */
 export function changeFrom(baseline: number, price: number): number | null {
@@ -294,6 +322,8 @@ export function cooldownOver(lastFiredAt: string | null, cooldownMinutes: number
  */
 export function evaluateAlert(alert: Pick<MarketAlert, "active" | "kind" | "threshold" | "direction" | "baseline" | "cooldownMinutes" | "lastFiredAt">, current: AlertPrice | null, now: number): AlertDecision {
   if (!alert.active) return { action: "skip", reason: "inactive" };
+  // questi li decide dealToNotify (deals.ts), annuncio per annuncio
+  if (alert.kind === "avg") return { action: "skip", reason: "average" };
   if (!current) return { action: "skip", reason: "no_price" };
   if (alert.baseline === null || alert.baseline <= 0) return { action: "rebase", price: current.price, source: current.source };
   if (!cooldownOver(alert.lastFiredAt, alert.cooldownMinutes, now)) return { action: "skip", reason: "cooldown" };
@@ -326,11 +356,11 @@ export function fillAlert(template: string, values: Record<string, string | numb
 
 /** La soglia in parole brevi: "10%" o "0,50 €". */
 export function thresholdText(alert: Pick<MarketAlert, "kind" | "threshold" | "currency">, locale: string): string {
-  if (alert.kind === "pct") return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(alert.threshold) + "%";
+  if (alert.kind !== "abs") return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(alert.threshold) + "%";
   return formatMoney(alert.threshold, alert.currency, locale);
 }
 
-export type PushTexts = { title: string; up: string; down: string };
+export type PushTexts = { title: string; up: string; down: string; deal: string };
 export type PushMessage = { title: string; body: string; url: string; tag: string };
 
 /**
@@ -352,6 +382,17 @@ export function pushMessage(texts: PushTexts, alert: Pick<MarketAlert, "id" | "g
     url: `${siteUrl.replace(/\/$/, "")}/${alert.lang}${alertPath(alert.game, alert.slug)}`,
     tag: `om-price-${alert.id}`,
   };
+}
+
+/** La notifica di un annuncio sotto la media: il pezzo in vendita (con scope card può non essere quello scelto), prezzo e media nella valuta dell'avviso. */
+export function dealPushMessage(texts: PushTexts, alert: Pick<MarketAlert, "id" | "game" | "currency" | "lang">, deal: { name: string; slug: string; price: number; average: number; pct: number }, siteUrl: string): PushMessage {
+  const values = {
+    name: deal.name,
+    price: formatMoney(deal.price, alert.currency, alert.lang),
+    before: formatMoney(deal.average, alert.currency, alert.lang),
+    pct: new Intl.NumberFormat(alert.lang, { style: "percent", maximumFractionDigits: 0 }).format(Math.round(deal.pct) / 100),
+  };
+  return { title: fillAlert(texts.title, values), body: fillAlert(texts.deal, values), url: `${siteUrl.replace(/\/$/, "")}/${alert.lang}${alertPath(alert.game, deal.slug)}`, tag: `om-price-${alert.id}` };
 }
 
 /* ---------- risposte JSON dell'API ---------- */
@@ -386,7 +427,7 @@ export type ApiAlert = {
 };
 
 export function apiAlert(a: MarketAlert, current: AlertPrice | null): ApiAlert {
-  const change = current && a.baseline !== null ? changeFrom(a.baseline, current.price) : null;
+  const change = current && a.baseline !== null && a.kind !== "avg" ? changeFrom(a.baseline, current.price) : null;
   return {
     id: a.id,
     game: a.game,
