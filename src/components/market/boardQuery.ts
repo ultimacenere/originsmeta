@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { filtersToQuery, parseFilters, type BoardFilters } from "@/lib/market/filters";
+import { parseListFilters, withListFilters, type ListFilters } from "@/lib/market/listFilters";
 import { viewOf, withView } from "@/lib/market/view";
 
 /**
@@ -23,18 +24,32 @@ function subscribe(cb: () => void) {
   };
 }
 
-export function useBoardFilters(): BoardFilters {
-  const search = useSyncExternalStore(
+const useSearch = () =>
+  useSyncExternalStore(
     subscribe,
     () => window.location.search,
     () => "",
   );
+
+function write(qs: string) {
+  window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function useBoardFilters(): BoardFilters {
+  const search = useSearch();
   return useMemo(() => parseFilters(new URLSearchParams(search)), [search]);
 }
 
 export function setBoardFilters(next: BoardFilters) {
   // la vista (schede o tabella, view.tsx) sta nello stesso indirizzo e non è un filtro: resta com'è
-  const qs = withView(filtersToQuery(next), viewOf(window.location.search));
-  window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
-  window.dispatchEvent(new Event(EVENT));
+  write(withView(filtersToQuery(next), viewOf(window.location.search)));
+}
+
+/** I filtri di «In vendita» e «Vendite» (16/12/2026), nello stesso modo: restano dopo un ricaricamento della pagina. */
+export function useListFilters(types: readonly { id: string }[]): [ListFilters, (patch: Partial<ListFilters>) => void] {
+  const search = useSearch();
+  const ids = types.map((t) => t.id).join(",");
+  const f = useMemo(() => parseListFilters(search, ids.split(",")), [search, ids]);
+  return [f, (patch) => write(withListFilters(window.location.search, { ...parseListFilters(window.location.search, ids.split(",")), ...patch }))];
 }

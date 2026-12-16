@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useDeferredValue, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useMemo } from "react";
 import Link from "@/components/IntentLink";
 import { searchText } from "@/lib/market/market";
 import { OFFER_SORTS, sortOffers, type OfferSort } from "@/lib/market/offers";
@@ -9,6 +9,7 @@ import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
 import { CurrencySwitch, MarketMoney } from "./currency";
 import { ReadAgo } from "./ReadAgo";
+import { useListFilters } from "./boardQuery";
 import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
@@ -51,9 +52,7 @@ export function SalesList({
   viewLabels: ViewLabels;
 }) {
   const view = useMarketView("table");
-  const [q, setQ] = useState("");
-  const [type, setType] = useState<string | null>(null);
-  const [sort, setSort] = useState<OfferSort>("new");
+  const [{ q, type, sort }, set] = useListFilters(types);
   const text = useDeferredValue(q);
   const shown = useMemo(() => {
     const words = searchText(text).split(" ").filter(Boolean);
@@ -66,7 +65,7 @@ export function SalesList({
   }, [rows, pieces, text, type, sort, locale]);
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const chip = (id: string | null, label: string) => (
-    <button type="button" aria-pressed={type === id} onClick={() => setType(id)} className={`btn btn-choice px-3 py-1 text-xs ${type === id ? "is-on" : ""}`}>
+    <button type="button" aria-pressed={type === id} onClick={() => set({ type: id })} className={`btn btn-choice px-3 py-1 text-xs ${type === id ? "is-on" : ""}`}>
       {label}
     </button>
   );
@@ -75,10 +74,10 @@ export function SalesList({
       <div className="mkt-tools">
         <label className="mkt-search lg:max-w-md">
           <span className="sr-only">{L.search}</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.search} />
+          <input type="search" value={q} onChange={(e) => set({ q: e.target.value })} placeholder={L.search} />
         </label>
         <ViewSwitch labels={viewLabels} />
-        <select className="mkt-select" aria-label={L.sort} value={sort} onChange={(e) => setSort(e.target.value as OfferSort)}>
+        <select className="mkt-select" aria-label={L.sort} value={sort} onChange={(e) => set({ sort: e.target.value as OfferSort })}>
           {OFFER_SORTS.map((s) => (
             <option key={s} value={s}>
               {L.sorts[s]}

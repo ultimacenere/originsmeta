@@ -10,7 +10,10 @@ import { dealPct } from "@/lib/market/deals";
 import { COLUMN_BLOCK, columnBlocks } from "@/lib/market/view";
 import { fillMarket } from "@/lib/marketLabels";
 import type { MarketOfferLabels } from "@/lib/marketOfferLabels";
+import { toggleGrade, type ListFilters } from "@/lib/market/listFilters";
+import { AutoCloseDetails } from "@/components/AutoCloseDetails";
 import { AlertButton } from "./AlertButton";
+import { useListFilters } from "./boardQuery";
 import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
 import { GradeBadge } from "./GradeBadge";
 import { PriceTick } from "./PriceTick";
@@ -19,7 +22,8 @@ import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
 /**
- * L'elenco degli annunci (13/12/2026): una riga ciascuno, fitte, con ricerca, tipo, grado, prezzo massimo e ordine. Tutto è
+ * L'elenco degli annunci (13/12/2026): una riga ciascuno, fitte, con ricerca, tipo, gradi (anche più d'uno), prezzo massimo
+ * e ordine, scritti nell'indirizzo (src/lib/market/listFilters.ts). Tutto è
  * già nella pagina (ISR; righe fitte di partenza, o schede con l'interruttore di view.tsx), il browser non chiama né Steam né il database; a scheda visibile la pagina si rilegge da sola.
  */
 
@@ -52,17 +56,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   const router = useRouter();
   const view = useMarketView("table");
   const currency = useMarketCurrency(locale);
-  const [q, setQ] = useState("");
-  const [type, setType] = useState<string | null>(null);
-  const [grade, setGrade] = useState("");
-  const [max, setMax] = useState("");
-  const [sort, setSort] = useState<OfferSort>("new");
-  /** quante fasce di tempo si vedono: 1 = ultima ora, 2 = 6 ore, 3 = 24 ore, 0 = tutte */
-  const [since, setSince] = useState(0);
+  const [{ q, type, grades: chosen, max, sort, since, deal: under }, set] = useListFilters(types);
   // le fasce si contano dall'ultima lettura, la stessa nel server e nel browser
   const now = read ? Date.parse(read.at) : 0;
   const [limit, setLimit] = useState(FIRST);
-  const [under, setUnder] = useState(false);
   const text = useDeferredValue(q);
 
   useEffect(() => {
@@ -73,19 +70,20 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
   }, [router]);
 
   const all = useMemo(() => rows.map(([i, g, cents, n, seen, average]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, average, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
-  const gradeList = useMemo(() => [...new Set(all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : [])))].sort((a, b) => gradeRank(b) - gradeRank(a)), [all]);
+  // un grado scelto resta nell'elenco anche quando la sua ultima offerta sparisce, se no non si potrebbe togliere
+  const gradeList = useMemo(() => [...new Set([...chosen, ...all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : []))])].sort((a, b) => gradeRank(b) - gradeRank(a)), [all, chosen]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
   const shown = useMemo(() => {
     const words = searchText(text).split(" ").filter(Boolean);
     const top = cap !== null && Number.isFinite(cap) && cap >= 0 ? Math.round(cap * 100) : null;
     return sortOffers(
-      all.filter((r) => (type === null || r.piece.type === type) && (!under || r.average > 0) && (since === 0 || r.band < since) && (grade === "" || r.grade === grade) && words.every((w) => r.piece.haystack.includes(w)) && (top === null || Math.round(convertCents(r.cents, currency, usdPerEur) ?? Infinity) <= top)),
+      all.filter((r) => (type === null || r.piece.type === type) && (!under || r.average > 0) && (since === 0 || r.band < since) && (chosen.length === 0 || (r.grade !== null && chosen.includes(r.grade))) && words.every((w) => r.piece.haystack.includes(w)) && (top === null || Math.round(convertCents(r.cents, currency, usdPerEur) ?? Infinity) <= top)),
       sort,
       locale,
     );
-  }, [all, text, type, under, grade, since, cap, currency, usdPerEur, sort, locale]);
+  }, [all, text, type, under, chosen, since, cap, currency, usdPerEur, sort, locale]);
   const stats = offerStats(shown);
-  const filtered = under || since !== 0 || q !== "" || type !== null || grade !== "" || max !== "";
+  const filtered = under || since !== 0 || q !== "" || type !== null || chosen.length > 0 || max !== "";
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const money = (cents: number) => formatMoney(convertCents(cents, currency, usdPerEur), currency, locale);
   const heads = useMemo(() => {
@@ -105,12 +103,12 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     );
   };
   // un filtro nuovo riparte dalle prime righe
-  const pick = <T,>(set: (v: T) => void) => (v: T) => {
-    set(v);
+  const pick = (patch: Partial<ListFilters>) => {
+    set(patch);
     setLimit(FIRST);
   };
   const chip = (id: string | null, label: string) => (
-    <button key={id ?? "all"} type="button" aria-pressed={type === id} onClick={() => pick(setType)(id)} className={`btn btn-choice px-3 py-1 text-xs ${type === id ? "is-on" : ""}`}>
+    <button key={id ?? "all"} type="button" aria-pressed={type === id} onClick={() => pick({ type: id })} className={`btn btn-choice px-3 py-1 text-xs ${type === id ? "is-on" : ""}`}>
       {label}
     </button>
   );
@@ -120,20 +118,35 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       <div className="mkt-tools">
         <label className="mkt-search lg:max-w-md">
           <span className="sr-only">{L.search}</span>
-          <input type="search" value={q} onChange={(e) => pick(setQ)(e.target.value)} placeholder={L.search} />
+          <input type="search" value={q} onChange={(e) => pick({ q: e.target.value })} placeholder={L.search} />
         </label>
         <ViewSwitch labels={viewLabels} />
         {gradeList.length ? (
-          <select className="mkt-select" aria-label={L.gradeLabel} value={grade} onChange={(e) => pick(setGrade)(e.target.value)}>
-            <option value="">{L.anyGrade}</option>
-            {gradeList.map((g) => (
-              <option key={g} value={g}>
-                {gradeName(g, grades)}
-              </option>
-            ))}
-          </select>
+          <AutoCloseDetails
+            className="mkt-pick"
+            summaryClassName="mkt-select"
+            summary={
+              <>
+                <span className="sr-only">{L.gradeLabel}: </span>
+                {chosen.length ? chosen.slice(0, 2).map((g) => gradeName(g, grades)).join(", ") : L.anyGrade}
+                {chosen.length > 2 ? ` +${chosen.length - 2}` : null}
+              </>
+            }
+          >
+            <div role="group" aria-label={L.gradeLabel} className="mkt-pick-list drop-fit">
+              <button type="button" aria-pressed={chosen.length === 0} onClick={() => pick({ grades: [] })}>
+                {L.anyGrade}
+              </button>
+              {gradeList.map((g) => (
+                <label key={g}>
+                  <input type="checkbox" checked={chosen.includes(g)} onChange={() => pick({ grades: toggleGrade(chosen, g) })} />
+                  {gradeName(g, grades)}
+                </label>
+              ))}
+            </div>
+          </AutoCloseDetails>
         ) : null}
-        <select className="mkt-select" aria-label={L.time.label} value={since} onChange={(e) => pick(setSince)(Number(e.target.value))}>
+        <select className="mkt-select" aria-label={L.time.label} value={since} onChange={(e) => pick({ since: Number(e.target.value) })}>
           <option value={0}>{L.time.any}</option>
           {OFFER_BANDS.map((h, i) => (
             <option key={h} value={i + 1}>
@@ -145,9 +158,9 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
           <span>
             {L.max} {currency === "EUR" ? "€" : "$"}
           </span>
-          <input className="mkt-input mkt-max" inputMode="decimal" value={max} onChange={(e) => pick(setMax)(e.target.value)} />
+          <input className="mkt-input mkt-max" inputMode="decimal" value={max} onChange={(e) => pick({ max: e.target.value })} />
         </label>
-        <select className="mkt-select" aria-label={L.sort} value={sort} onChange={(e) => pick(setSort)(e.target.value as OfferSort)}>
+        <select className="mkt-select" aria-label={L.sort} value={sort} onChange={(e) => pick({ sort: e.target.value as OfferSort })}>
           {OFFER_SORTS.map((s) => (
             <option key={s} value={s}>
               {L.sorts[s]}
@@ -158,7 +171,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       </div>
       <div className="mkt-jump mt-3" role="group" aria-label={L.type}>
         {chip(null, L.all)}
-        <button type="button" aria-pressed={under} onClick={() => pick(setUnder)(!under)} className={`btn btn-choice px-3 py-1 text-xs ${under ? "is-on" : ""}`}>
+        <button type="button" aria-pressed={under} onClick={() => pick({ deal: !under })} className={`btn btn-choice px-3 py-1 text-xs ${under ? "is-on" : ""}`}>
           {L.deal.only}
         </button>
         {types.map((t) => chip(t.id, t.label))}
@@ -244,14 +257,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
           <button
             type="button"
             className="btn btn-ghost px-4 py-2 text-sm"
-            onClick={() => {
-              setQ("");
-              setType(null);
-              setGrade("");
-              setSince(0);
-              setUnder(false);
-              pick(setMax)("");
-            }}
+            onClick={() => pick({ q: "", type: null, grades: [], since: 0, deal: false, max: "" })}
           >
             {L.reset}
           </button>
