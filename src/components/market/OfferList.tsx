@@ -5,7 +5,7 @@ import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react"
 import Link from "@/components/IntentLink";
 import { gradeName, type GradeLabels } from "@/lib/market/grades";
 import { convertCents, formatMoney, gradeRank, searchText, type Tick } from "@/lib/market/market";
-import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
+import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, sortOffers, surelySince, type OfferSort } from "@/lib/market/offers";
 import { dealPct } from "@/lib/market/deals";
 import { COLUMN_BLOCK, columnBlocks } from "@/lib/market/view";
 import { fillMarket } from "@/lib/marketLabels";
@@ -38,8 +38,8 @@ export type OfferRow = [number, string | null, number, number, number | null, nu
 
 const FIRST = COLUMN_BLOCK;
 const STEP = COLUMN_BLOCK * 2;
-/** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
-const REFRESH_MS = 150_000;
+/** Ogni quanto la pagina aperta chiede i dati nuovi: come l'ISR, perché il lettore veloce trova un annuncio in circa un minuto. */
+const REFRESH_MS = 60_000;
 
 /** «−23% sulla media»: la percentuale in una pastiglia, la parola accanto. */
 function DealMark({ pct, label, title }: { pct: string; label: string; title: string }) {
@@ -71,7 +71,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     return () => window.clearInterval(id);
   }, [router]);
 
-  const all = useMemo(() => rows.map(([i, g, cents, n, seen, average, gap]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, gap, average, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
+  const all = useMemo(() => rows.map(([i, g, cents, n, found, average, gap]) => {
+    const seen = surelySince(found, gap);
+    return { piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, found, gap, average, band: offerBand(seen === null ? null : seen * 1000, now) };
+  }), [rows, pieces, now]);
   // un grado scelto resta nell'elenco anche quando la sua ultima offerta sparisce, se no non si potrebbe togliere
   const gradeList = useMemo(() => [...new Set([...chosen, ...all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : []))])].sort((a, b) => gradeRank(b) - gradeRank(a)), [all, chosen]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
@@ -223,7 +226,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   </span>
                 </span>
                 <span className="mkt-offer-end is-stack">
-                  {r.seen ? when(r.seen, r.gap) : null}
+                  {r.found ? when(r.found, r.gap) : null}
                   <span className="mkt-offer-cost">
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { CRON_SECRET_MIN, cronAuthorized } from "@/lib/community/notifications";
 import { botCall, botConfig } from "@/lib/discordBot";
@@ -98,6 +99,8 @@ export async function GET(request: Request) {
   if (due.every((d) => d.error)) return NextResponse.json({ ok: false, error: "db" }, { status: 502, headers });
   const rows = due.flatMap((d) => (d.data ?? []).map((r) => ({ ...r, platform: d.platform })));
   if (!rows.length) return NextResponse.json({ ok: true, sent: 0 }, { headers });
+  // annunci nuovi: «In vendita» si rifà alla prossima visita, senza aspettare il suo minuto
+  for (const l of locales) revalidatePath(`/${l}/market/listings`);
 
   const board = await loadMarketBoard("origins");
   const items = new Map((board?.items ?? []).map((i) => [i.hash_name, i]));

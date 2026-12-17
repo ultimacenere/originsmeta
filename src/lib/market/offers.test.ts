@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { OFFERS_MAX, tickOf } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, lowGrades, offerBand, offerStats, offerTick, seenGap, seenSpan, sortOffers } from "./offers.ts";
+import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, lowGrades, offerBand, offerStats, offerTick, seenGap, seenSpan, sortOffers, surelySince } from "./offers.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOfferLabels } from "../marketOfferLabels.ts";
 
@@ -94,6 +94,14 @@ describe("da quando può essere in vendita", () => {
     assert.deepEqual(span(1200, 175), { kind: "at" }, "dopo venti ore tre ore non contano");
     assert.deepEqual(span(5, null), { kind: "found" });
     assert.deepEqual(span(-1, 175), { kind: "within", n: 3, unit: "h" }, "orologio indietro");
+  });
+  test("dal più recente: una riga «ultime 3 h» non passa davanti a una messa due minuti fa", () => {
+    const now = 1_797_000_000;
+    const rows = [[60, 175], [120, 2], [2400, 2], [30, null]].map(([ago, gap], i) => ({ cents: i, title: "x", seen: surelySince(now - ago!, gap) }));
+    assert.deepEqual(sortOffers(rows, "new", "it").map((x) => x.cents), [3, 1, 2, 0]);
+    assert.equal(offerBand(rows[0].seen! * 1000, now * 1000), 1, "trovata adesso ma forse di tre ore fa: non è dell'ultima ora");
+    assert.equal(surelySince(null, null), null);
+    assert.equal(surelySince(-5, null), -5, "c'era già");
   });
   test("blocco DA QUANDO PUO ESSERE IN VENDITA: una volta, dopo market-watch e il cambio, nessun permesso nuovo", () => {
     const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8").replaceAll("\r\n", "\n");

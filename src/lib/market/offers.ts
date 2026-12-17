@@ -85,6 +85,13 @@ const SEEN_EXACT_MIN = 10;
 export const seenGap = (o: Pick<Offer, "seen" | "since">): number | null => (o.seen === null || o.seen <= 0 || o.since === undefined ? null : Math.ceil((o.seen - o.since) / 60_000));
 
 /**
+ * Il momento per l'ordine «dal più recente» e per le fasce, nella stessa unità di `seen` (`unit` = quante in un minuto): il
+ * primo in cui può essere stato messo. Con l'ora del ritrovamento una riga «ultime 3 h» stava sopra una messa due minuti fa
+ * (17/12/2026, Pierluigi); così in cima c'è solo quello che sappiamo fresco.
+ */
+export const surelySince = (seen: number | null, gap: number | null, unit = 60): number | null => (seen === null || seen <= 0 || gap === null || gap <= SEEN_EXACT_MIN ? seen : Math.max(1, seen - gap * unit));
+
+/**
  * Come si scrive da quando un annuncio è in vendita (17/12/2026, Pierluigi: tre carte uguali tutte "5 minuti fa"). Steam non
  * lo dice: sappiamo quando l'abbiamo trovato e, `gap` minuti prima, che non c'era ancora.
  *   at       la differenza non conta: "5 minuti fa"
