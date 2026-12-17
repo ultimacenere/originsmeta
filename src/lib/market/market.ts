@@ -69,8 +69,11 @@ export function workflowDispatchRequest(token: string): { url: string; init: { m
   };
 }
 
-/** Oggetti per pagina della ricerca del mercato (dal 25/11/2026 Steam ne dà 30; prima, con market/search/render, 10). */
-export const STEAM_PAGE_SIZE = 30;
+/**
+ * Oggetti per pagina della ricerca del mercato. Senza `count` Steam ne dà 30; con `count` fino a 100 (provato il 17/12/2026 anche da
+ * indirizzi nuovi): tutti i 141 pezzi di Origins in 2 richieste invece di 5. Mai più di INGEST_MAX_ITEMS: una pagina = un salvataggio.
+ */
+export const STEAM_PAGE_SIZE = 100;
 /** Pausa fra due pagine dello stesso giro: Steam risponde 429 a chi va troppo veloce. */
 export const STEAM_PAGE_GAP_MS = 2500;
 /** Tetto di oggetti per chiamata di market_ingest (lo stesso controllo è nell'SQL). */
@@ -87,7 +90,7 @@ export const MARKET_CRON_MINUTES = 10;
  * (`STEAM_SEARCH_HEADERS`), letta nel codice della pagina di Steam. Ordine per nome dalla A (sort 1, direction 1).
  */
 export function searchUrl(source: MarketSource, start: number): string {
-  const query: Record<string, unknown> = { appid: source.appid, start: Math.max(0, Math.floor(start)), sort: 1, direction: 1 };
+  const query: Record<string, unknown> = { appid: source.appid, start: Math.max(0, Math.floor(start)), sort: 1, direction: 1, count: STEAM_PAGE_SIZE };
   if (Object.keys(source.filters).length) query.filters = source.filters;
   return `https://steamcommunity.com/market/actions?q=Search&qp=${encodeURIComponent(JSON.stringify([query]))}`;
 }
