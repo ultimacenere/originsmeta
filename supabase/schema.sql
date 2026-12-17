@@ -13408,6 +13408,8 @@ create table if not exists public.market_watch (
   dirty boolean not null default true,
   primary key (source, hash_name)
 );
+-- l'ultimo sguardo in cui la carta, già conosciuta, non aveva niente di nuovo
+alter table public.market_watch add column if not exists clean_at timestamptz;
 create table if not exists public.market_watch_runs (
   source text primary key,
   started_at timestamptz not null default now(),
@@ -13462,12 +13464,12 @@ drop trigger if exists market_grades_new_listings on public.market_grades;
 create trigger market_grades_new_listings after update of offers on public.market_grades
   for each row execute function public.market_grades_new_listings();
 
--- Si può partire? false se nessun canale è attivo, se un altro giro è partito da meno di 45 secondi o se Steam ci ha fermati da poco.
+-- Si può partire? false se un altro giro è partito da meno di 45 secondi o se Steam ci ha fermati da poco. Dal 17/12/2026 gira
+-- anche senza canali attivi: è lui che dà l'ora giusta agli annunci della pagina In vendita.
 create or replace function public.market_watch_start(p_key text, p_source text)
 returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
-  if not exists (select 1 from market_feeds where active) then return false; end if;
   insert into market_watch_runs as r (source, started_at) values (p_source, now())
     on conflict (source) do update set started_at = now()
      where r.started_at < now() - interval '45 seconds' and (r.blocked_until is null or r.blocked_until <= now());
@@ -13503,6 +13505,7 @@ begin
     select distinct on (e.v ->> 0) p_source, e.v ->> 0, (e.v ->> 1)::integer, (e.v ->> 2)::integer, now()
       from jsonb_array_elements(p_rows) as e(v) where length(e.v ->> 0) between 1 and 300 order by e.v ->> 0
     on conflict (source, hash_name) do update set
+      clean_at = case when w.known and not w.dirty then w.seen_at else w.clean_at end,
       known = w.known and w.seen_at > now() - interval '20 minutes',
       dirty = w.dirty or w.seen_at <= now() - interval '20 minutes' or excluded.listings > w.listings or coalesce(excluded.cents < w.cents, w.cents is null and excluded.cents is not null),
       listings = excluded.listings, cents = excluded.cents, seen_at = now();
@@ -13624,3 +13627,77 @@ begin
 end $$;
 revoke all on function public.market_feed_result(text, bigint[], bigint[]) from public;
 grant execute on function public.market_feed_result(text, bigint[], bigint[]) to anon, authenticated;
+
+-- ===== 17/12/2026: DA QUANDO PUO ESSERE IN VENDITA =====
+-- =====================================================================================================
+-- 17/12/2026 — TRE CARTE UGUALI "5 MINUTI FA" (Pierluigi: "continuo a vedere molto sospetto come appaiono le carte nel
+--   listing"). Steam non dice quando un annuncio è stato messo: l'ora era quella della lettura che lo ha trovato, e una carta
+--   riletta dopo tre ore ne faceva comparire tre insieme. Accanto all'ora si salva l'ultimo momento in cui sappiamo che
+--   l'annuncio NON c'era, e la pagina scrive "ultime 3 h" al posto di "5 minuti fa" (src/lib/market/offers.ts, seenSpan).
+--   market_grades.offers    [[id, grado, centesimi, vista, non prima di], …]
+--   market_depth.sells      [[centesimi, pezzi, vista, non prima di], …]
+--   La voce in più c'è solo se l'ora è di un ritrovamento (positiva) e il limite si conosce. Per le carte vale l'ultima lettura
+--   intera o, se più recente, l'ultimo sguardo di market-watch senza novità (market_watch.clean_at); per gli altri oggetti la
+--   lettura di prima. I trigger partono in ordine alfabetico: "_since" dopo "_seen". Idempotente.
+-- =====================================================================================================
+
+create or replace function public.market_grades_since()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+declare v_since bigint;
+begin
+  if jsonb_typeof(new.offers) is distinct from 'array' then return new; end if;
+  select extract(epoch from greatest(old.full_at, (select w.clean_at from market_watch w where w.source = new.source and w.hash_name = new.hash_name)))::bigint into v_since;
+  select coalesce(jsonb_agg(
+           case when jsonb_array_length(e.v) <> 4 or (e.v ->> 3)::bigint <= 0 then e.v
+                when o.v is not null then case when jsonb_array_length(o.v) = 5 then e.v || jsonb_build_array(o.v -> 4) else e.v end
+                when v_since is not null then e.v || jsonb_build_array(least(v_since, (e.v ->> 3)::bigint))
+                else e.v end order by e.n), '[]'::jsonb)
+    into new.offers
+    from jsonb_array_elements(new.offers) with ordinality as e(v, n)
+    left join lateral (select p.v from jsonb_array_elements(case when jsonb_typeof(old.offers) = 'array' then old.offers else '[]'::jsonb end) as p(v) where p.v ->> 0 = e.v ->> 0 limit 1) o on true;
+  return new;
+end $$;
+
+drop trigger if exists market_grades_since on public.market_grades;
+create trigger market_grades_since before update of offers on public.market_grades
+  for each row execute function public.market_grades_since();
+
+-- I pezzi con la stessa ora li ha trovati la stessa lettura, quindi hanno lo stesso limite.
+create or replace function public.market_depth_since()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+declare v_now bigint := extract(epoch from coalesce(new.book_at, now()))::bigint;
+begin
+  if jsonb_typeof(new.sells) is distinct from 'array' then return new; end if;
+  select coalesce(jsonb_agg(
+           case when jsonb_array_length(e.v) <> 3 or (e.v ->> 2)::bigint <= 0 then e.v
+                when o.since is not null then e.v || jsonb_build_array(o.since)
+                when (e.v ->> 2)::bigint = v_now and old.book_at < new.book_at then e.v || jsonb_build_array(extract(epoch from old.book_at)::bigint)
+                else e.v end order by e.n), '[]'::jsonb)
+    into new.sells
+    from jsonb_array_elements(new.sells) with ordinality as e(v, n)
+    left join lateral (
+      select (p.v ->> 3)::bigint as since from jsonb_array_elements(case when jsonb_typeof(old.sells) = 'array' then old.sells else '[]'::jsonb end) as p(v)
+       where jsonb_array_length(p.v) = 4 and p.v ->> 2 = e.v ->> 2 limit 1) o on true;
+  return new;
+end $$;
+
+-- Gli annunci già in elenco: il limite è la lettura precedente che ha lasciato un'ora nello stesso pezzo.
+update public.market_grades g set offers = x.offers
+  from (select s.source, s.hash_name, jsonb_agg(case when jsonb_array_length(e.v) = 4 and (e.v ->> 3)::bigint > 0 and b.since is not null then e.v || jsonb_build_array(b.since) else e.v end order by e.n) as offers
+          from public.market_grades s cross join lateral jsonb_array_elements(s.offers) with ordinality as e(v, n)
+          left join lateral (select max(abs((p.v ->> 3)::bigint)) as since from jsonb_array_elements(s.offers) as p(v) where abs((p.v ->> 3)::bigint) < (e.v ->> 3)::bigint) b on true
+         where jsonb_typeof(s.offers) = 'array' group by s.source, s.hash_name) x
+ where g.source = x.source and g.hash_name = x.hash_name and g.offers is distinct from x.offers;
+
+drop trigger if exists market_depth_seen on public.market_depth;
+drop trigger if exists market_depth_since on public.market_depth;
+update public.market_depth d set sells = x.sells
+  from (select s.source, s.hash_name, jsonb_agg(case when jsonb_array_length(e.v) = 3 and (e.v ->> 2)::bigint > 0 and b.since is not null then e.v || jsonb_build_array(b.since) else e.v end order by e.n) as sells
+          from public.market_depth s cross join lateral jsonb_array_elements(s.sells) with ordinality as e(v, n)
+          left join lateral (select max(abs((p.v ->> 2)::bigint)) as since from jsonb_array_elements(s.sells) as p(v) where abs((p.v ->> 2)::bigint) < (e.v ->> 2)::bigint) b on true
+         where jsonb_typeof(s.sells) = 'array' group by s.source, s.hash_name) x
+ where d.source = x.source and d.hash_name = x.hash_name and d.sells is distinct from x.sells;
+create trigger market_depth_seen before update of sells on public.market_depth
+  for each row execute function public.market_depth_seen();
+create trigger market_depth_since before update of sells on public.market_depth
+  for each row execute function public.market_depth_since();

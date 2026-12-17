@@ -18,6 +18,7 @@ import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
 import { GradeBadge } from "./GradeBadge";
 import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
+import { SeenAgo, WordAgo } from "./SeenAgo";
 import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
@@ -30,9 +31,10 @@ import "./market.css";
 export type OfferPiece = { slug: string; title: string; tags: string[]; type: string; image: string | null; steam: string; haystack: string; low: number; tick: Tick | null };
 /**
  * [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto (negativi: c'era
- * già), media in centesimi se l'annuncio è da segnalare sotto la media (src/lib/market/deals.ts), altrimenti 0]
+ * già), media in centesimi se l'annuncio è da segnalare sotto la media (src/lib/market/deals.ts), altrimenti 0, quanti minuti
+ * prima di quell'ora può essere stato messo (null: non lo sappiamo)]
  */
-export type OfferRow = [number, string | null, number, number, number | null, number];
+export type OfferRow = [number, string | null, number, number, number | null, number, number | null];
 
 const FIRST = COLUMN_BLOCK;
 const STEP = COLUMN_BLOCK * 2;
@@ -69,7 +71,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     return () => window.clearInterval(id);
   }, [router]);
 
-  const all = useMemo(() => rows.map(([i, g, cents, n, seen, average]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, average, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
+  const all = useMemo(() => rows.map(([i, g, cents, n, seen, average, gap]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, gap, average, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
   // un grado scelto resta nell'elenco anche quando la sua ultima offerta sparisce, se no non si potrebbe togliere
   const gradeList = useMemo(() => [...new Set([...chosen, ...all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : []))])].sort((a, b) => gradeRank(b) - gradeRank(a)), [all, chosen]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
@@ -91,17 +93,11 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     for (const r of shown) n.set(r.band, (n.get(r.band) ?? 0) + r.n);
     return n;
   }, [shown]);
-  const when = (seen: number) => {
-    const [before, after = ""] = (seen > 0 ? L.found : L.time.was).split("{when}");
-    return (
-      <span className="text-xs text-pale-muted">
-        {/* «trovata» lo dicono già i titoletti: nella riga fitta serve lo spazio per il nome */}
-        {seen > 0 ? <span className="mkt-when-word">{before}</span> : before}
-        <ReadAgo iso={new Date(Math.abs(seen) * 1000).toISOString()} locale={locale} utcLabel={utcLabel} plain />
-        {after}
-      </span>
-    );
-  };
+  const when = (seen: number, gap: number | null) => (
+    <span className="text-xs text-pale-muted">
+      {seen > 0 ? <SeenAgo seen={seen * 1000} gap={gap} labels={L} locale={locale} utcLabel={utcLabel} /> : <WordAgo text={L.time.was} iso={new Date(-seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} />}
+    </span>
+  );
   // un filtro nuovo riparte dalle prime righe
   const pick = (patch: Partial<ListFilters>) => {
     set(patch);
@@ -227,7 +223,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   </span>
                 </span>
                 <span className="mkt-offer-end is-stack">
-                  {r.seen ? when(r.seen) : null}
+                  {r.seen ? when(r.seen, r.gap) : null}
                   <span className="mkt-offer-cost">
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}

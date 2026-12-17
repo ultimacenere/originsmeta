@@ -6,7 +6,7 @@ import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET } from "@/lib/market/filters";
 import { CARD_GROUPS, MARKET_SOURCES, PIECE_GROUPS, iconUrl, listingUrl, tickOf } from "@/lib/market/market";
 import { dealsOf } from "@/lib/market/deals";
-import { liveOffers, shownGrade } from "@/lib/market/offers";
+import { liveOffers, seenGap, shownGrade } from "@/lib/market/offers";
 import { loadMarketBoard } from "@/lib/market/queries";
 import { loadAverages, loadOfferReads } from "@/lib/market/salesQueries";
 import { marketGradeLabels } from "@/lib/marketGradeLabels";
@@ -60,7 +60,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
       tick: tickOf(e.price, e.pricePrev),
     });
   }
-  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, shownGrade(o), o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000), Math.round((deals.get(o)?.average ?? 0) * 10) / 10]);
+  const rows: OfferRow[] = offers.map((o) => [index.get(o.hash)!, shownGrade(o), o.cents, o.n, o.seen === null ? null : Math.round(o.seen / 1000), Math.round((deals.get(o)?.average ?? 0) * 10) / 10, seenGap(o)]);
   const present = new Set(pieces.map((p) => p.type));
   const types = [{ id: "cards", label: l.board.kinds.card }, ...PIECE_GROUPS.filter((g) => !CARD_GROUPS.includes(g)).map((g) => ({ id: g as string, label: groups[g] }))].filter((t) => present.has(t.id));
   return (
@@ -102,7 +102,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
             {l.notes.title}
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-            {[L.deal.note, L.time.note, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
+            {[L.deal.note, L.time.note, L.time.interval, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>

@@ -14,14 +14,21 @@ import { GRADE_RE, type Tick } from "./market.ts";
 /**
  * `seen` in millisecondi: positivo = trovato in quel momento; negativo = in quel momento c'era già (alla prima lettura di un
  * pezzo non si sa da quanto); null = non lo sappiamo.
+ * `since` (ms): l'ultimo momento in cui sappiamo che non c'era, quindi è stato messo fra `since` e `seen`; manca se non lo sappiamo.
  */
-export type Offer = { hash: string; grade: string | null; cents: number; n: number; seen: number | null };
+export type Offer = { hash: string; grade: string | null; cents: number; n: number; seen: number | null; since?: number };
 /** Le offerte lette di un pezzo; `at` = quando (ms). */
 export type ItemOffers = { offers: Omit<Offer, "hash">[]; at: number };
 
+/** Il limite di un'ora di ritrovamento, in secondi nel database: serve solo se sta prima dell'ora. */
+const sinceOf = (v: unknown, seen: number | null): { since?: number } => {
+  const ms = v === null || v === undefined ? NaN : Number(v) * 1000;
+  return seen !== null && seen > 0 && ms > 0 && ms <= seen ? { since: ms } : {};
+};
+
 const time = (v: unknown): number | null => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? Date.parse(v) : null);
 
-/** Righe di market_grades con `offers` = [[id, grado, centesimi, secondi|null], …]; chi non ce le ha resta fuori. */
+/** Righe di market_grades con `offers` = [[id, grado, centesimi, secondi|null, non prima di], …]; chi non ce le ha resta fuori. */
 export function gradedOffers(rows: unknown): Map<string, ItemOffers> {
   const out = new Map<string, ItemOffers>();
   if (!Array.isArray(rows)) return out;
@@ -31,27 +38,28 @@ export function gradedOffers(rows: unknown): Map<string, ItemOffers> {
     const offers = (r.offers as unknown[]).flatMap((o) => {
       if (!Array.isArray(o)) return [];
       const [grade, cents, seen] = [String(o[1]), Number(o[2]), o[3] === null || o[3] === undefined ? null : Number(o[3]) * 1000];
-      return Number.isInteger(cents) && cents > 0 ? [{ grade: GRADE_RE.test(grade) && grade !== "-" ? grade : null, cents, n: 1, seen: seen !== null && Number.isFinite(seen) ? seen : null }] : [];
+      return Number.isInteger(cents) && cents > 0 ? [{ grade: GRADE_RE.test(grade) && grade !== "-" ? grade : null, cents, n: 1, seen: seen !== null && Number.isFinite(seen) ? seen : null, ...sinceOf(o[4], seen) }] : [];
     });
     out.set(r.hash_name, { offers, at });
   }
   return out;
 }
 
-/** Righe di market_depth con `sells` = [[centesimi, pezzi, secondi], …]; i secondi mancano finché il database non li mette. */
+/** Righe di market_depth con `sells` = [[centesimi, pezzi, secondi, non prima di], …]; i secondi mancano finché il database non li mette. */
 export function bookOffers(rows: unknown): Map<string, ItemOffers> {
   const out = new Map<string, ItemOffers>();
   if (!Array.isArray(rows)) return out;
   for (const r of rows as (Record<string, unknown> | null)[]) {
     const at = time(r?.book_at);
     if (!r || typeof r.hash_name !== "string" || at === null || !Array.isArray(r.sells)) continue;
-    const by = new Map<number, { n: number; seen: number | null }>();
+    const by = new Map<number, { n: number; seen: number | null; since?: number }>();
     for (const s of r.sells as unknown[]) {
       const [cents, n, sec] = Array.isArray(s) ? [Number(s[0]), Number(s[1]), Number(s[2] ?? NaN)] : [0, 0, NaN];
       if (Number.isInteger(cents) && cents > 0 && Number.isInteger(n) && n > 0) {
         const p = by.get(cents);
         const seen = Number.isFinite(sec) ? sec * 1000 : null;
-        by.set(cents, { n: (p?.n ?? 0) + n, seen: p && seenRank(p.seen) > seenRank(seen) ? p.seen : seen });
+        const last = p && seenRank(p.seen) > seenRank(seen) ? p : { seen, ...sinceOf((s as unknown[])[3], seen) };
+        by.set(cents, { ...last, n: (p?.n ?? 0) + n });
       }
     }
     out.set(r.hash_name, { offers: [...by].map(([cents, x]) => ({ grade: null, cents, ...x })), at });
@@ -71,6 +79,30 @@ export function offerBand(seen: number | null, now: number): number {
   return i < 0 ? OFFER_BANDS.length : i;
 }
 
+/** Fra uno sguardo e l'altro ai prezzi passano circa 10 minuti: sotto, l'ora del ritrovamento vale come ora dell'annuncio. */
+const SEEN_EXACT_MIN = 10;
+/** Quanti minuti prima dell'ora scritta può essere stato messo; null se non lo sappiamo. */
+export const seenGap = (o: Pick<Offer, "seen" | "since">): number | null => (o.seen === null || o.seen <= 0 || o.since === undefined ? null : Math.ceil((o.seen - o.since) / 60_000));
+
+/**
+ * Come si scrive da quando un annuncio è in vendita (17/12/2026, Pierluigi: tre carte uguali tutte "5 minuti fa"). Steam non
+ * lo dice: sappiamo quando l'abbiamo trovato e, `gap` minuti prima, che non c'era ancora.
+ *   at       la differenza non conta: "5 minuti fa"
+ *   within   trovato da meno di un'ora ma dopo una pausa lunga: "ultime 3 h" ("ultimi 40 min" sotto l'ora e mezza)
+ *   between  trovato da più tempo: "3–6 h fa"
+ *   found    il limite non lo sappiamo: "trovata 5 ore fa"
+ */
+export type SeenSpan = { kind: "at" } | { kind: "found" } | { kind: "within"; n: number; unit: "min" | "h" } | { kind: "between"; a: number; b: number };
+export function seenSpan(seen: number, gap: number | null, now: number): SeenSpan {
+  if (gap === null) return { kind: "found" };
+  const age = Math.max(0, (now - seen) / 60_000);
+  if (gap <= SEEN_EXACT_MIN || gap <= age / 6) return { kind: "at" };
+  const oldest = age + gap;
+  if (oldest < 90) return { kind: "within", n: Math.ceil(oldest / 5) * 5, unit: "min" };
+  if (age < 60) return { kind: "within", n: Math.ceil(oldest / 60), unit: "h" };
+  return { kind: "between", a: Math.floor(age / 60), b: Math.ceil(oldest / 60) };
+}
+
 /** Margine fra due letture dello stesso prezzo: Steam converte col suo cambio, noi con quello della BCE. */
 export const priceSlack = (cents: number) => Math.max(2, Math.round(cents * 0.03));
 
@@ -87,13 +119,15 @@ export function liveOffers(items: readonly { hash_name: string; price: number | 
     const read = graded.get(hash) ?? book.get(hash);
     // senza l'ora del cambio sappiamo solo che all'ultimo giro c'era
     const moved = time(it.price_at) ?? (priceAt === null ? null : -priceAt);
-    if (!read) return [{ hash, grade: null, cents: price, n: 1, seen: moved }];
+    // il prezzo si guarda a ogni giro: al giro prima non c'era
+    const bound = moved !== null && moved > 0 ? { since: moved - SEEN_EXACT_MIN * 60_000 } : {};
+    if (!read) return [{ hash, grade: null, cents: price, n: 1, seen: moved, ...bound }];
     const all = read.offers.map((o) => ({ hash, ...o }));
     if (priceAt !== null && read.at >= priceAt && all.length) return all;
     const slack = priceSlack(price);
     const kept = all.filter((o) => o.cents >= price - slack);
     const fresh = !kept.some((o) => o.cents <= price + slack);
-    return fresh ? [{ hash, grade: null, cents: price, n: 1, seen: moved }, ...kept] : kept;
+    return fresh ? [{ hash, grade: null, cents: price, n: 1, seen: moved, ...bound }, ...kept] : kept;
   });
 }
 

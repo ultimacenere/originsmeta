@@ -1,4 +1,4 @@
-// PROVA A SECCO del blocco "17/12/2026: BOT DEGLI ANNUNCI" sul database vero: applica SOLO quel blocco di supabase/schema.sql in
+// PROVA A SECCO dei blocchi "17/12/2026: BOT DEGLI ANNUNCI" e "DA QUANDO PUO ESSERE IN VENDITA" sul database vero: applica SOLO quelli, in
 // una transazione, attiva due canali di prova, simula un annuncio nuovo e alla fine fa SEMPRE rollback: sul database non resta nulla
 // e su Discord non parte niente. Pochi secondi; fino al rollback aspetta solo chi scrive public.market_grades.
 // Con --apply, e solo se tutti i controlli passano, dopo il rollback applica davvero quel blocco e basta.
@@ -19,7 +19,12 @@ if (start < 0) {
   console.error(`Manca il blocco "${MARKER}" in supabase/schema.sql.`);
   process.exit(1);
 }
-const nextBlock = sql.indexOf("\n-- ===== ", start + MARKER.length);
+const SINCE = "-- ===== 17/12/2026: DA QUANDO PUO ESSERE IN VENDITA =====";
+if (sql.indexOf(SINCE) < start) {
+  console.error(`Manca il blocco "${SINCE}" in supabase/schema.sql.`);
+  process.exit(1);
+}
+const nextBlock = sql.indexOf("\n-- ===== ", sql.indexOf(SINCE) + SINCE.length);
 const block = sql.slice(start, nextBlock < 0 ? undefined : nextBlock);
 
 const envFile = existsSync(".env.local") ? ".env.local" : "C:/Users/User/Desktop/originsmeta/.env.local";
@@ -60,9 +65,15 @@ await db.connect();
 try {
   await db.query("begin");
   await db.query("set local lock_timeout = '10s'");
+  const shape = async () => (await db.query("select md5(string_agg(source || hash_name || (select string_agg(concat_ws(',', o ->> 0, o ->> 1, o ->> 2, o ->> 3), ';' order by n) from jsonb_array_elements(offers) with ordinality as e(o, n)), '|' order by source, hash_name)) as g, (select md5(string_agg(source || hash_name || (select string_agg(concat_ws(',', o ->> 0, o ->> 1, o ->> 2), ';' order by n) from jsonb_array_elements(sells) with ordinality as e(o, n)), '|' order by source, hash_name)) from public.market_depth where jsonb_typeof(sells) = 'array') as d from public.market_grades where jsonb_typeof(offers) = 'array'")).rows[0];
+  const before = await shape();
   await db.query(block);
   await db.query(block); // idempotente
-  check("blocco applicato due volte", true);
+  check("blocchi applicati due volte", true);
+  check("prezzi, gradi e ore di prima non cambiano", JSON.stringify(await shape()) === JSON.stringify(before));
+  const filled = (await db.query("select count(*) filter (where (o ->> 3)::bigint > extract(epoch from now()) - 86400) as giorno, count(*) filter (where (o ->> 3)::bigint > extract(epoch from now()) - 86400 and jsonb_array_length(o) = 5) as col, count(*) filter (where jsonb_array_length(o) = 5 and (o ->> 4)::bigint > (o ->> 3)::bigint) as storti from public.market_grades, jsonb_array_elements(offers) as o")).rows[0];
+  console.log("     ultime 24 ore:", filled.giorno, "annunci di carte, con il limite:", filled.col);
+  check("il limite non viene mai dopo l'ora", Number(filled.storti) === 0);
   const set = (target, grades, max) => attempt("select public.market_feed_set($1, 'discord', $2, 'prova', 'it', $3, $4, false, 'prova') as r", [key, target, grades, max]);
   check("il segreto del cron vale", (await set("100000000000000001", ["1"], null)).rows[0]?.r?.active === true);
   check("con il segreto sbagliato niente", /forbidden/.test((await attempt("select public.market_feed_claim($1, 'discord')", ["x".repeat(40)])).error));
@@ -84,6 +95,8 @@ try {
   const page = await attempt("select public.market_watch_page($1, 'origins', $2, 'USD', $3) as r", [key, card.hash_name, JSON.stringify([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90]])]);
   check("due annunci nuovi, quelli di prima no", page.rows[0]?.r === 2, page);
   const again = await ingest([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90], ["99999999999999997", "9", 45]]);
+  const times = (await db.query("select o ->> 0 as id, jsonb_array_length(o) as n, (o ->> 3)::bigint - (o ->> 4)::bigint as gap from public.market_grades, jsonb_array_elements(offers) as o where source = 'origins' and hash_name = $1", [card.hash_name])).rows;
+  check("gli annunci nuovi hanno il limite", times.filter((t) => t.id.startsWith("9999999999999999") && t.n === 5 && Number(t.gap) >= 0).length === 3, times);
   check("il trigger ne aggiunge uno solo", !again.error && Number((await db.query("select count(*) as n from public.market_new_listings")).rows[0].n) === 3, again.error);
   const claimed = (await attempt("select target, cents from public.market_feed_claim($1, 'discord') where target like '10000000000000000_' order by target, cents", [key])).rows.map((r) => `${r.target.slice(-1)}:${r.cents}`);
   check("ogni canale riceve i suoi", claimed.join(" ") === "1:40 1:90 2:40 2:45", claimed);
