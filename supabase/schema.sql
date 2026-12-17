@@ -13726,7 +13726,7 @@ begin
     alter table public.market_new_listings add constraint market_new_listings_store_ok check (
       (store = 'steam' and listing_id ~ '^[0-9]{1,20}$' and url is null)
       or (store = 'shop' and listing_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-          and url ~ '^https://[a-z0-9.-]+(:[0-9]+)?/' and length(url) <= 600));
+          and url is not null and url ~ '^https://[a-z0-9.-]+(:[0-9]+)?/' and length(url) <= 600));
   end if;
 end $$;
 
