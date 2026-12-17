@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, DEPTH_SALES_MAX, MARKET_SOURCES, PRICE_MAX, bookUrl, parseBook, parseSales, salesUrl } from "./market.ts";
+import { DEPTH_GAP_MS, DEPTH_REQUESTS_PER_RUN, DEPTH_SALES_MAX, MARKET_SOURCES, PRICE_MAX, bookUrl, parseBook, parseSales, salesUrl } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { bookSide, depthRows, marketSummary, parseOverview, pointsFromRows, salesBars, soldSince, valueIn } from "./sales.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
@@ -40,8 +40,8 @@ describe("risposte di Steam", () => {
     for (const bad of [null, {}, { data: { success: false } }, { data: { data: { eCurrency: 3 } } }, { data: { data: { eCurrency: 18, rgCompactBuyOrders: [], rgCompactSellOrders: [] } } }]) assert.equal(parseBook(bad), null);
   });
   test("ritmo: il giro sta nei 240 secondi del PC e ogni pezzo si rilegge entro tre ore", () => {
-    assert.ok(DEPTH_ITEMS_PER_RUN * 2 * DEPTH_GAP_MS < 215_000);
-    assert.ok((140 / DEPTH_ITEMS_PER_RUN) * 10 <= 180);
+    assert.ok(DEPTH_REQUESTS_PER_RUN * DEPTH_GAP_MS < 215_000);
+    assert.ok((150 / DEPTH_REQUESTS_PER_RUN) * 10 <= 100);
   });
 });
 

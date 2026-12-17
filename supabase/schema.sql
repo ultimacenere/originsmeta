@@ -13252,3 +13252,122 @@ begin
 end $$;
 revoke all on function public.market_deal_fire(text, bigint, text, integer, integer, text) from public;
 grant execute on function public.market_deal_fire(text, bigint, text, integer, integer, text) to anon, authenticated;
+
+-- ===== 17/12/2026: CAMBIO DI STEAM =====
+-- =====================================================================================================
+-- 17/12/2026 — ANNUNCI VECCHI CHE SEMBRAVANO APPENA MESSI (Pierluigi: "c'è una discrepanza assurda nel listing"). Emote,
+--   dorsi e avatar si riconoscono solo dal prezzo, e ogni giorno alle 17 di New York (le 22 UTC d'inverno, le 23 in Italia)
+--   Steam aggiorna il suo cambio: chi vende in un'altra valuta cambia di qualche centesimo, e in una notte più di cento annunci
+--   vecchi risultavano "trovati" pochi minuti prima. Il controllo di prima guardava solo l'ora della BCE.
+--   Adesso i pezzi si abbinano uno a uno: prima i prezzi uguali, poi, se fra le due letture il cambio si è mosso (BCE o Steam)
+--   o se si sono spostati insieme almeno tre prezzi e metà delle novità, quelli vicini (2 centesimi o l'1,5%).
+--   Le ore sbagliate già salvate non si recuperano: diventano "c'era già". Sostituisce market_depth_seen del blocco PREZZO DEL
+--   CONTROLLO PRECEDENTE, quindi sta dopo. Idempotente.
+-- =====================================================================================================
+
+create or replace function public.market_depth_seen()
+returns trigger language plpgsql set search_path = public, pg_temp as $$
+declare
+  v_now bigint := extract(epoch from coalesce(new.book_at, now()))::bigint;
+  -- il cambio della BCE arriva fra le 14 e le 17 UTC, quello di Steam alle 17 di New York
+  v_move boolean := coalesce(
+    (old.book_at - interval '17 hours')::date is distinct from (new.book_at - interval '14 hours')::date
+    or ((old.book_at at time zone 'America/New_York') - interval '17 hours 30 minutes')::date
+       is distinct from ((new.book_at at time zone 'America/New_York') - interval '16 hours 55 minutes')::date, false);
+  oc integer[]; ol integer[]; os bigint[];
+  nc integer[]; nn integer[]; nl integer[]; ns bigint[];
+  v_top integer; v_take integer; v_best integer; v_near integer := 0; v_left integer := 0;
+  i integer; j integer;
+begin
+  if jsonb_typeof(new.sells) <> 'array' then return new; end if;
+  if old.book_at is null or jsonb_typeof(old.sells) is distinct from 'array' then
+    select coalesce(jsonb_agg(jsonb_build_array(e.v -> 0, e.v -> 1, -v_now) order by e.n), '[]'::jsonb) into new.sells
+      from jsonb_array_elements(new.sells) with ordinality as e(v, n);
+    return new;
+  end if;
+  select coalesce(array_agg((e.v ->> 0)::integer order by e.n), '{}'), coalesce(array_agg((e.v ->> 1)::integer order by e.n), '{}'),
+         coalesce(array_agg(coalesce((e.v ->> 2)::bigint, -extract(epoch from old.book_at)::bigint) order by e.n), '{}')
+    into oc, ol, os from jsonb_array_elements(old.sells) with ordinality as e(v, n);
+  select coalesce(array_agg((e.v ->> 0)::integer order by e.n), '{}'), coalesce(array_agg((e.v ->> 1)::integer order by e.n), '{}')
+    into nc, nn from jsonb_array_elements(new.sells) with ordinality as e(v, n);
+  nl := nn;
+  ns := array_fill(null::bigint, array[greatest(cardinality(nc), 1)]);
+  -- si tengono i 40 prezzi più bassi: oltre l'ultimo del libro di prima non sappiamo che cosa c'era
+  if cardinality(oc) >= 40 then select max(x) into v_top from unnest(oc) as x; end if;
+
+  for i in 1 .. cardinality(nc) loop
+    j := array_position(oc, nc[i]);
+    if j is null then continue; end if;
+    v_take := least(nl[i], ol[j]);
+    nl[i] := nl[i] - v_take;
+    ol[j] := ol[j] - v_take;
+    ns[i] := os[j];
+  end loop;
+
+  if not v_move then
+    for i in 1 .. cardinality(nc) loop
+      if nl[i] <= 0 then continue; end if;
+      v_left := v_left + 1;
+      if exists (select 1 from generate_subscripts(oc, 1) as k where ol[k] > 0 and abs(oc[k] - nc[i]) <= greatest(2, nc[i] * 0.015)) then v_near := v_near + 1; end if;
+    end loop;
+    v_move := v_near >= 3 and v_near * 2 >= v_left;
+  end if;
+
+  if v_move then
+    for i in 1 .. cardinality(nc) loop
+      while nl[i] > 0 loop
+        select k into v_best from generate_subscripts(oc, 1) as k
+         where ol[k] > 0 and abs(oc[k] - nc[i]) <= greatest(2, nc[i] * 0.015) order by abs(oc[k] - nc[i]), k limit 1;
+        exit when v_best is null;
+        v_take := least(nl[i], ol[v_best]);
+        nl[i] := nl[i] - v_take;
+        ol[v_best] := ol[v_best] - v_take;
+        -- con più pezzi allo stesso prezzo vale l'ora dell'ultimo arrivato
+        if ns[i] is null or abs(os[v_best]) > abs(ns[i]) then ns[i] := os[v_best]; end if;
+      end loop;
+    end loop;
+  end if;
+
+  for i in 1 .. cardinality(nc) loop
+    if nl[i] > 0 then ns[i] := case when v_top is not null and nc[i] > v_top then -v_now else v_now end; end if;
+  end loop;
+  select coalesce(jsonb_agg(jsonb_build_array(nc[k], nn[k], ns[k]) order by k), '[]'::jsonb) into new.sells from generate_subscripts(nc, 1) as k;
+  return new;
+end $$;
+
+-- le notti già passate: due o più prezzi dello stesso oggetto "trovati" nello stesso istante nelle cinque ore dopo il cambio
+-- c'erano già. La data ferma la correzione alle letture di prima della migrazione.
+drop trigger if exists market_depth_seen on public.market_depth;
+with wrong as (
+  select d.source, d.hash_name, (e.v ->> 2)::bigint as seen
+    from public.market_depth d cross join lateral jsonb_array_elements(d.sells) as e(v)
+   where jsonb_typeof(d.sells) = 'array' and (e.v ->> 2)::bigint between 1 and extract(epoch from timestamptz '2026-12-19 04:00+00')::bigint
+     and (to_timestamp((e.v ->> 2)::bigint) at time zone 'America/New_York')::time between time '16:55' and time '22:00'
+   group by 1, 2, 3 having count(*) >= 2
+)
+update public.market_depth d
+   set sells = (select jsonb_agg(case when exists (select 1 from wrong w where w.source = d.source and w.hash_name = d.hash_name and w.seen = (e.v ->> 2)::bigint)
+                                      then jsonb_build_array(e.v -> 0, e.v -> 1, -(e.v ->> 2)::bigint) else e.v end order by e.n)
+                  from jsonb_array_elements(d.sells) with ordinality as e(v, n))
+ where exists (select 1 from wrong w where w.source = d.source and w.hash_name = d.hash_name);
+create trigger market_depth_seen before update of sells on public.market_depth
+  for each row execute function public.market_depth_seen();
+
+-- la ricerca di Steam conta 3 offerte di una carta (Dorothy, Harvest Bowl Alpha) che la sua pagina non ha: letta da poco e vuota,
+-- non torna in testa alla coda a ogni giro.
+create or replace function public.market_offers_queue(p_source text, p_limit integer)
+returns table (hash_name text, listings integer, quick boolean) language sql stable security invoker set search_path = public, pg_temp as $$
+  select q.hash_name, q.listings, q.known from (
+    select i.hash_name, i.listings, g.tried_at,
+           coalesce(g.total = 0 and g.read_at > now() - interval '3 hours', false) as hollow,
+           coalesce(g.offers is not null and g.read = g.total and g.full_at > now() - interval '6 hours', false) as known,
+           coalesce(g.total <> i.listings or g.read <> g.total or abs(i.price - (g.offers -> 0 ->> 2)::integer) > greatest(2, i.price * 0.03), true) as changed
+      from market_items i
+      left join market_grades g on g.source = i.source and g.hash_name = i.hash_name
+     where i.source = p_source and i.listings > 0 and right(i.hash_name, 7) = '_unique') q
+   where (q.changed or not q.known) and not q.hollow
+   order by q.tried_at - case when q.changed then interval '3 hours' else interval '0' end asc nulls first, q.hash_name
+   limit least(greatest(coalesce(p_limit, 0), 0), 50);
+$$;
+revoke all on function public.market_offers_queue(text, integer) from public;
+grant execute on function public.market_offers_queue(text, integer) to anon, authenticated;

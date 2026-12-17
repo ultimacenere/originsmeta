@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_RE, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, MARKET_SOURCES, gradeOf, listingsUrl, offerRows, parseListings } from "./market.ts";
+import { DEPTH_GAP_MS, DEPTH_REQUESTS_PER_RUN, GRADE_RE, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, MARKET_SOURCES, gradeOf, listingsUrl, offerRows, parseListings } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { attachGrades, gradeName, gradeRows, ticketGrades } from "./grades.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
@@ -45,8 +45,8 @@ describe("offerte di Steam", () => {
   test("ritmo: il giro resta negli 8 minuti del PC e sotto le 200 richieste l'ora a Steam", () => {
     assert.equal(LISTINGS_PAGE, 20);
     assert.ok(240 + (GRADE_REQUESTS_PER_RUN * DEPTH_GAP_MS) / 1000 < 7 * 60);
-    // 6 richieste per i prezzi, due a pezzo per vendite e ordini, poi i gradi; sei giri l'ora
-    assert.ok((6 + 2 * DEPTH_ITEMS_PER_RUN + GRADE_REQUESTS_PER_RUN) * 6 <= 200);
+    // 6 richieste per i prezzi, quelle per vendite e ordini, poi i gradi; sei giri l'ora
+    assert.ok((6 + DEPTH_REQUESTS_PER_RUN + GRADE_REQUESTS_PER_RUN) * 6 <= 200);
   });
 });
 

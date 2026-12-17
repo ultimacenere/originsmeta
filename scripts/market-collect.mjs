@@ -13,6 +13,7 @@
 // fino alla fine del tempo e, se Origins non avanza, esce con 1: il lavoro diventa rosso e GitHub avvisa per email.
 // Dopo i prezzi, solo dal PC (13/12/2026): vendite e libro degli ordini di pochi oggetti di Origins, i meno aggiornati per
 // primi, una richiesta ogni 11,5 secondi e stop al primo 429 (Steam blocca l'indirizzo, e con lui i prezzi).
+// Dal 17/12/2026 vendite, ordini e prime 20 offerte di un oggetto arrivano insieme dalla sua pagina pubblica (itemPageUrl).
 // Per ultime le offerte una per una delle carte da collezione, con il loro grado: poche pagine a giro, oltre il tempo di --budget (circa
 // due minuti in più, dentro gli 8 minuti del PC).
 // Senza --backup esce con 0 anche se Steam limita (lo scrive): il giro dopo riprende dal cursore.
@@ -21,7 +22,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { DEPTH_GAP_MS, DEPTH_ITEMS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, emptyAnswer, groupedOnly, PAGE_RETRIES, PAGE_RETRY_MS, shrunkAnswer, sweepTrusted, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
+import { itemPageUrl, parseItemPage, DEPTH_GAP_MS, DEPTH_REQUESTS_PER_RUN, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, listingsUrl, offerRows, parseListings, MARKET_SOURCE_IDS, backupPlan, readElsewhere, bookUrl, parseBook, parseSales, salesUrl, MARKET_SOURCES, STEAM_PAGE_GAP_MS, STEAM_SEARCH_HEADERS, emptyAnswer, groupedOnly, PAGE_RETRIES, PAGE_RETRY_MS, shrunkAnswer, sweepTrusted, ingestRows, nextCursor, parseEcbUsd, parseSearchPage, searchUrl } from "../src/lib/market/market.ts";
 
 const RETRY_429_MS = 45_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -152,67 +153,104 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
     await sleep(STEAM_PAGE_GAP_MS);
   }
 
-  /** Una richiesta a Steam: il JSON, "stop" se limita o è occupato, null se la risposta non va. */
-  async function steamJson(url) {
+  const source = MARKET_SOURCES.origins;
+
+  /** Una richiesta a Steam dopo la pausa: il JSON (o il testo con `asText`), "stop" se limita, null se la risposta non va. */
+  async function steamGet(url, asText = false) {
+    await sleep(DEPTH_GAP_MS);
     try {
-      const res = await fetch(url, { headers: STEAM_SEARCH_HEADERS, signal: AbortSignal.timeout(20_000) });
+      const res = await fetch(url, { headers: asText ? { accept: "text/html" } : STEAM_SEARCH_HEADERS, signal: AbortSignal.timeout(20_000) });
       if (res.status === 429) return "stop";
-      return res.ok ? await res.json() : null;
+      if (!res.ok) return null;
+      return asText ? await res.text() : await res.json();
     } catch {
       return null;
     }
   }
 
+  /** Se la pagina dell'oggetto non è più quella attesa si torna alle richieste separate, fino alla fine del giro. */
+  let pageWorks = true;
+
+  /** Vendite, ordini e, se ci sono, le prime offerte di un oggetto. `used`: quante richieste è costato. */
+  async function readItem(hash_name) {
+    if (pageWorks) {
+      const html = await steamGet(itemPageUrl(source, hash_name), true);
+      if (html === "stop") return { stopped: true, used: 1 };
+      const page = parseItemPage(html, hash_name);
+      if (page.sales || page.book || page.listings) return { ...page, stopped: false, used: 1 };
+      if (html !== null) {
+        pageWorks = false;
+        console.warn(`[vendite] ${hash_name}: la pagina non è quella attesa, uso le richieste separate`);
+      }
+      return { sales: null, book: null, listings: null, stopped: false, used: 1 };
+    }
+    const salesJson = await steamGet(salesUrl(source, hash_name));
+    if (salesJson === "stop") return { stopped: true, used: 1 };
+    const bookJson = await steamGet(bookUrl(source, hash_name));
+    const stopped = bookJson === "stop";
+    return { sales: parseSales(salesJson), book: stopped ? null : parseBook(bookJson), listings: null, stopped, used: 2 };
+  }
+
+  /** Salva vendite e ordini; false se il database rifiuta. */
+  async function saveDepth(hash_name, { sales, book }) {
+    if (sales && book && sales.currency !== book.currency) {
+      console.warn(`[vendite] ${hash_name}: valute diverse, salto`);
+      return true;
+    }
+    const item = { hash_name, currency: (sales ?? book)?.currency ?? "USD", sales: sales?.sales ?? null, book: book ? { buys: book.buys, sells: book.sells, buy_orders: book.buy_orders, sell_orders: book.sell_orders } : null };
+    const r = await rest("rpc/market_ingest_depth", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
+    if (!r.ok) console.warn(`[vendite] market_ingest_depth: ${r.status} ${JSON.stringify(r.body)}`);
+    return r.ok;
+  }
+
+  /** Salva le offerte di una carta, dalla meno cara; `rows` null = ci abbiamo provato e basta. False se il database rifiuta. */
+  async function saveOffers(hash_name, rows, { total = 0, currency = null, complete = false } = {}) {
+    const unknown = (rows ?? []).filter((r) => r.grade === null).length;
+    if (unknown) console.warn(`[offerte] ${hash_name}: ${unknown} con un grado che non so leggere`);
+    const item = { hash_name, currency: currency ?? "USD", total, complete, offers: rows && (complete || rows.length) ? offerRows(rows) : null };
+    const r = await rest("rpc/market_ingest_offers", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
+    if (!r.ok) console.warn(`[offerte] market_ingest_offers: ${r.status} ${JSON.stringify(r.body)}`);
+    return r.ok;
+  }
+  const isCard = (hash_name) => hash_name.endsWith("_unique");
+  const pageState = (page) => ({ total: page.total, currency: page.rows.length ? page.currency : null, complete: !page.more || page.seen === 0 });
+
   /** Vendite e ordini (13/12/2026). Un errore qui non fa fallire il giro: i prezzi sono già salvati. */
   async function depthPass() {
-    const source = MARKET_SOURCES.origins;
-    const queue = await rest("rpc/market_depth_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: DEPTH_ITEMS_PER_RUN }) });
+    const queue = await rest("rpc/market_depth_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: DEPTH_REQUESTS_PER_RUN }) });
     if (!queue.ok) {
       console.warn(queue.status === 404 ? "[vendite] funzioni non ancora nel database: salto" : `[vendite] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
       return true;
     }
+    let left = DEPTH_REQUESTS_PER_RUN;
     let saved = 0;
+    let withOffers = 0;
     let stopped = false;
     for (const { hash_name } of queue.body ?? []) {
-      // due richieste con le loro pause più il salvataggio: se non ci stanno nel tempo, al prossimo giro
-      if (stopped || Date.now() + 2 * DEPTH_GAP_MS > deadline) break;
-      await sleep(DEPTH_GAP_MS);
-      const salesJson = await steamJson(salesUrl(source, hash_name));
-      let bookJson = null;
-      if (salesJson === "stop") stopped = true;
-      else {
-        await sleep(DEPTH_GAP_MS);
-        bookJson = await steamJson(bookUrl(source, hash_name));
-        if (bookJson === "stop") stopped = true;
-      }
-      const sales = stopped && salesJson === "stop" ? null : parseSales(salesJson);
-      const book = bookJson === "stop" ? null : parseBook(bookJson);
-      if (stopped && !sales && !book) break;
+      // le richieste con le loro pause più il salvataggio: se non ci stanno nel tempo, al prossimo giro
+      if (stopped || left <= 0 || Date.now() + (pageWorks ? 1 : 2) * DEPTH_GAP_MS > deadline) break;
+      const read = await readItem(hash_name);
+      left -= read.used;
+      stopped = read.stopped;
+      if (stopped && !read.sales && !read.book) break;
       // mai in silenzio: il 13/12 gli ordini restavano vuoti perché la forma della risposta non era quella attesa
-      if (!stopped && (!sales || !book)) console.warn(`[vendite] ${hash_name}: non letti ${[!sales && "vendite", !book && "ordini"].filter(Boolean).join(" e ")}`);
-      if (sales && book && sales.currency !== book.currency) {
-        console.warn(`[vendite] ${hash_name}: valute diverse, salto`);
-        continue;
-      }
-      const item = { hash_name, currency: (sales ?? book)?.currency ?? "USD", sales: sales?.sales ?? null, book: book ? { buys: book.buys, sells: book.sells, buy_orders: book.buy_orders, sell_orders: book.sell_orders } : null };
-      const r = await rest("rpc/market_ingest_depth", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
-      if (!r.ok) {
-        console.warn(`[vendite] market_ingest_depth: ${r.status} ${JSON.stringify(r.body)}`);
-        break;
-      }
-      saved += Number(r.body) || 0;
+      if (!stopped && (!read.sales || !read.book)) console.warn(`[vendite] ${hash_name}: non letti ${[!read.sales && "vendite", !read.book && "ordini"].filter(Boolean).join(" e ")}`);
+      if (!(await saveDepth(hash_name, read))) break;
+      saved += 1;
+      if (read.listings && isCard(hash_name) && (await saveOffers(hash_name, read.listings.rows, pageState(read.listings)))) withOffers += 1;
     }
-    console.log(`[vendite] ${saved} oggetti letti${stopped ? ", fermato da Steam (429)" : ""}`);
+    console.log(`[vendite] ${saved} oggetti letti${withOffers ? `, ${withOffers} anche con le offerte` : ""}${stopped ? ", fermato da Steam (429)" : ""}`);
     return !stopped;
   }
 
   /**
    * Le offerte una per una (13/12/2026), da cui il database ricava i prezzi per grado: tutte le pagine di una carta, o solo la
-   * prima se il resto l'abbiamo letto da poco (`quick`). Steam risponde spesso "occupato" (eResult 10): si richiede la stessa
-   * pagina finché ci sono richieste. Una carta fermata a metà si salva con le sole offerte lette: il database tiene le altre.
+   * prima se il resto l'abbiamo letto da poco (`quick`). La prima arriva con la pagina della carta, che porta comunque vendite
+   * e ordini. Steam è spesso "occupato" (eResult 10) su una carta per qualche decina di secondi: si passa alla prossima e ci si
+   * torna a fine giro (17/12/2026; prima si insisteva sulla stessa e si perdeva più di metà delle richieste). Una carta fermata a
+   * metà si salva con le sole offerte lette: il database tiene le altre.
    */
   async function offersPass() {
-    const source = MARKET_SOURCES.origins;
     const queue = await rest("rpc/market_offers_queue", { method: "POST", body: JSON.stringify({ p_source: source.id, p_limit: gradeRequests }) });
     if (!queue.ok) {
       console.warn(queue.status === 404 ? "[offerte] funzioni non ancora nel database: salto" : `[offerte] coda: ${queue.status} ${JSON.stringify(queue.body)}`);
@@ -222,23 +260,39 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
     let saved = 0;
     let quickOnes = 0;
     let busy = 0;
-    let first = true;
     let stopped = false;
-    for (const { hash_name, listings, quick } of queue.body ?? []) {
-      if (left <= 0 || stopped) break;
-      // una carta si legge tutta nello stesso giro, due richieste a pagina in media: se non ci sta, prima una più corta
-      if (!first && (quick ? 1 : Math.ceil(listings / LISTINGS_PAGE)) * 2 > left) continue;
-      first = false;
+    const later = [];
+
+    /** Una carta; false se bisogna fermarsi (429 o database). */
+    async function readCard({ hash_name, quick }, again) {
       const rows = [];
+      let state = { total: 0, currency: null, complete: false };
       let start = 0;
-      let total = 0;
-      let currency = null;
-      let complete = false;
-      let enough = false;
-      while (left > 0 && !complete && !enough) {
-        await sleep(DEPTH_GAP_MS);
+      let tries = 0;
+      const add = (page) => {
+        rows.push(...page.rows);
+        start += page.seen;
+        const next = pageState(page);
+        state = { ...next, currency: next.currency ?? state.currency };
+      };
+      if (!again && pageWorks) {
+        const read = await readItem(hash_name);
+        left -= read.used;
+        if (read.stopped) {
+          stopped = true;
+          return false;
+        }
+        if ((read.sales || read.book) && !(await saveDepth(hash_name, read))) return false;
+        if (read.listings) add(read.listings);
+        else {
+          busy += 1;
+          later.push({ hash_name, quick });
+          return true;
+        }
+      }
+      while (left > 0 && !state.complete && !(quick && rows.length)) {
         left -= 1;
-        const json = await steamJson(listingsUrl(source, hash_name, start));
+        const json = await steamGet(listingsUrl(source, hash_name, start));
         if (json === "stop") {
           stopped = true;
           break;
@@ -246,33 +300,39 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
         const page = parseListings(json);
         if (!page) {
           busy += 1;
+          if (!rows.length && !again) {
+            later.push({ hash_name, quick });
+            return true;
+          }
+          if (++tries >= 3) break;
           continue;
         }
-        if (page.rows.length) {
-          if (currency && page.currency !== currency) break;
-          currency = page.currency;
-        }
-        rows.push(...page.rows);
-        total = page.total;
-        start += page.seen;
-        complete = !page.more || page.seen === 0;
-        enough = quick;
+        if (state.currency && page.rows.length && page.currency !== state.currency) break;
+        add(page);
       }
       // fermato prima di leggere qualcosa: la carta resta in testa alla coda
-      if (stopped && !rows.length) break;
-      const unknown = rows.filter((r) => r.grade === null).length;
-      if (unknown) console.warn(`[offerte] ${hash_name}: ${unknown} con un grado che non so leggere`);
-      const read = complete || rows.length > 0;
-      const item = { hash_name, currency: currency ?? "USD", total, complete, offers: read ? offerRows(rows) : null };
-      const r = await rest("rpc/market_ingest_offers", { method: "POST", body: JSON.stringify({ p_key: secret, p_source: source.id, p_items: [item], p_usd_per_eur: fx }) });
-      if (!r.ok) {
-        console.warn(`[offerte] market_ingest_offers: ${r.status} ${JSON.stringify(r.body)}`);
-        break;
-      }
+      if (stopped && !rows.length) return false;
+      const read = state.complete || rows.length > 0;
+      if (!(await saveOffers(hash_name, read ? rows : null, state))) return false;
       if (read) {
-        saved += Number(r.body) || 0;
-        if (!complete && quick) quickOnes += 1;
+        saved += 1;
+        if (!state.complete && quick) quickOnes += 1;
       }
+      return !stopped;
+    }
+
+    let going = true;
+    let first = true;
+    for (const card of queue.body ?? []) {
+      if (left <= 0 || !going) break;
+      // una carta si legge tutta nello stesso giro: se le sue pagine non ci stanno, prima una più corta
+      if (!first && (card.quick ? 1 : Math.ceil(card.listings / LISTINGS_PAGE)) > left) continue;
+      first = false;
+      going = await readCard(card, false);
+    }
+    for (const card of later.splice(0)) {
+      if (left <= 0 || !going) break;
+      going = await readCard(card, true);
     }
     console.log(`[offerte] ${saved} carte lette${quickOnes ? ` (${quickOnes} solo la prima pagina)` : ""}${busy ? `, Steam occupato ${busy} volte` : ""}${stopped ? ", fermato da Steam (429)" : ""}`);
   }

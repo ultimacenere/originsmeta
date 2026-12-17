@@ -104,8 +104,11 @@ export function salesUrl(source: MarketSource, hashName: string): string {
 export function bookUrl(source: MarketSource, hashName: string): string {
   return `https://steamcommunity.com/market/orderbook?q=Load&qp=${encodeURIComponent(JSON.stringify([source.appid, hashName]))}`;
 }
-/** Oggetti per giro (due richieste l'uno) e pausa fra due richieste: con circa 140 oggetti ognuno si rilegge ogni 2-3 ore. */
-export const DEPTH_ITEMS_PER_RUN = 8;
+/**
+ * Richieste per giro a vendite e ordini e pausa fra due richieste. Dal 17/12/2026 un oggetto ne costa una, la sua pagina
+ * (`itemPageUrl`), e non due: i circa 150 oggetti si rileggono ogni ora e mezza, i cambiati prima.
+ */
+export const DEPTH_REQUESTS_PER_RUN = 16;
 export const DEPTH_GAP_MS = 11_500;
 /** Vendite mandate al massimo per oggetto (le più recenti), uguale al tetto dell'SQL. */
 export const DEPTH_SALES_MAX = 5000;
@@ -153,6 +156,34 @@ export function parseBook(json: unknown): BookRead | null {
 }
 
 /**
+ * La pagina pubblica di un oggetto (17/12/2026): dentro, già pronti per il browser (`valve-ssr-data`), ci sono le vendite, il
+ * libro degli ordini e, se Steam non è "occupato" su quella carta, anche le prime 20 offerte con il grado. Una richiesta
+ * invece di tre, e le prime due ci sono sempre.
+ */
+export function itemPageUrl(source: MarketSource, hashName: string): string {
+  return `https://steamcommunity.com/market/listings/${source.appid}/${encodeURIComponent(hashName)}`;
+}
+/** Quello che c'è nella pagina di `hashName`; ogni parte è null se manca, tutto null se la pagina non è quella attesa. */
+export function parseItemPage(html: unknown, hashName: string): { sales: SalesRead | null; book: BookRead | null; listings: ListingsPage | null } {
+  const none = { sales: null, book: null, listings: null };
+  if (typeof html !== "string") return none;
+  const id = html.indexOf('id="valve-ssr-data"');
+  const from = id < 0 ? -1 : html.indexOf(">", id) + 1;
+  const to = from <= 0 ? -1 : html.indexOf("</script>", from);
+  if (to < 0) return none;
+  try {
+    const ssr = JSON.parse(html.slice(from, to)) as { renderContext?: { queryData?: string } };
+    const { queries } = JSON.parse(ssr.renderContext?.queryData ?? "{}") as { queries?: { queryKey?: unknown[]; state?: { data?: unknown } }[] };
+    const find = (test: (key: unknown[]) => boolean) => queries?.find((q) => Array.isArray(q.queryKey) && test(q.queryKey))?.state?.data;
+    const market = (what: string) => find((k) => k[0] === "market" && k[1] === what && k[3] === hashName);
+    const offers = find((k) => k[0] === "market_item_search" && (k[1] as { strItemName?: unknown } | null)?.strItemName === hashName) as { pages?: unknown[] } | undefined;
+    return { sales: parseSales({ data: market("pricehistory") }), book: parseBook({ data: { data: market("orderbook") } }), listings: parseListings({ data: offers?.pages?.[0] }) };
+  } catch {
+    return none;
+  }
+}
+
+/**
  * Prezzi per grado (13/12/2026): le carte da collezione ("…_unique") hanno un grado che sta nella singola copia, quindi il
  * prezzo più basso di Steam li mescola tutti. Le offerte una per una, 20 a pagina dalla meno cara, dicono il grado.
  */
@@ -162,7 +193,7 @@ export function listingsUrl(source: MarketSource, hashName: string, start = 0): 
 export const LISTINGS_PAGE = 20;
 /**
  * Richieste di offerte per giro, tentativi compresi: circa metà delle volte Steam risponde "occupato" (eResult 10, visto il
- * 13/12/2026), quindi una pagina ne chiede in media due. Le carte sono circa 56, con 124 pagine: dal 13/12 sera si leggono
+ * 13/12/2026), e lo resta per qualche decina di secondi su quella carta: si passa alla prossima e ci si torna a fine giro (17/12). Le carte sono circa 56, con 124 pagine: dal 13/12 sera si leggono
  * prima quelle che il giro dei prezzi dice cambiate e, se il resto è recente, solo le 20 offerte meno care
  * (`market_offers_queue`). Su Supabase 16 richieste, dal PC 10 (lì tutto sta in un giro di otto minuti).
  */
