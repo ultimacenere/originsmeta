@@ -441,6 +441,11 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+/* «In vendita»: gli annunci di OmniMeta Shop (17/12/2026), nell oro dei link allo Shop */
+.mkt-src-shop {
+  margin-right: 0.4rem;
+  color: var(--color-gold);
+}
 .mkt-quote-price {
   font: 800 0.98rem/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;

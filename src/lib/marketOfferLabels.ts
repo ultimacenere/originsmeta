@@ -24,6 +24,9 @@ const en = {
   pieces: "{n} pieces",
   found: "found {when}",
   steam: "{name}, {price}: open it on Steam",
+  /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+  shop: "{name}, {price}: open it on OmniMeta Shop",
+  shopNote: "Listings marked OmniMeta Shop come from OmniMeta Shop. Their time is when they were listed there and the price is the one asked on the Shop, converted with the ECB rate when it is in euros.",
   more: "Show more ({n} left)",
   /** sotto l'elenco dal più recente: porta a tutti, per prezzo */
   seeAll: "See all {n} for sale",
@@ -64,6 +67,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} pezzi",
     found: "trovata {when}",
     steam: "{name}, {price}: apri su Steam",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price}: apri su OmniMeta Shop",
+    shopNote: "Gli annunci con la scritta OmniMeta Shop vengono da OmniMeta Shop. L'ora è quella in cui sono stati messi in vendita lì e il prezzo è quello chiesto sullo Shop, convertito col cambio BCE quando è in euro.",
     more: "Mostra altre (ne restano {n})",
     seeAll: "Vedi tutte le {n} in vendita",
     none: "Nessuna offerta con questi filtri.",
@@ -96,6 +102,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} piezas",
     found: "encontrada {when}",
     steam: "{name}, {price}: abrir en Steam",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price}: abrir en OmniMeta Shop",
+    shopNote: "Los anuncios marcados con OmniMeta Shop vienen de OmniMeta Shop. La hora es la de su puesta a la venta allí y el precio es el que se pide en la tienda, convertido con el cambio del BCE cuando está en euros.",
     more: "Mostrar más (quedan {n})",
     seeAll: "Ver las {n} a la venta",
     none: "Ninguna oferta con estos filtros.",
@@ -128,6 +137,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} pièces",
     found: "trouvée {when}",
     steam: "{name}, {price} : ouvrir sur Steam",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price} : ouvrir sur OmniMeta Shop",
+    shopNote: "Les annonces marquées OmniMeta Shop viennent d'OmniMeta Shop. L'heure est celle de leur mise en vente là-bas et le prix est celui demandé sur la boutique, converti au taux de la BCE quand il est en euros.",
     more: "Afficher plus ({n} restantes)",
     seeAll: "Voir les {n} en vente",
     none: "Aucune offre avec ces filtres.",
@@ -160,6 +172,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} peças",
     found: "encontrada {when}",
     steam: "{name}, {price}: abrir na Steam",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price}: abrir na OmniMeta Shop",
+    shopNote: "Os anúncios marcados com OmniMeta Shop vêm da OmniMeta Shop. A hora é a do anúncio lá e o preço é o pedido na loja, convertido com o câmbio do BCE quando está em euros.",
     more: "Mostrar mais (restam {n})",
     seeAll: "Ver as {n} à venda",
     none: "Nenhuma oferta com estes filtros.",
@@ -192,6 +207,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} Stück",
     found: "gefunden {when}",
     steam: "{name}, {price}: auf Steam öffnen",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price}: im OmniMeta Shop öffnen",
+    shopNote: "Angebote mit dem Hinweis OmniMeta Shop stammen aus dem OmniMeta Shop. Die Uhrzeit ist die ihrer Einstellung dort, der Preis der dort verlangte, bei Euro mit dem EZB-Kurs umgerechnet.",
     more: "Mehr anzeigen (noch {n})",
     seeAll: "Alle {n} im Angebot ansehen",
     none: "Kein Angebot mit diesen Filtern.",
@@ -224,6 +242,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} шт.",
     found: "найдено {when}",
     steam: "{name}, {price}: открыть в Steam",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}, {price}: открыть в OmniMeta Shop",
+    shopNote: "Объявления с пометкой OmniMeta Shop взяты из OmniMeta Shop. Время — это момент, когда их выставили там, а цена — та, что указана в магазине, по курсу ЕЦБ, если она в евро.",
     more: "Показать ещё (осталось: {n})",
     seeAll: "Показать все в продаже ({n})",
     none: "С такими фильтрами предложений нет.",
@@ -256,6 +277,9 @@ export const marketOfferLabels: Record<Locale, MarketOfferLabels> = {
     pieces: "{n} 件",
     found: "发现于{when}",
     steam: "{name}，{price}：在 Steam 打开",
+    /** gli annunci di OmniMeta Shop (17/12/2026): il prezzo porta all'offerta sullo Shop */
+    shop: "{name}，{price}：在 OmniMeta Shop 打开",
+    shopNote: "标有 OmniMeta Shop 的挂单来自 OmniMeta Shop。时间是在那里上架的时间，价格是商店里的要价，以欧元标价时按欧洲央行汇率换算。",
     more: "显示更多（还有 {n} 个）",
     seeAll: "查看全部 {n} 件在售",
     none: "没有符合筛选条件的挂单。",

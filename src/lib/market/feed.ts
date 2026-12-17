@@ -156,8 +156,15 @@ export function settingsText(head: string, s: FeedSettings, l: MarketFeedLabels,
 
 /* ---------- messaggi ---------- */
 
-/** Un annuncio pronto da mostrare. `pct` = quanto sta sotto la media (positivo), null se non è un affare. */
-export type FeedListing = { title: string; grade: string; gradeLabel: string | null; cents: number; eur: number | null; pct: number | null; hash: string; slug: string; icon: string | null; foundAt: string };
+/**
+ * Un annuncio pronto da mostrare. `pct` = quanto sta sotto la media (positivo), null se non è un affare. `shop` = l'offerta su
+ * OmniMeta Shop (17/12/2026), null per gli annunci di Steam.
+ */
+export type FeedListing = { title: string; grade: string; gradeLabel: string | null; cents: number; eur: number | null; pct: number | null; hash: string; slug: string; icon: string | null; foundAt: string; shop?: string | null };
+
+/** Dove si compra: la pagina di Steam col grado dell'annuncio, o l'offerta su OmniMeta Shop. */
+export const buyLink = (x: Pick<FeedListing, "hash" | "grade" | "shop">, l: Pick<MarketFeedLabels, "buy" | "buyShop">, appid: number): { label: string; url: string } =>
+  x.shop ? { label: l.buyShop, url: x.shop } : { label: l.buy, url: steamGradeUrl(appid, x.hash, x.grade) };
 
 /** Discord accetta fino a 10 riquadri e 5 file di tasti; oltre, la riga "+N altri". */
 export const FEED_PER_MESSAGE = 5;
@@ -188,18 +195,18 @@ export function feedMessage(listings: readonly FeedListing[], l: MarketFeedLabel
       title: (number(n) + [x.title, ...(x.gradeLabel ? [x.gradeLabel] : [])].join(" · ")).slice(0, 256),
       url: page(x),
       description: [
-        l.listed.replace("{price}", () => money(x.cents, "USD", lang) + (x.eur === null ? "" : ` (≈ ${money(x.eur, "EUR", lang)})`)),
+        (x.shop ? l.listedShop : l.listed).replace("{price}", () => money(x.cents, "USD", lang) + (x.eur === null ? "" : ` (≈ ${money(x.eur, "EUR", lang)})`)),
         ...(x.pct === null ? [] : [belowText(x.pct, l, lang)]),
       ].join("\n"),
       color: colorOf(x.grade),
       ...(x.icon ? { thumbnail: { url: x.icon } } : {}),
-      footer: { text: `originsmeta.com · ${l.footer}` },
+      footer: { text: `originsmeta.com · ${x.shop ? l.footerShop : l.footer}` },
       timestamp: x.foundAt,
     })),
     components: shown.map((x, n) => ({
       type: 1,
       components: [
-        { type: 2, style: 5, label: number(n) + l.buy, url: steamGradeUrl(appid, x.hash, x.grade) },
+        { type: 2, style: 5, label: number(n) + buyLink(x, l, appid).label, url: buyLink(x, l, appid).url },
         { type: 2, style: 5, label: number(n) + l.open, url: page(x) },
       ],
     })),

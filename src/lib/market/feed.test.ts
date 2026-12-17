@@ -84,6 +84,19 @@ describe("messaggi", () => {
     assert.match(m.content ?? "", /\+3 more/);
     assert.ok(m.components.every((r) => r.components.every((b) => b.label.length <= 80 && b.url.length <= 512)));
   });
+  test("annuncio di OmniMeta Shop: testo, nota e tasto dello Shop", () => {
+    const shop = "https://omnimeta.shop/card/Legion%20%26%20Co_unique?offer=3f6c1a2e-9b7d-4c1e-8a55-0d2b1c3e4f5a";
+    for (const [lang, l] of Object.entries(marketFeedLabels)) {
+      const m = feedMessage([{ ...listing, shop }], l, lang as "it", "https://originsmeta.com", 4429430);
+      assert.ok(m.embeds[0].description.includes("OmniMeta Shop"), lang);
+      assert.ok(m.embeds[0].footer.text.endsWith(l.footerShop), lang);
+      assert.deepEqual(m.components[0].components[0], { type: 2, style: 5, label: l.buyShop, url: shop });
+      assert.ok(m.components[0].components[1].url.startsWith(`https://originsmeta.com/${lang}/market/legion?`));
+    }
+    // Steam e Shop insieme: ognuno col suo tasto
+    const both = feedMessage([listing, { ...listing, shop }], marketFeedLabels.en, "en", "https://originsmeta.com", 4429430);
+    assert.deepEqual(both.components.map((r) => r.components[0].label), ["1. Buy on Steam", "2. Buy on OmniMeta Shop"]);
+  });
   test("carta senza grado: pagina non filtrata", () => {
     assert.ok(!steamGradeUrl(1, "A_unique", "-").includes("?"));
     assert.ok(steamGradeUrl(1, "A_unique", "10E").endsWith("Grade%2010%20Enhanced"));

@@ -1,7 +1,7 @@
 import type { Locale } from "../i18n";
 import type { MarketFeedLabels } from "../marketFeedLabels";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica telegram.test.ts)
-import { belowText, cardPage, FEED_GRADES, langOfDiscord, money, settingsText, steamGradeUrl, type FeedGrades, type FeedListing, type FeedSettings } from "./feed.ts";
+import { belowText, buyLink, cardPage, FEED_GRADES, langOfDiscord, money, settingsText, type FeedGrades, type FeedListing, type FeedSettings } from "./feed.ts";
 
 /**
  * Il bot Telegram degli annunci del Mercato (17/12/2026), funzioni pure (telegram.test.ts). /start accende gli avvisi nella chat
@@ -131,8 +131,8 @@ export function telegramListings(listings: readonly FeedListing[], l: MarketFeed
     const x = listings[0];
     return {
       photo: x.icon,
-      text: [`<b>${name(x)}</b>`, escape(l.listed).replace(/\*\*\{price\}\*\*/, () => `<b>${escape(price(x))}</b>`), ...(below(x) ? [below(x)] : []), `<i>${escape(l.footer)}</i>`].join("\n"),
-      keyboard: { inline_keyboard: [[{ text: l.buy, url: steamGradeUrl(appid, x.hash, x.grade) }], [{ text: l.open, url: cardPage(site, lang, x.slug, "telegram") }]] },
+      text: [`<b>${name(x)}</b>`, escape(x.shop ? l.listedShop : l.listed).replace(/\*\*\{price\}\*\*/, () => `<b>${escape(price(x))}</b>`), ...(below(x) ? [below(x)] : []), `<i>${escape(x.shop ? l.footerShop : l.footer)}</i>`].join("\n"),
+      keyboard: { inline_keyboard: [[{ text: buyLink(x, l, appid).label, url: buyLink(x, l, appid).url }], [{ text: l.open, url: cardPage(site, lang, x.slug, "telegram") }]] },
     };
   }
   const shown = listings.slice(0, TELEGRAM_PER_MESSAGE);
@@ -140,9 +140,10 @@ export function telegramListings(listings: readonly FeedListing[], l: MarketFeed
   return {
     photo: null,
     text: [
-      ...shown.map((x) => `• <a href="${escape(cardPage(site, lang, x.slug, "telegram"))}">${name(x)}</a>\n   <b>${escape(price(x))}</b>${below(x) ? ` ${below(x)}` : ""} · <a href="${escape(steamGradeUrl(appid, x.hash, x.grade))}">${escape(l.buy)}</a>`),
+      ...shown.map((x) => `• <a href="${escape(cardPage(site, lang, x.slug, "telegram"))}">${name(x)}</a>\n   <b>${escape(price(x))}</b>${below(x) ? ` ${below(x)}` : ""} · <a href="${escape(buyLink(x, l, appid).url)}">${escape(buyLink(x, l, appid).label)}</a>`),
       ...(rest > 0 ? [`<a href="${site}/${lang}/market/listings">${escape(l.more.replace("{n}", String(rest)))}</a>`] : []),
-      `<i>${escape(l.footer)}</i>`,
+      // le note dei negozi presenti nel messaggio
+      ...[...(shown.some((x) => !x.shop) ? [l.footer] : []), ...(shown.some((x) => x.shop) ? [l.footerShop] : [])].map((t) => `<i>${escape(t)}</i>`),
     ].join("\n"),
     keyboard: null,
   };
