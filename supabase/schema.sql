@@ -13493,7 +13493,7 @@ grant execute on function public.market_watch_blocked(text, text) to anon, authe
 
 -- Uno sguardo a tutte le carte: p_rows = [[nome, offerte, centesimi|null], …]. Restituisce quelle da leggere: le carte seguite con
 -- un'offerta in più o un prezzo più basso di prima, e una alla volta quelle ancora da conoscere (warm: si leggono, non si
--- annunciano). Dopo venti minuti senza sguardi non sappiamo più che cosa è nuovo e si ricomincia a conoscerle.
+-- annunciano).
 create or replace function public.market_watch_diff(p_key text, p_source text, p_rows jsonb)
 returns table (hash_name text, warm boolean) language plpgsql security definer set search_path = public, pg_temp as $$
 #variable_conflict use_column
@@ -13506,8 +13506,10 @@ begin
       from jsonb_array_elements(p_rows) as e(v) where length(e.v ->> 0) between 1 and 300 order by e.v ->> 0
     on conflict (source, hash_name) do update set
       clean_at = case when w.known and not w.dirty then w.seen_at else w.clean_at end,
-      known = w.known and w.seen_at > now() - interval '20 minutes',
-      dirty = w.dirty or w.seen_at <= now() - interval '20 minutes' or excluded.listings > w.listings or coalesce(excluded.cents < w.cents, w.cents is null and excluded.cents is not null),
+      -- una carta conosciuta resta conosciuta anche dopo una pausa: alla ripresa si prende solo quello che è comparso nel frattempo, con
+      -- il limite fermo all'ultimo sguardo (clean_at). Prima dopo 20 minuti si rileggevano tutte e 56, e Steam ci fermava di nuovo
+      dirty = w.dirty or excluded.listings > w.listings or coalesce(excluded.cents < w.cents, w.cents is null and excluded.cents is not null)
+        or (w.seen_at <= now() - interval '20 minutes' and (excluded.listings, excluded.cents) is distinct from (w.listings, w.cents)),
       listings = excluded.listings, cents = excluded.cents, seen_at = now();
   return query
     (select w.hash_name, false from market_watch w where w.source = p_source and w.dirty and w.known and w.seen_at > now() - interval '1 minute' order by w.hash_name)

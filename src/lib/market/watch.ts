@@ -9,7 +9,8 @@ import { listingsUrl, offerRows, parseListings, parseSearchPage, STEAM_SEARCH_HE
  * collezione (56) in una richiesta sola, con numero di offerte e prezzo più basso. Si guarda quella due volte al minuto (Steam la
  * rinnova ogni 60 secondi circa, misurato il 17/12) e quando una carta cresce si leggono subito tutte le sue copie, in una richiesta
  * sola (`copies.ts`). Steam non dice quando un'offerta è stata messa né le ordina per data: nuova = non c'era nell'ultima lettura
- * intera di quella carta. Per questo all'avvio le carte si leggono una volta senza annunciare niente (`warm`), otto al minuto.
+ * intera di quella carta. Per questo all'avvio le carte si leggono una volta senza annunciare niente (`warm`), poche al minuto: con
+ * dieci letture al minuto Steam ci fermava ogni quarto d'ora (17/12).
  */
 
 /** Uno sguardo ogni 30 secondi, per 55 secondi: il cron lo riavvia ogni minuto. 120 richieste l'ora più quelle delle carte cresciute. */
@@ -23,7 +24,7 @@ export const WATCH_MAX_READS = 24;
 export const WATCH_BUSY_MS = 5_000;
 export const WATCH_BUSY_TRIES = 3;
 /** Di queste, quante per le carte ancora da conoscere. */
-export const WATCH_WARM_READS = 8;
+export const WATCH_WARM_READS = 3;
 
 /** Tutte le carte da collezione in una richiesta: il loro nome finisce con "_unique". */
 export function watchUrl(source: Pick<MarketSource, "appid">): string {
@@ -50,14 +51,14 @@ export type WatchOptions = {
   now: () => number;
   log: (line: string) => void;
 };
-export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; blocked: boolean };
+export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; busy: number; paged: number; blocked: boolean };
 
 /** Il cambio di Steam imparato finora: resta fra un minuto e l'altro finché la funzione è viva. */
 const steamRates: Rates = new Map();
 
 /** Un minuto di guardia. Al primo 429 si ferma e lo dice al database, che allunga la pausa a ogni nuovo blocco. */
 export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log }: WatchOptions): Promise<WatchResult> {
-  const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, blocked: false };
+  const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, busy: 0, paged: 0, blocked: false };
   const start = now();
   const end = start + WATCH_BUDGET_MS;
   let warmLeft = WATCH_WARM_READS;
@@ -80,9 +81,11 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   type Reading = { hash: string; warm: boolean; listings: number; pages: boolean; copies: Map<string, Copy>; rows: Map<string, Rows[number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; others: number; busy: number; next: number };
 
   const retry = (c: Reading): boolean => {
+    out.busy += 1;
     c.busy += 1;
     c.next = now() + WATCH_BUSY_MS;
-    return c.busy >= WATCH_BUSY_TRIES;
+    // una carta da conoscere può aspettare lo sguardo dopo
+    return c.warm || c.busy >= WATCH_BUSY_TRIES;
   };
   /** Gli annunci mai visti di una carta seguita partono subito. */
   const announce = async (c: Reading, currency: string, rows: Rows): Promise<void> => {
@@ -113,6 +116,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
     learnRates(steamRates, copies, usd);
     const rows = copies.map((r) => ({ id: r.id, grade: r.grade, cents: copyCents(r, steamRates, usd) }));
     if (rows.some((r) => r.cents === null)) {
+      out.paged += 1;
       Object.assign(c, { pages: true, at: 0, skipped: 0, busy: 0 });
       return false;
     }
@@ -187,7 +191,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
     if (out.blocked) break;
   }
   if (out.blocked) await rpc("market_watch_blocked", { p_source: source.id });
-  log(`${out.looks} sguardi, ${out.grown} carte cresciute, ${out.reads} letture, ${out.found} annunci nuovi, ${out.learned} carte conosciute${out.blocked ? ", fermato da Steam (429)" : ""}`);
+  log(`${out.looks} sguardi, ${out.grown} carte cresciute, ${out.reads} letture (${out.busy} occupate, ${out.paged} carte a pagine), ${out.found} annunci nuovi, ${out.learned} carte conosciute${out.blocked ? ", fermato da Steam (429)" : ""}`);
   return out;
 }
 

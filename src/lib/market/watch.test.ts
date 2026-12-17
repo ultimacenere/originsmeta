@@ -73,7 +73,8 @@ describe("lettore veloce degli annunci", () => {
     const copies = Array.from({ length: 25 }, (_, i) => (i === 22 || i === 3 ? copy(i, 3, 100 + i * 10) : copy(i, 1, 115 + i)));
     const dollars = copies.map((c, i) => (c.eCurrency === 3 ? copy(i, 1, Math.round((c.unPrice + c.unFee) * 1.5)) : c));
     let clock = 0;
-    let busy = true;
+    // una carta da conoscere, se è occupata, aspetta lo sguardo dopo: qui risponde subito
+    let busy = !warm;
     let looks = 0;
     const asked: string[] = [];
     const rpcs: { name: string; args: Record<string, unknown> }[] = [];
