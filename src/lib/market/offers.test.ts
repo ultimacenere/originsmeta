@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { OFFERS_MAX, tickOf } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, lowGrades, offerBand, offerStats, offerTick, seenGap, seenSpan, sortOffers, surelySince } from "./offers.ts";
+import { OFFER_BANDS, OFFER_SORTS, bookOffers, gradedOffers, liveOffers, lowGrades, offerBand, offerStats, offerTick, seenExactly, seenGap, sortOffers } from "./offers.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOfferLabels } from "../marketOfferLabels.ts";
 
@@ -74,7 +74,7 @@ describe("quando è comparso", () => {
 
 describe("da quando può essere in vendita", () => {
   const MIN = 60_000;
-  const span = (ageMin: number, gap: number | null) => seenSpan(T - ageMin * MIN, gap, T);
+  const exact = (ageMin: number, gap: number | null) => seenExactly(T - ageMin * MIN, gap, T);
   test("il limite arriva da tutte e due le fonti, solo accanto a un'ora di ritrovamento", () => {
     const g = gradedOffers([{ hash_name: "a", read_at: AT, offers: [["1", "8", 1, 7200, 3600], ["2", "8", 2, 7200], ["3", "8", 3, -7200, 3600], ["4", "8", 4, 3600, 7200]] }]).get("a")!;
     assert.deepEqual(g.offers.map(seenGap), [60, null, null, null]);
@@ -85,23 +85,10 @@ describe("da quando può essere in vendita", () => {
     const [o] = liveOffers([{ ...it("z", 7), price_at: AT }], new Map(), new Map(), T + 600_000);
     assert.equal(seenGap(o), 10);
   });
-  test("i minuti solo quando li sappiamo: tre Bullseye trovate dopo tre ore sono «ultime 3 h», non «5 minuti fa»", () => {
-    assert.deepEqual(span(5, 2), { kind: "at" });
-    assert.deepEqual(span(5, 175), { kind: "within", n: 3, unit: "h" });
-    assert.deepEqual(span(5, 31), { kind: "within", n: 40, unit: "min" });
-    assert.deepEqual(span(200, 175), { kind: "between", a: 3, b: 7 });
-    assert.deepEqual(span(60, 45), { kind: "between", a: 1, b: 2 });
-    assert.deepEqual(span(1200, 175), { kind: "at" }, "dopo venti ore tre ore non contano");
-    assert.deepEqual(span(5, null), { kind: "found" });
-    assert.deepEqual(span(-1, 175), { kind: "within", n: 3, unit: "h" }, "orologio indietro");
-  });
-  test("dal più recente: una riga «ultime 3 h» non passa davanti a una messa due minuti fa", () => {
-    const now = 1_797_000_000;
-    const rows = [[60, 175], [120, 2], [2400, 2], [30, null]].map(([ago, gap], i) => ({ cents: i, title: "x", seen: surelySince(now - ago!, gap) }));
-    assert.deepEqual(sortOffers(rows, "new", "it").map((x) => x.cents), [3, 1, 2, 0]);
-    assert.equal(offerBand(rows[0].seen! * 1000, now * 1000), 1, "trovata adesso ma forse di tre ore fa: non è dell'ultima ora");
-    assert.equal(surelySince(null, null), null);
-    assert.equal(surelySince(-5, null), -5, "c'era già");
+  test("«appena messa» solo se lo sappiamo: tre Bullseye trovate dopo tre ore non lo sono", () => {
+    assert.deepEqual([exact(5, 2), exact(5, 10), exact(5, 175), exact(5, 31), exact(200, 175), exact(5, null), exact(-1, 175)], [true, true, false, false, false, false, false]);
+    assert.equal(exact(1200, 175), true, "dopo venti ore tre ore non contano");
+    assert.deepEqual([seenExactly(null, null, T), seenExactly(-T, 2, T)], [false, false], "c'era già, o non si sa");
   });
   test("blocco DA QUANDO PUO ESSERE IN VENDITA: una volta, dopo market-watch e il cambio, nessun permesso nuovo", () => {
     const sql = fs.readFileSync(new URL("../../../supabase/schema.sql", import.meta.url), "utf8").replaceAll("\r\n", "\n");

@@ -102,7 +102,7 @@ export async function MarketOffersPage({ locale }: { locale: Locale }) {
             {l.notes.title}
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-pale">
-            {[L.deal.note, L.time.note, L.time.interval, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
+            {[L.deal.note, L.time.note, ...L.notes, L.tick.note, l.notes.points[1]].map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
