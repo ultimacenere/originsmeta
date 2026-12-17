@@ -94,6 +94,10 @@ try {
   const done = await attempt("select public.market_watch_done($1, 'origins', $2) as r", [key, card.hash_name]);
   check("da adesso la carta è seguita", done.rows[0]?.r === true, done.error);
   check("cresciuta: da leggere subito", (await diff(card.listings + 1)).rows[0]?.warm === false);
+  await db.query("update public.market_watch set dirty = false, seen_at = now() - interval '1 hour'");
+  check("dopo un'ora di pausa, niente di cambiato: non si rilegge", (await diff(card.listings + 1)).rows.length === 0);
+  await db.query("update public.market_watch set seen_at = now() - interval '1 hour'");
+  check("dopo un'ora di pausa è cresciuta: si leggono solo le nuove", (await diff(card.listings + 2)).rows[0]?.warm === false);
   const page = await attempt("select public.market_watch_page($1, 'origins', $2, 'USD', $3) as r", [key, card.hash_name, JSON.stringify([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90]])]);
   check("due annunci nuovi, quelli di prima no", page.rows[0]?.r === 2, page);
   const again = await ingest([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90], ["99999999999999997", "9", 45]]);

@@ -24,6 +24,11 @@ Deno.serve(async (req: Request) => {
     if (!res.ok) throw new Error(`${name}: ${res.status} ${text.slice(0, 200)}`);
     return text ? JSON.parse(text) : null;
   };
+  const known = async (hash: string) => {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/market_grades?select=offers&source=eq.origins&hash_name=eq.${encodeURIComponent(hash)}`, { headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`market_grades: ${res.status}`);
+    return (await res.json())[0]?.offers ?? null;
+  };
   let go: unknown;
   try {
     go = await rpc("market_watch_start", { p_source: "origins" });
@@ -44,7 +49,7 @@ Deno.serve(async (req: Request) => {
   };
   // la risposta parte subito, la guardia continua dopo
   EdgeRuntime.waitUntil(
-    watchMarket({ source: MARKET_SOURCES.origins, fetch, rpc, deliver, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), now: Date.now, log: (l) => console.log(l) }).catch((error) => console.error(String(error))),
+    watchMarket({ source: MARKET_SOURCES.origins, fetch, rpc, known, deliver, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), now: Date.now, log: (l) => console.log(l) }).catch((error) => console.error(String(error))),
   );
   return Response.json({ ok: true }, { status: 202 });
 });

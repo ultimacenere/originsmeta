@@ -32,9 +32,9 @@ export type OfferPiece = { slug: string; title: string; tags: string[]; type: st
 /**
  * [posizione in `pieces`, grado, centesimi di dollaro, pezzi, secondi della prima volta che l'abbiamo visto (negativi: c'era
  * già), media in centesimi se l'annuncio è da segnalare sotto la media (src/lib/market/deals.ts), altrimenti 0, quanti minuti
- * prima di quell'ora può essere stato messo (null: non lo sappiamo)]
+ * prima di quell'ora può essere stato messo (null: non lo sappiamo), l'offerta su OmniMeta Shop (null: è di Steam)]
  */
-export type OfferRow = [number, string | null, number, number, number | null, number, number | null];
+export type OfferRow = [number, string | null, number, number, number | null, number, number | null, string | null];
 
 const FIRST = COLUMN_BLOCK;
 const STEP = COLUMN_BLOCK * 2;
@@ -71,10 +71,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     return () => window.clearInterval(id);
   }, [router]);
 
-  const all = useMemo(() => rows.map(([i, g, cents, n, found, average, gap]) => {
+  const all = useMemo(() => rows.map(([i, g, cents, n, found, average, gap, shop]) => {
     // l'ora solo se è quella vera
     const seen = found !== null && seenExactly(found * 1000, gap, now) ? found : null;
-    return { piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, average, band: offerBand(seen === null ? null : seen * 1000, now) };
+    return { piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, average, band: offerBand(seen === null ? null : seen * 1000, now), shop: shop ?? null };
   }), [rows, pieces, now]);
   // un grado scelto resta nell'elenco anche quando la sua ultima offerta sparisce, se no non si potrebbe togliere
   const gradeList = useMemo(() => [...new Set([...chosen, ...all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : []))])].sort((a, b) => gradeRank(b) - gradeRank(a)), [all, chosen]);
@@ -204,7 +204,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
           {block.map((r, k) => {
             const i = b * COLUMN_BLOCK + k;
             return (
-            <Fragment key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${i}`}>
+            <Fragment key={`${r.piece.slug}-${r.grade}-${r.cents}-${r.seen}-${r.shop ? "shop" : "steam"}-${i}`}>
             {/* dal più recente: un titoletto per fascia, così l'ordine si vede */}
             {sort === "new" && r.band !== shown[i - 1]?.band ? (
               <li className="mkt-band">
@@ -221,6 +221,7 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   </Link>
                   <span className="block truncate text-xs text-pale-muted">
                     <GradeBadge grade={r.grade} labels={grades} />
+                    {r.shop ? <span className="mkt-src mkt-src-shop">OmniMeta Shop</span> : null}
                     {[...r.piece.tags, ...(r.n > 1 ? [fillMarket(L.pieces, { n: int(r.n) })] : [])].join(" · ")}
                   </span>
                 </span>
@@ -232,9 +233,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                     </span>
                   ) : null}
                   <span className="mkt-offer-cost">
-                  <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
+                  <a href={r.shop ?? r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(r.shop ? L.shop : L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}
-                    <PriceTick tick={offerTick(r.cents, r.piece.low, r.piece.tick)} labels={L.tick} />
+                    {/* la freccia segue il prezzo più basso di Steam: un annuncio dello Shop non ce l'ha */}
+                    {r.shop ? null : <PriceTick tick={offerTick(r.cents, r.piece.low, r.piece.tick)} labels={L.tick} />}
                   </a>
                   {r.average ? <DealMark pct={dealPct((1 - r.cents / r.average) * 100, locale)} label={L.deal.label} title={fillMarket(L.deal.title, { price: money(Math.round(r.average)) })} /> : null}
                   </span>

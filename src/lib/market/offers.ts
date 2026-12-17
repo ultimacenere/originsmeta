@@ -16,7 +16,7 @@ import { GRADE_RE, type Tick } from "./market.ts";
  * pezzo non si sa da quanto); null = non lo sappiamo.
  * `since` (ms): l'ultimo momento in cui sappiamo che non c'era, quindi è stato messo fra `since` e `seen`; manca se non lo sappiamo.
  */
-export type Offer = { hash: string; grade: string | null; cents: number; n: number; seen: number | null; since?: number };
+export type Offer = { hash: string; grade: string | null; cents: number; n: number; seen: number | null; since?: number; /** l'offerta su OmniMeta Shop (17/12/2026); manca per Steam */ shop?: string };
 /** Le offerte lette di un pezzo; `at` = quando (ms). */
 export type ItemOffers = { offers: Omit<Offer, "hash">[]; at: number };
 

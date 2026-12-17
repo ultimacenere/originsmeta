@@ -69,8 +69,11 @@ export function workflowDispatchRequest(token: string): { url: string; init: { m
   };
 }
 
-/** Oggetti per pagina della ricerca del mercato (dal 25/11/2026 Steam ne dà 30; prima, con market/search/render, 10). */
-export const STEAM_PAGE_SIZE = 30;
+/**
+ * Oggetti per pagina della ricerca del mercato. Senza `count` Steam ne dà 30; con `count` fino a 100 (provato il 17/12/2026 anche da
+ * indirizzi nuovi): tutti i 141 pezzi di Origins in 2 richieste invece di 5. Mai più di INGEST_MAX_ITEMS: una pagina = un salvataggio.
+ */
+export const STEAM_PAGE_SIZE = 100;
 /** Pausa fra due pagine dello stesso giro: Steam risponde 429 a chi va troppo veloce. */
 export const STEAM_PAGE_GAP_MS = 2500;
 /** Tetto di oggetti per chiamata di market_ingest (lo stesso controllo è nell'SQL). */
@@ -87,7 +90,7 @@ export const MARKET_CRON_MINUTES = 10;
  * (`STEAM_SEARCH_HEADERS`), letta nel codice della pagina di Steam. Ordine per nome dalla A (sort 1, direction 1).
  */
 export function searchUrl(source: MarketSource, start: number): string {
-  const query: Record<string, unknown> = { appid: source.appid, start: Math.max(0, Math.floor(start)), sort: 1, direction: 1 };
+  const query: Record<string, unknown> = { appid: source.appid, start: Math.max(0, Math.floor(start)), sort: 1, direction: 1, count: STEAM_PAGE_SIZE };
   if (Object.keys(source.filters).length) query.filters = source.filters;
   return `https://steamcommunity.com/market/actions?q=Search&qp=${encodeURIComponent(JSON.stringify([query]))}`;
 }
@@ -250,8 +253,13 @@ export function gradeRank(grade: string): number {
   return grade === "S" ? 12 : grade === "10E" ? 11 : grade === "-" ? 0 : Number(grade);
 }
 
-/** Senza questa intestazione /market/actions risponde con la pagina HTML invece che con il JSON. */
-export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "application/json" };
+/**
+ * Senza `x-valve-request-type` /market/actions risponde con la pagina HTML invece che con il JSON.
+ * MAI `accept: application/json`: dal 17/12/2026 Steam risponde 429 a ogni richiesta che lo dice, da qualsiasi indirizzo
+ * (20 ricerche alternate dallo stesso proxy: 5 su 5 rifiutate con quell'intestazione, 5 su 5 passate senza; lo stesso per
+ * copie, order book, vendite e pagina dell'oggetto). Era la causa delle pause "Steam in pausa" di quel giorno, non gli indirizzi.
+ */
+export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "*/*" };
 
 /** "$1,234.56" → 123456 centesimi; null se il testo non è un prezzo in dollari. */
 export function parseUsdCents(text: unknown): number | null {

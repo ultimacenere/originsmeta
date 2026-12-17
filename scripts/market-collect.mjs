@@ -31,9 +31,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * Un giro del raccoglitore. `parts`: "prices" (prezzi e offerte di tutte le fonti), "depth" (vendite e ordini), "grades"
  * (offerte una per una, con i prezzi per grado). Vendite e gradi partono solo se i prezzi dello stesso giro sono andati bene; chiesti da soli partono
  * comunque. Non esce e non legge file: lo usano lo script qui sotto e la funzione di Supabase.
- * @param {{ secret: string, supabaseUrl: string, supabaseKey: string, cardRefs: { slug: string, name: string }[], budgetMs: number, backup?: boolean, parts?: string[], gradeRequests?: number }} options
+ * `sources`: le fonti dei prezzi (il motore del PC salta la controfigura, che Steam raggruppa e non dà niente da salvare).
+ * @param {{ secret: string, supabaseUrl: string, supabaseKey: string, cardRefs: { slug: string, name: string }[], budgetMs: number, backup?: boolean, parts?: string[], gradeRequests?: number, sources?: string[] }} options
  */
-export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, budgetMs, backup = false, parts = ["prices", "depth", "grades"], gradeRequests = GRADE_REQUESTS_PER_RUN }) {
+export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, budgetMs, backup = false, parts = ["prices", "depth", "grades"], gradeRequests = GRADE_REQUESTS_PER_RUN, sources = MARKET_SOURCE_IDS }) {
   const headers = { apikey: supabaseKey, authorization: `Bearer ${supabaseKey}`, "content-type": "application/json" };
 
   async function rest(pathAndQuery, init = {}) {
@@ -58,7 +59,7 @@ export async function collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs
   let rateLimited = false;
   let failed = false;
 
-  for (const id of parts.includes("prices") ? MARKET_SOURCE_IDS : []) {
+  for (const id of parts.includes("prices") ? sources : []) {
     if (rateLimited || Date.now() > deadline) break;
     const source = MARKET_SOURCES[id];
     const readState = () => rest(`market_sources?select=cursor_start,total,sweep_started_at,last_sweep_at&id=eq.${id}`);

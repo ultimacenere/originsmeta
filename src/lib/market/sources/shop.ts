@@ -1,5 +1,6 @@
 import { MARKET_SOURCES, type MarketSourceId } from "../market";
 import { parseShopPrices, type ShopQuote, type ShopSourceAdapter } from "./types";
+import { parseShopListings, type ShopListing } from "./shopListings";
 
 /**
  * Adattatore dei prezzi dello Shop di OmniMeta (09/12/2026, fase 2). Legge l'endpoint pubblico dello Shop
@@ -43,3 +44,32 @@ export const omnimetaShopSource: ShopSourceAdapter = {
     return quotes;
   },
 };
+
+/**
+ * L'indirizzo degli annunci uno per uno (17/12/2026, sources/shopListings.ts): lo stesso Shop dei prezzi, `/api/public/listings`.
+ * null se lo Shop è spento.
+ */
+export function shopListingsUrl(env: string | undefined = process.env.SHOP_PRICES_URL): string | null {
+  const prices = shopPricesUrl(env);
+  if (!prices) return null;
+  const url = new URL(prices);
+  url.pathname = url.pathname.replace(/\/prices\/?$/, "/listings");
+  return url.pathname.endsWith("/listings") ? url.toString() : null;
+}
+
+/**
+ * Gli annunci dello Shop adesso. `fresh`: per il feed, senza la cache dei dati di Next; dopo la spinta dello Shop anche senza
+ * quella della sua CDN (15 secondi), con un parametro che cambia a ogni richiesta. Senza `fresh` (la pagina «In vendita») la
+ * risposta si tiene un minuto, come l'ISR della pagina. Lancia un errore se lo Shop non risponde o risponde male.
+ */
+export async function loadShopListings(mode: "page" | "feed" | "nudge" = "page"): Promise<ShopListing[]> {
+  const base = shopListingsUrl();
+  if (!base) return [];
+  const url = new URL(base);
+  if (mode === "nudge") url.searchParams.set("at", String(Date.now()));
+  const res = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(SHOP_TIMEOUT_MS), ...(mode === "page" ? { next: { revalidate: 60 } } : { cache: "no-store" as const }) });
+  if (!res.ok) throw new Error(`shop listings HTTP ${res.status}`);
+  const listings = parseShopListings(await res.json());
+  if (!listings) throw new Error("shop listings: unexpected response shape");
+  return listings;
+}

@@ -1343,6 +1343,10 @@ export type Database = {
       market_feed_set: { Args: { p_key: string; p_platform: string; p_target: string; p_place: string | null; p_lang: string; p_grades: string[] | null; p_max: number | null; p_deals: boolean; p_by: string }; Returns: MarketFeedSettings };
       market_feed_get: { Args: { p_key: string; p_platform: string; p_target: string; p_off: boolean }; Returns: MarketFeedSettings | null };
       market_feed_claim: { Args: { p_key: string; p_platform: string }; Returns: { feed: number; target: string; lang: string; deals_only: boolean; listing: number; hash_name: string; grade: string; cents: number; found_at: string }[] };
+      /** come market_feed_claim, con il negozio (steam | shop) e l indirizzo dell offerta dello Shop (blocco ANNUNCI DELLO SHOP, 17/12/2026) */
+      market_feed_take: { Args: { p_key: string; p_platform: string }; Returns: { feed: number; target: string; lang: string; deals_only: boolean; listing: number; store: string; hash_name: string; grade: string; cents: number; url: string | null; found_at: string }[] };
+      /** annunci dello Shop mai visti: [[id, nome, grado, centesimi, valuta, indirizzo, secondi], …]; quanti nuovi */
+      market_shop_ingest: { Args: { p_key: string; p_source: string; p_rows: unknown }; Returns: number };
       market_feed_result: { Args: { p_key: string; p_ok: number[]; p_gone: number[] }; Returns: undefined };
       /** primo riferimento di un avviso creato senza offerte; true se scritto */
       market_alert_rebase: { Args: { p_key: string; p_alert: number; p_price: number }; Returns: boolean };

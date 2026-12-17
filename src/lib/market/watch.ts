@@ -1,13 +1,16 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo caricano watch.test.ts e la funzione di Supabase)
+import { copiesUrl, copyCents, learnRates, parseCopies, type Copy, type Rates } from "./copies.ts";
+// @ts-expect-error TS5097: come sopra
 import { listingsUrl, offerRows, parseListings, parseSearchPage, STEAM_SEARCH_HEADERS, type ListingsPage, type MarketSource } from "./market.ts";
 
 /**
  * Il lettore veloce degli annunci (17/12/2026): trova una carta appena messa in vendita in circa un minuto invece che al giro dei 10
  * minuti, per i messaggi su Discord. La ricerca di Steam accetta `count` (fino a 100) e `strQuery`: "unique" dà tutte le carte da
  * collezione (56) in una richiesta sola, con numero di offerte e prezzo più basso. Si guarda quella due volte al minuto (Steam la
- * rinnova ogni 60 secondi circa, misurato il 17/12) e quando una carta cresce si leggono subito tutte le sue pagine, meno di tre in
- * media. Steam non dice quando un'offerta è stata messa né le ordina per data: nuova = non c'era nell'ultima lettura intera di quella
- * carta. Per questo all'avvio le carte si leggono una volta, una per sguardo, senza annunciare niente (`warm`).
+ * rinnova ogni 60 secondi circa, misurato il 17/12) e quando una carta cresce si leggono subito tutte le sue copie, in una richiesta
+ * sola (`copies.ts`). Steam non dice quando un'offerta è stata messa né le ordina per data: nuova = non c'era nell'ultima lettura
+ * intera di quella carta. Per questo all'avvio le carte si leggono una volta senza annunciare niente (`warm`), poche al minuto: con
+ * dieci letture al minuto Steam ci fermava ogni quarto d'ora (17/12).
  */
 
 /** Uno sguardo ogni 30 secondi, per 55 secondi: il cron lo riavvia ogni minuto. 120 richieste l'ora più quelle delle carte cresciute. */
@@ -17,11 +20,13 @@ export const WATCH_BUDGET_MS = 55_000;
 export const WATCH_GAP_MS = 700;
 /** Letture di offerte al massimo in un minuto, tentativi compresi: Steam risponde "occupato" (eResult 10) circa metà delle volte. */
 export const WATCH_MAX_READS = 24;
-/** Occupato lo resta per un po' sulla stessa carta: intanto si leggono le altre, e dopo tre volte la riprende lo sguardo dopo. */
+/** Occupato lo resta per un po' sulla stessa carta: intanto si leggono le altre, e dopo due occupati di fila la riprende lo
+ * sguardo dopo (17/12: prima tre in tutto per carta, e i tentativi in più tornavano quasi sempre occupati consumando richieste
+ * a Steam). Una lettura buona azzera il conto: una carta a pagine ne chiede più d'una. */
 export const WATCH_BUSY_MS = 5_000;
-export const WATCH_BUSY_TRIES = 3;
+export const WATCH_BUSY_TRIES = 2;
 /** Di queste, quante per le carte ancora da conoscere. */
-export const WATCH_WARM_READS = 10;
+export const WATCH_WARM_READS = 3;
 
 /** Tutte le carte da collezione in una richiesta: il loro nome finisce con "_unique". */
 export function watchUrl(source: Pick<MarketSource, "appid">): string {
@@ -40,17 +45,27 @@ export type WatchOptions = {
   fetch: (url: string, init?: RequestInit) => Promise<Response>;
   /** Una funzione del database; lancia se non va. */
   rpc: (name: string, args: Record<string, unknown>) => Promise<unknown>;
+  /** Le offerte già salvate di una carta, [[id, grado, centesimi di dollaro, …], …]; null se non si leggono. */
+  known: (hash: string) => Promise<[string, string, number, ...unknown[]][] | null>;
   /** Manda i messaggi: si chiama appena c'è un annuncio nuovo. */
   deliver: () => Promise<void>;
   sleep: (ms: number) => Promise<void>;
   now: () => number;
   log: (line: string) => void;
+  /** Più piano di WATCH_GAP_MS e WATCH_MAX_READS (dal PC di casa, 17/12: Steam ferma l'indirizzo se si chiede troppo). */
+  gapMs?: number;
+  maxReads?: number;
+  /** Uno sguardo ogni quanti millisecondi (17/12: ogni 10 secondi con il proxy residenziale; di partenza WATCH_EVERY_MS). */
+  everyMs?: number;
 };
-export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; blocked: boolean };
+export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; busy: number; paged: number; blocked: boolean };
+
+/** Il cambio di Steam imparato finora: resta fra un minuto e l'altro finché la funzione è viva. */
+const steamRates: Rates = new Map();
 
 /** Un minuto di guardia. Al primo 429 si ferma e lo dice al database, che allunga la pausa a ogni nuovo blocco. */
-export async function watchMarket({ source, fetch, rpc, deliver, sleep, now, log }: WatchOptions): Promise<WatchResult> {
-  const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, blocked: false };
+export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log, gapMs = WATCH_GAP_MS, maxReads = WATCH_MAX_READS, everyMs = WATCH_EVERY_MS }: WatchOptions): Promise<WatchResult> {
+  const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, busy: 0, paged: 0, blocked: false };
   const start = now();
   const end = start + WATCH_BUDGET_MS;
   let warmLeft = WATCH_WARM_READS;
@@ -68,18 +83,63 @@ export async function watchMarket({ source, fetch, rpc, deliver, sleep, now, log
     }
   };
 
-  type Reading = { hash: string; warm: boolean; rows: Map<string, ListingsPage["rows"][number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; busy: number; next: number };
+  type Rows = ListingsPage["rows"];
+  /** `pages`: riserva, 20 offerte alla volta già in dollari, se di una valuta non si sa il cambio. `listings`: quante ne dice lo sguardo. */
+  type Reading = { hash: string; warm: boolean; listings: number; pages: boolean; copies: Map<string, Copy>; rows: Map<string, Rows[number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; others: number; busy: number; next: number };
 
-  /** Una pagina di una carta; true se la carta è finita (o va rifatta da capo allo sguardo dopo: nel database resta `dirty`). */
-  const readPage = async (c: Reading): Promise<boolean> => {
-    out.reads += 1;
-    if (c.warm) warmLeft -= 1;
-    const page = parseListings(await ask(listingsUrl(source, c.hash, c.at)));
-    if (!page) {
-      c.busy += 1;
-      c.next = now() + WATCH_BUSY_MS;
-      return c.busy >= WATCH_BUSY_TRIES;
+  const retry = (c: Reading): boolean => {
+    out.busy += 1;
+    c.busy += 1;
+    c.next = now() + WATCH_BUSY_MS;
+    // una carta da conoscere può aspettare lo sguardo dopo
+    return c.warm || c.busy >= WATCH_BUSY_TRIES;
+  };
+  /** Gli annunci mai visti di una carta seguita partono subito. */
+  const announce = async (c: Reading, currency: string, rows: Rows): Promise<void> => {
+    if (c.warm || !rows.length) return;
+    const found = Number(await rpc("market_watch_page", { p_source: source.id, p_hash: c.hash, p_currency: currency, p_offers: offerRows(rows) })) || 0;
+    out.found += found;
+    if (found) await deliver();
+  };
+  const save = async (c: Reading, currency: string, rows: Rows, total: number): Promise<void> => {
+    await rpc("market_ingest_offers", { p_source: source.id, p_items: [{ hash_name: c.hash, currency, total, complete: true, offers: offerRows(rows) }], p_usd_per_eur: null });
+    // lo sguardo ne conta di più: la nuova qui non c'è ancora, la carta resta da leggere
+    if (!c.warm && total < c.listings) return;
+    if ((await rpc("market_watch_done", { p_source: source.id, p_hash: c.hash })) === true && c.warm) out.learned += 1;
+  };
+
+  /** Tutte le copie di una carta; true se è finita (o va rifatta allo sguardo dopo: nel database resta `dirty`). */
+  const readCopies = async (c: Reading): Promise<boolean> => {
+    const page = parseCopies(await ask(copiesUrl(source, c.hash, c.at)), c.hash);
+    if (!page) return retry(c);
+    c.busy = 0;
+    for (const r of page.rows) c.copies.set(r.id, r);
+    c.others += page.others;
+    c.skipped += page.seen - page.others - page.rows.length;
+    c.at += page.seen;
+    if (page.more && page.seen > 0) return false;
+    if (c.copies.size + c.skipped + c.others < page.total) return true;
+    const usd = new Map(((await known(c.hash)) ?? []).map((o) => [o[0], Number(o[2])] as const));
+    const copies = [...c.copies.values()];
+    learnRates(steamRates, copies, usd);
+    const rows = copies.map((r) => ({ id: r.id, grade: r.grade, cents: copyCents(r, steamRates, usd) }));
+    if (rows.some((r) => r.cents === null)) {
+      out.paged += 1;
+      Object.assign(c, { pages: true, at: 0, skipped: 0, busy: 0 });
+      return false;
     }
+    const priced = rows as Rows;
+    const fresh = priced.filter((r) => !usd.has(r.id));
+    for (let i = 0; i < fresh.length; i += 200) await announce(c, "USD", fresh.slice(i, i + 200));
+    await save(c, "USD", priced, priced.length + c.skipped);
+    return true;
+  };
+
+  /** Una pagina da 20 offerte; come sopra. */
+  const readPage = async (c: Reading): Promise<boolean> => {
+    const page = parseListings(await ask(listingsUrl(source, c.hash, c.at)));
+    if (!page) return retry(c);
+    c.busy = 0;
     if (page.rows.length) {
       if (c.currency && page.currency !== c.currency) return true;
       c.currency = page.currency;
@@ -87,25 +147,25 @@ export async function watchMarket({ source, fetch, rpc, deliver, sleep, now, log
     for (const r of page.rows) c.rows.set(r.id, r);
     c.skipped += page.seen - page.rows.length;
     c.at += page.seen;
-    if (!c.warm && page.rows.length) {
-      const found = Number(await rpc("market_watch_page", { p_source: source.id, p_hash: c.hash, p_currency: page.currency, p_offers: offerRows(page.rows) })) || 0;
-      out.found += found;
-      if (found) await deliver();
-    }
+    await announce(c, page.currency, page.rows);
     if (page.more && page.seen > 0) return false;
     // una vendita mentre si leggono le pagine le fa scorrere e un'offerta resta fuori: non è una lettura intera, si rifà
     if (c.rows.size + c.skipped < page.total) return true;
-    const item = { hash_name: c.hash, currency: c.currency ?? "USD", total: page.total, complete: true, offers: offerRows([...c.rows.values()]) };
-    await rpc("market_ingest_offers", { p_source: source.id, p_items: [item], p_usd_per_eur: null });
-    if ((await rpc("market_watch_done", { p_source: source.id, p_hash: c.hash })) === true && c.warm) out.learned += 1;
+    await save(c, c.currency ?? "USD", [...c.rows.values()], page.total);
     return true;
   };
 
+  const readOnce = (c: Reading): Promise<boolean> => {
+    out.reads += 1;
+    if (c.warm) warmLeft -= 1;
+    return c.pages ? readPage(c) : readCopies(c);
+  };
+
   /** Le carte da leggere, fino allo sguardo dopo: su una occupata si torna fra qualche secondo, intanto le altre. */
-  const readCards = async (todo: { hash_name: string; warm: boolean }[], until: number): Promise<void> => {
-    const left: Reading[] = todo.map((c) => ({ hash: c.hash_name, warm: c.warm, rows: new Map(), currency: null, at: 0, skipped: 0, busy: 0, next: 0 }));
-    while (left.length && out.reads < WATCH_MAX_READS && !out.blocked) {
-      await sleep(WATCH_GAP_MS);
+  const readCards = async (todo: { hash_name: string; warm: boolean }[], listings: ReadonlyMap<string, number>, until: number): Promise<void> => {
+    const left: Reading[] = todo.map((c) => ({ hash: c.hash_name, warm: c.warm, listings: listings.get(c.hash_name) ?? 0, pages: false, copies: new Map(), rows: new Map(), currency: null, at: 0, skipped: 0, others: 0, busy: 0, next: 0 }));
+    while (left.length && out.reads < maxReads && !out.blocked) {
+      await sleep(gapMs);
       let i = left.findIndex((c) => c.next <= now());
       if (i < 0) {
         i = left.reduce((best, c, n) => (c.next < left[best].next ? n : best), 0);
@@ -113,27 +173,34 @@ export async function watchMarket({ source, fetch, rpc, deliver, sleep, now, log
         await sleep(left[i].next - now());
       }
       if (now() >= until) return;
-      if ((left[i].warm && warmLeft <= 0) || (await readPage(left[i]))) left.splice(i, 1);
+      if ((left[i].warm && warmLeft <= 0) || (await readOnce(left[i]))) left.splice(i, 1);
     }
   };
 
   // quelli trovati dal giro normale nell'ultimo minuto
   await deliver();
   for (let look = 0; ; look++) {
-    const at = start + look * WATCH_EVERY_MS;
+    const at = start + look * everyMs;
     if (at >= end) break;
     if (at > now()) await sleep(at - now());
     const rows = watchRows(await ask(watchUrl(source)));
     if (out.blocked) break;
     out.looks += 1;
     if (!rows) continue;
-    const todo = ((await rpc("market_watch_diff", { p_source: source.id, p_rows: rows })) ?? []) as { hash_name: string; warm: boolean }[];
-    out.grown += todo.filter((c) => !c.warm).length;
-    await readCards(todo, Math.min(end, at + WATCH_EVERY_MS));
+    const until = Math.min(end, at + everyMs);
+    const listings = new Map(rows.map((r) => [r[0], r[1]] as const));
+    // il database dà una carta da conoscere alla volta: conosciuta quella si chiede la prossima, sullo stesso sguardo
+    for (let first = true; ; first = false) {
+      const todo = ((await rpc("market_watch_diff", { p_source: source.id, p_rows: rows })) ?? []) as { hash_name: string; warm: boolean }[];
+      if (first) out.grown += todo.filter((c) => !c.warm).length;
+      const learned = out.learned;
+      await readCards(first ? todo : todo.filter((c) => c.warm), listings, until);
+      if (out.blocked || out.learned === learned || warmLeft <= 0 || out.reads >= maxReads || now() >= until) break;
+    }
     if (out.blocked) break;
   }
   if (out.blocked) await rpc("market_watch_blocked", { p_source: source.id });
-  log(`${out.looks} sguardi, ${out.grown} carte cresciute, ${out.reads} letture, ${out.found} annunci nuovi, ${out.learned} carte conosciute${out.blocked ? ", fermato da Steam (429)" : ""}`);
+  log(`${out.looks} sguardi, ${out.grown} carte cresciute, ${out.reads} letture (${out.busy} occupate, ${out.paged} carte a pagine), ${out.found} annunci nuovi, ${out.learned} carte conosciute${out.blocked ? ", fermato da Steam (429)" : ""}`);
   return out;
 }
 

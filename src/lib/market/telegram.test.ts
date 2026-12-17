@@ -84,6 +84,17 @@ describe("messaggi", () => {
       assert.match(open.url, /utm_source=telegram/);
     }
   });
+  test("OmniMeta Shop: testo, nota e tasto dello Shop", () => {
+    const shop = "https://omnimeta.shop/card/Legion%20%26%20Co_unique?offer=3f6c1a2e-9b7d-4c1e-8a55-0d2b1c3e4f5a";
+    for (const [lang, l] of Object.entries(marketFeedLabels)) {
+      const m = telegramListings([{ ...listing, shop }], l, lang as "it", "https://originsmeta.com", 4429430);
+      assert.ok(m.text.includes("OmniMeta Shop") && m.text.includes(l.footerShop.replace(/&/g, "&amp;")), lang);
+      assert.deepEqual(m.keyboard!.inline_keyboard[0], [{ text: l.buyShop, url: shop }]);
+    }
+    const mixed = telegramListings([listing, { ...listing, shop }], marketFeedLabels.it, "it", "https://originsmeta.com", 4429430);
+    assert.ok(mixed.text.includes(shop.replace(/&/g, "&amp;")) && mixed.text.includes("Compra su Steam") && mixed.text.includes("Compra su OmniMeta Shop"));
+    assert.ok(mixed.text.includes(marketFeedLabels.it.footer) && mixed.text.includes(marketFeedLabels.it.footerShop));
+  });
   test("tanti: un elenco solo, con il resto in fondo", () => {
     const m = telegramListings(Array.from({ length: 13 }, () => listing), marketFeedLabels.it, "it", "https://originsmeta.com", 4429430);
     assert.equal(m.photo, null);
