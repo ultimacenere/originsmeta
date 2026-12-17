@@ -5,7 +5,7 @@ import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react"
 import Link from "@/components/IntentLink";
 import { gradeName, type GradeLabels } from "@/lib/market/grades";
 import { convertCents, formatMoney, gradeRank, searchText, type Tick } from "@/lib/market/market";
-import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, sortOffers, type OfferSort } from "@/lib/market/offers";
+import { OFFER_BANDS, OFFER_SORTS, offerBand, offerStats, offerTick, seenExactly, sortOffers, type OfferSort } from "@/lib/market/offers";
 import { dealPct } from "@/lib/market/deals";
 import { COLUMN_BLOCK, columnBlocks } from "@/lib/market/view";
 import { fillMarket } from "@/lib/marketLabels";
@@ -18,7 +18,7 @@ import { CurrencySwitch, MarketMoney, useMarketCurrency } from "./currency";
 import { GradeBadge } from "./GradeBadge";
 import { PriceTick } from "./PriceTick";
 import { ReadAgo } from "./ReadAgo";
-import { SeenAgo, WordAgo } from "./SeenAgo";
+import { WordAgo } from "./WordAgo";
 import { RowThumb, ViewSwitch, useMarketView, type ViewLabels } from "./view";
 import "./market.css";
 
@@ -38,8 +38,8 @@ export type OfferRow = [number, string | null, number, number, number | null, nu
 
 const FIRST = COLUMN_BLOCK;
 const STEP = COLUMN_BLOCK * 2;
-/** Ogni quanto la pagina aperta chiede i dati nuovi: un po' più dell'ISR, meno di un giro del raccoglitore. */
-const REFRESH_MS = 150_000;
+/** Ogni quanto la pagina aperta chiede i dati nuovi: come l'ISR, perché il lettore veloce trova un annuncio in circa un minuto. */
+const REFRESH_MS = 60_000;
 
 /** «−23% sulla media»: la percentuale in una pastiglia, la parola accanto. */
 function DealMark({ pct, label, title }: { pct: string; label: string; title: string }) {
@@ -71,11 +71,15 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     return () => window.clearInterval(id);
   }, [router]);
 
-  const all = useMemo(() => rows.map(([i, g, cents, n, seen, average, gap]) => ({ piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, gap, average, band: offerBand(seen === null ? null : seen * 1000, now) })), [rows, pieces, now]);
+  const all = useMemo(() => rows.map(([i, g, cents, n, found, average, gap]) => {
+    // l'ora solo se è quella vera
+    const seen = found !== null && seenExactly(found * 1000, gap, now) ? found : null;
+    return { piece: pieces[i], title: pieces[i].title, grade: g, cents, n, seen, average, band: offerBand(seen === null ? null : seen * 1000, now) };
+  }), [rows, pieces, now]);
   // un grado scelto resta nell'elenco anche quando la sua ultima offerta sparisce, se no non si potrebbe togliere
   const gradeList = useMemo(() => [...new Set([...chosen, ...all.flatMap((r) => (r.grade && r.grade !== "?" ? [r.grade] : []))])].sort((a, b) => gradeRank(b) - gradeRank(a)), [all, chosen]);
   const cap = max.trim() === "" ? null : Number(max.replace(",", "."));
-  const shown = useMemo(() => {
+  const matches = useMemo(() => {
     const words = searchText(text).split(" ").filter(Boolean);
     const top = cap !== null && Number.isFinite(cap) && cap >= 0 ? Math.round(cap * 100) : null;
     return sortOffers(
@@ -84,7 +88,10 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
       locale,
     );
   }, [all, text, type, under, chosen, since, cap, currency, usdPerEur, sort, locale]);
-  const stats = offerStats(shown);
+  // dal più recente si vedono solo quelli appena messi; chi cerca una carta o gli affari li vuole tutti
+  const onlyNew = sort === "new" && text.trim() === "" && !under;
+  const shown = useMemo(() => (onlyNew ? matches.filter((r) => r.seen !== null) : matches), [matches, onlyNew]);
+  const stats = offerStats(matches);
   const filtered = under || since !== 0 || q !== "" || type !== null || chosen.length > 0 || max !== "";
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
   const money = (cents: number) => formatMoney(convertCents(cents, currency, usdPerEur), currency, locale);
@@ -93,11 +100,6 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
     for (const r of shown) n.set(r.band, (n.get(r.band) ?? 0) + r.n);
     return n;
   }, [shown]);
-  const when = (seen: number, gap: number | null) => (
-    <span className="text-xs text-pale-muted">
-      {seen > 0 ? <SeenAgo seen={seen * 1000} gap={gap} labels={L} locale={locale} utcLabel={utcLabel} /> : <WordAgo text={L.time.was} iso={new Date(-seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} />}
-    </span>
-  );
   // un filtro nuovo riparte dalle prime righe
   const pick = (patch: Partial<ListFilters>) => {
     set(patch);
@@ -223,7 +225,12 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
                   </span>
                 </span>
                 <span className="mkt-offer-end is-stack">
-                  {r.seen ? when(r.seen, r.gap) : null}
+                  {r.seen ? (
+                    <span className="text-xs text-pale-muted">
+                      {/* «trovata» lo dicono già i titoletti: nella riga fitta serve lo spazio per il nome */}
+                      <WordAgo text={L.found} hideWord iso={new Date(r.seen * 1000).toISOString()} locale={locale} utcLabel={utcLabel} />
+                    </span>
+                  ) : null}
                   <span className="mkt-offer-cost">
                   <a href={r.piece.steam} target="_blank" rel="nofollow noopener noreferrer" className="mkt-offer-price" aria-label={fillMarket(L.steam, { name: r.title, price: money(r.cents) })}>
                     {money(r.cents)}
@@ -244,6 +251,11 @@ export function OfferList({ pieces, rows, types, usdPerEur, locale, base, labels
         <p className="mt-5 text-pale">{L.none}</p>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
+        {onlyNew && matches.length > shown.length ? (
+          <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => pick({ sort: "low" })}>
+            {fillMarket(L.seeAll, { n: int(stats.n) })}
+          </button>
+        ) : null}
         {shown.length > limit ? (
           <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => setLimit((n) => n + STEP)}>
             {fillMarket(L.more, { n: int(shown.length - limit) })}

@@ -85,23 +85,13 @@ const SEEN_EXACT_MIN = 10;
 export const seenGap = (o: Pick<Offer, "seen" | "since">): number | null => (o.seen === null || o.seen <= 0 || o.since === undefined ? null : Math.ceil((o.seen - o.since) / 60_000));
 
 /**
- * Come si scrive da quando un annuncio è in vendita (17/12/2026, Pierluigi: tre carte uguali tutte "5 minuti fa"). Steam non
- * lo dice: sappiamo quando l'abbiamo trovato e, `gap` minuti prima, che non c'era ancora.
- *   at       la differenza non conta: "5 minuti fa"
- *   within   trovato da meno di un'ora ma dopo una pausa lunga: "ultime 3 h" ("ultimi 40 min" sotto l'ora e mezza)
- *   between  trovato da più tempo: "3–6 h fa"
- *   found    il limite non lo sappiamo: "trovata 5 ore fa"
+ * L'ora di un annuncio si sa davvero? (17/12/2026, Pierluigi: "solo i nuovi listing e non roba di tre ore prima"). Steam non lo
+ * dice: sappiamo quando l'abbiamo trovato e, `gap` minuti prima, che non c'era ancora. Sì se quella differenza non conta: al
+ * massimo 10 minuti, o un sesto del tempo passato. Gli altri non sono «appena messi»: l'elenco dal più recente non li mostra e
+ * altrove restano senza ora.
  */
-export type SeenSpan = { kind: "at" } | { kind: "found" } | { kind: "within"; n: number; unit: "min" | "h" } | { kind: "between"; a: number; b: number };
-export function seenSpan(seen: number, gap: number | null, now: number): SeenSpan {
-  if (gap === null) return { kind: "found" };
-  const age = Math.max(0, (now - seen) / 60_000);
-  if (gap <= SEEN_EXACT_MIN || gap <= age / 6) return { kind: "at" };
-  const oldest = age + gap;
-  if (oldest < 90) return { kind: "within", n: Math.ceil(oldest / 5) * 5, unit: "min" };
-  if (age < 60) return { kind: "within", n: Math.ceil(oldest / 60), unit: "h" };
-  return { kind: "between", a: Math.floor(age / 60), b: Math.ceil(oldest / 60) };
-}
+export const seenExactly = (seen: number | null, gap: number | null, now: number): seen is number =>
+  seen !== null && seen > 0 && gap !== null && (gap <= SEEN_EXACT_MIN || gap <= (now - seen) / 60_000 / 6);
 
 /** Margine fra due letture dello stesso prezzo: Steam converte col suo cambio, noi con quello della BCE. */
 export const priceSlack = (cents: number) => Math.max(2, Math.round(cents * 0.03));
