@@ -146,9 +146,11 @@ describe("lettore veloce degli annunci", () => {
     assert.ok(WATCH_MAX_READS <= 24 && WATCH_WARM_READS < WATCH_MAX_READS);
   });
 
-  test("il cron parte ogni minuto e la funzione non ha segreti", () => {
+  test("lo avvia il PC ogni minuto e la funzione non ha segreti", () => {
     const crons = JSON.parse(read("../../../vercel.json")).crons as { path: string; schedule: string }[];
-    assert.equal(crons.find((c) => c.path === "/api/cron/market-watch")?.schedule, "* * * * *");
+    // dal 17/12 lo avvia il PC di casa ogni minuto (scripts/market-watch-pc.mjs): Steam blocca le richieste da Supabase
+    assert.equal(crons.find((c) => c.path === "/api/cron/market-watch"), undefined);
+    assert.ok(read("../../../scripts/market-watch-pc.mjs").includes("watchMarket("));
     const fn = read("../../../supabase/functions/market-watch/index.ts");
     const env = read("../supabase/env.ts");
     assert.ok(fn.includes(env.match(/https:\/\/[a-z0-9]+\.supabase\.co/)![0]));
