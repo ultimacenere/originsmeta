@@ -197,7 +197,7 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     }
   }
 
-  function blocked(e: Exit) {
+  function blocked(e: Exit, what: string) {
     const t = now();
     if (e.st.lastBlockAt && t - e.st.lastBlockAt > STEAM_STRIKES_FORGET_MS) e.st.strikes = 0;
     const minutes = STEAM_COOLDOWNS_MIN[Math.min(e.st.strikes, STEAM_COOLDOWNS_MIN.length - 1)];
@@ -206,7 +206,7 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     e.st.blockedUntil = t + minutes * 60_000;
     e.st.rate = clamp(Math.round(e.st.rate * 0.6 * 10) / 10, minRate, maxRate);
     e.goodRun = 0;
-    log(`Steam 429 su ${e.spec.id}: pausa di ${minutes} minuti, poi ${e.st.rate} richieste al minuto`);
+    log(`Steam 429 su ${e.spec.id} (${what}): pausa di ${minutes} minuti, poi ${e.st.rate} richieste al minuto`);
     save();
   }
 
@@ -245,7 +245,7 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     if (res.status === 429) {
       s.blocked += 1;
       e.stats.blocked += 1;
-      blocked(e);
+      blocked(e, steamAction(url));
       return { again: res };
     }
     if (!res.ok) {
@@ -298,6 +298,16 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     paused,
     exitsFor: (lane) => exits.filter((e) => can(e, lane)).length,
   };
+}
+
+/** Il nome corto di una richiesta a Steam per il log: l'azione (Search, SearchDescriptions…) o la pagina. */
+export function steamAction(url: string): string {
+  try {
+    const u = new URL(url);
+    return u.searchParams.get("q") ?? u.pathname.split("/")[2] ?? u.pathname;
+  } catch {
+    return "?";
+  }
 }
 
 function clamp(n: number, lo: number, hi: number): number {

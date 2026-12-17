@@ -180,6 +180,15 @@ async function main() {
     }
   };
 
+  // per il lettore un 429 su una lettura di copie, con lo sguardo ancora libero, è un "occupato": riprova la carta dopo e non
+  // si ferma (17/12: tre regioni in 429 sulle copie fermavano anche gli sguardi, e il database metteva in pausa il lettore)
+  const watchGate = gateway.fetcher("watch");
+  const watchFetch = async (url, init) => {
+    const res = await watchGate(url, init);
+    if (res.status !== 429 || gateway.paused("look") || String(url).includes("q=Search&")) return res;
+    return Response.json({ data: { eResult: 10, listings: [] } });
+  };
+
   /** Il lettore veloce, un minuto alla volta: il database dice se si può partire (pausa dopo un 429, un altro lettore acceso). */
   async function watchLoop() {
     while (going()) {
@@ -190,7 +199,7 @@ async function main() {
         else {
           await watchMarket({
             source: MARKET_SOURCES.origins,
-            fetch: gateway.fetcher("watch"),
+            fetch: watchFetch,
             rpc,
             known,
             deliver,
