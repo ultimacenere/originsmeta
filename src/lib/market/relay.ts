@@ -109,14 +109,19 @@ export async function relayProbe(cfg: RelayConfig, region: string): Promise<{ re
   }
 }
 
-/** Le regioni da usare: una per indirizzo, e mai l'indirizzo del PC (sarebbe lo stesso conto per Steam). */
-export function distinctExits(probes: readonly ({ region: string; ip: string } | null)[], pcIp: string | null): { region: string; ip: string }[] {
+/**
+ * Le regioni da usare: una per indirizzo e una per regione che risponde davvero (17/12: eu-north-1 rispondeva da eu-central-2),
+ * e mai l'indirizzo del PC (sarebbe lo stesso conto per Steam).
+ */
+export function distinctExits(probes: readonly ({ region: string; ip: string; at?: string } | null)[], pcIp: string | null): { region: string; ip: string }[] {
   const seen = new Set<string>(pcIp ? [pcIp] : []);
+  const served = new Set<string>();
   const out: { region: string; ip: string }[] = [];
   for (const p of probes) {
-    if (!p || seen.has(p.ip)) continue;
+    if (!p || seen.has(p.ip) || served.has(p.at ?? p.region)) continue;
     seen.add(p.ip);
-    out.push(p);
+    served.add(p.at ?? p.region);
+    out.push({ region: p.region, ip: p.ip });
   }
   return out;
 }

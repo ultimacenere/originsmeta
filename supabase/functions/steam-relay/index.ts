@@ -55,9 +55,9 @@ Deno.serve(async (req: Request) => {
   if (!(await keyOk(req.headers.get("x-cron-key") ?? ""))) return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
   const body = (await req.json().catch(() => null)) as { url?: unknown; headers?: unknown; probe?: unknown } | null;
 
-  // da quale indirizzo esce questa regione, senza toccare Steam
+  // da quale indirizzo esce questa regione, senza toccare Steam: IPv4, perché Steam non ha indirizzi IPv6 (17/12)
   if (body?.probe === true) {
-    const trace = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(10_000) }).then((r) => r.text()).catch(() => "");
+    const trace = await fetch("https://1.1.1.1/cdn-cgi/trace", { signal: AbortSignal.timeout(10_000) }).then((r) => r.text()).catch(() => "");
     return Response.json({ ok: true, region, ip: /^ip=(.+)$/m.exec(trace)?.[1] ?? null });
   }
 

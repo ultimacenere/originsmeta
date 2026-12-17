@@ -58,10 +58,10 @@ function readJson(file) {
   }
 }
 
-/** L'indirizzo con cui il PC esce verso Internet (senza toccare Steam); null se non si sa. */
+/** L'indirizzo IPv4 con cui il PC esce (Steam non ha IPv6), senza toccare Steam; null se non si sa. */
 async function pcIp(fetch) {
   try {
-    const text = await (await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(10_000) })).text();
+    const text = await (await fetch("https://1.1.1.1/cdn-cgi/trace", { signal: AbortSignal.timeout(10_000) })).text();
     return /^ip=(.+)$/m.exec(text)?.[1] ?? null;
   } catch {
     return null;

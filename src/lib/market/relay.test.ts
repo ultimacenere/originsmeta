@@ -66,5 +66,8 @@ describe("ponte verso Steam", () => {
     assert.equal(await relayProbe(cfg(async () => new Response("no", { status: 500 })), "x"), null);
     const exits = distinctExits([{ region: "a", ip: "1" }, null, { region: "b", ip: "1" }, { region: "c", ip: "2" }, { region: "d", ip: "9" }], "9");
     assert.deepEqual(exits.map((e) => e.region), ["a", "c"]);
+    // eu-north-1 risposto da eu-central-2: è la stessa regione
+    const twin = distinctExits([{ region: "eu-central-2", ip: "3", at: "eu-central-2" }, { region: "eu-north-1", ip: "4", at: "eu-central-2" }], null);
+    assert.deepEqual(twin.map((e) => e.region), ["eu-central-2"]);
   });
 });
