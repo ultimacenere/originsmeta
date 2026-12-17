@@ -33,7 +33,7 @@ describe("letture senza PC", () => {
     assert.ok((6 + DEPTH_REQUESTS_PER_RUN + GRADE_REQUESTS_SUPABASE) * 6 <= 230);
     const crons = JSON.parse(read("../../../vercel.json")).crons as { path: string; schedule: string }[];
     assert.equal(crons.find((c) => c.path === "/api/cron/market-run?part=prices")?.schedule, "8-58/10 * * * *");
-    assert.equal(crons.find((c) => c.path === "/api/cron/market-run?part=grades")?.schedule, "3-53/10 * * * *");
+    assert.equal(crons.find((c) => c.path === "/api/cron/market-run?part=grades")?.schedule, "3-33/30 * * * *");
   });
 
   test("la funzione usa lo stesso progetto e la stessa chiave pubblica del sito, e nessun segreto", () => {

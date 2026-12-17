@@ -11,7 +11,7 @@
     },
     {
       "path": "/api/cron/market-run?part=grades",
-      "schedule": "3-53/10 * * * *"
+      "schedule": "3-33/30 * * * *"
     },
     {
       "path": "/api/cron/market-dispatch",
