@@ -10,7 +10,7 @@
 // regione da quale indirizzo esce e si tiene una regione per indirizzo; se la funzione non risponde resta il solo PC.
 //
 // Uso: CRON_SECRET=… node scripts/market-engine.mjs [--minutes 55] [--state <file.json>] [--rate 6] [--max-rate 10]
-//        [--relays all|none|<regione,regione>] [--relay-rate 4] [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
+//        [--relays all|none|<regione,regione>] [--relay-rate 2] [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
 // --relays: le regioni di Supabase da usare come uscite in più (tutte quelle di RELAY_REGIONS se manca). --relay-rate: il loro
 //   ritmo di partenza, richieste al minuto ciascuna.
 // --minutes: quanto resta acceso (poi esce, e chi lo lancia lo riavvia con il codice aggiornato).
@@ -119,7 +119,7 @@ async function main() {
   const relayCfg = { supabaseUrl, publishableKey: supabaseKey, secret, fetch: nativeFetch };
   const [myIp, ...probes] = await Promise.all([pcIp(nativeFetch), ...wanted.map((r) => relayProbe(relayCfg, r))]);
   const relays = distinctExits(probes, myIp);
-  const relayRate = Number(arg(args, "--relay-rate", "4"));
+  const relayRate = Number(arg(args, "--relay-rate", "2"));
   const exits = [
     { id: "pc", fetch: nativeFetch },
     ...relays.map((r) => ({ id: r.region, fetch: relayFetch(relayCfg, r.region), ratePerMin: relayRate, lanes: relayLanes(r.region) })),
@@ -180,12 +180,14 @@ async function main() {
     }
   };
 
-  // per il lettore un 429 su una lettura di copie, con lo sguardo ancora libero, è un "occupato": riprova la carta dopo e non
-  // si ferma (17/12: tre regioni in 429 sulle copie fermavano anche gli sguardi, e il database metteva in pausa il lettore)
+  // il 429 di un'uscita non deve fermare il lettore finché ne resta una libera per lo sguardo (17/12: Steam frena gli indirizzi
+  // dei datacenter anche alla prima richiesta, e il 429 di tre regioni metteva in pausa il lettore nel database, PC compreso).
+  // Una lettura di copie diventa "occupato" (la carta si riprova dopo), uno sguardo una risposta vuota (si guarda al giro dopo).
   const watchGate = gateway.fetcher("watch");
   const watchFetch = async (url, init) => {
     const res = await watchGate(url, init);
-    if (res.status !== 429 || gateway.paused("look") || String(url).includes("q=Search&")) return res;
+    if (res.status !== 429 || gateway.paused("look")) return res;
+    if (String(url).includes("q=Search&")) return new Response("", { status: 503, statusText: "exits busy" });
     return Response.json({ data: { eResult: 10, listings: [] } });
   };
 
