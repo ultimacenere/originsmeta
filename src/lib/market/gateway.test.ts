@@ -188,13 +188,15 @@ describe("più uscite verso Steam (impalcatura del 17/12)", () => {
     assert.deepEqual([w.sent.filter((s) => s.id === "pc").length, w.sent.filter((s) => s.id === "eu-west-1").length], [12, 12]);
   });
 
-  test("un 429 ferma solo la sua uscita: le altre continuano", async () => {
+  test("un 429 ferma solo la sua uscita: la richiesta riprova su un'altra e le altre continuano", async () => {
     const w = many(["pc", "us-east-1"], (id, n) => (id === "pc" && n === 0 ? 429 : 200), { ratePerMin: 6, burst: 1 });
     const f = w.g.fetcher("watch");
-    assert.equal((await f(LOOK)).status, 429);
+    assert.equal((await f(LOOK)).status, 200, "il lettore non vede il 429 del PC");
+    assert.deepEqual(w.sent.map((x) => x.id).slice(0, 2), ["pc", "us-east-1"]);
     assert.equal(w.g.paused(), false, "resta us-east-1");
     for (let i = 0; i < 5; i++) assert.equal((await f(LOOK)).status, 200);
     assert.ok(w.sent.slice(1).every((s) => s.id === "us-east-1"), "in pausa il PC non chiede più");
+    assert.equal(w.g.stats().look.blocked, 1);
     assert.ok(w.g.state().exits.pc.blockedUntil > w.clock());
     assert.equal(w.g.state().exits["us-east-1"].blockedUntil, 0);
     assert.match(w.logs[0], /429 su pc/);
@@ -220,7 +222,8 @@ describe("più uscite verso Steam (impalcatura del 17/12)", () => {
     const f = w.g.fetcher("watch");
     let errors = 0;
     for (let i = 0; i < 12; i++) await f(LOOK).catch(() => (errors += 1));
-    assert.equal(errors, 3);
+    assert.equal(errors, 0, "ogni errore di sa-east-1 riprova sul PC");
+    assert.equal(w.sent.filter((s) => s.id === "sa-east-1").length, 3);
     assert.match(w.logs.join("\n"), /sa-east-1 a riposo per 5 minuti/);
     assert.equal(w.g.state().exits["sa-east-1"].rate, 6);
     const t = w.clock();
@@ -238,5 +241,13 @@ describe("più uscite verso Steam (impalcatura del 17/12)", () => {
     const again = many(["pc", "eu-west-1"], () => 200, { state: old.g.state() });
     assert.deepEqual(again.g.state(), old.g.state());
     assert.match(gatewaySummary(again.g, 1_000_000), /pc 0@3\.6\/min pausa→/);
+  });
+});
+
+describe("riprova su un'altra uscita", () => {
+  test("con una sola uscita il 429 arriva al chiamante, e senza nessuna uscita viva anche l'errore", async () => {
+    let clock = 0;
+    const g = createGateway({ exits: [{ id: "a", fetch: async () => { throw new Error("giù"); } }], now: () => clock, sleep: async (ms: number) => void (clock += ms), ratePerMin: 60 });
+    await assert.rejects(g.fetcher("watch")(LOOK), /giù/);
   });
 });

@@ -51,6 +51,8 @@ export const STEAM_TIMEOUT_MS = 20_000;
 /** Errori di fila (non 429) che mettono a riposo un'uscita, e per quanto. */
 export const EXIT_FAILS_DOWN = 3;
 export const EXIT_DOWN_MS = 5 * 60_000;
+/** Uscite provate per una richiesta prima di dare al chiamante il 429 (o l'errore). */
+export const EXIT_RETRIES = 3;
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 export type ExitState = { rate: number; strikes: number; blockedUntil: number; lastBlockAt: number };
@@ -226,53 +228,66 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     log(`${e.spec.id} a riposo per ${EXIT_DOWN_MS / 60_000} minuti: ${why.slice(0, 120)}`);
   }
 
-  const fetcher = (caller: SteamCaller) => async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-    const lane = laneOf(url, caller);
-    if (!lane) return pass(url, init);
-    const s = stats[lane];
-    const asked = now();
-    const exit = await new Promise<Exit | null>((go) => {
-      queue.push({ lane, go });
-      void pump();
-    });
-    s.waitedMs += now() - asked;
-    if (!exit) {
-      s.refused += 1;
-      return new Response("", { status: 429, statusText: "paused" });
-    }
+  /** Una richiesta su un'uscita: la risposta, o "again" se l'uscita si è fermata (429, guasto) e conviene provarne un'altra. */
+  async function attempt(e: Exit, s: LaneStats, url: string, init?: RequestInit): Promise<Response | { again: unknown }> {
     s.sent += 1;
-    exit.stats.sent += 1;
+    e.stats.sent += 1;
     let res: Response;
     try {
       // il tempo del chiamante correva già in coda: qui ne parte uno nuovo
-      res = await exit.spec.fetch(url, { ...init, signal: AbortSignal.timeout(STEAM_TIMEOUT_MS) });
+      res = await e.spec.fetch(url, { ...init, signal: AbortSignal.timeout(STEAM_TIMEOUT_MS) });
     } catch (error) {
       s.failed += 1;
-      exit.stats.failed += 1;
-      failed(exit, error instanceof Error ? error.message : String(error));
-      throw error;
+      e.stats.failed += 1;
+      failed(e, error instanceof Error ? error.message : String(error));
+      return { again: error };
     }
     if (res.status === 429) {
       s.blocked += 1;
-      exit.stats.blocked += 1;
-      blocked(exit);
-      return res;
+      e.stats.blocked += 1;
+      blocked(e);
+      return { again: res };
     }
     if (!res.ok) {
       s.failed += 1;
-      exit.stats.failed += 1;
+      e.stats.failed += 1;
       // un 5xx di Steam è un guasto dell'uscita; un 4xx (pagina che non c'è) no
-      if (res.status >= 500) failed(exit, `${res.status}`);
+      if (res.status >= 500) failed(e, `${res.status}`);
       return res;
     }
     s.ok += 1;
-    good(exit);
+    good(e);
     if (url.includes("/market/actions")) {
       const text = await res.clone().text().catch(() => "");
       if (isBusyBody(text)) s.busy += 1;
     }
     return res;
+  }
+
+  const fetcher = (caller: SteamCaller) => async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const lane = laneOf(url, caller);
+    if (!lane) return pass(url, init);
+    const s = stats[lane];
+    let last: unknown = null;
+    // un 429 o un guasto ferma solo quell'uscita: la stessa richiesta riprova su un'altra (17/12, primo giro con le regioni:
+    // un 429 di us-west-1 arrivava al lettore veloce, che si fermava tutto). Al chiamante il 429 arriva solo senza uscite libere.
+    for (let tries = 0; tries < EXIT_RETRIES; tries++) {
+      const asked = now();
+      const exit = await new Promise<Exit | null>((go) => {
+        queue.push({ lane, go });
+        void pump();
+      });
+      s.waitedMs += now() - asked;
+      if (!exit) break;
+      const out = await attempt(exit, s, url, init);
+      if (out instanceof Response) return out;
+      last = out.again;
+    }
+    if (last instanceof Response) return last;
+    if (last) throw last;
+    s.refused += 1;
+    return new Response("", { status: 429, statusText: "paused" });
   };
 
   return {
