@@ -60,7 +60,9 @@ export type GatewayState = { exits: Record<string, ExitState> };
 export type LaneStats = { sent: number; ok: number; busy: number; blocked: number; refused: number; failed: number; waitedMs: number };
 export type ExitStats = { sent: number; blocked: number; failed: number };
 /** Un indirizzo verso Steam. `lanes`: le sole corsie che può fare (tutte se manca). */
-export type SteamExit = { id: string; fetch: Fetch; ratePerMin?: number; lanes?: readonly SteamLane[] };
+export type SteamExit = { id: string; fetch: Fetch; ratePerMin?: number; lanes?: readonly SteamLane[]; rotating?: boolean };
+/** Pausa fissa di un'uscita a rotazione (proxy residenziale: un indirizzo nuovo a ogni richiesta) dopo un 429. */
+export const ROTATING_PAUSE_MS = 60_000;
 export type GatewayOptions = {
   /** Le uscite; senza, una sola ("pc") con `fetch`. */
   exits?: readonly SteamExit[];
@@ -199,6 +201,13 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
 
   function blocked(e: Exit, what: string) {
     const t = now();
+    if (e.spec.rotating) {
+      // il 429 era di un indirizzo che non useremo più: niente scala delle pause né ritmo più basso, solo un minuto di respiro
+      e.st.blockedUntil = t + ROTATING_PAUSE_MS;
+      log(`Steam 429 su ${e.spec.id} (${what}): pausa di un minuto`);
+      save();
+      return;
+    }
     if (e.st.lastBlockAt && t - e.st.lastBlockAt > STEAM_STRIKES_FORGET_MS) e.st.strikes = 0;
     const minutes = STEAM_COOLDOWNS_MIN[Math.min(e.st.strikes, STEAM_COOLDOWNS_MIN.length - 1)];
     e.st.strikes += 1;

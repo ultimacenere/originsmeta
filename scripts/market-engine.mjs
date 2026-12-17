@@ -8,9 +8,14 @@
 // Dal 17/12 pomeriggio (Pierluigi: "Sì, regioni Supabase") la porta ha più uscite: il PC e le regioni della funzione steam-relay
 // (src/lib/market/relay.ts), ognuna un indirizzo diverso per Steam con il suo ritmo e la sua pausa. All'avvio si chiede a ogni
 // regione da quale indirizzo esce e si tiene una regione per indirizzo; se la funzione non risponde resta il solo PC.
+// Le regioni sono indirizzi AWS e Steam li frena in blocco (17/12, 429 anche alla prima richiesta): partono spente (--relays all
+// per riprovarle). L'uscita che conta è il proxy residenziale (src/lib/market/proxyFetch.ts): con STEAM_PROXY_URL in secret.env
+// (indirizzo http del proxy con utente e password, mai nel repository) il motore aggiunge l'uscita "proxy", a rotazione, che fa le ricerche
+// (sguardo e prezzi; con STEAM_PROXY_LANES=all anche order book e copie, solo se il proxy esce da un paese in euro o dollari),
+// e porta lo sguardo a uno ogni 10 secondi e il giro dei prezzi a uno ogni 3 minuti.
 //
 // Uso: CRON_SECRET=… node scripts/market-engine.mjs [--minutes 55] [--state <file.json>] [--rate 6] [--max-rate 10]
-//        [--relays all|none|<regione,regione>] [--relay-rate 2] [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
+//        [--relays all|none|<regione,regione>] [--relay-rate 2] [--proxy-rate 8] [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
 // --relays: le regioni di Supabase da usare come uscite in più (tutte quelle di RELAY_REGIONS se manca). --relay-rate: il loro
 //   ritmo di partenza, richieste al minuto ciascuna.
 // --minutes: quanto resta acceso (poi esce, e chi lo lancia lo riavvia con il codice aggiornato).
@@ -23,7 +28,8 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGateway, gatewaySummary } from "../src/lib/market/gateway.ts";
-import { distinctExits, RELAY_REGIONS, relayFetch, relayLanes, relayProbe } from "../src/lib/market/relay.ts";
+import { parseProxyUrl, proxyFetch, proxyLabel } from "../src/lib/market/proxyFetch.ts";
+import { distinctExits, RELAY_REGIONS, relayFetch, relayLanes, relayProbe, SEARCH_LANES } from "../src/lib/market/relay.ts";
 import { MARKET_SOURCES, readElsewhere } from "../src/lib/market/market.ts";
 import { watchMarket } from "../src/lib/market/watch.ts";
 import { cardRefsOf, collectMarket } from "./market-collect.mjs";
@@ -94,7 +100,7 @@ async function main() {
   }
 
   const minutes = Number(arg(args, "--minutes", "55"));
-  const pricesEvery = Math.max(3, Number(arg(args, "--prices-every", "10"))) * 60_000;
+  const pricesEvery = Math.max(3, Number(arg(args, "--prices-every", process.env.STEAM_PROXY_URL ? "3" : "10"))) * 60_000;
   const stateFile = path.resolve(arg(args, "--state", path.join(root, ".market-engine-state.json")));
   const lockFile = `${stateFile}.lock`;
   const dry = args.includes("--dry-run");
@@ -114,16 +120,21 @@ async function main() {
   const saved = readJson(stateFile);
 
   // le uscite: il PC e una regione per indirizzo, mai quello del PC
-  const relayArg = arg(args, "--relays", "all");
+  const relayArg = arg(args, "--relays", "none");
   const wanted = relayArg === "none" ? [] : relayArg === "all" ? RELAY_REGIONS.map((r) => r.region) : relayArg.split(",").map((r) => r.trim()).filter(Boolean);
   const relayCfg = { supabaseUrl, publishableKey: supabaseKey, secret, fetch: nativeFetch };
   const [myIp, ...probes] = await Promise.all([pcIp(nativeFetch), ...wanted.map((r) => relayProbe(relayCfg, r))]);
   const relays = distinctExits(probes, myIp);
   const relayRate = Number(arg(args, "--relay-rate", "2"));
+  const proxy = parseProxyUrl(process.env.STEAM_PROXY_URL);
+  if (process.env.STEAM_PROXY_URL && !proxy) say("STEAM_PROXY_URL scritto male (serve http, utente, password, host e porta): proxy spento");
+  const proxyRate = Number(arg(args, "--proxy-rate", "8"));
   const exits = [
     { id: "pc", fetch: nativeFetch },
+    ...(proxy ? [{ id: "proxy", fetch: proxyFetch(proxy), ratePerMin: proxyRate, rotating: true, lanes: process.env.STEAM_PROXY_LANES === "all" ? undefined : SEARCH_LANES }] : []),
     ...relays.map((r) => ({ id: r.region, fetch: relayFetch(relayCfg, r.region), ratePerMin: relayRate, lanes: relayLanes(r.region) })),
   ];
+  if (proxy) say(`uscita proxy: ${proxyLabel(proxy)}, ${proxyRate} richieste al minuto`);
   if (wanted.length) say(`uscite: pc + ${relays.length} regioni su ${wanted.length} (${relays.map((r) => r.region).join(", ") || "la funzione steam-relay non risponde"})`);
 
   const gateway = createGateway({
@@ -211,6 +222,7 @@ async function main() {
             // il ritmo lo tiene la porta: qui nessuna pausa in più, e un tetto alle letture del minuto che cresce con le uscite
             gapMs: 0,
             maxReads: Math.min(24, 8 * gateway.exitsFor("read")),
+            everyMs: proxy ? 10_000 : undefined,
           });
         }
       } catch (error) {
