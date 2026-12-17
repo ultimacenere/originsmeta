@@ -18,6 +18,10 @@
       "schedule": "17 * * * *"
     },
     {
+      "path": "/api/cron/market-feed",
+      "schedule": "* * * * *"
+    },
+    {
       "path": "/api/cron/market-alerts",
       "schedule": "*/10 * * * *"
     }

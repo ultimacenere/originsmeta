@@ -13703,3 +13703,85 @@ create trigger market_depth_seen before update of sells on public.market_depth
   for each row execute function public.market_depth_seen();
 create trigger market_depth_since before update of sells on public.market_depth
   for each row execute function public.market_depth_since();
+
+-- ===== 17/12/2026: ANNUNCI DELLO SHOP =====
+-- =====================================================================================================
+-- 17/12/2026 — GLI ANNUNCI DI OMNIMETA SHOP NEL FEED (Pierluigi: una carta messa in vendita sullo Shop deve arrivare su Discord e
+--   Telegram come quelle di Steam). Lo Shop dà i suoi annunci uno per uno su GET /api/public/listings (repo omnimeta-shop) e, a ogni
+--   annuncio nuovo, una spinta senza dati a /api/market/shop-nudge; la rotta del feed li rilegge (anche ogni minuto, dal cron di
+--   Vercel) e salva quelli mai visti in market_new_listings con store = 'shop'. Poi il feed è quello di sempre.
+--   market_new_listings.store   'steam' (le righe di prima) o 'shop'; l'id di un annuncio dello Shop è un uuid
+--   market_new_listings.url     l'offerta sulla scheda della carta dello Shop (solo per lo Shop)
+--   market_shop_ingest          salva gli annunci mai visti; found_at = quando l'annuncio è diventato una notizia per lo Shop
+--   market_feed_take            come market_feed_claim, con store e url (il sito usa claim finché take non c'è)
+--   Il sito regge senza: «In vendita» legge lo Shop dall'endpoint pubblico, il feed manda solo Steam. Idempotente.
+-- =====================================================================================================
+
+alter table public.market_new_listings add column if not exists store text not null default 'steam';
+alter table public.market_new_listings add column if not exists url text;
+alter table public.market_new_listings drop constraint if exists market_new_listings_listing_id_check;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'market_new_listings_store_ok') then
+    alter table public.market_new_listings add constraint market_new_listings_store_ok check (
+      (store = 'steam' and listing_id ~ '^[0-9]{1,20}$' and url is null)
+      or (store = 'shop' and listing_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+          and url is not null and url ~ '^https://[a-z0-9.-]+(:[0-9]+)?/' and length(url) <= 600));
+  end if;
+end $$;
+
+-- p_rows = [[id, nome, grado, centesimi, valuta, indirizzo, secondi della notizia], …] (shopFeedRows in
+-- src/lib/market/sources/shopListings.ts). Gli euro diventano dollari con l'ultimo cambio BCE. Un annuncio già salvato non cambia:
+-- uno stesso annuncio non parte mai due volte. Più vecchi di 7 giorni no (il feed li cancella e non tornerebbero più).
+-- Restituisce quanti sono nuovi.
+create or replace function public.market_shop_ingest(p_key text, p_source text, p_rows jsonb)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_rate numeric;
+  v_n integer;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) > 2000 then raise exception 'bad_rows'; end if;
+  select f.usd_per_eur into v_rate from market_fx f order by f.day desc limit 1;
+  insert into market_new_listings (source, store, hash_name, listing_id, grade, cents, url, found_at)
+    select p_source, 'shop', o.hash, o.id, o.grade, o.cents, o.url, o.at from (
+      select distinct on (lower(e.v ->> 0)) lower(e.v ->> 0) as id, e.v ->> 1 as hash, e.v ->> 2 as grade,
+             case when e.v ->> 4 = 'USD' then (e.v ->> 3)::numeric when e.v ->> 4 = 'EUR' then round((e.v ->> 3)::numeric * v_rate) end::integer as cents,
+             e.v ->> 5 as url, least(now(), to_timestamp((e.v ->> 6)::bigint)) as at
+        from jsonb_array_elements(p_rows) as e(v)
+       where jsonb_typeof(e.v) = 'array' and jsonb_array_length(e.v) = 7 and e.v ->> 3 ~ '^[0-9]{1,9}$' and e.v ->> 6 ~ '^[0-9]{1,12}$'
+       order by lower(e.v ->> 0)) o
+     where o.id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' and length(o.hash) between 1 and 300
+       and o.grade ~ '^(S|10E|10|[1-9](\.5)?|-)$' and o.cents between 1 and 100000000
+       and o.url ~ '^https://[a-z0-9.-]+(:[0-9]+)?/' and length(o.url) <= 600
+       and o.at > now() - interval '7 days'
+    on conflict (source, listing_id) do nothing;
+  get diagnostics v_n = row_count;
+  return v_n;
+end $$;
+revoke all on function public.market_shop_ingest(text, text, jsonb) from public;
+grant execute on function public.market_shop_ingest(text, text, jsonb) to anon, authenticated;
+
+-- Come market_feed_claim (BOT DEGLI ANNUNCI), con il negozio e l'indirizzo dell'offerta. Le due funzioni spostano lo stesso segno.
+create or replace function public.market_feed_take(p_key text, p_platform text)
+returns table (feed bigint, target text, lang text, deals_only boolean, listing bigint, store text, hash_name text, grade text, cents integer, url text, found_at timestamptz)
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+declare v_top bigint;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  delete from market_new_listings n where n.found_at < now() - interval '7 days';
+  select coalesce(max(n.id), 0) into v_top from market_new_listings n;
+  return query
+    with f as (
+      select x.* from market_feeds x where x.platform = p_platform and x.active and x.last_id < v_top order by x.id limit 1000 for update skip locked
+    ), moved as (
+      update market_feeds x set last_id = v_top from f where x.id = f.id returning 1
+    )
+    select f.id, f.target, f.lang, f.deals_only, n.id, n.store, n.hash_name, n.grade, n.cents, n.url, n.found_at
+      from f join market_new_listings n on n.id > f.last_id and n.id <= v_top and n.found_at > now() - interval '20 minutes'
+       and (f.grades is null or n.grade = any (f.grades)) and (f.max_cents is null or n.cents <= f.max_cents)
+     order by f.id, n.id;
+end $$;
+revoke all on function public.market_feed_take(text, text) from public;
+grant execute on function public.market_feed_take(text, text) to anon, authenticated;
