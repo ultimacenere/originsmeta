@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { DEPTH_GAP_MS, DEPTH_REQUESTS_PER_RUN, GRADE_RE, GRADE_REQUESTS_PER_RUN, LISTINGS_PAGE, MARKET_SOURCES, gradeOf, listingsUrl, offerRows, parseListings } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { attachGrades, gradeName, gradeRows, ticketGrades } from "./grades.ts";
+import { attachGrades, gradeName, gradeRows, lowGradeOf, ticketGrades } from "./grades.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketGradeLabels } from "../marketGradeLabels.ts";
 import type { MarketEntry } from "./filters";
@@ -65,6 +65,15 @@ describe("pagine", () => {
     assert.deepEqual(ticketGrades(a).map((g) => g.grade), ["10E", "10", "1"]);
     for (const x of [sold, b, none]) assert.equal(x.grades, null);
     assert.deepEqual(ticketGrades(none), []);
+  });
+  test("grado della copia più bassa: quello che arriva al prezzo di adesso, niente se l'offerta è nuova", () => {
+    const g = [{ grade: "10", price: 180, listings: 1 }, { grade: "8.5", price: 32, listings: 1 }, { grade: "6", price: 32, listings: 1 }, { grade: "5", price: 20, listings: 1 }];
+    assert.equal(lowGradeOf(g, 32), "8.5");
+    assert.equal(lowGradeOf(g, 20), "5");
+    assert.equal(lowGradeOf(g, 15), null);
+    assert.equal(lowGradeOf(g, 100), null);
+    assert.equal(lowGradeOf(g, null), null);
+    assert.equal(lowGradeOf(undefined, 32), null);
   });
 });
 

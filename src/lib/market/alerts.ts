@@ -2,11 +2,15 @@
 import { formatMoney, type MarketCurrency, type MarketSourceId } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica alerts.test.ts)
 import { shopQuoteFor, type ShopQuote } from "./sources/types.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica alerts.test.ts)
+import { sameGrade, steamGrade } from "./filters.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica alerts.test.ts)
+import { lowGradeOf, type ItemGrades } from "./grades.ts";
 
 /**
  * Avvisi di prezzo del Mercato (09/12/2026, fase 3 del Mercato come app a sé; decisioni di Pierluigi del 09/12/2026:
  * accesso di OriginsMeta solo per creare gli avvisi, notifiche nel sito e Web Push adesso, email e push Android più
- * avanti). Regole pure, senza import a runtime oltre a market.ts e sources/types.ts (`node --test
+ * avanti). Regole pure, senza import a runtime oltre alle altre regole pure del Mercato (`node --test
  * src/lib/market/alerts.test.ts`): le usano il cron /api/cron/market-alerts (quando scatta un avviso), l'API
  * /api/market/alerts (che cosa si può salvare) e la pagina "I miei avvisi".
  *
@@ -240,8 +244,11 @@ export function patchNeedsRebase(patch: AlertPatch, current: Pick<MarketAlert, "
 
 /* ---------- prezzi ---------- */
 
-/** I prezzi di un pezzo: Steam in centesimi di dollaro, lo Shop nella sua valuta. */
-export type PiecePrices = { steamUsd: number | null; shop: { price: number; currency: MarketCurrency } | null };
+/**
+ * I prezzi di un pezzo: Steam in centesimi di dollaro, lo Shop nella sua valuta, grado per grado dal più conveniente.
+ * `steamGrade` = grado della copia più economica di Steam: "?" se non lo sappiamo, null per gli oggetti senza grado.
+ */
+export type PiecePrices = { steamUsd: number | null; steamGrade: string | null; shop: { currency: MarketCurrency; offers: { grade: string | null; price: number }[] } | null };
 export type AlertPrice = { price: number; source: PriceSource };
 
 /** Centesimi di una valuta in centesimi interi di un'altra (null senza cambio). `usdPerEur` = dollari per un euro. */
@@ -252,10 +259,15 @@ export function convertMoney(cents: number, from: MarketCurrency, to: MarketCurr
   return Math.round(from === "EUR" ? cents * usdPerEur : cents / usdPerEur);
 }
 
-/** Il prezzo di un pezzo su una fonte, nella valuta dell'avviso; con `any` il più basso (a pari prezzo Steam). */
+/**
+ * Il prezzo di un pezzo su una fonte, nella valuta dell'avviso; con `any` il più basso (a pari prezzo Steam) fra copie dello
+ * stesso grado (17/12/2026): la copia più economica di Steam e quella dello Shop con il suo grado. Una carta che su Steam non
+ * c'è non prende il prezzo dello Shop, se no l'avviso scatterebbe passando da una 8.5 a una 10 Enhanced.
+ */
 export function piecePrice(source: AlertSource, p: PiecePrices, currency: MarketCurrency, usdPerEur: number | null): AlertPrice | null {
   const steam = source !== "shop" && p.steamUsd !== null ? convertMoney(p.steamUsd, "USD", currency, usdPerEur) : null;
-  const shop = source !== "steam" && p.shop ? convertMoney(p.shop.price, p.shop.currency, currency, usdPerEur) : null;
+  const offer = source === "shop" ? p.shop?.offers[0] : source === "any" ? p.shop?.offers.find((o) => sameGrade(o.grade, p.steamGrade)) : undefined;
+  const shop = p.shop && offer && (source === "shop" || p.steamUsd !== null || p.steamGrade === null) ? convertMoney(offer.price, p.shop.currency, currency, usdPerEur) : null;
   if (steam === null && shop === null) return null;
   if (shop === null || (steam !== null && steam <= shop)) return { price: steam as number, source: "steam" };
   return { price: shop, source: "shop" };
@@ -278,12 +290,18 @@ export function buildPriceIndex(
   items: readonly { hash_name: string; slug: string; name: string; card: string | null; variant: string | null; price: number | null }[],
   quotes: readonly ShopQuote[],
   usdPerEur: number | null,
+  grades: readonly ItemGrades[] = [],
 ): PriceIndex {
+  const gradesOf = new Map(grades.map((g) => [g.hash, g.grades]));
   const byHash: PriceIndex["byHash"] = new Map();
   const byCard: PriceIndex["byCard"] = new Map();
   for (const it of items) {
     const q = quotes.length ? shopQuoteFor(quotes, { hash: it.hash_name, card: it.card, variant: it.variant }) : null;
-    const prices: PiecePrices = { steamUsd: it.price, shop: q ? { price: q.priceCents, currency: q.currency } : null };
+    const prices: PiecePrices = {
+      steamUsd: it.price,
+      steamGrade: steamGrade({ hash: it.hash_name, lowGrade: lowGradeOf(gradesOf.get(it.hash_name), it.price) }),
+      shop: q ? { currency: q.currency, offers: q.offers.map((o) => ({ grade: o.grade, price: o.priceCents })) } : null,
+    };
     byHash.set(it.hash_name, { ...prices, slug: it.slug, name: it.name, card: it.card });
     if (it.card) byCard.set(it.card, [...(byCard.get(it.card) ?? []), prices]);
   }

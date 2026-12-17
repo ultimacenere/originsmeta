@@ -10,13 +10,16 @@ import {
   CHANGE_PERIODS,
   activeFilterCount,
   applyFilters,
-  bestSource,
+  comparable,
   defaultOrder,
   effectiveSort,
   entryListings,
   entryPrice,
   flatGroups,
   groupEntries,
+  priceSource,
+  shopOffer,
+  steamGrade,
   type BoardFacets,
   type BoardFilters,
   type CardRarity,
@@ -55,9 +58,10 @@ import "./market.css";
  * nell'HTML (pagina ISR): tutto si fa nel browser, il browser non chiama né Steam né il database.
  *
  * Dal 09/12/2026 (fase 2) i pezzi in vendita sull'OmniMeta Shop portano anche il prezzo dello Shop (`shop`, letto dal
- * server con la pagina): con "Entrambi" il cartellino mostra Steam e Shop, il più basso evidenziato, e sotto il pezzo
+ * server con la pagina): con "Entrambi" il cartellino mostra Steam e Shop, ognuno con il grado della sua copia (17/12/2026) e
+ * il più basso evidenziato solo a parità di grado, e sotto il pezzo
  * c'è il link alla pagina della carta sullo Shop; "OmniMeta Shop" lascia solo i pezzi in vendita sullo Shop. In vendita,
- * limiti di prezzo e ordinamento per prezzo usano il più basso delle fonti scelte (`entryPrice` in filters.ts).
+ * limiti di prezzo e ordinamento per prezzo usano `entryPrice` (filters.ts).
  *
  * Dal 13/12/2026 i pezzi di Origins stanno in gruppi con il titoletto (carte premio, Prestige IV–I, capsule, dorsi, emote…:
  * `groupEntries`), finché l'ordinamento è quello di partenza; senza filtri ogni gruppo mostra le prime due o tre file e il
@@ -239,9 +243,11 @@ export function Showcase({
   const ticket = (it: MarketEntry, stack?: MarketEntry[]) => {
     const on = stack ? stack.filter(onSale) : onSale(it) ? [it] : [];
     const cheapest = on.length ? on.reduce((a, b) => ((entryPrice(a, used) ?? Infinity) <= (entryPrice(b, used) ?? Infinity) ? a : b)) : null;
-    const best = cheapest ? bestSource(cheapest, used) : null;
-    // con "Entrambi" e un pezzo in vendita su tutti e due: due righe, la più bassa evidenziata
-    const both = !stack && cheapest && withShop && used.includes("steam") && cheapest.price !== null && cheapest.shop ? cheapest : null;
+    const from = cheapest ? priceSource(cheapest, used) : null;
+    const offer = cheapest ? shopOffer(cheapest, used) : null;
+    // con "Entrambi" e un pezzo in vendita su tutti e due: due righe con il loro grado, la più bassa evidenziata a parità di grado
+    const both = !stack && cheapest && withSteam && cheapest.price !== null && cheapest.shop && offer ? { steam: cheapest.price, shop: offer, currency: cheapest.shop.currency } : null;
+    const best = cheapest && both && comparable(cheapest, used) ? from : null;
     const listings = cheapest ? entryListings(cheapest, used) : 0;
     // in una pila le etichette dei pezzi solo se sono poche (i due Dracula sì, le 11 versioni di una skin no: c'è il numero)
     const stackTags = stack ? [...new Set(stack.flatMap((s) => s.tags))] : [];
@@ -250,9 +256,10 @@ export function Showcase({
     const tags = (stack ? (stackTags.length <= 3 ? stackTags : []) : it.tags).map((x) => x.replace(BASE_SET, "")).filter((x) => !(groups && it.group && x === it.tier && (it.group.startsWith("prestige") || !CARD_GROUPS.includes(it.group))));
     const before = f.period === "24h" ? it.price24h : f.period === "7d" ? it.price7d : it.price30d;
     // il grado della copia che costa quel prezzo (14/12/2026)
-    const grade = cheapest && used.includes("steam") && (best === "steam" || both) ? cheapest.lowGrade : null;
-    // una pila nasconde i pezzi che contiene: se uno è anche sullo Shop lo dice il cartellino
-    const stackShop = stack && withShop && withSteam ? (stack.flatMap((s) => (s.shop ? [s.shop] : [])).sort((a, b) => (a.usd ?? Infinity) - (b.usd ?? Infinity))[0] ?? null) : null;
+    const grade = !cheapest || both ? null : from === "steam" ? steamGrade(cheapest) : offer?.grade;
+    // una pila nasconde i pezzi che contiene: se uno è anche sullo Shop lo dice il cartellino, con il prezzo solo se è il pezzo
+    // di cui si vede il prezzo (la Top 8 dello Shop accanto alla Top 32 di Steam sembrerebbe la stessa carta)
+    const stackShop = stack && withShop && withSteam && stack.some((s) => s.shop);
     return (
       <div className="mkt-ticket">
         <div className="mkt-name">{it.title}</div>
@@ -270,19 +277,27 @@ export function Showcase({
         {stackShop ? (
           <div className="mkt-tags">
             <span className="mkt-shop-mark">
-              {labels.app.source.shopShort} <ShopMoney cents={stackShop.price} currency={stackShop.currency} usdPerEur={usdPerEur} locale={locale} />
+              {labels.app.source.shopShort}
+              {cheapest?.shop && offer ? (
+                <>
+                  {" "}
+                  <GradeBadge grade={offer.grade} labels={gradeLabels} /> <ShopMoney cents={offer.price} currency={cheapest.shop.currency} usdPerEur={usdPerEur} locale={locale} />
+                </>
+              ) : null}
             </span>
           </div>
         ) : null}
         {cheapest ? (
           <>
-            {both && both.shop ? (
+            {both ? (
               <div className="mkt-quotes">
                 {(["steam", "shop"] as const).map((src) => (
-                  <div key={src} className={`mkt-quote ${best === src ? "is-best" : ""}`}>
-                    <span className="mkt-src">{src === "steam" ? labels.app.source.steam : labels.app.source.shopShort}</span>
+                  <div key={src} className={`mkt-quote ${best === src ? "is-best" : best === null ? "is-apart" : ""}`}>
+                    <span className="mkt-src">
+                      {src === "steam" ? labels.app.source.steam : labels.app.source.shopShort} <GradeBadge grade={src === "steam" ? steamGrade(cheapest) : both.shop.grade} labels={gradeLabels} />
+                    </span>
                     <span className="mkt-quote-price">
-                      {src === "steam" ? <MarketMoney cents={both.price} usdPerEur={usdPerEur} locale={locale} /> : <ShopMoney cents={both.shop!.price} currency={both.shop!.currency} usdPerEur={usdPerEur} locale={locale} />}
+                      {src === "steam" ? <MarketMoney cents={both.steam} usdPerEur={usdPerEur} locale={locale} /> : <ShopMoney cents={both.shop.price} currency={both.currency} usdPerEur={usdPerEur} locale={locale} />}
                     </span>
                     {best === src ? <span className="sr-only"> ({labels.app.source.lowest})</span> : null}
                   </div>
@@ -290,8 +305,8 @@ export function Showcase({
               </div>
             ) : (
               <div className="mkt-price">
-                {best === "shop" && cheapest.shop ? (
-                  <ShopMoney cents={cheapest.shop.price} currency={cheapest.shop.currency} usdPerEur={usdPerEur} locale={locale} />
+                {from === "shop" && cheapest.shop && offer ? (
+                  <ShopMoney cents={offer.price} currency={cheapest.shop.currency} usdPerEur={usdPerEur} locale={locale} />
                 ) : (
                   <>
                     <MarketMoney cents={cheapest.price} usdPerEur={usdPerEur} locale={locale} />
@@ -303,7 +318,7 @@ export function Showcase({
             <div className="mkt-sub">
               <span className="mkt-live">
                 <span className="mkt-dot" aria-hidden="true" />
-                {withShop && !both && best === "shop" ? `${labels.app.source.shopShort} · ` : null}
+                {withShop && !both && from === "shop" ? `${labels.app.source.shopShort} · ` : null}
                 {stack
                   ? fillMarket(l.stackOnSale, { on: fmt(on.length), n: fmt(stack.length) })
                   : // "In vendita · 33 offerte" va su due righe nelle carte piccole: il pallino verde dice già "in vendita"
@@ -352,6 +367,7 @@ export function Showcase({
   const cell = (u: Unit) => {
     const lead = u.items[0];
     const lit = u.items.some(onSale);
+    const leadShop = shopOffer(lead, used);
     if (u.stack) {
       return (
         <div key={u.key} className="mkt-cell">
@@ -376,8 +392,8 @@ export function Showcase({
           <Shelf items={[lead]} open wide={wide} />
           {ticket(lead)}
         </Link>
-        {withShop && lead.shop ? (
-          <a href={lead.shop.url} target="_blank" rel="noopener" className="mkt-shop-link">
+        {leadShop ? (
+          <a href={leadShop.url} target="_blank" rel="noopener" className="mkt-shop-link">
             {labels.app.source.shopLink} <span aria-hidden="true">↗</span>
           </a>
         ) : null}

@@ -25,7 +25,7 @@ import {
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { parseFilters, type MarketEntry } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { attachShopQuotes, parseShopPrices, resolveSources, shopPriceCount, shopQuoteFor, shopUsdCents, type ShopQuote } from "./sources/types.ts";
+import { attachShopQuotes, parseShopPrices, resolveSources, shopGrade, shopPriceCount, shopQuoteFor, shopUsdCents, type ShopQuote } from "./sources/types.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketAppLabels } from "../marketAppLabels.ts";
 
@@ -77,10 +77,11 @@ const ctx = (over: Partial<ApiContext> = {}): ApiContext => ({
 });
 
 const ENTRY_KEYS = ["best", "card", "group", "image", "kind", "hashName", "name", "rarity", "set", "shop", "slug", "steam", "tags", "tier", "title", "url", "variant"].sort();
-const STEAM_KEYS = ["change", "firstSeen", "lastPrice", "lastPriceAt", "lastSeen", "listingUrl", "grades", "listings", "price"].sort();
+const STEAM_KEYS = ["change", "firstSeen", "lastPrice", "lastPriceAt", "lastSeen", "listingUrl", "grade", "grades", "listings", "price"].sort();
 
 describe("GET /api/market/board", () => {
-  const entries = [entry(), entry({ slug: "mulan", hash: "Mulan Alpha Prestige | Prestige III_unique", title: "Mulan", card: "mulan", cardName: "Mulan", legendary: false, price: 1_000, price24h: null, lastSeen: "2026-12-08T00:00:00Z", haystack: "mulan" })];
+  // il grado della copia più bassa di Dracula è letto (10): si confronta con una 10 dello Shop
+  const entries = [entry({ lowGrade: "10" }), entry({ slug: "mulan", hash: "Mulan Alpha Prestige | Prestige III_unique", title: "Mulan", card: "mulan", cardName: "Mulan", legendary: false, price: 1_000, price24h: null, lastSeen: "2026-12-08T00:00:00Z", haystack: "mulan" })];
 
   test("forma fissa e versione", () => {
     const body = boardResponse(entries, parseFilters(new URLSearchParams("")), ctx(), { offset: 0, limit: 200 }, "en");
@@ -133,12 +134,22 @@ describe("GET /api/market/board", () => {
   });
 
   test("con un prezzo dello Shop (fase 2) il pezzo lo porta, convertito nella valuta", () => {
-    const quote: ShopQuote = { hashName: "Dracula Crimson Cup Tournament Card | Top 32_unique", card: "dracula", variant: null, name: "Dracula", priceCents: 6_000, currency: "EUR", listings: 2, inStock: true, url: "https://shop.example/dracula", at: "2026-12-09T10:00:00Z" };
+    const quote: ShopQuote = { hashName: "Dracula Crimson Cup Tournament Card | Top 32_unique", card: "dracula", variant: null, name: "Dracula", priceCents: 6_000, currency: "EUR", listings: 2, inStock: true, url: "https://shop.example/dracula", at: "2026-12-09T10:00:00Z", offers: [{ grade: "10", priceCents: 6_000, listings: 2, url: "https://shop.example/dracula?grade=10" }] };
     const withShop = attachShopQuotes(entries, [quote], 1.25);
     assert.equal(shopPriceCount(withShop), 1);
     const body = boardResponse(withShop, parseFilters(new URLSearchParams("")), ctx({ shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
     assert.deepEqual(body.source.used, ["steam", "shop"]);
-    assert.deepEqual(body.items[0].shop, { price: 7_500, listings: 2, inStock: true, url: "https://shop.example/dracula", at: "2026-12-09T10:00:00Z" });
+    assert.deepEqual(body.items[0].shop, {
+      price: 7_500,
+      grade: "10",
+      sameGrade: true,
+      listings: 2,
+      inStock: true,
+      url: "https://shop.example/dracula",
+      at: "2026-12-09T10:00:00Z",
+      offers: [{ grade: "10", price: 7_500, listings: 2, url: "https://shop.example/dracula?grade=10", steamPrice: 82_275 }],
+    });
+    assert.equal(body.items[0].steam.grade, "10");
     // 75 $ sullo Shop contro 822,75 $ su Steam
     assert.equal(body.items[0].best, "shop");
     assert.equal(body.items[1].shop, null);
@@ -150,11 +161,18 @@ describe("GET /api/market/board", () => {
     const steam = boardResponse(withShop, parseFilters(new URLSearchParams("source=steam")), ctx({ choice: "steam", shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
     assert.equal(steam.items[0].shop, null);
     assert.equal(steam.items[0].best, "steam");
+    // un grado diverso: i prezzi ci sono tutti e due, il migliore no
+    const other = boardResponse(attachShopQuotes([entry({ lowGrade: "8.5" })], [quote], 1.25), parseFilters(new URLSearchParams("")), ctx({ shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en").items[0];
+    assert.equal(other.best, null);
+    assert.equal(other.shop?.sameGrade, false);
+    assert.equal(other.shop?.grade, "10");
+    assert.equal(other.shop?.offers[0].steamPrice, null);
+    assert.equal(other.steam.grade, "8.5");
   });
 
   test("selettore delle fonti e ordinamento con due prezzi", () => {
     // Mulan solo su Steam (10 $), Dracula su Steam (822,75 $) e sullo Shop (60 € = 75 $)
-    const quote: ShopQuote = { hashName: entries[0].hash, card: null, variant: null, name: "x", priceCents: 6_000, currency: "EUR", listings: 1, inStock: true, url: "https://omnimeta.shop/card/x", at: "2026-12-09T10:00:00Z" };
+    const quote: ShopQuote = { hashName: entries[0].hash, card: null, variant: null, name: "x", priceCents: 6_000, currency: "EUR", listings: 1, inStock: true, url: "https://omnimeta.shop/card/x", at: "2026-12-09T10:00:00Z", offers: [{ grade: "10", priceCents: 6_000, listings: 1, url: "https://omnimeta.shop/card/x?grade=10" }] };
     const withShop = attachShopQuotes(entries, [quote], 1.25);
     const run = (q: string) => boardResponse(withShop, parseFilters(new URLSearchParams(q)), ctx({ choice: parseFilters(new URLSearchParams(q)).source, shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
     const shopOnly = run("source=shop");
@@ -162,7 +180,7 @@ describe("GET /api/market/board", () => {
     assert.deepEqual(shopOnly.items.map((i) => i.title), ["Dracula"]);
     // il migliore si sceglie fra tutti e due i prezzi anche con la sola fonte Shop: qui vince lo Shop, sotto Steam
     assert.equal(shopOnly.items[0].best, "shop");
-    const dear = boardResponse(attachShopQuotes(entries, [{ ...quote, priceCents: 900_000 }], 1.25), parseFilters(new URLSearchParams("source=shop")), ctx({ choice: "shop", shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
+    const dear = boardResponse(attachShopQuotes(entries, [{ ...quote, priceCents: 900_000, offers: [{ ...quote.offers[0], priceCents: 900_000 }] }], 1.25), parseFilters(new URLSearchParams("source=shop")), ctx({ choice: "shop", shopEnabled: true, shopPrices: 1 }), { offset: 0, limit: 10 }, "en");
     assert.equal(dear.items[0].best, "steam");
     assert.deepEqual(run("sort=price").items.map((i) => i.title), ["Dracula", "Mulan"]);
     assert.deepEqual(run("sort=price&source=steam").items.map((i) => i.title), ["Dracula", "Mulan"]);
@@ -201,7 +219,7 @@ describe("fonti dei prezzi", () => {
     assert.deepEqual(resolveSources("all", 3), { used: ["steam", "shop"], fallback: false });
   });
   test("shopQuoteFor: prima il nome di Steam, poi carta e variante", () => {
-    const base = { name: "x", priceCents: 1, currency: "USD" as const, listings: 1, inStock: true, url: "u", at: "a" };
+    const base = { name: "x", priceCents: 1, currency: "USD" as const, listings: 1, inStock: true, url: "u", at: "a", offers: [] };
     const byHash = { ...base, hashName: "H", card: "dracula", variant: null };
     const byCard = { ...base, hashName: null, card: "mulan", variant: "Prestige III" };
     assert.equal(shopQuoteFor([byCard, byHash], { hash: "H", card: "dracula", variant: null }), byHash);
@@ -232,8 +250,8 @@ describe("fonti dei prezzi", () => {
     };
     const quotes = parseShopPrices(fixture)!;
     assert.deepEqual(quotes, [
-      { hashName: "Dracula Crimson Cup Tournament Card | Top 32_unique", card: null, variant: null, name: "Dracula Crimson Cup Tournament Card | Top 32_unique", priceCents: 75_000, currency: "EUR", listings: 2, inStock: true, url: "https://omnimeta.shop/card/Dracula%20Crimson%20Cup", at: "2026-12-09T09:30:00.000Z" },
-      { hashName: "Mulan/Fa Mulan", card: null, variant: null, name: "Mulan/Fa Mulan", priceCents: 1_200, currency: "EUR", listings: 1, inStock: true, url: "https://omnimeta.shop/card/Mulan/Fa%20Mulan", at: "2026-12-09T10:00:00.000Z" },
+      { hashName: "Dracula Crimson Cup Tournament Card | Top 32_unique", card: null, variant: null, name: "Dracula Crimson Cup Tournament Card | Top 32_unique", priceCents: 75_000, currency: "EUR", listings: 2, inStock: true, url: "https://omnimeta.shop/card/Dracula%20Crimson%20Cup", at: "2026-12-09T09:30:00.000Z", offers: [{ grade: "?", priceCents: 75_000, listings: 2, url: "https://omnimeta.shop/card/Dracula%20Crimson%20Cup" }] },
+      { hashName: "Mulan/Fa Mulan", card: null, variant: null, name: "Mulan/Fa Mulan", priceCents: 1_200, currency: "EUR", listings: 1, inStock: true, url: "https://omnimeta.shop/card/Mulan/Fa%20Mulan", at: "2026-12-09T10:00:00.000Z", offers: [{ grade: null, priceCents: 1_200, listings: 1, url: "https://omnimeta.shop/card/Mulan/Fa%20Mulan" }] },
     ]);
     assert.deepEqual(parseShopPrices({ version: 1, items: [] }), []);
     assert.equal(parseShopPrices({ version: 2, items: [] }), null);
@@ -241,13 +259,35 @@ describe("fonti dei prezzi", () => {
     assert.equal(parseShopPrices("<html>"), null);
     assert.equal(parseShopPrices(null), null);
   });
+  test("parseShopPrices: annunci per grado nella notazione del sito, dal più conveniente", () => {
+    const url = "https://omnimeta.shop/card/Frog";
+    const hashName = "Frog Prince | Myths & Legends | #080 | Prestige I_unique";
+    const offers = [
+      { grade: "10 Enhanced", price: 4_000, listings: 1, url: `${url}?grade=10+Enhanced` },
+      { grade: "9.5", price: 300, listings: 2, url: `${url}?grade=9.5` },
+      { grade: null, price: 500, listings: 1, url },
+      { grade: "9", price: 12.5, listings: 1, url },
+      { grade: "8", price: 100, listings: 1, url: "javascript:alert(1)" },
+      null,
+    ];
+    const [q] = parseShopPrices({ version: 1, generatedAt: "2026-12-17T10:00:00Z", items: [{ hashName, price: 300, currency: "EUR", listings: 4, url, offers }] })!;
+    assert.deepEqual(q.offers.map((o) => [o.grade, o.priceCents, o.listings]), [["9.5", 300, 2], ["?", 500, 1], ["10E", 4_000, 1]]);
+    assert.equal(q.offers[2].url, `${url}?grade=10+Enhanced`);
+    assert.equal(q.priceCents, 300);
+    assert.deepEqual(["10 Enhanced", "10", "none", null, "boh", "-"].map((g) => shopGrade(g, hashName)), ["10E", "10", "-", "?", "?", "?"]);
+    assert.equal(shopGrade("none", "Summer 2026 Demo | Avatar"), null);
+    // la stessa carta con un altro livello è un altro pezzo: il prezzo non passa dall'una all'altra
+    const [one, two] = attachShopQuotes([entry({ hash: hashName }), entry({ hash: hashName.replace("Prestige I_", "Prestige II_") })], [q], 1.25);
+    assert.equal(one.shop?.offers.length, 3);
+    assert.equal(two.shop, null);
+  });
   test("cambio e collegamento ai pezzi per nome di Steam", () => {
     assert.equal(shopUsdCents({ priceCents: 1_000, currency: "EUR" }, 1.1), 1_100);
     assert.equal(shopUsdCents({ priceCents: 1_000, currency: "EUR" }, null), null);
     assert.equal(shopUsdCents({ priceCents: 1_000, currency: "USD" }, null), 1_000);
     const quotes = parseShopPrices({ version: 1, generatedAt: "2026-12-09T10:00:00Z", items: [{ hashName: "Dracula Crimson Cup Tournament Card | Top 32_unique", price: 60_000, currency: "EUR", listings: 3, url: "https://omnimeta.shop/card/d" }, { hashName: "Mai visto su Steam", price: 900, currency: "EUR", listings: 1, url: "https://omnimeta.shop/card/m" }] })!;
     const [d, m] = attachShopQuotes([entry(), entry({ slug: "mulan", hash: "Mulan", title: "Mulan" })], quotes, 1.25);
-    assert.deepEqual(d.shop, { price: 60_000, currency: "EUR", usd: 75_000, listings: 3, url: "https://omnimeta.shop/card/d", at: "2026-12-09T10:00:00.000Z" });
+    assert.deepEqual(d.shop, { price: 60_000, currency: "EUR", usd: 75_000, listings: 3, url: "https://omnimeta.shop/card/d", at: "2026-12-09T10:00:00.000Z", offers: [{ grade: "?", price: 60_000, usd: 75_000, listings: 3, url: "https://omnimeta.shop/card/d" }] });
     assert.equal(m.shop, null);
     assert.equal(attachShopQuotes([entry()], [], 1.25)[0].shop, null);
   });

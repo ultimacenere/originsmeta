@@ -448,6 +448,11 @@
 .mkt-quote.is-best {
   color: var(--color-mint);
 }
+/* Steam e Shop con un grado diverso (17/12/2026): due prezzi alla pari, nessuno è «il più basso» */
+.mkt-quote.is-apart {
+  color: var(--color-chalk);
+}
+.mkt-src .mkt-grade { margin: 0 0 0 0.25rem; }
 .mkt-quote.is-best .mkt-quote-price {
   font-size: 1.2rem;
 }
@@ -588,6 +593,8 @@ a.mkt-shop-mark:focus-visible {
   background: none;
 }
 .mkt-item .mkt-quote-price { font-size: 1.05rem; }
+.mkt-item .mkt-quote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.mkt-quote-twin { flex: 0 0 100%; font-size: 0.75rem; color: var(--color-pale-muted); }
 @media (min-width: 1280px) {
   .mkt-item { grid-template-columns: 15rem minmax(0, 1fr) 19rem; }
   .mkt-item-col:last-child { grid-column: auto; }
@@ -1073,6 +1080,14 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   color: var(--color-chalk-muted);
 }
 .mkt-tags .mkt-grade { margin-right: 0; }
+/* il grado dentro il segno «Shop»: pieno, scuro sull'oro, perché si legga prima del prezzo */
+.mkt-shop-mark .mkt-grade {
+  margin-right: 0;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-gold);
+  text-align: center;
+}
 .mkt-offer-end {
   flex: none;
   display: flex;

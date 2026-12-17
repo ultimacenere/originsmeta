@@ -1,5 +1,9 @@
 import type { MarketCurrency, MarketSourceId } from "../market";
 import type { EntryShop, MarketEntry, PriceSourceChoice, PriceSourceId } from "../filters";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
+import { isGraded } from "../filters.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
+import { GRADE_RE } from "../market.ts";
 
 /**
  * Fonti dei prezzi del Mercato (09/12/2026): Steam (il Mercato della Comunità, già raccolto dal cron) e lo Shop di
@@ -31,6 +35,8 @@ export type ShopQuote = {
   url: string;
   /** l'ultimo cambio tra gli annunci dello Shop (ISO) */
   at: string;
+  /** gli annunci per grado, dal più conveniente (17/12/2026); il grado nella notazione di `ShopOffer` */
+  offers: { grade: string | null; priceCents: number; listings: number; url: string }[];
 };
 
 /** L'adattatore dello Shop (sources/shop.ts). `loadQuotes` lancia un errore se lo Shop non risponde. */
@@ -71,7 +77,10 @@ export function attachShopQuotes<T extends MarketEntry>(entries: readonly T[], q
   const byHash = new Map(quotes.filter((q) => q.hashName !== null).map((q) => [q.hashName as string, q]));
   return entries.map((e) => {
     const q = byHash.get(e.hash) ?? shopQuoteFor(quotes, e);
-    const shop: EntryShop | null = q ? { price: q.priceCents, currency: q.currency, usd: shopUsdCents(q, usdPerEur), listings: q.listings, url: q.url, at: q.at } : null;
+    if (!q) return { ...e, shop: null };
+    const usd = (priceCents: number) => shopUsdCents({ priceCents, currency: q.currency }, usdPerEur);
+    const offers = q.offers.map((o) => ({ grade: o.grade, price: o.priceCents, usd: usd(o.priceCents), listings: o.listings, url: o.url }));
+    const shop: EntryShop = { price: q.priceCents, currency: q.currency, usd: usd(q.priceCents), listings: q.listings, url: q.url, at: q.at, offers };
     return { ...e, shop };
   });
 }
@@ -80,10 +89,26 @@ export function attachShopQuotes<T extends MarketEntry>(entries: readonly T[], q
 export const shopPriceCount = (entries: readonly Pick<MarketEntry, "shop">[]) => entries.filter((e) => e.shop).length;
 
 /**
+ * Il grado come lo scrive lo Shop ("10 Enhanced", "9.5", "none", null) nella notazione del sito: "10E", "9.5", "-" per una
+ * copia senza grado, "?" se non lo sappiamo, null per gli oggetti che un grado non ce l'hanno (dorsi, emote, avatar).
+ */
+export function shopGrade(raw: unknown, hashName: string): string | null {
+  if (!isGraded(hashName)) return null;
+  if (raw === "none") return "-";
+  const g = typeof raw === "string" ? raw.trim().replace(/ Enhanced$/i, "E") : "";
+  return g !== "-" && GRADE_RE.test(g) ? g : "?";
+}
+
+const validPrice = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v > 0 && v <= 100_000_000;
+const validUrl = (v: unknown): v is string => typeof v === "string" && /^https:\/\/[^\s"<>]+$/.test(v);
+const count = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : 1);
+
+/**
  * La risposta di `GET /api/public/prices` dello Shop (versione 1) come `ShopQuote`. Scarta le voci sporche: senza nome,
  * prezzo non intero o non positivo, valuta diversa da EUR/USD, indirizzo non https. null se la forma non è quella
  * attesa (lo Shop ha cambiato versione o ha risposto altro): il chiamante lo tratta come uno Shop che non risponde.
- * Se lo Shop desse due voci per lo stesso nome (due valute) resta la prima.
+ * Se lo Shop desse due voci per lo stesso nome (due valute) resta la prima. `offers` (17/12/2026) divide gli annunci per
+ * grado: senza, il grado di una carta è sconosciuto e il suo prezzo non si confronta con Steam.
  */
 export function parseShopPrices(json: unknown): ShopQuote[] | null {
   if (!json || typeof json !== "object") return null;
@@ -98,16 +123,20 @@ export function parseShopPrices(json: unknown): ShopQuote[] | null {
     const hashName = typeof r.hashName === "string" ? r.hashName.trim() : "";
     const price = r.price;
     const currency = typeof r.currency === "string" ? r.currency.toUpperCase() : "";
-    const listings = typeof r.listings === "number" && Number.isInteger(r.listings) && r.listings > 0 ? r.listings : 1;
-    const url = typeof r.url === "string" ? r.url : "";
+    const listings = count(r.listings);
+    const url = r.url;
     if (!hashName || seen.has(hashName)) continue;
-    if (typeof price !== "number" || !Number.isInteger(price) || price <= 0 || price > 100_000_000) continue;
+    if (!validPrice(price)) continue;
     if (currency !== "EUR" && currency !== "USD") continue;
-    if (!/^https:\/\/[^\s"<>]+$/.test(url)) continue;
+    if (!validUrl(url)) continue;
     const at = typeof r.updatedAt === "string" && Number.isFinite(Date.parse(r.updatedAt)) ? new Date(r.updatedAt).toISOString() : generated;
     if (!at) continue;
+    const offers = (Array.isArray(r.offers) ? (r.offers as (Record<string, unknown> | null)[]) : [])
+      .flatMap((o) => (o && validPrice(o.price) && validUrl(o.url) ? [{ grade: shopGrade(o.grade, hashName), priceCents: o.price, listings: count(o.listings), url: o.url }] : []))
+      .sort((a, b) => a.priceCents - b.priceCents);
+    if (!offers.length) offers.push({ grade: shopGrade(null, hashName), priceCents: price, listings, url });
     seen.add(hashName);
-    out.push({ hashName, card: null, variant: null, name: hashName, priceCents: price, currency, listings, inStock: true, url, at });
+    out.push({ hashName, card: null, variant: null, name: hashName, priceCents: offers[0].priceCents, currency, listings, inStock: true, url, at, offers });
   }
   return out;
 }

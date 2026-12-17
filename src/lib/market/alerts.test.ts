@@ -118,7 +118,7 @@ describe("quando scatta un avviso", () => {
 });
 
 describe("prezzi per fonte e valuta", () => {
-  const p = { steamUsd: 1250, shop: { price: 900, currency: "EUR" as const } };
+  const p = { steamUsd: 1250, steamGrade: "9", shop: { currency: "EUR" as const, offers: [{ grade: "9", price: 900 }] } };
   test("Steam in dollari, Shop in euro, cambio BCE (dollari per euro)", () => {
     assert.deepEqual(piecePrice("steam", p, "USD", 1.25), { price: 1250, source: "steam" });
     assert.deepEqual(piecePrice("steam", p, "EUR", 1.25), { price: 1000, source: "steam" });
@@ -128,14 +128,23 @@ describe("prezzi per fonte e valuta", () => {
   });
   test("any: il più basso, a pari prezzo Steam; una fonte sola se l'altra non c'è", () => {
     assert.deepEqual(piecePrice("any", p, "EUR", 1.25), { price: 900, source: "shop" });
-    assert.deepEqual(piecePrice("any", { steamUsd: 1125, shop: p.shop }, "USD", 1.25), { price: 1125, source: "steam" });
-    assert.deepEqual(piecePrice("any", { steamUsd: null, shop: p.shop }, "EUR", 1.25), { price: 900, source: "shop" });
-    assert.equal(piecePrice("shop", { steamUsd: 100, shop: null }, "USD", 1.25), null);
+    assert.deepEqual(piecePrice("any", { ...p, steamUsd: 1125 }, "USD", 1.25), { price: 1125, source: "steam" });
+    const avatar = { steamUsd: null, steamGrade: null, shop: { currency: "EUR" as const, offers: [{ grade: null, price: 900 }] } };
+    assert.deepEqual(piecePrice("any", avatar, "EUR", 1.25), { price: 900, source: "shop" });
+    assert.equal(piecePrice("shop", { steamUsd: 100, steamGrade: "9", shop: null }, "USD", 1.25), null);
+  });
+  test("any: mai un grado al posto di un altro (Frog Prince, 8.5 su Steam e 10E sullo Shop)", () => {
+    const frog = { steamUsd: 32, steamGrade: "8.5", shop: { currency: "EUR" as const, offers: [{ grade: "5", price: 10 }, { grade: "10E", price: 4_000 }] } };
+    assert.deepEqual(piecePrice("any", frog, "USD", 1.25), { price: 32, source: "steam" });
+    assert.deepEqual(piecePrice("shop", frog, "EUR", 1.25), { price: 10, source: "shop" });
+    // finite le copie su Steam, l'avviso aspetta invece di saltare a 40 €
+    assert.equal(piecePrice("any", { ...frog, steamUsd: null, steamGrade: "?" }, "USD", 1.25), null);
+    assert.deepEqual(piecePrice("any", { ...frog, steamGrade: "?", shop: { currency: "EUR", offers: [{ grade: "?", price: 10 }] } }, "USD", 1.25), { price: 32, source: "steam" });
   });
   test("avvisi sulla carta: il pezzo più economico", () => {
-    const pieces = [p, { steamUsd: 500, shop: null }, { steamUsd: null, shop: null }];
+    const pieces = [p, { steamUsd: 500, steamGrade: "?", shop: null }, { steamUsd: null, steamGrade: "?", shop: null }];
     assert.deepEqual(lowestPrice("steam", pieces, "USD", 1.25), { price: 500, source: "steam" });
-    assert.equal(lowestPrice("shop", [{ steamUsd: 1, shop: null }], "USD", 1.25), null);
+    assert.equal(lowestPrice("shop", [{ steamUsd: 1, steamGrade: "?", shop: null }], "USD", 1.25), null);
   });
   test("indice dal tabellone e dalle quote dello Shop", () => {
     const items = [
@@ -143,12 +152,20 @@ describe("prezzi per fonte e valuta", () => {
       { hash_name: "A Common", slug: "a-common", name: "A Common", card: "a", variant: "Common", price: 200 },
       { hash_name: "Pack", slug: "pack", name: "Pack", card: null, variant: null, price: null },
     ];
-    const quotes = [{ hashName: "A Unique", card: null, variant: null, name: "A Unique", priceCents: 600, currency: "EUR" as const, listings: 1, inStock: true, url: "https://omnimeta.shop/c/a", at: "2026-12-09T10:00:00Z" }];
+    const quotes = [{ hashName: "A Unique", card: null, variant: null, name: "A Unique", priceCents: 600, currency: "EUR" as const, listings: 1, inStock: true, url: "https://omnimeta.shop/c/a", at: "2026-12-09T10:00:00Z", offers: [{ grade: null, priceCents: 600, listings: 1, url: "https://omnimeta.shop/c/a" }] }];
     const index = buildPriceIndex(items, quotes, 1.25);
     assert.deepEqual(currentAlertPrice(alert({ hashName: "A Unique", source: "any", currency: "EUR" }), index), { price: 600, source: "shop" });
     assert.deepEqual(currentAlertPrice(alert({ hashName: "A Unique", scope: "card", card: "a", source: "steam" }), index), { price: 200, source: "steam" });
     assert.equal(currentAlertPrice(alert({ hashName: "Pack" }), index), null);
     assert.equal(currentAlertPrice(alert({ hashName: "Missing" }), index), null);
+    // una carta: il grado di Steam viene dai prezzi per grado
+    const card = [{ ...items[0], hash_name: "A_unique" }];
+    const shop9 = [{ ...quotes[0], hashName: "A_unique", offers: [{ ...quotes[0].offers[0], grade: "9" }] }];
+    const any = alert({ hashName: "A_unique", source: "any", currency: "EUR" });
+    const read = (grade: string) => [{ hash: "A_unique", grades: [{ grade, price: 1000, listings: 1 }], total: 1, read: 1, readAt: "2026-12-09T10:00:00Z" }];
+    assert.deepEqual(currentAlertPrice(any, buildPriceIndex(card, shop9, 1.25, read("9"))), { price: 600, source: "shop" });
+    assert.deepEqual(currentAlertPrice(any, buildPriceIndex(card, shop9, 1.25, read("8"))), { price: 800, source: "steam" });
+    assert.deepEqual(currentAlertPrice(any, buildPriceIndex(card, shop9, 1.25)), { price: 800, source: "steam" });
   });
 });
 

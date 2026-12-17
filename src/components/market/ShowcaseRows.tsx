@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { BASE_SET, bestSource, entryListings, type ChangePeriod, type MarketEntry, type PriceSourceId } from "@/lib/market/filters";
-import type { GradeLabels } from "@/lib/market/grades";
+import { BASE_SET, entryListings, priceSource, shopOffer, steamAtGrade, steamGrade, type ChangePeriod, type MarketEntry, type PriceSourceId } from "@/lib/market/filters";
+import { gradeName, type GradeLabels } from "@/lib/market/grades";
 import { iconUrl, tickOf } from "@/lib/market/market";
 import type { MarketAppLabels } from "@/lib/marketAppLabels";
 import { fillMarket, type MarketLabels } from "@/lib/marketLabels";
@@ -21,6 +21,9 @@ import { RowThumb } from "./view";
  *
  * Dal 16/12/2026 una carta in vendita anche sull'OmniMeta Shop ha il segno «Shop» con il prezzo di là e il link, pure quando
  * Steam costa meno (Pierluigi: prima non si vedeva niente); con la fonte Shop il prezzo è quello dello Shop e accanto c'è Steam.
+ *
+ * Dal 17/12/2026 il segno porta il grado della copia dello Shop (Pierluigi: una 8.5 a 3 € con accanto una 10 Enhanced a 40 €), e
+ * con la fonte Shop il prezzo di Steam accanto è quello dello stesso grado, o non c'è.
  */
 export function ShowcaseRows({
   items,
@@ -53,14 +56,17 @@ export function ShowcaseRows({
   return columnBlocks(items).map((block, b) => (
     <ul key={b} className="mkt-offers mkt-view is-table">
       {block.map((it) => {
-        const best = bestSource(it, used);
+        const from = priceSource(it, used);
+        const offer = shopOffer(it, used);
         const listings = entryListings(it, used);
         const before = period === "24h" ? it.price24h : period === "7d" ? it.price7d : it.price30d;
-        const shop = best === "shop" ? it.shop : null;
+        const shop = from === "shop" && it.shop && offer ? { ...offer, currency: it.shop.currency } : null;
+        const twin = !steam && offer ? steamAtGrade(it, offer.grade) : null;
+        const shopAria = offer ? [labels.app.source.shopLink, it.title, offer.grade ? gradeName(offer.grade, gradeLabels) : null].filter(Boolean).join(": ") : "";
         // la rarità di Steam ("Unique") è la stessa per ogni carta di Origins: serve solo alla controfigura
         const under = [...it.tags.map((t) => t.replace(BASE_SET, "")), it.group ? null : it.rarity, steam && it.sold7d ? fillMarket(soldLabel, { n: int(it.sold7d) }) : null].filter(Boolean).join(" · ");
         return (
-          <li key={it.slug} className={best ? "" : "is-off"}>
+          <li key={it.slug} className={from ? "" : "is-off"}>
             <RowThumb src={it.art ?? (it.icon ? iconUrl(it.icon, 200) : it.fallback)} />
             <span className="mkt-row">
               <span className="min-w-0 flex-1">
@@ -68,19 +74,19 @@ export function ShowcaseRows({
                   <Link href={`${base}/${it.slug}`} prefetch={false} className="mkt-name hover:underline">
                     {it.title}
                   </Link>
-                  {both && it.shop ? (
-                    <a href={it.shop.url} target="_blank" rel="noopener" className="mkt-shop-mark" title={labels.app.source.shopLink} aria-label={`${labels.app.source.shopLink}: ${it.title}`}>
-                      {labels.app.source.shopShort} <ShopMoney cents={it.shop.price} currency={it.shop.currency} usdPerEur={usdPerEur} locale={locale} />
+                  {both && it.shop && offer ? (
+                    <a href={offer.url} target="_blank" rel="noopener" className="mkt-shop-mark" title={labels.app.source.shopLink} aria-label={shopAria}>
+                      {labels.app.source.shopShort} <GradeBadge grade={offer.grade} labels={gradeLabels} /> <ShopMoney cents={offer.price} currency={it.shop.currency} usdPerEur={usdPerEur} locale={locale} />
                     </a>
                   ) : null}
                 </span>
                 <span className="block truncate text-xs text-pale-muted" title={under}>
                   {/* il grado della copia che costa quel prezzo */}
-                  {best === "steam" ? <GradeBadge grade={it.lowGrade} labels={gradeLabels} /> : null}
+                  <GradeBadge grade={from === "steam" ? steamGrade(it) : from === "shop" ? offer?.grade : null} labels={gradeLabels} />
                   {under}
                 </span>
               </span>
-              {best ? (
+              {from ? (
                 <span className="mkt-offer-end">
                   <span className="text-right text-xs text-pale-muted">
                     {steam && before !== null && it.price !== null ? (
@@ -88,15 +94,15 @@ export function ShowcaseRows({
                         <Change now={it.price} before={before} locale={locale} /> {labels.app.filters.periods[period]}
                       </span>
                     ) : null}
-                    {!steam && it.price !== null ? (
+                    {twin !== null ? (
                       <span className="block whitespace-nowrap">
-                        {labels.app.source.steam} <MarketMoney cents={it.price} usdPerEur={usdPerEur} locale={locale} />
+                        {labels.app.source.steam} <MarketMoney cents={twin} usdPerEur={usdPerEur} locale={locale} />
                       </span>
                     ) : null}
                     <span className="block whitespace-nowrap">{(listings === 1 ? labels.showcase.offersOne : fillMarket(labels.showcase.offers, { n: int(listings) })).split(" · ").pop()}</span>
                   </span>
                   {shop ? (
-                    <a href={shop.url} target="_blank" rel="noopener" className="mkt-offer-price" aria-label={`${labels.app.source.shopLink}: ${it.title}`}>
+                    <a href={shop.url} target="_blank" rel="noopener" className="mkt-offer-price" aria-label={shopAria}>
                       <ShopMoney cents={shop.price} currency={shop.currency} usdPerEur={usdPerEur} locale={locale} />
                       <PriceTick tick={null} labels={tick} />
                     </a>

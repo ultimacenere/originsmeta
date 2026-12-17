@@ -1,7 +1,7 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
 import { MARKET_SOURCES, fxFor, iconUrl, listingUrl, type MarketCurrency, type MarketKind, type MarketRange, type MarketSourceId, type PieceGroup, type PricePoint } from "./market.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
-import { CHANGE_PERIODS, applyFilters, bestSource, entryChange, filtersToQuery, type BoardFilters, type CardRarity, type ChangePeriod, type EntryShop, type MarketEntry, type PriceSourceChoice, type PriceSourceId } from "./filters.ts";
+import { CHANGE_PERIODS, applyFilters, bestSource, comparable, entryChange, filtersToQuery, steamAtGrade, steamGrade, type BoardFilters, type CardRarity, type ChangePeriod, type EntryShop, type MarketEntry, type PriceSourceChoice, type PriceSourceId } from "./filters.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica api.test.ts)
 import { PRICE_SOURCE_IDS, resolveSources } from "./sources/types.ts";
 
@@ -47,6 +47,8 @@ export type MarketApiEntry = {
     lastSeen: string;
     change: Record<ChangePeriod, number | null>;
     listingUrl: string;
+    /** grado della copia che costa `price` (17/12/2026), stessa notazione di `grades`; "?" = non ancora letto, null = niente grado o niente offerte */
+    grade: string | null;
     /** prezzo più basso di ogni grado (carte da collezione), dal più alto: "S", "10E" (Enhanced 10), "10", "9.5" … "1", "-" senza grado; null se non ne ha o non ancora letti */
     grades: { grade: string; price: number | null; listings: number }[] | null;
   };
@@ -54,9 +56,25 @@ export type MarketApiEntry = {
    * Prezzo dello Shop di OmniMeta (fase 2): il più basso tra gli annunci attivi dello Shop, nella valuta della risposta,
    * con il numero di annunci e la pagina della carta sullo Shop. null se il pezzo non è in vendita sullo Shop o se la
    * fonte "shop" non è in uso (`source=steam`, o Shop che non risponde).
+   *
+   * Dal 17/12/2026 `grade` è il grado di quella copia e `offers` gli annunci per grado, dal più conveniente, ognuno con il
+   * prezzo più basso di Steam dello stesso grado (`steamPrice`, null se non ne abbiamo viste). `sameGrade`: lo Shop ha una
+   * copia dello stesso grado della più economica di Steam; se è false i due prezzi non vanno confrontati.
    */
-  shop: { price: number | null; listings: number; inStock: boolean; url: string; at: string } | null;
-  /** la fonte più conveniente tra i prezzi della risposta, Steam compreso anche con `source=shop` (a pari prezzo Steam); null senza offerte */
+  shop: {
+    price: number | null;
+    grade: string | null;
+    sameGrade: boolean;
+    listings: number;
+    inStock: boolean;
+    url: string;
+    at: string;
+    offers: { grade: string | null; price: number | null; listings: number; url: string; steamPrice: number | null }[];
+  } | null;
+  /**
+   * la fonte più conveniente, Steam compreso anche con `source=shop` (a pari prezzo Steam); null senza offerte e, dal
+   * 17/12/2026, quando le copie di Steam e dello Shop hanno un grado diverso
+   */
   best: PriceSourceId | null;
 };
 
@@ -137,6 +155,7 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
   const source = MARKET_SOURCES[ctx.game];
   const used = apiSource(ctx).used;
   const q = used.includes("shop") ? (e.shop ?? null) : null;
+  const compared = used.includes("shop") ? PRICE_SOURCE_IDS : used;
   const change = Object.fromEntries(CHANGE_PERIODS.map((p: ChangePeriod) => [p, pct(entryChange(e, p))])) as Record<ChangePeriod, number | null>;
   return {
     slug: e.slug,
@@ -162,11 +181,23 @@ export function apiEntry(e: MarketEntry, ctx: ApiContext): MarketApiEntry {
       lastSeen: e.lastSeen,
       change,
       listingUrl: listingUrl(source, e.hash),
+      grade: e.price === null ? null : steamGrade(e),
       grades: e.grades ? e.grades.map((g) => ({ grade: g.grade, price: money(g.price), listings: g.listings })) : null,
     },
-    shop: q ? { price: shopMoney(q, ctx.currency, ctx.usdPerEur), listings: q.listings, inStock: true, url: q.url, at: q.at } : null,
+    shop: q
+      ? {
+          price: shopMoney(q, ctx.currency, ctx.usdPerEur),
+          grade: q.offers[0].grade,
+          sameGrade: comparable(e, compared),
+          listings: q.listings,
+          inStock: true,
+          url: q.url,
+          at: q.at,
+          offers: q.offers.map((o) => ({ grade: o.grade, price: shopMoney({ price: o.price, currency: q.currency }, ctx.currency, ctx.usdPerEur), listings: o.listings, url: o.url, steamPrice: money(steamAtGrade(e, o.grade)) })),
+        }
+      : null,
     // con `source=shop` la risposta porta anche il prezzo di Steam: il confronto è fra tutti e due (16/12/2026)
-    best: bestSource(e, used.includes("shop") ? PRICE_SOURCE_IDS : used),
+    best: bestSource(e, compared),
   };
 }
 

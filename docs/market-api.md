@@ -35,7 +35,10 @@ che il tracker non ha mai visto su Steam resta fuori (il tabellone è quello di 
 
 - `source=steam`: solo Steam; `shop` è sempre `null`.
 - `source=shop`: solo i pezzi in vendita sullo Shop; prezzi, `sale`, `min`/`max` e `sort=price` sul prezzo dello Shop.
-- `source=all` (partenza): tutti i pezzi; prezzo di un pezzo = **il più basso tra Steam e Shop**, ed è quello di
+- **Steam e Shop si confrontano solo a parità di grado** (17/12/2026): ogni copia di una carta ha il suo, e una 8.5 a 0,30 €
+  non è «più conveniente» di una 10 Enhanced a 40 €.
+- `source=all` (partenza): tutti i pezzi; prezzo di un pezzo = quello di Steam, o quello dello Shop se **costa meno a parità
+  di grado** con la copia più economica di Steam, o se su Steam non ci sono offerte; è quello di
   `sale`, `min`/`max` e `sort=price` (a pari valore il titolo). `sort=listings` somma le offerte delle due fonti;
   `sort=change` e `move` restano su Steam (lo Shop non ha storico).
 - Lo Shop vende in euro: il confronto con Steam usa l'ultimo cambio BCE (`usdPerEur`); in `currency=EUR` il prezzo
@@ -115,9 +118,17 @@ Risposta (`MarketApiBoard`):
         "lastSeen": "2026-12-09T10:00:00Z",
         "change": { "24h": 2.8, "7d": null, "30d": -8.6 },
         "listingUrl": "https://steamcommunity.com/market/listings/4429430/…",
+        "grade": "9.5",
         "grades": [{ "grade": "10E", "price": 120000, "listings": 1 }, { "grade": "9.5", "price": 78184, "listings": 1 }]
       },
-      "shop": { "price": 71270, "listings": 1, "inStock": true, "url": "https://omnimeta.shop/card/Dracula%20…", "at": "2026-12-09T09:30:00.000Z" },
+      "shop": {
+        "price": 71270, "grade": "9.5", "sameGrade": true, "listings": 2, "inStock": true,
+        "url": "https://omnimeta.shop/card/Dracula%20…", "at": "2026-12-09T09:30:00.000Z",
+        "offers": [
+          { "grade": "9.5", "price": 71270, "listings": 1, "url": "https://omnimeta.shop/card/Dracula%20…?grade=9.5", "steamPrice": 78184 },
+          { "grade": "10E", "price": 130000, "listings": 1, "url": "https://omnimeta.shop/card/Dracula%20…?grade=10+Enhanced", "steamPrice": 120000 }
+        ]
+      },
       "best": "shop"
     }
   ]
@@ -128,9 +139,14 @@ Risposta (`MarketApiBoard`):
 sullo Shop, ultimo cambio tra quegli annunci; `null` se il pezzo non è in vendita sullo Shop o la fonte non è in uso.
 `steam.grades` (13/12/2026): prezzo più basso e offerte di ogni grado in vendita, dal più alto (`S`, `10E` = Enhanced 10,
 `10`, `9.5` … `1`, `-` = copie senza grado); `null` se il pezzo non ha gradi o non li abbiamo ancora letti.
-`best`: la fonte più conveniente fra i prezzi della risposta (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte.
-Con `source=shop` il confronto comprende anche Steam (dal 16/12/2026; prima era sempre `shop`). I due prezzi sono i più
-bassi di ogni fonte per lo stesso nome di Steam: possono essere copie di grado diverso.
+`steam.grade` (17/12/2026): grado della copia che costa `steam.price`, `?` se non l'abbiamo ancora letto, `null` per gli
+oggetti senza grado (dorsi, emote, avatar) o senza offerte. `shop.grade`: grado della copia che costa `shop.price`, stessa
+notazione. `shop.offers`: gli annunci dello Shop per grado, dal più conveniente, ognuno con la sua pagina e `steamPrice`, il
+prezzo più basso di Steam **dello stesso grado** (`null` se non ne abbiamo viste): è il confronto da mostrare.
+`shop.sameGrade`: lo Shop ha una copia dello stesso grado della più economica di Steam. Se è `false`, mai mettere
+`shop.price` accanto a `steam.price` senza scrivere i due gradi.
+`best`: la fonte più conveniente (`steam`, `shop`; a pari prezzo `steam`), `null` senza offerte e, dal 17/12/2026, quando le
+copie hanno un grado diverso o sconosciuto. Con `source=shop` il confronto comprende anche Steam (dal 16/12/2026).
 
 `query` è la query string dei filtri applicati (solo quelli diversi dalla partenza): aggiunta a `/<lingua>/market?`
 apre lo stesso tabellone sul sito.
@@ -195,7 +211,8 @@ Rotte personali: ognuno vede e cambia solo i suoi avvisi (policy RLS del blocco 
 ## Come scatta un avviso
 
 Un avviso guarda un pezzo (`scope: "item"`) o il pezzo più economico della stessa carta (`scope: "card"`) su una fonte
-(`steam`, `shop` o `any` = la più bassa delle due). Alla creazione il prezzo di adesso diventa il **riferimento**
+(`steam`, `shop` o `any` = la più bassa delle due **a parità di grado**, dal 17/12/2026: una carta finita su Steam non prende il prezzo
+dello Shop). Alla creazione il prezzo di adesso diventa il **riferimento**
 (`baseline`; senza offerte resta `null` e il primo prezzo letto lo diventa, senza scatto). Il cron
 `/api/cron/market-alerts` (ogni 10 minuti) confronta il prezzo di adesso con il riferimento: se la differenza arriva
 alla soglia (`kind: "pct"` in percento, `kind: "abs"` in centesimi della valuta dell'avviso) nel verso scelto

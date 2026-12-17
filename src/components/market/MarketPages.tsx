@@ -310,7 +310,7 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
   const board = href(locale, basePath(source));
   const path = `${board}/${item.slug}`;
   const card = source === "origins" && item.card ? getCard(item.card) : undefined;
-  const [self, ...others] = attachShopQuotes(marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale), shopPrices.quotes, latestFx(data.fx));
+  const [self, ...others] = attachGrades(attachShopQuotes(marketEntries([item, ...data.siblings.map((s) => s.item)], source, locale), shopPrices.quotes, latestFx(data.fx)), allGrades);
   // il ritaglio nitido, se c'è; se no l'icona originale di Steam (200×200: le misure più grandi aggiungono solo margine)
   const image = self.art ? self.art : self.icon ? iconUrl(self.icon, demo ? 512 : 200) : self.fallback;
   const twins: StoryTwin[] = [
@@ -382,8 +382,8 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
                 </div>
                 {shopPrices.quotes.length ? (
                   <ItemPrices
-                    steam={{ price: item.price, listings: item.listings }}
-                    shop={self.shop ?? null}
+                    entry={self}
+                    gradeLabels={marketGradeLabels[locale]}
                     usdPerEur={latestFx(data.fx)}
                     locale={locale}
                     labels={{
@@ -393,6 +393,8 @@ export async function MarketItemPage({ locale, source, slug }: { locale: Locale;
                       lowest: app.source.lowest,
                       shopLink: app.source.shopLink,
                       shopNone: app.source.shopNone,
+                      steamSame: app.source.steamSame,
+                      steamNoSame: app.source.steamNoSame,
                       noOffers: l.board.noOffers,
                       offers: l.showcase.offers,
                       offersOne: l.showcase.offersOne,

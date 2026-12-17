@@ -1,5 +1,7 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica grades.test.ts)
 import { GRADE_RE, gradeRank } from "./market.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica grades.test.ts)
+import { priceSlack } from "./offers.ts";
 import type { MarketEntry } from "./filters";
 
 /**
@@ -29,12 +31,24 @@ export function gradeRows(rows: unknown): ItemGrades[] {
 /** C'è qualcosa da mostrare: almeno una copia con un grado (solo copie senza grado = il prezzo già in testa). */
 export const hasGrades = (g: readonly GradePrice[] | null | undefined): boolean => Boolean(g?.some((x) => x.grade !== "-"));
 
-/** I pezzi con i prezzi per grado; chi non è in vendita adesso non ne ha (i prezzi letti prima non valgono più). */
+/**
+ * Il grado della copia che costa `price`, il più basso di adesso, dai prezzi per grado: le copie che costavano meno sono già
+ * vendute, e se nessuna arriva a quel prezzo l'offerta è nuova e il suo grado non lo sappiamo (null). A pari prezzo il più alto.
+ */
+export function lowGradeOf(grades: readonly GradePrice[] | null | undefined, price: number | null): string | null {
+  if (price === null || !grades) return null;
+  const slack = priceSlack(price);
+  let low: GradePrice | null = null;
+  for (const g of grades) if (g.price >= price - slack && g.price <= price + slack && (!low || g.price < low.price)) low = g;
+  return low?.grade ?? null;
+}
+
+/** I pezzi con i prezzi per grado e il grado della copia più economica; chi non è in vendita adesso non ne ha (i prezzi letti prima non valgono più). */
 export function attachGrades<T extends MarketEntry>(entries: readonly T[], rows: readonly ItemGrades[]): T[] {
   const byHash = new Map(rows.map((r) => [r.hash, r.grades]));
   return entries.map((e) => {
     const grades = e.price === null ? undefined : byHash.get(e.hash);
-    return { ...e, grades: hasGrades(grades) ? grades : null };
+    return { ...e, grades: hasGrades(grades) ? grades : null, lowGrade: lowGradeOf(grades, e.price) };
   });
 }
 

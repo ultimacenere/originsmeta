@@ -1,4 +1,6 @@
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica filters.test.ts)
+import { priceSlack } from "./offers.ts";
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo carica filters.test.ts)
 import { CARD_GROUPS, PIECE_GROUPS, changePct, searchText, type MarketCurrency, type MarketKind, type PieceGroup } from "./market.ts";
 
 /**
@@ -34,7 +36,7 @@ export type SortOrder = "asc" | "desc";
 /**
  * Da dove vengono i prezzi (selettore "Steam / OmniMeta Shop / Entrambi"). Dal 09/12/2026 (fase 2) lo Shop dà i suoi
  * prezzi (src/lib/market/sources/shop.ts): "steam" = solo Steam, "shop" = solo i pezzi in vendita sullo Shop, "all" =
- * tutti, con il più basso dei due. Se lo Shop non risponde o non ha prezzi si vede Steam, con una nota.
+ * tutti, con il più basso dei due a parità di grado. Se lo Shop non risponde o non ha prezzi si vede Steam, con una nota.
  */
 export type PriceSourceChoice = "all" | "steam" | "shop";
 /** Le fonti usate davvero per una scelta (`resolveSources` in sources/types.ts): senza prezzi dello Shop, solo Steam. */
@@ -90,11 +92,16 @@ export const DEFAULT_FILTERS: Readonly<BoardFilters> = Object.freeze({
 });
 
 /**
- * Il prezzo dello Shop di OmniMeta di un pezzo (09/12/2026, fase 2): il più basso tra gli annunci attivi dello Shop con
- * lo stesso nome di Steam. `price` è nella valuta dello Shop (euro), `usd` lo stesso in centesimi di dollaro con
- * l'ultimo cambio BCE, per confrontarlo con Steam (null senza cambio).
+ * Gli annunci dello Shop di OmniMeta di un pezzo (09/12/2026, fase 2), con lo stesso nome di Steam: `price` è il più basso,
+ * nella valuta dello Shop (euro), `usd` lo stesso in centesimi di dollaro con l'ultimo cambio BCE (null senza cambio).
+ *
+ * `offers` (17/12/2026, Pierluigi: la Frog Prince 8.5 di Steam a 3 € con accanto la nostra 10 Enhanced a 40 €): gli stessi
+ * annunci divisi per grado, dal più conveniente, almeno uno. Il grado è scritto come su Steam ("10E", "9.5"…): null = oggetto
+ * che un grado non ce l'ha, "?" = non lo sappiamo. Un prezzo dello Shop si mostra sempre con il suo grado e si confronta con
+ * Steam solo a parità di grado (`sameGrade`).
  */
-export type EntryShop = { price: number; currency: MarketCurrency; usd: number | null; listings: number; url: string; at: string };
+export type ShopOffer = { grade: string | null; price: number; usd: number | null; listings: number; url: string };
+export type EntryShop = { price: number; currency: MarketCurrency; usd: number | null; listings: number; url: string; at: string; offers: ShopOffer[] };
 
 /** Un pezzo del tabellone con tutto quello che serve a vetrina, filtri e API. Prezzi in centesimi di dollaro. */
 export type MarketEntry = {
@@ -262,25 +269,63 @@ export function usdCentsTo(cents: number, currency: MarketCurrency, usdPerEur: n
 
 const STEAM_ONLY: readonly PriceSourceId[] = ["steam"];
 
+/** Le carte da collezione hanno un grado copia per copia, e il loro nome di Steam finisce così; dorsi, emote e avatar no. */
+export const isGraded = (hash: string): boolean => hash.endsWith("_unique");
+/** Due copie si confrontano solo se hanno lo stesso grado, e se lo sappiamo. */
+export const sameGrade = (a: string | null, b: string | null): boolean => a === b && a !== "?";
+
+type Priced = Pick<MarketEntry, "hash" | "price" | "shop" | "lowGrade">;
+
+/** Il grado della copia più economica di Steam: "?" se non l'abbiamo letto, null per gli oggetti senza grado. */
+export const steamGrade = (e: Pick<MarketEntry, "hash" | "lowGrade">): string | null => e.lowGrade ?? (isGraded(e.hash) ? "?" : null);
+
 /**
- * Il prezzo del pezzo per le fonti scelte, in centesimi di dollaro: il più basso tra Steam e Shop (09/12/2026, fase 2).
- * È quello di "in vendita", dei limiti di prezzo e dell'ordinamento per prezzo; null = nessuna offerta nelle fonti.
+ * L'annuncio dello Shop da mostrare: accanto a una copia di Steam quello dello stesso grado, se c'è; se no il più economico,
+ * che va sempre scritto con il suo grado.
  */
-export function entryPrice(e: Pick<MarketEntry, "price" | "shop">, sources: readonly PriceSourceId[] = STEAM_ONLY): number | null {
-  const steam = sources.includes("steam") ? e.price : null;
-  const shop = sources.includes("shop") ? (e.shop?.usd ?? null) : null;
-  if (steam === null) return shop;
-  return shop === null ? steam : Math.min(steam, shop);
+export function shopOffer(e: Priced, sources: readonly PriceSourceId[]): ShopOffer | null {
+  if (!sources.includes("shop") || !e.shop) return null;
+  const twin = sources.includes("steam") && e.price !== null ? e.shop.offers.find((o) => sameGrade(o.grade, steamGrade(e))) : undefined;
+  return twin ?? e.shop.offers[0] ?? null;
 }
 
-/** La fonte più conveniente del pezzo (a pari prezzo Steam), null senza offerte nelle fonti scelte. */
-export function bestSource(e: Pick<MarketEntry, "price" | "shop">, sources: readonly PriceSourceId[] = STEAM_ONLY): PriceSourceId | null {
-  const steam = sources.includes("steam") ? e.price : null;
-  const shop = sources.includes("shop") ? (e.shop?.usd ?? null) : null;
-  if (steam === null && shop === null) return null;
-  if (steam === null) return "shop";
-  if (shop === null) return "steam";
-  return shop < steam ? "shop" : "steam";
+/** Il pezzo è in vendita su Steam e sullo Shop con lo stesso grado: solo allora uno dei due è «il più basso». */
+export function comparable(e: Priced, sources: readonly PriceSourceId[]): boolean {
+  const offer = shopOffer(e, sources);
+  return sources.includes("steam") && e.price !== null && offer !== null && offer.usd !== null && sameGrade(offer.grade, steamGrade(e));
+}
+
+/** Il prezzo più basso di Steam per un grado preciso; null se non ne abbiamo lette. Un prezzo sotto il più basso di adesso è già venduto. */
+export function steamAtGrade(e: Pick<MarketEntry, "hash" | "price" | "lowGrade" | "grades">, grade: string | null): number | null {
+  if (e.price === null) return null;
+  if (sameGrade(grade, steamGrade(e))) return e.price;
+  const read = e.grades?.find((g) => sameGrade(g.grade, grade));
+  return read && read.price >= e.price - priceSlack(e.price) ? read.price : null;
+}
+
+/**
+ * Da dove viene il prezzo del pezzo per le fonti scelte: Steam quando ha offerte, lo Shop se costa meno a parità di grado o se
+ * su Steam non ce n'è. null = nessuna offerta.
+ */
+export function priceSource(e: Priced, sources: readonly PriceSourceId[] = STEAM_ONLY): PriceSourceId | null {
+  const shop = shopOffer(e, sources)?.usd ?? null;
+  if (!sources.includes("steam") || e.price === null) return shop === null ? null : "shop";
+  return shop !== null && comparable(e, sources) && shop < e.price ? "shop" : "steam";
+}
+
+/**
+ * Il prezzo del pezzo per le fonti scelte, in centesimi di dollaro (`priceSource`): quello di "in vendita", dei limiti di
+ * prezzo e dell'ordinamento per prezzo; null = nessuna offerta nelle fonti.
+ */
+export function entryPrice(e: Priced, sources: readonly PriceSourceId[] = STEAM_ONLY): number | null {
+  const from = priceSource(e, sources);
+  return from === null ? null : from === "steam" ? e.price : shopOffer(e, sources)!.usd;
+}
+
+/** La fonte più conveniente (a pari prezzo Steam): null senza offerte, e anche quando le due copie hanno un grado diverso. */
+export function bestSource(e: Priced, sources: readonly PriceSourceId[] = STEAM_ONLY): PriceSourceId | null {
+  const both = sources.includes("steam") && e.price !== null && (shopOffer(e, sources)?.usd ?? null) !== null;
+  return both && !comparable(e, sources) ? null : priceSource(e, sources);
 }
 
 /** Le offerte del pezzo nelle fonti scelte (Steam più Shop con "Entrambi"). */
@@ -317,7 +362,7 @@ export function matchesFilters(e: MarketEntry, f: BoardFilters, ctx: FilterConte
   const price = entryPrice(e, sources);
   if (f.sale && price === null) return false;
   if (f.min !== null || f.max !== null) {
-    // il limite di prezzo vale sul prezzo in vendita adesso (il più basso delle fonti): senza offerte il pezzo non c'è
+    // il limite di prezzo vale sul prezzo in vendita adesso (`entryPrice`): senza offerte il pezzo non c'è
     if (price === null) return false;
     const v = usdCentsTo(price, f.cur ?? ctx.currency, ctx.usdPerEur);
     if (v === null) return false;
@@ -336,7 +381,7 @@ export function matchesFilters(e: MarketEntry, f: BoardFilters, ctx: FilterConte
 /**
  * Ordina i pezzi. Senza valore (prezzo, variazione) sempre in fondo; a pari valore il titolo e poi il nome di Steam.
  * "sale": prima quelli in vendita, poi i visti più di recente. Non cambia `entries`. Con due fonti (09/12/2026, fase 2)
- * prezzo e "in vendita" sono quelli del più basso delle fonti scelte (`entryPrice`), le offerte la somma; la variazione
+ * prezzo e "in vendita" sono quelli di `entryPrice` (il più basso a parità di grado), le offerte la somma; la variazione
  * resta quella di Steam (lo Shop non ha storico).
  */
 export function sortEntries(

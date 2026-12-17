@@ -22,6 +22,7 @@ import {
   type AlertSource,
   type ApiAlert,
 } from "@/lib/market/alerts";
+import { steamGrade } from "@/lib/market/filters";
 import type { MarketAlertLabels } from "@/lib/marketAlertLabels";
 import "./market.css";
 
@@ -107,9 +108,10 @@ export function AlertsApp({ locale, labels: L, board, demo, self }: Props) {
       .then(async (res) => {
         if (gone) return;
         if (!res.ok) return setTargetError(L.form.notFound);
-        const body = (await res.json()) as { usdPerEur: number | null; item: { slug: string; title: string; tags: string[]; card: { slug: string } | null; steam: { price: number | null }; shop: { price: number | null } | null } };
+        const body = (await res.json()) as { usdPerEur: number | null; item: { slug: string; hashName: string; title: string; tags: string[]; card: { slug: string } | null; steam: { price: number | null; grade: string | null }; shop: { offers: { grade: string | null; price: number | null }[] } | null } };
         const it = body.item;
-        const prices: PiecePrices = { steamUsd: it.steam.price, shop: it.shop?.price != null ? { price: it.shop.price, currency: "USD" } : null };
+        const offers = (it.shop?.offers ?? []).flatMap((o) => (o.price === null ? [] : [{ grade: o.grade, price: o.price }]));
+        const prices: PiecePrices = { steamUsd: it.steam.price, steamGrade: steamGrade({ hash: it.hashName, lowGrade: it.steam.grade }), shop: offers.length ? { currency: "USD", offers } : null };
         setTarget({ slug: it.slug, game: newGame, name: [it.title, ...it.tags].join(" · "), card: it.card?.slug ?? null, prices, usdPerEur: body.usdPerEur });
       })
       .catch(() => !gone && setTargetError(L.errors.generic));

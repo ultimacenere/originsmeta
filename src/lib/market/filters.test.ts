@@ -10,6 +10,7 @@ import {
   activeFilterCount,
   applyFilters,
   bestSource,
+  comparable,
   boardFacets,
   defaultOrder,
   effectiveSort,
@@ -22,6 +23,10 @@ import {
   sortEntries,
   usdCentsTo,
   type BoardFilters,
+  priceSource,
+  shopOffer,
+  steamAtGrade,
+  steamGrade,
   type EntryShop,
   type MarketEntry,
   type PriceSourceId,
@@ -242,11 +247,15 @@ describe("ordinamenti", () => {
 });
 
 describe("due fonti dei prezzi: Steam e OmniMeta Shop (fase 2)", () => {
-  const shop = (usd: number, listings = 1): EntryShop => ({ price: Math.round(usd / 1.25), currency: "EUR", usd, listings, url: "https://omnimeta.shop/card/x", at: "2026-12-09T10:00:00Z" });
-  // Dracula costa meno sullo Shop (80 $ contro 100 $), Lightning Strike è in vendita solo sullo Shop
+  const url = "https://omnimeta.shop/card/x";
+  const offer = (grade: string | null, usd: number | null, listings = 1) => ({ grade, price: Math.round((usd ?? 1_000) / 1.25), usd, listings, url: `${url}?grade=${grade}` });
+  const shopOf = (...offers: ReturnType<typeof offer>[]): EntryShop => ({ price: offers[0].price, currency: "EUR", usd: offers[0].usd, listings: offers.reduce((n, o) => n + o.listings, 0), url, at: "2026-12-09T10:00:00Z", offers });
+  const shop = (usd: number, listings = 1) => shopOf(offer("10", usd, listings));
+  // copie dello stesso grado: Dracula costa meno sullo Shop (80 $ contro 100 $), Lightning Strike è in vendita solo sullo Shop
   const both: PriceSourceId[] = ["steam", "shop"];
   const shopOnly: PriceSourceId[] = ["shop"];
-  const list = [{ ...dracula, shop: shop(8_000) }, mulan, { ...strike, shop: shop(1_500) }, pack];
+  const dracula10 = { ...dracula, lowGrade: "10" };
+  const list = [{ ...dracula10, shop: shop(8_000) }, mulan, { ...strike, shop: shop(1_500) }, pack];
   test("prezzo = il più basso delle fonti scelte, fonte più conveniente, offerte sommate", () => {
     assert.equal(entryPrice(list[0], ["steam"]), 10_000);
     assert.equal(entryPrice(list[0], both), 8_000);
@@ -256,13 +265,68 @@ describe("due fonti dei prezzi: Steam e OmniMeta Shop (fase 2)", () => {
     assert.equal(entryPrice(dracula), 10_000);
     assert.equal(bestSource(list[0], both), "shop");
     assert.equal(bestSource(list[0], ["steam"]), "steam");
-    assert.equal(bestSource({ ...dracula, shop: shop(12_000) }, both), "steam");
+    assert.equal(bestSource({ ...dracula10, shop: shop(12_000) }, both), "steam");
     // a pari prezzo Steam; senza cambio il prezzo dello Shop non si confronta
-    assert.equal(bestSource({ ...dracula, shop: shop(10_000) }, both), "steam");
-    assert.equal(bestSource({ ...dracula, shop: { ...shop(8_000), usd: null } }, both), "steam");
+    assert.equal(bestSource({ ...dracula10, shop: shop(10_000) }, both), "steam");
+    assert.equal(bestSource({ ...dracula10, shop: shopOf(offer("10", null)) }, both), "steam");
     assert.equal(bestSource(strike, both), null);
     assert.equal(entryListings(list[0], both), 3);
     assert.equal(entryListings(list[0], shopOnly), 1);
+  });
+  // 17/12/2026: la copia più bassa di Steam è una 8.5 a 0,32 $, sullo Shop c'è solo una 10 Enhanced a 40 €
+  const frog = entry({
+    slug: "frog",
+    hash: "Frog Prince | Myths & Legends | #080 | Prestige I_unique",
+    title: "Frog Prince",
+    price: 32,
+    listings: 55,
+    lowGrade: "8.5",
+    grades: [{ grade: "10", price: 180, listings: 12 }, { grade: "8.5", price: 32, listings: 10 }],
+    shop: shopOf(offer("10E", 5_000)),
+  });
+  test("gradi diversi non si confrontano mai: Frog Prince, 8.5 su Steam e 10E sullo Shop", () => {
+    assert.equal(comparable(frog, both), false);
+    assert.equal(bestSource(frog, both), null);
+    assert.equal(priceSource(frog, both), "steam");
+    assert.equal(entryPrice(frog, both), 32);
+    assert.equal(shopOffer(frog, both)?.grade, "10E");
+    assert.equal(steamAtGrade(frog, "10E"), null);
+    // nemmeno quando lo Shop costa meno: una 5 a 0,20 $ non è «più conveniente» della 8.5
+    const cheap = { ...frog, shop: shopOf(offer("5", 20)) };
+    assert.equal(bestSource(cheap, both), null);
+    assert.equal(entryPrice(cheap, both), 32);
+    assert.deepEqual(slugs(applyFilters([cheap], f("max=0.25"), { ...ctx, sources: both })), []);
+    // con la sola fonte Shop il prezzo è quello dello Shop
+    assert.equal(entryPrice(frog, shopOnly), 5_000);
+  });
+  test("grado sconosciuto da una parte o dall'altra: niente confronto", () => {
+    assert.equal(steamGrade({ hash: frog.hash, lowGrade: null }), "?");
+    for (const e of [{ ...frog, lowGrade: "?", shop: shopOf(offer("?", 20)) }, { ...frog, lowGrade: null, shop: shopOf(offer("8.5", 20)) }, { ...frog, shop: shopOf(offer("?", 20)) }]) {
+      assert.equal(comparable(e, both), false);
+      assert.equal(priceSource(e, both), "steam");
+    }
+  });
+  test("accanto a Steam va l'annuncio dello stesso grado, se lo Shop ce l'ha; se no il più economico", () => {
+    const two = { ...frog, shop: shopOf(offer("5", 20), offer("8.5", 25), offer("10E", 5_000)) };
+    assert.equal(shopOffer(two, both)?.grade, "8.5");
+    assert.equal(bestSource(two, both), "shop");
+    assert.equal(entryPrice(two, both), 25);
+    assert.equal(shopOffer(two, shopOnly)?.grade, "5");
+    assert.equal(shopOffer({ ...two, price: null }, both)?.grade, "5");
+    assert.equal(shopOffer(two, ["steam"]), null);
+  });
+  test("prezzo di Steam per grado: quello di adesso, quello letto, mai uno già venduto", () => {
+    assert.equal(steamAtGrade(frog, "8.5"), 32);
+    assert.equal(steamAtGrade(frog, "10"), 180);
+    assert.equal(steamAtGrade(frog, "?"), null);
+    assert.equal(steamAtGrade({ ...frog, price: 300, lowGrade: "9" }, "10"), null);
+    assert.equal(steamAtGrade({ ...frog, price: null }, "10"), null);
+  });
+  test("gli oggetti senza grado (avatar, dorsi) si confrontano sempre", () => {
+    const avatar = { ...pack, hash: "Summer 2026 Demo | Avatar", price: 900, shop: shopOf(offer(null, 500)) };
+    assert.equal(steamGrade(avatar), null);
+    assert.equal(bestSource(avatar, both), "shop");
+    assert.equal(steamAtGrade(avatar, null), 900);
   });
   test("selettore: solo Steam, solo Shop (solo i pezzi in vendita sullo Shop), entrambi", () => {
     assert.equal(applyFilters(list, f("sale=1"), ctx).length, 3);

@@ -12,7 +12,7 @@ import { loadShopPrices } from "./sources";
 import { buildPriceIndex, type PriceIndex } from "./alerts";
 import { dealsOf, type Deal } from "./deals";
 import { liveOffers, type Offer } from "./offers";
-import { loadAverages, loadOfferReads } from "./salesQueries";
+import { loadAverages, loadGrades, loadOfferReads } from "./salesQueries";
 import { CARD_GROUPS, pieceGroupOf, type BoardItem, type MarketSourceId } from "./market";
 
 /**
@@ -114,10 +114,10 @@ type AlertItem = { hash: string; card: string | null; slug: string; name: (local
 
 /** I prezzi di adesso di una fonte (tabellone di Steam più quote dello Shop), per gli avvisi. null se il tabellone non si legge. */
 export async function loadPriceIndex(game: MarketSourceId): Promise<{ index: PriceIndex; items: Map<string, AlertItem> } | null> {
-  const [board, shop] = await Promise.all([loadMarketBoard(game), loadShopPrices(game)]);
+  const [board, shop, grades] = await Promise.all([loadMarketBoard(game), loadShopPrices(game), game === "origins" ? loadGrades() : []]);
   if (!board) return null;
   const usdPerEur = board.fx.length ? board.fx[board.fx.length - 1].usdPerEur : null;
-  const index = buildPriceIndex(board.items, shop.quotes, usdPerEur);
+  const index = buildPriceIndex(board.items, shop.quotes, usdPerEur, grades);
   const items = new Map(board.items.map((it) => [it.slug, { hash: it.hash_name, name: (locale: Locale) => pieceLabel(it, game, locale), card: it.card, slug: it.slug }]));
   return { index, items };
 }
