@@ -13371,3 +13371,254 @@ returns table (hash_name text, listings integer, quick boolean) language sql sta
 $$;
 revoke all on function public.market_offers_queue(text, integer) from public;
 grant execute on function public.market_offers_queue(text, integer) to anon, authenticated;
+
+-- ===== 17/12/2026: BOT DEGLI ANNUNCI =====
+-- =====================================================================================================
+-- 17/12/2026 — GLI ANNUNCI NUOVI SU DISCORD (Pierluigi e MagicOfHands: "c'è un modo per farlo direttamente con Steam?").
+--   Il giro normale legge ogni 10 minuti: per chi compra un grado 1 a pochi centesimi è tardi. La funzione market-watch di
+--   Supabase guarda il numero di offerte delle carte due volte al minuto (una richiesta per tutte) e legge subito, per intero, quelle
+--   cresciute. Nuovo = non c'era nell'ultima lettura intera di quella carta, fatta quando il suo numero è cambiato l'ultima volta.
+--   market_new_listings  un annuncio di una carta mai visto prima, una riga sola chiunque lo trovi (market-watch o il giro
+--                        normale, con il trigger su market_grades); sette giorni di storia
+--   market_watch         numero di offerte e prezzo dell'ultimo sguardo; known = le sue offerte le conosciamo tutte, dirty = da leggere
+--   market_watch_runs    un giro alla volta, e pausa quando Steam risponde 429
+--   market_feeds         dove mandare gli annunci (un canale o un messaggio diretto) con i filtri scelti da chi lo ha attivato
+--   Nessuna tabella è leggibile dal browser: tutto passa dalle funzioni con il segreto del cron (notify_key_ok).
+--   Ogni annuncio parte al massimo una volta per canale: market_feed_claim sposta il segno prima dell'invio. Idempotente.
+-- =====================================================================================================
+
+create table if not exists public.market_new_listings (
+  id bigint generated always as identity primary key,
+  source text not null,
+  hash_name text not null,
+  listing_id text not null check (listing_id ~ '^[0-9]{1,20}$'),
+  grade text not null check (grade ~ '^(S|10E|10|[1-9](\.5)?|-)$'),
+  cents integer not null check (cents between 1 and 100000000),
+  found_at timestamptz not null default now(),
+  unique (source, listing_id)
+);
+create index if not exists market_new_listings_found on public.market_new_listings (found_at);
+create table if not exists public.market_watch (
+  source text not null,
+  hash_name text not null,
+  listings integer not null,
+  cents integer,
+  seen_at timestamptz not null default now(),
+  known boolean not null default false,
+  dirty boolean not null default true,
+  primary key (source, hash_name)
+);
+create table if not exists public.market_watch_runs (
+  source text primary key,
+  started_at timestamptz not null default now(),
+  blocked_until timestamptz,
+  strikes integer not null default 0
+);
+create table if not exists public.market_feeds (
+  id bigint generated always as identity primary key,
+  platform text not null check (platform in ('discord', 'whatsapp', 'telegram')),
+  target text not null check (length(target) between 1 and 64),
+  place text check (length(place) <= 64),
+  lang text not null default 'en' check (lang ~ '^[a-z]{2}(-[a-z]{2})?$'),
+  grades text[],
+  max_cents integer check (max_cents between 1 and 100000000),
+  deals_only boolean not null default false,
+  active boolean not null default true,
+  failures integer not null default 0,
+  last_id bigint not null default 0,
+  created_by text check (length(created_by) <= 64),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (platform, target)
+);
+alter table public.market_new_listings enable row level security;
+alter table public.market_watch enable row level security;
+alter table public.market_watch_runs enable row level security;
+alter table public.market_feeds enable row level security;
+revoke all on public.market_new_listings, public.market_watch, public.market_watch_runs, public.market_feeds from anon, authenticated;
+
+-- Se un annuncio lo trova prima il giro normale finisce nello stesso elenco, ma solo per le carte che market-watch sta seguendo: le
+-- altre il giro le rilegge a distanza di ore e "mai visto" non vuol dire "appena messo". Un errore qui non ferma mai i prezzi.
+create or replace function public.market_grades_new_listings()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if jsonb_typeof(new.offers) = 'array'
+     and exists (select 1 from market_watch w where w.source = new.source and w.hash_name = new.hash_name and w.known and w.seen_at > now() - interval '20 minutes') then
+    insert into market_new_listings (source, hash_name, listing_id, grade, cents, found_at)
+      select new.source, new.hash_name, e.v ->> 0, e.v ->> 1, (e.v ->> 2)::integer, to_timestamp((e.v ->> 3)::bigint)
+        from jsonb_array_elements(new.offers) as e(v)
+       where (e.v ->> 3)::bigint > extract(epoch from now())::bigint - 900 and e.v ->> 1 <> '?'
+      on conflict (source, listing_id) do nothing;
+  end if;
+  return null;
+exception when others then
+  raise warning 'market_grades_new_listings: %', sqlerrm;
+  return null;
+end $$;
+revoke all on function public.market_grades_new_listings() from public, anon, authenticated;
+drop trigger if exists market_grades_new_listings on public.market_grades;
+create trigger market_grades_new_listings after update of offers on public.market_grades
+  for each row execute function public.market_grades_new_listings();
+
+-- Si può partire? false se nessun canale è attivo, se un altro giro è partito da meno di 45 secondi o se Steam ci ha fermati da poco.
+create or replace function public.market_watch_start(p_key text, p_source text)
+returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if not exists (select 1 from market_feeds where active) then return false; end if;
+  insert into market_watch_runs as r (source, started_at) values (p_source, now())
+    on conflict (source) do update set started_at = now()
+     where r.started_at < now() - interval '45 seconds' and (r.blocked_until is null or r.blocked_until <= now());
+  return found;
+end $$;
+revoke all on function public.market_watch_start(text, text) from public;
+grant execute on function public.market_watch_start(text, text) to anon, authenticated;
+
+-- Steam ha risposto 429: pausa di 5 minuti, poi 10, 20, 40, al massimo un'ora. Una lettura andata bene azzera il conto.
+create or replace function public.market_watch_blocked(p_key text, p_source text)
+returns timestamptz language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_until timestamptz;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  update market_watch_runs set strikes = least(strikes + 1, 10), blocked_until = now() + make_interval(mins => least(60, 5 * (2 ^ least(strikes, 5))::integer))
+   where source = p_source returning blocked_until into v_until;
+  return v_until;
+end $$;
+revoke all on function public.market_watch_blocked(text, text) from public;
+grant execute on function public.market_watch_blocked(text, text) to anon, authenticated;
+
+-- Uno sguardo a tutte le carte: p_rows = [[nome, offerte, centesimi|null], …]. Restituisce quelle da leggere: le carte seguite con
+-- un'offerta in più o un prezzo più basso di prima, e una alla volta quelle ancora da conoscere (warm: si leggono, non si
+-- annunciano). Dopo venti minuti senza sguardi non sappiamo più che cosa è nuovo e si ricomincia a conoscerle.
+create or replace function public.market_watch_diff(p_key text, p_source text, p_rows jsonb)
+returns table (hash_name text, warm boolean) language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) > 500 then raise exception 'bad_rows'; end if;
+  update market_watch_runs set strikes = 0, blocked_until = null where source = p_source and strikes > 0;
+  insert into market_watch as w (source, hash_name, listings, cents, seen_at)
+    select distinct on (e.v ->> 0) p_source, e.v ->> 0, (e.v ->> 1)::integer, (e.v ->> 2)::integer, now()
+      from jsonb_array_elements(p_rows) as e(v) where length(e.v ->> 0) between 1 and 300 order by e.v ->> 0
+    on conflict (source, hash_name) do update set
+      known = w.known and w.seen_at > now() - interval '20 minutes',
+      dirty = w.dirty or w.seen_at <= now() - interval '20 minutes' or excluded.listings > w.listings or coalesce(excluded.cents < w.cents, w.cents is null and excluded.cents is not null),
+      listings = excluded.listings, cents = excluded.cents, seen_at = now();
+  return query
+    (select w.hash_name, false from market_watch w where w.source = p_source and w.dirty and w.known and w.seen_at > now() - interval '1 minute' order by w.hash_name)
+    union all
+    (select w.hash_name, true from market_watch w where w.source = p_source and w.dirty and not w.known and w.seen_at > now() - interval '1 minute' order by w.listings, w.hash_name limit 1);
+end $$;
+revoke all on function public.market_watch_diff(text, text, jsonb) from public;
+grant execute on function public.market_watch_diff(text, text, jsonb) to anon, authenticated;
+
+-- Una pagina di offerte di una carta seguita, [[id, grado, centesimi], …]: salva quelle mai viste e dice quante sono. Il confronto è
+-- con market_grades.offers, che per una carta seguita è l'ultima lettura intera; a lettura finita market_ingest_offers la rinnova.
+create or replace function public.market_watch_page(p_key text, p_source text, p_hash text, p_currency text, p_offers jsonb)
+returns integer language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_rate numeric;
+  v_old jsonb;
+  v_n integer;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if p_offers is null or jsonb_typeof(p_offers) <> 'array' or jsonb_array_length(p_offers) > 200 or coalesce(p_currency, '') not in ('USD', 'EUR') then raise exception 'bad_offers'; end if;
+  if not exists (select 1 from market_watch w where w.source = p_source and w.hash_name = p_hash and w.known) then return 0; end if;
+  v_rate := case when p_currency = 'USD' then 1 else (select f.usd_per_eur from market_fx f order by f.day desc limit 1) end;
+  select g.offers into v_old from market_grades g where g.source = p_source and g.hash_name = p_hash;
+  if v_old is null or v_rate is null then return 0; end if;
+  insert into market_new_listings (source, hash_name, listing_id, grade, cents)
+    select p_source, p_hash, o.id, o.grade, o.cents from (
+      select distinct on (e.v ->> 0) e.v ->> 0 as id, e.v ->> 1 as grade, round((e.v ->> 2)::numeric * v_rate)::integer as cents
+        from jsonb_array_elements(p_offers) as e(v) order by e.v ->> 0) o
+     where o.id ~ '^[0-9]{1,20}$' and o.grade ~ '^(S|10E|10|[1-9](\.5)?|-)$' and o.cents between 1 and 100000000
+       and not exists (select 1 from jsonb_array_elements(v_old) as e(v) where e.v ->> 0 = o.id)
+     order by o.cents
+    on conflict (source, listing_id) do nothing;
+  get diagnostics v_n = row_count;
+  return v_n;
+end $$;
+revoke all on function public.market_watch_page(text, text, text, text, jsonb) from public;
+grant execute on function public.market_watch_page(text, text, text, text, jsonb) to anon, authenticated;
+
+-- Lettura intera salvata (dopo market_ingest_offers): da adesso i prossimi annunci di questa carta sono nuovi davvero.
+create or replace function public.market_watch_done(p_key text, p_source text, p_hash text)
+returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  update market_watch w set known = true, dirty = false
+   where w.source = p_source and w.hash_name = p_hash
+     and exists (select 1 from market_grades g where g.source = p_source and g.hash_name = p_hash and g.full_at > now() - interval '1 minute');
+  return found;
+end $$;
+revoke all on function public.market_watch_done(text, text, text) from public;
+grant execute on function public.market_watch_done(text, text, text) to anon, authenticated;
+
+-- Attiva o cambia un canale. Gli annunci partono da adesso, non dall'ultimo giorno. Al massimo 20 canali per chi li attiva.
+create or replace function public.market_feed_set(p_key text, p_platform text, p_target text, p_place text, p_lang text, p_grades text[], p_max integer, p_deals boolean, p_by text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare f public.market_feeds%rowtype;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  if exists (select 1 from unnest(p_grades) g where g is null or g !~ '^(S|10E|10|[1-9](\.5)?|-)$') then raise exception 'bad_grades'; end if;
+  if not exists (select 1 from market_feeds x where x.platform = p_platform and x.target = p_target)
+     and (select count(*) from market_feeds x where x.platform = p_platform and x.created_by = p_by) >= 20 then raise exception 'too_many'; end if;
+  insert into market_feeds as x (platform, target, place, lang, grades, max_cents, deals_only, created_by, last_id)
+    values (p_platform, p_target, p_place, p_lang, nullif(p_grades, '{}'), p_max, coalesce(p_deals, false), p_by, (select coalesce(max(n.id), 0) from market_new_listings n))
+    on conflict (platform, target) do update set place = excluded.place, lang = excluded.lang, grades = excluded.grades, max_cents = excluded.max_cents,
+      deals_only = excluded.deals_only, active = true, failures = 0, last_id = excluded.last_id, updated_at = now()
+    returning * into f;
+  return jsonb_build_object('lang', f.lang, 'grades', f.grades, 'max_cents', f.max_cents, 'deals_only', f.deals_only, 'active', f.active);
+end $$;
+revoke all on function public.market_feed_set(text, text, text, text, text, text[], integer, boolean, text) from public;
+grant execute on function public.market_feed_set(text, text, text, text, text, text[], integer, boolean, text) to anon, authenticated;
+
+-- Com'è impostato un canale (null se non c'è) e, con p_off, lo toglie dopo averlo letto.
+create or replace function public.market_feed_get(p_key text, p_platform text, p_target text, p_off boolean default false)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare f public.market_feeds%rowtype;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  select * into f from market_feeds x where x.platform = p_platform and x.target = p_target;
+  if not found then return null; end if;
+  if p_off then delete from market_feeds x where x.id = f.id; end if;
+  return jsonb_build_object('lang', f.lang, 'grades', f.grades, 'max_cents', f.max_cents, 'deals_only', f.deals_only, 'active', f.active);
+end $$;
+revoke all on function public.market_feed_get(text, text, text, boolean) from public;
+grant execute on function public.market_feed_get(text, text, text, boolean) to anon, authenticated;
+
+-- Gli annunci da mandare adesso, canale per canale. Il segno si sposta qui: due invii insieme non mandano due volte lo stesso.
+-- Oltre i 20 minuti un annuncio non è più una notizia e si salta.
+create or replace function public.market_feed_claim(p_key text, p_platform text)
+returns table (feed bigint, target text, lang text, deals_only boolean, listing bigint, hash_name text, grade text, cents integer, found_at timestamptz)
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+declare v_top bigint;
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  delete from market_new_listings n where n.found_at < now() - interval '7 days';
+  select coalesce(max(n.id), 0) into v_top from market_new_listings n;
+  return query
+    with f as (
+      select x.* from market_feeds x where x.platform = p_platform and x.active and x.last_id < v_top order by x.id limit 1000 for update skip locked
+    ), moved as (
+      update market_feeds x set last_id = v_top from f where x.id = f.id returning 1
+    )
+    select f.id, f.target, f.lang, f.deals_only, n.id, n.hash_name, n.grade, n.cents, n.found_at
+      from f join market_new_listings n on n.id > f.last_id and n.id <= v_top and n.found_at > now() - interval '20 minutes'
+       and (f.grades is null or n.grade = any (f.grades)) and (f.max_cents is null or n.cents <= f.max_cents)
+     order by f.id, n.id;
+end $$;
+revoke all on function public.market_feed_claim(text, text) from public;
+grant execute on function public.market_feed_claim(text, text) to anon, authenticated;
+
+-- Esito: p_ok arrivati, p_gone canali che non ci fanno più scrivere (cancellati, bot tolto). Dopo cinque di fila si spegne.
+create or replace function public.market_feed_result(p_key text, p_ok bigint[], p_gone bigint[])
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.notify_key_ok(p_key) then raise exception 'forbidden'; end if;
+  update market_feeds set failures = 0 where id = any (p_ok) and failures > 0;
+  update market_feeds set failures = failures + 1, active = failures + 1 < 5, updated_at = now() where id = any (p_gone);
+end $$;
+revoke all on function public.market_feed_result(text, bigint[], bigint[]) from public;
+grant execute on function public.market_feed_result(text, bigint[], bigint[]) to anon, authenticated;

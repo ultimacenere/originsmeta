@@ -1,0 +1,146 @@
+// @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import (lo caricano watch.test.ts e la funzione di Supabase)
+import { listingsUrl, offerRows, parseListings, parseSearchPage, STEAM_SEARCH_HEADERS, type ListingsPage, type MarketSource } from "./market.ts";
+
+/**
+ * Il lettore veloce degli annunci (17/12/2026): trova una carta appena messa in vendita in circa un minuto invece che al giro dei 10
+ * minuti, per i messaggi su Discord. La ricerca di Steam accetta `count` (fino a 100) e `strQuery`: "unique" dà tutte le carte da
+ * collezione (56) in una richiesta sola, con numero di offerte e prezzo più basso. Si guarda quella due volte al minuto (Steam la
+ * rinnova ogni 60 secondi circa, misurato il 17/12) e quando una carta cresce si leggono subito tutte le sue pagine, meno di tre in
+ * media. Steam non dice quando un'offerta è stata messa né le ordina per data: nuova = non c'era nell'ultima lettura intera di quella
+ * carta. Per questo all'avvio le carte si leggono una volta, una per sguardo, senza annunciare niente (`warm`).
+ */
+
+/** Uno sguardo ogni 30 secondi, per 55 secondi: il cron lo riavvia ogni minuto. 120 richieste l'ora più quelle delle carte cresciute. */
+export const WATCH_EVERY_MS = 30_000;
+export const WATCH_BUDGET_MS = 55_000;
+/** Pausa fra due letture di offerte. */
+export const WATCH_GAP_MS = 700;
+/** Letture di offerte al massimo in un minuto, tentativi compresi: Steam risponde "occupato" (eResult 10) circa metà delle volte. */
+export const WATCH_MAX_READS = 24;
+/** Occupato lo resta per un po' sulla stessa carta: intanto si leggono le altre, e dopo tre volte la riprende lo sguardo dopo. */
+export const WATCH_BUSY_MS = 5_000;
+export const WATCH_BUSY_TRIES = 3;
+/** Di queste, quante per le carte ancora da conoscere. */
+export const WATCH_WARM_READS = 10;
+
+/** Tutte le carte da collezione in una richiesta: il loro nome finisce con "_unique". */
+export function watchUrl(source: Pick<MarketSource, "appid">): string {
+  return `https://steamcommunity.com/market/actions?q=Search&qp=${encodeURIComponent(JSON.stringify([{ appid: source.appid, start: 0, sort: 1, direction: 1, count: 100, strQuery: "unique" }]))}`;
+}
+
+/** [nome, offerte, centesimi], come le vuole market_watch_diff; null se la risposta non è intera (vuota, o righe in meno del totale). */
+export function watchRows(json: unknown): [string, number, number | null][] | null {
+  const page = parseSearchPage(json);
+  if (!page || !page.items.length || page.seen < Math.min(page.total, 100)) return null;
+  return page.items.filter((i) => i.hash_name.endsWith("_unique")).map((i) => [i.hash_name, i.listings, i.price]);
+}
+
+export type WatchOptions = {
+  source: MarketSource;
+  fetch: (url: string, init?: RequestInit) => Promise<Response>;
+  /** Una funzione del database; lancia se non va. */
+  rpc: (name: string, args: Record<string, unknown>) => Promise<unknown>;
+  /** Manda i messaggi: si chiama appena c'è un annuncio nuovo. */
+  deliver: () => Promise<void>;
+  sleep: (ms: number) => Promise<void>;
+  now: () => number;
+  log: (line: string) => void;
+};
+export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; blocked: boolean };
+
+/** Un minuto di guardia. Al primo 429 si ferma e lo dice al database, che allunga la pausa a ogni nuovo blocco. */
+export async function watchMarket({ source, fetch, rpc, deliver, sleep, now, log }: WatchOptions): Promise<WatchResult> {
+  const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, blocked: false };
+  const start = now();
+  const end = start + WATCH_BUDGET_MS;
+  let warmLeft = WATCH_WARM_READS;
+
+  const ask = async (url: string): Promise<unknown> => {
+    try {
+      const res = await fetch(url, { headers: STEAM_SEARCH_HEADERS, signal: AbortSignal.timeout(10_000) });
+      if (res.status === 429) {
+        out.blocked = true;
+        return null;
+      }
+      return res.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  };
+
+  type Reading = { hash: string; warm: boolean; rows: Map<string, ListingsPage["rows"][number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; busy: number; next: number };
+
+  /** Una pagina di una carta; true se la carta è finita (o va rifatta da capo allo sguardo dopo: nel database resta `dirty`). */
+  const readPage = async (c: Reading): Promise<boolean> => {
+    out.reads += 1;
+    if (c.warm) warmLeft -= 1;
+    const page = parseListings(await ask(listingsUrl(source, c.hash, c.at)));
+    if (!page) {
+      c.busy += 1;
+      c.next = now() + WATCH_BUSY_MS;
+      return c.busy >= WATCH_BUSY_TRIES;
+    }
+    if (page.rows.length) {
+      if (c.currency && page.currency !== c.currency) return true;
+      c.currency = page.currency;
+    }
+    for (const r of page.rows) c.rows.set(r.id, r);
+    c.skipped += page.seen - page.rows.length;
+    c.at += page.seen;
+    if (!c.warm && page.rows.length) {
+      const found = Number(await rpc("market_watch_page", { p_source: source.id, p_hash: c.hash, p_currency: page.currency, p_offers: offerRows(page.rows) })) || 0;
+      out.found += found;
+      if (found) await deliver();
+    }
+    if (page.more && page.seen > 0) return false;
+    // una vendita mentre si leggono le pagine le fa scorrere e un'offerta resta fuori: non è una lettura intera, si rifà
+    if (c.rows.size + c.skipped < page.total) return true;
+    const item = { hash_name: c.hash, currency: c.currency ?? "USD", total: page.total, complete: true, offers: offerRows([...c.rows.values()]) };
+    await rpc("market_ingest_offers", { p_source: source.id, p_items: [item], p_usd_per_eur: null });
+    if ((await rpc("market_watch_done", { p_source: source.id, p_hash: c.hash })) === true && c.warm) out.learned += 1;
+    return true;
+  };
+
+  /** Le carte da leggere, fino allo sguardo dopo: su una occupata si torna fra qualche secondo, intanto le altre. */
+  const readCards = async (todo: { hash_name: string; warm: boolean }[], until: number): Promise<void> => {
+    const left: Reading[] = todo.map((c) => ({ hash: c.hash_name, warm: c.warm, rows: new Map(), currency: null, at: 0, skipped: 0, busy: 0, next: 0 }));
+    while (left.length && out.reads < WATCH_MAX_READS && !out.blocked) {
+      await sleep(WATCH_GAP_MS);
+      let i = left.findIndex((c) => c.next <= now());
+      if (i < 0) {
+        i = left.reduce((best, c, n) => (c.next < left[best].next ? n : best), 0);
+        if (left[i].next >= until) return;
+        await sleep(left[i].next - now());
+      }
+      if (now() >= until) return;
+      if ((left[i].warm && warmLeft <= 0) || (await readPage(left[i]))) left.splice(i, 1);
+    }
+  };
+
+  // quelli trovati dal giro normale nell'ultimo minuto
+  await deliver();
+  for (let look = 0; ; look++) {
+    const at = start + look * WATCH_EVERY_MS;
+    if (at >= end) break;
+    if (at > now()) await sleep(at - now());
+    const rows = watchRows(await ask(watchUrl(source)));
+    if (out.blocked) break;
+    out.looks += 1;
+    if (!rows) continue;
+    const todo = ((await rpc("market_watch_diff", { p_source: source.id, p_rows: rows })) ?? []) as { hash_name: string; warm: boolean }[];
+    out.grown += todo.filter((c) => !c.warm).length;
+    await readCards(todo, Math.min(end, at + WATCH_EVERY_MS));
+    if (out.blocked) break;
+  }
+  if (out.blocked) await rpc("market_watch_blocked", { p_source: source.id });
+  log(`${out.looks} sguardi, ${out.grown} carte cresciute, ${out.reads} letture, ${out.found} annunci nuovi, ${out.learned} carte conosciute${out.blocked ? ", fermato da Steam (429)" : ""}`);
+  return out;
+}
+
+/** Da Vercel alla funzione market-watch di Supabase, da Francoforte come il giro normale. */
+export function watchRunRequest(supabaseUrl: string, publishableKey: string, secret: string): { url: string; init: { method: "POST"; headers: Record<string, string> } } {
+  return {
+    url: `${supabaseUrl}/functions/v1/market-watch`,
+    init: { method: "POST", headers: { apikey: publishableKey, authorization: `Bearer ${publishableKey}`, "x-cron-key": secret, "x-region": "eu-central-1" } },
+  };
+}

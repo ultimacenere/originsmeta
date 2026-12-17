@@ -1,0 +1,110 @@
+// PROVA A SECCO del blocco "17/12/2026: BOT DEGLI ANNUNCI" sul database vero: applica SOLO quel blocco di supabase/schema.sql in
+// una transazione, attiva due canali di prova, simula un annuncio nuovo e alla fine fa SEMPRE rollback: sul database non resta nulla
+// e su Discord non parte niente. Pochi secondi; fino al rollback aspetta solo chi scrive public.market_grades.
+// Con --apply, e solo se tutti i controlli passano, dopo il rollback applica davvero quel blocco e basta.
+// Uso, dalla radice del repo: node scripts/market-bot-dry-run.mjs [--apply]
+import { existsSync, readFileSync } from "node:fs";
+import pg from "pg";
+import { schemaProblems } from "./schema-guard.mjs";
+
+const MARKER = "-- ===== 17/12/2026: BOT DEGLI ANNUNCI =====";
+const sql = readFileSync("supabase/schema.sql", "utf8");
+const problems = schemaProblems(sql);
+if (problems.length) {
+  console.error("schema.sql rifiutato da schema-guard:", problems);
+  process.exit(1);
+}
+const start = sql.indexOf(MARKER);
+if (start < 0) {
+  console.error(`Manca il blocco "${MARKER}" in supabase/schema.sql.`);
+  process.exit(1);
+}
+const nextBlock = sql.indexOf("\n-- ===== ", start + MARKER.length);
+const block = sql.slice(start, nextBlock < 0 ? undefined : nextBlock);
+
+const envFile = existsSync(".env.local") ? ".env.local" : "C:/Users/User/Desktop/originsmeta/.env.local";
+const env = Object.fromEntries(
+  readFileSync(envFile, "utf8")
+    .split(/\r?\n/)
+    .filter((l) => l && !l.startsWith("#") && l.includes("="))
+    .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]),
+);
+const key = env.CRON_SECRET ?? "";
+const db = new pg.Client({
+  host: env.SUPABASE_DB_HOST,
+  port: Number(env.SUPABASE_DB_PORT || 5432),
+  user: env.SUPABASE_DB_USER,
+  password: env.SUPABASE_DB_PASSWORD,
+  database: "postgres",
+  ssl: env.SUPABASE_DB_SSL === "off" ? false : { rejectUnauthorized: false },
+  connectionTimeoutMillis: 15000,
+});
+let failures = 0;
+const check = (name, ok, detail = "") => {
+  if (!ok) failures++;
+  console.log(`${ok ? "ok  " : "NO  "} ${name}${!ok && detail !== "" ? ` — ${JSON.stringify(detail)}` : ""}`);
+};
+const attempt = async (text, params = []) => {
+  await db.query("savepoint t");
+  try {
+    const r = await db.query(text, params);
+    await db.query("release savepoint t");
+    return { rows: r.rows, error: "" };
+  } catch (e) {
+    await db.query("rollback to savepoint t");
+    return { rows: [], error: e.message };
+  }
+};
+
+await db.connect();
+try {
+  await db.query("begin");
+  await db.query("set local lock_timeout = '10s'");
+  await db.query(block);
+  await db.query(block); // idempotente
+  check("blocco applicato due volte", true);
+  const set = (target, grades, max) => attempt("select public.market_feed_set($1, 'discord', $2, 'prova', 'it', $3, $4, false, 'prova') as r", [key, target, grades, max]);
+  check("il segreto del cron vale", (await set("100000000000000001", ["1"], null)).rows[0]?.r?.active === true);
+  check("con il segreto sbagliato niente", /forbidden/.test((await attempt("select public.market_feed_claim($1, 'discord')", ["x".repeat(40)])).error));
+  await set("100000000000000002", null, 50);
+  const card = (await db.query("select g.hash_name, g.offers, i.listings, i.price from public.market_grades g join public.market_items i using (source, hash_name) where g.source = 'origins' and g.read = g.total and jsonb_array_length(g.offers) between 1 and 20 order by g.full_at desc limit 1")).rows[0];
+  const diff = (n) => attempt("select * from public.market_watch_diff($1, 'origins', $2)", [key, JSON.stringify([[card.hash_name, n, card.price]])]);
+  check("una carta mai seguita si legge senza annunciare", (await diff(card.listings)).rows[0]?.warm === true);
+  const ingest = (offers) =>
+    attempt("select public.market_ingest_offers($1, 'origins', $2, null)", [key, JSON.stringify([{ hash_name: card.hash_name, currency: "USD", total: offers.length, complete: true, offers }])]);
+  const old = card.offers.map((o) => o.slice(0, 3));
+  const saved = await ingest(old);
+  check("lettura intera salvata", !saved.error, saved.error);
+  const done = await attempt("select public.market_watch_done($1, 'origins', $2) as r", [key, card.hash_name]);
+  check("da adesso la carta è seguita", done.rows[0]?.r === true, done.error);
+  check("cresciuta: da leggere subito", (await diff(card.listings + 1)).rows[0]?.warm === false);
+  const page = await attempt("select public.market_watch_page($1, 'origins', $2, 'USD', $3) as r", [key, card.hash_name, JSON.stringify([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90]])]);
+  check("due annunci nuovi, quelli di prima no", page.rows[0]?.r === 2, page);
+  const again = await ingest([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90], ["99999999999999997", "9", 45]]);
+  check("il trigger ne aggiunge uno solo", !again.error && Number((await db.query("select count(*) as n from public.market_new_listings")).rows[0].n) === 3, again.error);
+  const claimed = (await attempt("select target, cents from public.market_feed_claim($1, 'discord') order by target, cents", [key])).rows.map((r) => `${r.target.slice(-1)}:${r.cents}`);
+  check("ogni canale riceve i suoi", claimed.join(" ") === "1:40 1:90 2:40 2:45", claimed);
+  check("una volta sola", (await attempt("select * from public.market_feed_claim($1, 'discord')", [key])).rows.length === 0);
+  await db.query("set local role anon");
+  for (const t of ["market_feeds", "market_new_listings", "market_watch", "market_watch_runs"]) check(`${t} chiusa al browser`, /permission denied/.test((await attempt(`select * from public.${t} limit 1`)).error));
+} catch (e) {
+  failures++;
+  console.error("ERRORE:", e.message);
+} finally {
+  await db.query("rollback").catch(() => {});
+}
+if (process.argv.includes("--apply") && !failures) {
+  await db.query("begin");
+  await db.query("set local lock_timeout = '10s'");
+  await db.query(block);
+  // l'API di Supabase rilegge lo schema subito: senza, le funzioni nuove risponderebbero 404 per un po'
+  await db.query("notify pgrst, 'reload schema'");
+  await db.query("commit");
+  const t = await db.query("select to_regprocedure('public.market_feed_claim(text,text)') is not null as ok");
+  console.log(t.rows[0].ok ? "\nMIGRAZIONE FATTA: il bot può registrare i canali." : "\nMigrazione non riuscita.");
+  await db.end();
+  process.exit(t.rows[0].ok ? 0 : 1);
+}
+await db.end();
+console.log(failures ? `\n${failures} controlli falliti (rollback fatto, database invariato)` : "\nTutto a posto (rollback fatto, database invariato)");
+process.exit(failures ? 1 : 0);

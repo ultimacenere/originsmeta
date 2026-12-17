@@ -216,6 +216,8 @@ export type MarketAlertEventRow = { id: number; alert_id: number | null; notific
 export type PushSubscriptionRow = { id: number; kind: "web" | "fcm"; endpoint: string; user_agent: string | null; created_at: string; last_ok_at: string | null };
 /** Un avviso da controllare (market_alerts_due, solo il cron). */
 export type MarketAlertDueRow = Omit<MarketAlertRow, "active" | "baseline_at" | "created_at" | "updated_at">;
+/** Come è impostato un canale del bot degli annunci. */
+export type MarketFeedSettings = { lang: string; grades: string[] | null; max_cents: number | null; deals_only: boolean; active: boolean };
 /** Un avviso «sotto la media» da controllare (market_deals_due, solo il cron). */
 export type MarketDealDueRow = Omit<MarketAlertRow, "active" | "baseline_at" | "updated_at">;
 export type MarketPriceRow = { source: string; hash_name: string; open: number; low: number; high: number; close: number; listings: number; samples: number };
@@ -1337,6 +1339,11 @@ export type Database = {
       /** avvisi «sotto la media» (blocco OFFERTE SOTTO LA MEDIA, 16/12/2026): da controllare e scatto, solo il cron */
       market_deals_due: { Args: { p_key: string }; Returns: MarketDealDueRow[] };
       market_deal_fire: { Args: { p_key: string; p_alert: number; p_hash: string; p_price: number; p_average: number; p_grade: string | null }; Returns: { notification: number | null; event: number; user: string; lang: string } | null };
+      /** bot Discord degli annunci (blocco BOT DEGLI ANNUNCI, 17/12/2026), solo con il segreto del cron */
+      market_feed_set: { Args: { p_key: string; p_platform: string; p_target: string; p_place: string | null; p_lang: string; p_grades: string[] | null; p_max: number | null; p_deals: boolean; p_by: string }; Returns: MarketFeedSettings };
+      market_feed_get: { Args: { p_key: string; p_platform: string; p_target: string; p_off: boolean }; Returns: MarketFeedSettings | null };
+      market_feed_claim: { Args: { p_key: string; p_platform: string }; Returns: { feed: number; target: string; lang: string; deals_only: boolean; listing: number; hash_name: string; grade: string; cents: number; found_at: string }[] };
+      market_feed_result: { Args: { p_key: string; p_ok: number[]; p_gone: number[] }; Returns: undefined };
       /** primo riferimento di un avviso creato senza offerte; true se scritto */
       market_alert_rebase: { Args: { p_key: string; p_alert: number; p_price: number }; Returns: boolean };
       /** uno scatto: avviso nella busta, scatto e nuovo riferimento; null se non è scattato */
