@@ -12,10 +12,7 @@ const SUPABASE_KEY = "sb_publishable_PyOOtrhxoQ05U6F5KQa1Lg_1vTnfjxK";
 const FEED_URL = "https://originsmeta.com/api/cron/market-feed";
 
 const secret = process.env.CRON_SECRET?.trim() ?? "";
-if (secret.length < 32) {
-  console.error("manca CRON_SECRET");
-  process.exit(1);
-}
+if (secret.length < 32) throw new Error("manca CRON_SECRET");
 const dry = process.argv.includes("--dry-run");
 
 const rpc = async (name, args) => {
@@ -49,11 +46,8 @@ const deliver = async () => {
 };
 
 const go = await rpc("market_watch_start", { p_source: "origins" });
-if (go !== true) {
-  console.log("in pausa o già in corso");
-  process.exit(0);
-}
-await watchMarket({
+if (go !== true) console.log("in pausa o già in corso");
+else await watchMarket({
   source: MARKET_SOURCES.origins,
   fetch,
   rpc,
@@ -62,4 +56,7 @@ await watchMarket({
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   now: Date.now,
   log: (line) => console.log(line),
+  // piano: alle 09:19 del 17/12, con 700 ms fra una lettura e l'altra, Steam ha fermato anche il PC
+  gapMs: 4_000,
+  maxReads: 6,
 });

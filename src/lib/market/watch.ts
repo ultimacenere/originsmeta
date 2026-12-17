@@ -50,6 +50,9 @@ export type WatchOptions = {
   sleep: (ms: number) => Promise<void>;
   now: () => number;
   log: (line: string) => void;
+  /** Più piano di WATCH_GAP_MS e WATCH_MAX_READS (dal PC di casa, 17/12: Steam ferma l'indirizzo se si chiede troppo). */
+  gapMs?: number;
+  maxReads?: number;
 };
 export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; busy: number; paged: number; blocked: boolean };
 
@@ -57,7 +60,7 @@ export type WatchResult = { looks: number; grown: number; reads: number; found: 
 const steamRates: Rates = new Map();
 
 /** Un minuto di guardia. Al primo 429 si ferma e lo dice al database, che allunga la pausa a ogni nuovo blocco. */
-export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log }: WatchOptions): Promise<WatchResult> {
+export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log, gapMs = WATCH_GAP_MS, maxReads = WATCH_MAX_READS }: WatchOptions): Promise<WatchResult> {
   const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, busy: 0, paged: 0, blocked: false };
   const start = now();
   const end = start + WATCH_BUDGET_MS;
@@ -155,8 +158,8 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   /** Le carte da leggere, fino allo sguardo dopo: su una occupata si torna fra qualche secondo, intanto le altre. */
   const readCards = async (todo: { hash_name: string; warm: boolean }[], listings: ReadonlyMap<string, number>, until: number): Promise<void> => {
     const left: Reading[] = todo.map((c) => ({ hash: c.hash_name, warm: c.warm, listings: listings.get(c.hash_name) ?? 0, pages: false, copies: new Map(), rows: new Map(), currency: null, at: 0, skipped: 0, others: 0, busy: 0, next: 0 }));
-    while (left.length && out.reads < WATCH_MAX_READS && !out.blocked) {
-      await sleep(WATCH_GAP_MS);
+    while (left.length && out.reads < maxReads && !out.blocked) {
+      await sleep(gapMs);
       let i = left.findIndex((c) => c.next <= now());
       if (i < 0) {
         i = left.reduce((best, c, n) => (c.next < left[best].next ? n : best), 0);
@@ -186,7 +189,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
       if (first) out.grown += todo.filter((c) => !c.warm).length;
       const learned = out.learned;
       await readCards(first ? todo : todo.filter((c) => c.warm), listings, until);
-      if (out.blocked || out.learned === learned || warmLeft <= 0 || out.reads >= WATCH_MAX_READS || now() >= until) break;
+      if (out.blocked || out.learned === learned || warmLeft <= 0 || out.reads >= maxReads || now() >= until) break;
     }
     if (out.blocked) break;
   }
