@@ -67,6 +67,9 @@ try {
   check("il segreto del cron vale", (await set("100000000000000001", ["1"], null)).rows[0]?.r?.active === true);
   check("con il segreto sbagliato niente", /forbidden/.test((await attempt("select public.market_feed_claim($1, 'discord')", ["x".repeat(40)])).error));
   await set("100000000000000002", null, 50);
+  // a bot acceso ci sono già carte seguite e annunci: qui si parte da zero, e il rollback li rimette
+  await db.query("delete from public.market_new_listings");
+  await db.query("delete from public.market_watch");
   const card = (await db.query("select g.hash_name, g.offers, i.listings, i.price from public.market_grades g join public.market_items i using (source, hash_name) where g.source = 'origins' and g.read = g.total and jsonb_array_length(g.offers) between 1 and 20 order by g.full_at desc limit 1")).rows[0];
   const diff = (n) => attempt("select * from public.market_watch_diff($1, 'origins', $2)", [key, JSON.stringify([[card.hash_name, n, card.price]])]);
   check("una carta mai seguita si legge senza annunciare", (await diff(card.listings)).rows[0]?.warm === true);
@@ -82,7 +85,7 @@ try {
   check("due annunci nuovi, quelli di prima no", page.rows[0]?.r === 2, page);
   const again = await ingest([...old, ["99999999999999999", "1", 40], ["99999999999999998", "1", 90], ["99999999999999997", "9", 45]]);
   check("il trigger ne aggiunge uno solo", !again.error && Number((await db.query("select count(*) as n from public.market_new_listings")).rows[0].n) === 3, again.error);
-  const claimed = (await attempt("select target, cents from public.market_feed_claim($1, 'discord') order by target, cents", [key])).rows.map((r) => `${r.target.slice(-1)}:${r.cents}`);
+  const claimed = (await attempt("select target, cents from public.market_feed_claim($1, 'discord') where target like '10000000000000000_' order by target, cents", [key])).rows.map((r) => `${r.target.slice(-1)}:${r.cents}`);
   check("ogni canale riceve i suoi", claimed.join(" ") === "1:40 1:90 2:40 2:45", claimed);
   check("una volta sola", (await attempt("select * from public.market_feed_claim($1, 'discord')", [key])).rows.length === 0);
   await db.query("set local role anon");

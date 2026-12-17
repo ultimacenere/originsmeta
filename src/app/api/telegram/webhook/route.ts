@@ -28,8 +28,10 @@ export async function POST(request: Request) {
 
   const target = telegramTarget(ask.chat, ask.thread);
   const place = telegramPlace(target);
+  /** Il tasto ha già avuto la sua risposta: ne accetta una sola, e deve arrivare in pochi secondi. */
+  let pressed = false;
   const answer = async (text: string, alert = false) => {
-    if (ask.callback) return telegramCall(token, "answerCallbackQuery", { callback_query_id: ask.callback.id, ...(alert ? { text, show_alert: true } : {}) });
+    if (ask.callback && !pressed) return telegramCall(token, "answerCallbackQuery", { callback_query_id: ask.callback.id, ...(alert ? { text, show_alert: true } : {}) });
     return telegramCall(token, "sendMessage", { ...place, text: telegramText(text), parse_mode: "HTML" });
   };
 
@@ -40,6 +42,12 @@ export async function POST(request: Request) {
       if (ask.direct) await answer(l.tgAdmins, true);
       return done();
     }
+  }
+
+  // subito, prima del database: se no il tasto resta a girare e Telegram lo dà per scaduto
+  if (ask.callback) {
+    await answer("");
+    pressed = true;
   }
 
   const secret = process.env.CRON_SECRET?.trim() ?? "";
@@ -60,7 +68,6 @@ export async function POST(request: Request) {
 
   if (ask.kind === "stop") {
     if (ask.callback) {
-      await answer("");
       await telegramCall(token, "editMessageText", { chat_id: place.chat_id, message_id: ask.callback.message, text: telegramText(`${now ? l.off : l.none} /start`), parse_mode: "HTML" });
     } else await answer(now ? l.off : l.none);
     return done();
@@ -96,7 +103,6 @@ export async function POST(request: Request) {
   l = marketFeedLabels[next.lang];
   const message = settingsMessage(next.active ? (ask.kind === "status" ? l.status : l.on) : l.paused, next, l, ask.isPrivate ? `https://t.me/${name}?startgroup=1` : null);
   if (ask.callback) {
-    await answer("");
     await telegramCall(token, "editMessageText", { chat_id: place.chat_id, message_id: ask.callback.message, ...message });
     return done();
   }

@@ -13442,12 +13442,14 @@ revoke all on public.market_new_listings, public.market_watch, public.market_wat
 create or replace function public.market_grades_new_listings()
 returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  if jsonb_typeof(new.offers) = 'array'
+  if jsonb_typeof(new.offers) = 'array' and jsonb_typeof(old.offers) = 'array'
      and exists (select 1 from market_watch w where w.source = new.source and w.hash_name = new.hash_name and w.known and w.seen_at > now() - interval '20 minutes') then
     insert into market_new_listings (source, hash_name, listing_id, grade, cents, found_at)
       select new.source, new.hash_name, e.v ->> 0, e.v ->> 1, (e.v ->> 2)::integer, to_timestamp((e.v ->> 3)::bigint)
         from jsonb_array_elements(new.offers) as e(v)
        where (e.v ->> 3)::bigint > extract(epoch from now())::bigint - 900 and e.v ->> 1 <> '?'
+         -- quelle della lettura che ci ha fatto conoscere la carta hanno un'ora recente, ma erano già lì (17/12/2026)
+         and not exists (select 1 from jsonb_array_elements(old.offers) as p(v) where p.v ->> 0 = e.v ->> 0)
       on conflict (source, listing_id) do nothing;
   end if;
   return null;
