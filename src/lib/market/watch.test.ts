@@ -31,6 +31,7 @@ function world(opts: { status: (n: number) => number }) {
           rpcs.push(name);
           return [];
         },
+        known: async () => null,
         deliver: async () => void delivered++,
         sleep: async (ms: number) => void (clock += ms),
         now: () => clock,
@@ -65,41 +66,78 @@ describe("lettore veloce degli annunci", () => {
     assert.equal(w.stats().delivered, 1);
   });
 
-  test("una carta cresciuta: si leggono tutte le pagine, l'annuncio parte subito e la lettura intera si salva", async () => {
-    const HASH = "Aladdin | Prestige I_unique";
-    const offers = Array.from({ length: 25 }, (_, i) => ({ listingid: String(1000 + i), eCurrency: 1, unPrice: 100 + i, unFee: 15, description: { descriptions: [{ value: `<span title="grade">grade: Grade ${i === 22 ? "1" : "9"}</span>` }] } }));
+  /** Una carta con 25 offerte da 1,15 $ in su; la 23ª è di grado 1 e in euro. `known`: quante ne conosciamo già, in dollari. */
+  const HASH = "Aladdin | Prestige I_unique";
+  const copy = (i: number, currency: number, amount: number) => ({ listingid: String(1000 + i), eCurrency: currency, unPrice: amount - 15, unFee: 15, description: { market_hash_name: HASH, descriptions: [{ value: `<span title="grade">grade: Grade ${i === 22 ? "1" : "9"}</span>` }] } });
+  async function grown({ known, listings = 25, warm = false }: { known: [string, string, number][]; listings?: number; warm?: boolean }) {
+    const copies = Array.from({ length: 25 }, (_, i) => (i === 22 || i === 3 ? copy(i, 3, 100 + i * 10) : copy(i, 1, 115 + i)));
+    const dollars = copies.map((c, i) => (c.eCurrency === 3 ? copy(i, 1, Math.round((c.unPrice + c.unFee) * 1.5)) : c));
     let clock = 0;
     let busy = true;
+    let looks = 0;
+    const asked: string[] = [];
     const rpcs: { name: string; args: Record<string, unknown> }[] = [];
     const deliveredAt: number[] = [];
-    let looks = 0;
     const r = await watchMarket({
       source,
       fetch: async (url: string) => {
         const u = new URL(url);
-        if (u.searchParams.get("q") === "Search") return Response.json({ data: { total_count: 1, results: [{ strHash: HASH, cSellOrders: 25, strMinSellSubtotal: "$1.15", asset_description: { market_name: "Aladdin" } }] } });
+        const q = u.searchParams.get("q")!;
+        if (q === "Search") return Response.json({ data: { total_count: 1, results: [{ strHash: HASH, cSellOrders: listings, strMinSellSubtotal: "$1.15", asset_description: { market_name: "Aladdin" } }] } });
+        asked.push(q);
         busy = !busy; // una risposta su due è "occupato"
         if (!busy) return Response.json({ data: { eResult: 10 } });
-        const start = JSON.parse(u.searchParams.get("qp")!)[0].start;
-        return Response.json({ data: { eResult: 1, total_count: 25, more: start + 20 < 25, listings: offers.slice(start, start + 20) } });
+        const { start, strQuery } = JSON.parse(u.searchParams.get("qp")!)[0];
+        if (q === "SearchDescriptions") {
+          assert.equal(strQuery, HASH);
+          return Response.json({ data: { eResult: 1, total_count: 26, more: false, listings: [...copies, { ...copy(99, 1, 500), description: { market_hash_name: "Altra_unique" } }] } });
+        }
+        return Response.json({ data: { eResult: 1, total_count: 25, more: start + 20 < 25, listings: dollars.slice(start, start + 20) } });
       },
       rpc: async (name: string, args: Record<string, unknown>) => {
         rpcs.push({ name, args });
-        if (name === "market_watch_diff") return looks++ ? [] : [{ hash_name: HASH, warm: false }];
+        if (name === "market_watch_diff") return looks++ ? [] : [{ hash_name: HASH, warm }];
         if (name === "market_watch_page") return (args.p_offers as [string, string, number][]).filter((o) => o[1] === "1").length;
         return name === "market_watch_done" ? true : 1;
       },
+      known: async () => known,
       deliver: async () => void deliveredAt.push(rpcs.length),
       sleep: async (ms: number) => void (clock += ms),
       now: () => clock,
       log: () => {},
     });
-    assert.deepEqual([r.looks, r.grown, r.reads, r.found, r.blocked], [2, 1, 4, 1, false]);
-    const item = (rpcs.find((x) => x.name === "market_ingest_offers")!.args.p_items as { complete: boolean; total: number; offers: unknown[] }[])[0];
+    return { r, asked, rpcs, deliveredAt, item: (rpcs.find((x) => x.name === "market_ingest_offers")?.args.p_items as { currency: string; complete: boolean; total: number; offers: [string, string, number][] }[])?.[0] };
+  }
+
+  test("senza il cambio di una valuta: le pagine da 20 già in dollari, e l'annuncio parte prima del salvataggio", async () => {
+    const { r, asked, rpcs, deliveredAt, item } = await grown({ known: [] });
+    assert.deepEqual(asked, ["SearchDescriptions", "SearchDescriptions", "QueryListingsForItem", "QueryListingsForItem", "QueryListingsForItem", "QueryListingsForItem"]);
+    assert.deepEqual([r.looks, r.grown, r.found, r.blocked], [2, 1, 1, false]);
     assert.deepEqual([item.complete, item.total, item.offers.length], [true, 25, 25]);
-    // diff, pagina 1, pagina 2 → messaggio, e solo dopo il salvataggio
     assert.deepEqual(rpcs.map((x) => x.name).slice(0, 5), ["market_watch_diff", "market_watch_page", "market_watch_page", "market_ingest_offers", "market_watch_done"]);
     assert.deepEqual(deliveredAt, [0, 3]);
+  });
+
+  test("una carta cresciuta: tutte le copie in una richiesta, si annuncia solo quella nuova, in dollari", async () => {
+    // tutte conosciute tranne la 23ª; l'euro si impara dalla quarta (130 centesimi = 1,95 $)
+    const known = Array.from({ length: 25 }, (_, i): [string, string, number] => [String(1000 + i), "9", i === 3 ? 195 : 115 + i]).filter((o) => o[0] !== "1022");
+    const { r, asked, rpcs, deliveredAt, item } = await grown({ known });
+    assert.deepEqual(asked, ["SearchDescriptions", "SearchDescriptions"], "occupato, poi tutte");
+    assert.deepEqual([r.reads, r.found], [2, 1]);
+    assert.deepEqual(rpcs.find((x) => x.name === "market_watch_page")!.args.p_offers, [["1022", "1", 480]]);
+    assert.deepEqual([item.currency, item.complete, item.total, item.offers.length], ["USD", true, 25, 25], "l'altra carta non conta");
+    assert.deepEqual(rpcs.map((x) => x.name).slice(0, 4), ["market_watch_diff", "market_watch_page", "market_ingest_offers", "market_watch_done"]);
+    assert.deepEqual(deliveredAt, [0, 2]);
+  });
+
+  test("lo sguardo ne conta una in più: la carta resta da leggere", async () => {
+    assert.ok(!(await grown({ known: [], listings: 26 })).rpcs.some((x) => x.name === "market_watch_done"));
+  });
+
+  test("una carta da conoscere non annuncia niente, e conosciuta quella si chiede la prossima", async () => {
+    const { r, rpcs } = await grown({ known: [], warm: true });
+    assert.deepEqual([r.learned, r.found], [1, 0]);
+    assert.deepEqual(rpcs.map((x) => x.name).slice(0, 4), ["market_watch_diff", "market_ingest_offers", "market_watch_done", "market_watch_diff"]);
   });
 
   test("le richieste stanno sotto quelle di una pagina guardata a mano", () => {
