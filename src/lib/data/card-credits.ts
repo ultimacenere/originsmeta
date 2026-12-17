@@ -51,6 +51,7 @@ export const cardCredits: Record<string, CardCredit> = {
   "brides-of-dracula": { illus: "Alina Kapustina" },
   "bridge-troll": { illus: "Estevao D. Almeida", num: "056" },
   broomstick: { illus: "Lucas Machado" },
+  "buffalo-bill": { illus: "Juan Salvador Almencion", num: "157" },
   bullseye: { illus: "Alina Kapustina", num: "008" },
   "burning-oil": { illus: "Estevao D. Almeida", num: "050" },
   "butch-cassidy": { illus: "Koin Team", num: "091" },
