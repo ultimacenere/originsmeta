@@ -55,6 +55,8 @@ export type WatchOptions = {
   /** Più piano di WATCH_GAP_MS e WATCH_MAX_READS (dal PC di casa, 17/12: Steam ferma l'indirizzo se si chiede troppo). */
   gapMs?: number;
   maxReads?: number;
+  /** Uno sguardo ogni quanti millisecondi (17/12: ogni 10 secondi con il proxy residenziale; di partenza WATCH_EVERY_MS). */
+  everyMs?: number;
 };
 export type WatchResult = { looks: number; grown: number; reads: number; found: number; learned: number; busy: number; paged: number; blocked: boolean };
 
@@ -62,7 +64,7 @@ export type WatchResult = { looks: number; grown: number; reads: number; found: 
 const steamRates: Rates = new Map();
 
 /** Un minuto di guardia. Al primo 429 si ferma e lo dice al database, che allunga la pausa a ogni nuovo blocco. */
-export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log, gapMs = WATCH_GAP_MS, maxReads = WATCH_MAX_READS }: WatchOptions): Promise<WatchResult> {
+export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, now, log, gapMs = WATCH_GAP_MS, maxReads = WATCH_MAX_READS, everyMs = WATCH_EVERY_MS }: WatchOptions): Promise<WatchResult> {
   const out: WatchResult = { looks: 0, grown: 0, reads: 0, found: 0, learned: 0, busy: 0, paged: 0, blocked: false };
   const start = now();
   const end = start + WATCH_BUDGET_MS;
@@ -178,14 +180,14 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   // quelli trovati dal giro normale nell'ultimo minuto
   await deliver();
   for (let look = 0; ; look++) {
-    const at = start + look * WATCH_EVERY_MS;
+    const at = start + look * everyMs;
     if (at >= end) break;
     if (at > now()) await sleep(at - now());
     const rows = watchRows(await ask(watchUrl(source)));
     if (out.blocked) break;
     out.looks += 1;
     if (!rows) continue;
-    const until = Math.min(end, at + WATCH_EVERY_MS);
+    const until = Math.min(end, at + everyMs);
     const listings = new Map(rows.map((r) => [r[0], r[1]] as const));
     // il database dà una carta da conoscere alla volta: conosciuta quella si chiede la prossima, sullo stesso sguardo
     for (let first = true; ; first = false) {
