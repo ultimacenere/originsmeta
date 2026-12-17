@@ -1,6 +1,6 @@
 {
  "source": "Materiale ufficiale Koin Games (canale creator, 19/09/2026). Uso autorizzato per i contenuti, non per il design del sito.",
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "sizes": {
   "sm": 160,
   "full": 480,
@@ -1708,6 +1708,13 @@
    "slug": "little-miss-muffet",
    "w": 480,
    "h": 691,
+   "aw": 560,
+   "ah": 438
+  },
+  "C00360_MB": {
+   "slug": "buffalo-bill",
+   "w": 480,
+   "h": 690,
    "aw": 560,
    "ah": 438
   }
