@@ -253,8 +253,13 @@ export function gradeRank(grade: string): number {
   return grade === "S" ? 12 : grade === "10E" ? 11 : grade === "-" ? 0 : Number(grade);
 }
 
-/** Senza questa intestazione /market/actions risponde con la pagina HTML invece che con il JSON. */
-export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "application/json" };
+/**
+ * Senza `x-valve-request-type` /market/actions risponde con la pagina HTML invece che con il JSON.
+ * MAI `accept: application/json`: dal 17/12/2026 Steam risponde 429 a ogni richiesta che lo dice, da qualsiasi indirizzo
+ * (20 ricerche alternate dallo stesso proxy: 5 su 5 rifiutate con quell'intestazione, 5 su 5 passate senza; lo stesso per
+ * copie, order book, vendite e pagina dell'oggetto). Era la causa delle pause "Steam in pausa" di quel giorno, non gli indirizzi.
+ */
+export const STEAM_SEARCH_HEADERS: Readonly<Record<string, string>> = { "x-valve-request-type": "queryAction", accept: "*/*" };
 
 /** "$1,234.56" → 123456 centesimi; null se il testo non è un prezzo in dollari. */
 export function parseUsdCents(text: unknown): number | null {

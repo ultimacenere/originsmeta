@@ -139,6 +139,8 @@ describe("pagina di Steam", () => {
     assert.deepEqual(qp(searchUrl(MARKET_SOURCES.standin, 30)), [{ appid: 730, start: 30, sort: 1, direction: 1, count: 100, filters: { ItemSet: ["set_community_30"] } }]);
     assert.deepEqual(qp(searchUrl(MARKET_SOURCES.origins, -5)), [{ appid: 4429430, start: 0, sort: 1, direction: 1, count: 100 }]);
     assert.equal(STEAM_SEARCH_HEADERS["x-valve-request-type"], "queryAction");
+    // dal 17/12/2026 Steam risponde 429 a chi chiede application/json
+    assert.doesNotMatch(STEAM_SEARCH_HEADERS.accept ?? "", /json/);
   });
 });
 

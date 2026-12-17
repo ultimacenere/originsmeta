@@ -56,12 +56,12 @@ const kinds = [
   ...Array.from({ length: 10 }, () => ["ricerca", watchUrl(src), STEAM_SEARCH_HEADERS]),
   ["prezzi", searchUrl(src, 0), STEAM_SEARCH_HEADERS],
   ["prezzi", searchUrl(src, 0), STEAM_SEARCH_HEADERS],
-  ["copie", copiesUrl(src, hash), { accept: "application/json" }],
-  ["copie", copiesUrl(src, hash), { accept: "application/json" }],
-  ["copie", copiesUrl(src, hash), { accept: "application/json" }],
-  ["order book", bookUrl(src, hash), { accept: "application/json" }],
-  ["order book", bookUrl(src, hash), { accept: "application/json" }],
-  ["pagina", itemPageUrl(src, hash), { accept: "text/html" }],
+  ["copie", copiesUrl(src, hash), STEAM_SEARCH_HEADERS],
+  ["copie", copiesUrl(src, hash), STEAM_SEARCH_HEADERS],
+  ["copie", copiesUrl(src, hash), STEAM_SEARCH_HEADERS],
+  ["order book", bookUrl(src, hash), STEAM_SEARCH_HEADERS],
+  ["order book", bookUrl(src, hash), STEAM_SEARCH_HEADERS],
+  ["pagina", itemPageUrl(src, hash), { accept: "*/*" }],
   ["pagina", itemPageUrl(src, hash), { accept: "text/html" }],
 ];
 // mescolate, come le chiede il motore

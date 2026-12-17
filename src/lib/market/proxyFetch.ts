@@ -64,6 +64,9 @@ export function proxyFetch(p: ProxyTarget, timeoutMs = 25_000): (url: string, in
     const headers: Record<string, string> = {};
     new Headers(init?.headers).forEach((v, k) => (headers[k] = v));
     headers["accept-encoding"] = "gzip";
+    // senza user-agent Steam rifiuta circa una richiesta su due (prove del 17/12/2026)
+    headers["user-agent"] ??= "Mozilla/5.0 (compatible; OriginsMeta/1.0)";
+    headers.accept ??= "*/*";
     headers.host = u.host;
     headers.connection = "close";
     const res = await new Promise<http.IncomingMessage>((resolve, reject) => {
