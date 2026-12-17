@@ -28,6 +28,7 @@ const FILES = [
   "src/lib/market/watch.ts",
   "src/lib/market/copies.ts",
   "src/lib/market/gateway.ts",
+  "src/lib/market/relay.ts",
   "src/lib/supabase/env.ts",
   "src/lib/data/woo-cards.json",
 ];

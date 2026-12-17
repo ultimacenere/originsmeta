@@ -4,7 +4,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { createGateway, gatewaySummary, isBusyBody, laneOf, STEAM_RAISE_AFTER } from "./gateway.ts";
+import { createGateway, EXIT_DOWN_MS, gatewaySummary, isBusyBody, laneOf, STEAM_RAISE_AFTER } from "./gateway.ts";
 
 const LOOK = "https://steamcommunity.com/market/actions?q=Search&qp=%5B%7B%22strQuery%22%3A%22unique%22%7D%5D";
 const COPIES = "https://steamcommunity.com/market/actions?q=SearchDescriptions&qp=%5B%5D";
@@ -91,21 +91,21 @@ describe("porta unica verso Steam", () => {
     const pauses: number[] = [];
     for (let i = 0; i < 6; i++) {
       await f(LOOK);
-      pauses.push((w.g.state().blockedUntil - w.clock()) / 60_000);
-      w.tick(w.g.state().blockedUntil - w.clock());
+      pauses.push((w.g.state().exits.pc.blockedUntil - w.clock()) / 60_000);
+      w.tick(w.g.state().exits.pc.blockedUntil - w.clock());
     }
     assert.deepEqual(pauses, [5, 10, 20, 40, 60, 60]);
-    assert.equal(w.g.state().rate, 2);
+    assert.equal(w.g.state().exits.pc.rate, 2);
     w.tick(3 * 3600_000);
     await f(LOOK);
-    assert.equal((w.g.state().blockedUntil - w.clock()) / 60_000, 5);
+    assert.equal((w.g.state().exits.pc.blockedUntil - w.clock()) / 60_000, 5);
   });
 
   test("il ritmo risale piano con molte risposte buone di fila, mai oltre il massimo", async () => {
     const w = world(() => 200, { ratePerMin: 6, maxRatePerMin: 7, burst: 1 });
     const f = w.g.fetcher("bulk");
     for (let i = 0; i < STEAM_RAISE_AFTER * 3; i++) await f(BOOK);
-    assert.equal(w.g.state().rate, 7);
+    assert.equal(w.g.state().exits.pc.rate, 7);
   });
 
   test("una pausa salvata vale anche dopo un riavvio", async () => {
@@ -151,5 +151,92 @@ describe("porta unica verso Steam", () => {
     assert.equal((await r.json()).data.eResult, 10, "la risposta arriva intera a chi l'ha chiesta");
     assert.deepEqual([w.g.stats().read.busy, w.g.paused()], [1, false]);
     assert.match(gatewaySummary(w.g, w.clock()), /read 1 \(1 occ\.\)/);
+  });
+});
+
+describe("più uscite verso Steam (impalcatura del 17/12)", () => {
+  /** Uscite finte: `answer(id, n)` decide la risposta dell'uscita `id` alla sua n-esima richiesta. */
+  function many(ids: string[], answer: (id: string, n: number) => number | "throw" = () => 200, opts: Record<string, unknown> = {}, lanes: Record<string, string[]> = {}) {
+    let clock = 1_000_000;
+    const sent: { id: string; url: string; at: number }[] = [];
+    const logs: string[] = [];
+    const g = createGateway({
+      exits: ids.map((id) => ({
+        id,
+        lanes: lanes[id] as never,
+        fetch: async (url: string) => {
+          const a = answer(id, sent.filter((s) => s.id === id).length);
+          sent.push({ id, url, at: clock });
+          if (a === "throw") throw new Error("relay giù");
+          return new Response(a === 200 ? '{"data":{"eResult":1}}' : "", { status: a });
+        },
+      })),
+      fetch: async () => new Response("fuori"),
+      now: () => clock,
+      sleep: async (ms: number) => void (clock += ms),
+      log: (l: string) => logs.push(l),
+      ...opts,
+    });
+    return { g, sent, logs, clock: () => clock, tick: (ms: number) => void (clock += ms) };
+  }
+
+  test("due uscite a 6 al minuto fanno 12 al minuto, divise fra le due", async () => {
+    const w = many(["pc", "eu-west-1"], () => 200, { ratePerMin: 6, burst: 1 });
+    const f = w.g.fetcher("bulk");
+    for (let i = 0; i < 24; i++) await f(BOOK);
+    assert.equal(w.clock() - 1_000_000, 110_000, "24 richieste in meno di due minuti");
+    assert.deepEqual([w.sent.filter((s) => s.id === "pc").length, w.sent.filter((s) => s.id === "eu-west-1").length], [12, 12]);
+  });
+
+  test("un 429 ferma solo la sua uscita: le altre continuano", async () => {
+    const w = many(["pc", "us-east-1"], (id, n) => (id === "pc" && n === 0 ? 429 : 200), { ratePerMin: 6, burst: 1 });
+    const f = w.g.fetcher("watch");
+    assert.equal((await f(LOOK)).status, 429);
+    assert.equal(w.g.paused(), false, "resta us-east-1");
+    for (let i = 0; i < 5; i++) assert.equal((await f(LOOK)).status, 200);
+    assert.ok(w.sent.slice(1).every((s) => s.id === "us-east-1"), "in pausa il PC non chiede più");
+    assert.ok(w.g.state().exits.pc.blockedUntil > w.clock());
+    assert.equal(w.g.state().exits["us-east-1"].blockedUntil, 0);
+    assert.match(w.logs[0], /429 su pc/);
+  });
+
+  test("le uscite fuori da euro e dollaro fanno solo le ricerche; senza un'uscita per la corsia, 429 finto", async () => {
+    const w = many(["pc", "eu-west-2"], (id, n) => (id === "pc" && n === 0 ? 429 : 200), { ratePerMin: 6, burst: 1 }, { "eu-west-2": ["look", "prices"] });
+    const bulk = w.g.fetcher("bulk");
+    assert.equal((await bulk(BOOK)).status, 429, "il PC si ferma");
+    assert.equal(w.g.paused("depth"), true);
+    assert.equal(w.g.paused("prices"), false);
+    const before = w.sent.length;
+    assert.equal((await bulk(BOOK)).status, 429, "Londra non legge l'order book (sterline)");
+    assert.equal(w.sent.length, before);
+    assert.equal((await bulk(LOOK)).status, 200);
+    assert.equal(w.sent.at(-1)?.id, "eu-west-2");
+    assert.equal(w.g.exitsFor("depth"), 1);
+    assert.equal(w.g.exitsFor("look"), 2);
+  });
+
+  test("tre errori di fila mettono a riposo l'uscita per 5 minuti, senza toccare il suo ritmo", async () => {
+    const w = many(["pc", "sa-east-1"], (id) => (id === "sa-east-1" ? "throw" : 200), { ratePerMin: 6, burst: 1 }, { "sa-east-1": ["look", "prices"] });
+    const f = w.g.fetcher("watch");
+    let errors = 0;
+    for (let i = 0; i < 12; i++) await f(LOOK).catch(() => (errors += 1));
+    assert.equal(errors, 3);
+    assert.match(w.logs.join("\n"), /sa-east-1 a riposo per 5 minuti/);
+    assert.equal(w.g.state().exits["sa-east-1"].rate, 6);
+    const t = w.clock();
+    w.tick(EXIT_DOWN_MS);
+    await f(LOOK).catch(() => {});
+    await f(LOOK).catch(() => {});
+    assert.ok(w.sent.filter((s) => s.id === "sa-east-1" && s.at >= t).length >= 1, "dopo il riposo ci riprova");
+  });
+
+  test("lo stato salvato prima, a un'uscita sola, è del PC; quello nuovo vale per ogni uscita", () => {
+    const old = many(["pc", "eu-west-1"], () => 200, { state: { rate: 3.6, strikes: 1, blockedUntil: 1_060_000, lastBlockAt: 1 } });
+    assert.equal(old.g.state().exits.pc.rate, 3.6);
+    assert.equal(old.g.state().exits["eu-west-1"].rate, 6);
+    assert.equal(old.g.paused(), false, "il PC in pausa, l'Irlanda no");
+    const again = many(["pc", "eu-west-1"], () => 200, { state: old.g.state() });
+    assert.deepEqual(again.g.state(), old.g.state());
+    assert.match(gatewaySummary(again.g, 1_000_000), /pc 0@3\.6\/min pausa→/);
   });
 });

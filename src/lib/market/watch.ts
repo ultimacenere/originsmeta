@@ -20,9 +20,11 @@ export const WATCH_BUDGET_MS = 55_000;
 export const WATCH_GAP_MS = 700;
 /** Letture di offerte al massimo in un minuto, tentativi compresi: Steam risponde "occupato" (eResult 10) circa metà delle volte. */
 export const WATCH_MAX_READS = 24;
-/** Occupato lo resta per un po' sulla stessa carta: intanto si leggono le altre, e dopo tre volte la riprende lo sguardo dopo. */
+/** Occupato lo resta per un po' sulla stessa carta: intanto si leggono le altre, e dopo due occupati di fila la riprende lo
+ * sguardo dopo (17/12: prima tre in tutto per carta, e i tentativi in più tornavano quasi sempre occupati consumando richieste
+ * a Steam). Una lettura buona azzera il conto: una carta a pagine ne chiede più d'una. */
 export const WATCH_BUSY_MS = 5_000;
-export const WATCH_BUSY_TRIES = 3;
+export const WATCH_BUSY_TRIES = 2;
 /** Di queste, quante per le carte ancora da conoscere. */
 export const WATCH_WARM_READS = 3;
 
@@ -108,6 +110,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   const readCopies = async (c: Reading): Promise<boolean> => {
     const page = parseCopies(await ask(copiesUrl(source, c.hash, c.at)), c.hash);
     if (!page) return retry(c);
+    c.busy = 0;
     for (const r of page.rows) c.copies.set(r.id, r);
     c.others += page.others;
     c.skipped += page.seen - page.others - page.rows.length;
@@ -134,6 +137,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   const readPage = async (c: Reading): Promise<boolean> => {
     const page = parseListings(await ask(listingsUrl(source, c.hash, c.at)));
     if (!page) return retry(c);
+    c.busy = 0;
     if (page.rows.length) {
       if (c.currency && page.currency !== c.currency) return true;
       c.currency = page.currency;

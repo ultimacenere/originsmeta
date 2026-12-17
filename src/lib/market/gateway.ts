@@ -4,11 +4,16 @@
  * sue pause e senza sapere dell'altro. Insieme superavano il limite, Steam rispondeva 429 e si fermava tutto, prezzi compresi
  * (17/12 alle 08:14, 08:19, 08:31). Qui passano tutte le richieste a steamcommunity.com di un processo:
  *
- * - un secchiello di gettoni: al massimo `ratePerMin` richieste al minuto, mai più di `burst` di fila;
- * - priorità: lo sguardo del lettore veloce prima di tutto, poi le copie delle carte cambiate, poi i prezzi, poi vendite e gradi;
- * - al primo 429 si ferma tutto per 5 minuti (poi 10, 20, 40, al massimo 60) e il ritmo scende; con molte risposte buone di fila
- *   risale piano, fino a `maxRatePerMin`. Durante la pausa chi chiede riceve subito un 429 finto, come se l'avesse detto Steam:
- *   il codice di prima si ferma da solo, senza toccare Steam;
+ * - più uscite (dal 17/12 pomeriggio, "impalcatura in stile CS2"): il PC e le regioni di Supabase della funzione steam-relay
+ *   (relay.ts), ognuna un indirizzo diverso per Steam, con il suo secchiello di gettoni (al massimo `ratePerMin` richieste al
+ *   minuto, mai più di `burst` di fila), la sua pausa e il suo ritmo imparato. Un'uscita può fare solo alcune corsie (le
+ *   regioni fuori da euro e dollaro fanno solo le ricerche);
+ * - priorità: lo sguardo del lettore veloce prima di tutto, poi le copie delle carte cambiate, poi i prezzi, poi vendite e gradi.
+ *   La richiesta va all'uscita libera con più gettoni;
+ * - al primo 429 di un'uscita si ferma quell'uscita per 5 minuti (poi 10, 20, 40, al massimo 60) e il suo ritmo scende; con
+ *   molte risposte buone di fila risale piano, fino a `maxRatePerMin`. Se per una corsia non resta nessuna uscita, chi chiede
+ *   riceve subito un 429 finto, come se l'avesse detto Steam: il codice di prima si ferma da solo, senza toccare Steam;
+ * - tre errori di fila di un'uscita (la funzione che non risponde, un tempo scaduto) la mettono a riposo per 5 minuti;
  * - "occupato" (eResult 10) non è un blocco: provato il 17/12 da indirizzi nuovi, la ricerca fra le copie risponde occupato anche
  *   alla prima richiesta. Si conta e basta.
  *
@@ -43,20 +48,30 @@ export const STEAM_STRIKES_FORGET_MS = 2 * 3600_000;
 export const STEAM_RAISE_AFTER = 40;
 /** Il tempo che ha una richiesta per arrivare, contato da quando parte davvero (non da quando è in coda). */
 export const STEAM_TIMEOUT_MS = 20_000;
+/** Errori di fila (non 429) che mettono a riposo un'uscita, e per quanto. */
+export const EXIT_FAILS_DOWN = 3;
+export const EXIT_DOWN_MS = 5 * 60_000;
 
-export type GatewayState = { rate: number; strikes: number; blockedUntil: number; lastBlockAt: number };
+type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
+export type ExitState = { rate: number; strikes: number; blockedUntil: number; lastBlockAt: number };
+export type GatewayState = { exits: Record<string, ExitState> };
 export type LaneStats = { sent: number; ok: number; busy: number; blocked: number; refused: number; failed: number; waitedMs: number };
+export type ExitStats = { sent: number; blocked: number; failed: number };
+/** Un indirizzo verso Steam. `lanes`: le sole corsie che può fare (tutte se manca). */
+export type SteamExit = { id: string; fetch: Fetch; ratePerMin?: number; lanes?: readonly SteamLane[] };
 export type GatewayOptions = {
-  fetch: (url: string, init?: RequestInit) => Promise<Response>;
+  /** Le uscite; senza, una sola ("pc") con `fetch`. */
+  exits?: readonly SteamExit[];
+  fetch?: Fetch;
   now: () => number;
   sleep: (ms: number) => Promise<void>;
-  /** Richieste al minuto all'inizio, e i limiti entro cui si muove il ritmo. */
+  /** Richieste al minuto all'inizio per uscita, e i limiti entro cui si muove il ritmo. */
   ratePerMin?: number;
   minRatePerMin?: number;
   maxRatePerMin?: number;
   burst?: number;
-  /** Lo stato salvato dal giro di prima (pausa in corso, ritmo imparato). */
-  state?: Partial<GatewayState> | null;
+  /** Lo stato salvato dal giro di prima (pause in corso, ritmi imparati). Va bene anche quello di prima, a un'uscita sola. */
+  state?: Partial<GatewayState> | Partial<ExitState> | null;
   /** A ogni cambio di stato: per salvarlo in un file e ritrovarlo al riavvio. */
   onState?: (state: GatewayState) => void;
   log?: (line: string) => void;
@@ -66,8 +81,11 @@ export type SteamGateway = {
   fetcher: (caller: SteamCaller) => (url: string | URL | Request, init?: RequestInit) => Promise<Response>;
   state: () => GatewayState;
   stats: () => Record<SteamLane, LaneStats>;
-  /** In pausa per un 429 adesso? */
-  paused: () => boolean;
+  exitStats: () => Record<string, ExitStats>;
+  /** Nessuna uscita libera per la corsia (di partenza lo sguardo) adesso? */
+  paused: (lane?: SteamLane) => boolean;
+  /** Le uscite che possono fare la corsia, anche se in pausa. */
+  exitsFor: (lane: SteamLane) => number;
 };
 
 const emptyStats = (): LaneStats => ({ sent: 0, ok: 0, busy: 0, blocked: 0, refused: 0, failed: 0, waitedMs: 0 });
@@ -77,118 +95,179 @@ export function isBusyBody(text: string): boolean {
   return /"eResult"\s*:\s*10\b/.test(text.slice(0, 200));
 }
 
+type Exit = { spec: SteamExit; st: ExitState; tokens: number; refilledAt: number; goodRun: number; fails: number; downUntil: number; stats: ExitStats };
+type Waiter = { lane: SteamLane; go: (exit: Exit | null) => void };
+
+function savedExits(state: GatewayOptions["state"], firstId: string): Record<string, Partial<ExitState>> {
+  if (!state || typeof state !== "object") return {};
+  if ("exits" in state && state.exits && typeof state.exits === "object") return state.exits as Record<string, Partial<ExitState>>;
+  // lo stato di prima, a un'uscita sola: è del PC
+  if ("rate" in state || "blockedUntil" in state) return { [firstId]: state as Partial<ExitState> };
+  return {};
+}
+
 export function createGateway(opts: GatewayOptions): SteamGateway {
-  const { fetch, now, sleep, log = () => {} } = opts;
+  const { now, sleep, log = () => {} } = opts;
   const minRate = opts.minRatePerMin ?? 2;
   const maxRate = Math.max(minRate, opts.maxRatePerMin ?? 10);
   const burst = Math.max(1, opts.burst ?? 2);
-  const st: GatewayState = {
-    rate: clamp(opts.state?.rate ?? opts.ratePerMin ?? 6, minRate, maxRate),
-    strikes: Math.max(0, Math.floor(opts.state?.strikes ?? 0)),
-    blockedUntil: opts.state?.blockedUntil ?? 0,
-    lastBlockAt: opts.state?.lastBlockAt ?? 0,
-  };
+  // preso adesso: il motore poi mette la porta al posto del fetch globale
+  const pass: Fetch = opts.fetch ?? globalThis.fetch.bind(globalThis);
+  const specs: readonly SteamExit[] = opts.exits?.length ? opts.exits : [{ id: "pc", fetch: pass }];
+  const saved = savedExits(opts.state, specs[0].id);
+  const exits: Exit[] = specs.map((spec) => {
+    const s = saved[spec.id];
+    return {
+      spec,
+      st: {
+        rate: clamp(s?.rate ?? spec.ratePerMin ?? opts.ratePerMin ?? 6, minRate, maxRate),
+        strikes: Math.max(0, Math.floor(s?.strikes ?? 0)),
+        blockedUntil: s?.blockedUntil ?? 0,
+        lastBlockAt: s?.lastBlockAt ?? 0,
+      },
+      tokens: burst,
+      refilledAt: now(),
+      goodRun: 0,
+      fails: 0,
+      downUntil: 0,
+      stats: { sent: 0, blocked: 0, failed: 0 },
+    };
+  });
   const stats = Object.fromEntries(STEAM_LANES.map((l) => [l, emptyStats()])) as Record<SteamLane, LaneStats>;
-  const queues = Object.fromEntries(STEAM_LANES.map((l) => [l, [] as (() => void)[]])) as Record<SteamLane, (() => void)[]>;
-  let tokens = burst;
-  let refilledAt = now();
+  const queue: Waiter[] = [];
   let pumping = false;
-  let goodRun = 0;
 
-  const save = () => opts.onState?.({ ...st });
-  const paused = () => now() < st.blockedUntil;
-
-  function refill() {
+  const state = (): GatewayState => ({ exits: Object.fromEntries(exits.map((e) => [e.spec.id, { ...e.st }])) });
+  const save = () => opts.onState?.(state());
+  const can = (e: Exit, lane: SteamLane) => !e.spec.lanes || e.spec.lanes.includes(lane);
+  const live = (e: Exit, t: number) => t >= e.st.blockedUntil && t >= e.downUntil;
+  const paused = (lane: SteamLane = "look") => {
     const t = now();
-    tokens = Math.min(burst, tokens + ((t - refilledAt) * st.rate) / 60_000);
-    refilledAt = t;
+    return !exits.some((e) => can(e, lane) && live(e, t));
+  };
+
+  function refill(e: Exit, t: number) {
+    e.tokens = Math.min(burst, e.tokens + ((t - e.refilledAt) * e.st.rate) / 60_000);
+    e.refilledAt = t;
   }
 
-  /** Una richiesta alla volta esce dalla coda più urgente, quando c'è un gettone. */
+  /** Una richiesta alla volta esce, la più urgente che ha un'uscita con un gettone. */
   async function pump() {
     if (pumping) return;
     pumping = true;
     try {
       for (;;) {
-        const lane = STEAM_LANES.find((l) => queues[l].length);
-        if (!lane) return;
-        if (paused()) {
-          // in pausa nessuno aspetta: tutti ricevono subito il 429 finto
-          for (const l of STEAM_LANES) for (const go of queues[l].splice(0)) go();
-          return;
+        if (!queue.length) return;
+        const t = now();
+        for (const e of exits) refill(e, t);
+        // chi non ha nessuna uscita viva per la sua corsia non aspetta: riceve subito il 429 finto
+        for (let i = queue.length - 1; i >= 0; i--) {
+          const w = queue[i];
+          if (!exits.some((e) => can(e, w.lane) && live(e, t))) {
+            queue.splice(i, 1);
+            w.go(null);
+          }
         }
-        refill();
-        if (tokens < 1) {
-          await sleep(Math.ceil(((1 - tokens) * 60_000) / st.rate));
+        if (!queue.length) return;
+        let pick: { i: number; e: Exit } | null = null;
+        for (const lane of STEAM_LANES) {
+          const i = queue.findIndex((w) => w.lane === lane);
+          if (i < 0) continue;
+          const ready = exits.filter((e) => can(e, lane) && live(e, t) && e.tokens >= 1);
+          if (!ready.length) continue;
+          pick = { i, e: ready.reduce((a, b) => (b.tokens > a.tokens ? b : a)) };
+          break;
+        }
+        if (!pick) {
+          // il primo gettone che serve a qualcuno in coda
+          let wait = Infinity;
+          for (const w of queue) {
+            for (const e of exits) if (can(e, w.lane) && live(e, t)) wait = Math.min(wait, Math.ceil(((1 - e.tokens) * 60_000) / e.st.rate));
+          }
+          await sleep(Math.max(1, wait));
           continue;
         }
-        tokens -= 1;
-        // la più urgente al momento del gettone: intanto può essere arrivato lo sguardo
-        const pick = STEAM_LANES.find((l) => queues[l].length)!;
-        queues[pick].shift()!();
+        pick.e.tokens -= 1;
+        queue.splice(pick.i, 1)[0].go(pick.e);
       }
     } finally {
       pumping = false;
     }
   }
 
-  function blocked() {
+  function blocked(e: Exit) {
     const t = now();
-    if (st.lastBlockAt && t - st.lastBlockAt > STEAM_STRIKES_FORGET_MS) st.strikes = 0;
-    const minutes = STEAM_COOLDOWNS_MIN[Math.min(st.strikes, STEAM_COOLDOWNS_MIN.length - 1)];
-    st.strikes += 1;
-    st.lastBlockAt = t;
-    st.blockedUntil = t + minutes * 60_000;
-    st.rate = clamp(Math.round(st.rate * 0.6 * 10) / 10, minRate, maxRate);
-    goodRun = 0;
-    log(`Steam 429: pausa di ${minutes} minuti, poi ${st.rate} richieste al minuto`);
+    if (e.st.lastBlockAt && t - e.st.lastBlockAt > STEAM_STRIKES_FORGET_MS) e.st.strikes = 0;
+    const minutes = STEAM_COOLDOWNS_MIN[Math.min(e.st.strikes, STEAM_COOLDOWNS_MIN.length - 1)];
+    e.st.strikes += 1;
+    e.st.lastBlockAt = t;
+    e.st.blockedUntil = t + minutes * 60_000;
+    e.st.rate = clamp(Math.round(e.st.rate * 0.6 * 10) / 10, minRate, maxRate);
+    e.goodRun = 0;
+    log(`Steam 429 su ${e.spec.id}: pausa di ${minutes} minuti, poi ${e.st.rate} richieste al minuto`);
     save();
   }
 
-  function good() {
-    goodRun += 1;
-    if (goodRun >= STEAM_RAISE_AFTER && st.rate < maxRate) {
-      goodRun = 0;
-      st.rate = clamp(st.rate + 0.5, minRate, maxRate);
+  function good(e: Exit) {
+    e.fails = 0;
+    e.goodRun += 1;
+    if (e.goodRun >= STEAM_RAISE_AFTER && e.st.rate < maxRate) {
+      e.goodRun = 0;
+      e.st.rate = clamp(e.st.rate + 0.5, minRate, maxRate);
       save();
     }
+  }
+
+  function failed(e: Exit, why: string) {
+    e.fails += 1;
+    if (e.fails < EXIT_FAILS_DOWN) return;
+    e.fails = 0;
+    e.downUntil = now() + EXIT_DOWN_MS;
+    log(`${e.spec.id} a riposo per ${EXIT_DOWN_MS / 60_000} minuti: ${why.slice(0, 120)}`);
   }
 
   const fetcher = (caller: SteamCaller) => async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const lane = laneOf(url, caller);
-    if (!lane) return fetch(url, init);
+    if (!lane) return pass(url, init);
     const s = stats[lane];
     const asked = now();
-    await new Promise<void>((go) => {
-      queues[lane].push(go);
+    const exit = await new Promise<Exit | null>((go) => {
+      queue.push({ lane, go });
       void pump();
     });
     s.waitedMs += now() - asked;
-    if (paused()) {
+    if (!exit) {
       s.refused += 1;
       return new Response("", { status: 429, statusText: "paused" });
     }
     s.sent += 1;
+    exit.stats.sent += 1;
     let res: Response;
     try {
       // il tempo del chiamante correva già in coda: qui ne parte uno nuovo
-      res = await fetch(url, { ...init, signal: AbortSignal.timeout(STEAM_TIMEOUT_MS) });
+      res = await exit.spec.fetch(url, { ...init, signal: AbortSignal.timeout(STEAM_TIMEOUT_MS) });
     } catch (error) {
       s.failed += 1;
+      exit.stats.failed += 1;
+      failed(exit, error instanceof Error ? error.message : String(error));
       throw error;
     }
     if (res.status === 429) {
       s.blocked += 1;
-      blocked();
+      exit.stats.blocked += 1;
+      blocked(exit);
       return res;
     }
     if (!res.ok) {
       s.failed += 1;
+      exit.stats.failed += 1;
+      // un 5xx di Steam è un guasto dell'uscita; un 4xx (pagina che non c'è) no
+      if (res.status >= 500) failed(exit, `${res.status}`);
       return res;
     }
     s.ok += 1;
-    good();
+    good(exit);
     if (url.includes("/market/actions")) {
       const text = await res.clone().text().catch(() => "");
       if (isBusyBody(text)) s.busy += 1;
@@ -196,21 +275,33 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     return res;
   };
 
-  return { fetcher, state: () => ({ ...st }), stats: () => structuredClone(stats), paused };
+  return {
+    fetcher,
+    state,
+    stats: () => structuredClone(stats),
+    exitStats: () => Object.fromEntries(exits.map((e) => [e.spec.id, { ...e.stats }])),
+    paused,
+    exitsFor: (lane) => exits.filter((e) => can(e, lane)).length,
+  };
 }
 
 function clamp(n: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : lo));
 }
 
-/** Una riga per il log: per corsia inviate, buone, occupate, bloccate, rifiutate in pausa e attesa media in coda. */
-export function gatewaySummary(g: Pick<SteamGateway, "stats" | "state">, now = Date.now()): string {
-  const st = g.state();
-  const parts = STEAM_LANES.map((l) => {
+/** Una riga per il log: per corsia inviate, occupate, bloccate, rifiutate e attesa media; poi le uscite con ritmo e pause. */
+export function gatewaySummary(g: Pick<SteamGateway, "stats" | "state" | "exitStats">, now = Date.now()): string {
+  const lanes = STEAM_LANES.map((l) => {
     const s = g.stats()[l];
     if (!s.sent && !s.refused) return null;
     const wait = s.sent ? Math.round(s.waitedMs / s.sent / 1000) : 0;
     return `${l} ${s.sent}${s.busy ? ` (${s.busy} occ.)` : ""}${s.blocked ? ` ${s.blocked}×429` : ""}${s.refused ? ` ${s.refused} in pausa` : ""}${s.failed ? ` ${s.failed} err.` : ""} ~${wait}s`;
   }).filter(Boolean);
-  return `Steam: ${parts.join(", ") || "nessuna richiesta"}; ritmo ${st.rate}/min${st.blockedUntil > now ? `, in pausa fino alle ${new Date(st.blockedUntil).toISOString().slice(11, 16)} UTC` : ""}`;
+  const es = g.exitStats();
+  const exits = Object.entries(g.state().exits).map(([id, st]) => {
+    const x = es[id];
+    const extra = `${x?.blocked ? ` ${x.blocked}×429` : ""}${x?.failed ? ` ${x.failed} err.` : ""}${st.blockedUntil > now ? ` pausa→${new Date(st.blockedUntil).toISOString().slice(11, 16)}` : ""}`;
+    return `${id} ${x?.sent ?? 0}@${st.rate}/min${extra}`;
+  });
+  return `Steam: ${lanes.join(", ") || "nessuna richiesta"}; uscite ${exits.join(", ")}`;
 }

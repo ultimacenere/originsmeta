@@ -5,9 +5,14 @@
 // Qui girano insieme in un processo solo, e ogni richiesta a Steam passa da una porta unica (src/lib/market/gateway.ts):
 // un ritmo per tutti, lo sguardo del lettore veloce per primo, pausa automatica e ritmo più basso dopo un 429, stato salvato in un
 // file così un riavvio non riparte a tutta velocità durante una pausa.
+// Dal 17/12 pomeriggio (Pierluigi: "Sì, regioni Supabase") la porta ha più uscite: il PC e le regioni della funzione steam-relay
+// (src/lib/market/relay.ts), ognuna un indirizzo diverso per Steam con il suo ritmo e la sua pausa. All'avvio si chiede a ogni
+// regione da quale indirizzo esce e si tiene una regione per indirizzo; se la funzione non risponde resta il solo PC.
 //
 // Uso: CRON_SECRET=… node scripts/market-engine.mjs [--minutes 55] [--state <file.json>] [--rate 6] [--max-rate 10]
-//        [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
+//        [--relays all|none|<regione,regione>] [--relay-rate 4] [--prices-every 10] [--no-watch] [--no-collect] [--force] [--dry-run]
+// --relays: le regioni di Supabase da usare come uscite in più (tutte quelle di RELAY_REGIONS se manca). --relay-rate: il loro
+//   ritmo di partenza, richieste al minuto ciascuna.
 // --minutes: quanto resta acceso (poi esce, e chi lo lancia lo riavvia con il codice aggiornato).
 // --prices-every: minuti fra due giri dei prezzi; vendite e gradi seguono i prezzi. Sotto i 3 minuti il segno ▲▼ delle pagine
 //   (market_items.price_prev, aggiornato solo se fra due controlli passano più di 2 minuti) cambierebbe significato: non scendere.
@@ -18,6 +23,7 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGateway, gatewaySummary } from "../src/lib/market/gateway.ts";
+import { distinctExits, RELAY_REGIONS, relayFetch, relayLanes, relayProbe } from "../src/lib/market/relay.ts";
 import { MARKET_SOURCES, readElsewhere } from "../src/lib/market/market.ts";
 import { watchMarket } from "../src/lib/market/watch.ts";
 import { cardRefsOf, collectMarket } from "./market-collect.mjs";
@@ -47,6 +53,16 @@ function alive(pid) {
 function readJson(file) {
   try {
     return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/** L'indirizzo con cui il PC esce verso Internet (senza toccare Steam); null se non si sa. */
+async function pcIp(fetch) {
+  try {
+    const text = await (await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(10_000) })).text();
+    return /^ip=(.+)$/m.exec(text)?.[1] ?? null;
   } catch {
     return null;
   }
@@ -96,7 +112,22 @@ async function main() {
 
   const nativeFetch = globalThis.fetch.bind(globalThis);
   const saved = readJson(stateFile);
+
+  // le uscite: il PC e una regione per indirizzo, mai quello del PC
+  const relayArg = arg(args, "--relays", "all");
+  const wanted = relayArg === "none" ? [] : relayArg === "all" ? RELAY_REGIONS.map((r) => r.region) : relayArg.split(",").map((r) => r.trim()).filter(Boolean);
+  const relayCfg = { supabaseUrl, publishableKey: supabaseKey, secret, fetch: nativeFetch };
+  const [myIp, ...probes] = await Promise.all([pcIp(nativeFetch), ...wanted.map((r) => relayProbe(relayCfg, r))]);
+  const relays = distinctExits(probes, myIp);
+  const relayRate = Number(arg(args, "--relay-rate", "4"));
+  const exits = [
+    { id: "pc", fetch: nativeFetch },
+    ...relays.map((r) => ({ id: r.region, fetch: relayFetch(relayCfg, r.region), ratePerMin: relayRate, lanes: relayLanes(r.region) })),
+  ];
+  if (wanted.length) say(`uscite: pc + ${relays.length} regioni su ${wanted.length} (${relays.map((r) => r.region).join(", ") || "la funzione steam-relay non risponde"})`);
+
   const gateway = createGateway({
+    exits,
     fetch: nativeFetch,
     now: Date.now,
     sleep,
@@ -123,7 +154,8 @@ async function main() {
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);
   const going = () => !stopping && Date.now() < end;
-  say(`motore acceso per ${minutes} minuti, ${gateway.state().rate} richieste a Steam al minuto${saved?.blockedUntil > Date.now() ? `, in pausa fino alle ${new Date(saved.blockedUntil).toISOString().slice(11, 16)} UTC` : ""}`);
+  const ratePerMin = Object.values(gateway.state().exits).reduce((n, e) => n + e.rate, 0);
+  say(`motore acceso per ${minutes} minuti, ${exits.length} uscite verso Steam, ${Math.round(ratePerMin * 10) / 10} richieste al minuto in tutto${gateway.paused() ? " (tutte in pausa)" : ""}`);
 
   const headers = { apikey: supabaseKey, authorization: `Bearer ${supabaseKey}`, "content-type": "application/json" };
   const rpc = async (name, body) => {
@@ -153,7 +185,7 @@ async function main() {
     while (going()) {
       const t0 = Date.now();
       try {
-        if (gateway.paused()) say("lettore veloce: Steam in pausa");
+        if (gateway.paused("look")) say("lettore veloce: Steam in pausa");
         else if ((await rpc("market_watch_start", { p_source: "origins" })) !== true) say("lettore veloce: in pausa o già acceso altrove");
         else {
           await watchMarket({
@@ -165,9 +197,9 @@ async function main() {
             sleep,
             now: Date.now,
             log: (line) => say(`annunci: ${line}`),
-            // il ritmo lo tiene la porta: qui nessuna pausa in più, e un tetto alle letture del minuto
+            // il ritmo lo tiene la porta: qui nessuna pausa in più, e un tetto alle letture del minuto che cresce con le uscite
             gapMs: 0,
-            maxReads: 8,
+            maxReads: Math.min(24, 8 * gateway.exitsFor("read")),
           });
         }
       } catch (error) {
@@ -191,7 +223,7 @@ async function main() {
           const res = await nativeFetch(`${supabaseUrl}/rest/v1/market_sources?select=last_page_at&id=eq.origins`, { headers, signal: AbortSignal.timeout(15_000) });
           at = res.ok ? ((await res.json())?.[0]?.last_page_at ?? null) : null;
         }
-        if (gateway.paused()) say("prezzi: Steam in pausa, salto il giro");
+        if (gateway.paused("prices")) say("prezzi: Steam in pausa, salto il giro");
         else if (readElsewhere(at, Date.now())) say(`prezzi: Supabase ha letto alle ${String(at).slice(11, 16)} UTC, salto il giro`);
         else {
           const r = await collectMarket({ secret, supabaseUrl, supabaseKey, cardRefs, budgetMs: 5 * 60_000, sources: ["origins"] });
