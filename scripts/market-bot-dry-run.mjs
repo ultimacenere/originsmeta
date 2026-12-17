@@ -65,6 +65,8 @@ await db.connect();
 try {
   await db.query("begin");
   await db.query("set local lock_timeout = '10s'");
+  // il raccoglitore scrive di continuo: se salvasse fra i due confronti sembrerebbe un errore nostro
+  await db.query("lock table public.market_grades, public.market_depth in share row exclusive mode");
   const shape = async () => (await db.query("select md5(string_agg(source || hash_name || (select string_agg(concat_ws(',', o ->> 0, o ->> 1, o ->> 2, o ->> 3), ';' order by n) from jsonb_array_elements(offers) with ordinality as e(o, n)), '|' order by source, hash_name)) as g, (select md5(string_agg(source || hash_name || (select string_agg(concat_ws(',', o ->> 0, o ->> 1, o ->> 2), ';' order by n) from jsonb_array_elements(sells) with ordinality as e(o, n)), '|' order by source, hash_name)) from public.market_depth where jsonb_typeof(sells) = 'array') as d from public.market_grades where jsonb_typeof(offers) = 'array'")).rows[0];
   const before = await shape();
   await db.query(block);
