@@ -20,6 +20,122 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "christmas-clash-stefsot-wins": {
+    title: "Christmas Clash d'Origins TCG : stefsot gagne sans défaite avec Legion of the Dead et Three Not So Little Pigs",
+    metaTitle: "stefsot remporte le Christmas Clash d'Origins TCG",
+    description:
+      "stefsot remporte le Christmas Clash d'Origins TCG sans défaite, avec Legion of the Dead et les Pigs : 2-0 en finale contre Hinvidia. Top 8, 128 decks, lots.",
+    summary:
+      "stefsot a remporté le Christmas Clash, le tournoi de Noël d'Origins TCG organisé par Koin Games, sans perdre un seul match : 7-0 en rondes suisses, puis 2-0 contre hawk, Axel et, en finale, Hinvidia. stefsot jouait Legion of the Dead et Three Not So Little Pigs, la paire choisie par 82 des 128 joueurs, et repart avec la promo Spellbook 1/1.",
+    highlights: [
+      { label: "stefsot l'emporte", text: "dix matchs sur dix, avec Legion of the Dead et Three Not So Little Pigs", anchor: "victoire" },
+      { label: "Le Top 8", text: "cinq sur huit avec la même paire, Robin Hood en finale", anchor: "top-8" },
+      { label: "Les decks", text: "Legion of the Dead dans 107 des 128 formations", anchor: "decks" },
+      { label: "Sept rondes suisses", text: "un seul 7-0, et les sept 6-1 au Top 8", anchor: "rondes-suisses" },
+      { label: "Récompenses", text: "la Spellbook 1/1 et une caisse de boosters pour la première place", anchor: "recompenses" },
+    ],
+    faq: [
+      { q: "Qui a remporté le Christmas Clash d'Origins TCG ?", a: "stefsot, avec Legion of the Dead et Three Not So Little Pigs : 7-0 en rondes suisses, puis 2-0 contre hawk, Axel et, en finale, Hinvidia." },
+      { q: "Quelles Légendaires ont été les plus jouées au Christmas Clash ?", a: "Legion of the Dead, choisie par 107 des 128 joueurs, et Three Not So Little Pigs, par 97 ; 82 joueurs avaient exactement cette paire. Van Helsing suit avec 27." },
+      { q: "Que reçoit la première place du Christmas Clash ?", a: "La promo Spellbook 1/1 de première place, des boosters jusqu'à une caisse complète, le dos de carte de ceux qui sont passés par une qualification et celui du Top 4, selon la dotation publiée par Koin le 14 décembre." },
+    ],
+    body: `stefsot a remporté le Christmas Clash, le tournoi d'Origins TCG que Koin Games a organisé du 17 au 20 décembre 2026 sur son propre Tournament Hub, sur le patch 0.9.1. Les 128 joueurs issus des trois qualifications ouvertes ont joué en Conquest : deux decks chacun, en deux manches gagnantes, et pour gagner un match il faut gagner une partie avec chaque deck. stefsot a gagné ses dix matchs, sept en rondes suisses et trois au Top 8, et a battu Hinvidia 2-0 en finale le dimanche 20 décembre.
+
+## stefsot l'emporte sans perdre un match {#victoire}
+
+stefsot jouait [Legion of the Dead](/fr/cards/legion-of-the-dead) et [Three Not So Little Pigs](/fr/cards/three-not-so-little-pigs), la paire la plus répandue du tournoi. Le week-end de stefsot :
+
+- **Rondes suisses, 7-0.** Le seul sans-faute des 128, avec quatre parties perdues en sept matchs : première tête de série du Top 8.
+- **Quart de finale :** 2-0 contre hawk.
+- **Demi-finale :** 2-0 contre Axel.
+- **Finale :** 2-0 contre Hinvidia, qui jouait Robin Hood et Legion of the Dead.
+
+Les deux listes, publiques sur le Tournament Hub depuis la clôture des decks :
+
+- **Legion of the Dead :** Bridge Troll, Count Orlok, Don Quixote, Forbidden Knowledge, Humpty, Li'l Billy Goat Gruff, Mary, Queen Guinevere, Rain of Arrows, Scarecrow, Searing Light et Sherlock. Code du jeu **OTCG26MPBCJ4AC4X6WDCN4K0J1E12H3HS0**.
+- **Three Not So Little Pigs :** Boogeyman, Dark Omen, Gargoyle, Golden Egg, Grendel, Jabberwock, Obliterate, Poison Apple, Red Knight, Three Musketeers, Watson et Wicked Witch of the West. Code du jeu **OTCG2DG1H4391N6F7404GR2P2423649C9M**.
+
+Vous pouvez coller les codes dans le jeu et dans notre [deck builder](/fr/deck-builder).
+
+## Le Top 8 {#top-8}
+
+Le Top 8 se jouait en élimination directe, avec les têtes de série du classement des rondes suisses, le dimanche à partir de 16 h, heure de Paris, en direct sur la chaîne Twitch officielle.
+
+| Tête de série | Nom | Légendaires | Résultat |
+| --- | --- | --- | --- |
+| 1 | stefsot | Legion of the Dead, Three Not So Little Pigs | Victoire |
+| 2 | Emi | Three Not So Little Pigs, Van Helsing | Demi-finale |
+| 3 | ragnarosich | Van Helsing, Robin Hood | Quarts |
+| 4 | Axel | Three Not So Little Pigs, Legion of the Dead | Demi-finale |
+| 5 | BRILEV | Three Not So Little Pigs, Legion of the Dead | Quarts |
+| 6 | Hinvidia | Robin Hood, Legion of the Dead | Finale |
+| 7 | GG00 | Legion of the Dead, Three Not So Little Pigs | Quarts |
+| 8 | hawk | Legion of the Dead, Three Not So Little Pigs | Quarts |
+
+**Quarts de finale**
+
+- stefsot (1) bat hawk (8) 2-0
+- Axel (4) bat BRILEV (5) 2-0
+- Emi (2) bat GG00 (7) 2-0
+- Hinvidia (6) bat ragnarosich (3) 2-1
+
+**Demi-finales**
+
+- stefsot bat Axel 2-0
+- Hinvidia bat Emi 2-1
+
+**Finale**
+
+- stefsot bat Hinvidia 2-0
+
+Cinq des huit jouaient Legion of the Dead avec Three Not So Little Pigs. [Robin Hood](/fr/cards/robin-hood), choisi par seulement 6 des 128 joueurs, en avait deux au Top 8 et a atteint la finale avec Hinvidia.
+
+## Les decks des 128 joueurs {#decks}
+
+Toutes les formations sont devenues publiques sur le Tournament Hub à la clôture des decks. Chaque deck compte une Légendaire et 12 cartes de base en deux exemplaires, et les deux decks d'un joueur ne pouvaient pas répéter un personnage.
+
+| Légendaire | Joueurs | Part du champ | Au Top 8 | Bilan suisse de ces joueurs |
+| --- | --- | --- | --- | --- |
+| Legion of the Dead | 107 | 84 % | 6 | 346-343 (50,2 %) |
+| Three Not So Little Pigs | 97 | 76 % | 6 | 316-308 (50,6 %) |
+| Van Helsing | 27 | 21 % | 2 | 90-85 (51,4 %) |
+| Robin Hood | 6 | 5 % | 2 | 26-14 (65,0 %) |
+| Wicked Stepmother | 4 | 3 % | 0 | 15-13 |
+| Mulan | 4 | 3 % | 0 | 7-15 |
+| Dracula | 4 | 3 % | 0 | 8-15 |
+| King Arthur | 3 | 2 % | 0 | 7-11 |
+| Dorothy | 3 | 2 % | 0 | 4-12 |
+| Queen of Hearts | 1 | 1 % | 0 | 1-4 |
+
+La dernière colonne additionne les matchs suisses de tous ceux qui avaient cette Légendaire, donc chaque match compte pour les deux decks d'un joueur : elle dit comment ces joueurs s'en sont sortis, pas un deck isolé. Le Tournament Hub donne le score de chaque match, mais pas le deck qui a gagné chaque partie.
+
+82 joueurs, 64 % du champ, avaient exactement Legion of the Dead et Three Not So Little Pigs. Viennent ensuite Legion of the Dead avec [Van Helsing](/fr/cards/van-helsing) (13 joueurs) et Three Not So Little Pigs avec Van Helsing (10). Merlin, Dr. Frank, Beowulf et les deux Légendaires du patch 0.9.1, Cinderella et Phantom of the Opera, n'étaient dans aucun deck.
+
+Parmi les cartes de base, Li'l Billy Goat Gruff figurait dans 124 des 256 decks, Don Quixote et Obliterate dans 121, Forbidden Knowledge dans 115, Sherlock dans 113 et Watson dans 110.
+
+Au [Harvest Bowl](/fr/news/harvest-bowl-baine1-wins) de novembre, avec un seul deck par joueur, Three Not So Little Pigs était la Légendaire de 70 des 128 joueurs et Legion of the Dead celle de 19. Les deux mêmes mènent nos [Analytics](/fr/analytics) sur le patch 0.9.1 : le 20 décembre, sur 3 093 parties enregistrées avec OriginsMeta Tracker, Legion of the Dead avait gagné 57,0 % de ses 2 135 parties et Three Not So Little Pigs 53,5 % de ses 1 212.
+
+## Sept rondes suisses {#rondes-suisses}
+
+Le tournoi principal a commencé le samedi 19 décembre à 16 h, heure de Paris, avec 128 joueurs : les 44 premiers de la Qualification 1 et les 42 premiers des Qualifications 2 et 3, jouées les 17 et 18 décembre. Sept rondes suisses, éliminé après quatre défaites, sans limite de temps par ronde.
+
+Il n'y a eu qu'un 7-0, celui de stefsot. Sept joueurs ont terminé à 6-1 et tous les sept sont entrés au Top 8, dans l'ordre des départages : points de match, puis pourcentage de matchs gagnés des adversaires, pourcentage de parties gagnées et pourcentage de parties gagnées des adversaires. 21 autres ont terminé à 5-2, à une victoire du Top 8. Le classement complet et les formations sont sur la [page du tournoi](https://compete.origins-tcg.com/tournaments/christmas-clash/standings) du Tournament Hub, et notre calendrier garde la [fiche de l'événement](/fr/tournaments#christmas-clash).
+
+## Récompenses {#recompenses}
+
+Koin a publié la dotation sur Steam le 14 décembre. Contrairement au Harvest Bowl, il n'y a qu'une seule carte promo du tournoi, [Spellbook](/fr/cards/spellbook), avec trois tampons : Top 32, Top 8 et première place. Les promos ne se cumulent pas : stefsot reçoit donc la Spellbook 1/1 de première place. En plus :
+
+- **Des boosters** à partir du Top 64, jusqu'à une caisse complète pour la première place. Les boosters ne sont pas encore actifs dans le jeu.
+- **Un dos de carte exclusif** pour tous ceux qui sont passés par une qualification, et un second pour le Top 4 : stefsot, Hinvidia, Emi et Axel.
+
+## Ce que nous ne savons pas encore {#a-savoir}
+
+- Quand les récompenses arriveront sur les comptes, et quand on pourra ouvrir les boosters.
+- La date du prochain tournoi de Koin.
+- Quel deck a gagné chaque partie : le Tournament Hub ne publie que le score des matchs.
+
+Sources : les pages du Christmas Clash sur le Tournament Hub de Koin Games (présentation, classement avec le tableau du Top 8, joueurs et decks), lues le 20 décembre 2026 à 20 h 30, heure de Paris, après la finale ; les publications Steam de Koin du 7 décembre (format et dates) et du 14 décembre (dotation) ; la publication officielle d'Origins TCG sur X qui annonçait la finale.`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Patch 0.9.1 d'Origins TCG : decks Phantom of the Opera et Cinderella, 19 cartes modifiées, cinq nouveaux lieux",
     metaTitle: "Patch 0.9.1 d'Origins TCG : 2 decks, 19 changements",

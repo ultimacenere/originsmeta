@@ -7,6 +7,122 @@ import type { NewsCopy } from "./news-fr";
  * carte uguali a quelli del gioco (card-lore-ru.ts, docs/testi-ufficiali/ru.tsv): regole e glossario in docs/russo.md.
  */
 export const ruText: Record<string, NewsCopy> = {
+  "christmas-clash-stefsot-wins": {
+    title: "stefsot без поражений берёт Christmas Clash по Origins TCG с Legion of the Dead и Three Not So Little Pigs",
+    metaTitle: "stefsot выигрывает Christmas Clash по Origins TCG",
+    description:
+      "stefsot без поражений выигрывает Christmas Clash по Origins TCG с Legion of the Dead и Pigs: 2:0 в финале с Hinvidia. Top 8, колоды всех 128 игроков и призы.",
+    summary:
+      "stefsot выигрывает Christmas Clash, рождественский турнир Koin Games по Origins TCG, не проиграв ни одного матча: 7:0 в швейцарской системе, затем 2:0 против hawk, Axel и, в финале, Hinvidia. У stefsot были Legion of the Dead и Three Not So Little Pigs — пара, которую выбрали 82 из 128 игроков, — и промокарта Spellbook 1/1 за первое место.",
+    highlights: [
+      { label: "Победа stefsot", text: "десять матчей из десяти, с Legion of the Dead и Three Not So Little Pigs", anchor: "pobeda" },
+      { label: "Top 8", text: "пятеро из восьми с той же парой, Robin Hood в финале", anchor: "top-8" },
+      { label: "Колоды", text: "Legion of the Dead в 107 из 128 составов", anchor: "kolody" },
+      { label: "Семь туров швейцарской системы", text: "единственные 7:0 и все семь результатов 6:1 в Top 8", anchor: "shveytsarskaya-sistema" },
+      { label: "Призы", text: "Spellbook 1/1 и целый кейс бустеров за первое место", anchor: "prizy" },
+    ],
+    faq: [
+      { q: "Кто выиграл Christmas Clash по Origins TCG?", a: "stefsot, с Legion of the Dead и Three Not So Little Pigs: 7:0 в швейцарской системе, затем 2:0 против hawk, Axel и, в финале, Hinvidia." },
+      { q: "Какие Легендарные карты чаще всего играли на Christmas Clash?", a: "Legion of the Dead — у 107 из 128 игроков, и Three Not So Little Pigs — у 97; ровно эту пару взяли 82 игрока. Следом идёт Van Helsing — 27." },
+      { q: "Что получает первое место на Christmas Clash?", a: "Промокарту Spellbook 1/1 за первое место, бустеры вплоть до целого кейса, рубашку для всех, кто прошёл квалификацию, и рубашку Top 4 — по списку призов Koin от 14 декабря." },
+    ],
+    body: `Победа в Christmas Clash — турнире по Origins TCG, который Koin Games провела с 17 по 20 декабря 2026 года на собственном Tournament Hub, на патче 0.9.1, — досталась stefsot. 128 игроков, прошедших три открытые квалификации, играли в Conquest: по две колоды у каждого, до двух побед, и чтобы выиграть матч, нужно выиграть по партии каждой колодой. На счету stefsot все десять матчей — семь в швейцарской системе и три в Top 8, — а в воскресенье, 20 декабря, финал против Hinvidia закончился со счётом 2:0.
+
+## Победа stefsot без единого проигранного матча {#pobeda}
+
+У stefsot были [Legion of the Dead](/ru/cards/legion-of-the-dead) и [Three Not So Little Pigs](/ru/cards/three-not-so-little-pigs) — самую популярную пару турнира. Выходные stefsot:
+
+- **Швейцарская система, 7:0.** Единственный идеальный результат из 128, с четырьмя проигранными партиями за семь матчей: первый номер посева в Top 8.
+- **Четвертьфинал:** 2:0 против hawk.
+- **Полуфинал:** 2:0 против Axel.
+- **Финал:** 2:0 против Hinvidia с колодами Robin Hood и Legion of the Dead.
+
+Оба списка, открытые на Tournament Hub с момента закрытия приёма колод:
+
+- **Legion of the Dead:** Bridge Troll, Count Orlok, Don Quixote, Forbidden Knowledge, Humpty, Li'l Billy Goat Gruff, Mary, Queen Guinevere, Rain of Arrows, Scarecrow, Searing Light и Sherlock. Код для игры **OTCG26MPBCJ4AC4X6WDCN4K0J1E12H3HS0**.
+- **Three Not So Little Pigs:** Boogeyman, Dark Omen, Gargoyle, Golden Egg, Grendel, Jabberwock, Obliterate, Poison Apple, Red Knight, Three Musketeers, Watson и Wicked Witch of the West. Код для игры **OTCG2DG1H4391N6F7404GR2P2423649C9M**.
+
+Коды можно вставить в игру и в наш [конструктор колод](/ru/deck-builder).
+
+## Top 8 {#top-8}
+
+Top 8 проходил по системе одиночного выбывания, с посевом по таблице швейцарской системы, в воскресенье с 18:00 по московскому времени (15:00 UTC), в прямом эфире на официальном Twitch-канале.
+
+| Посев | Ник | Легендарные карты | Результат |
+| --- | --- | --- | --- |
+| 1 | stefsot | Legion of the Dead, Three Not So Little Pigs | Победа |
+| 2 | Emi | Three Not So Little Pigs, Van Helsing | Полуфинал |
+| 3 | ragnarosich | Van Helsing, Robin Hood | Четвертьфинал |
+| 4 | Axel | Three Not So Little Pigs, Legion of the Dead | Полуфинал |
+| 5 | BRILEV | Three Not So Little Pigs, Legion of the Dead | Четвертьфинал |
+| 6 | Hinvidia | Robin Hood, Legion of the Dead | Финал |
+| 7 | GG00 | Legion of the Dead, Three Not So Little Pigs | Четвертьфинал |
+| 8 | hawk | Legion of the Dead, Three Not So Little Pigs | Четвертьфинал |
+
+**Четвертьфиналы**
+
+- stefsot (1) обыгрывает hawk (8) — 2:0
+- Axel (4) обыгрывает BRILEV (5) — 2:0
+- Emi (2) обыгрывает GG00 (7) — 2:0
+- Hinvidia (6) обыгрывает ragnarosich (3) — 2:1
+
+**Полуфиналы**
+
+- stefsot обыгрывает Axel — 2:0
+- Hinvidia обыгрывает Emi — 2:1
+
+**Финал**
+
+- stefsot обыгрывает Hinvidia — 2:0
+
+Пятеро из восьми играли Legion of the Dead вместе с Three Not So Little Pigs. [Robin Hood](/ru/cards/robin-hood), которого выбрали всего 6 из 128 игроков, был у двоих в Top 8 и дошёл до финала вместе с Hinvidia.
+
+## Колоды 128 игроков {#kolody}
+
+Все составы стали открытыми на Tournament Hub после закрытия приёма колод. Каждая колода — это Легендарная карта и 12 базовых карт по две копии, а две колоды одного игрока не могли повторять персонажа.
+
+| Легендарная карта | Игроки | Доля поля | В Top 8 | Результат этих игроков в швейцарке |
+| --- | --- | --- | --- | --- |
+| Legion of the Dead | 107 | 84% | 6 | 346-343 (50,2%) |
+| Three Not So Little Pigs | 97 | 76% | 6 | 316-308 (50,6%) |
+| Van Helsing | 27 | 21% | 2 | 90-85 (51,4%) |
+| Robin Hood | 6 | 5% | 2 | 26-14 (65,0%) |
+| Wicked Stepmother | 4 | 3% | 0 | 15-13 |
+| Mulan | 4 | 3% | 0 | 7-15 |
+| Dracula | 4 | 3% | 0 | 8-15 |
+| King Arthur | 3 | 2% | 0 | 7-11 |
+| Dorothy | 3 | 2% | 0 | 4-12 |
+| Queen of Hearts | 1 | 1% | 0 | 1-4 |
+
+Последний столбец суммирует матчи швейцарской системы всех, у кого была эта Легендарная карта, поэтому каждый матч засчитывается обеим колодам игрока: он показывает, как сыграли эти игроки, а не отдельная колода. Tournament Hub показывает счёт каждого матча, но не то, какая колода выиграла каждую партию.
+
+82 игрока, 64% поля, взяли ровно Legion of the Dead и Three Not So Little Pigs. Дальше идут Legion of the Dead с [Van Helsing](/ru/cards/van-helsing) (13 игроков) и Three Not So Little Pigs с Van Helsing (10). Merlin, Dr. Frank, Beowulf и обе Легендарные карты патча 0.9.1, Cinderella и Phantom of the Opera, не попали ни в одну колоду.
+
+Из базовых карт Li'l Billy Goat Gruff была в 124 из 256 колод, Don Quixote и Obliterate — в 121, Forbidden Knowledge — в 115, Sherlock — в 113, Watson — в 110.
+
+На [Harvest Bowl](/ru/news/harvest-bowl-baine1-wins) в ноябре, с одной колодой на игрока, Three Not So Little Pigs была Легендарной картой у 70 из 128 игроков, а Legion of the Dead — у 19. Эти же две карты лидируют в нашей [аналитике](/ru/analytics) по патчу 0.9.1: на 20 декабря, по 3093 партиям, записанным через OriginsMeta Tracker, Legion of the Dead выиграла 57,0% из своих 2135 партий, а Three Not So Little Pigs — 53,5% из 1212.
+
+## Семь туров швейцарской системы {#shveytsarskaya-sistema}
+
+Основной турнир начался в субботу, 19 декабря, в 18:00 по московскому времени (15:00 UTC) со 128 игроками: лучшие 44 из Квалификации 1 и лучшие 42 из Квалификаций 2 и 3, сыгранных 17 и 18 декабря. Семь туров швейцарской системы, выбывание после четырёх поражений, без ограничения времени на тур.
+
+Результат 7:0 — только у stefsot. Семь игроков закончили с результатом 6:1, и все семь вышли в Top 8, а их порядок определили дополнительные показатели: очки за матчи, затем процент побед соперников в матчах, процент выигранных партий и процент выигранных партий соперников. Ещё 21 игрок закончил с 5:2, в одной победе от Top 8. Полная таблица и составы — на [странице турнира](https://compete.origins-tcg.com/tournaments/christmas-clash/standings) на Tournament Hub, а в нашем календаре есть [карточка события](/ru/tournaments#christmas-clash).
+
+## Призы {#prizy}
+
+Koin опубликовала список призов в Steam 14 декабря. В отличие от Harvest Bowl, у турнира одна промокарта, [Spellbook](/ru/cards/spellbook), с тремя штампами: Top 32, Top 8 и первое место. Промокарты не суммируются, так что stefsot получает Spellbook 1/1 за первое место. Кроме того:
+
+- **Бустеры** начиная с Top 64, вплоть до целого кейса за первое место. Бустеры в игре пока не работают.
+- **Эксклюзивная рубашка карт** для всех, кто прошёл квалификацию, и вторая — для Top 4: stefsot, Hinvidia, Emi и Axel.
+
+## Чего мы пока не знаем {#chego-my-poka-ne-znaem}
+
+- Когда призы придут на аккаунты и когда можно будет открывать бустеры.
+- Дату следующего турнира Koin.
+- Какая колода выиграла каждую партию: Tournament Hub публикует только счёт матчей.
+
+Источники: страницы Christmas Clash на Tournament Hub от Koin Games (обзор, таблица с сеткой Top 8, игроки и колоды), прочитанные 20 декабря 2026 года в 22:30 по московскому времени, после финала; посты Koin в Steam от 7 декабря (формат и даты) и от 14 декабря (призы); официальный пост Origins TCG в X с объявлением финала.`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Патч 0.9.1 Origins TCG: колоды Phantom of the Opera и Cinderella, изменения 19 карт и пять новых локаций",
     metaTitle: "Патч 0.9.1 Origins TCG: две колоды, 19 изменений",
