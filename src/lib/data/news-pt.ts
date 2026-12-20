@@ -10,6 +10,108 @@ import type { NewsCopy } from "./news-fr";
  * "Atualização de …" per gli articoli aggiornati).
  */
 export const ptText: Record<string, NewsCopy> = {
+  "christmas-clash-stefsot-wins": {
+    title: "stefsot vence o Christmas Clash de Origins TCG: 7-0 no suíço e depois só 2-0 no Top 8",
+    metaTitle: "stefsot vence o Christmas Clash de Origins TCG",
+    description:
+      "stefsot vence o Christmas Clash de Origins TCG com Legion of the Dead e Three Not So Little Pigs, 2-0 sobre Hinvidia na final. Top 8, decks e prêmios.",
+    summary:
+      "stefsot venceu o Christmas Clash, o torneio de Natal da Koin Games para Origins TCG, disputado de 17 a 20 de dezembro de 2026 no novo Tournament Hub da Koin. Com Legion of the Dead e Three Not So Little Pigs, stefsot fechou o suíço em 7-0, o único resultado perfeito entre 128 jogadores, e não perdeu nenhuma partida no Top 8: 2-0 sobre hawk, sobre Axel e, na final, sobre Hinvidia. Uma semana antes, stefsot tinha vencido o Gladiator Showdown no OriginsMeta.",
+    highlights: [
+      { label: "stefsot vence", text: "7-0 no suíço e depois só 2-0", anchor: "vitoria" },
+      { label: "O Top 8", text: "Hinvidia chega à final como cabeça de chave número 6", anchor: "top-8" },
+      { label: "Os decks", text: "Legion of the Dead em 107 duplas de 128", anchor: "decks" },
+      { label: "Sete rodadas de suíço", text: "um único 7-0, e todos os 6-1 no Top 8", anchor: "suico" },
+      { label: "Prêmios", text: "a Spellbook 1/1 e uma caixa inteira de pacotes para stefsot", anchor: "premios" },
+      { label: "Próximos torneios", text: "um Wonderland de Natal no OriginsMeta", anchor: "proximos-torneios" },
+    ],
+    body: `O Christmas Clash terminou no domingo, 20 de dezembro, com a final entre stefsot e Hinvidia, 2-0. A Koin anunciou o resultado no Discord oficial às 18:42, no horário italiano.
+
+## Como stefsot venceu {#vitoria}
+
+stefsot jogou com [Legion of the Dead](/pt/cards/legion-of-the-dead) e [Three Not So Little Pigs](/pt/cards/three-not-so-little-pigs), a dupla mais comum do torneio. O caminho:
+
+- Classificatória 1, 17 de dezembro: quinto lugar com 6-1, entre 486 inscritos.
+- Suíço, 19 de dezembro: 7-0, o único resultado sem derrotas entre os 128.
+- Quartas de final: 2-0 contra hawk.
+- Semifinal: 2-0 contra Axel.
+- Final: 2-0 contra Hinvidia.
+
+Seis partidas jogadas no Top 8, seis vencidas. O nome já é conhecido no OriginsMeta: em 13 de dezembro, stefsot venceu o [Gladiator Showdown](/pt/tournaments/gladiator-showdown-2af7), com 277 jogadores, numa final de 2-0 contra lubio14, e na [Harvest Bowl](/pt/news/harvest-bowl-baine1-wins) a única derrota de Baine1 no suíço, antes do título, veio contra stefsot: 0-2 na rodada 3.
+
+## O Top 8 {#top-8}
+
+As cabeças de chave saíram da classificação do suíço. A cabeça de chave mais bem colocada venceu três das quatro quartas de final, e só dois confrontos do Top 8 foram à terceira partida, os dois vencidos por Hinvidia.
+
+Quartas de final:
+
+- stefsot (1) venceu hawk (8) por 2-0
+- Axel (4) venceu BRILEV (5) por 2-0
+- Emi (2) venceu GG00 (7) por 2-0
+- Hinvidia (6) venceu ragnarosich (3) por 2-1
+
+Semifinais:
+
+- stefsot venceu Axel por 2-0
+- Hinvidia venceu Emi por 2-1
+
+Final:
+
+- stefsot venceu Hinvidia por 2-0
+
+Hinvidia, com perfil da Itália, chegou à final como cabeça de chave número 6. ragnarosich volta a um Top 8 depois da semifinal na Harvest Bowl. Classificação, chave e listas estão na [página do torneio no Tournament Hub](https://compete.origins-tcg.com/tournaments/christmas-clash/standings).
+
+## Os decks {#decks}
+
+O formato era Conquest: dois decks por jogador, sem nenhuma carta em comum e sem banimentos, e era preciso vencer com os dois decks para ganhar um confronto em melhor de três. As 128 listas são públicas no Tournament Hub.
+
+Os decks de stefsot:
+
+- Legion of the Dead com Bridge Troll, Count Orlok, Don Quixote, Forbidden Knowledge, Humpty, Li'l Billy Goat Gruff, Mary, Queen Guinevere, Rain of Arrows, Scarecrow, Searing Light e Sherlock. Código do jogo: \`OTCG26MPBCJ4AC4X6WDCN4K0J1E12H3HS0\`
+- Three Not So Little Pigs com Boogeyman, Dark Omen, Gargoyle, Golden Egg, Grendel, Jabberwock, Obliterate, Poison Apple, Red Knight, Three Musketeers, Watson e Wicked Witch of the West. Código do jogo: \`OTCG2DG1H4391N6F7404GR2P2423649C9M\`
+
+Os decks de Hinvidia:
+
+- [Robin Hood](/pt/cards/robin-hood) com Bandersnatch, Bass Reeves, Boitata, Don Quixote, En Passant, Frog Prince, Li'l Billy Goat Gruff, Red Knight, Roo, Sherlock, Stroke of Midnight e Watson. Código do jogo: \`OTCG2KWV2RQ8J8FTBB25WFK8J11GGMDRCR\`
+- Legion of the Dead com Bagheera, Balor, Count Orlok, El Charro Negro, Flying Monkey, Forbidden Knowledge, Jabberwock, Obliterate, Paul Bunyan, Rumple, Scarecrow e Searing Light. Código do jogo: \`OTCG2YM9SFBC15EN3Y4AKP2QBHGPV8S0\`
+
+As Lendárias do Top 8:
+
+| Cabeça de chave | Nome | Decks | Resultado |
+| --- | --- | --- | --- |
+| 1 | stefsot | Legion of the Dead + Three Not So Little Pigs | Vitória |
+| 2 | Emi | Three Not So Little Pigs + Van Helsing | Semifinal |
+| 3 | ragnarosich | Van Helsing + Robin Hood | Quartas |
+| 4 | Axel | Three Not So Little Pigs + Legion of the Dead | Semifinal |
+| 5 | BRILEV | Three Not So Little Pigs + Legion of the Dead | Quartas |
+| 6 | Hinvidia | Robin Hood + Legion of the Dead | Final |
+| 7 | GG00 | Legion of the Dead + Three Not So Little Pigs | Quartas |
+| 8 | hawk | Legion of the Dead + Three Not So Little Pigs | Quartas |
+
+No torneio todo, Legion of the Dead estava em 107 duplas de 128 e Three Not So Little Pigs em 97. Exatamente essa dupla foi a escolha de 82 jogadores, 64% do total. Depois vieram [Van Helsing](/pt/cards/van-helsing) com 27, Robin Hood com 6, Mulan, Dracula e Wicked Stepmother com 4 cada uma, King Arthur e Dorothy com 3, Queen of Hearts com 1. Ninguém levou Phantom of the Opera ou Cinderella, as duas Lendárias lançadas em 16 de dezembro com a [0.9.1](/pt/news/patch-notes-1216-phantom-cinderella). Na Harvest Bowl, com um único deck por jogador, Legion of the Dead tinha sido a Lendária de 19 dos 128 jogadores.
+
+## Sete rodadas de suíço {#suico}
+
+No sábado, 19 de dezembro, a partir das 16:00 no horário italiano, os 128 classificados jogaram sete rodadas de suíço, com eliminação na quarta derrota. stefsot fechou em 7-0. Sete jogadores fecharam em 6-1 e os sete entraram no Top 8, na ordem dada pelos critérios de desempate: pontos, depois a porcentagem de confrontos vencidos pelos adversários, a porcentagem de partidas vencidas e a porcentagem de partidas vencidas pelos adversários. Outros 21 fecharam em 5-2, a uma vitória do Top 8, e 64 saíram na quarta derrota.
+
+## Três classificatórias {#classificatorias}
+
+As classificatórias não tinham limite de vagas e dava para jogar as três: quinta-feira, 17 de dezembro, às 18:00 (486 inscritos), sexta, 18, às 2:00 da madrugada (281) e sexta, 18, às 12:00 (283), no horário italiano. Passavam os 44 primeiros da primeira e os 42 primeiros das outras duas. A Koin organizou o torneio no seu novo Tournament Hub, que o próprio estúdio ainda chama de trabalho em andamento; a Harvest Bowl de novembro foi disputada na plataforma de torneios do OriginsMeta.
+
+## Prêmios {#premios}
+
+Segundo o post da Koin no Steam de 14 de dezembro:
+
+- Uma única promo de torneio, Spellbook, com três selos: Top 32, Top 8 e primeiro lugar. As promos não se somam, então stefsot recebe a cópia 1/1 do primeiro lugar.
+- Pacotes a partir do Top 64, até uma caixa inteira para quem vence o torneio. Os pacotes ainda não estão no jogo.
+- Um verso de carta exclusivo para todos que passaram por uma classificatória, ou seja, os 128, e um segundo verso de carta para o Top 4: stefsot, Hinvidia, Emi e Axel.
+
+## Próximos torneios {#proximos-torneios}
+
+No OriginsMeta, o próximo torneio público é o [Wednesday Night Wonderland, Christmas Edition](/pt/tournaments/wednesday-night-wonderland-week-4-43a4), em eliminação dupla, em 24 de dezembro às 00:30 UTC (noite do dia 23 nos Estados Unidos), com 42 inscritos em 20 de dezembro. A Koin disse que, com o set completo, no início de 2027, todos os torneios oficiais passam para o seu Tournament Hub, com desafios semanais, eventos mensais e o Mundial: [os planos da Koin](/pt/news/origins-tcg-competitive-ecosystem-2027).
+
+Fontes: chave, classificação e listas dos decks no Tournament Hub da Koin (consultados em 20 de dezembro de 2026), os posts da Koin no Steam de 7 e 14 de dezembro sobre formato e prêmios, o anúncio no Discord oficial em 20 de dezembro e, para o Gladiator Showdown e a Harvest Bowl, os dados dos torneios no OriginsMeta.`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Patch 0.9.1 de Origins TCG: decks de Phantom of the Opera e Cinderella, 19 cartas mudam e cinco locais novos",
     metaTitle: "Patch 0.9.1 de Origins TCG: 2 decks, 19 mudanças",

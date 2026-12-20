@@ -7,6 +7,108 @@ import type { NewsCopy } from "./news-fr";
  * carte uguali a quelli del gioco (card-lore-ru.ts, docs/testi-ufficiali/ru.tsv): regole e glossario in docs/russo.md.
  */
 export const ruText: Record<string, NewsCopy> = {
+  "christmas-clash-stefsot-wins": {
+    title: "stefsot выигрывает Christmas Clash по Origins TCG: 7:0 в швейцарской системе, затем только 2:0 в Top 8",
+    metaTitle: "stefsot выигрывает Christmas Clash по Origins TCG",
+    description:
+      "stefsot выигрывает Christmas Clash по Origins TCG с Legion of the Dead и Three Not So Little Pigs: 2:0 в финале с Hinvidia. Top 8, колоды и призы турнира.",
+    summary:
+      "Победа в Christmas Clash, рождественском турнире Koin Games по Origins TCG, досталась stefsot. Турнир прошёл с 17 по 20 декабря 2026 года на новом Tournament Hub от Koin. С колодами Legion of the Dead и Three Not So Little Pigs у stefsot 7:0 в швейцарской системе, единственный идеальный результат среди 128 участников, а в Top 8 ни одной проигранной партии: 2:0 против hawk, против Axel и в финале против Hinvidia. За неделю до этого Gladiator Showdown на OriginsMeta тоже остался за stefsot.",
+    highlights: [
+      { label: "Победа stefsot", text: "7:0 в швейцарской системе, затем только 2:0", anchor: "pobeda" },
+      { label: "Top 8", text: "Hinvidia доходит до финала с шестого номера посева", anchor: "top-8" },
+      { label: "Колоды", text: "Legion of the Dead в 107 парах из 128", anchor: "kolody" },
+      { label: "Семь туров швейцарской системы", text: "единственные 7:0, и все 6:1 в Top 8", anchor: "shveytsarskaya-sistema" },
+      { label: "Призы", text: "Spellbook 1/1 и целый кейс бустеров для stefsot", anchor: "prizy" },
+      { label: "Следующие турниры", text: "рождественский Wonderland на OriginsMeta", anchor: "sleduyushchie-turniry" },
+    ],
+    body: `Christmas Clash завершился в воскресенье, 20 декабря, финалом stefsot против Hinvidia со счётом 2:0. Koin объявила результат в официальном Discord в 18:42 по итальянскому времени.
+
+## Путь stefsot к победе {#pobeda}
+
+Колоды stefsot: [Legion of the Dead](/ru/cards/legion-of-the-dead) и [Three Not So Little Pigs](/ru/cards/three-not-so-little-pigs), самая частая пара турнира. По этапам:
+
+- Квалификация 1, 17 декабря: пятое место с результатом 6:1 среди 486 участников.
+- Швейцарская система, 19 декабря: 7:0, единственный результат без поражений среди 128 игроков.
+- Четвертьфинал: 2:0 против hawk.
+- Полуфинал: 2:0 против Axel.
+- Финал: 2:0 против Hinvidia.
+
+В Top 8 сыграно шесть партий, и все шесть выиграны. На OriginsMeta это имя уже знакомо: 13 декабря победа в [Gladiator Showdown](/ru/tournaments/gladiator-showdown-2af7) на 277 игроков досталась stefsot, с финалом 2:0 против lubio14, а на [Harvest Bowl](/ru/news/harvest-bowl-baine1-wins) единственное поражение Baine1 в швейцарской системе, ещё до титула, случилось именно в матче со stefsot: 0:2 в третьем туре.
+
+## Top 8 {#top-8}
+
+Номера посева определила таблица швейцарской системы. Три четвертьфинала из четырёх выиграли игроки с более высоким посевом, и только два матча Top 8 дошли до третьей партии, оба остались за Hinvidia.
+
+Четвертьфиналы:
+
+- stefsot (1) обыгрывает hawk (8) со счётом 2:0
+- Axel (4) обыгрывает BRILEV (5) со счётом 2:0
+- Emi (2) обыгрывает GG00 (7) со счётом 2:0
+- Hinvidia (6) обыгрывает ragnarosich (3) со счётом 2:1
+
+Полуфиналы:
+
+- stefsot обыгрывает Axel со счётом 2:0
+- Hinvidia обыгрывает Emi со счётом 2:1
+
+Финал:
+
+- stefsot обыгрывает Hinvidia со счётом 2:0
+
+Судя по профилю, Hinvidia из Италии и доходит до финала с шестого номера посева. ragnarosich снова в Top 8 после полуфинала Harvest Bowl. Таблица, сетка и списки колод есть на [странице турнира на Tournament Hub](https://compete.origins-tcg.com/tournaments/christmas-clash/standings).
+
+## Колоды {#kolody}
+
+Формат Conquest: две колоды на игрока, без общих карт и без банов, а чтобы выиграть матч до двух побед, нужно победить обеими колодами. Все 128 списков открыты на Tournament Hub.
+
+Колоды stefsot:
+
+- Legion of the Dead с картами Bridge Troll, Count Orlok, Don Quixote, Forbidden Knowledge, Humpty, Li'l Billy Goat Gruff, Mary, Queen Guinevere, Rain of Arrows, Scarecrow, Searing Light и Sherlock. Код игры: \`OTCG26MPBCJ4AC4X6WDCN4K0J1E12H3HS0\`
+- Three Not So Little Pigs с картами Boogeyman, Dark Omen, Gargoyle, Golden Egg, Grendel, Jabberwock, Obliterate, Poison Apple, Red Knight, Three Musketeers, Watson и Wicked Witch of the West. Код игры: \`OTCG2DG1H4391N6F7404GR2P2423649C9M\`
+
+Колоды Hinvidia:
+
+- [Robin Hood](/ru/cards/robin-hood) с картами Bandersnatch, Bass Reeves, Boitata, Don Quixote, En Passant, Frog Prince, Li'l Billy Goat Gruff, Red Knight, Roo, Sherlock, Stroke of Midnight и Watson. Код игры: \`OTCG2KWV2RQ8J8FTBB25WFK8J11GGMDRCR\`
+- Legion of the Dead с картами Bagheera, Balor, Count Orlok, El Charro Negro, Flying Monkey, Forbidden Knowledge, Jabberwock, Obliterate, Paul Bunyan, Rumple, Scarecrow и Searing Light. Код игры: \`OTCG2YM9SFBC15EN3Y4AKP2QBHGPV8S0\`
+
+Легендарные карты Top 8:
+
+| Посев | Ник | Колоды | Результат |
+| --- | --- | --- | --- |
+| 1 | stefsot | Legion of the Dead + Three Not So Little Pigs | Победа |
+| 2 | Emi | Three Not So Little Pigs + Van Helsing | Полуфинал |
+| 3 | ragnarosich | Van Helsing + Robin Hood | Четвертьфинал |
+| 4 | Axel | Three Not So Little Pigs + Legion of the Dead | Полуфинал |
+| 5 | BRILEV | Three Not So Little Pigs + Legion of the Dead | Четвертьфинал |
+| 6 | Hinvidia | Robin Hood + Legion of the Dead | Финал |
+| 7 | GG00 | Legion of the Dead + Three Not So Little Pigs | Четвертьфинал |
+| 8 | hawk | Legion of the Dead + Three Not So Little Pigs | Четвертьфинал |
+
+По всему турниру Legion of the Dead была в 107 парах из 128, а Three Not So Little Pigs в 97. Именно эту пару взяли 82 игрока, 64% участников. Дальше идут [Van Helsing](/ru/cards/van-helsing) (27), Robin Hood (6), Mulan, Dracula и Wicked Stepmother (по 4), King Arthur и Dorothy (по 3) и Queen of Hearts (1). Никто не взял Phantom of the Opera или Cinderella, две Легендарные карты, вышедшие 16 декабря с [0.9.1](/ru/news/patch-notes-1216-phantom-cinderella). На Harvest Bowl, где у каждого игрока была одна колода, Legion of the Dead была Легендарной картой 19 игроков из 128.
+
+## Семь туров швейцарской системы {#shveytsarskaya-sistema}
+
+В субботу, 19 декабря, с 16:00 по итальянскому времени 128 прошедших квалификацию игроков сыграли семь туров швейцарской системы с выбыванием после четвёртого поражения. У stefsot итог 7:0. У семи игроков 6:1, и все семеро вышли в Top 8 в порядке дополнительных показателей: очки, затем процент побед соперников в матчах, процент выигранных партий и процент выигранных партий соперников. Ещё у 21 игрока 5:2, на одну победу меньше, чем нужно для Top 8, а 64 выбыли после четвёртого поражения.
+
+## Три квалификации {#kvalifikatsii}
+
+У квалификаций не было лимита мест, и можно было сыграть все три: в четверг, 17 декабря, в 18:00 (486 участников), в пятницу, 18 декабря, в 2:00 ночи (281) и в пятницу, 18 декабря, в 12:00 (283), по итальянскому времени. Дальше проходили первые 44 из первой и первые 42 из двух других. Koin провела турнир на своём новом Tournament Hub, который сама студия называет ещё не доделанным; Harvest Bowl в ноябре проходил на турнирной платформе OriginsMeta.
+
+## Призы {#prizy}
+
+По посту Koin в Steam от 14 декабря:
+
+- Одно турнирное промо, Spellbook, с тремя штампами: Top 32, Top 8 и первое место. Промо не суммируются, поэтому stefsot получает экземпляр 1/1 за первое место.
+- Бустеры начиная с Top 64 и вплоть до целого кейса за победу в турнире. Бустеров в игре пока нет.
+- Эксклюзивная рубашка карт для всех, кто прошёл квалификацию, то есть для всех 128, и вторая рубашка карт для Top 4: stefsot, Hinvidia, Emi и Axel.
+
+## Следующие турниры {#sleduyushchie-turniry}
+
+Следующий открытый турнир на OriginsMeta: [Wednesday Night Wonderland, Christmas Edition](/ru/tournaments/wednesday-night-wonderland-week-4-43a4) с выбыванием после двух поражений, 24 декабря в 00:30 UTC (вечер 23-го в США); на 20 декабря зарегистрировано 42 игрока. Koin говорит, что с выходом полного сета в начале 2027 года все официальные турниры переедут на её Tournament Hub, с еженедельными испытаниями, ежемесячными событиями и чемпионатом мира: [планы Koin](/ru/news/origins-tcg-competitive-ecosystem-2027).
+
+Источники: сетка, таблица и списки колод на Tournament Hub от Koin (по состоянию на 20 декабря 2026 года), посты Koin в Steam от 7 и 14 декабря о формате и призах, объявление в официальном Discord 20 декабря и, для Gladiator Showdown и Harvest Bowl, данные турниров на OriginsMeta.`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Патч 0.9.1 Origins TCG: колоды Phantom of the Opera и Cinderella, изменения 19 карт и пять новых локаций",
     metaTitle: "Патч 0.9.1 Origins TCG: две колоды, 19 изменений",

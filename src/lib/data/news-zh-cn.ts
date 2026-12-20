@@ -14,6 +14,108 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "christmas-clash-stefsot-wins": {
+    title: "stefsot 夺得 Origins TCG Christmas Clash 冠军：瑞士轮 7-0，八强后场场 2-0",
+    metaTitle: "stefsot 夺得 Origins TCG Christmas Clash 冠军",
+    description:
+      "stefsot 凭 Legion of the Dead 和 Three Not So Little Pigs 赢得 Origins TCG Christmas Clash，决赛 2-0 击败 Hinvidia。本文介绍八强赛比分、冠亚军卡组、七轮瑞士轮与各名次奖励。",
+    summary:
+      "stefsot 赢得了 Christmas Clash，这是 Koin Games 为 Origins TCG 举办的圣诞锦标赛，于 2026年12月17日至 20日在 Koin 全新的 Tournament Hub 上进行。stefsot 使用 Legion of the Dead 和 Three Not So Little Pigs，在瑞士轮中打出 7-0，是 128 名玩家中唯一的全胜战绩；进入八强后一局未失：2-0 击败 hawk 和 Axel，并在决赛中 2-0 战胜 Hinvidia。一周前，stefsot 刚刚在 OriginsMeta 上赢得 Gladiator Showdown。",
+    highlights: [
+      { label: "stefsot 夺冠", text: "瑞士轮 7-0，之后场场 2-0", anchor: "duo-guan" },
+      { label: "八强", text: "Hinvidia 以 6 号种子杀入决赛", anchor: "ba-qiang" },
+      { label: "卡组", text: "128 对组合中有 107 对带 Legion of the Dead", anchor: "ka-zu" },
+      { label: "七轮瑞士轮", text: "唯一的 7-0，所有 6-1 全部进入八强", anchor: "rui-shi-lun" },
+      { label: "奖励", text: "stefsot 获得 1/1 的 Spellbook 宣传卡和一整箱卡包", anchor: "jiang-li" },
+      { label: "接下来的锦标赛", text: "OriginsMeta 上的圣诞 Wonderland", anchor: "jie-xia-lai" },
+    ],
+    body: `Christmas Clash 于 12月20日（周日）落幕，stefsot 与 Hinvidia 的决赛以 2-0 结束。Koin 于意大利时间 18:42 在官方 Discord 上公布了结果。
+
+## stefsot 的夺冠之路 {#duo-guan}
+
+stefsot 使用的是 [Legion of the Dead](/zh-cn/cards/legion-of-the-dead) 和 [Three Not So Little Pigs](/zh-cn/cards/three-not-so-little-pigs)，这也是本次比赛最常见的组合。一路战绩：
+
+- 资格赛 1，12月17日：在 486 名报名玩家中以 6-1 排名第五。
+- 瑞士轮，12月19日：7-0，128 人中唯一不败的战绩。
+- 四分之一决赛：2-0 击败 hawk。
+- 半决赛：2-0 击败 Axel。
+- 决赛：2-0 击败 Hinvidia。
+
+八强阶段打了六局，赢了六局。这个名字在 OriginsMeta 上并不陌生：12月13日，stefsot 赢得了有 277 名玩家参加的 [Gladiator Showdown](/zh-cn/tournaments/gladiator-showdown-2af7)，决赛 2-0 击败 lubio14；而在 [Harvest Bowl](/zh-cn/news/harvest-bowl-baine1-wins) 上，最终夺冠的 Baine1 在瑞士轮中唯一的一场失利，就是第 3 轮以 0-2 输给 stefsot。
+
+## 八强 {#ba-qiang}
+
+种子排位来自瑞士轮积分榜。四场四分之一决赛中有三场由种子排位较高的一方获胜；八强阶段只有两场比赛打满三局，都由 Hinvidia 获胜。
+
+四分之一决赛：
+
+- stefsot（1）2-0 击败 hawk（8）
+- Axel（4）2-0 击败 BRILEV（5）
+- Emi（2）2-0 击败 GG00（7）
+- Hinvidia（6）2-1 击败 ragnarosich（3）
+
+半决赛：
+
+- stefsot 2-0 击败 Axel
+- Hinvidia 2-1 击败 Emi
+
+决赛：
+
+- stefsot 2-0 击败 Hinvidia
+
+资料显示来自意大利的 Hinvidia 以 6 号种子一路杀入决赛。ragnarosich 继 Harvest Bowl 打进半决赛之后再次进入八强。积分榜、对阵表和卡表都在 [Tournament Hub 的锦标赛页面](https://compete.origins-tcg.com/tournaments/christmas-clash/standings)上。
+
+## 卡组 {#ka-zu}
+
+本次比赛采用 Conquest 赛制：每位玩家带两套没有任何共同卡牌的卡组，不设禁卡，在三局两胜的比赛中必须用两套卡组都赢下一局才能拿下比赛。全部 128 份卡表都已在 Tournament Hub 上公开。
+
+stefsot 的卡组：
+
+- Legion of the Dead，搭配 Bridge Troll、Count Orlok、Don Quixote、Forbidden Knowledge、Humpty、Li'l Billy Goat Gruff、Mary、Queen Guinevere、Rain of Arrows、Scarecrow、Searing Light 和 Sherlock。游戏代码：\`OTCG26MPBCJ4AC4X6WDCN4K0J1E12H3HS0\`
+- Three Not So Little Pigs，搭配 Boogeyman、Dark Omen、Gargoyle、Golden Egg、Grendel、Jabberwock、Obliterate、Poison Apple、Red Knight、Three Musketeers、Watson 和 Wicked Witch of the West。游戏代码：\`OTCG2DG1H4391N6F7404GR2P2423649C9M\`
+
+Hinvidia 的卡组：
+
+- [Robin Hood](/zh-cn/cards/robin-hood)，搭配 Bandersnatch、Bass Reeves、Boitata、Don Quixote、En Passant、Frog Prince、Li'l Billy Goat Gruff、Red Knight、Roo、Sherlock、Stroke of Midnight 和 Watson。游戏代码：\`OTCG2KWV2RQ8J8FTBB25WFK8J11GGMDRCR\`
+- Legion of the Dead，搭配 Bagheera、Balor、Count Orlok、El Charro Negro、Flying Monkey、Forbidden Knowledge、Jabberwock、Obliterate、Paul Bunyan、Rumple、Scarecrow 和 Searing Light。游戏代码：\`OTCG2YM9SFBC15EN3Y4AKP2QBHGPV8S0\`
+
+八强的传奇卡牌：
+
+| 种子 | 选手 | 卡组 | 成绩 |
+| --- | --- | --- | --- |
+| 1 | stefsot | Legion of the Dead + Three Not So Little Pigs | 冠军 |
+| 2 | Emi | Three Not So Little Pigs + Van Helsing | 四强 |
+| 3 | ragnarosich | Van Helsing + Robin Hood | 八强 |
+| 4 | Axel | Three Not So Little Pigs + Legion of the Dead | 四强 |
+| 5 | BRILEV | Three Not So Little Pigs + Legion of the Dead | 八强 |
+| 6 | Hinvidia | Robin Hood + Legion of the Dead | 亚军 |
+| 7 | GG00 | Legion of the Dead + Three Not So Little Pigs | 八强 |
+| 8 | hawk | Legion of the Dead + Three Not So Little Pigs | 八强 |
+
+在全部 128 对卡组组合中，有 107 对带有 Legion of the Dead，97 对带有 Three Not So Little Pigs；其中 82 名玩家（64%）带的正是这两套。其后是 [Van Helsing](/zh-cn/cards/van-helsing)（27 人）、Robin Hood（6 人）、Mulan、Dracula 和 Wicked Stepmother（各 4 人）、King Arthur 和 Dorothy（各 3 人），以及 Queen of Hearts（1 人）。12月16日随 [0.9.1](/zh-cn/news/patch-notes-1216-phantom-cinderella) 推出的两张传奇卡牌 Phantom of the Opera 和 Cinderella 无人使用。在每人只带一套卡组的 Harvest Bowl 上，Legion of the Dead 是 128 名玩家中 19 人的传奇卡牌。
+
+## 七轮瑞士轮 {#rui-shi-lun}
+
+12月19日（周六）意大利时间 16:00 起，128 名晋级玩家进行了七轮瑞士轮，累计四败即被淘汰。stefsot 以 7-0 收官。七名玩家打出 6-1，七人全部进入八强，按同分排名规则排序：先比积分，再依次比较对手胜率、小局胜率和对手小局胜率。另有 21 名玩家打出 5-2，离八强只差一场胜利；64 名玩家在第四场失利后出局。
+
+## 三场资格赛 {#zi-ge-sai}
+
+资格赛不设名额上限，三场都可以参加：意大利时间 12月17日（周四）18:00（486 人报名）、12月18日（周五）凌晨 2:00（281 人）和 12月18日（周五）12:00（283 人）。第一场的前 44 名和另外两场的前 42 名晋级。Koin 在自家全新的 Tournament Hub 上举办了这次比赛，工作室自己也说这个平台仍在开发中；11月的 Harvest Bowl 则是在 OriginsMeta 的锦标赛平台上进行的。
+
+## 奖励 {#jiang-li}
+
+根据 Koin 12月14日在 Steam 上发布的帖子：
+
+- 只有一张锦标赛宣传卡 Spellbook，带三种印章：前 32 名、前 8 名和冠军。宣传卡不叠加，所以 stefsot 获得的是冠军专属的 1/1 版本。
+- 前 64 名起可获得卡包，冠军最多可获得一整箱。卡包目前还没有加入游戏。
+- 所有通过资格赛的玩家，也就是全部 128 人，都可获得一款专属卡背；前 4 名 stefsot、Hinvidia、Emi 和 Axel 还会再获得一款卡背。
+
+## 接下来的锦标赛 {#jie-xia-lai}
+
+在 OriginsMeta 上，下一场公开锦标赛是 [Wednesday Night Wonderland, Christmas Edition](/zh-cn/tournaments/wednesday-night-wonderland-week-4-43a4)，双败淘汰，时间为 12月24日 00:30 UTC（美国时间 23日晚上），截至 12月20日已有 42 名玩家报名。Koin 表示，随着完整系列在 2027 年初推出，所有官方锦标赛都将转到其 Tournament Hub 上进行，包括每周挑战赛、月度赛事和世界锦标赛：[Koin 的计划](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)。
+
+来源：Koin 的 Tournament Hub 上的对阵表、积分榜和卡表（读取于 2026年12月20日）、Koin 12月7日和 14日关于赛制与奖励的 Steam 帖子、12月20日官方 Discord 上的公告，以及 OriginsMeta 上 Gladiator Showdown 和 Harvest Bowl 的锦标赛数据。`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Origins TCG 0.9.1 补丁说明：Phantom of the Opera 与 Cinderella 卡组、19 张卡牌改动、五个新地点",
     metaTitle: "Origins TCG 0.9.1 补丁说明：两套新卡组与 19 项改动",
