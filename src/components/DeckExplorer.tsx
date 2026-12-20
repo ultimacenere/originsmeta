@@ -720,6 +720,8 @@ export function DeckExplorer({
           <p className="kicker text-chalk-muted" aria-live="polite">
             {few && !filtering ? (decks.length ? labels.firstDecks : null) : `${list.length} ${labels.results}`}
           </p>
+          {/* perché in "Di tendenza" mancano i mazzi vecchi (20/12/2026), accanto al numero che cala */}
+          {sort === "trending" && trendingPatches && labels.trendingRecent ? <p className="text-xs text-pale">{labels.trendingRecent}</p> : null}
           {filtering ? (
             <button type="button" onClick={clearFilters} className="btn btn-ghost text-xs">
               {labels.clear}
@@ -738,8 +740,6 @@ export function DeckExplorer({
               {labels.sortSaved ? <option value="saved">{labels.sortSaved}</option> : null}
             </select>
           </label>
-          {/* perché in "Di tendenza" mancano i mazzi vecchi (20/12/2026) */}
-          {sort === "trending" && trendingPatches && labels.trendingRecent ? <span className="basis-full text-right text-xs text-chalk-muted">{labels.trendingRecent}</span> : null}
         </div>
         <div className="flex gap-1 rounded-lg border border-felt-line bg-felt-deep p-1">
           <button type="button" onClick={() => setView("blocks")} className={viewBtn(view === "blocks")} aria-pressed={view === "blocks"}>
