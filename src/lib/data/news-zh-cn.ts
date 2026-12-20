@@ -49,7 +49,7 @@ Koin 在我们的网站上举办了 Harvest Bowl，这是它在抢先体验阶�
 
 我们在 11月9日发布了第一版[强度榜](/zh-cn/tier-list)。当时 S 级是 Three Not So Little Pigs、Dracula 和 Van Helsing，Legion of the Dead 在 A 级。在 0.9.1 上，截至 12月20日我们记录了 3,093 场对局：Legion of the Dead 出现在其中 2,135 场里，桌子两边都算上，胜率 57.0%。Pigs 排第二，胜率 53.5%。新的强度榜我会在 Christmas Clash 之后发布，把锦标赛的数据也放进去。
 
-12月13日是 Gladiator Showdown，277 人报名，决赛中 stefsot 以 2-0 击败 lubio14。还有你们自己办的锦标赛：kingofcanadajr 办了三场，其中有 11月27日的 Harvest Warm-up，冠军是 emiper3z。
+12月13日是 Gladiator Showdown，277 人报名，决赛中 stefsot 以 2-0 击败 lubio14。一周后，他又赢下了 Christmas Clash，这是 Koin 在自己的 Tournament Hub 上办的圣诞锦标赛：128 名选手来自三场资格赛，他在瑞士轮七战全胜，八强之后每场都是 2-0。12月20日的决赛，他击败了意大利选手 Hinvidia。stefsot 用的是 Legion of the Dead 和 Pigs，Hinvidia 用的是 Robin Hood 和 Legion of the Dead。还有你们自己办的锦标赛：kingofcanadajr 办了三场，其中有 11月27日的 Harvest Warm-up，冠军是 emiper3z。
 
 ## 一些数字 {#shu-zi}
 
@@ -63,7 +63,7 @@ Koin 在我们的网站上举办了 Harvest Bowl，这是它在抢先体验阶�
 
 Koin 在 Steam 上写道，抢先体验预计在 2027年3月17日左右结束，日期还可能会变。完整系列上线后，官方锦标赛全部迁移到 Koin 的 Tournament Hub，有每周挑战、邀请制的月度锦标赛，以及通往世界锦标赛的积分（[会怎么运作](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)）。手机版和门店活动也会到来。
 
-Christmas Clash 在 12月20日到 21日的夜里结束。接下来是新的强度榜，其他的我们会像今年一样，看 Discord 再决定。你们希望 2027 年在网站上看到什么？到[我们的 Discord](https://discord.gg/RAG7nnrNGP) 的 #feedback-sito 告诉我们。
+接下来是新的强度榜，其他的我们会像今年一样，看 Discord 再决定。你们希望 2027 年在网站上看到什么？到[我们的 Discord](https://discord.gg/RAG7nnrNGP) 的 #feedback-sito 告诉我们。
 
 *Pierluigi，Discord 上的 Aldry*`,
   },
