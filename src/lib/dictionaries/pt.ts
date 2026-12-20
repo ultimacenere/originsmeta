@@ -279,8 +279,8 @@ export const pt: Dictionary = {
   },
   cards: {
     /* title = H1 (e briciole); metaTitle = titolo in SERP, costruito sulla ricerca "origins tcg cartas / lista de cartas" (piano SEO del 25/09/2026) */
-    title: "Lista de cartas de Origins TCG",
-    metaTitle: "Cartas de Origins TCG: a lista completa",
+    title: "Lista de cartas de Origins TCG (Koin Games)",
+    metaTitle: "Cartas de Origins TCG (Koin Games): a lista completa",
     intro: "Todas as cartas do jogo, mais as cartas que elas criam e as removidas em builds anteriores: stats atuais, texto oficial em inglês, italiano, espanhol, francês, português, alemão e russo como aparece no jogo, histórico de balanceamento e a lenda de onde cada carta vem.",
     description: "Todas as cartas de Origins TCG, o jogo de cartas da Koin Games: texto oficial, stats e histórico de balanceamento, com filtros por tipo, saga e raridade.",
     /* placeholder della ricerca: la ricerca legge anche il testo della carta (24/09/2026) */

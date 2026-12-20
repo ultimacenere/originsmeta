@@ -283,8 +283,8 @@ export const zhCn: Dictionary = {
   },
   cards: {
     /* title = H1 (e briciole); metaTitle = titolo in SERP, costruito sulla ricerca "origins tcg cards / card list" (piano SEO del 25/09/2026) */
-    title: "Origins TCG 卡牌列表",
-    metaTitle: "Origins TCG 卡牌大全：完整卡牌列表",
+    title: "Origins TCG（Koin Games）卡牌列表",
+    metaTitle: "Origins TCG（Koin Games）卡牌大全：完整卡牌列表",
     intro: "游戏中的每一张卡牌，以及它们衍生的卡牌和早期版本中移除的卡牌：当前数据、游戏内的官方文本（英语、意大利语、西班牙语、法语、葡萄牙语、德语和俄语）、我们翻译的简体中文文本、平衡调整历史，以及每张卡牌背后的传说来源。",
     description: "Origins TCG（Koin Games 推出的卡牌游戏）全部卡牌一览：官方卡牌文本、费用、力量与生命值、平衡调整历史，以及每张卡背后的传说来源；还收录了衍生卡和早期版本中移除的卡牌。可按类型、系列和稀有度筛选，方便你查找卡牌、构筑卡组。",
     /* search placeholder: the search also reads the card text (24/09/2026) */

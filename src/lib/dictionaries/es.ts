@@ -280,7 +280,7 @@ export const es: Dictionary = {
   cards: {
     /* title = H1 (e briciole); metaTitle = titolo in SERP con "Koin Games", che distingue il gioco da Riftbound Origins
        (piano SEO del 25/09/2026) */
-    title: "Lista de cartas de Origins TCG",
+    title: "Lista de cartas de Origins TCG (Koin Games)",
     metaTitle: "Cartas de Origins TCG (Koin Games): lista completa",
     intro: "Todas las cartas del juego, más las cartas que crean y las retiradas en builds anteriores: estadísticas actuales, texto oficial en inglés, italiano, español, francés, portugués, alemán y ruso tal como aparece en el juego, historial de cambios de equilibrio y la leyenda de la que viene cada carta.",
     description: "Todas las cartas de Origins TCG, el juego de cartas de Koin Games: texto oficial, estadísticas y cambios de equilibrio, con filtros por tipo, saga y rareza.",

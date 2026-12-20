@@ -8,7 +8,7 @@ import { DiscordButton } from "@/components/DiscordButton";
 import { Avatar } from "@/components/AccountMenu";
 import { ZonedTime } from "@/components/ZonedTime";
 import { AnnouncementBoard } from "@/components/announcements/AnnouncementBoard";
-import { authorHandle, authorName } from "@/lib/community/util";
+import { authorName } from "@/lib/community/util";
 import { HARVEST_BOWL, fixedTimes, type HarvestStageKey } from "@/lib/harvestBowl";
 import { harvestPageData, type HarvestTournament } from "@/lib/harvestBowlData";
 import { fillHarvest, harvestBowlLabels, type HarvestBowlLabels } from "@/lib/harvestBowlLabels";
@@ -332,7 +332,8 @@ export default async function HarvestBowlPage({ params }: { params: LocaleParams
 
 function PersonLink({ p, locale }: { p: { username: string | null; display_name: string | null; avatar_url: string | null; badge?: string | null }; locale: Parameters<typeof href>[0] }) {
   const name = authorName(p);
-  const handle = authorHandle(p);
+  // 20/12/2026: il link vuole il nome utente nudo; con authorHandle diventava /u/@nome, che dà 404
+  const handle = p.username;
   const body = (
     <>
       <Avatar profile={p} name={name} size={28} />

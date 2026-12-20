@@ -182,7 +182,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Абрахам Ван Хельсинг, голландский профессор, который возглавляет охоту на Дракулу.
 - **Какие карты создаёт.** [Van Helsing's Tools](/ru/cards/van-helsings-tools): они позволяют выбрать и разыграть одну из четырёх создаваемых карт — [Holy Water](/ru/cards/holy-water), [Silver Bullet](/ru/cards/silver-bullet), [Garlic](/ru/cards/garlic) или [Wooden Stake](/ru/cards/wooden-stake) (создаваемые карты: их нет в коллекции игры, а их тексты взяты из файлов игры).
 - **Патчи.** Сам Van Helsing не менялся. В патче 0.6.2 Van Helsing's Tools стали бесплатными (1 → 0 маны), а создаваемая ими Silver Bullet стала наносить 1 урон вместо 3 ([патчноуты](/ru/news/patch-0-6-2)); с патчем демо от 21 сентября 2026 Silver Bullet может целиться и в барьеры, а Wooden Stake — в персонажей с полным Здоровьем, хотя она по-прежнему не срабатывает, если цель не ранена в момент раскрытия ([патчноуты](/ru/news/demo-patch-notes-0921)).
-- **Колоды на OriginsMeta, 25 сентября 2026.** Три: [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и [CONTROL](/ru/decks/community/control-2c2b).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Три: [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и CONTROL.
 - **Гайды.** [Гайд по колоде Van Helsing: Healing Healsing](/ru/guides/healing-healsing-guide) и [её матчапы](/ru/guides/healing-healsing-matchups).
 - **Страница карты.** [Van Helsing, Легендарная карта: характеристики и текст](/ru/cards/van-helsing).
 
@@ -252,7 +252,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Армия восставших мертвецов, последний довод некроманта.
 - **Какие карты создаёт.** [Zombie](/ru/cards/zombie), создаваемые карты 2/2 — столько, сколько нужно, чтобы заполнить ваше поле.
 - **Патчи.** Без изменений.
-- **Колоды на OriginsMeta, 25 сентября 2026.** Две: [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) и [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Две: [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) и FACE IS THE PLACE.
 - **Гайд.** [Гайд по колоде Legion of the Dead](/ru/guides/trick-or-treat-legion-guide).
 - **Страница карты.** [Legion of the Dead, Легендарная карта: характеристики и текст](/ru/cards/legion-of-the-dead).
 
@@ -267,7 +267,7 @@ export const ruText: Record<GuideSlug, GuideCopy> = {
 - **Легенда.** Три поросёнка — соломенный, деревянный и кирпичный, — которые выросли, и сдуть их теперь не так просто.
 - **Какие карты создаёт.** [Not So Little Pig](/ru/cards/not-so-little-pig), карта 3/3 с Пробивным ударом, по одной в каждой из двух других локаций.
 - **Патчи.** Патч 0.6.2: с 4/4 до 3/3, и призываемые поросята тоже стали 3/3 ([патчноуты](/ru/news/patch-0-6-2)).
-- **Колоды на OriginsMeta, 25 сентября 2026.** Четыре: [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311), [Value Board](/ru/decks/community/value-board-c44a), [VALUE MAXXING](/ru/decks/community/value-maxxing-739d) и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931).
+- **Колоды на OriginsMeta, 25 сентября 2026.** Четыре: [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311), [Value Board](/ru/decks/community/value-board-c44a), VALUE MAXXING и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931).
 - **Гайды.** [Гайд по колоде Three Not So Little Pigs](/ru/guides/three-pigs-midrange-guide) и [её матчапы](/ru/guides/three-pigs-midrange-matchups).
 - **Страница карты.** [Three Not So Little Pigs, Легендарная карта: характеристики и текст](/ru/cards/three-not-so-little-pigs).
 
@@ -432,7 +432,7 @@ Crimson Cup играли в основной демо, с её списком к
 
 **Пара ровно на границе.** [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311) (Three Not So Little Pigs) и [On Reveal Mid Range](/ru/decks/community/on-reveal-mid-range-772e) (Mulan) делят пять карт: En Passant, Ali Baba, Bagheera, Frog Prince и Ellen Trechend. В игре это десять из 25 карт каждой колоды, но считаются они за пять: 13 − 5 = **8 уникальных карт**, ровно минимум. Ещё одна общая карта — и пара перестала бы проходить.
 
-**Пара, которой не хватает одной карты.** [Buff](/ru/decks/community/buff-6f60) (Robin Hood) и [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) (Legion of the Dead) делят шесть карт: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda и Galahad. 13 − 6 = **7**: чтобы взять их вместе, одна из шести должна уйти из одной из двух колод.
+**Пара, которой не хватает одной карты.** [Buff](/ru/decks/community/buff-6f60) (Robin Hood) и FACE IS THE PLACE (Legion of the Dead) делят шесть карт: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda и Galahad. 13 − 6 = **7**: чтобы взять их вместе, одна из шести должна уйти из одной из двух колод.
 
 Если Koin считает иначе, например покопийно, цифры изменятся: мы обновим этот гайд и конструктор, как только правило объяснят.
 
@@ -452,7 +452,7 @@ Crimson Cup был турниром Steam Next Fest, а рейтинговый �
 
 К 20:00 CEST 25 сентября 2026 на OriginsMeta 20 опубликованных колод, во главе которых 10 разных Легендарных карт. Это 190 возможных пар:
 
-- у 14 пар одна и та же Легендарная карта: конструктор колод их отмечает, и на Big Bob's Playtest Battle они не могли бы оказаться в одном наборе. Часто это версии одного списка, как [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и [CONTROL](/ru/decks/community/control-2c2b) — три колоды Van Helsing, у которых 12 из 13 карт общие;
+- у 14 пар одна и та же Легендарная карта: конструктор колод их отмечает, и на Big Bob's Playtest Battle они не могли бы оказаться в одном наборе. Часто это версии одного списка, как [Healing Healsing](/ru/decks/community/healing-healsing-9411), [Cure Control](/ru/decks/community/cure-control-b630) и CONTROL — три колоды Van Helsing, у которых 12 из 13 карт общие;
 - из остальных 176 **проходят 174** по правилу 8 карт, и у 30 из них нет ни одной общей карты;
 - две не проходят, обе на 7 и обе с Buff: Buff и FACE IS THE PLACE, о которых говорилось выше, и Buff и [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) (Three Not So Little Pigs), у которых общие Bagheera, Mind Palace, Three Blind Mice, Beast, Glinda и Galahad.
 
@@ -466,19 +466,19 @@ Crimson Cup был турниром Steam Next Fest, а рейтинговый �
 | Spellcast + [The Trick-or-Treat Legion](/ru/decks/community/the-trick-or-treat-legion-72c4) | Merlin, Legion of the Dead | 2: Golden Egg, Impundulu | 11 | да |
 | [King of Value Trade](/ru/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/ru/decks/community/healing-healsing-9411) | King Arthur, Van Helsing | 4: Shahrazad, Ali Baba, Boitata, Spellbook | 9 | да |
 | [Qoh](/ru/decks/community/qoh-f876) + [Value Board](/ru/decks/community/value-board-c44a) | Queen of Hearts, Three Not So Little Pigs | 5: Bagheera, Baby Bear, Mind Palace, Ellen Trechend, Cockatrice | 8 | да, на границе |
-| [Buff](/ru/decks/community/buff-6f60) + [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) | Robin Hood, Legion of the Dead | 6 | 7 | нет |
+| [Buff](/ru/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood, Legion of the Dead | 6 | 7 | нет |
 
 Девять пар стоят ровно на 8:
 
 - [3 Pigs Mid Range](/ru/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/ru/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049)
-- [CONTROL](/ru/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/ru/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/ru/decks/community/cure-control-b630) + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/ru/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/ru/decks/community/face-is-the-place-b049) + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/ru/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/ru/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/ru/decks/community/qoh-f876) + [Value Board](/ru/decks/community/value-board-c44a)
-- [Qoh](/ru/decks/community/qoh-f876) + [VALUE MAXXING](/ru/decks/community/value-maxxing-739d)
+- [Qoh](/ru/decks/community/qoh-f876) + VALUE MAXXING
 
 Из 1140 возможных троек опубликованных колод у 867 три разные Легендарные карты, и они проходят правило во всех трёх парах.
 

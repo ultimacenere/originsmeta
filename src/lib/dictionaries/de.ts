@@ -257,8 +257,8 @@ export const de: Dictionary = {
     },
   },
   cards: {
-    title: "Origins TCG Kartenliste",
-    metaTitle: "Origins TCG Karten: die komplette Kartenliste",
+    title: "Origins TCG (Koin Games) Kartenliste",
+    metaTitle: "Origins TCG (Koin Games) Karten: die komplette Liste",
     intro: "Jede Karte des Spiels, dazu die Karten, die sie erschaffen, und die in früheren Builds entfernten: aktuelle Werte, der offizielle Text auf Englisch, Italienisch, Spanisch, Französisch, Portugiesisch, Deutsch und Russisch, wie er im Spiel steht, Balance-Historie und die Legende, aus der jede Karte stammt.",
     description: "Alle spielbaren Karten von Origins TCG, dem Kartenspiel von Koin Games: Kartentext, Werte und Balance-Historie, mit Filtern nach Typ, Saga und Seltenheit.",
     searchHint: "Name oder Text: Merlin, Beim Aufdecken…",

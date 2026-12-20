@@ -277,10 +277,10 @@ export const en = {
   },
   cards: {
     /* title = H1 (e briciole); metaTitle = titolo in SERP, costruito sulla ricerca "origins tcg cards / card list" (piano SEO del 25/09/2026) */
-    title: "Origins TCG card list",
-    metaTitle: "Origins TCG cards: the full card list",
+    title: "Origins TCG (Koin Games) card list",
+    metaTitle: "Origins TCG (Koin Games) cards: the full card list",
     intro: "Every card in the game, plus the cards they create and the ones removed in earlier builds: current stats, official text in English, Italian, Spanish, French, Portuguese, German and Russian as it reads in the game, balance history and the legend each card comes from.",
-    description: "Every card of Origins TCG, the Koin Games card game: official text, stats and balance history, with filters by type, saga and rarity.",
+    description: "Every card of Origins TCG, the Koin Games card game: official text, stats, balance history and Steam Market prices, with filters by type, saga and rarity.",
     /* search placeholder: the search also reads the card text (24/09/2026) */
     searchHint: "Name or text: Merlin, On Reveal…",
     /* l'unico tasto sotto il titolo di /cards (Pierluigi, 29/09/2026): i testi della pagina stanno in fondo */

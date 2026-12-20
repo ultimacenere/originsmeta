@@ -50,6 +50,7 @@ import { CardAltArt } from "@/components/card/CardAltArt";
 import { altArtCount, cardAltArts } from "@/lib/cardVariants";
 import { cardVariantLabels } from "@/lib/cardVariantLabels";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { marketCardLink } from "@/lib/marketCiteLabels";
 import { adsLabels } from "@/lib/adsLabels";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -236,6 +237,12 @@ export default async function CardPage({ params }: { params: Params }) {
             <a href={`#${altLabels.anchor}`} className="link-mint text-xs font-bold">
               {fill(altCount === 1 ? altLabels.jumpOne : altLabels.jumpMany, { n: altCount })} ↓
             </a>
+          ) : null}
+          {/* 20/12/2026 (analisi SEO/GEO): dalla carta ai suoi prezzi sul Mercato di Steam, tutte le versioni e i gradi */}
+          {playable && !token ? (
+            <Link href={href(locale, `/market?card=${card.slug}`)} className="link-mint text-center text-xs font-bold">
+              {fill(marketCardLink[locale], { name: card.name })} →
+            </Link>
           ) : null}
           {/* Voti alle carte da 1 a 10 (06/10/2026, Pierluigi: "subito sotto la carta la possibilità del voto"): il widget
               compatto, la fascia nella tier list dei voti e il link alla pagina, nella colonna della carta */}

@@ -92,7 +92,8 @@ describe("llms-full.txt", () => {
     );
     assert.deepEqual(
       lines.filter((l) => /^## /.test(l)),
-      ["## Guides", "## News", "## Cards"],
+      // 20/12/2026: in testa la sezione su Mercato e shop
+      ["## Market and shop", "## Guides", "## News", "## Cards"],
     );
   });
   test("le carte create stanno a parte, dette non verificate nel gioco, e non fra le carte giocabili", () => {
@@ -208,7 +209,11 @@ describe("public/llms.txt", () => {
       const rest = m[2] ?? "";
       const [section, slug, extra] = rest.split("/");
       // le sezioni di Analytics stanno nel gruppo di rotte (sections) (27/11/2026)
-      const pageAt = (r: string) => existsSync(app(`[locale]/(site)/${r}/page.tsx`)) || existsSync(app(`[locale]/(site)/${r.replace(/^analytics(?=\/|$)/, "analytics/(sections)")}/page.tsx`));
+      // il Mercato sta nel suo gruppo di rotte (market) (20/12/2026: llms.txt ha la sezione sul Mercato)
+      const pageAt = (r: string) =>
+        existsSync(app(`[locale]/(site)/${r}/page.tsx`)) ||
+        existsSync(app(`[locale]/(market)/${r}/page.tsx`)) ||
+        existsSync(app(`[locale]/(site)/${r.replace(/^analytics(?=\/|$)/, "analytics/(sections)")}/page.tsx`));
       // gli elenchi dentro una sezione (/guides/community, /news/comics) sono pagine, non slug di guide o news
       const ok =
         (rest !== "" && !extra && pageAt(rest)) ||

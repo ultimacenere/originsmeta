@@ -23,6 +23,20 @@ export const TIER_NEWS = "origins-tcg-tier-list-legendaries-november-2026";
 
 const ORDER: ReplayTierOrNone[] = [...tierIds, "unranked"];
 
+/** La patch della Crimson Cup (0.7, 29/09/2026): una modifica dopo questa, fino alla patch del fotogramma, toglie il bonus del torneo. */
+const CRIMSON_PATCH: PatchId = "0.7";
+
+/** La carta è cambiata fra la Crimson Cup e `patch` compresa (storia di cards.ts)? */
+export function changedSinceCrimson(slug: string, patch: PatchId, list: readonly { slug: string; history: readonly { patch: string }[] }[] = cards): boolean {
+  const from = patchOrder.indexOf(CRIMSON_PATCH);
+  const to = patchOrder.indexOf(patch);
+  const card = list.find((c) => c.slug === slug);
+  return Boolean(card?.history.some((h) => {
+    const at = patchOrder.indexOf(h.patch as PatchId);
+    return at > from && at <= to;
+  }));
+}
+
 function rate(games: number, wins: number): ReplayRate {
   const [lo, hi] = games > 0 ? wilson(wins, games) : [0, 0];
   return { games, wins, r: games > 0 ? wins / games : 0, lo, hi };
@@ -50,7 +64,9 @@ export async function loadLegendaryReplay(locale: Locale, tierData?: TierData): 
         .sort((a, b) => b.games - a.games);
       // la regola del 9/11 intera: ladder di questa patch, poi la Crimson Cup come allora (stessi numeri del torneo)
       const ev = legendaryEvidence.rows.find((r) => r.slug === slug);
-      const ruleTier = ev ? legendaryTier({ ...ev, games: l.games, wins: l.wins }) : ladderTier(l.games, l.wins);
+      // 20/12/2026: «se la carta non è cambiata dopo il torneo» vale patch per patch (Merlin cambia con la 0.9.1)
+      const changed = Boolean(ev?.changedAfterCrimson) || changedSinceCrimson(slug, patch);
+      const ruleTier = ev ? legendaryTier({ ...ev, games: l.games, wins: l.wins, changedAfterCrimson: changed }) : ladderTier(l.games, l.wins);
       legs.set(slug, { ...rate(l.games, l.wins), share: l.games / totalPresence, ruleTier, matchups });
     }
     perPatch.set(patch, { legs, games: both.games });

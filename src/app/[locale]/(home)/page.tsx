@@ -36,6 +36,7 @@ import { videoLabels } from "@/lib/videoLabels";
 import { CreatorVideoRail, type RailVideo } from "@/components/CreatorVideoRail";
 import { kickstarterPromoActive, kickstarterSliderPinned } from "@/lib/kickstarter";
 import { SHOP_HOME_URL, shopSlideLabels } from "@/lib/shopSlide";
+import { marketHomeLink } from "@/lib/marketCiteLabels";
 import { TRACKER2_PATH, TRACKER2_SLIDE_IMAGE, tracker2SlideLabels } from "@/lib/tracker2Slide";
 import { kickstarterLabels } from "@/lib/kickstarterLabels";
 import { harvestStatsLabels } from "@/lib/harvestStatsLabels";
@@ -643,9 +644,13 @@ export default async function Home({ params }: { params: LocaleParams }) {
               })}
             </ol>
             {/* Il tasto promette il tracker delle patch: dal 24/09/2026 ha una pagina sua, /metashifting */}
-            <p className="mt-4">
+            <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <Link href={href(locale, "/metashifting")} className="btn btn-primary text-xs">
                 {d.tier.trackerTitle}
+              </Link>
+              {/* 20/12/2026 (analisi SEO/GEO): le patch muovono i prezzi; dalla home al Mercato, che Google non mostrava mai */}
+              <Link href={href(locale, "/market")} className="link-mint font-bold">
+                {marketHomeLink[locale]}
               </Link>
             </p>
           </section>

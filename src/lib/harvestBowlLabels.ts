@@ -8,7 +8,7 @@ import type { Locale } from "./i18n";
  */
 
 const en = {
-  metaTitle: "Harvest Bowl 2026: schedule, format, prizes and sign-up",
+  metaTitle: "Harvest Bowl 2026: format, schedule and prizes",
   metaDescription:
     "Origins TCG Harvest Bowl, 28–29 November 2026: two 512-player qualifiers, a 128-player Swiss final day with Top 8, Bo3 with a 3-card sideboard. Sign-up here.",
   kicker: "Origins TCG tournament",
@@ -95,7 +95,7 @@ const en = {
 export type HarvestBowlLabels = typeof en;
 
 const it: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026: orari, formato, premi e iscrizione",
+  metaTitle: "Harvest Bowl 2026: formato, orari e premi",
   metaDescription:
     "Harvest Bowl di Origins TCG, 28–29 novembre 2026: due qualificazioni da 512, finale svizzera da 128 con Top 8, al meglio di tre con riserva di 3 carte.",
   kicker: "Torneo di Origins TCG",
@@ -180,7 +180,7 @@ const it: HarvestBowlLabels = {
 };
 
 const es: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026: horarios, formato, premios e inscripción",
+  metaTitle: "Harvest Bowl 2026: formato, horarios y premios",
   metaDescription:
     "Harvest Bowl de Origins TCG, 28–29 de noviembre de 2026: dos clasificatorias de 512, final suizo de 128 con Top 8, al mejor de tres y banquillo de 3.",
   kicker: "Torneo de Origins TCG",
@@ -265,7 +265,7 @@ const es: HarvestBowlLabels = {
 };
 
 const fr: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026 : horaires, format, lots et inscription",
+  metaTitle: "Harvest Bowl 2026 : format, horaires et lots",
   metaDescription:
     "Harvest Bowl d'Origins TCG, 28–29 novembre 2026 : deux qualifications de 512, finale en rondes suisses à 128 avec Top 8, BO3 et réserve de 3 cartes.",
   kicker: "Tournoi Origins TCG",
@@ -350,7 +350,7 @@ const fr: HarvestBowlLabels = {
 };
 
 const pt: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026: horários, formato, prêmios e inscrição",
+  metaTitle: "Harvest Bowl 2026: formato, horários e prêmios",
   metaDescription:
     "Harvest Bowl de Origins TCG, 28–29 de novembro de 2026: duas classificatórias de 512, final suíço de 128 com Top 8, melhor de três e sideboard de 3.",
   kicker: "Torneio de Origins TCG",
@@ -435,7 +435,7 @@ const pt: HarvestBowlLabels = {
 };
 
 const de: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026: Zeitplan, Format, Preise und Anmeldung",
+  metaTitle: "Harvest Bowl 2026: Format, Zeitplan und Preise",
   metaDescription:
     "Harvest Bowl von Origins TCG, 28.–29. November 2026: zwei Qualifier mit je 512 Spielern, Finaltag im Schweizer System mit 128 und Top 8, Bo3, Sideboard 3.",
   kicker: "Origins-TCG-Turnier",
@@ -520,7 +520,7 @@ const de: HarvestBowlLabels = {
 };
 
 const ru: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026: расписание, формат, призы и регистрация",
+  metaTitle: "Harvest Bowl 2026: формат, расписание и призы",
   metaDescription:
     "Harvest Bowl по Origins TCG, 28–29 ноября 2026: две квалификации по 512 игроков, финал по швейцарке на 128 с Top 8, матчи до двух побед, сайдборд 3.",
   kicker: "Турнир по Origins TCG",
@@ -605,7 +605,7 @@ const ru: HarvestBowlLabels = {
 };
 
 const zh: HarvestBowlLabels = {
-  metaTitle: "Harvest Bowl 2026：赛程、赛制、奖励与报名",
+  metaTitle: "Harvest Bowl 2026：赛制、赛程与奖励",
   metaDescription:
     "Origins TCG 的 Harvest Bowl 于 2026 年 11 月 28 日和 29 日举行：两场各 512 名玩家的资格赛，决赛日为 128 人瑞士轮加八强淘汰，单套卡组加 3 张备牌，三局两胜。按你的时区显示时间，附报名和公告。",
   kicker: "Origins TCG 锦标赛",

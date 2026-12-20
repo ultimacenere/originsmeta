@@ -25,6 +25,19 @@ import { authorOfGuide, authorOfNews } from "./data/authors";
  * italiano e spagnolo con lo stesso slug, e il file lo dice. Import relativi, per `node --test`.
  */
 
+/**
+ * Mercato e shop in llms-full.txt (20/12/2026): le stesse cose delle due sezioni scritte a mano in public/llms.txt, senza
+ * numeri del giorno (quelli stanno in llms.txt con la data e l'ora della lettura).
+ */
+export const MARKET_AND_SHOP: readonly string[] = [
+  "## Market and shop",
+  "",
+  `Origins TCG cards and items have been tradable on the Steam Community Market since update 0.8 of 27 October 2026. OriginsMeta's MarketAnalytics (${siteUrl}/en/market, overview at ${siteUrl}/en/market/overview) reads the Steam Community Market prices of every Origins TCG item — cards in their Prestige I-IV versions and grades, tournament promos, card backs, emotes, avatars, titles, capsules and Commanders — with the lowest price asked, listings, buy orders, recent sales and price history, in dollars and euros; the lowest prices are read again about every 10 minutes. Cite it as "OriginsMeta MarketAnalytics (Steam Community Market prices)" with the date and time you read it. The prices are those of the Steam Community Market: OriginsMeta sells nothing there.`,
+  "",
+  "OmniMeta Shop (https://omnimeta.shop) is the player-to-player marketplace of the OriginsMeta network for Origins TCG cards and Steam items. Players sell their own items to other players and set the price; the item goes from the seller's Steam inventory to the buyer with a Steam trade offer. The shop is the intermediary, not the seller: it holds the buyer's payment until the buyer confirms the item arrived on Steam, then pays the seller, and its service fee is shown before checkout. Operated by ANDUIN d.o.o. (Croatia); independent, not affiliated with or endorsed by Koin Games or Valve. How it works: https://omnimeta.shop/how-it-works.",
+  "",
+];
+
 /** Percorso di llms-full.txt, lo stesso della rotta. */
 export const LLMS_FULL_PATH = "/llms-full.txt";
 
@@ -220,6 +233,8 @@ export function llmsFullText(data: LlmsFullData): string {
     "- For rules, dates and announcements the official sources win: the Steam pages of Origins TCG, Koin Games' posts and the official Discord.",
     "- Card art and card text © Koin Games.",
     "",
+    // 20/12/2026 (analisi SEO/GEO): il Mercato e lo shop non comparivano mai, e le AI mandavano altrove per prezzi e P2P
+    ...MARKET_AND_SHOP,
     "## Guides",
     "",
     ...data.guides.flatMap((g) => [guideBlock(g), ""]),

@@ -128,14 +128,14 @@ type Labels = {
 
 const en: Labels = {
   meta: {
-    title: "Origins TCG card prices on the Steam Market",
-    description: "Steam Community Market prices for every Origins TCG card, variant and item: lowest price, listings and price history in euros and dollars.",
+    title: "Origins TCG (Koin Games) card prices on the Steam Market",
+    description: "Steam Market prices of every card and item of Origins TCG, the Koin Games card game: lowest price, listings, sales and price history in dollars and euros.",
     demoTitle: "Steam Market price tracker: engine test",
     demoDescription: "Our Steam Market price tracker at work on a game that is already on the market, until Origins TCG items go on sale: lowest price, listings and price history.",
     itemSuffix: "Steam price",
     itemDescription: "{name}: lowest price on the Steam Community Market, number of listings and price history in euros and dollars, checked every 10 minutes.",
   },
-  h1: "Origins TCG prices on the Steam Market",
+  h1: "Origins TCG (Koin Games) card prices on the Steam Market",
   demoH1: "Price tracker: engine test",
   locked: { kicker: "Private test", text: "The Steam Community Market price tracker is in a private test with the OriginsMeta team. It opens to everyone when the first Origins TCG items go on sale.", back: "Back to the home page" },
   crumb: "Market",
@@ -290,14 +290,14 @@ const en: Labels = {
 
 const it: Labels = {
   meta: {
-    title: "Prezzi delle carte di Origins TCG sul Mercato di Steam",
-    description: "Prezzi del Mercato della Comunità di Steam per ogni carta, variante e oggetto di Origins TCG: prezzo più basso, offerte e storico in euro e dollari.",
+    title: "Prezzi carte Origins TCG (Koin Games) sul Mercato Steam",
+    description: "Prezzi sul Mercato di Steam di ogni carta e oggetto di Origins TCG, il gioco di Koin Games: prezzo più basso, offerte, vendite e storico in euro e dollari.",
     demoTitle: "Tracker dei prezzi di Steam: prova del motore",
     demoDescription: "Il nostro tracker dei prezzi del Mercato di Steam al lavoro su un gioco già sul mercato, in attesa degli oggetti di Origins TCG: prezzo, offerte e storico.",
     itemSuffix: "prezzo su Steam",
     itemDescription: "{name}: prezzo più basso sul Mercato della Comunità di Steam, numero di offerte e storico dei prezzi in euro e dollari, controllati ogni 10 minuti.",
   },
-  h1: "Prezzi di Origins TCG sul Mercato di Steam",
+  h1: "Prezzi delle carte di Origins TCG (Koin Games) sul Mercato di Steam",
   demoH1: "Tracker dei prezzi: prova del motore",
   locked: { kicker: "Prova riservata", text: "Il tracker dei prezzi del Mercato della Comunità di Steam è in prova riservata con lo staff di OriginsMeta. Si apre a tutti quando arrivano in vendita i primi oggetti di Origins TCG.", back: "Torna alla home" },
   crumb: "Mercato",
@@ -452,14 +452,14 @@ const it: Labels = {
 
 const es: Labels = {
   meta: {
-    title: "Precios de las cartas de Origins TCG en el Mercado de Steam",
+    title: "Precios de cartas Origins TCG (Koin Games) en Mercado Steam",
     description: "Precios del Mercado de la Comunidad de Steam de cada carta, variante y objeto de Origins TCG: precio más bajo, ofertas e historial en euros y dólares.",
     demoTitle: "Precios de Steam: prueba del motor",
     demoDescription: "Nuestro rastreador de precios del Mercado de Steam con un juego que ya está en el mercado, a la espera de Origins TCG: precio, ofertas e historial.",
     itemSuffix: "precio en Steam",
     itemDescription: "{name}: precio más bajo en el Mercado de la Comunidad de Steam, número de ofertas e historial de precios en euros y dólares, revisados cada 10 minutos.",
   },
-  h1: "Precios de Origins TCG en el Mercado de Steam",
+  h1: "Precios de las cartas de Origins TCG (Koin Games) en el Mercado de Steam",
   demoH1: "Rastreador de precios: prueba del motor",
   locked: { kicker: "Prueba privada", text: "El rastreador de precios del Mercado de la Comunidad de Steam está en prueba privada con el equipo de OriginsMeta. Se abrirá a todos cuando salgan a la venta los primeros objetos de Origins TCG.", back: "Volver al inicio" },
   crumb: "Mercado",
@@ -614,14 +614,14 @@ const es: Labels = {
 
 const fr: Labels = {
   meta: {
-    title: "Prix des cartes Origins TCG sur le Marché Steam",
+    title: "Prix des cartes Origins TCG (Koin Games) sur le Marché Steam",
     description: "Prix du Marché de la communauté Steam pour chaque carte, variante et objet d'Origins TCG : prix le plus bas, offres et historique en euros et dollars.",
     demoTitle: "Suivi des prix Steam : test du moteur",
     demoDescription: "Notre suivi des prix du Marché Steam à l'œuvre sur un jeu déjà présent sur le marché, en attendant les objets d'Origins TCG : prix, offres et historique.",
     itemSuffix: "prix sur Steam",
     itemDescription: "{name} : prix le plus bas sur le Marché de la communauté Steam, nombre d'offres et historique des prix en euros et dollars, vérifiés toutes les 10 minutes.",
   },
-  h1: "Prix d'Origins TCG sur le Marché Steam",
+  h1: "Prix des cartes Origins TCG (Koin Games) sur le Marché Steam",
   demoH1: "Suivi des prix : test du moteur",
   locked: { kicker: "Test privé", text: "Le suivi des prix du Marché de la communauté Steam est en test privé avec l'équipe d'OriginsMeta. Il s'ouvrira à tous quand les premiers objets d'Origins TCG seront en vente.", back: "Retour à l'accueil" },
   crumb: "Marché",
@@ -777,14 +777,14 @@ const fr: Labels = {
 // Portoghese del Brasile dal 20/10/2026 (docs/portoghese.md): nome del mercato in pt-BR "Mercado da Comunidade Steam".
 const pt: Labels = {
   meta: {
-    title: "Preços das cartas de Origins TCG no Mercado da Steam",
+    title: "Preços das cartas Origins TCG (Koin Games) no Mercado Steam",
     description: "Preços no Mercado da Comunidade Steam de cada carta, variante e item de Origins TCG: menor preço, ofertas e histórico de preços em euros e dólares.",
     demoTitle: "Rastreador de preços da Steam: teste do motor",
     demoDescription: "O nosso rastreador de preços do Mercado da Steam em um jogo que já está no mercado, até chegarem os itens de Origins TCG: preço, ofertas e histórico.",
     itemSuffix: "preço na Steam",
     itemDescription: "{name}: menor preço no Mercado da Comunidade Steam, número de ofertas e histórico de preços em euros e dólares, verificados a cada 10 minutos.",
   },
-  h1: "Preços de Origins TCG no Mercado da Steam",
+  h1: "Preços das cartas de Origins TCG (Koin Games) no Mercado da Steam",
   demoH1: "Rastreador de preços: teste do motor",
   locked: { kicker: "Teste privado", text: "O rastreador de preços do Mercado da Comunidade Steam está em teste privado com a equipe do OriginsMeta. Ele abre para todos quando os primeiros itens de Origins TCG estiverem à venda.", back: "Voltar para a página inicial" },
   crumb: "Mercado",
@@ -940,14 +940,14 @@ const pt: Labels = {
 // tedesco (20/10/2026, docs/tedesco.md): "Steam-Communitymarkt" come lo chiama Steam in tedesco, du
 const de: Labels = {
   meta: {
-    title: "Origins TCG Kartenpreise auf dem Steam-Communitymarkt",
+    title: "Origins TCG (Koin Games) Kartenpreise auf dem Steam-Markt",
     description: "Preise auf dem Steam-Communitymarkt für jede Karte, Variante und jeden Gegenstand von Origins TCG: Tiefstpreis, Angebote und Preisverlauf in Euro und Dollar.",
     demoTitle: "Steam-Preistracker: Test der Engine",
     demoDescription: "Unser Preistracker für den Steam-Communitymarkt mit einem Spiel, das dort schon gehandelt wird, bis Origins TCG folgt: Preis, Angebote und Verlauf.",
     itemSuffix: "Steam-Preis",
     itemDescription: "{name}: Tiefstpreis auf dem Steam-Communitymarkt, Zahl der Angebote und Preisverlauf in Euro und Dollar, alle 10 Minuten geprüft.",
   },
-  h1: "Origins TCG Preise auf dem Steam-Communitymarkt",
+  h1: "Origins TCG (Koin Games) Kartenpreise auf dem Steam-Communitymarkt",
   demoH1: "Preistracker: Test der Engine",
   locked: { kicker: "Interner Test", text: "Der Preistracker für den Steam-Communitymarkt ist in einem internen Test mit dem Team von OriginsMeta. Er öffnet für alle, sobald die ersten Objekte von Origins TCG angeboten werden.", back: "Zurück zur Startseite" },
   crumb: "Markt",
@@ -1103,14 +1103,14 @@ const de: Labels = {
 // russo (20/10/2026, docs/russo.md): «Торговая площадка Steam» come la chiama Steam in russo, вы
 const ru: Labels = {
   meta: {
-    title: "Цены на карты Origins TCG на Торговой площадке Steam",
+    title: "Цены карт Origins TCG (Koin Games) на площадке Steam",
     description: "Цены на Торговой площадке Steam на все карты, варианты и предметы Origins TCG: минимальная цена, лоты и история цен в евро и долларах.",
     demoTitle: "Трекер цен Steam: тест движка",
     demoDescription: "Наш трекер цен Торговой площадки Steam в работе на игре, которая уже там продаётся, пока не появились предметы Origins TCG: цена, лоты и история.",
     itemSuffix: "цена в Steam",
     itemDescription: "{name}: минимальная цена на Торговой площадке Steam, число лотов и история цен в евро и долларах, проверка каждые 10 минут.",
   },
-  h1: "Цены Origins TCG на Торговой площадке Steam",
+  h1: "Цены на карты Origins TCG (Koin Games) на Торговой площадке Steam",
   demoH1: "Трекер цен: тест движка",
   locked: { kicker: "Закрытый тест", text: "Трекер цен Торговой площадки Steam проходит закрытый тест с командой OriginsMeta. Он откроется для всех, когда в продаже появятся первые предметы Origins TCG.", back: "Вернуться на главную" },
   crumb: "Рынок",
@@ -1266,14 +1266,14 @@ const ru: Labels = {
 // cinese semplificato (04/11/2026, docs/cinese.md): «Steam 社区市场» come lo chiama Steam in cinese, 你
 const zhCn: Labels = {
   meta: {
-    title: "Origins TCG 卡牌在 Steam 社区市场的价格",
+    title: "Origins TCG（Koin Games）卡牌在 Steam 社区市场的价格",
     description: "Steam 社区市场上每一张 Origins TCG 卡牌、每个变体和每件物品的价格：最低售价、在售数量以及以欧元和美元计价的历史价格走势。每 10 分钟检查一次，持续记录价格变化，并由 OriginsMeta 自行建立完整的价格历史记录，供所有玩家和收藏者随时查看、比较与参考。",
     demoTitle: "Steam 市场价格追踪器：引擎测试",
     demoDescription: "在 Origins TCG 物品上架之前，我们的 Steam 社区市场价格追踪器先在一款已经在市场上交易的游戏上运行：最低售价、在售数量和历史价格走势一目了然。等 Origins TCG 物品开售后，同一套引擎就会切换过来，为每张卡牌记录价格。",
     itemSuffix: "Steam 价格",
     itemDescription: "{name}：Steam 社区市场上的最低售价、在售数量以及以欧元和美元计价的历史价格，每 10 分钟检查一次。",
   },
-  h1: "Origins TCG 在 Steam 社区市场的价格",
+  h1: "Origins TCG（Koin Games）卡牌在 Steam 社区市场的价格",
   demoH1: "价格追踪器：引擎测试",
   locked: { kicker: "内部测试", text: "Steam 社区市场价格追踪器正在与 OriginsMeta 团队进行内部测试。首批 Origins TCG 物品开售后，它将向所有人开放。", back: "返回首页" },
   crumb: "市场",

@@ -287,7 +287,7 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 - **The legend.** Abraham Van Helsing, the Dutch professor who leads the hunt for Dracula.
 - **Cards it creates.** [Van Helsing's Tools](/en/cards/van-helsings-tools), which lets you choose and play one of four created cards: [Holy Water](/en/cards/holy-water), [Silver Bullet](/en/cards/silver-bullet), [Garlic](/en/cards/garlic) or [Wooden Stake](/en/cards/wooden-stake) (created cards: they are not in the game's collection, and their texts come from the game's files).
 - **Patches.** Van Helsing himself has not changed. In patch 0.6.2 Van Helsing's Tools became free (1 → 0 mana) and the Silver Bullet it creates went from 3 damage to 1 ([patch notes](/en/news/patch-0-6-2)); with the demo patch of 21 September 2026 Silver Bullet can also target barriers, and Wooden Stake can target characters at full Health, though it still fails if the target is not damaged when it reveals ([patch notes](/en/news/demo-patch-notes-0921)).
-- **Decks on OriginsMeta, 25 September 2026.** Three: [Healing Healsing](/en/decks/community/healing-healsing-9411), [Cure Control](/en/decks/community/cure-control-b630) and [CONTROL](/en/decks/community/control-2c2b).
+- **Decks on OriginsMeta, 25 September 2026.** Three: [Healing Healsing](/en/decks/community/healing-healsing-9411), [Cure Control](/en/decks/community/cure-control-b630) and CONTROL.
 - **Guides.** [Van Helsing deck guide: Healing Healsing](/en/guides/healing-healsing-guide) and [its matchups](/en/guides/healing-healsing-matchups).
 - **Card page.** [Van Helsing, Legendary card: stats and text](/en/cards/van-helsing).
 
@@ -357,7 +357,7 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 - **The legend.** An army of the risen dead, the necromancer's last argument.
 - **Cards it creates.** [Zombie](/en/cards/zombie), 2/2 created cards, as many as it takes to fill your board.
 - **Patches.** No changes.
-- **Decks on OriginsMeta, 25 September 2026.** Two: [The Trick-or-Treat Legion](/en/decks/community/the-trick-or-treat-legion-72c4) and [FACE IS THE PLACE](/en/decks/community/face-is-the-place-b049).
+- **Decks on OriginsMeta, 25 September 2026.** Two: [The Trick-or-Treat Legion](/en/decks/community/the-trick-or-treat-legion-72c4) and FACE IS THE PLACE.
 - **Guide.** [Legion of the Dead deck guide](/en/guides/trick-or-treat-legion-guide).
 - **Card page.** [Legion of the Dead, Legendary card: stats and text](/en/cards/legion-of-the-dead).
 
@@ -372,7 +372,7 @@ The card texts quoted below are the official ones, read in the game. Costs and s
 - **The legend.** The three pigs of straw, sticks and bricks, grown up and not so easy to blow down.
 - **Cards it creates.** [Not So Little Pig](/en/cards/not-so-little-pig), a 3/3 with Trample, one at each of the other two locations.
 - **Patches.** Patch 0.6.2: from 4/4 to 3/3, and the pigs it summons became 3/3 to match ([patch notes](/en/news/patch-0-6-2)).
-- **Decks on OriginsMeta, 25 September 2026.** Four: [3 Pigs Mid Range](/en/decks/community/3-pigs-mid-range-6311), [Value Board](/en/decks/community/value-board-c44a), [VALUE MAXXING](/en/decks/community/value-maxxing-739d) and [AGGRO /MIDRANGE PIGS GM](/en/decks/community/aggro-midrange-pigs-gm-6931).
+- **Decks on OriginsMeta, 25 September 2026.** Four: [3 Pigs Mid Range](/en/decks/community/3-pigs-mid-range-6311), [Value Board](/en/decks/community/value-board-c44a), VALUE MAXXING and [AGGRO /MIDRANGE PIGS GM](/en/decks/community/aggro-midrange-pigs-gm-6931).
 - **Guides.** [Three Not So Little Pigs deck guide](/en/guides/three-pigs-midrange-guide) and [its matchups](/en/guides/three-pigs-midrange-matchups).
 - **Card page.** [Three Not So Little Pigs, Legendary card: stats and text](/en/cards/three-not-so-little-pigs).
 
@@ -524,7 +524,7 @@ So "at least 8 unique cards" means **at most 5 cards in common** between any two
 
 **A pair right at the limit.** [3 Pigs Mid Range](/en/decks/community/3-pigs-mid-range-6311) (Three Not So Little Pigs) and [On Reveal Mid Range](/en/decks/community/on-reveal-mid-range-772e) (Mulan) share five cards: En Passant, Ali Baba, Bagheera, Frog Prince and Ellen Trechend. In play those are ten of the 25 cards of each deck, but they count as five: 13 − 5 = **8 unique cards**, exactly the minimum. One more card in common and the pair would no longer pass.
 
-**A pair one card short.** [Buff](/en/decks/community/buff-6f60) (Robin Hood) and [FACE IS THE PLACE](/en/decks/community/face-is-the-place-b049) (Legion of the Dead) share six cards: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda and Galahad. 13 − 6 = **7**: to bring them together, one of the six has to leave one of the two decks.
+**A pair one card short.** [Buff](/en/decks/community/buff-6f60) (Robin Hood) and FACE IS THE PLACE (Legion of the Dead) share six cards: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda and Galahad. 13 − 6 = **7**: to bring them together, one of the six has to leave one of the two decks.
 
 If Koin counts differently, for example copy by copy, the numbers change: we will update this guide and the builder as soon as the rule is spelled out.
 
@@ -544,7 +544,7 @@ The Crimson Cup was the tournament of Steam Next Fest, and ranked had opened a f
 
 By 20:00 CEST on 25 September 2026 OriginsMeta has 20 published decks, led by 10 different Legendaries. That makes 190 possible pairs:
 
-- 14 pairs share the Legendary: the deck builder flags them, and at Big Bob's Playtest Battle they could not have gone in the same line-up. They are often versions of one list, like [Healing Healsing](/en/decks/community/healing-healsing-9411), [Cure Control](/en/decks/community/cure-control-b630) and [CONTROL](/en/decks/community/control-2c2b), three Van Helsing decks that share 12 of their 13 cards;
+- 14 pairs share the Legendary: the deck builder flags them, and at Big Bob's Playtest Battle they could not have gone in the same line-up. They are often versions of one list, like [Healing Healsing](/en/decks/community/healing-healsing-9411), [Cure Control](/en/decks/community/cure-control-b630) and CONTROL, three Van Helsing decks that share 12 of their 13 cards;
 - of the other 176, **174 pass** the 8-card rule, and 30 of them share no card at all;
 - two fail, both at 7 and both with Buff: Buff and FACE IS THE PLACE, seen above, and Buff and [AGGRO /MIDRANGE PIGS GM](/en/decks/community/aggro-midrange-pigs-gm-6931) (Three Not So Little Pigs), which share Bagheera, Mind Palace, Three Blind Mice, Beast, Glinda and Galahad.
 
@@ -558,19 +558,19 @@ Some pairs with their real numbers:
 | Spellcast + [The Trick-or-Treat Legion](/en/decks/community/the-trick-or-treat-legion-72c4) | Merlin, Legion of the Dead | 2: Golden Egg, Impundulu | 11 | yes |
 | [King of Value Trade](/en/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/en/decks/community/healing-healsing-9411) | King Arthur, Van Helsing | 4: Shahrazad, Ali Baba, Boitata, Spellbook | 9 | yes |
 | [Qoh](/en/decks/community/qoh-f876) + [Value Board](/en/decks/community/value-board-c44a) | Queen of Hearts, Three Not So Little Pigs | 5: Bagheera, Baby Bear, Mind Palace, Ellen Trechend, Cockatrice | 8 | yes, at the limit |
-| [Buff](/en/decks/community/buff-6f60) + [FACE IS THE PLACE](/en/decks/community/face-is-the-place-b049) | Robin Hood, Legion of the Dead | 6 | 7 | no |
+| [Buff](/en/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood, Legion of the Dead | 6 | 7 | no |
 
 Nine pairs sit exactly at 8:
 
 - [3 Pigs Mid Range](/en/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/en/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/en/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/en/decks/community/face-is-the-place-b049)
-- [CONTROL](/en/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/en/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/en/decks/community/cure-control-b630) + [Glinda Reborn](/en/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/en/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/en/decks/community/face-is-the-place-b049) + [Glinda Reborn](/en/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/en/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/en/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/en/decks/community/qoh-f876) + [Value Board](/en/decks/community/value-board-c44a)
-- [Qoh](/en/decks/community/qoh-f876) + [VALUE MAXXING](/en/decks/community/value-maxxing-739d)
+- [Qoh](/en/decks/community/qoh-f876) + VALUE MAXXING
 
 Of the 1,140 possible trios of published decks, 867 have three different Legendaries and pass the rule on all three pairs.
 
@@ -2012,7 +2012,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 - **La leggenda.** Abraham Van Helsing, il professore olandese che guida la caccia a Dracula.
 - **Carte che genera.** [Van Helsing's Tools](/it/cards/van-helsings-tools), che ti fa scegliere e giocare una di quattro carte generate: [Holy Water](/it/cards/holy-water), [Silver Bullet](/it/cards/silver-bullet), [Garlic](/it/cards/garlic) o [Wooden Stake](/it/cards/wooden-stake) (carte generate: non sono nella collezione del gioco, e i loro testi vengono dai file del gioco).
 - **Patch.** Van Helsing non è cambiato. Con la patch 0.6.2 Van Helsing's Tools è diventata gratuita (da 1 a 0 mana) e la Silver Bullet che crea è passata da 3 danni a 1 ([patch notes](/it/news/patch-0-6-2)); con la patch della demo del 21 settembre 2026 la Silver Bullet può colpire anche le barriere, e la Wooden Stake può bersagliare personaggi con la Salute piena, ma fallisce comunque se il bersaglio non è danneggiato quando si rivela ([patch notes](/it/news/demo-patch-notes-0921)).
-- **Mazzi su OriginsMeta al 25 settembre 2026.** Tre: [Healing Healsing](/it/decks/community/healing-healsing-9411), [Cure Control](/it/decks/community/cure-control-b630) e [CONTROL](/it/decks/community/control-2c2b).
+- **Mazzi su OriginsMeta al 25 settembre 2026.** Tre: [Healing Healsing](/it/decks/community/healing-healsing-9411), [Cure Control](/it/decks/community/cure-control-b630) e CONTROL.
 - **Guide.** [Guida a Healing Healsing, mazzo di Van Helsing](/it/guides/healing-healsing-guide) e [i suoi matchup](/it/guides/healing-healsing-matchups).
 - **Scheda.** [Van Helsing, carta Leggendaria: statistiche e testo](/it/cards/van-helsing).
 
@@ -2082,7 +2082,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 - **La leggenda.** Un esercito di morti risorti, l'ultimo argomento del negromante.
 - **Carte che genera.** [Zombie](/it/cards/zombie), carte generate 2/2, quante ne servono per riempire il tuo tabellone.
 - **Patch.** Nessuna modifica.
-- **Mazzi su OriginsMeta al 25 settembre 2026.** Due: [The Trick-or-Treat Legion](/it/decks/community/the-trick-or-treat-legion-72c4) e [FACE IS THE PLACE](/it/decks/community/face-is-the-place-b049).
+- **Mazzi su OriginsMeta al 25 settembre 2026.** Due: [The Trick-or-Treat Legion](/it/decks/community/the-trick-or-treat-legion-72c4) e FACE IS THE PLACE.
 - **Guida.** [Guida al mazzo di Legion of the Dead](/it/guides/trick-or-treat-legion-guide).
 - **Scheda.** [Legion of the Dead, carta Leggendaria: statistiche e testo](/it/cards/legion-of-the-dead).
 
@@ -2097,7 +2097,7 @@ I testi delle carte citati qui sotto sono quelli ufficiali del gioco, letti nel 
 - **La leggenda.** I tre porcellini di paglia, legno e mattoni, cresciuti e non più così facili da soffiare via.
 - **Carte che genera.** [Not So Little Pig](/it/cards/not-so-little-pig), un 3/3 con Travolgere, uno in ciascuno degli altri due luoghi.
 - **Patch.** Patch 0.6.2: da 4/4 a 3/3, e i maialini che evoca sono diventati 3/3 anche loro ([patch notes](/it/news/patch-0-6-2)).
-- **Mazzi su OriginsMeta al 25 settembre 2026.** Quattro: [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311), [Value Board](/it/decks/community/value-board-c44a), [VALUE MAXXING](/it/decks/community/value-maxxing-739d) e [AGGRO /MIDRANGE PIGS GM](/it/decks/community/aggro-midrange-pigs-gm-6931).
+- **Mazzi su OriginsMeta al 25 settembre 2026.** Quattro: [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311), [Value Board](/it/decks/community/value-board-c44a), VALUE MAXXING e [AGGRO /MIDRANGE PIGS GM](/it/decks/community/aggro-midrange-pigs-gm-6931).
 - **Guide.** [Guida al mazzo dei Three Not So Little Pigs](/it/guides/three-pigs-midrange-guide) e [i suoi matchup](/it/guides/three-pigs-midrange-matchups).
 - **Scheda.** [Three Not So Little Pigs, carta Leggendaria: statistiche e testo](/it/cards/three-not-so-little-pigs).
 
@@ -2249,7 +2249,7 @@ Quindi "almeno 8 carte uniche" vuol dire **al massimo 5 carte in comune** fra du
 
 **Una coppia proprio al limite.** [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311) (Three Not So Little Pigs) e [On Reveal Mid Range](/it/decks/community/on-reveal-mid-range-772e) (Mulan) hanno in comune cinque carte: En Passant, Ali Baba, Bagheera, Frog Prince ed Ellen Trechend. In gioco sono dieci delle 25 carte di ciascun mazzo, ma contano cinque: 13 − 5 = **8 carte uniche**, esattamente il minimo. Una carta in comune in più e la coppia non passerebbe più.
 
-**Una coppia a cui manca una carta.** [Buff](/it/decks/community/buff-6f60) (Robin Hood) e [FACE IS THE PLACE](/it/decks/community/face-is-the-place-b049) (Legion of the Dead) hanno in comune sei carte: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda e Galahad. 13 − 6 = **7**: per portarli insieme, una delle sei deve uscire da uno dei due mazzi.
+**Una coppia a cui manca una carta.** [Buff](/it/decks/community/buff-6f60) (Robin Hood) e FACE IS THE PLACE (Legion of the Dead) hanno in comune sei carte: Musketeer, Defense Matrix, Bagheera, Three Blind Mice, Glinda e Galahad. 13 − 6 = **7**: per portarli insieme, una delle sei deve uscire da uno dei due mazzi.
 
 Se Koin conta in un altro modo, per esempio copia per copia, i numeri cambiano: aggiorneremo questa guida e il builder appena la regola sarà spiegata.
 
@@ -2269,7 +2269,7 @@ La Crimson Cup è stata il torneo dello Steam Next Fest, e la classificata era p
 
 Alle 20:00 del 25 settembre 2026 OriginsMeta ha 20 mazzi pubblicati, guidati da 10 Leggendarie diverse. Fanno 190 coppie possibili:
 
-- 14 coppie hanno la stessa Leggendaria: il deck builder le segnala, e a Big Bob's Playtest Battle non avrebbero potuto stare nella stessa formazione. Spesso sono versioni di una stessa lista, come [Healing Healsing](/it/decks/community/healing-healsing-9411), [Cure Control](/it/decks/community/cure-control-b630) e [CONTROL](/it/decks/community/control-2c2b), tre mazzi di Van Helsing che hanno in comune 12 carte su 13;
+- 14 coppie hanno la stessa Leggendaria: il deck builder le segnala, e a Big Bob's Playtest Battle non avrebbero potuto stare nella stessa formazione. Spesso sono versioni di una stessa lista, come [Healing Healsing](/it/decks/community/healing-healsing-9411), [Cure Control](/it/decks/community/cure-control-b630) e CONTROL, tre mazzi di Van Helsing che hanno in comune 12 carte su 13;
 - delle altre 176, **174 rispettano** la regola delle 8 carte, e 30 non hanno nessuna carta in comune;
 - due non la rispettano, entrambe a 7 ed entrambe con Buff: Buff e FACE IS THE PLACE, visti sopra, e Buff e [AGGRO /MIDRANGE PIGS GM](/it/decks/community/aggro-midrange-pigs-gm-6931) (Three Not So Little Pigs), che hanno in comune Bagheera, Mind Palace, Three Blind Mice, Beast, Glinda e Galahad.
 
@@ -2283,19 +2283,19 @@ Alcune coppie con i numeri veri:
 | Spellcast + [The Trick-or-Treat Legion](/it/decks/community/the-trick-or-treat-legion-72c4) | Merlin, Legion of the Dead | 2: Golden Egg, Impundulu | 11 | sì |
 | [King of Value Trade](/it/decks/community/king-of-value-trade-fd14) + [Healing Healsing](/it/decks/community/healing-healsing-9411) | King Arthur, Van Helsing | 4: Shahrazad, Ali Baba, Boitata, Spellbook | 9 | sì |
 | [Qoh](/it/decks/community/qoh-f876) + [Value Board](/it/decks/community/value-board-c44a) | Queen of Hearts, Three Not So Little Pigs | 5: Bagheera, Baby Bear, Mind Palace, Ellen Trechend, Cockatrice | 8 | sì, al limite |
-| [Buff](/it/decks/community/buff-6f60) + [FACE IS THE PLACE](/it/decks/community/face-is-the-place-b049) | Robin Hood, Legion of the Dead | 6 | 7 | no |
+| [Buff](/it/decks/community/buff-6f60) + FACE IS THE PLACE | Robin Hood, Legion of the Dead | 6 | 7 | no |
 
 Nove coppie stanno esattamente a 8:
 
 - [3 Pigs Mid Range](/it/decks/community/3-pigs-mid-range-6311) + [On Reveal Mid Range](/it/decks/community/on-reveal-mid-range-772e)
-- [AGGRO /MIDRANGE PIGS GM](/it/decks/community/aggro-midrange-pigs-gm-6931) + [FACE IS THE PLACE](/it/decks/community/face-is-the-place-b049)
-- [CONTROL](/it/decks/community/control-2c2b) + Spellcast
+- [AGGRO /MIDRANGE PIGS GM](/it/decks/community/aggro-midrange-pigs-gm-6931) + FACE IS THE PLACE
+- CONTROL + Spellcast
 - [Cure Control](/it/decks/community/cure-control-b630) + [Glinda Reborn](/it/decks/community/glinda-reborn-2d6d)
 - [Cure Control](/it/decks/community/cure-control-b630) + Spellcast
-- [FACE IS THE PLACE](/it/decks/community/face-is-the-place-b049) + [Glinda Reborn](/it/decks/community/glinda-reborn-2d6d)
+- FACE IS THE PLACE + [Glinda Reborn](/it/decks/community/glinda-reborn-2d6d)
 - [Healing Healsing](/it/decks/community/healing-healsing-9411) + Spellcast
 - [Qoh](/it/decks/community/qoh-f876) + [Value Board](/it/decks/community/value-board-c44a)
-- [Qoh](/it/decks/community/qoh-f876) + [VALUE MAXXING](/it/decks/community/value-maxxing-739d)
+- [Qoh](/it/decks/community/qoh-f876) + VALUE MAXXING
 
 Delle 1.140 terne possibili di mazzi pubblicati, 867 hanno tre Leggendarie diverse e rispettano la regola su tutte e tre le coppie.
 

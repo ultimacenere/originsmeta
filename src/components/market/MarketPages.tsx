@@ -6,7 +6,8 @@ import { formatDate, getDictionary, href, type Locale } from "@/lib/i18n";
 import { pageMeta, pageTitleWith } from "@/lib/page";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { activeCards, getCard, patchLabel, patchOrder, patches, sagas, type SagaId } from "@/lib/data/cards";
-import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, iconUrl, listingUrl, tickOf, type MarketSourceId } from "@/lib/market/market";
+import { MARKET_CRON_MINUTES, MARKET_SOURCES, STEAM_PAGE_SIZE, formatMoney, iconUrl, listingUrl, tickOf, type MarketSourceId } from "@/lib/market/market";
+import { marketCiteLabels, marketCiteNumbers } from "@/lib/marketCiteLabels";
 import { loadMarketBoard, loadMarketItem, type MarketStatus } from "@/lib/market/queries";
 import { attachShopQuotes, loadMarketSources, loadShopPrices, shopPriceCount } from "@/lib/market/sources";
 import { marketEntries } from "@/lib/market/entries";
@@ -110,6 +111,34 @@ function ReadCell({ locale, at }: { locale: Locale; at: string | null | undefine
       </dd>
     </div>
   ) : null;
+}
+
+/**
+ * La frase da citare (20/12/2026, analisi SEO/GEO): data e ora della lettura, pezzi in vendita, offerte e forbice dei
+ * prezzi più bassi, nel testo della pagina, perché Google e le AI abbiano un numero datato di Origins TCG da riportare.
+ */
+function CiteLine({ locale, items, at }: { locale: Locale; items: readonly { price: number | null; listings: number }[]; at: string | null | undefined }) {
+  const x = marketCiteNumbers(items);
+  if (!x || !at || !Number.isFinite(Date.parse(at))) return null;
+  const c = marketCiteLabels[locale];
+  const nf = new Intl.NumberFormat(locale);
+  const iso = new Date(at).toISOString();
+  const text = fillMarket(c.text, {
+    day: formatDate(locale, iso.slice(0, 10)),
+    time: iso.slice(11, 16),
+    n: nf.format(x.n),
+    listings: nf.format(x.listings),
+    min: formatMoney(x.min, "USD", locale),
+    max: formatMoney(x.max, "USD", locale),
+  });
+  return (
+    <section aria-labelledby="market-cite" className="mt-8 max-w-3xl">
+      <h2 id="market-cite" className="t-section">
+        {c.title}
+      </h2>
+      <p className="mt-2 text-sm text-pale">{text}</p>
+    </section>
+  );
 }
 
 function Notes({ locale }: { locale: Locale }) {
@@ -273,6 +302,7 @@ export async function MarketBoardPage({ locale, source }: { locale: Locale; sour
         </div>
       ) : null}
 
+      {source === "origins" && items.length ? <CiteLine locale={locale} items={items} at={board?.status?.lastPageAt} /> : null}
       <Notes locale={locale} />
     </div>
   );

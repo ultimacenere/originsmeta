@@ -274,10 +274,10 @@ export const it: Dictionary = {
   },
   cards: {
     /* title = H1 (e briciole); metaTitle = titolo in SERP con "Koin Games": su "origins tcg carte" c'è un omonimo italiano (piano SEO del 25/09/2026) */
-    title: "Lista carte di Origins TCG",
+    title: "Lista carte di Origins TCG (Koin Games)",
     metaTitle: "Carte di Origins TCG (Koin Games): lista completa",
     intro: "Tutte le carte del gioco, più quelle che generano e quelle rimosse nelle build precedenti: statistiche attuali, testo ufficiale in inglese, italiano, spagnolo, francese, portoghese, tedesco e russo come si legge nel gioco, storico dei bilanciamenti e la leggenda da cui viene ogni carta.",
-    description: "Tutte le carte di Origins TCG, il gioco di carte di Koin Games: testo ufficiale, statistiche e bilanciamenti, filtri per tipo, saga e rarità.",
+    description: "Tutte le carte di Origins TCG, il gioco di Koin Games: testo ufficiale, statistiche, bilanciamenti, prezzi sul Mercato di Steam e filtri per tipo e saga.",
     /* segnaposto della ricerca: si cerca anche nel testo della carta (24/09/2026) */
     searchHint: "Nome o testo: Merlin, Alla Rivelazione…",
     /* l'unico tasto sotto il titolo di /cards (Pierluigi, 29/09/2026): i testi della pagina stanno in fondo */
