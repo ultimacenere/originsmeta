@@ -23,7 +23,7 @@ import { supabaseEnabled } from "@/lib/supabase/env";
 import { bestDecks, deckBrief, excludedFromBest, fillParts, listParts, usageCounts, weightedRating, type BriefPart } from "@/lib/tierstats";
 import { CardName } from "@/components/CardChip";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
-import { communityExplorerDecks, deckArt } from "@/lib/community/explorerDecks";
+import { communityExplorerDecks, deckArt, explorerVoteAndTrend } from "@/lib/community/explorerDecks";
 import { newestCardsFirst } from "@/lib/community/deckVersions";
 import { officialDecks } from "@/lib/theoryCraft";
 
@@ -57,6 +57,8 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
   // dell'ultimo cambio di carte, `newestCardsFirst`); qui basta una lista stabile, la stessa dei dati strutturati.
   const newestFirst = community.slice().sort(newestCardsFirst);
   const communityList = communityExplorerDecks({ decks: newestFirst, locale, d, gameCodes, popularity, creators, winrates });
+  // voto dalle schede dell'elenco e "Di tendenza" senza i mazzi vecchi di 4 patch (Pierluigi, 20/12/2026)
+  const voteTrend = explorerVoteAndTrend(locale, d, href(locale, "/decks"));
   const list: ExplorerDeck[] = decks.map((deck) => {
     const leg = deck.legendary ? getCard(deck.legendary) : undefined;
     return {
@@ -255,7 +257,9 @@ export default async function DecksPage({ params }: { params: LocaleParams }) {
             updatedOn: d.common.updated,
             channels: creatorLabels[locale].channels,
             live: creatorLabels[locale].live,
+            ...voteTrend.labels,
           }}
+          trendingPatches={voteTrend.trendingPatches}
           invite={{ href: href(locale, "/deck-builder"), title: d.decks.inviteTitle, text: d.decks.inviteText, cta: d.decks.inviteCta }}
         />
       </div>

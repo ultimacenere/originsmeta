@@ -61,6 +61,24 @@ describe("regole pure", () => {
     assert.deepEqual([...decks].sort(F.compareTrending).map((d) => d.name), ["caldo", "salvato", "nuovo fermo", "vecchio fermo"]);
     assert.deepEqual([...decks].sort(F.compareSaved).map((d) => d.name), ["salvato", "caldo", "nuovo fermo", "vecchio fermo"]);
   });
+  test("Di tendenza: fuori i mazzi vecchi di 4 patch o più (20/12/2026)", () => {
+    const order = ["0.6.1", "0.6.2", "0.6.3", "demo-0921", "0.7", "ea-1104", "ea-1117", "ea-1123", "0.9", "0.9.1"];
+    // patch in corso 0.9.1: restano lei e le tre prima, la ea-1104 (4 patch fa) esce
+    const allowed = F.trendingPatches(order, "0.9.1");
+    assert.deepEqual(allowed, ["ea-1117", "ea-1123", "0.9", "0.9.1"]);
+    assert.equal(F.trendingEligible("0.9.1", allowed), true);
+    assert.equal(F.trendingEligible("ea-1117", allowed), true);
+    assert.equal(F.trendingEligible("ea-1104", allowed), false);
+    assert.equal(F.trendingEligible("0.6.1", allowed), false);
+    // senza patch (mazzo più vecchio della prima del calendario) non entra
+    assert.equal(F.trendingEligible(undefined, allowed), false);
+    // all'inizio del calendario l'elenco si accorcia, non si rompe
+    assert.deepEqual(F.trendingPatches(order, "0.6.2"), ["0.6.1", "0.6.2"]);
+    // patch in corso sconosciuta: nessun limite, mai un elenco vuoto per un dato mancante
+    assert.equal(F.trendingPatches(order, undefined), null);
+    assert.equal(F.trendingPatches(order, "1.0"), null);
+    assert.equal(F.trendingEligible(undefined, null), true);
+  });
   test("migrazione mancante riconosciuta", () => {
     assert.equal(F.popularityMissing({ code: "PGRST202", message: "Could not find the function public.deck_trending" }), true);
     assert.equal(F.popularityMissing({ code: "PGRST205", message: "Could not find the table 'public.deck_favorites'" }), true);

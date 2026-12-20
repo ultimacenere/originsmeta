@@ -53,6 +53,30 @@ export function compareTrending(a: Sortable, b: Sortable): number {
   return (b.trend ?? 0) - (a.trend ?? 0) || (b.favorites ?? 0) - (a.favorites ?? 0) || recentAt(b).localeCompare(recentAt(a));
 }
 
+/**
+ * "Di tendenza" solo con mazzi recenti (20/12/2026, Pierluigi: "se li metto in tendenza, non possono uscire mazzi vecchi
+ * di 4 patch"). L'età di un mazzo è quante patch sono uscite dopo la sua (la patch si ricava da `deckCardsDate`, come
+ * il filtro per versione): da 4 in su il mazzo non entra nell'ordine "Di tendenza", quindi restano la patch in corso e
+ * le tre prima. Gli altri ordini mostrano tutti i mazzi.
+ */
+export const TRENDING_MAX_PATCH_AGE = 3;
+
+/**
+ * Le patch ammesse in "Di tendenza": `current` e le `TRENDING_MAX_PATCH_AGE` prima, in `order` (dalla più vecchia alla
+ * più nuova, come `patchOrder`). `current` sconosciuta: nessun limite (null), mai un elenco vuoto per un dato mancante.
+ */
+export function trendingPatches(order: readonly string[], current: string | undefined): string[] | null {
+  const at = current ? order.indexOf(current) : -1;
+  if (at < 0) return null;
+  return order.slice(Math.max(0, at - TRENDING_MAX_PATCH_AGE), at + 1);
+}
+
+/** Un mazzo entra in "Di tendenza" se la sua patch è fra quelle ammesse; senza patch (più vecchio della prima) no. */
+export function trendingEligible(patchId: string | undefined, allowed: readonly string[] | null | undefined): boolean {
+  if (!allowed) return true;
+  return Boolean(patchId) && allowed.includes(patchId!);
+}
+
 export function compareSaved(a: Sortable, b: Sortable): number {
   return (b.favorites ?? 0) - (a.favorites ?? 0) || (b.trend ?? 0) - (a.trend ?? 0) || recentAt(b).localeCompare(recentAt(a));
 }

@@ -20,6 +20,8 @@ const en = {
     db: "Something went wrong: try again.",
   },
   sortTrending: "Trending",
+  /** sotto l'ordinamento quando è "Di tendenza" (20/12/2026): perché i mazzi vecchi non ci sono; {patch} = la più vecchia ammessa */
+  trendingRecent: "Only decks from the last 4 patches, from {patch} on",
   sortSaved: "Most saved",
   /** sulle schede di /decks, accanto ai voti */
   favoritesShort: "☆ {n}",
@@ -48,6 +50,7 @@ const it: FavoriteLabels = {
     db: "Qualcosa è andato storto: riprova.",
   },
   sortTrending: "Di tendenza",
+  trendingRecent: "Solo mazzi delle ultime 4 patch, dalla {patch} in poi",
   sortSaved: "Più salvati",
   favoritesShort: "☆ {n}",
   account: {
@@ -73,6 +76,7 @@ const es: FavoriteLabels = {
     db: "Algo salió mal: inténtalo de nuevo.",
   },
   sortTrending: "Tendencia",
+  trendingRecent: "Solo mazos de los últimos 4 parches, desde {patch}",
   sortSaved: "Más guardados",
   favoritesShort: "☆ {n}",
   account: {
@@ -99,6 +103,7 @@ const fr: FavoriteLabels = {
     db: "Une erreur s'est produite : réessayez.",
   },
   sortTrending: "Tendances",
+  trendingRecent: "Seulement les decks des 4 derniers patchs, depuis {patch}",
   sortSaved: "Les plus mis en favoris",
   favoritesShort: "☆ {n}",
   account: {
@@ -124,6 +129,7 @@ const pt: FavoriteLabels = {
     db: "Algo deu errado: tente de novo.",
   },
   sortTrending: "Em alta",
+  trendingRecent: "Só decks dos últimos 4 patches, desde {patch}",
   sortSaved: "Mais salvos",
   favoritesShort: "☆ {n}",
   account: {
@@ -149,6 +155,7 @@ const de: FavoriteLabels = {
     db: "Etwas ist schiefgelaufen: versuch es noch einmal.",
   },
   sortTrending: "Im Trend",
+  trendingRecent: "Nur Decks der letzten 4 Patches, ab {patch}",
   sortSaved: "Am meisten gespeichert",
   favoritesShort: "☆ {n}",
   account: {
@@ -174,6 +181,7 @@ const ru: FavoriteLabels = {
     db: "Что-то пошло не так: попробуйте ещё раз.",
   },
   sortTrending: "В тренде",
+  trendingRecent: "Только колоды последних 4 патчей, начиная с {patch}",
   sortSaved: "Чаще сохраняют",
   favoritesShort: "☆ {n}",
   account: {
@@ -199,6 +207,7 @@ const zhCn: FavoriteLabels = {
     db: "出了点问题：请再试一次。",
   },
   sortTrending: "热门",
+  trendingRecent: "仅显示最近 4 个补丁的卡组（自 {patch} 起）",
   sortSaved: "收藏最多",
   favoritesShort: "☆ {n}",
   account: {

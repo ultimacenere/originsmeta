@@ -1,6 +1,8 @@
 import { formatDate, href, type Dictionary, type Locale } from "@/lib/i18n";
 import { archetypeLabels } from "@/lib/data/decks";
-import { getCard, patchAt, patchLabel, type Card } from "@/lib/data/cards";
+import { getCard, patchAt, patchLabel, patchOrder, type Card, type PatchId } from "@/lib/data/cards";
+import { trendingPatches } from "@/lib/community/favorites";
+import { favoriteLabels } from "@/lib/favoriteLabels";
 import type { ExplorerDeck } from "@/components/DeckExplorer";
 import { creatorExtras, type creatorIndex } from "@/lib/community/creators";
 import { authorName } from "@/lib/community/util";
@@ -9,6 +11,7 @@ import { normalizeBadge } from "@/lib/community/badges";
 import { deckListKey } from "@/lib/tracker/stats";
 import { supabaseUrl } from "@/lib/supabase/env";
 import { deckArtUrl } from "@/lib/community/deckArt";
+import { avatarSrc } from "@/lib/community/profileMedia";
 import { weightedRating } from "@/lib/tierstats";
 import { deckCardsDate, deckCardsUpdated } from "@/lib/community/deckVersions";
 import { stripMarkdown } from "@/lib/userMarkdown";
@@ -74,6 +77,25 @@ export function deckArt(slugs: string[], lookup: (slug: string) => CardLike | un
     .sort((a, b) => (a.mana ?? 99) - (b.mana ?? 99) || a.name.localeCompare(b.name));
 }
 
+/**
+ * Voto dall'elenco e limite di "Di tendenza" (20/12/2026, richieste di Pierluigi), uguali in /decks e /theory-craft/decks:
+ * testi del voto (quelli di `StarRating`), pagina di accesso che riporta all'elenco (`path`), patch ammesse in
+ * "Di tendenza" dalla patch in corso del calendario (la pagina è ISR, si ricalcola a ogni rigenerazione) e la riga che lo
+ * dice sotto l'ordinamento, con la più vecchia ammessa.
+ */
+export function explorerVoteAndTrend(locale: Locale, d: Dictionary, path: string) {
+  const c = d.community;
+  const allowed = trendingPatches(patchOrder, patchAt(new Date().toISOString()));
+  return {
+    trendingPatches: allowed,
+    labels: {
+      voteBox: { rate: c.rate, yourVote: c.yourVote, loginToVote: c.loginToVote, ownDeck: c.ownDeck, voted: c.voted, voteError: c.voteError, noVotes: c.noVotes },
+      loginHref: `${href(locale, "/login")}?next=${encodeURIComponent(path)}`,
+      ...(allowed ? { trendingRecent: favoriteLabels[locale].trendingRecent.replace("{patch}", patchLabel(allowed[0] as PatchId, locale)) } : {}),
+    },
+  };
+}
+
 type Winrates = { lists: Map<string, { wins: number; games: number }> } | null;
 
 /**
@@ -134,6 +156,13 @@ export function communityExplorerDecks({
       archetype: deck.archetype,
       archetypeLabel: archetypeLabels[deck.archetype]?.[locale] ?? deck.archetype,
       publisher: authorName(deck.profile),
+      // chi l'ha pubblicato si vede meglio (20/12/2026, Pierluigi: "si deve vedere meglio chi è il creator"): foto del
+      // profilo e link alla pagina pubblica /u/<nome>, come nella scheda del mazzo
+      publisherHref: deck.profile?.username ? href(locale, `/u/${deck.profile.username}`) : undefined,
+      publisherAvatar: avatarSrc(deck.profile, supabaseUrl) ?? undefined,
+      // voto dall'elenco senza aprire il mazzo (20/12/2026): stessa Server Action della scheda (`voteDeck`), che rigenera
+      // la scheda in tutte le lingue; il proprietario non vota il suo
+      vote: { deckId: deck.id, ownerId: deck.owner, version: typeof deck.version === "number" ? deck.version : null },
       source: "community",
       sourceLabel: d.common.community,
       cardNames: deck.cards.map((s) => getCard(s)?.name ?? deck.custom_cards.find((x) => x.slug === s)?.name ?? s),

@@ -13,7 +13,7 @@ import { creatorIndex, listCreators } from "@/lib/community/creators";
 import { creatorLabels } from "@/lib/creatorLabels";
 import { indexableLocales } from "@/lib/community/deckQuality";
 import { BADGE_ORDER } from "@/lib/community/badges";
-import { communityExplorerDecks } from "@/lib/community/explorerDecks";
+import { communityExplorerDecks, explorerVoteAndTrend } from "@/lib/community/explorerDecks";
 import { newestCardsFirst } from "@/lib/community/deckVersions";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { THEORY_DECKS_PATH, THEORY_PATH, splitTheory, theoryCards } from "@/lib/theoryCraft";
@@ -47,6 +47,8 @@ export default async function TheoryDecksPage({ params }: { params: LocaleParams
   const newestFirst = theory.slice().sort(newestCardsFirst);
   // niente codice del gioco (le carte non ci sono) e niente win rate (nessuno gioca questi mazzi)
   const list = communityExplorerDecks({ decks: newestFirst, locale, d, gameCodes: new Map(), popularity, creators, winrates: null });
+  // voto dall'elenco e "Di tendenza" senza i mazzi vecchi di 4 patch, come /decks (20/12/2026)
+  const voteTrend = explorerVoteAndTrend(locale, d, href(locale, THEORY_DECKS_PATH));
   const legendaries = theoryCards.filter((c) => c.legendary);
 
   const roles = BADGE_ORDER.map((id): [string, string] => [id, d.community.badges[id]]);
@@ -123,7 +125,9 @@ export default async function TheoryDecksPage({ params }: { params: LocaleParams
             updatedOn: d.common.updated,
             channels: creatorLabels[locale].channels,
             live: creatorLabels[locale].live,
+            ...voteTrend.labels,
           }}
+          trendingPatches={voteTrend.trendingPatches}
           invite={{ href: href(locale, THEORY_PATH), title: t.inviteTitle, text: t.inviteText, cta: t.inviteCta }}
         />
       </div>
