@@ -14,6 +14,59 @@ import type { NewsCopy } from "./news-fr";
  * tengono i due punti latini: `markSpeakers` di Markdown.tsx colora solo quelle.
  */
 export const zhCnText: Record<string, NewsCopy> = {
+  "originsmeta-2026-year-in-review": {
+    title: "OriginsMeta 的 2026年：从我手机上的一条备忘录到 Christmas Clash",
+    metaTitle: "Origins TCG：OriginsMeta 的第一年",
+    description:
+      "OriginsMeta 是 Origins TCG 的粉丝网站，2026年底有 2,491 个账号和 73,709 场记录下来的对局。这里是这一年的五个时刻：从 9月手机上的一条备忘录，到 Crimson Cup、Harvest Bowl 和 Christmas Clash，还有 2027年3月会带来什么。",
+    summary:
+      "截至 2026年12月20日，Origins TCG 粉丝网站 OriginsMeta 有 2,491 个账号，用 Tracker 记录了 73,709 场对局。三个月前，它还只是我手机上的一条备忘录。这里是今年的五个时刻，还有一声谢谢。",
+    body: `## 9月15日的那个夜晚 {#kai-shi}
+
+网站是 9月14日晚上从我手机上的一条备忘录开始的。凌晨一点，第一个版本就上线了：卡牌数据库、卡组构筑器、英文和意大利文。第二天下午，Davdas 发布了社区的第一套卡组 Healing Healsing，那时我才想，这件事也许真的能成。
+
+从那以后，语言变成了八种。我们是看着你们从哪里来，一种一种加上的：9月加了西班牙文，然后是法文、葡萄牙文、德文、俄文，最后是 11月初的中文。
+
+## Crimson Cup 四强里有三个意大利人 {#crimson-cup}
+
+10月底 Steam Next Fest 期间的 Crimson Cup，是 Origins 到现在规模最大的锦标赛。冠军是 CoachCrono：从败者组一路打回来，在总决赛中击败了 SouL。四名决赛选手中有三名是意大利人，第三位是 Felixnxx。决赛那天晚上，我发的消息是“ha vinto coach crono!”，全是小写。[决赛在这里](/zh-cn/news/crimson-cup-coachcrono-wins)。
+
+10月27日，游戏告别试玩版，带着 [0.8 进入了抢先体验](/zh-cn/news/origins-tcg-early-access-0-8)。同一天，Alpha Edition 的 Kickstarter 开启，最后从 3,932 名支持者那里筹到 1,161,310 美元。
+
+## 数据库停了八分钟 {#first-blood}
+
+11月7日，我们的锦标赛系统撑过了第一场真正的赛事 EndGame First Blood，由 7keys 组织，92 人报名。前一天我非常担心，于是我们跑了一场 64 人的测试锦标赛，看系统撑不撑得住。当晚进行到一半，数据库真的停了，停了八分钟。对阵表完好无损，最后 KilcherVDBR 在决赛中以 2-1 战胜 dillyg10 夺冠。
+
+## Harvest Bowl，在我们的页面上 {#harvest-bowl}
+
+Koin 在我们的网站上举办了 Harvest Bowl，这是它在抢先体验阶段的第一场锦标赛。11月28日的两场资格赛分别有 810 人和 726 人报名，11月新开了 1,709 个账号，而 9月只有 90 个。再往前两周，第一场资格赛的候补名单卡住了，我们赶紧把它弄好。
+
+决赛日有 128 名玩家，七轮瑞士轮，再加八强赛。Baine1 用 Legion of the Dead 夺冠，从 8 号种子起步，决赛 2-1 击败 donbaguar（[赛事报道](/zh-cn/news/harvest-bowl-baine1-wins)）。感谢 apix，和我们一起搭起了这场锦标赛。
+
+## 12月、0.9 和翻转的环境 {#shi-er-yue}
+
+[0.9](/zh-cn/news/patch-notes-0-9) 在 12月8日上线，带来了 Beowulf、排位赛季和游戏内的 Marketplace，Tracker 2.0 也一起发布了。16日上线的是 [0.9.1](/zh-cn/news/patch-notes-1216-phantom-cinderella)，带来 Phantom of the Opera 和 Cinderella。
+
+我们在 11月9日发布了第一版[强度榜](/zh-cn/tier-list)。当时 S 级是 Three Not So Little Pigs、Dracula 和 Van Helsing，Legion of the Dead 在 A 级。在 0.9.1 上，截至 12月20日我们记录了 3,093 场对局：Legion of the Dead 出现在其中 2,135 场里，桌子两边都算上，胜率 57.0%。Pigs 排第二，胜率 53.5%。新的强度榜我会在 Christmas Clash 之后发布，把锦标赛的数据也放进去。
+
+12月13日是 Gladiator Showdown，277 人报名，决赛中 stefsot 以 2-0 击败 lubio14。还有你们自己办的锦标赛：kingofcanadajr 办了三场，其中有 11月27日的 Harvest Warm-up，冠军是 emiper3z。
+
+## 一些数字 {#shu-zi}
+
+截至 12月20日，网站数据库里有 2,491 个账号，73,709 场用 [OriginsMeta Tracker](/zh-cn/tracker) 记录的对局，保存的卡组 901 套、发布的 208 套，公开锦标赛里打了 1,744 场对局，还有 46 位创作者。12月13日到 19日这一周，有 11,803 人来过，你们复制了 3,600 个卡组代码。10月中旬网站满一个月时，复制过的代码一共是 1,900 个。
+
+## 谢谢 {#xie-xie}
+
+谢谢 Davdas，从第一个晚上就在这里。谢谢 apix。谢谢 CoachCrono 和 SouL，在两次采访里给我们讲了 Crimson Cup。谢谢 magicofhands、Vega、kingofcanadajr 和 7keys，还有每一位在网站上有个人主页的创作者。也谢谢在 #feedback-sito 里留言的人，就算是凌晨三点，也来告诉我们哪里坏了：网站有很大一部分就是从这些消息里来的。
+
+## 2027 {#2027}
+
+Koin 在 Steam 上写道，抢先体验预计在 2027年3月17日左右结束，日期还可能会变。完整系列上线后，官方锦标赛全部迁移到 Koin 的 Tournament Hub，有每周挑战、邀请制的月度锦标赛，以及通往世界锦标赛的积分（[会怎么运作](/zh-cn/news/origins-tcg-competitive-ecosystem-2027)）。手机版和门店活动也会到来。
+
+Christmas Clash 在 12月20日到 21日的夜里结束。接下来是新的强度榜，其他的我们会像今年一样，看 Discord 再决定。你们希望 2027 年在网站上看到什么？到[我们的 Discord](https://discord.gg/RAG7nnrNGP) 的 #feedback-sito 告诉我们。
+
+*Pierluigi，Discord 上的 Aldry*`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Origins TCG 0.9.1 补丁说明：Phantom of the Opera 与 Cinderella 卡组、19 张卡牌改动、五个新地点",
     metaTitle: "Origins TCG 0.9.1 补丁说明：两套新卡组与 19 项改动",

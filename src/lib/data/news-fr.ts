@@ -20,6 +20,59 @@ export type NewsCopy = {
 };
 
 export const frText: Record<string, NewsCopy> = {
+  "originsmeta-2026-year-in-review": {
+    title: "L'année 2026 d'OriginsMeta, d'une note sur mon téléphone au Christmas Clash",
+    metaTitle: "Origins TCG : la première année d'OriginsMeta",
+    description:
+      "OriginsMeta, le site fan d'Origins TCG, termine 2026 avec 2 491 comptes et 73 709 parties enregistrées. Cinq moments de l'année et ce qu'apporte mars 2027.",
+    summary:
+      "Au 20 décembre 2026, OriginsMeta, le site fan d'Origins TCG, a 2 491 comptes et 73 709 parties enregistrées avec le Tracker. Il y a trois mois, c'était une note sur mon téléphone. Voici cinq moments de cette année, et un merci.",
+    body: `## La nuit du 15 septembre {#debut}
+
+Le site est né d'une note sur mon téléphone, le soir du 14 septembre. À une heure du matin, la première version était en ligne : base de données des cartes, Deck builder, anglais et italien. L'après-midi suivant, Davdas a publié le premier deck de la communauté, Healing Healsing, et c'est là que je me suis dit que ça pouvait vraiment marcher.
+
+Depuis, les langues sont passées à huit. Nous les avons ajoutées en regardant d'où vous veniez : l'espagnol en septembre, puis le français, le portugais, l'allemand, le russe et, en dernier, le chinois, début novembre.
+
+## Trois Italiens sur quatre à la Crimson Cup {#crimson-cup}
+
+La Crimson Cup, fin octobre pendant le Steam Next Fest, a été le plus grand tournoi d'Origins jusqu'ici. CoachCrono l'a gagnée en remontant du tableau des perdants et en battant SouL en grande finale. Trois des quatre finalistes étaient italiens, le troisième était Felixnxx. Le soir de la finale, mon message a été « ha vinto coach crono! », tout en minuscules. [La finale est ici](/fr/news/crimson-cup-coachcrono-wins).
+
+Le 27 octobre, le jeu a quitté la démo et il est entré en [Accès anticipé avec la 0.8](/fr/news/origins-tcg-early-access-0-8). Le Kickstarter de l'Alpha Edition a ouvert le même jour et il a fermé avec 1 161 310 dollars de 3 932 contributeurs.
+
+## Huit minutes avec la base de données en panne {#first-blood}
+
+Le 7 novembre, notre système de tournois a tenu son premier vrai événement, EndGame First Blood, organisé par 7keys avec 92 inscrits. La veille, j'étais très inquiet, et nous avons lancé un tournoi test à 64 joueurs pour voir s'il tiendrait. Au milieu de la soirée, la base de données s'est vraiment arrêtée, pendant huit minutes. Le tableau est resté intact, et à la fin KilcherVDBR l'a emporté, 2-1 en finale contre dillyg10.
+
+## La Harvest Bowl, sur nos pages {#harvest-bowl}
+
+Koin a joué la Harvest Bowl, son premier tournoi en Accès anticipé, sur notre site. Aux deux qualifications du 28 novembre, il y a eu 810 et 726 inscrits, et 1 709 comptes ont été ouverts en novembre, contre 90 en septembre. Deux semaines plus tôt, la liste d'attente de la première qualification s'était bloquée et nous l'avons débloquée en vitesse.
+
+Les finales avaient 128 joueurs, sept rondes suisses et un Top 8. Baine1 les a gagnées avec Legion of the Dead, en partant huitième tête de série, 2-1 en finale contre donbaguar ([le compte rendu](/fr/news/harvest-bowl-baine1-wins)). Merci à apix, qui a construit le tournoi avec nous.
+
+## Décembre, la 0.9 et un meta qui s'est retourné {#decembre}
+
+La [0.9](/fr/news/patch-notes-0-9) est sortie le 8 décembre avec Beowulf, les saisons du mode classé et le Marketplace dans le jeu, et le Tracker 2.0 est sorti avec elle. Le 16, la [0.9.1](/fr/news/patch-notes-1216-phantom-cinderella) est arrivée, avec Phantom of the Opera et Cinderella.
+
+Nous avons publié la première [tier list](/fr/tier-list) le 9 novembre. Three Not So Little Pigs, Dracula et Van Helsing étaient en S, et Legion of the Dead était en A. Sur la 0.9.1, nous avons 3 093 parties enregistrées jusqu'au 20 décembre : Legion of the Dead apparaît dans 2 135 d'entre elles, en comptant les deux côtés de la table, et en gagne 57,0 %. Les Pigs sont deuxièmes avec 53,5 %. Je publierai la nouvelle tier list après le Christmas Clash, avec les données du tournoi dedans.
+
+Le Gladiator Showdown a eu lieu le 13 décembre, 277 inscrits, et en finale stefsot a battu lubio14 2-0. Et puis il y a les tournois que vous avez montés vous-mêmes : kingofcanadajr en a organisé trois, dont le Harvest Warm-up du 27 novembre, gagné par emiper3z.
+
+## Quelques chiffres {#chiffres}
+
+Au 20 décembre, la base de données du site contient 2 491 comptes, 73 709 parties enregistrées avec [OriginsMeta Tracker](/fr/tracker), 901 decks sauvegardés et 208 publiés, 1 744 parties jouées dans les tournois publics et 46 créateurs. Dans la semaine du 13 au 19 décembre, 11 803 personnes sont passées et vous avez copié 3 600 codes de decks. À la mi-octobre, quand le site avait un mois, les codes copiés étaient 1 900 en tout.
+
+## Merci {#merci}
+
+Merci à Davdas, qui est là depuis la première nuit. À apix. À CoachCrono et SouL, qui nous ont raconté leur Crimson Cup dans deux interviews. À magicofhands, Vega, kingofcanadajr et 7keys, et à tous les créateurs qui ont un profil sur le site. Et à toutes les personnes qui écrivent dans #feedback-sito, même à trois heures du matin, pour nous dire que quelque chose est cassé : une bonne partie du site est née de ces messages.
+
+## 2027 {#2027}
+
+Sur Steam, Koin écrit que l'Accès anticipé devrait se terminer vers le 17 mars 2027, et que la date peut encore changer. Avec le set complet, les tournois officiels passent tous sur le Tournament Hub de Koin, avec des défis hebdomadaires, des tournois mensuels sur invitation et des points qui mènent au Championnat du monde ([comment ça marchera](/fr/news/origins-tcg-competitive-ecosystem-2027)). La version mobile et les événements en boutique arrivent aussi.
+
+Le Christmas Clash se termine dans la nuit du 20 au 21 décembre. Ensuite la nouvelle tier list, et le reste, nous le déciderons en lisant Discord, comme cette année. Qu'est-ce que vous aimeriez trouver sur le site en 2027 ? Dites-le-nous dans #feedback-sito sur [notre Discord](https://discord.gg/RAG7nnrNGP).
+
+*Pierluigi, Aldry sur Discord*`,
+  },
   "patch-notes-1216-phantom-cinderella": {
     title: "Patch 0.9.1 d'Origins TCG : decks Phantom of the Opera et Cinderella, 19 cartes modifiées, cinq nouveaux lieux",
     metaTitle: "Patch 0.9.1 d'Origins TCG : 2 decks, 19 changements",
