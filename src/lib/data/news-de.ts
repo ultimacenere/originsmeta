@@ -44,7 +44,7 @@ Die Finals hatten 128 Spieler, sieben Runden Schweizer System und eine Top 8. Ge
 
 Die erste [Tier-List](/de/tier-list) haben wir am 9. November veröffentlicht. In S waren Three Not So Little Pigs, Dracula und Van Helsing, Legion of the Dead war in A. Auf 0.9.1 haben wir bis zum 20. Dezember 3.093 erfasste Matches: Legion of the Dead taucht in 2.135 davon auf, beide Seiten des Tisches mitgezählt, und gewinnt 57,0 %. Die Pigs sind Zweite mit 53,5 %. Die neue Tier-List veröffentliche ich nach dem Christmas Clash, mit den Daten des Turniers drin.
 
-Der Gladiator Showdown war am 13. Dezember, 277 Anmeldungen, und im Finale hat stefsot lubio14 mit 2-0 geschlagen. Eine Woche später hat er auch den Christmas Clash gewonnen, das Weihnachtsturnier, das Koin auf seinem Tournament Hub ausgerichtet hat: 128 Spieler aus drei Qualifikationen, sieben von sieben Swiss-Runden gewonnen und danach in den Top 8 nur 2-0. Im Finale am 20. Dezember hat er den Italiener Hinvidia geschlagen. Gespielt hat stefsot Legion of the Dead und die Pigs, Hinvidia Robin Hood und Legion of the Dead. Dann gibt es noch die Turniere, die ihr selbst auf die Beine gestellt habt: kingofcanadajr hat drei organisiert, darunter das Harvest Warm-up vom 27. November, gewonnen von emiper3z.
+Der Gladiator Showdown war am 13. Dezember, 277 Anmeldungen, und im Finale hat stefsot lubio14 mit 2-0 geschlagen. Dann gibt es noch die Turniere, die ihr selbst auf die Beine gestellt habt: kingofcanadajr hat drei organisiert, darunter das Harvest Warm-up vom 27. November, gewonnen von emiper3z.
 
 ## Ein paar Zahlen {#zahlen}
 
@@ -58,7 +58,7 @@ Danke an Davdas, seit der ersten Nacht dabei. An apix. An CoachCrono und SouL, d
 
 Auf Steam schreibt Koin, dass der Early Access um den 17. März 2027 enden soll und dass sich das Datum noch ändern kann. Mit dem kompletten Set ziehen alle offiziellen Turniere in den Tournament Hub von Koin um, mit wöchentlichen Challenges, monatlichen Turnieren auf Einladung und Punkten, die zur Weltmeisterschaft führen ([wie das laufen wird](/de/news/origins-tcg-competitive-ecosystem-2027)). Die Mobile-Version und Events in Läden kommen auch.
 
-Jetzt kommt die neue Tier-List, und den Rest entscheiden wir beim Lesen auf Discord, wie dieses Jahr. Was würdet ihr 2027 gern auf der Seite finden? Schreibt es uns in #feedback-sito auf [unserem Discord](https://discord.gg/RAG7nnrNGP).
+Der Christmas Clash endet in der Nacht vom 20. auf den 21. Dezember. Danach die neue Tier-List, und den Rest entscheiden wir beim Lesen auf Discord, wie dieses Jahr. Was würdet ihr 2027 gern auf der Seite finden? Schreibt es uns in #feedback-sito auf [unserem Discord](https://discord.gg/RAG7nnrNGP).
 
 *Pierluigi, Aldry auf Discord*`,
   },

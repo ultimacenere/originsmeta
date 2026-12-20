@@ -45,7 +45,7 @@ A [0.9](/pt/news/patch-notes-0-9) saiu em 8 de dezembro com Beowulf, as temporad
 
 A primeira [tier list](/pt/tier-list) nós publicamos em 9 de novembro. No S estavam Three Not So Little Pigs, Dracula e Van Helsing, e Legion of the Dead estava no A. Na 0.9.1 temos 3.093 partidas registradas até 20 de dezembro: Legion of the Dead aparece em 2.135, contando os dois lados da mesa, e vence 57,0% delas. Os Pigs estão em segundo com 53,5%. A tier list nova eu publico depois do Christmas Clash, com os dados do torneio dentro.
 
-O Gladiator Showdown foi em 13 de dezembro, com 277 inscritos, e na final stefsot venceu lubio14 por 2-0. Uma semana depois ele venceu também o Christmas Clash, o torneio de Natal que a Koin organizou no seu Tournament Hub: 128 jogadores vindos de três classificatórias, sete rodadas suíças vencidas em sete e depois só 2-0 no top 8. Na final, em 20 de dezembro, venceu o italiano Hinvidia. Os decks de stefsot eram Legion of the Dead e os Pigs; os de Hinvidia, Robin Hood e Legion of the Dead. E tem os torneios que vocês mesmos montaram: kingofcanadajr organizou três, entre eles o Harvest Warm-up de 27 de novembro, vencido por emiper3z.
+O Gladiator Showdown foi em 13 de dezembro, com 277 inscritos, e na final stefsot venceu lubio14 por 2-0. E tem os torneios que vocês mesmos montaram: kingofcanadajr organizou três, entre eles o Harvest Warm-up de 27 de novembro, vencido por emiper3z.
 
 ## Alguns números {#numeros}
 
@@ -59,7 +59,7 @@ Obrigado a Davdas, que está aqui desde a primeira noite. A apix. A CoachCrono e
 
 No Steam, a Koin escreve que o Acesso Antecipado deve terminar por volta de 17 de março de 2027, e que a data ainda pode mudar. Com o set completo, os torneios oficiais passam todos para o Tournament Hub da Koin, com desafios semanais, torneios mensais por convite e pontos que levam ao Campeonato Mundial ([como vai funcionar](/pt/news/origins-tcg-competitive-ecosystem-2027)). A versão mobile e os eventos em lojas também estão chegando.
 
-Agora vem a tier list nova, e o resto a gente decide lendo o Discord, como neste ano. O que vocês gostariam de encontrar no site em 2027? Contem para nós no #feedback-sito, no [nosso Discord](https://discord.gg/RAG7nnrNGP).
+O Christmas Clash termina na noite de 20 para 21 de dezembro. Depois vem a tier list nova, e o resto a gente decide lendo o Discord, como neste ano. O que vocês gostariam de encontrar no site em 2027? Contem para nós no #feedback-sito, no [nosso Discord](https://discord.gg/RAG7nnrNGP).
 
 *Pierluigi, Aldry no Discord*`,
   },

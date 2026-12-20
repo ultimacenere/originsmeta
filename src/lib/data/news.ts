@@ -206,7 +206,7 @@ const raw: RawNews[] = [
     // 2.491 account (set 90, nov 1.709), 73.709 partite del Tracker, 901 mazzi salvati e 208 pubblicati, 1.744 partite confermate nei
     // tornei pubblici, 46 creator. Mai il numero dei giocatori del Tracker (regola del 12/10). Vincitori dalle finali nel database:
     // EndGame First Blood (OM-BTGP) KilcherVDBR 2-1 su dillyg10; Harvest Warm-up (OM-GCPF) emiper3z; Gladiator Showdown (OM-SP99)
-    // stefsot 2-0 su lubio14. Christmas Clash (Tournament Hub di Koin, non nel nostro DB): tabellone su compete.origins-tcg.com/tournaments/christmas-clash letto il 20/12, stefsot 7-0 nello svizzero, top 8 tutta 2-0, finale su Hinvidia; mazzi dalla scheda Players & decks. Harvest Bowl e Crimson Cup dalle news già online. «ha vinto coach crono!» e «sono molto preoccupato»
+    // stefsot 2-0 su lubio14. Harvest Bowl e Crimson Cup dalle news già online. «ha vinto coach crono!» e «sono molto preoccupato»
     // (6/11, prova del torneo da 64): parole di Pierluigi nel KB. Database fermo il 7/11 per otto minuti (KB §10). Visitatori e codici:
     // Vercel 13-19/12. Tier list: llms.txt del 20/12 (0.9.1, 3.093 partite); A del 9/11 dallo screenshot della tier list. Kickstarter:
     // KB 14/12. Fine dell'Accesso anticipato: pagina Steam letta il 20/12 («roughly March 17th, 2027»). Nessun pronome per i giocatori.
@@ -267,7 +267,7 @@ The finals had 128 players, seven rounds of Swiss and a Top 8. Baine1 won them w
 
 We published the first [tier list](/en/tier-list) on 9 November. Three Not So Little Pigs, Dracula and Van Helsing were in S and Legion of the Dead was in A. On 0.9.1 we have 3,093 games recorded up to 20 December: Legion of the Dead shows up in 2,135 of them, counting both sides of the table, and wins 57.0%. The Pigs are second at 53.5%. I will publish the new tier list after the Christmas Clash, with the tournament data in it.
 
-The Gladiator Showdown was on 13 December, 277 players, and stefsot beat lubio14 2-0 in the final. A week later he won the Christmas Clash too, the Christmas tournament Koin ran on its Tournament Hub: 128 players from three qualifiers, seven Swiss rounds won out of seven, then 2-0 in every top 8 match. In the final, on 20 December, he beat the Italian player Hinvidia. His decks were Legion of the Dead and the Pigs, Hinvidia's were Robin Hood and Legion of the Dead. Then there are the tournaments you set up yourselves: kingofcanadajr ran three, including the Harvest Warm-up of 27 November, won by emiper3z.
+The Gladiator Showdown was on 13 December, 277 players, and stefsot beat lubio14 2-0 in the final. Then there are the tournaments you set up yourselves: kingofcanadajr ran three, including the Harvest Warm-up of 27 November, won by emiper3z.
 
 ## A few numbers {#numbers}
 
@@ -281,7 +281,7 @@ Thank you to Davdas, who has been here since the first night. To apix. To CoachC
 
 On Steam, Koin writes that Early Access should end around 17 March 2027, and that the date can still change. With the full set, official tournaments all move to Koin's Tournament Hub, with weekly challenges, monthly invitational events and points that lead to the World Championship ([how it will work](/en/news/origins-tcg-competitive-ecosystem-2027)). The mobile version and in-store events are coming too.
 
-Next comes the new tier list, and the rest we will decide by reading Discord, like this year. What would you like to find on the site in 2027? Tell us in #feedback-sito on [our Discord](https://discord.gg/RAG7nnrNGP).
+The Christmas Clash ends on the night between 20 and 21 December. Then the new tier list, and the rest we will decide by reading Discord, like this year. What would you like to find on the site in 2027? Tell us in #feedback-sito on [our Discord](https://discord.gg/RAG7nnrNGP).
 
 *Pierluigi, Aldry on Discord*`,
       `## La notte del 15 settembre {#inizio}
@@ -312,7 +312,7 @@ La [0.9](/it/news/patch-notes-0-9) è uscita l'8 dicembre con Beowulf, le stagio
 
 La prima [tier list](/it/tier-list) l'abbiamo pubblicata il 9 novembre. In S c'erano Three Not So Little Pigs, Dracula e Van Helsing, Legion of the Dead stava in A. Sulla 0.9.1 abbiamo 3.093 partite registrate fino al 20 dicembre: Legion of the Dead compare in 2.135, contando tutti e due i lati del tavolo, e ne vince il 57,0%. I Pigs sono secondi col 53,5%. La tier list nuova la pubblico dopo il Christmas Clash, con dentro i dati del torneo.
 
-Il 13 dicembre c'è stato il Gladiator Showdown, 277 iscritti, e in finale stefsot ha battuto lubio14 2-0. Una settimana dopo ha vinto anche il Christmas Clash, il torneo di Natale che Koin ha organizzato sul suo Tournament Hub: 128 giocatori arrivati da tre qualificazioni, sette turni svizzeri vinti su sette e poi solo 2-0 nella top 8. In finale, il 20 dicembre, ha battuto l'italiano Hinvidia. I mazzi di stefsot erano Legion of the Dead e i Pigs, quelli di Hinvidia Robin Hood e Legion of the Dead. Poi ci sono i tornei che avete messo in piedi voi: kingofcanadajr ne ha organizzati tre, fra cui l'Harvest Warm-up del 27 novembre, vinto da emiper3z.
+Il 13 dicembre c'è stato il Gladiator Showdown, 277 iscritti, e in finale stefsot ha battuto lubio14 2-0. Poi ci sono i tornei che avete messo in piedi voi: kingofcanadajr ne ha organizzati tre, fra cui l'Harvest Warm-up del 27 novembre, vinto da emiper3z.
 
 ## Qualche numero {#numeri}
 
@@ -326,7 +326,7 @@ Grazie a Davdas, che c'è dalla prima notte. Ad apix. A CoachCrono e SouL, che c
 
 Su Steam Koin scrive che l'Accesso anticipato dovrebbe finire intorno al 17 marzo 2027, e che la data può ancora cambiare. Con il set completo i tornei ufficiali passano tutti al Tournament Hub di Koin, con sfide settimanali, tornei mensili su invito e punti che portano ai Mondiali ([come funzionerà](/it/news/origins-tcg-competitive-ecosystem-2027)). Arrivano anche la versione mobile e gli eventi nei negozi.
 
-Adesso tocca alla tier list nuova, e il resto lo decidiamo leggendo Discord, come quest'anno. Voi cosa vorreste trovare sul sito nel 2027? Scrivetecelo in #feedback-sito sul [nostro Discord](https://discord.gg/RAG7nnrNGP).
+Il Christmas Clash finisce nella notte fra il 20 e il 21 dicembre. Poi la tier list nuova, e il resto lo decidiamo leggendo Discord, come quest'anno. Voi cosa vorreste trovare sul sito nel 2027? Scrivetecelo in #feedback-sito sul [nostro Discord](https://discord.gg/RAG7nnrNGP).
 
 *Pierluigi, Aldry su Discord*`,
       `## La noche del 15 de septiembre {#inicio}
@@ -357,7 +357,7 @@ La [0.9](/es/news/patch-notes-0-9) salió el 8 de diciembre con Beowulf, las tem
 
 La primera [tier list](/es/tier-list) la publicamos el 9 de noviembre. En S estaban Three Not So Little Pigs, Dracula y Van Helsing, y Legion of the Dead estaba en A. En la 0.9.1 tenemos 3.093 partidas registradas hasta el 20 de diciembre: Legion of the Dead aparece en 2.135, contando los dos lados de la mesa, y gana el 57,0%. Los Pigs van segundos con el 53,5%. La tier list nueva la publico después del Christmas Clash, con los datos del torneo.
 
-El 13 de diciembre se jugó el Gladiator Showdown, con 277 inscritos, y en la final stefsot venció 2-0 a lubio14. Una semana después ganó también el Christmas Clash, el torneo de Navidad que Koin organizó en su Tournament Hub: 128 jugadores llegados de tres clasificatorios, siete rondas suizas ganadas de siete y luego solo 2-0 en el top 8. En la final, el 20 de diciembre, venció al italiano Hinvidia. Los mazos de stefsot eran Legion of the Dead y los Pigs; los de Hinvidia, Robin Hood y Legion of the Dead. Y luego están los torneos que montasteis vosotros: kingofcanadajr organizó tres, entre ellos el Harvest Warm-up del 27 de noviembre, que ganó emiper3z.
+El 13 de diciembre se jugó el Gladiator Showdown, con 277 inscritos, y en la final stefsot venció 2-0 a lubio14. Y luego están los torneos que montasteis vosotros: kingofcanadajr organizó tres, entre ellos el Harvest Warm-up del 27 de noviembre, que ganó emiper3z.
 
 ## Algunas cifras {#cifras}
 
@@ -371,7 +371,7 @@ Gracias a Davdas, que está aquí desde la primera noche. A apix. A CoachCrono y
 
 En Steam Koin escribe que el Acceso anticipado debería terminar hacia el 17 de marzo de 2027, y que la fecha aún puede cambiar. Con el set completo los torneos oficiales pasan todos al Tournament Hub de Koin, con desafíos semanales, torneos mensuales por invitación y puntos que llevan al Mundial ([cómo funcionará](/es/news/origins-tcg-competitive-ecosystem-2027)). Llegan también la versión móvil y los eventos en tiendas.
 
-Ahora toca la tier list nueva, y lo demás lo decidiremos leyendo Discord, como este año. ¿Qué os gustaría encontrar en el sitio en 2027? Contádnoslo en #feedback-sito en [nuestro Discord](https://discord.gg/RAG7nnrNGP).
+El Christmas Clash termina en la noche del 20 al 21 de diciembre. Después, la tier list nueva, y lo demás lo decidiremos leyendo Discord, como este año. ¿Qué os gustaría encontrar en el sitio en 2027? Contádnoslo en #feedback-sito en [nuestro Discord](https://discord.gg/RAG7nnrNGP).
 
 *Pierluigi, Aldry en Discord*`,
     ),
