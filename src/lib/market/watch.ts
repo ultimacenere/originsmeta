@@ -24,7 +24,7 @@ export const WATCH_MAX_READS = 24;
  * sguardo dopo (17/12: prima tre in tutto per carta, e i tentativi in più tornavano quasi sempre occupati consumando richieste
  * a Steam). Una lettura buona azzera il conto: una carta a pagine ne chiede più d'una. */
 export const WATCH_BUSY_MS = 5_000;
-export const WATCH_BUSY_TRIES = 2;
+export const WATCH_BUSY_TRIES = 4;
 /** Di queste, quante per le carte ancora da conoscere. */
 export const WATCH_WARM_READS = 3;
 
@@ -91,6 +91,9 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
     out.busy += 1;
     c.busy += 1;
     c.next = now() + WATCH_BUSY_MS;
+    // l'occupato di Steam dipende dalla carta e dalla lettura (21/12: Big Bad Wolf passava sempre con le copie e mai con le
+    // pagine, Reinforcements il contrario): dopo due occupati di fila, se non si è letto ancora niente, si prova l'altra
+    if (c.busy % 2 === 0 && c.at === 0 && !c.copies.size && !c.rows.size) c.pages = !c.pages;
     // una carta da conoscere può aspettare lo sguardo dopo
     return c.warm || c.busy >= WATCH_BUSY_TRIES;
   };

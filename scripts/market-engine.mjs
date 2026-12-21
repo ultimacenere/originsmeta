@@ -27,7 +27,7 @@
 import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { createGateway, gatewaySummary } from "../src/lib/market/gateway.ts";
+import { createGateway, gatewaySummary, STEAM_LANES } from "../src/lib/market/gateway.ts";
 import { parseProxyUrl, proxyFetch, proxyLabel } from "../src/lib/market/proxyFetch.ts";
 import { distinctExits, RELAY_REGIONS, relayFetch, relayLanes, relayProbe, SEARCH_LANES } from "../src/lib/market/relay.ts";
 import { MARKET_SOURCES, readElsewhere } from "../src/lib/market/market.ts";
@@ -130,7 +130,9 @@ async function main() {
   if (process.env.STEAM_PROXY_URL && !proxy) say("STEAM_PROXY_URL scritto male (serve http, utente, password, host e porta): proxy spento");
   const proxyRate = Number(arg(args, "--proxy-rate", "8"));
   const exits = [
-    { id: "pc", fetch: nativeFetch },
+    // con il proxy su tutte le corsie (fissato in un paese in dollari) le pagine da 20 del lettore le fa solo lui: dal PC
+    // arrivano in euro, e le pagine di una carta devono essere tutte nella stessa valuta
+    { id: "pc", fetch: nativeFetch, ...(proxy && process.env.STEAM_PROXY_LANES === "all" ? { lanes: STEAM_LANES.filter((l) => l !== "read") } : {}) },
     ...(proxy ? [{ id: "proxy", fetch: proxyFetch(proxy), ratePerMin: proxyRate, rotating: true, lanes: process.env.STEAM_PROXY_LANES === "all" ? undefined : SEARCH_LANES }] : []),
     ...relays.map((r) => ({ id: r.region, fetch: relayFetch(relayCfg, r.region), ratePerMin: relayRate, lanes: relayLanes(r.region) })),
   ];

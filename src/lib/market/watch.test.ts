@@ -131,6 +131,31 @@ describe("lettore veloce degli annunci", () => {
     assert.deepEqual(deliveredAt, [0, 2]);
   });
 
+  test("copie sempre occupate: dopo due tentativi la carta si legge a pagine (21/12)", async () => {
+    let clock = 0;
+    let looks = 0;
+    const asked: string[] = [];
+    const rows = Array.from({ length: 3 }, (_, i) => copy(i, 1, 115 + i));
+    const r = await watchMarket({
+      source,
+      fetch: async (url: string) => {
+        const q = new URL(url).searchParams.get("q")!;
+        if (q === "Search") return Response.json({ data: { total_count: 1, results: [{ strHash: HASH, cSellOrders: 3, strMinSellSubtotal: "$1.15", asset_description: { market_name: "Aladdin" } }] } });
+        asked.push(q);
+        if (q === "SearchDescriptions") return Response.json({ data: { eResult: 10 } });
+        return Response.json({ data: { eResult: 1, total_count: 3, more: false, listings: rows } });
+      },
+      rpc: async (name: string) => (name === "market_watch_diff" ? (looks++ ? [] : [{ hash_name: HASH, warm: false }]) : name === "market_watch_page" ? 1 : true),
+      known: async () => [],
+      deliver: async () => {},
+      sleep: async (ms: number) => void (clock += ms),
+      now: () => clock,
+      log: () => {},
+    });
+    assert.deepEqual(asked, ["SearchDescriptions", "SearchDescriptions", "QueryListingsForItem"]);
+    assert.deepEqual([r.busy, r.found], [2, 1]);
+  });
+
   test("lo sguardo ne conta una in più: la carta resta da leggere", async () => {
     assert.ok(!(await grown({ known: [], listings: 26 })).rpcs.some((x) => x.name === "market_watch_done"));
   });
