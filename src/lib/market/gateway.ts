@@ -20,9 +20,15 @@
  * Funzioni pure tranne `fetch`, `now` e `sleep`, che si passano (i test usano un orologio finto).
  */
 
-export type SteamLane = "look" | "read" | "prices" | "depth";
+/**
+ * `copies` (21/12/2026): la ricerca fra le copie (`SearchDescriptions`) di chiunque la chieda. Dà i prezzi nella valuta di chi
+ * vende, non in quella dell'indirizzo (provato il 21/12: valute diverse nella stessa pagina), quindi va bene da ogni uscita,
+ * proxy compreso. Prima stava in `read`, che faceva solo il PC: con il PC in pausa le carte cambiate restavano in coda e il
+ * 21/12 dalle 16:54 non è uscito un annuncio.
+ */
+export type SteamLane = "look" | "copies" | "read" | "prices" | "depth";
 /** Dalla più urgente. */
-export const STEAM_LANES: readonly SteamLane[] = ["look", "read", "prices", "depth"];
+export const STEAM_LANES: readonly SteamLane[] = ["look", "copies", "read", "prices", "depth"];
 /** Chi chiede: il lettore veloce ("watch") o il giro dei prezzi con vendite e gradi ("bulk"). */
 export type SteamCaller = "watch" | "bulk";
 
@@ -35,7 +41,9 @@ export function laneOf(url: string, caller: SteamCaller): SteamLane | null {
     return null;
   }
   if (u.hostname !== "steamcommunity.com") return null;
-  const search = u.pathname === "/market/actions" && u.searchParams.get("q") === "Search";
+  const action = u.pathname === "/market/actions" ? u.searchParams.get("q") : null;
+  if (action === "SearchDescriptions") return "copies";
+  const search = action === "Search";
   if (caller === "watch") return search ? "look" : "read";
   return search ? "prices" : "depth";
 }
@@ -61,7 +69,12 @@ export type LaneStats = { sent: number; ok: number; busy: number; blocked: numbe
 export type ExitStats = { sent: number; blocked: number; failed: number };
 /** Un indirizzo verso Steam. `lanes`: le sole corsie che può fare (tutte se manca). */
 export type SteamExit = { id: string; fetch: Fetch; ratePerMin?: number; lanes?: readonly SteamLane[]; rotating?: boolean };
-/** Pausa fissa di un'uscita a rotazione (proxy residenziale: un indirizzo nuovo a ogni richiesta) dopo un 429. */
+/**
+ * Un'uscita a rotazione (proxy residenziale: un indirizzo nuovo a ogni richiesta) dopo un 429 riprova subito: il 429 era di un
+ * indirizzo che non userà più. Solo dopo `ROTATING_STRIKES` 429 di fila si ferma `ROTATING_PAUSE_MS` (21/12: con un minuto di
+ * pausa a ogni 429, circa uno su dieci, il proxy restava fermo metà del tempo).
+ */
+export const ROTATING_STRIKES = 3;
 export const ROTATING_PAUSE_MS = 60_000;
 export type GatewayOptions = {
   /** Le uscite; senza, una sola ("pc") con `fetch`. */
@@ -99,7 +112,7 @@ export function isBusyBody(text: string): boolean {
   return /"eResult"\s*:\s*10\b/.test(text.slice(0, 200));
 }
 
-type Exit = { spec: SteamExit; st: ExitState; tokens: number; refilledAt: number; goodRun: number; fails: number; downUntil: number; stats: ExitStats };
+type Exit = { spec: SteamExit; st: ExitState; tokens: number; refilledAt: number; goodRun: number; fails: number; run429: number; downUntil: number; stats: ExitStats };
 type Waiter = { lane: SteamLane; go: (exit: Exit | null) => void };
 
 function savedExits(state: GatewayOptions["state"], firstId: string): Record<string, Partial<ExitState>> {
@@ -133,6 +146,7 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
       refilledAt: now(),
       goodRun: 0,
       fails: 0,
+      run429: 0,
       downUntil: 0,
       stats: { sent: 0, blocked: 0, failed: 0 },
     };
@@ -202,9 +216,13 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
   function blocked(e: Exit, what: string) {
     const t = now();
     if (e.spec.rotating) {
-      // il 429 era di un indirizzo che non useremo più: niente scala delle pause né ritmo più basso, solo un minuto di respiro
+      // il 429 era di un indirizzo che non useremo più: niente scala delle pause né ritmo più basso; un minuto di respiro solo
+      // se arrivano di fila
+      e.run429 += 1;
+      if (e.run429 < ROTATING_STRIKES) return;
+      e.run429 = 0;
       e.st.blockedUntil = t + ROTATING_PAUSE_MS;
-      log(`Steam 429 su ${e.spec.id} (${what}): pausa di un minuto`);
+      log(`Steam 429 su ${e.spec.id} (${what}), ${ROTATING_STRIKES} di fila: pausa di un minuto`);
       save();
       return;
     }
@@ -221,6 +239,7 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
 
   function good(e: Exit) {
     e.fails = 0;
+    e.run429 = 0;
     e.goodRun += 1;
     if (e.goodRun >= STEAM_RAISE_AFTER && e.st.rate < maxRate) {
       e.goodRun = 0;

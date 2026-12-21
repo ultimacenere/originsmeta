@@ -29,8 +29,8 @@ describe("ponte verso Steam", () => {
   test("le regioni fuori da euro e dollaro fanno solo le ricerche; eu-central-1 resta a market-collect", () => {
     assert.equal(relayLanes("eu-west-1"), undefined);
     assert.equal(relayLanes("us-west-2"), undefined);
-    assert.deepEqual(relayLanes("eu-west-2"), ["look", "prices"]);
-    assert.deepEqual(relayLanes("regione-nuova"), ["look", "prices"]);
+    assert.deepEqual(relayLanes("eu-west-2"), ["look", "copies", "prices"]);
+    assert.deepEqual(relayLanes("regione-nuova"), ["look", "copies", "prices"]);
     assert.equal(RELAY_REGIONS.some((r) => r.region === "eu-central-1"), false);
     assert.equal(new Set(RELAY_REGIONS.map((r) => r.region)).size, RELAY_REGIONS.length);
   });

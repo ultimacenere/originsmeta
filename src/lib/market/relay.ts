@@ -15,8 +15,8 @@ import type { SteamLane } from "./gateway.ts";
 
 /** L'intestazione che la funzione mette sulle risposte di Steam: senza, la risposta è della funzione (errore, chiave). */
 export const RELAY_HEADER = "x-steam-relay";
-/** Le corsie che vanno bene da ogni indirizzo: la ricerca risponde in dollari dappertutto. */
-export const SEARCH_LANES: readonly SteamLane[] = ["look", "prices"];
+/** Le corsie che vanno bene da ogni indirizzo: la ricerca risponde in dollari dappertutto, le copie nella valuta di chi vende. */
+export const SEARCH_LANES: readonly SteamLane[] = ["look", "copies", "prices"];
 
 /** Le regioni di Supabase con la zona della loro valuta su Steam. eu-central-1 resta a market-collect (cron di Vercel). */
 export const RELAY_REGIONS: readonly { region: string; money: "EUR" | "USD" | "other" }[] = [

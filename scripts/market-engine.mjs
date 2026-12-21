@@ -197,7 +197,9 @@ async function main() {
   const watchGate = gateway.fetcher("watch");
   const watchFetch = async (url, init) => {
     const res = await watchGate(url, init);
-    if (res.status !== 429 || gateway.paused("look")) return res;
+    // con il proxy un 429 non arriva mai al lettore: nel database allungherebbe la pausa fino a un'ora (21/12, lettore fermo
+    // dalle 17:58); la porta si ferma da sola e lo sguardo dopo riprova
+    if (res.status !== 429 || (gateway.paused("look") && !proxy)) return res;
     if (String(url).includes("q=Search&")) return new Response("", { status: 503, statusText: "exits busy" });
     return Response.json({ data: { eResult: 10, listings: [] } });
   };
@@ -221,7 +223,7 @@ async function main() {
             log: (line) => say(`annunci: ${line}`),
             // il ritmo lo tiene la porta: qui nessuna pausa in più, e un tetto alle letture del minuto che cresce con le uscite
             gapMs: 0,
-            maxReads: Math.min(24, 8 * gateway.exitsFor("read")),
+            maxReads: Math.min(24, 8 * gateway.exitsFor("copies")),
             everyMs: proxy ? 10_000 : undefined,
           });
         }

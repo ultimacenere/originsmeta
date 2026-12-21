@@ -33,7 +33,8 @@ function world(answer: (n: number, url: string) => number | string = () => 200, 
 describe("porta unica verso Steam", () => {
   test("le corsie: lo sguardo del lettore veloce, le copie, i prezzi, il resto; fuori da Steam niente porta", () => {
     assert.equal(laneOf(LOOK, "watch"), "look");
-    assert.equal(laneOf(COPIES, "watch"), "read");
+    assert.equal(laneOf(COPIES, "watch"), "copies");
+    assert.equal(laneOf(COPIES, "bulk"), "copies");
     assert.equal(laneOf(LOOK, "bulk"), "prices");
     assert.equal(laneOf(BOOK, "bulk"), "depth");
     assert.equal(laneOf("https://obpnprlzxrlbvncpqlpq.supabase.co/rest/v1/rpc/x", "bulk"), null);
@@ -65,7 +66,7 @@ describe("porta unica verso Steam", () => {
     await Promise.all(all);
     // la prima parte subito; poi, a ogni gettone, la coda più urgente: sguardo, copie, prezzi, vendite
     assert.deepEqual(w.sent.map((s) => s.url), [BOOK, LOOK, COPIES, LOOK, BOOK]);
-    assert.deepEqual([w.g.stats().look.sent, w.g.stats().read.sent, w.g.stats().prices.sent, w.g.stats().depth.sent], [1, 1, 1, 2]);
+    assert.deepEqual([w.g.stats().look.sent, w.g.stats().copies.sent, w.g.stats().prices.sent, w.g.stats().depth.sent], [1, 1, 1, 2]);
   });
 
   test("un 429 ferma tutto per 5 minuti: chi chiede intanto riceve un 429 finto senza toccare Steam", async () => {
@@ -149,8 +150,8 @@ describe("porta unica verso Steam", () => {
     const r = await w.g.fetcher("watch")(COPIES);
     assert.equal(r.status, 200);
     assert.equal((await r.json()).data.eResult, 10, "la risposta arriva intera a chi l'ha chiesta");
-    assert.deepEqual([w.g.stats().read.busy, w.g.paused()], [1, false]);
-    assert.match(gatewaySummary(w.g, w.clock()), /read 1 \(1 occ\.\)/);
+    assert.deepEqual([w.g.stats().copies.busy, w.g.paused()], [1, false]);
+    assert.match(gatewaySummary(w.g, w.clock()), /copies 1 \(1 occ\.\)/);
   });
 });
 

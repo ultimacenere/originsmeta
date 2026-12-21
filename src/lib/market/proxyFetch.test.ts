@@ -41,8 +41,17 @@ describe("proxy residenziale", () => {
     }
   });
 
-  test("un 429 su un'uscita a rotazione: un minuto di respiro, senza scala delle pause né ritmo più basso", async () => {
+  test("un 429 su un'uscita a rotazione: riprova subito, un minuto di respiro solo dopo tre di fila", async () => {
     let clock = 0;
+    let n = 0;
+    // il primo 429 è di un indirizzo solo: la stessa richiesta riprova e passa
+    const one = createGateway({
+      exits: [{ id: "proxy", rotating: true, ratePerMin: 60, fetch: async () => new Response("", { status: n++ === 0 ? 429 : 200 }) }],
+      now: () => clock,
+      sleep: async (ms: number) => void (clock += ms),
+    });
+    assert.equal((await one.fetcher("watch")(LOOK)).status, 200);
+    assert.equal(one.state().exits.proxy.blockedUntil, 0);
     const g = createGateway({
       exits: [{ id: "proxy", rotating: true, ratePerMin: 8, fetch: async () => new Response("", { status: 429 }) }],
       now: () => clock,
