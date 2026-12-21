@@ -132,12 +132,15 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
   const pass: Fetch = opts.fetch ?? globalThis.fetch.bind(globalThis);
   const specs: readonly SteamExit[] = opts.exits?.length ? opts.exits : [{ id: "pc", fetch: pass }];
   const saved = savedExits(opts.state, specs[0].id);
+  // un'uscita a rotazione non ha il tetto delle altre: ogni richiesta esce da un indirizzo diverso, il suo ritmo è quello che si
+  // paga (21/12: a 10 al minuto il proxy faceva gli sguardi e quattro letture di copie, con 294 carte in coda)
+  const capOf = (spec: SteamExit) => (spec.rotating ? Math.max(maxRate, spec.ratePerMin ?? 0) : maxRate);
   const exits: Exit[] = specs.map((spec) => {
     const s = saved[spec.id];
     return {
       spec,
       st: {
-        rate: clamp(s?.rate ?? spec.ratePerMin ?? opts.ratePerMin ?? 6, minRate, maxRate),
+        rate: spec.rotating && spec.ratePerMin ? spec.ratePerMin : clamp(s?.rate ?? spec.ratePerMin ?? opts.ratePerMin ?? 6, minRate, capOf(spec)),
         strikes: Math.max(0, Math.floor(s?.strikes ?? 0)),
         blockedUntil: s?.blockedUntil ?? 0,
         lastBlockAt: s?.lastBlockAt ?? 0,
@@ -241,9 +244,9 @@ export function createGateway(opts: GatewayOptions): SteamGateway {
     e.fails = 0;
     e.run429 = 0;
     e.goodRun += 1;
-    if (e.goodRun >= STEAM_RAISE_AFTER && e.st.rate < maxRate) {
+    if (e.goodRun >= STEAM_RAISE_AFTER && e.st.rate < capOf(e.spec)) {
       e.goodRun = 0;
-      e.st.rate = clamp(e.st.rate + 0.5, minRate, maxRate);
+      e.st.rate = clamp(e.st.rate + 0.5, minRate, capOf(e.spec));
       save();
     }
   }

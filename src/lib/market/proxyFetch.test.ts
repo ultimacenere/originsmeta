@@ -65,6 +65,11 @@ describe("proxy residenziale", () => {
     assert.deepEqual([g.state().exits.proxy.rate, g.state().exits.proxy.strikes], [8, 0]);
   });
 
+  test("un'uscita a rotazione tiene il suo ritmo anche sopra il tetto delle altre", () => {
+    const g = createGateway({ exits: [{ id: "proxy", rotating: true, ratePerMin: 30, fetch: async () => new Response("") }], now: () => 0, sleep: async () => {} });
+    assert.equal(g.state().exits.proxy.rate, 30);
+  });
+
   test("il lanciatore del PC scarica il client del proxy, e la chiave non è nel repository", () => {
     const run = readFileSync(new URL("../../../scripts/market-engine-run.mjs", import.meta.url), "utf8");
     assert.ok(run.includes('"src/lib/market/proxyFetch.ts"'));

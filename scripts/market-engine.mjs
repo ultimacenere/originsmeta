@@ -128,7 +128,7 @@ async function main() {
   const relayRate = Number(arg(args, "--relay-rate", "2"));
   const proxy = parseProxyUrl(process.env.STEAM_PROXY_URL);
   if (process.env.STEAM_PROXY_URL && !proxy) say("STEAM_PROXY_URL scritto male (serve http, utente, password, host e porta): proxy spento");
-  const proxyRate = Number(arg(args, "--proxy-rate", "8"));
+  const proxyRate = Number(arg(args, "--proxy-rate", process.env.STEAM_PROXY_RATE || "8"));
   const exits = [
     // con il proxy su tutte le corsie (fissato in un paese in dollari) le pagine da 20 del lettore le fa solo lui: dal PC
     // arrivano in euro, e le pagine di una carta devono essere tutte nella stessa valuta
