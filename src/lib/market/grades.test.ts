@@ -25,6 +25,11 @@ describe("offerte di Steam", () => {
   });
   test("gradi: numeri, mezzi, Enhanced, S, nessuno; uno sconosciuto è null", () => {
     assert.deepEqual(["Grade 8", "Grade 9.5", "Grade 10", "Grade 10 Enhanced", "Grade S"].map((g) => gradeOf(html(g))), ["8", "9.5", "10", "10E", "S"]);
+    // dal 20/12/2026 Steam lo scrive in testo semplice
+    const bb = (g: string) => [{ type: "bbcode", value: `Grade: ${g}` }, { type: "bbcode", value: "Id: 69\nPrestige I Mary variant. Art by X." }];
+    assert.deepEqual(["Grade 8", "Grade 9.5", "Grade 10", "Grade 10 Enhanced", "Grade S"].map((g) => gradeOf(bb(g))), ["8", "9.5", "10", "10E", "S"]);
+    assert.equal(gradeOf(bb("Grade Boh")), null);
+    assert.equal(gradeOf([{ type: "bbcode", value: "A card with a high grade: rare" }]), "-");
     assert.equal(gradeOf([{ value: "niente" }]), "-");
     assert.equal(gradeOf(undefined), "-");
     assert.equal(gradeOf(html("Grade Boh")), null);

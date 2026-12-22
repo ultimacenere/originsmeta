@@ -207,12 +207,17 @@ export const OFFERS_MAX = 3000;
 /** Gradi dal più alto: S (premi dei tornei), 10E = Enhanced 10, poi 10, 9.5 … 1; "-" = offerta senza grado. Uguale all'SQL. */
 export const GRADE_RE = /^(S|10E|10|[1-9](\.5)?|-)$/;
 
-/** "grade: Grade 10 Enhanced" → "10E"; "-" se la copia non ha un grado, null se c'è ma non lo sappiamo leggere. */
+/**
+ * "grade: Grade 10 Enhanced" → "10E"; "-" se la copia non ha un grado, null se c'è ma non lo sappiamo leggere. Due forme: quella
+ * di prima, in un tag con title="grade", e dal 20/12/2026 il testo semplice "Grade: Grade 8" (type "bbcode"). Steam è passato
+ * alla seconda alle 15:04 UTC del 20/12 e da allora ogni copia arrivava senza grado: «In vendita» diceva "grado non ancora letto"
+ * e i bot di Discord e Telegram, che mandano solo i gradi scelti, non hanno più mandato niente.
+ */
 export function gradeOf(descriptions: unknown): string | null {
   if (!Array.isArray(descriptions)) return "-";
   for (const d of descriptions as { value?: unknown }[]) {
-    if (typeof d?.value !== "string" || !d.value.includes('title="grade"')) continue;
-    const m = /grade:\s*Grade\s+([0-9.]+|S)(\s+Enhanced)?\s*</i.exec(d.value);
+    if (typeof d?.value !== "string" || !(d.value.includes('title="grade"') || /^\s*grade\s*:/i.test(d.value))) continue;
+    const m = /grade:\s*Grade\s+([0-9.]+|S)(\s+Enhanced)?\s*(?:<|$)/i.exec(d.value);
     const grade = m ? `${m[1].toUpperCase()}${m[2] ? "E" : ""}` : "";
     return GRADE_RE.test(grade) ? grade : null;
   }
