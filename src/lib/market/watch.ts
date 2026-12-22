@@ -85,7 +85,7 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
 
   type Rows = ListingsPage["rows"];
   /** `pages`: riserva, 20 offerte alla volta già in dollari, se di una valuta non si sa il cambio. `listings`: quante ne dice lo sguardo. */
-  type Reading = { hash: string; warm: boolean; listings: number; pages: boolean; copies: Map<string, Copy>; rows: Map<string, Rows[number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; others: number; busy: number; next: number };
+  type Reading = { hash: string; warm: boolean; listings: number; pages: boolean; copies: Map<string, Copy>; rows: Map<string, Rows[number]>; currency: ListingsPage["currency"] | null; at: number; skipped: number; others: number; busy: number; next: number; paused?: boolean };
 
   const retry = (c: Reading): boolean => {
     out.busy += 1;
@@ -95,7 +95,9 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
     // pagine, Reinforcements il contrario): dopo due occupati di fila, se non si è letto ancora niente, si prova l'altra
     if (c.busy % 2 === 0 && c.at === 0 && !c.copies.size && !c.rows.size) c.pages = !c.pages;
     // una carta da conoscere può aspettare lo sguardo dopo
-    return c.warm || c.busy >= WATCH_BUSY_TRIES;
+    const stop = c.warm || c.busy >= WATCH_BUSY_TRIES;
+    if (stop) c.paused = true;
+    return stop;
   };
   /** Gli annunci mai visti di una carta seguita partono subito. */
   const announce = async (c: Reading, currency: string, rows: Rows): Promise<void> => {
@@ -165,8 +167,20 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
   };
 
   /** Le carte da leggere, fino allo sguardo dopo: su una occupata si torna fra qualche secondo, intanto le altre. */
+  /**
+   * Le letture a metà restano fra uno sguardo e l'altro (21/12/2026): con il proxy si guarda ogni 10 secondi, e prima ogni sguardo
+   * ripartiva da zero; una carta da più pagine, con metà delle risposte occupate, non si finiva mai e la coda restava ferma.
+   */
+  const ongoing = new Map<string, Reading>();
   const readCards = async (todo: { hash_name: string; warm: boolean }[], listings: ReadonlyMap<string, number>, until: number): Promise<void> => {
-    const left: Reading[] = todo.map((c) => ({ hash: c.hash_name, warm: c.warm, listings: listings.get(c.hash_name) ?? 0, pages: false, copies: new Map(), rows: new Map(), currency: null, at: 0, skipped: 0, others: 0, busy: 0, next: 0 }));
+    const left: Reading[] = todo.map((c) => {
+      const was = ongoing.get(c.hash_name);
+      const count = listings.get(c.hash_name) ?? 0;
+      if (was && was.warm === c.warm) return Object.assign(was, { listings: Math.max(was.listings, count), paused: false, busy: 0 });
+      const fresh: Reading = { hash: c.hash_name, warm: c.warm, listings: count, pages: false, copies: new Map(), rows: new Map(), currency: null, at: 0, skipped: 0, others: 0, busy: 0, next: 0 };
+      ongoing.set(c.hash_name, fresh);
+      return fresh;
+    });
     while (left.length && out.reads < maxReads && !out.blocked) {
       await sleep(gapMs);
       let i = left.findIndex((c) => c.next <= now());
@@ -176,7 +190,12 @@ export async function watchMarket({ source, fetch, rpc, known, deliver, sleep, n
         await sleep(left[i].next - now());
       }
       if (now() >= until) return;
-      if ((left[i].warm && warmLeft <= 0) || (await readOnce(left[i]))) left.splice(i, 1);
+      if (left[i].warm && warmLeft <= 0) left.splice(i, 1);
+      else if (await readOnce(left[i])) {
+        // finita (o da rifare da capo): si dimentica; lasciata per gli occupati: si riprende allo sguardo dopo da dove era
+        if (!left[i].paused) ongoing.delete(left[i].hash);
+        left.splice(i, 1);
+      }
     }
   };
 

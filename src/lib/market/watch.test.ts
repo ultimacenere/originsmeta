@@ -156,6 +156,38 @@ describe("lettore veloce degli annunci", () => {
     assert.deepEqual([r.busy, r.found], [2, 1]);
   });
 
+  test("una carta da tre pagine si finisce anche con uno sguardo ogni 10 secondi e risposte lente (21/12)", async () => {
+    let clock = 0;
+    const rpcs: string[] = [];
+    // in reais: un cambio che nessun test ha insegnato, quindi si passa alle pagine
+    const euro = Array.from({ length: 45 }, (_, i) => copy(i, 7, 200 + i));
+    const usd = Array.from({ length: 45 }, (_, i) => copy(i, 1, 300 + i));
+    const r = await watchMarket({
+      source,
+      fetch: async (url: string) => {
+        const u = new URL(url);
+        const q = u.searchParams.get("q")!;
+        if (q === "Search") return Response.json({ data: { total_count: 1, results: [{ strHash: HASH, cSellOrders: 45, strMinSellSubtotal: "$3.00", asset_description: { market_name: "Aladdin" } }] } });
+        clock += 6_000; // ogni lettura ci mette 6 secondi
+        const { start } = JSON.parse(u.searchParams.get("qp")!)[0];
+        if (q === "SearchDescriptions") return Response.json({ data: { eResult: 1, total_count: 45, more: false, listings: euro } });
+        return Response.json({ data: { eResult: 1, total_count: 45, more: start + 20 < 45, listings: usd.slice(start, start + 20) } });
+      },
+      rpc: async (name: string) => {
+        rpcs.push(name);
+        return name === "market_watch_diff" ? [{ hash_name: HASH, warm: false }] : name === "market_watch_page" ? 0 : true;
+      },
+      known: async () => [],
+      deliver: async () => {},
+      sleep: async (ms: number) => void (clock += ms),
+      now: () => clock,
+      log: () => {},
+      everyMs: 10_000,
+    });
+    assert.ok(rpcs.includes("market_watch_done"), "la carta arriva in fondo");
+    assert.ok(r.paged >= 1, "letta a pagine");
+  });
+
   test("lo sguardo ne conta una in più: la carta resta da leggere", async () => {
     assert.ok(!(await grown({ known: [], listings: 26 })).rpcs.some((x) => x.name === "market_watch_done"));
   });
