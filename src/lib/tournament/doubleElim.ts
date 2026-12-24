@@ -85,6 +85,16 @@ export function deMinPlayers(pools: number, qualify: number): number {
   return pools * (2 * qualify + 1);
 }
 
+/**
+ * Giocatori che servono per avviare, se `players` non bastano; null quando si può partire (stesso controllo di
+ * tm_de_create). 24/12/2026, OM-R9CK: 256 posti in 2 tabelloni da 32 + 32 ma 10 iscritti, e l'errore generico
+ * "servono almeno 2 giocatori con i mazzi" faceva cercare il problema nei mazzi.
+ */
+export function deMissingFor(players: number, pools: number, qualify: number): number | null {
+  const min = deMinPlayers(pools, qualify);
+  return players < min ? min : null;
+}
+
 /** Partite di un turno in un tabellone: vincenti P / 2^r; perdenti P / 2^(ceil(k/2) + 1). */
 export function deCount(plan: Pick<DePlan, "poolSize">, stage: DeStage, local: number): number {
   return stage === "upper" ? plan.poolSize >> local : plan.poolSize >> (Math.ceil(local / 2) + 1);

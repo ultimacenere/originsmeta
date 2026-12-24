@@ -13,10 +13,10 @@ import { FormatControls } from "@/components/FormatControls";
 import { DoubleElimControls } from "@/components/DoubleElimControls";
 import { DeQualified, DoubleElimBracket, dePanelOf } from "@/components/DoubleElimBracket";
 import { doubleElimLabels } from "@/lib/tournament/doubleElimLabels";
-import { deMinPlayers, poolCounts } from "@/lib/tournament/doubleElim";
+import { deMissingFor } from "@/lib/tournament/doubleElim";
 import { FormatRounds } from "@/components/FormatRounds";
 import { bestOfSummary, canListTournaments, fill, totalRounds, tournamentInviteLink, tournamentShortLink } from "@/lib/tournament/types";
-import { matchNeed } from "@/lib/tournament/rules";
+import { matchNeed, seatPlan } from "@/lib/tournament/rules";
 import { banApplies, banRate, holdRound, planOf, podLetter, podMatches, podWinner, podsDone, topMatches } from "@/lib/tournament/stages";
 import { stageLabels } from "@/lib/tournament/stageLabels";
 import { stageMatchNames, stageRoundTitle } from "@/lib/tournament/stageNames";
@@ -153,13 +153,16 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
   const inviteLink = inviteCode ? tournamentInviteLink(siteUrl, t.tag, inviteCode) : null;
   const shortLink = tournamentShortLink(siteUrl, t.tag);
   // all'avvio di svizzera e gironi l'anteprima dei bye del tabellone non vale: si dice come parte la fase
-  const eligibleN = players.filter((p) => p.status === "registered" && p.decks_submitted).length;
+  // (con il check-in entrano solo quelli che l'hanno fatto, più la lista d'attesa: gli stessi di start_tournament)
+  const seats = t.checkin ? seatPlan(players, t.size) : null;
+  const eligibleN = seats ? seats.registeredIn.length + seats.waitlistIn.length : players.filter((p) => p.status === "registered" && p.decks_submitted).length;
+  const deMissing = t.format === "double_elim" && fo.de_pools && fo.de_qualify ? deMissingFor(eligibleN, fo.de_pools, fo.de_qualify) : null;
   const startNote = !fv
     ? undefined
     : t.format === "double_elim"
       ? fo.de_pools && fo.de_qualify
-        ? eligibleN < deMinPlayers(fo.de_pools, fo.de_qualify) || Math.min(...poolCounts(eligibleN, fo.de_pools)) <= 2 * fo.de_qualify
-          ? dl.errors.doubleElim
+        ? deMissing !== null
+          ? fill(dl.startTooFew, { min: deMissing, pools: fo.de_pools, k: fo.de_qualify, n: eligibleN, edit: x.manage.editTitle })
           : fo.de_pools === 1
             ? fill(dl.startNoteOne, { n: eligibleN, k: fo.de_qualify })
             : fill(dl.startNote, { n: eligibleN, pools: fo.de_pools, k: fo.de_qualify })
@@ -271,6 +274,7 @@ export default async function ManageTournamentPage({ params, searchParams }: { p
           finalRound={fv ? fv.finalRound : undefined}
           finishReady={finishReady}
           startNote={startNote}
+          startBlocked={deMissing !== null}
           extraErrors={allErrors}
           judgeCalls={judgeCalls}
           judgeLabels={judgeCallLabels[locale]}

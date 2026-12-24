@@ -54,6 +54,8 @@ type Props = {
   finalRound?: number;
   finishReady?: boolean;
   startNote?: string;
+  /** 24/12/2026: con questi giocatori il formato non può partire, e `startNote` dice perché (al posto di "too_few_players"). */
+  startBlocked?: boolean;
   extraErrors?: Record<string, string>;
   /** 28/11/2026: chiamate dell'arbitro aperte (in cima a "Da sistemare") e i loro testi */
   judgeCalls?: OpenJudgeCall[];
@@ -101,7 +103,7 @@ function shuffle<T>(list: T[]): T[] {
  * rilegge da sola ogni 20 secondi.
  */
 export function ManagePanel(props: Props) {
-  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, extraErrors, judgeCalls, judgeLabels, resultLabels, payments = null } = props;
+  const { id, slug, status, size, bestOf, finalBestOf, noShowMinutes, checkin, startsAt, locale, players, matches, tournamentHref, labels, visibility, inviteLink, invites, canAdmin, judges, stage = null, finalRound, finishReady, startNote, startBlocked = false, extraErrors, judgeCalls, judgeLabels, resultLabels, payments = null } = props;
   const sl = stage?.labels ?? null;
   const x = labels;
   const m = x.manage;
@@ -143,7 +145,7 @@ export function ManagePanel(props: Props) {
       setPlace(where);
       const r = await fn();
       if (r.error) {
-        setError(x.errors[r.error as keyof typeof x.errors] ?? sl?.errors[r.error as keyof StageLabels["errors"]] ?? extraErrors?.[r.error] ?? x.errors.db);
+        setError((startBlocked && r.error === "too_few_players" ? startNote : undefined) ?? x.errors[r.error as keyof typeof x.errors] ?? sl?.errors[r.error as keyof StageLabels["errors"]] ?? extraErrors?.[r.error] ?? x.errors.db);
         return;
       }
       setNotice(m.done);
@@ -284,6 +286,8 @@ export function ManagePanel(props: Props) {
             {fill(m.checkinCounts, { checked: plan.registeredIn.length, registered: registered.length, waitlist: waitlist.length, wchecked: plan.waitlistQueue.length })}
           </p>
           <p className="mt-2 text-sm text-pale">{fill(m.startCheckin, { n: plan.registeredIn.length, w: plan.waitlistIn.length, total: plan.registeredIn.length + plan.waitlistIn.length })}</p>
+          {/* svizzera, gironi e doppia eliminazione: come parte la fase, o perché non può partire (prima solo senza check-in) */}
+          {startNote && plan.registeredIn.length + plan.waitlistIn.length >= 2 ? <p className={`mt-2 text-sm ${startBlocked ? "text-gold" : "text-pale"}`}>{startNote}</p> : null}
           {phase === "late" ? (
             <button type="button" disabled={pending || plan.registeredIn.length + plan.waitlistIn.length < 2} onClick={() => run(() => startTournament(id, slug, []))} className="btn btn-primary mt-3 text-xs">
               {pending ? m.starting : m.startNow}
@@ -478,7 +482,7 @@ export function ManagePanel(props: Props) {
             <p className="mt-3 text-sm text-error">{m.tooFew}</p>
           ) : (
             <>
-              <p className="mt-3 font-mono text-xs text-pale">{startNote ?? (byes ? fill(m.byesPreview, { n: seeding.length, size: bracket, byes }) : fill(m.noByes, { n: seeding.length, size: bracket }))}</p>
+              <p className={startBlocked ? "mt-3 text-sm text-gold" : "mt-3 font-mono text-xs text-pale"}>{startNote ?? (byes ? fill(m.byesPreview, { n: seeding.length, size: bracket, byes }) : fill(m.noByes, { n: seeding.length, size: bracket }))}</p>
               <ol className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {seeding.map((uid, i) => (
                   <li key={uid} className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm ${!startNote && i < byes ? "border-gold bg-gold/10" : "border-sky bg-night-2/60"}`}>

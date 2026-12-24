@@ -15,6 +15,7 @@ import {
   deLoserTo,
   deMatchCount,
   deMinPlayers,
+  deMissingFor,
   dePlan,
   dePlanOf,
   deQualifiers,
@@ -74,6 +75,14 @@ describe("piano", () => {
     assert.notEqual(dePlan(130, 2, 32), "too_few_players");
     assert.equal(deMinPlayers(2, 32), 130);
     assert.equal(dePlan(129, 2, 32), "too_few_players");
+  });
+  test("giocatori che mancano all'avvio: lo stesso confine di dePlan (OM-R9CK, 24/12/2026)", () => {
+    assert.equal(deMissingFor(10, 2, 32), 130);
+    assert.equal(deMissingFor(10, 1, 1), null);
+    for (const pools of [1, 2, 3, 8])
+      for (const q of DE_QUALIFY_OPTIONS)
+        for (const n of [2, 3, 10, deMinPlayers(pools, q) - 1, deMinPlayers(pools, q), deMinPlayers(pools, q) + 1])
+          assert.equal(deMissingFor(n, pools, q) !== null, dePlan(n, pools, q) === "too_few_players", `${n} ${pools} ${q}`);
   });
   test("con Q = P/4 i perdenti hanno 2 turni", () => {
     const p = dePlan(16, 1, 4) as DePlan;
