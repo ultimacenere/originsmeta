@@ -134,6 +134,13 @@ export function salesMoves(lines: readonly SaleLine[], since: number): Record<Sa
   return { spent: pick((x) => x.v), sold: pick((x) => x.n), avg: pick((x) => x.max) };
 }
 
+/** Dodici righe riempiono una, due, tre o quattro colonne. */
+export const TOP_SALES = 12;
+/** Le vendite al prezzo più alto da `since`; a pari prezzo prima la più recente. */
+export function topSales(lines: readonly SaleLine[], since = -Infinity, max = TOP_SALES): SaleLine[] {
+  return lines.filter((l) => l.t >= since).sort((a, b) => b.price - a.price || b.t - a.t).slice(0, max);
+}
+
 /** Sotto queste vendite nel periodo prima il confronto non dice niente. */
 const CHANGE_MIN_SOLD = 100;
 /**
@@ -151,7 +158,7 @@ export function salesChange(lines: readonly SaleLine[], hours: number, now: numb
 
 export type PulseStock = { points: TrendPoint[]; moves: ReturnType<typeof stockMoves> };
 export type PulseSales = { moves: ReturnType<typeof salesMoves>; change: ReturnType<typeof salesChange> };
-export type MarketPulse = { stock: Record<MarketRange, PulseStock>; sales: Record<"24h" | "7d" | "30d", PulseSales> };
+export type MarketPulse = { stock: Record<MarketRange, PulseStock>; sales: Record<"24h" | "7d" | "30d", PulseSales>; top: Record<MarketRange, SaleLine[]> };
 
 /** Punti e pezzi di un periodo: le righe degli istanti scelti più il prezzo di adesso. */
 export function pulseStock(rows: readonly HistoryRow[], minPieces = TREND_MIN_PIECES): PulseStock {
