@@ -40,6 +40,7 @@ const en = {
     dear: "Sold at the highest price",
     patch: "Patch {n}",
   },
+  top: { title: "Top sales", about: "The highest prices paid on Steam. Steam does not say the grade of the copy sold.", since: "Since {day}, the first sale we have.", many: "{n} sold, median price", none: "No sales in this period yet." },
   map: { title: "Where the money goes, last 7 days", hint: "The bigger the box, the more was spent. The colour is the price change in 24 hours.", down: "Falling", flat: "Steady", up: "Rising", more: "Not in the map: {n} other pieces, {v}", aria: "Money spent on each piece in 7 days" },
   lists: { up: "Rising most in 24 hours", down: "Falling most in 24 hours", earn: "Most money in 7 days", want: "Most wanted", wanted: "{n} wanted", none: "No piece moved this way." },
   types: { title: "By type", type: "Type", pieces: "Pieces", listings: "Listings", sell: "Value on sale", sold: "Sold, 7 days", spent: "Spent, 7 days", change: "24 hours" },
@@ -51,6 +52,7 @@ const en = {
     "“Typical price” compares each piece with itself: we take the lowest price of every piece on sale at the start of the period and show the middle change. New pieces and absurd prices do not move it.",
     "The chart starts when at least 100 pieces were on sale at the same time, on 9 December 2026. Before that there was not enough to compare.",
     "“Against the cheapest copy” compares copies of the same card: 2× means the cheapest copy with that grade costs twice the cheapest copy of the card.",
+    "“Top sales” uses the price Steam gives for every hour. If one copy was sold in that hour, it is the price of that sale; if more were sold, it is the median, so a dearer copy can stay hidden. Steam groups its older sales by day, and a piece that sold out before we first saw it can be missing.",
   ],
 };
 
@@ -91,6 +93,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Venduti al prezzo più alto",
       patch: "Patch {n}",
     },
+    top: { title: "Vendite più alte", about: "I prezzi più alti pagati su Steam. Steam non dice il grado della copia venduta.", since: "Dal {day}, la prima vendita che abbiamo.", many: "{n} vendute, prezzo mediano", none: "Ancora nessuna vendita in questo periodo." },
     map: { title: "Dove vanno i soldi, ultimi 7 giorni", hint: "Più il riquadro è grande, più si è speso. Il colore è la variazione del prezzo in 24 ore.", down: "In discesa", flat: "Fermo", up: "In salita", more: "Fuori dalla mappa altri {n} pezzi, {v}", aria: "Soldi spesi per ogni pezzo in 7 giorni" },
     lists: { up: "Salgono di più in 24 ore", down: "Scendono di più in 24 ore", earn: "Incassano di più in 7 giorni", want: "I più cercati", wanted: "{n} richiesti", none: "Nessun pezzo si è mosso così." },
     types: { title: "Per tipo", type: "Tipo", pieces: "Pezzi", listings: "Offerte", sell: "Valore in vendita", sold: "Venduti, 7 giorni", spent: "Spesi, 7 giorni", change: "24 ore" },
@@ -102,6 +105,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "Il «prezzo tipico» confronta ogni pezzo con sé stesso: prendiamo il prezzo più basso di ogni pezzo in vendita all'inizio del periodo e mostriamo la variazione di mezzo. I pezzi nuovi e i prezzi assurdi non lo spostano.",
       "Il grafico parte da quando in vendita c'erano almeno 100 pezzi insieme, il 9 dicembre 2026. Prima non c'era abbastanza da confrontare.",
       "«Rispetto alla copia più economica» confronta copie della stessa carta: 2× vuol dire che la copia più economica con quel grado costa il doppio della più economica di quella carta.",
+      "Le «vendite più alte» usano il prezzo che Steam dà per ogni ora. Se in quell'ora si è venduta una copia sola, è il prezzo di quella vendita; se sono di più è la mediana, quindi una copia più cara può restare nascosta. Le vendite più vecchie Steam le raggruppa per giorno, e un pezzo finito prima che lo vedessimo può mancare.",
     ],
   },
   es: {
@@ -137,6 +141,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Vendidas al precio más alto",
       patch: "Parche {n}",
     },
+    top: { title: "Ventas más altas", about: "Los precios más altos pagados en Steam. Steam no dice el grado de la copia vendida.", since: "Desde el {day}, la primera venta que tenemos.", many: "{n} vendidas, precio mediano", none: "Todavía no hay ventas en este periodo." },
     map: { title: "Adónde va el dinero, últimos 7 días", hint: "Cuanto más grande es el recuadro, más se ha gastado. El color es la variación del precio en 24 horas.", down: "Baja", flat: "Estable", up: "Sube", more: "Fuera del mapa, otras {n} piezas, {v}", aria: "Dinero gastado en cada pieza en 7 días" },
     lists: { up: "Lo que más sube en 24 horas", down: "Lo que más baja en 24 horas", earn: "Lo que más ingresa en 7 días", want: "Lo más buscado", wanted: "{n} pedidas", none: "Ninguna pieza se ha movido así." },
     types: { title: "Por tipo", type: "Tipo", pieces: "Piezas", listings: "Ofertas", sell: "Valor a la venta", sold: "Vendidas, 7 días", spent: "Gastado, 7 días", change: "24 horas" },
@@ -148,6 +153,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "El «precio típico» compara cada pieza consigo misma: tomamos el precio más bajo de cada pieza a la venta al inicio del periodo y mostramos la variación central. Las piezas nuevas y los precios absurdos no lo mueven.",
       "El gráfico empieza cuando había al menos 100 piezas a la venta a la vez, el 9 de diciembre de 2026. Antes no había suficiente para comparar.",
       "«Frente a la copia más barata» compara copias de la misma carta: 2× significa que la copia más barata con ese grado cuesta el doble que la más barata de esa carta.",
+      "Las «ventas más altas» usan el precio que Steam da para cada hora. Si en esa hora se vendió una sola copia, es el precio de esa venta; si se vendieron más, es la mediana, así que una copia más cara puede quedar oculta. Steam agrupa por día las ventas más antiguas, y puede faltar una pieza que se agotó antes de que la viéramos.",
     ],
   },
   fr: {
@@ -183,6 +189,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Vendus au prix le plus élevé",
       patch: "Patch {n}",
     },
+    top: { title: "Ventes les plus élevées", about: "Les prix les plus élevés payés sur Steam. Steam n'indique pas le grade de l'exemplaire vendu.", since: "Depuis le {day}, la première vente dont nous disposons.", many: "{n} vendus, prix médian", none: "Pas encore de vente sur cette période." },
     map: { title: "Où va l'argent, 7 derniers jours", hint: "Plus la case est grande, plus on a dépensé. La couleur est l'évolution du prix en 24 heures.", down: "En baisse", flat: "Stable", up: "En hausse", more: "Hors de la carte, {n} autres pièces, {v}", aria: "Argent dépensé pour chaque pièce en 7 jours" },
     lists: { up: "Plus fortes hausses en 24 heures", down: "Plus fortes baisses en 24 heures", earn: "Plus grosses recettes en 7 jours", want: "Les plus recherchées", wanted: "{n} demandés", none: "Aucune pièce n'a bougé ainsi." },
     types: { title: "Par type", type: "Type", pieces: "Pièces", listings: "Offres", sell: "Valeur en vente", sold: "Vendus, 7 jours", spent: "Dépensé, 7 jours", change: "24 heures" },
@@ -194,6 +201,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "Le « prix typique » compare chaque pièce à elle-même : nous prenons le prix le plus bas de chaque pièce en vente au début de la période et montrons l'évolution médiane. Les nouvelles pièces et les prix absurdes ne le font pas bouger.",
       "Le graphique commence quand au moins 100 pièces étaient en vente en même temps, le 9 décembre 2026. Avant, il n'y avait pas assez de quoi comparer.",
       "« Par rapport à l'exemplaire le moins cher » compare des exemplaires de la même carte : 2× veut dire que le moins cher de ce grade coûte le double du moins cher de cette carte.",
+      "Les « ventes les plus élevées » utilisent le prix que Steam donne pour chaque heure. Si un seul exemplaire a été vendu dans l'heure, c'est le prix de cette vente ; s'il y en a plusieurs, c'est la médiane, et un exemplaire plus cher peut donc rester caché. Steam regroupe par jour les ventes plus anciennes, et un objet épuisé avant que nous l'ayons vu peut manquer.",
     ],
   },
   pt: {
@@ -229,6 +237,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Vendidas pelo preço mais alto",
       patch: "Patch {n}",
     },
+    top: { title: "Vendas mais altas", about: "Os preços mais altos pagos na Steam. A Steam não informa a nota da cópia vendida.", since: "Desde {day}, a primeira venda que temos.", many: "{n} vendidas, preço mediano", none: "Ainda não há vendas neste período." },
     map: { title: "Para onde vai o dinheiro, últimos 7 dias", hint: "Quanto maior o quadro, mais se gastou. A cor é a variação do preço em 24 horas.", down: "Em queda", flat: "Estável", up: "Em alta", more: "Fora do mapa, outras {n} peças, {v}", aria: "Dinheiro gasto em cada peça em 7 dias" },
     lists: { up: "Maiores altas em 24 horas", down: "Maiores quedas em 24 horas", earn: "Mais dinheiro em 7 dias", want: "As mais procuradas", wanted: "{n} pedidas", none: "Nenhuma peça se moveu assim." },
     types: { title: "Por tipo", type: "Tipo", pieces: "Peças", listings: "Ofertas", sell: "Valor à venda", sold: "Vendidas, 7 dias", spent: "Gasto, 7 dias", change: "24 horas" },
@@ -240,6 +249,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "O “preço típico” compara cada peça com ela mesma: pegamos o preço mais baixo de cada peça à venda no início do período e mostramos a variação do meio. Peças novas e preços absurdos não o alteram.",
       "O gráfico começa quando havia pelo menos 100 peças à venda ao mesmo tempo, em 9 de dezembro de 2026. Antes disso não havia o bastante para comparar.",
       "“Em relação à cópia mais barata” compara cópias da mesma carta: 2× significa que a cópia mais barata com aquela nota custa o dobro da mais barata daquela carta.",
+      "As “vendas mais altas” usam o preço que a Steam dá para cada hora. Se naquela hora foi vendida uma única cópia, é o preço daquela venda; se foram mais, é a mediana, então uma cópia mais cara pode ficar escondida. A Steam agrupa por dia as vendas mais antigas, e uma peça esgotada antes de a vermos pode faltar.",
     ],
   },
   de: {
@@ -275,6 +285,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Zum höchsten Preis verkauft",
       patch: "Patch {n}",
     },
+    top: { title: "Teuerste Verkäufe", about: "Die höchsten auf Steam gezahlten Preise. Die Note des verkauften Exemplars nennt Steam nicht.", since: "Seit dem {day}: der erste Verkauf, den wir haben.", many: "{n} verkauft, Medianpreis", none: "In diesem Zeitraum gibt es noch keine Verkäufe." },
     map: { title: "Wohin das Geld geht, letzte 7 Tage", hint: "Je größer das Feld, desto mehr wurde ausgegeben. Die Farbe zeigt die Preisänderung in 24 Stunden.", down: "Fällt", flat: "Stabil", up: "Steigt", more: "Nicht im Bild: {n} weitere Artikel, {v}", aria: "Ausgaben für jeden Artikel in 7 Tagen" },
     lists: { up: "Stärkste Anstiege in 24 Stunden", down: "Stärkste Rückgänge in 24 Stunden", earn: "Meister Umsatz in 7 Tagen", want: "Am meisten gesucht", wanted: "{n} gesucht", none: "Kein Artikel hat sich so bewegt." },
     types: { title: "Nach Typ", type: "Typ", pieces: "Artikel", listings: "Angebote", sell: "Wert im Verkauf", sold: "Verkauft, 7 Tage", spent: "Ausgegeben, 7 Tage", change: "24 Stunden" },
@@ -286,6 +297,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "Der „typische Preis“ vergleicht jeden Artikel mit sich selbst: Wir nehmen den niedrigsten Preis jedes Artikels am Anfang des Zeitraums und zeigen die mittlere Veränderung. Neue Artikel und absurde Preise verschieben ihn nicht.",
       "Das Diagramm beginnt, als mindestens 100 Artikel gleichzeitig im Verkauf waren, am 9. Dezember 2026. Davor gab es zu wenig zu vergleichen.",
       "„Gegenüber dem günstigsten Exemplar“ vergleicht Exemplare derselben Karte: 2× heißt, dass das günstigste Exemplar mit dieser Note doppelt so viel kostet wie das günstigste der Karte.",
+      "„Teuerste Verkäufe“ nutzt den Preis, den Steam für jede Stunde nennt. Wurde in der Stunde nur ein Exemplar verkauft, ist es der Preis dieses Verkaufs; bei mehreren ist es der Median, ein teureres Exemplar kann also verborgen bleiben. Ältere Verkäufe fasst Steam nach Tagen zusammen, und ein Artikel, der ausverkauft war, bevor wir ihn gesehen haben, kann fehlen.",
     ],
   },
   ru: {
@@ -321,6 +333,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "Проданы по самой высокой цене",
       patch: "Патч {n}",
     },
+    top: { title: "Самые дорогие продажи", about: "Самые высокие цены, заплаченные в Steam. Грейд проданной копии Steam не сообщает.", since: "Первая продажа в наших данных: {day}", many: "продано: {n}, медианная цена", none: "За этот период продаж пока нет." },
     map: { title: "На что тратят деньги, последние 7 дней", hint: "Чем больше прямоугольник, тем больше потрачено. Цвет показывает изменение цены за 24 часа.", down: "Дешевеет", flat: "Без изменений", up: "Дорожает", more: "Не показано предметов: {n}, {v}", aria: "Потрачено на каждый предмет за 7 дней" },
     lists: { up: "Сильнее всего выросли за 24 часа", down: "Сильнее всего упали за 24 часа", earn: "Больше всего денег за 7 дней", want: "Самые востребованные", wanted: "ищут: {n}", none: "Таких изменений нет." },
     types: { title: "По типам", type: "Тип", pieces: "Предметы", listings: "Лоты", sell: "Стоимость лотов", sold: "Продано, 7 дней", spent: "Потрачено, 7 дней", change: "24 часа" },
@@ -332,6 +345,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "«Обычная цена» сравнивает каждый предмет с ним самим: мы берём самую низкую цену каждого предмета в начале периода и показываем среднее по порядку изменение (медиану). Новые предметы и нелепые цены её не сдвигают.",
       "График начинается с момента, когда в продаже одновременно было не меньше 100 предметов: это 9 декабря 2026 года. Раньше сравнивать было почти нечего.",
       "«К самой дешёвой копии» сравнивает копии одной карты: 2× значит, что самая дешёвая копия с этим грейдом стоит вдвое дороже самой дешёвой копии карты.",
+      "«Самые дорогие продажи» основаны на цене, которую Steam даёт за каждый час. Если за час продана одна копия, это цена именно этой продажи; если больше, это медиана, поэтому более дорогая копия может остаться незаметной. Более старые продажи Steam объединяет по дням, а предмет, распроданный до того, как мы его увидели, может отсутствовать.",
     ],
   },
   "zh-cn": {
@@ -367,6 +381,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       dear: "成交价最高",
       patch: "补丁 {n}",
     },
+    top: { title: "最高成交价", about: "Steam 上支付的最高价格。Steam 不提供所售卡牌的评级。", since: "数据始于 {day}，即我们记录的第一笔成交。", many: "成交 {n} 件，中位价", none: "该时段暂无成交。" },
     map: { title: "钱花在哪里，最近 7 天", hint: "方块越大，花的钱越多。颜色表示 24 小时内的价格变化。", down: "下跌", flat: "持平", up: "上涨", more: "图中未列出的其他 {n} 件：{v}", aria: "7 天内每件物品的成交额" },
     lists: { up: "24 小时涨幅最大", down: "24 小时跌幅最大", earn: "7 天成交额最高", want: "求购最多", wanted: "求购 {n} 件", none: "没有这样变动的物品。" },
     types: { title: "按类型", type: "类型", pieces: "物品", listings: "挂单", sell: "在售总值", sold: "7 天成交件数", spent: "7 天成交额", change: "24 小时" },
@@ -378,6 +393,7 @@ export const marketOverviewLabels: Record<Locale, MarketOverviewLabels> = {
       "“常见价格”把每件物品与它自己比较：我们取时段开始时每件在售物品的最低价，并显示处于中间位置的变化。新上架的物品和离谱的要价不会影响它。",
       "图表从同时在售的物品至少有 100 件时开始，即 2026 年 12 月 9 日。在此之前可比较的数据太少。",
       "“与最便宜的一份相比”比较的是同一张卡的不同份：2× 表示该评级中最便宜的一份的价格是这张卡最便宜一份的两倍。",
+      "“最高成交价”采用 Steam 给出的每小时价格。如果该小时只成交一件，就是这笔成交的价格；如果成交多件，则为中位价，因此更贵的一件可能不会显示。Steam 会把较早的成交按天合并，在我们首次看到之前就已售罄的物品也可能缺失。",
     ],
   },
 };

@@ -1543,6 +1543,8 @@ a.mkt-twin:focus-visible b { text-decoration: underline; }
   gap: 2rem;
 }
 .mkt-ov-lists .mkt-offers { columns: auto; }
+/* vendite più alte: il posto in classifica davanti alla carta */
+.mkt-top-rank { flex: none; min-width: 1.3rem; color: var(--color-pale); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 @media (min-width: 768px) {
   .mkt-ov-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.75rem; }
   .mkt-ov-facts b { font-size: 1.9rem; }

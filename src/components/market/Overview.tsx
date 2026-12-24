@@ -8,7 +8,7 @@ import { patchLabel, patchOrder, patches } from "@/lib/data/cards";
 import { dropHreflang } from "@/lib/community/deckQuality";
 import { marketEntries } from "@/lib/market/entries";
 import { BASE_SET, type MarketEntry } from "@/lib/market/filters";
-import { iconUrl } from "@/lib/market/market";
+import { MARKET_RANGES, fxFor, iconUrl, type MarketRange } from "@/lib/market/market";
 import { liveOffers } from "@/lib/market/offers";
 import { bidShare, breadth, daysOfStock, gradeSpread, groupRows, lastSalesDays, priceBands, spendShare } from "@/lib/market/overview";
 import { loadMarketPulse } from "@/lib/market/overviewQueries";
@@ -30,11 +30,13 @@ import { MarketPulse, type PulsePiece } from "./MarketPulse";
 import { MoneyMap, type MapPiece } from "./MoneyMap";
 import { PriceBands } from "./PriceBands";
 import { ReadAgo } from "./ReadAgo";
+import { TopSales, type TopSale } from "./TopSales";
 import "./market.css";
 
 /**
  * La panoramica del Mercato, /market/overview (14/12/2026, Pierluigi: "riusciamo a creare un overview dashboard del market?
- * con tutti i dati possibili e anche i trend principali?"): il riquadro con le sei misure nel tempo (MarketPulse), i trend,
+ * con tutti i dati possibili e anche i trend principali?"): il riquadro con le sei misure nel tempo (MarketPulse), le vendite
+ * più alte (TopSales, 24/12/2026), i trend,
  * dove vanno i soldi, chi sale e chi scende, i totali per tipo, prezzo e grado. Solo dati già raccolti
  * per le altre pagine; finché il giro è a metà niente totali parziali. I conti stanno in src/lib/market/overview.ts.
  */
@@ -146,6 +148,20 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
   });
   const strip = marketSalesLabels[locale].strip;
 
+  // ---------- vendite più alte ----------
+  const fxMap = new Map(fx.map((f) => [f.day, f.usdPerEur]));
+  const top = Object.fromEntries(
+    MARKET_RANGES.map((r) => [
+      r,
+      pulse.top[r].flatMap((s): TopSale[] => {
+        const e = byHash.get(s.hash);
+        const rate = fxFor(new Date(s.t).toISOString().slice(0, 10), fxMap, usdPerEur);
+        return e ? [{ href: href(locale, `/market/${e.slug}`), title: e.title, tag: tag(e), image: image(e) ?? null, t: s.t, price: s.price, n: s.n, rate }] : [];
+      }),
+    ]),
+  ) as Record<MarketRange, TopSale[]>;
+  const firstDay = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(firstSale));
+
   // ---------- mappa ----------
   const spent = depth.filter((d) => d.value7 > 0).sort((a, b) => b.value7 - a.value7);
   const pieces: MapPiece[] = spent.map((d) => {
@@ -223,6 +239,8 @@ export async function MarketOverviewPage({ locale }: { locale: Locale }) {
           ) : null}
         </p>
       </MarketPulse>
+
+      <TopSales sales={top} first={say(L.top.since, { day: firstDay })} locale={locale} labels={L.top} ranges={l.item.ranges} period={chart.time} />
 
       <section aria-labelledby="ov-facts">
         <h2 id="ov-facts" className="t-item">

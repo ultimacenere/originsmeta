@@ -2,7 +2,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { bidShare, breadth, daysOfStock, gradeBand, gradeSpread, groupRows, heatOf, lastSalesDays, marketTrend, median, priceBands, pulseDays, pulseInstants, salesChange, salesMoves, spendShare, squarify, stockMoves, type HistoryRow } from "./overview.ts";
+import { bidShare, breadth, daysOfStock, gradeBand, gradeSpread, groupRows, heatOf, lastSalesDays, marketTrend, median, priceBands, pulseDays, pulseInstants, salesChange, salesMoves, spendShare, squarify, stockMoves, topSales, type HistoryRow } from "./overview.ts";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
 import { marketOverviewLabels } from "../marketOverviewLabels.ts";
 
@@ -55,6 +55,17 @@ describe("andamento del pezzo tipico", () => {
     const c = salesChange(lines, 24, now)!;
     assert.deepEqual([Math.round(c.spent), Math.round(c.sold)], [17, -50]);
     assert.equal(salesChange(lines.slice(0, 3), 24, now), null);
+  });
+});
+
+describe("vendite più alte", () => {
+  test("dal prezzo più alto, a pari prezzo la più recente, la stessa carta può tornare", () => {
+    const l = (hash: string, t: number, price: number, n = 1) => ({ hash, t, price, n });
+    const lines = [l("a", 1, 900), l("b", 5, 300), l("a", 6, 500), l("c", 7, 300, 4), l("d", 8, 10)];
+    assert.deepEqual(topSales(lines).map((x) => [x.hash, x.t]), [["a", 1], ["a", 6], ["c", 7], ["b", 5], ["d", 8]]);
+    assert.deepEqual(topSales(lines, 5, 2).map((x) => [x.hash, x.t]), [["a", 6], ["c", 7]]);
+    assert.deepEqual(lines.map((x) => x.t), [1, 5, 6, 7, 8], "le righe di partenza restano in ordine");
+    assert.deepEqual(topSales([], 0), []);
   });
 });
 
