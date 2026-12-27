@@ -15,6 +15,7 @@ import { supabaseUrl } from "@/lib/supabase/env";
 import { JsonLd, breadcrumbs, collectionPage, videoGameId } from "@/components/JsonLd";
 import { communityGuideLabels } from "@/lib/communityGuideLabels";
 import { GuideCtaBox } from "@/components/guides/GuideCtaBox";
+import { GuideFilter } from "@/components/guides/GuideFilter";
 
 /**
  * Le guide di Origins TCG in un solo elenco (29/09/2026, Pierluigi: "le guide non devono avere distinzioni tra guide
@@ -133,19 +134,14 @@ export default async function GuidesPage({ params }: { params: LocaleParams }) {
         submit={{ title: d.guides.submitTitle, text: d.guides.submitText, button: d.guides.submitCta, href: href(locale, "/guides/submit") }}
         write={{ ...CL.cta, href: href(locale, "/guides/new") }}
       />
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label={d.guides.title}>
-        {categories.map(([id, label]) => {
-          const count = entries.filter((g) => g.category === id).length;
-          return (
-            <li key={id} className={`stat-pill border-2 ${count ? "border-mint text-mint" : "border-felt-line text-chalk-muted"}`}>
-              {label} · {count}
-            </li>
-          );
-        })}
-      </ul>
-      <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {entries.map((g) => (
-          <li key={g.key} className="min-w-0">
+      <GuideFilter
+        label={d.guides.title}
+        allLabel={d.common.all}
+        categories={categories.map(([id, label]) => ({ id, label, count: entries.filter((g) => g.category === id).length }))}
+        items={entries.map((g) => ({
+          key: g.key,
+          category: g.category,
+          card: (
             <Link href={g.href} prefetch={false} className="card-night card-night-hover flex h-full min-w-0 flex-col overflow-hidden">
               {g.image ? (
                 g.image.remote ? (
@@ -174,9 +170,9 @@ export default async function GuidesPage({ params }: { params: LocaleParams }) {
                 <span className="mt-4 font-display text-sm font-bold text-mint">{d.common.readMore} →</span>
               </div>
             </Link>
-          </li>
-        ))}
-      </ul>
+          ),
+        }))}
+      />
     </div>
   );
 }
